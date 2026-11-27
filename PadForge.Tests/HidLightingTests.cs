@@ -759,6 +759,23 @@ namespace PadForge.Tests
 
         private List<string> Writes() => _keyboard.Calls().Where(c => c.StartsWith("CB") || c.StartsWith("C8")).ToList();
 
+        /// <summary>A listed keyboard nothing claims has no session and
+        /// nothing due, so the worker sleeps until something wakes it, where
+        /// it woke every tick, and a claim wakes it.</summary>
+        [Fact]
+        public void AUnitNothingClaims_LetsTheWorkerSleep_UntilAClaimWakesIt()
+        {
+            using var backend = Started(Spectrum);
+            Assert.True(SpinWait.SpinUntil(() => backend.WaitMs == Timeout.Infinite, 30000), "the worker slept");
+            int passes = backend.PassCount;
+            Thread.Sleep(50);
+            Assert.Equal(passes, backend.PassCount);
+            Link(PathOf(Spectrum));
+            Light(0x112233);
+            Assert.True(SpinWait.SpinUntil(() => Opens > 0, 30000), "the claim opened the keyboard");
+            Assert.True(SpinWait.SpinUntil(() => backend.WaitMs != Timeout.Infinite, 30000), "the worker ticks while it holds the keyboard");
+        }
+
         [Fact]
         public void TheScan_ListsTheUnitAndPublishesItsLights_AndOpensNothing()
         {

@@ -474,6 +474,10 @@ namespace PadForge.Common.Input.Peripherals
             Volatile.Write(ref _worker, _thread);
             PeripheralOutputs.LightingChanged += Wake;
             PeripheralOutputs.LinksChanged += Wake;
+            // A vendor program that stops lets a unit with nothing claimed
+            // take back the colors an earlier run left, and the presence that
+            // says so raises this.
+            PeripheralOutputs.StatusChanged += Wake;
             LearnedKeyMaps.Changed += OnLearned;
             if (_powerEvents) Microsoft.Win32.SystemEvents.PowerModeChanged += OnPowerMode;
             _thread.Start();
@@ -483,6 +487,7 @@ namespace PadForge.Common.Input.Peripherals
         {
             PeripheralOutputs.LightingChanged -= Wake;
             PeripheralOutputs.LinksChanged -= Wake;
+            PeripheralOutputs.StatusChanged -= Wake;
             LearnedKeyMaps.Changed -= OnLearned;
             if (_powerEvents) Microsoft.Win32.SystemEvents.PowerModeChanged -= OnPowerMode;
             if (_thread == null) return;
@@ -572,6 +577,15 @@ namespace PadForge.Common.Input.Peripherals
             _run?.Wake.Set();
         }
 
+        /// <summary>Whether a unit has a session open, whose keep-alive and
+        /// picture the worker's tick serves.</summary>
+        private static bool Holding(List<Unit> units)
+        {
+            foreach (var unit in units)
+                if (unit.Handle != null || unit.Session != null) return true;
+            return false;
+        }
+
         private void Worker(WorkerRun run)
         {
             // A worker a timed-out Stop left inside a write still holds its
@@ -642,8 +656,11 @@ namespace PadForge.Common.Input.Peripherals
                     }
 
                     // With no unit, only a walk of the collections can make one,
-                    // an own look included, and it wakes the worker.
-                    int wait = units.Count == 0 ? Timeout.Infinite
+                    // an own look included, and it wakes the worker. With no
+                    // session open and nothing due, only a claim, a link table,
+                    // a presence, learned names, a walk or a resume can give a
+                    // unit work, and each wakes the worker. It woke every tick.
+                    int wait = units.Count == 0 || (due == long.MaxValue && !Holding(units)) ? Timeout.Infinite
                         : due == long.MaxValue ? _idleTickMs : (int)Math.Clamp(due - _ticks(), 1, _idleTickMs);
                     Volatile.Write(ref _waitMs, wait);
                     Interlocked.Increment(ref _passes);

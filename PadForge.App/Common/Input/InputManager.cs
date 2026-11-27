@@ -148,7 +148,12 @@ namespace PadForge.Common.Input
         /// the poll thread's time, a millisecond or two while the log is
         /// mirrored to a file, so the pass after it starts late. The line
         /// says how long the one before it took, and the lateness that is
-        /// the meter's own is told from the loop's by it.</para></summary>
+        /// the meter's own is told from the loop's by it.</para>
+        ///
+        /// <para>Under PADFORGE_DIAG the line also says on how many passes
+        /// every device gave the snapshot it gave on the pass before
+        /// (<see cref="QuietPassCount"/>), and a QUIET line after it gives
+        /// each device's count.</para></summary>
         private void WritePollHeartbeat(long cycleMs)
         {
             if (Environment.TickCount64 - _pollHeartbeatTick <= 10_000)
@@ -157,7 +162,8 @@ namespace PadForge.Common.Input
             long before = Stopwatch.GetTimestamp();
             Engine.SdlDiagLog.WriteLine(
                 $"HEARTBEAT poll hz={CurrentFrequency:F0} idle={(IsIdle ? 1 : 0)} cycle={cycleMs}ms"
-                + _pollLoad.Report(before) + PollPinWord() + PollQosWord());
+                + _pollLoad.Report(before) + PollPinWord() + PollQosWord() + QuietCountWord(out string quiet));
+            if (quiet != null) Engine.SdlDiagLog.WriteLine(quiet);
             _pollLoad.LineWritten(Stopwatch.GetTimestamp() - before);
             NextPollPinWindow();
             NextPollQosWindow();

@@ -1,0 +1,223 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Text;
+using PadForge.Engine;
+using PadForge.Engine.Data;
+
+namespace PadForge.Common.Input
+{
+    public partial class InputManager
+    {
+        /// <summary>
+        /// The bench count of quiet passes, armed by PADFORGE_DIAG. On each
+        /// pass of the Read step it asks whether every device read gave the
+        /// same raw snapshot as on the pass before, two ways: whole, and
+        /// beyond the motion sensors and the analog keys' read stamps
+        /// (<see cref="SnapshotDifference"/>). A device
+        /// that came or went makes the pass a changed one. Each device's
+        /// changed passes are counted as well. The heartbeat carries the
+        /// window's sums (<see cref="Word"/>), and a QUIET line after it
+        /// carries each device's and what the count cost.
+        ///
+        /// <para>Poll thread only. Unarmed, the pass pays one null check.
+        /// Armed, each device's snapshot is compared with a copy of the one
+        /// it gave last, and copied only when it changed, and each raw read
+        /// is timed. That cost lands in the Read step's figure on the
+        /// heartbeat, and the QUIET line says how much of it is the count's
+        /// and how much the raw reads take.</para>
+        /// </summary>
+        internal sealed class QuietPassCount
+        {
+            internal static readonly bool Armed =
+                !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("PADFORGE_DIAG"));
+
+            private sealed class Device
+            {
+                public readonly CustomInputState Last = new();
+                // The device row's read count when it was last counted, and
+                // the pass it was read on.
+                public long Seq, Pass;
+                public long Changed, ChangedBeyondSensors;
+                public string Id, Name;
+                public Guid Guid;
+            }
+
+            private readonly Dictionary<Guid, Device> _devices = new();
+            private readonly List<Device> _order = new();
+            private readonly StringBuilder _line = new(256);
+            private long _pass, _windowStart = 1;
+            private int _lastRead;
+            private long _passes, _same, _sameBeyondSensors, _ticks, _readTicks;
+
+            /// <summary>One device's raw read took <paramref name="ticks"/>:
+            /// its wrapper's state copy, or the touchpad reader's, and a
+            /// Bliss-Box port's merge.</summary>
+            internal void AddRead(long ticks) => _readTicks += ticks;
+
+            /// <summary>Counts one pass, after the Read step has read the
+            /// <paramref name="count"/> devices of <paramref name="devices"/>.
+            /// A device was read on this pass when its read count moved
+            /// (<see cref="UserDevice.InputStateSeq"/>). A device seen for the
+            /// first time counts as one that came.</summary>
+            internal void Pass(UserDevice[] devices, int count)
+            {
+                long start = Stopwatch.GetTimestamp();
+                _pass++;
+                bool same = true, beyondSensors = true;
+                int read = 0, stayed = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    var ud = devices[i];
+                    var state = ud.ReadInputState;
+                    long seq = ud.InputStateSeq;
+                    bool known = _devices.TryGetValue(ud.InstanceGuid, out var d);
+                    if (!known)
+                    {
+                        if (!ud.IsOnline || state == null) continue;
+                        d = new Device { Id = ShortId(ud), Name = ud.ResolvedName, Guid = ud.InstanceGuid };
+                        _devices[ud.InstanceGuid] = d;
+                    }
+                    else if (seq == d.Seq || state == null)
+                        continue;
+                    read++;
+                    bool stays = known && d.Pass == _pass - 1;
+                    d.Seq = seq;
+                    d.Pass = _pass;
+                    var difference = stays
+                        ? DeviceSnapshotCompare.Compare(state, d.Last)
+                        : SnapshotDifference.Input;
+                    if (stays) stayed++;
+                    if (difference == SnapshotDifference.None) continue;
+                    state.CopyInto(d.Last);
+                    d.Changed++;
+                    same = false;
+                    if (difference == SnapshotDifference.Input)
+                    {
+                        d.ChangedBeyondSensors++;
+                        beyondSensors = false;
+                    }
+                }
+                // A device read on the last pass and not on this one went.
+                if (stayed < _lastRead) same = beyondSensors = false;
+                _lastRead = read;
+                _passes++;
+                if (same) _same++;
+                if (beyondSensors) _sameBeyondSensors++;
+                _ticks += Stopwatch.GetTimestamp() - start;
+            }
+
+            /// <summary>The slots the device is assigned to, joined by "+",
+            /// or "-" for none.</summary>
+            private void AppendSlots(Guid device)
+            {
+                int before = _line.Length;
+                var settings = SettingsManager.UserSettings;
+                if (settings != null)
+                {
+                    lock (settings.SyncRoot)
+                    {
+                        foreach (var us in settings.Items)
+                        {
+                            if (us.InstanceGuid != device || us.MapTo < 0) continue;
+                            if (_line.Length > before) _line.Append('+');
+                            _line.Append(us.MapTo.ToString(CultureInfo.InvariantCulture));
+                        }
+                    }
+                }
+                if (_line.Length == before) _line.Append('-');
+            }
+
+            /// <summary>The device's short id: its vendor and product id, or
+            /// the head of its instance id when it has none. A second device
+            /// with the same ids adds the head of its instance id.</summary>
+            private string ShortId(UserDevice ud)
+            {
+                string head = ud.InstanceGuid.ToString("N").Substring(0, 8);
+                if (ud.VendorId == 0) return head;
+                string id = ud.VendorId.ToString("X4", CultureInfo.InvariantCulture) + ":"
+                    + ud.ProdId.ToString("X4", CultureInfo.InvariantCulture);
+                foreach (var other in _devices.Values)
+                    if (other.Id == id) return id + "/" + head;
+                return id;
+            }
+
+            /// <summary>The window's passes: all of them, those on which every
+            /// device was the same whole, and beyond the sensors.</summary>
+            internal (long Passes, long Same, long SameBeyondSensors) Window => (_passes, _same, _sameBeyondSensors);
+
+            /// <summary>A device's changed passes in the window, whole and
+            /// beyond the sensors, or zeros for one never counted.</summary>
+            internal (long Changed, long ChangedBeyondSensors) DeviceCounts(Guid device)
+                => _devices.TryGetValue(device, out var d) ? (d.Changed, d.ChangedBeyondSensors) : (0, 0);
+
+            /// <summary>The heartbeat's field for the window: " same=" the
+            /// passes all devices were the same whole, beyond the sensors,
+            /// and the passes, then ",top=" the short id of the device that
+            /// changed on most passes and its two counts. Empty for a window
+            /// with no pass. <paramref name="detail"/> is the QUIET line:
+            /// what the count cost a pass, what the raw reads took a pass
+            /// (timed only under PADFORGE_DIAG, <see cref="Armed"/>), and each
+            /// device read in the window, most changed first, with the slots
+            /// it is assigned to. Starts the next window.</summary>
+            internal string Word(out string detail)
+            {
+                detail = null;
+                if (_passes == 0) return string.Empty;
+                var culture = CultureInfo.InvariantCulture;
+                _order.Clear();
+                foreach (var d in _devices.Values)
+                    if (d.Pass >= _windowStart) _order.Add(d);
+                _order.Sort((x, y) => x.Changed != y.Changed
+                    ? y.Changed.CompareTo(x.Changed)
+                    : y.ChangedBeyondSensors.CompareTo(x.ChangedBeyondSensors));
+                string word = string.Create(culture, $" same={_same}/{_sameBeyondSensors}/{_passes}");
+                if (_order.Count > 0)
+                    word += string.Create(culture, $",top={_order[0].Id}={_order[0].Changed}/{_order[0].ChangedBeyondSensors}");
+
+                _line.Clear();
+                double microseconds = 1e6 / Stopwatch.Frequency / _passes;
+                _line.Append(culture, $"QUIET passes={_passes} cost={_ticks * microseconds:F2}us reads={_readTicks * microseconds:F2}us");
+                foreach (var d in _order)
+                {
+                    _line.Append(culture, $" | {d.Id} \"{d.Name}\" slots=");
+                    AppendSlots(d.Guid);
+                    _line.Append(culture, $" changed={d.Changed}/{d.ChangedBeyondSensors}");
+                }
+                detail = _line.ToString();
+
+                // A device not read in the window is dropped, and the window's
+                // sums start again.
+                var gone = new List<Guid>();
+                foreach (var kv in _devices)
+                {
+                    if (kv.Value.Pass < _windowStart) gone.Add(kv.Key);
+                    kv.Value.Changed = kv.Value.ChangedBeyondSensors = 0;
+                }
+                foreach (var key in gone) _devices.Remove(key);
+                _windowStart = _pass + 1;
+                _passes = _same = _sameBeyondSensors = _ticks = _readTicks = 0;
+                return word;
+            }
+        }
+
+        // Null unless PADFORGE_DIAG armed the count.
+        private QuietPassCount _quietCount = QuietPassCount.Armed ? new QuietPassCount() : null;
+
+        /// <summary>Test seam: the quiet pass count, or null while unarmed.</summary>
+        internal QuietPassCount QuietCountForTest
+        {
+            get => _quietCount;
+            set => _quietCount = value;
+        }
+
+        /// <summary>The heartbeat's quiet pass field, and the QUIET line to
+        /// write after it, or nothing while the count is unarmed.</summary>
+        private string QuietCountWord(out string detail)
+        {
+            detail = null;
+            return _quietCount?.Word(out detail) ?? string.Empty;
+        }
+    }
+}

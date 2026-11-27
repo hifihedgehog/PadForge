@@ -100,6 +100,11 @@ namespace PadForge.Common.Input
 
                     CustomInputState newState;
 
+                    // The bench count times the raw reads (PADFORGE_DIAG). The
+                    // switch is a read-only static set at start, which the
+                    // optimized loop is compiled with as a constant, so
+                    // without it the timing costs nothing.
+                    long readStart = QuietPassCount.Armed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;
                     if (ud.IsTouchpad && ud.Device == null && _ptpReader != null && _ptpReader.IsAvailable)
                     {
                         // Precision Touchpad (no SDL wrapper).
@@ -146,6 +151,9 @@ namespace PadForge.Common.Input
                         InvalidateGyroSimulation(ud.InstanceGuid);
                         continue;
                     }
+
+                    if (QuietPassCount.Armed)
+                        _quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);
 
                     if (newState == null)
                     {
@@ -241,6 +249,10 @@ namespace PadForge.Common.Input
                     RaiseDeviceError($"Error reading state for device {ud.ResolvedName}", ex);
                 }
             }
+
+            // The bench count of quiet passes (PADFORGE_DIAG): a null check
+            // while it is unarmed.
+            _quietCount?.Pass(_deviceSnapshotBuffer, snapshotCount);
 
             // The programs that follow devices (#600) hear what changed on
             // this pass. The watcher only queues: it never waits on a

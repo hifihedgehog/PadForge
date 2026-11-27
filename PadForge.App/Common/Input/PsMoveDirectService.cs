@@ -456,6 +456,7 @@ namespace PadForge.Common.Input
             int flapBackoffMs = 0;
             while (_running)
             {
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.PsMove);
                 if (_suppressReconnect) { Teardown(); Thread.Sleep(250); continue; }
 
                 if (!OpenUsb() && !OpenBluetooth()) { Thread.Sleep(500); continue; }

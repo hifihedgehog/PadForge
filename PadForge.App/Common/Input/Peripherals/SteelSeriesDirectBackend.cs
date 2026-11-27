@@ -536,6 +536,7 @@ namespace PadForge.Common.Input.Peripherals
                     Interlocked.Increment(ref _passes);
                     // Stop sets this run's own wake, so a worker a Stop gave
                     // up on, still inside a write, ends here.
+                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.SteelSeries);
                     run.Wake.WaitOne(wait);
                 }
             }

@@ -317,6 +317,7 @@ namespace PadForge.Common.Input.Peripherals
                         : !PeripheralOutputs.Links.ByPath.ContainsKey(path) ? Timeout.Infinite
                         : (int)Math.Clamp(nextRuler - _clock(), 1, Math.Max(1, _rulerMs));
                     Volatile.Write(ref _waitMs, wait);
+                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.GameSense);
                     run.Wake.WaitOne(wait);
                 }
             }

@@ -14,6 +14,10 @@ namespace PadForge.Common.Input
         internal static int Count => System.Threading.Volatile.Read(ref s_count);
 
         /// <summary>Windows said a device changed.</summary>
-        internal static void Changed() => System.Threading.Interlocked.Increment(ref s_count);
+        internal static void Changed()
+        {
+            PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.DeviceChange);
+            System.Threading.Interlocked.Increment(ref s_count);
+        }
     }
 }

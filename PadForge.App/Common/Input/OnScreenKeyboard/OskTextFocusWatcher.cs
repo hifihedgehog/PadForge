@@ -72,6 +72,7 @@ namespace PadForge.Common.Input.OnScreenKeyboard
                 {
                     try
                     {
+                        PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.TextFocus);
                         bool want = _wanted();
                         if (want && _handler == null) Subscribe();
                         else if (!want && _handler != null) Unsubscribe();

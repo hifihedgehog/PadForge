@@ -346,6 +346,7 @@ namespace PadForge.Common.Input.Peripherals
                     long now = _ticks();
                     if (now >= nextPresence)
                     {
+                        PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkProgramsRead);
                         PublishPresence(run, _readPresence());
                         nextPresence = now + PresenceMs;
                     }
@@ -361,6 +362,7 @@ namespace PadForge.Common.Input.Peripherals
                         // IDs moved (VendorProgramWatch), and a device no
                         // program can take costs nothing more than the read
                         // above.
+                        PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkRunningRead);
                         PublishPresence(run, _readRunning(PeripheralOutputs.Presence));
                     }
                     RescanDirect(run, now, ref nextRescan, ref nextAsked);
@@ -374,6 +376,7 @@ namespace PadForge.Common.Input.Peripherals
                 Interlocked.Increment(ref _passes);
                 // A pass held up past Stop's join, a Sensa worker slow to
                 // stop, can come back after Dispose released the handle.
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.Link);
                 try { _wake.WaitOne(_linkMs); }
                 catch (ObjectDisposedException) { return; }
             }
@@ -412,6 +415,7 @@ namespace PadForge.Common.Input.Peripherals
             if (now < nextRescan && (Volatile.Read(ref _rescanAsked) == 0 || now < nextAsked)) return;
             Interlocked.Exchange(ref _rescanAsked, 0);
             IReadOnlyList<HidCollectionInfo> present = null;
+            PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkHidWalk);
             try { present = _enumerate(); }
             catch { }
             if (present == null)

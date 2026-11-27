@@ -1455,6 +1455,7 @@ namespace PadForge.Engine
 
         private static IntPtr WndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
         {
+            LoopWakes.Mark(LoopWakes.Site.RawInputMessage);
             if (msg == WM_INPUT)
             {
                 ProcessRawInput(lParam);

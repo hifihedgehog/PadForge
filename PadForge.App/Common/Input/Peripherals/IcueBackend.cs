@@ -247,6 +247,7 @@ namespace PadForge.Common.Input.Peripherals
                         : due == long.MaxValue ? _idleTickMs : (int)Math.Clamp(due - _ticks(), 1, _idleTickMs);
                     Volatile.Write(ref _waitMs, wait);
                     Interlocked.Increment(ref _passes);
+                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.Icue);
                     run.Wake.WaitOne(wait);
                 }
             }

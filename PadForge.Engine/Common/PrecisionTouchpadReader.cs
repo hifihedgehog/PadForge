@@ -935,8 +935,10 @@ namespace PadForge.Engine
 
         private IntPtr WndProc(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam)
         {
+            LoopWakes.Mark(LoopWakes.Site.PtpMessage);
             if (msg == WM_INPUT)
             {
+                LoopWakes.Mark(LoopWakes.Site.PtpInput);
                 ProcessRawInput(lParam);
                 return IntPtr.Zero;
             }
@@ -997,8 +999,12 @@ namespace PadForge.Engine
                 var header = Marshal.PtrToStructure<RAWINPUTHEADER>(buffer);
                 if (header.dwType != RIM_TYPEHID)
                     return;
+                if (LoopWakes.On) NoteBenchSource(header.hDevice);
                 if (_ownHandles.Contains(header.hDevice))
+                {
+                    LoopWakes.Mark(LoopWakes.Site.PtpOwn);
                     return;
+                }
 
                 // Read RAWHID header (after RAWINPUTHEADER)
                 IntPtr rawHidPtr = buffer + (int)headerSize;
@@ -1143,6 +1149,21 @@ namespace PadForge.Engine
 
         private readonly ParseScratch _rawScratch = new();
 
+        /// <summary>The Raw Input handles a bench run has named in its log,
+        /// message loop only (<see cref="LoopWakes"/>).</summary>
+        private readonly HashSet<IntPtr> _benchSources = new();
+
+        /// <summary>Names each Raw Input handle the first time a report of
+        /// its comes, in a bench run, so the bench's counts can be put to the
+        /// device that sends them.</summary>
+        private void NoteBenchSource(IntPtr hDevice)
+        {
+            if (!_benchSources.Add(hDevice)) return;
+            var probe = new PtpDeviceState();
+            try { PopulateDeviceInfo(hDevice, probe); } catch { }
+            SdlDiagLog.WriteLine($"WAKES ptp source 0x{hDevice.ToInt64():X} {probe.VendorId:X4}:{probe.ProductId:X4} own={_isOwnVirtualDevicePath != null && !string.IsNullOrEmpty(probe.DevicePath) && _isOwnVirtualDevicePath(probe.DevicePath)} path={probe.DevicePath}");
+        }
+
         /// <summary>Parses one input report into the touchpad's state. True
         /// when the report was the touchpad's input report, false for another
         /// report the collection carries, which is passed over.</summary>
@@ -1150,6 +1171,7 @@ namespace PadForge.Engine
             HIDP_VALUE_CAPS[] valueCaps, (int logMinX, int logMaxX, int logMinY, int logMaxY) ranges,
             ParseScratch scratch)
         {
+            LoopWakes.Mark(LoopWakes.Site.PtpParsed);
             // Read contact count for THIS report. PTP spec: the first
             // report of a touch frame carries the total expected contact
             // count in this usage; subsequent fragments in the same

@@ -2455,6 +2455,7 @@ namespace PadForge.Common.Input
 
         private void OnAnimTick(object state)
         {
+            PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffects);
             // System.Threading.Timer callbacks overlap when a tick runs past the
             // period. Serialize them: a tick still in progress skips the next
             // (drops one lightbar frame, benign) so _rng / _lastButtons / pulse

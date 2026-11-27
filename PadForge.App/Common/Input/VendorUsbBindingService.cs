@@ -70,6 +70,7 @@ namespace PadForge.Common.Input
             {
                 if (_retryWaits || _scan.Due(Environment.TickCount64))
                 {
+                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.VendorUsbWalk);
                     try { _retryWaits = Sweep(); }
                     catch (Exception ex)
                     {
@@ -80,6 +81,7 @@ namespace PadForge.Common.Input
                 }
 
                 // Stop cancels the token, which ends the wait at once.
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.VendorUsb);
                 if (stop.WaitOne(SweepMs)) break;
             }
         }

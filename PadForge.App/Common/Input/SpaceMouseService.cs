@@ -129,13 +129,17 @@ namespace PadForge.Common.Input
         {
             while (_running)
             {
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.SpaceMouseWalk);
                 try { Sweep(); }
                 catch (Exception ex) { _log("sweep failed: " + ex.Message); }
 
                 // Sleep in slices so Stop() is never stranded behind a full
                 // sweep interval.
                 for (int waited = 0; _running && waited < SweepMs; waited += 100)
+                {
+                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.SpaceMouse);
                     Thread.Sleep(100);
+                }
             }
         }
 

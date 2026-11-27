@@ -218,6 +218,7 @@ namespace PadForge.Common.Input
         /// null when the list of ids could not be read.</summary>
         internal static List<Entry> Read()
         {
+            PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.ProcessWalk);
             uint[] ids = Ids();
             if (ids == null) return null;
             var entries = new List<Entry>(ids.Length);

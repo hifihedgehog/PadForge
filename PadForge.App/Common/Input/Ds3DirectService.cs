@@ -433,6 +433,7 @@ namespace PadForge.Common.Input
             int flapBackoffMs = 0;
             while (_running)
             {
+                PadForge.Engine.LoopWakes.Mark(_nav ? PadForge.Engine.LoopWakes.Site.Nav : PadForge.Engine.LoopWakes.Site.Ds3);
                 // Unpair in progress: drop any live pad and don't re-grab it.
                 if (_suppressReconnect) { Teardown(); Thread.Sleep(250); continue; }
 

@@ -197,7 +197,7 @@ public sealed class WindowsTabletReader : IDisposable
             if (!RegisterRawInputDevices(registration, 2, (uint)Marshal.SizeOf<RawDevice>())) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
             var filter = new NotificationFilter { Size = Marshal.SizeOf<NotificationFilter>(), Type = 5, ClassGuid = TabletNative.HidInterface };
             notification = RegisterDeviceNotification(window, ref filter, 0);
-            timer = new Timer(_ => ScheduleEnumeration(owe: false), null, 0, 2000);
+            timer = new Timer(_ => { LoopWakes.Mark(LoopWakes.Site.Tablet); ScheduleEnumeration(owe: false); }, null, 0, 2000);
             while (running && GetMessage(out var message, IntPtr.Zero, 0, 0) > 0)
             {
                 TranslateMessage(ref message);

@@ -97,6 +97,7 @@ namespace PadForge.Services
 
             while (_running)
             {
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.Nfc);
                 List<string> readers;
                 try { readers = WinScard.ListReaders(_ctx); }
                 catch { readers = new List<string>(); }

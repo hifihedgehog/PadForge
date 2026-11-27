@@ -709,7 +709,10 @@ namespace PadForge.Common.Input
         private void SleepInterruptibly(int ms)
         {
             for (int slept = 0; slept < ms && _running; slept += 100)
+            {
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.OpenVr);
                 Thread.Sleep(100);
+            }
         }
 
         // ─── the session ────────────────────────────────────────────────────────

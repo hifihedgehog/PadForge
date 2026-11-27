@@ -46,15 +46,27 @@ public sealed class WindowsTabletReader : IDisposable
         lock (gate) return devices.Values.ToArray();
     }
 
-    /// <summary>How often the timer alone walks the HID collections, for a
-    /// change no message told the window about. A device change, a raw input
-    /// change and a request that came during a walk each owe a walk, which
-    /// the next tick of the two-second timer makes. The timer walked every
-    /// two seconds with nothing owed, and each walk opened every collection
-    /// that is not a tablet to read its descriptor again (measured
-    /// 2026-11-16). A collection that could not be read owes none: a change
-    /// or this walk tries it again (<see cref="TabletWalkSkips"/>).</summary>
+    /// <summary>How long after a walk a collection that could not be read
+    /// is tried again when no change comes first
+    /// (<see cref="TabletWalkSkips"/>).</summary>
     internal const int FallbackWalkMs = 30000;
+
+    /// <summary>How long after a walk a walk still owed is made: one asked
+    /// for while a walk ran, one a capture's switch put off, or one that
+    /// failed.</summary>
+    internal const int OwedWalkMs = 2000;
+
+    /// <summary>When the timer ticks next, after a walk: <see cref="OwedWalkMs"/>
+    /// out while a walk is owed, at <see cref="FallbackWalkMs"/> from the
+    /// walk while a collection could not be read, and never otherwise. Every
+    /// change that owes a walk comes to the window as a message, Raw Input's
+    /// for the digitizer and pen collections and the HID interface notice
+    /// for every collection, and walks at once. The timer ticked every two
+    /// seconds with nothing owed.</summary>
+    internal static int NextTickMs(bool owedWalk, bool unreadable, long sinceWalkMs)
+        => owedWalk ? OwedWalkMs
+            : unreadable ? (int)Math.Clamp(FallbackWalkMs - sinceWalkMs, 1, FallbackWalkMs)
+            : Timeout.Infinite;
 
     /// <summary>1 while a walk is owed.</summary>
     private int owed = 1;
@@ -67,9 +79,10 @@ public sealed class WindowsTabletReader : IDisposable
     private readonly TabletWalkSkips skips = new();
 
     /// <summary>Walks the HID collections now, unless a walk is running:
-    /// <paramref name="owe"/> then leaves it owed for the timer's next tick.
-    /// The timer passes false and walks only when a walk is owed or
-    /// <see cref="FallbackWalkMs"/> has passed since the last.</summary>
+    /// <paramref name="owe"/> then leaves it owed, and the running walk arms
+    /// the timer for it as it ends. The timer passes false and walks only
+    /// when a walk is owed or <see cref="FallbackWalkMs"/> has passed since
+    /// the last.</summary>
     private void ScheduleEnumeration(bool owe = true)
     {
         if (!running) return;
@@ -165,8 +178,24 @@ public sealed class WindowsTabletReader : IDisposable
                 Volatile.Write(ref owed, 1);
                 if (running) SdlDiagLog.WriteLine($"TABLET enumeration failed: {error.Message}");
             }
-            finally { Volatile.Write(ref enumerating, 0); }
+            finally
+            {
+                bool unreadable = skips.HasUnreadable;
+                // A full fence before owed is read: an ask that found this
+                // walk running wrote owed before its exchange failed, so the
+                // read below sees it.
+                Interlocked.Exchange(ref enumerating, 0);
+                ArmTimer(unreadable);
+            }
         });
+    }
+
+    private void ArmTimer(bool unreadable)
+    {
+        if (!running) return;
+        int due = NextTickMs(Volatile.Read(ref owed) != 0, unreadable, Environment.TickCount64 - Volatile.Read(ref lastWalk));
+        try { timer?.Change(due, Timeout.Infinite); }
+        catch (ObjectDisposedException) { }
     }
 
     private void OnCaptureChanged(WindowsTabletDevice device, int version, bool rollback, string error)
@@ -197,7 +226,11 @@ public sealed class WindowsTabletReader : IDisposable
             if (!RegisterRawInputDevices(registration, 2, (uint)Marshal.SizeOf<RawDevice>())) throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
             var filter = new NotificationFilter { Size = Marshal.SizeOf<NotificationFilter>(), Type = 5, ClassGuid = TabletNative.HidInterface };
             notification = RegisterDeviceNotification(window, ref filter, 0);
-            timer = new Timer(_ => { LoopWakes.Mark(LoopWakes.Site.Tablet); ScheduleEnumeration(owe: false); }, null, 0, 2000);
+            // One tick at a time, armed by each walk as it ends (NextTickMs).
+            // The first walks now. The field is set before the first tick,
+            // so that walk's end finds the timer to arm.
+            timer = new Timer(_ => { LoopWakes.Mark(LoopWakes.Site.Tablet); ScheduleEnumeration(owe: false); }, null, Timeout.Infinite, Timeout.Infinite);
+            timer.Change(0, Timeout.Infinite);
             while (running && GetMessage(out var message, IntPtr.Zero, 0, 0) > 0)
             {
                 TranslateMessage(ref message);

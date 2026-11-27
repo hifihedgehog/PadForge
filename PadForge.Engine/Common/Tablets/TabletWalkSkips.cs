@@ -5,10 +5,10 @@ namespace PadForge.Engine.Tablets;
 /// own descriptor is no tablet stays passed by while it is present. One
 /// that could not be opened or read is passed by until a walk tries the
 /// unreadable ones again: a walk after a device or raw input change, and the
-/// thirty-second walk (<see cref="WindowsTabletReader.FallbackWalkMs"/>).
-/// Such a collection used to owe a walk on every walk, so one that never
-/// opened kept the full walk running every two seconds. Read and written
-/// by one walk at a time.
+/// walk <see cref="WindowsTabletReader.FallbackWalkMs"/> after the last,
+/// made only while such a collection is left. Such a collection used to owe
+/// a walk on every walk, so one that never opened kept the full walk running
+/// every two seconds. Read and written by one walk at a time.
 /// </summary>
 internal sealed class TabletWalkSkips
 {
@@ -23,6 +23,9 @@ internal sealed class TabletWalkSkips
     }
 
     public bool Skip(string path) => notTablets.Contains(path) || unreadable.Contains(path);
+
+    /// <summary>Whether a collection the walks met could not be read.</summary>
+    public bool HasUnreadable => unreadable.Count > 0;
 
     public void NoteNotATablet(string path) => notTablets.Add(path);
 

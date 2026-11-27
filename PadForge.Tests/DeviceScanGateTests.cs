@@ -148,14 +148,15 @@ namespace PadForge.Tests
         }
 
         /// <summary>The vendor USB binder walked every present USB node every
-        /// 3 s. It walks only when the gate says or while a bind waits for its
-        /// retry, and its wait ends on Stop with no 100 ms slices.</summary>
+        /// 3 s. It walks only when the pacer says, with a bind waiting for its
+        /// retry owed, and its wait ends on Stop and on every device change
+        /// with no 100 ms slices (VendorUsbMonitorTests runs it).</summary>
         [Fact]
-        public void TheVendorUsbBinderWalksOnlyWhenTheGateSaysOrABindWaits()
+        public void TheVendorUsbBinderWalksOnlyWhenThePacerSaysOrABindWaits()
         {
             string source = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "Common", "Input", "VendorUsbBindingService.cs")).Replace("\r\n", "\n");
-            Assert.Contains("if (_retryWaits || _scan.Due(Environment.TickCount64))", source);
-            Assert.Contains("if (stop.WaitOne(SweepMs)) break;", source);
+            Assert.Contains("if (_pacer.Walk(Environment.TickCount64, _retryWaits))", source);
+            Assert.Contains("DeviceChanges.Listen(_wake);", source);
             Assert.DoesNotContain("Thread.Sleep(100);", source);
         }
 
@@ -165,7 +166,7 @@ namespace PadForge.Tests
         public void TheVendorUsbBinderRetriesAWalkThatThrew()
         {
             string source = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "Common", "Input", "VendorUsbBindingService.cs")).Replace("\r\n", "\n");
-            int walk = source.IndexOf("try { _retryWaits = Sweep(); }", StringComparison.Ordinal);
+            int walk = source.IndexOf("try { _retryWaits = _sweep(); }", StringComparison.Ordinal);
             Assert.True(walk > 0, "the sweep call moved");
             int log = source.IndexOf("_log(\"sweep failed: \"", walk, StringComparison.Ordinal);
             Assert.True(log > walk);

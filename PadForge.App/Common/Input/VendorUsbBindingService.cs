@@ -37,14 +37,39 @@ namespace PadForge.Common.Input
         private string _lastVerdict;
 
         /// <summary>A sweep walks every present USB node. A controller comes
-        /// as a device change the main window counts, so the walk runs at
-        /// every interval for the gate's settle window after one, or after
-        /// 15 s all the same, and every interval while a bind waits for its
-        /// retry or the last walk failed.</summary>
-        private readonly DeviceScanGate _scan = new(15000);
+        /// as a device change the main window counts, so the walk runs at the
+        /// monitor's start, after a change and every interval while a bind
+        /// waits for its retry or the last walk failed
+        /// (<see cref="DeviceWalkPacer"/>). With nothing owed the monitor
+        /// sleeps with no timeout, until Stop or the next change.</summary>
+        private readonly DeviceWalkPacer _pacer;
         private bool _retryWaits;
 
-        public VendorUsbBindingService(Action<string> log = null) => _log = log ?? (_ => { });
+        /// <summary>The sweep, true when a node is left to bind.
+        /// <see cref="Sweep"/> unless a test gives its own.</summary>
+        private readonly Func<bool> _sweep;
+
+        /// <summary>The monitor's one wait, set by Stop and by every device
+        /// change.</summary>
+        private readonly AutoResetEvent _wake = new(false);
+
+        private int _walks, _passes;
+
+        /// <summary>Sweeps made and the monitor's passes so far, for the
+        /// tests.</summary>
+        internal int Walks => Volatile.Read(ref _walks);
+        internal int Passes => Volatile.Read(ref _passes);
+
+        public VendorUsbBindingService(Action<string> log = null) : this(log, null, SweepMs) { }
+
+        /// <summary>Test seam: <paramref name="sweep"/> stands in for the
+        /// sweep and <paramref name="sweepMs"/> for the interval.</summary>
+        internal VendorUsbBindingService(Action<string> log, Func<bool> sweep, int sweepMs)
+        {
+            _log = log ?? (_ => { });
+            _sweep = sweep ?? Sweep;
+            _pacer = new DeviceWalkPacer(sweepMs);
+        }
 
         public void Start()
         {
@@ -59,30 +84,41 @@ namespace PadForge.Common.Input
         {
             _running = false;
             try { _cts?.Cancel(); } catch { }
+            _wake.Set();
             try { _monitor?.Join(3000); } catch { }
             _monitor = null;
         }
 
         private void MonitorLoop()
         {
-            var stop = _cts.Token.WaitHandle;
-            while (_running)
+            DeviceChanges.Listen(_wake);
+            try
             {
-                if (_retryWaits || _scan.Due(Environment.TickCount64))
+                while (_running)
                 {
-                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.VendorUsbWalk);
-                    try { _retryWaits = Sweep(); }
-                    catch (Exception ex)
+                    if (_pacer.Walk(Environment.TickCount64, _retryWaits))
                     {
-                        // A failed walk is tried again at the next interval.
-                        _retryWaits = true;
-                        _log("sweep failed: " + ex.Message);
+                        PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.VendorUsbWalk);
+                        Interlocked.Increment(ref _walks);
+                        try { _retryWaits = _sweep(); }
+                        catch (Exception ex)
+                        {
+                            // A failed walk is tried again at the next interval.
+                            _retryWaits = true;
+                            _log("sweep failed: " + ex.Message);
+                        }
                     }
-                }
 
-                // Stop cancels the token, which ends the wait at once.
-                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.VendorUsb);
-                if (stop.WaitOne(SweepMs)) break;
+                    // Stop sets the wake, which ends the wait at once.
+                    int wait = _pacer.WaitMs(Environment.TickCount64, _retryWaits);
+                    PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.VendorUsb);
+                    Interlocked.Increment(ref _passes);
+                    _wake.WaitOne(wait);
+                }
+            }
+            finally
+            {
+                DeviceChanges.Unlisten(_wake);
             }
         }
 

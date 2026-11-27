@@ -578,6 +578,7 @@ namespace PadForge.Common.Input
             EnsureResolver();
             var t = new Thread(RunLoop) { IsBackground = true, Name = "OpenVrConsumer" };
             _thread = t;
+            _stopped.Reset();
             _running = true;
             _live = this;
             t.Start();
@@ -586,6 +587,7 @@ namespace PadForge.Common.Input
         public void Stop()
         {
             _running = false;
+            _stopped.Set();
             try { _thread?.Join(2000); } catch { }
             // Same successor rule the server-owner latch follows: a late Stop
             // from a superseded instance must not unregister its replacement.
@@ -706,13 +708,23 @@ namespace PadForge.Common.Input
             DetachAll();
         }
 
-        private void SleepInterruptibly(int ms)
+        /// <summary>Set by Stop and cleared by Start, so a wait of the loop's
+        /// ends the moment the service stops.</summary>
+        private readonly ManualResetEventSlim _stopped = new(false);
+
+        private int _sleepWakes;
+
+        /// <summary>The loop's waits that have ended, for the test that a
+        /// retry wait wakes once.</summary>
+        internal int SleepWakes => Volatile.Read(ref _sleepWakes);
+
+        /// <summary>Waits <paramref name="ms"/>, or until Stop, in one wait:
+        /// with SteamVR closed the thread wakes once per retry.</summary>
+        internal void SleepInterruptibly(int ms)
         {
-            for (int slept = 0; slept < ms && _running; slept += 100)
-            {
-                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.OpenVr);
-                Thread.Sleep(100);
-            }
+            _stopped.Wait(ms);
+            Interlocked.Increment(ref _sleepWakes);
+            PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.OpenVr);
         }
 
         // ─── the session ────────────────────────────────────────────────────────

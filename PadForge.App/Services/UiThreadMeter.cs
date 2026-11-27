@@ -36,6 +36,8 @@ namespace PadForge.Services
         private static IntPtr s_uiThread;
         private static Timer s_report;
         private static double s_cyclesPerUs;
+        private static double s_selfCyclesPerCall;
+        private static DispatcherHooks s_hooks;
         private static ulong s_lastTotalCycles;
         private static long s_lastTimes100ns;
         private static long s_lastReportTs;
@@ -50,17 +52,29 @@ namespace PadForge.Services
         /// and which pages count as shown.</summary>
         internal static volatile int GateMirrorsOff, GateDashMs, GateHome, GatePad, GateDevices;
 
+        /// <summary>True while the meter is attached to a dispatcher.</summary>
+        internal static bool Attached => s_tally != null;
+
         /// <summary>Attaches the meter to <paramref name="dispatcher"/>, the
         /// window thread's, from that thread. Does nothing when unset.</summary>
         internal static void Install(Dispatcher dispatcher)
         {
-            if (!On || s_tally != null) return;
+            if (!On) return;
+            Attach(dispatcher, 10_000);
+        }
+
+        /// <summary>Attaches the meter to <paramref name="dispatcher"/> from
+        /// its thread and writes a line every <paramref name="reportMs"/>.
+        /// <see cref="Install"/> calls it only when PADFORGE_DIAG is set.</summary>
+        internal static void Attach(Dispatcher dispatcher, int reportMs)
+        {
+            if (s_tally != null) return;
             try
             {
                 s_tally = new Tally();
                 s_uiThreadId = Environment.CurrentManagedThreadId;
                 s_uiThread = OpenThread(ThreadQueryLimitedInformation, false, GetCurrentThreadId());
-                var hooks = dispatcher.Hooks;
+                var hooks = s_hooks = dispatcher.Hooks;
                 hooks.OperationPosted += OnPosted;
                 hooks.OperationStarted += OnStarted;
                 hooks.OperationCompleted += OnEnded;
@@ -68,16 +82,33 @@ namespace PadForge.Services
                 ThreadPool.QueueUserWorkItem(_ =>
                 {
                     s_cyclesPerUs = MeasureCyclesPerUs();
+                    s_selfCyclesPerCall = MeasureSelfCyclesPerCall();
                     QueryThreadCycleTime(s_uiThread, out s_lastTotalCycles);
                     s_lastTimes100ns = ThreadTimes100ns(s_uiThread);
                     s_lastReportTs = Stopwatch.GetTimestamp();
-                    s_report = new Timer(_ => Report(), null, 10_000, 10_000);
+                    s_report = new Timer(_ => Report(), null, reportMs, reportMs);
                 });
             }
             catch (Exception ex)
             {
                 PadForge.Engine.SdlDiagLog.WriteLine("UITHREAD meter not attached: " + ex.Message);
             }
+        }
+
+        /// <summary>Takes the meter off the dispatcher <see cref="Attach"/>
+        /// put it on, from that dispatcher's thread, for the tests.</summary>
+        internal static void Detach()
+        {
+            if (s_tally == null) return;
+            s_report?.Dispose();
+            s_report = null;
+            s_hooks.OperationPosted -= OnPosted;
+            s_hooks.OperationStarted -= OnStarted;
+            s_hooks.OperationCompleted -= OnEnded;
+            ComponentDispatcher.ThreadPreprocessMessage -= OnMessage;
+            s_tally = null;
+            s_running.Clear();
+            s_prevMsg = -1;
         }
 
         /// <summary>The window thread's cycle count now, for the first
@@ -241,7 +272,9 @@ namespace PadForge.Services
                 s_lastTotalCycles = total;
                 s_lastTimes100ns = times;
                 var probe = PadForge.Common.AmbientMotionProbe.Instance;
+                long calls = t.Calls;
                 string head = $"UITHREAD {seconds:F1}s cpu={cycles / s_cyclesPerUs / 1000.0:F2}ms"
+                    + $" self={calls * s_selfCyclesPerCall / s_cyclesPerUs / 1000.0:F2}ms"
                     + $" times={timesDelta / 10000.0:F1}ms"
                     + $" probe=min{(probe.IsWindowMinimized ? 1 : 0)},act{(probe.IsAppActive ? 1 : 0)}"
                     + $" gates=mir{GateMirrorsOff},dash{GateDashMs},home{GateHome},pad{GatePad},dev{GateDevices}";
@@ -270,6 +303,24 @@ namespace PadForge.Services
             return best;
         }
 
+        /// <summary>The meter's own cycles for one record (a cycle read and a
+        /// tally add, as each hook and lap makes), from 2000 of them on a
+        /// scratch tally on this thread, the best of three. A started
+        /// operation makes one more cycle read than this counts.</summary>
+        private static double MeasureSelfCyclesPerCall()
+        {
+            double best = double.MaxValue;
+            var scratch = new Tally();
+            for (int round = 0; round < 3; round++)
+            {
+                ulong c0 = Cycles();
+                for (int i = 0; i < 2000; i++)
+                    scratch.Add(Tally.Kind.Op, i % 2 == 0 ? "a" : "b", Cycles());
+                best = Math.Min(best, (Cycles() - c0) / 2000.0);
+            }
+            return best;
+        }
+
         private static long ThreadTimes100ns(IntPtr thread)
             => GetThreadTimes(thread, out _, out _, out long kernel, out long user) ? kernel + user : 0;
 
@@ -282,11 +333,17 @@ namespace PadForge.Services
 
             private readonly object _sync = new();
             private Dictionary<(Kind, string), (long N, ulong Cycles)> _rows = new();
+            private long _calls;
+
+            /// <summary>The records the window thread added since the last
+            /// <see cref="TakeLine"/>: every kind but cross-thread posts.</summary>
+            internal long Calls { get { lock (_sync) return _calls; } }
 
             internal void Add(Kind kind, string name, ulong cycles)
             {
                 lock (_sync)
                 {
+                    if (kind != Kind.Cross) _calls++;
                     _rows.TryGetValue((kind, name), out var row);
                     _rows[(kind, name)] = (row.N + 1, row.Cycles + cycles);
                 }
@@ -302,6 +359,7 @@ namespace PadForge.Services
                 {
                     rows = _rows;
                     _rows = new();
+                    _calls = 0;
                 }
                 var sb = new StringBuilder(head);
                 foreach (Kind kind in new[] { Kind.Op, Kind.Msg, Kind.Tick, Kind.Cross })

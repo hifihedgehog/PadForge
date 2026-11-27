@@ -81,13 +81,49 @@ namespace PadForge.Common.Input
         private volatile bool _running;
         private Thread _monitor;
 
+        /// <summary>The walk of the HID interfaces, true when a puck that
+        /// failed to open owes another look. <see cref="Sweep"/> unless a test
+        /// gives its own.</summary>
+        private readonly Func<bool> _sweep;
+
+        /// <summary>The monitor's one wait, set by Stop, by every device
+        /// change and by a reader that ends.</summary>
+        private readonly AutoResetEvent _wake = new(false);
+
+        /// <summary>1 when a reader ended and its session is owed a reap and
+        /// a fresh open.</summary>
+        private int _walkOwed;
+
+        /// <summary>A walk opens a metadata handle on every HID interface not
+        /// yet judged. It runs at the monitor's start, after a device change,
+        /// when a reader ends and every <see cref="SweepMs"/> while a puck
+        /// owes a retry (<see cref="DeviceWalkPacer"/>). With no puck and
+        /// nothing changing the monitor sleeps with no timeout.</summary>
+        private readonly DeviceWalkPacer _pacer;
+
+        private int _walks, _passes;
+
+        /// <summary>Walks made and the monitor's passes so far, for the
+        /// tests.</summary>
+        internal int Walks => Volatile.Read(ref _walks);
+        internal int Passes => Volatile.Read(ref _passes);
+
         // Sessions keyed by interface path; verdict cache so a non-SpaceMouse
         // HID node is probed once per appearance, not every sweep
         // (SonyHeadsetMotionRuntime's _verdicts pattern).
         private readonly Dictionary<string, Session> _sessions = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _rejected = new(StringComparer.OrdinalIgnoreCase);
 
-        public SpaceMouseService(Action<string> log = null) => _log = log ?? (_ => { });
+        public SpaceMouseService(Action<string> log = null) : this(log, null, SweepMs) { }
+
+        /// <summary>Test seam: <paramref name="sweep"/> stands in for the walk
+        /// and <paramref name="sweepMs"/> for the retry interval.</summary>
+        internal SpaceMouseService(Action<string> log, Func<bool> sweep, int sweepMs)
+        {
+            _log = log ?? (_ => { });
+            _sweep = sweep ?? Sweep;
+            _pacer = new DeviceWalkPacer(sweepMs);
+        }
 
         // The path each puck was opened at, by the SDL instance of its virtual
         // joystick, which has no path of its own: a problem recording pairs the
@@ -113,6 +149,7 @@ namespace PadForge.Common.Input
         public void Stop()
         {
             _running = false;
+            _wake.Set();
             try { _monitor?.Join(3000); } catch { }
             _monitor = null;
             lock (_sessions)
@@ -127,29 +164,56 @@ namespace PadForge.Common.Input
 
         private void MonitorLoop()
         {
-            while (_running)
+            DeviceChanges.Listen(_wake);
+            try
             {
-                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.SpaceMouseWalk);
-                try { Sweep(); }
-                catch (Exception ex) { _log("sweep failed: " + ex.Message); }
-
-                // Sleep in slices so Stop() is never stranded behind a full
-                // sweep interval.
-                for (int waited = 0; _running && waited < SweepMs; waited += 100)
+                bool retry = false;
+                while (_running)
                 {
+                    if (_pacer.Walk(Environment.TickCount64, retry || Volatile.Read(ref _walkOwed) != 0))
+                    {
+                        Interlocked.Exchange(ref _walkOwed, 0);
+                        PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.SpaceMouseWalk);
+                        Interlocked.Increment(ref _walks);
+                        try { retry = _sweep(); }
+                        catch (Exception ex)
+                        {
+                            // A failed walk is made again at the next interval.
+                            retry = true;
+                            _log("sweep failed: " + ex.Message);
+                        }
+                    }
+                    int wait = _pacer.WaitMs(Environment.TickCount64, retry || Volatile.Read(ref _walkOwed) != 0);
                     PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.SpaceMouse);
-                    Thread.Sleep(100);
+                    Interlocked.Increment(ref _passes);
+                    _wake.WaitOne(wait);
                 }
+            }
+            finally
+            {
+                DeviceChanges.Unlisten(_wake);
             }
         }
 
-        private void Sweep()
+        /// <summary>A reader ended: the next pass reaps its session and opens
+        /// the puck again if it is still present.</summary>
+        internal void OnReaderEnded()
         {
+            Interlocked.Exchange(ref _walkOwed, 1);
+            _wake.Set();
+        }
+
+        /// <summary>One walk of the HID interfaces. True when a puck failed
+        /// to open for a reason that can pass, or the walk itself could not
+        /// be made, so another walk is owed.</summary>
+        private bool Sweep()
+        {
+            bool retry = false;
             var present = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             SonyHeadsetHid.HidD_GetHidGuid(out Guid hidGuid);
             IntPtr set = SonyHeadsetHid.SetupDiGetClassDevs(ref hidGuid, IntPtr.Zero, IntPtr.Zero,
                 SonyHeadsetHid.DIGCF_PRESENT | SonyHeadsetHid.DIGCF_DEVICEINTERFACE);
-            if (set == IntPtr.Zero || set == new IntPtr(-1)) return;
+            if (set == IntPtr.Zero || set == new IntPtr(-1)) return true;
             try
             {
                 var iface = new SonyHeadsetHid.SP_DEVICE_INTERFACE_DATA
@@ -186,7 +250,11 @@ namespace PadForge.Common.Input
                             if (_running) _sessions[path] = session;
                             else session.Close();
                         }
-                        else if (!retryable)
+                        else if (retryable)
+                        {
+                            retry = true;
+                        }
+                        else
                         {
                             // Only DETERMINISTIC verdicts are cached (wrong
                             // vendor, wrong usage): a SpaceMouse whose read-
@@ -220,6 +288,7 @@ namespace PadForge.Common.Input
                     }
                 _rejected.RemoveWhere(p => !present.Contains(p));
             }
+            return retry;
         }
 
         private static string GetInterfacePath(IntPtr set, ref SonyHeadsetHid.SP_DEVICE_INTERFACE_DATA iface)
@@ -328,7 +397,7 @@ namespace PadForge.Common.Input
                 return null;
             }
 
-            var session = new Session(path, handle, inputLen, combined, vid, pid, name, _log);
+            var session = new Session(path, handle, inputLen, combined, vid, pid, name, _log, OnReaderEnded);
             if (!session.AttachAndStart())
             {
                 session.Close();
@@ -364,6 +433,7 @@ namespace PadForge.Common.Input
             private readonly ushort _vid, _pid;
             private readonly string _name;
             private readonly Action<string> _log;
+            private readonly Action _ended;
 
             private uint _instanceId;
             private IntPtr _joystick;
@@ -374,8 +444,9 @@ namespace PadForge.Common.Input
             private bool _closed;
 
             public Session(string path, SafeFileHandle handle, ushort inputReportLength,
-                bool combined, ushort vid, ushort pid, string name, Action<string> log)
+                bool combined, ushort vid, ushort pid, string name, Action<string> log, Action ended)
             {
+                _ended = ended;
                 _path = path;
                 _handle = handle;
                 _inputReportLength = inputReportLength;
@@ -387,7 +458,8 @@ namespace PadForge.Common.Input
             }
 
             /// <summary>Reader still pumping. False once the device is gone or
-            /// errored, telling the sweep to reap this session.</summary>
+            /// errored, telling the sweep to reap this session. The reader's
+            /// end wakes the monitor for that sweep.</summary>
             public bool IsAlive => _alive;
 
             public bool AttachAndStart()
@@ -502,6 +574,7 @@ namespace PadForge.Common.Input
                     Marshal.FreeHGlobal(overlappedPtr);
                     reportPin.Free();
                     _alive = false;
+                    try { _ended?.Invoke(); } catch { }
                 }
             }
 

@@ -28,7 +28,13 @@ namespace PadForge.Common.Input
         private long _walkedAt;
         private long _settleUntil = long.MinValue;
 
-        /// <param name="rescanMs">The longest time between two walks.</param>
+        /// <summary>The rescan of a gate that walks only after a change
+        /// Windows reported, for a thread whose waits end at every change
+        /// (<see cref="DeviceChanges.Listen"/>).</summary>
+        internal const long NoRescan = long.MaxValue;
+
+        /// <param name="rescanMs">The longest time between two walks, or
+        /// <see cref="NoRescan"/>.</param>
         internal DeviceScanGate(long rescanMs) => RescanMs = rescanMs;
 
         /// <summary>The longest time between two walks.</summary>
@@ -47,6 +53,28 @@ namespace PadForge.Common.Input
             _changes = changes;
             _walkedAt = nowMs;
             return true;
+        }
+
+        /// <summary>Whether every ask walks now: before the first walk, after
+        /// a change not yet asked about, and inside the settle window.</summary>
+        internal bool Settling(long nowMs) => Settling(nowMs, DeviceChanges.Count);
+
+        internal bool Settling(long nowMs, int changes) => !_walked || changes != _changes || nowMs < _settleUntil;
+
+        /// <summary>How long a thread whose waits end at every change waits
+        /// before it asks again, given its own interval.</summary>
+        internal int WaitMs(long nowMs, int intervalMs) => WaitMs(nowMs, DeviceChanges.Count, intervalMs);
+
+        /// <summary>The interval before the first walk, after a change not
+        /// yet asked about and inside the settle window, as the thread's timer
+        /// asked. Past the window, the time left to the rescan, and with
+        /// <see cref="NoRescan"/> no timeout, since only a change makes a walk
+        /// due.</summary>
+        internal int WaitMs(long nowMs, int changes, int intervalMs)
+        {
+            if (Settling(nowMs, changes)) return intervalMs;
+            if (RescanMs == NoRescan) return System.Threading.Timeout.Infinite;
+            return (int)System.Math.Clamp(_walkedAt + RescanMs - nowMs, 1, int.MaxValue);
         }
     }
 }

@@ -1961,6 +1961,29 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "set 06 00" }, board.Take());
         }
 
+        /// <summary>A unit nothing claims has no work on the tick, so the
+        /// worker sleeps to the next read of Windows' switches, where it woke
+        /// every tick, and a link table wakes it.</summary>
+        [Fact]
+        public void AUnitNothingClaims_LetsTheWorkerSleepToTheNextSwitchRead()
+        {
+            var board = Board();
+            var backend = Backend();
+            backend.Start();
+            Walk(backend, board);
+            Passes(backend);
+            Assert.True(SpinWait.SpinUntil(() => Unit(backend, board) != null, 30000), "the unit was listed");
+            Passes(backend);
+            Assert.Equal(LampArrayBackend.LitReadMs, backend.WaitMs);
+            Advance(LampArrayBackend.LitReadMs / 2);
+            Passes(backend);
+            Assert.Equal(LampArrayBackend.LitReadMs / 2, backend.WaitMs);
+            int passes = backend.PassCount;
+            PeripheralOutputs.PublishLinks(new LinkTable(System.Array.Empty<DeviceLinks>()));
+            PeripheralOutputs.PublishLinks(new LinkTable(new[] { new DeviceLinks { Device = System.Guid.NewGuid(), Lighting = new[] { new OutputPath(OutputFamily.LampArrayUnit, BoardPath) } } }));
+            Assert.True(SpinWait.SpinUntil(() => backend.PassCount > passes, 30000), "a link table woke the worker");
+        }
+
         /// <summary>Windows' switches are read once a second while a unit
         /// is present, and not at all while none is.</summary>
         [Fact]

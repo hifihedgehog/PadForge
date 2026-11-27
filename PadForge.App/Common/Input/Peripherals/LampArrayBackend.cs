@@ -652,9 +652,11 @@ namespace PadForge.Common.Input.Peripherals
         internal const int MaxRetryMs = 15000;
 
         /// <summary>The worker's wait with nothing due sooner while a
-        /// collection is listed. With none listed it waits for a walk. A
-        /// color change wakes it at once
-        /// (<see cref="PeripheralOutputs.LightingChanged"/>).</summary>
+        /// collection is held, read, owed a hand-back or described. With
+        /// none of that it waits for the next read of Windows' switches, and
+        /// with none listed for a walk. A color change and a link table wake
+        /// it at once (<see cref="PeripheralOutputs.LightingChanged"/>,
+        /// <see cref="PeripheralOutputs.LinksChanged"/>).</summary>
         internal const int IdleTickMs = 100;
 
         /// <summary>How long a new worker waits for the one a timed-out
@@ -806,6 +808,18 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>What one pass changed, gathered so the snapshot, the
         /// crash record and the ask for a walk each go out once.</summary>
+        /// <summary>Whether a collection has work on the worker's tick: a
+        /// channel open, a phase past idle, a hand-back owed or a
+        /// description under way.</summary>
+        private static bool AnyBusy(Dictionary<string, Lamp> lamps)
+        {
+            foreach (var lamp in lamps.Values)
+                if (lamp.Phase != Phase.Idle || lamp.Owed || lamp.Io != null || lamp.ProbeIo != null
+                    || (lamp.Unit == null && !lamp.Rejected && !lamp.Asleep))
+                    return true;
+            return false;
+        }
+
         private struct Pass
         {
             public long Now;
@@ -934,6 +948,10 @@ namespace PadForge.Common.Input.Peripherals
             _run = run;
             _thread = new Thread(() => Worker(run, walks)) { IsBackground = true, Name = "PeripheralLampArray" };
             PeripheralOutputs.LightingChanged += Wake;
+            // A link table that gives a unit a path, or takes one for OpenRGB,
+            // wakes the worker, which sleeps past the tick while no unit is
+            // held.
+            PeripheralOutputs.LinksChanged += Wake;
             LearnedKeyMaps.Changed += OnLearned;
             _thread.Start();
         }
@@ -941,6 +959,7 @@ namespace PadForge.Common.Input.Peripherals
         public void Stop()
         {
             PeripheralOutputs.LightingChanged -= Wake;
+            PeripheralOutputs.LinksChanged -= Wake;
             LearnedKeyMaps.Changed -= OnLearned;
             var thread = _thread;
             if (thread == null) return;
@@ -1035,7 +1054,7 @@ namespace PadForge.Common.Input.Peripherals
                 while (!run.Stop)
                 {
                     var pass = new Pass { Now = _ticks() };
-                    pass.Due = pass.Now + _idleTickMs;
+                    pass.Due = long.MaxValue;
 
                     int walk = Volatile.Read(ref _walks);
                     var present = Volatile.Read(ref _present);
@@ -1101,9 +1120,16 @@ namespace PadForge.Common.Input.Peripherals
                     }
 
                     Interlocked.Increment(ref _passes);
-                    // With no collection listed, only a walk can list one, and
-                    // it wakes the worker.
-                    int wait = lamps.Count == 0 ? Timeout.Infinite : (int)Math.Clamp(pass.Due - pass.Now, 1, _idleTickMs);
+                    // The tick bounds the wait while a unit is held, read, owed
+                    // a hand-back or still being described. With none of that,
+                    // only a claim, a link table, learned names or a walk can
+                    // give a unit work, and each wakes the worker, so the wait
+                    // runs to the next read of Windows' switches. With no
+                    // collection listed, only a walk can list one, and it wakes
+                    // the worker. It woke every tick with a unit listed.
+                    if (AnyBusy(lamps)) pass.DueAt(pass.Now + _idleTickMs);
+                    int wait = lamps.Count == 0 || pass.Due == long.MaxValue ? Timeout.Infinite
+                        : (int)Math.Clamp(pass.Due - pass.Now, 1, int.MaxValue);
                     Volatile.Write(ref _waitMs, wait);
                     // Stop sets this run's own wake, so a worker a Stop gave
                     // up on, still inside a report, ends here.

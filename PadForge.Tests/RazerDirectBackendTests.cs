@@ -331,6 +331,10 @@ namespace PadForge.Tests
                 for (int i = 0; i < count; i++)
                 {
                     int before = backend.PassCount;
+                    // A worker with nothing listed and nothing due sleeps
+                    // until something wakes it, and the clock the test moves
+                    // wakes nothing.
+                    backend.Wake();
                     Assert.True(SpinWait.SpinUntil(() => backend.PassCount > before, 30000), "the worker made a pass");
                 }
             }
@@ -3412,6 +3416,26 @@ namespace PadForge.Tests
             bench.Passes();
             Assert.Equal(Lines(P.ExtendedStatic(0x3F, 0x04, Red), P.ExtendedStatic(0x3F, 0x01, Red)), mouse.Sent(mark));
             Assert.True(mouse.Open);
+            bench.Verify();
+        }
+
+        /// <summary>With no Razer device listed and nothing due the worker
+        /// sleeps until a walk lists one, where it woke every tick, and the
+        /// walk that lists a device wakes it.</summary>
+        [Fact]
+        public void WithNoUnit_TheWorkerSleepsUntilAWalkListsOne()
+        {
+            using var bench = new Bench();
+            bench.StartAndWalk();
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs == Timeout.Infinite, 30000), "the worker slept");
+            int passes = bench.Backend.PassCount;
+            Thread.Sleep(50);
+            Assert.Equal(passes, bench.Backend.PassCount);
+
+            var mouse = bench.Add(DeathAdderV2);
+            bench.Walk();
+            Assert.True(SpinWait.SpinUntil(() => bench.Unit(mouse) != null, 30000), "the walk listed the mouse");
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs != Timeout.Infinite, 30000), "the worker ticks while a unit is listed");
             bench.Verify();
         }
 

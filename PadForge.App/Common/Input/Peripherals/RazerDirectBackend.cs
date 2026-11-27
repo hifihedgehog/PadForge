@@ -563,7 +563,8 @@ namespace PadForge.Common.Input.Peripherals
             Wake();
         }
 
-        private void Wake()
+        /// <summary>Brings the worker's next pass forward. Any thread.</summary>
+        internal void Wake()
         {
             _run?.Wake.Set();
         }
@@ -586,7 +587,10 @@ namespace PadForge.Common.Input.Peripherals
                 {
                     Interlocked.Increment(ref _passes);
                     Pass(work);
-                    int wait = (int)Math.Clamp(work.Next - work.Now, 1, _idleTickMs);
+                    // With no unit listed and nothing due, only a walk can list
+                    // one, and the walk wakes the worker. It woke every tick.
+                    int wait = work.Units.Count == 0 && work.Next == long.MaxValue ? Timeout.Infinite
+                        : (int)Math.Clamp(work.Next - work.Now, 1, _idleTickMs);
                     Volatile.Write(ref _waitMs, wait);
                     // Stop sets this run's own wake, so a worker a Stop gave
                     // up on, still inside a device call, ends here.

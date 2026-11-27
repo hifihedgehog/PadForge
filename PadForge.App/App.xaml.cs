@@ -255,6 +255,8 @@ namespace PadForge
             // Every window and dialog from here on passes through the
             // catalog's registry of what is open (#600).
             PadForge.Services.Catalog.DialogRegistry.Watch();
+            // The window thread's bench meter, armed only by PADFORGE_DIAG.
+            PadForge.Services.UiThreadMeter.Install(Dispatcher);
             // Make the process's first known-folder lookup here, on the UI
             // thread, before any other thread starts or any window renders.
             // The first lookup resolves windows.storage's delay-loaded

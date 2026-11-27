@@ -3171,6 +3171,9 @@ namespace PadForge.Services
             if (_inputManager == null || !_inputManager.IsRunning)
                 return;
 
+            // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
+            ulong lap = UiThreadMeter.Mark();
+
             // ── Feed touchpad overlay state into the virtual device ──
             // Multi-finger path: pull the full TouchpadInputState snapshot
             // from the overlay (slots 0..OverlayMaxFingers-1, each keyed by
@@ -3212,6 +3215,8 @@ namespace PadForge.Services
                 try { _webMenus.Tick(_inputManager, _mainVm.Settings.ProfileItems); }
                 catch { /* a failed pass is rebuilt on the next tick */ }
             }
+
+            UiThreadMeter.Lap(ref lap, "overlays");
 
             // ── Handle macro-requested profile switch ──
             string pendingSwitch = _inputManager.PendingProfileSwitchId;
@@ -3280,6 +3285,8 @@ namespace PadForge.Services
                         ShowVCsToggleOverlay(anyEnabled);
                 }
             }
+
+            UiThreadMeter.Lap(ref lap, "macroflags");
 
             // ── Update Pad ViewModels ──
             // Display-mirror lane: every write below feeds bindings and the
@@ -3422,10 +3429,14 @@ namespace PadForge.Services
                 finally { padVm.SuppressSettingsDirty = suppress; }
             }
 
+            UiThreadMeter.Lap(ref lap, "padmirrors");
+
             UpdateHomeHeld();
 
             // ── gravity low-pass for Player/World Space gyro ──
             UpdateGravityEstimates();
+
+            UiThreadMeter.Lap(ref lap, "home+gravity");
 
             // ── Update Dashboard ──
             // Display-only lane (dashboard VM, slot summaries, nav counts)
@@ -3462,11 +3473,23 @@ namespace PadForge.Services
                 UpdateDashboard();
             }
 
+            if (UiThreadMeter.On)
+            {
+                UiThreadMeter.GateMirrorsOff = skipPadVmMirrors ? 1 : 0;
+                UiThreadMeter.GateDashMs = (int)dashGateMs;
+                UiThreadMeter.GateHome = IsHomePageVisible ? 1 : 0;
+                UiThreadMeter.GatePad = IsPadPageVisible ? 1 : 0;
+                UiThreadMeter.GateDevices = IsDevicesPageVisible ? 1 : 0;
+            }
+            UiThreadMeter.Lap(ref lap, "dashboard");
+
             // ── Device notes (#600): a mapped device that disconnects or
             //    connects, each behind its own switch. Ahead of the layer
             //    flyout, which stands in the same place and gives a note
             //    its two seconds.
             UpdateDeviceNotes(_mainVm.Dashboard.EnableDeviceDisconnectedNote, _mainVm.Dashboard.EnableDeviceConnectedNote);
+
+            UiThreadMeter.Lap(ref lap, "devicenotes");
 
             // ── Drive the v3 shift-layer flyout. Polls the engine's
             //    engagement state for the currently-selected pad and
@@ -3475,16 +3498,22 @@ namespace PadForge.Services
             //    layer.
             UpdateShiftLayerFlyout();
 
+            UiThreadMeter.Lap(ref lap, "layerflyout");
+
             // ── Drive the radial / touch menu overlay (#9 B-17): pull
             //    the poll thread's engaged-menu snapshot and render /
             //    highlight / hide accordingly. Optional (default on);
             //    menus keep committing blind when disabled.
             UpdateMenuOverlayWindow();
 
+            UiThreadMeter.Lap(ref lap, "menuoverlay");
+
             // ── Drive the On-Screen Keyboard (#566): timing and the
             //    foreground layout to the poll thread, its snapshot to the
             //    window, and the keyboard's own changes to its menu.
             UpdateOnScreenKeyboard();
+
+            UiThreadMeter.Lap(ref lap, "osk");
 
             // ── Update Devices page (only if visible) ──
             // Nav-tag visibility does not flip on minimize; gate on the
@@ -3504,6 +3533,8 @@ namespace PadForge.Services
                 UpdateMappingLiveValues();
             }
 
+            UiThreadMeter.Lap(ref lap, "pages");
+
             // ── Battery indicators (#167): slow lane, the wrapper's own cache
             //    only refreshes every 5 s, so ticking faster reads the same
             //    numbers. Updates the Devices rows and the pad device roster. ──
@@ -3513,6 +3544,8 @@ namespace PadForge.Services
                 _lastBatteryUiRefreshTick = nowTick;
                 UpdateBatteryIndicators();
             }
+
+            UiThreadMeter.Lap(ref lap, "battery");
 
             // ── Guide Button LED (#209): slow lane. Battery mode tracks the
             //    charge level, and Fixed mode heals from missed writes (a pad
@@ -3525,6 +3558,8 @@ namespace PadForge.Services
                 ApplyGuideLeds();
             }
 
+            UiThreadMeter.Lap(ref lap, "guideled");
+
             // ── Macro trigger recording (accumulate buttons) ──
             UpdateMacroTriggerRecording();
 
@@ -3534,11 +3569,17 @@ namespace PadForge.Services
             // ── Macro-action device-axis source recording (single axis) ──
             UpdateMacroActionAxisRecording();
 
+            UiThreadMeter.Lap(ref lap, "recording");
+
             // ── Push ViewModel settings to PadSetting objects (runtime sync) ──
             SyncViewModelToPadSettings();
 
+            UiThreadMeter.Lap(ref lap, "syncvm");
+
             // ── Sync macro snapshots to engine ──
             SyncMacroSnapshots();
+
+            UiThreadMeter.Lap(ref lap, "syncmacros");
 
             // ── Update audio rumble level meters + sync detector on/off ──
             if (_audioBassDetector != null)
@@ -3555,15 +3596,23 @@ namespace PadForge.Services
                 }
             }
 
+            UiThreadMeter.Lap(ref lap, "audio");
+
             // ── Auto-idle engine when no slots are created ──
             UpdateIdleState();
+
+            UiThreadMeter.Lap(ref lap, "idle");
 
             // ── Auto-profile switching (check foreground window) ──
             _foregroundMonitor?.CheckForegroundWindow();
 
+            UiThreadMeter.Lap(ref lap, "autoswitch");
+
             // ── Problem recorder (#600): what its macros asked for, and the
             //    program in front ──
             TickProblemRecorder();
+
+            UiThreadMeter.Lap(ref lap, "problemrec");
 
             // ── Profiles-page foreground readout (#175 item 8): 1 s slow
             //    lane riding this timer like the battery lane above. Only
@@ -3585,6 +3634,7 @@ namespace PadForge.Services
                     _mainVm.Settings.ForegroundProfileName = FindProfileById(matchedId)?.Name ?? string.Empty;
                 }
             }
+            UiThreadMeter.Lap(ref lap, "fgreadout");
         }
 
         // ─────────────────────────────────────────────

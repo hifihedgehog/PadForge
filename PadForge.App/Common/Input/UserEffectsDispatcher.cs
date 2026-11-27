@@ -2453,9 +2453,40 @@ namespace PadForge.Common.Input
 
         private int _animTickBusy;
 
+        private int _benchTicks;
+
+        /// <summary>In a bench run, which demand keeps the writer's timer
+        /// running, every 300 ticks (about 10 s): each config that needs it
+        /// and each other clause of <see cref="HasTimerDemand"/>.</summary>
+        private void NoteBenchDemand()
+        {
+            if (++_benchTicks % 300 != 1) return;
+            try
+            {
+                var line = new System.Text.StringBuilder($"WAKES effects slot={_padIndex}");
+                var configs = SlotPerDeviceConfigsProvider?.Invoke(_padIndex);
+                if (configs != null && configs.Count > 0)
+                {
+                    foreach (var pair in configs)
+                        if (ConfigNeedsTimer(pair.Value))
+                            line.Append($" config={pair.Key} mode={pair.Value.LightbarMode} reactive={pair.Value.InputReactiveMode} driven={LightingDriven(pair.Key, pair.Value, _peripheralKinds)}");
+                }
+                else if (ConfigNeedsTimer(_config)) line.Append($" slotConfig mode={_config.LightbarMode}");
+                line.Append($" failed={!_failedDeliveries.IsEmpty} usbRetry={!_usbRouteRetryAt.IsEmpty} rumble={_slotNeedsRumbleTimer}")
+                    .Append($" flydigi={_flydigiHoldsExternal} speaker={AudioPassthroughService.SlotWantsSpeakerPath(_padIndex)}")
+                    .Append($" ds4mic={AudioPassthroughService.SlotHasArmedDs4Mic(_padIndex)}")
+                    .Append($" mod={ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)}")
+                    .Append($" macroTrigger={MacroTriggerEffectsProvider?.Invoke(_padIndex)?.AnyTimed == true}")
+                    .Append($" macroKeys={MacroKeyColorsProvider?.Invoke(_padIndex)?.AnyTimed == true}");
+                Engine.SdlDiagLog.WriteLine(line.ToString());
+            }
+            catch { }
+        }
+
         private void OnAnimTick(object state)
         {
             PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffects);
+            if (PadForge.Engine.LoopWakes.On) NoteBenchDemand();
             // System.Threading.Timer callbacks overlap when a tick runs past the
             // period. Serialize them: a tick still in progress skips the next
             // (drops one lightbar frame, benign) so _rng / _lastButtons / pulse

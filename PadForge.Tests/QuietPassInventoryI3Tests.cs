@@ -16,9 +16,11 @@ namespace PadForge.Tests
     /// A pass whose device states and settings equal the last pass's may
     /// reuse the last result of the mapping and the macro pass only while
     /// nothing else changes what that pass sends or keeps. These tests hold
-    /// the list of what can, for the macro pass, the On-Screen Keyboard, the
-    /// keyboard screens, automation, the problem recorder and the poll
-    /// loop's load, pin and throttling files: every member of the enums
+    /// the list of what can, for the macro pass, the On-Screen Keyboard and
+    /// its engine, the keyboard screens, automation, the problem recorder,
+    /// the poll loop's load, pin and throttling files, the touchpad and mouse
+    /// gesture recognizers, the script values, the game telemetry values and
+    /// the low-level hooks' sets: every member of the enums
     /// those files classify by carries a class, and every clock read, random
     /// draw and system query in their source is listed by member. A new
     /// enum member, or a new read in any member, fails here until it is
@@ -111,6 +113,14 @@ namespace PadForge.Tests
             (Nested("PollStep"), "Sdl:free Sweep:free Read:free Engage:free Map:free Macros:free Motion:free Virtual:free Output:free"),
             (typeof(InputManager.PollPinMode), "Free:free Pinned:free Flip:timed"),
             (typeof(InputManager.PollQosMode), "High:free Default:free Flip:timed"),
+            // The touchpad recognizer's states: Accumulating holds the long
+            // press and two-finger entry clocks, Cooldown clears the fired
+            // set when its time is up.
+            (typeof(PadForge.Engine.Touchpad.GestureState), "Idle:free Accumulating:timed Recognizing:free Cooldown:timed"),
+            (typeof(PadForge.Common.Input.Telemetry.TelemetryChannel),
+                "None:free SpeedKmh:external SpeedMph:external Rpm:external MaxRpm:external RpmPercent:external "
+                + "Gear:external ThrottlePercent:external BrakePercent:external ClutchPercent:external "
+                + "HandbrakePercent:external SteeringPercent:external Driving:external Variable:external"),
         };
 
         [Fact]
@@ -141,11 +151,32 @@ namespace PadForge.Tests
 
         // ── The source scan ────────────────────────────────────────
 
-        private static readonly string[] Files =
+        // The InputManager parts are named without their prefix, the rest by
+        // their path in the repository.
+        private static readonly (string Key, string Path)[] Files =
         {
-            "Step4b.EvaluateMacros.cs", "OnScreenKeyboard.cs", "OnScreenKeyboard.Output.cs", "OnScreenKeyboard.TextFocus.cs",
-            "KeyboardScreens.cs", "Automation.cs", "Recording.cs", "PollLoad.cs", "PollPin.cs", "PollQos.cs",
+            Part("Step4b.EvaluateMacros.cs"), Part("OnScreenKeyboard.cs"), Part("OnScreenKeyboard.Output.cs"),
+            Part("OnScreenKeyboard.TextFocus.cs"), Part("KeyboardScreens.cs"), Part("Automation.cs"),
+            Part("Recording.cs"), Part("PollLoad.cs"), Part("PollPin.cs"), Part("PollQos.cs"),
+            // The gesture paths Step 2 ticks and the mapping and macro passes
+            // read, the On-Screen Keyboard's engine, the values programs and
+            // games hand the Custom Expression triggers, and the hooks' sets.
+            Own("PadForge.Engine/Touchpad/GestureRecognizer.cs"),
+            Own("PadForge.Engine/Touchpad/TouchpadGestureContext.cs"),
+            Own("PadForge.Engine/Touchpad/ShapeRecognizer.cs"),
+            Own("PadForge.Engine/Touchpad/AngularMarginRecognizer.cs"),
+            Own("PadForge.Engine/Touchpad/SwipeHapticsEvaluator.cs"),
+            Own("PadForge.Engine/Touchpad/TouchpadGestureAutoArm.cs"),
+            Own("PadForge.Engine/Mouse/MouseGestureRecognizer.cs"),
+            Own("PadForge.Engine/Mouse/MouseGestureContext.cs"),
+            Own("PadForge.App/Common/Input/OnScreenKeyboard/OskEngine.cs"),
+            Own("PadForge.App/Common/Input/ScriptValues.cs"),
+            Own("PadForge.App/Common/Input/Telemetry/GameTelemetryRuntime.cs"),
+            Own("PadForge.Engine/Common/InputHookManager.cs"),
         };
+
+        private static (string, string) Part(string name) => (name, "PadForge.App/Common/Input/InputManager." + name);
+        private static (string, string) Own(string path) => (path, path);
 
         /// <summary>The reads the scan finds: clock reads, random draws, and
         /// queries of Windows, SDL, the runtime and the audio stack.</summary>
@@ -155,7 +186,7 @@ namespace PadForge.Tests
             + @"|SinglePressUtcNow|ClockForTest|\bNow\(\)|\.Ticks\(\)|\bRandom\b|Rng\.Next"
             + @"|GetAsyncKeyState|GetKeyState|GetKeyboardState|GetKeyboardLayout|GetCursorPos|GetForegroundWindow"
             + @"|GetGUIThreadInfo|GetFocus\(|WindowFromPoint|GetWindowThreadProcessId|ForegroundLayout\(|VirtualKeyOf\("
-            + @"|MapVirtualKey\(|HoldsKeys\(|HoldsButtons\(|QueryThreadCycleTime\(|GetProcessInformation\("
+            + @"|MapVirtualKey\w*\(|HoldsKeys\(|HoldsButtons\(|QueryThreadCycleTime\(|GetProcessInformation\("
             + @"|GetSystemCpuSetInformation\(|GetProcessAffinityMask\(|GetEnvironmentVariable\(|Registry\."
             + @"|ProcessImage\.NameOf\(|GetDefaultAudioEndpoint\(|SDL_GetError\(|SDL_JoystickConnected\("
             + @"|FaceButtonLabel\(|GC\.\w+\(",
@@ -219,6 +250,10 @@ namespace PadForge.Tests
         /// holds and what makes it safe or what a skipped pass owes it.</summary>
         internal static readonly Listed[] Table =
         {
+            new("PadForge.Engine/Common/InputHookManager.cs", "MapVirtualKeyW", "MapVirtualKeyW(", "private static extern uint MapVirtualKeyW(uint uCode, uint uMapType);", 1, "keyboard layout at a chord replay, hook side"),
+            new("PadForge.Engine/Common/InputHookManager.cs", "ReplayKey", "MapVirtualKeyW(", "(ushort)MapVirtualKeyW((uint)code, MAPVK_VK_TO_VSC);", 1, "keyboard layout at a chord replay, hook side"),
+            new("PadForge.Engine/Common/InputHookManager.cs", "ChordSwallows", "Environment.TickCount64", "engine.OnEvent(code, isDown, Environment.TickCount64, ident);", 1, "chord clock on the hook thread"),
+            new("PadForge.Engine/Common/InputHookManager.cs", "Dispose", "GC.SuppressFinalize(", "GC.SuppressFinalize(this);", 1, "not a read"),
             new("Step4b.EvaluateMacros.cs", "GetDefaultAudioEndpoint", "GetDefaultAudioEndpoint(", "int GetDefaultAudioEndpoint(int dataFlow, int", 1, "UI thread audio session list"),
             new("Step4b.EvaluateMacros.cs", "GetActiveAudioProcessNames", "GetDefaultAudioEndpoint(", "enumerator.GetDefaultAudioEndpoint(0, 1, out var device);", 1, "UI thread audio session list"),
             new("Step4b.EvaluateMacros.cs", "GetActiveAudioProcessNames", "ProcessImage.NameOf(", "string name = PadForge.Common.Input.ProcessImage.NameOf(pid);", 1, "UI thread audio session list"),
@@ -357,13 +392,13 @@ namespace PadForge.Tests
 
         private static List<Occurrence> ScanFiles()
         {
-            string dir = Path.Combine(RepoRoot(), "PadForge.App", "Common", "Input");
+            string root = RepoRoot();
             var found = new List<Occurrence>();
-            foreach (var f in Files)
+            foreach (var (key, relative) in Files)
             {
-                string path = Path.Combine(dir, "InputManager." + f);
+                string path = Path.Combine(root, relative.Replace('/', Path.DirectorySeparatorChar));
                 Assert.True(File.Exists(path), path);
-                found.AddRange(Scan(f, File.ReadAllLines(path)));
+                found.AddRange(Scan(key, File.ReadAllLines(path)));
             }
             return found;
         }

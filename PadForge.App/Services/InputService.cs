@@ -2562,6 +2562,7 @@ namespace PadForge.Services
             };
             _uiTimer.Tick += UiTimer_Tick;
             _uiTimer.Start();
+            PadForge.Common.AmbientMotionProbe.Instance.RenderabilityChanged += OnWindowRenderabilityChanged;
 
             // Update main VM state.
             _mainVm.IsEngineRunning = true;
@@ -2626,6 +2627,7 @@ namespace PadForge.Services
                     _uiTimer.Tick -= UiTimer_Tick;
                     _uiTimer = null;
                 }
+                PadForge.Common.AmbientMotionProbe.Instance.RenderabilityChanged -= OnWindowRenderabilityChanged;
 
                 // The pipeline heat chips (#175 item 10) ride the timer
                 // just torn down, so nothing would ever clear the last
@@ -3166,137 +3168,16 @@ namespace PadForge.Services
             padVm.AccelLiveZ = 0;
         }
 
-        private void UiTimer_Tick(object sender, EventArgs e)
+        /// <summary>The controllers' display mirrors, one pass over every
+        /// slot: the Pad page's bindings and the per-frame preview views. The
+        /// UI timer runs it while the mirrors run
+        /// (<see cref="DisplayMirrorsSuspended"/>), and the window's return
+        /// runs it once (<see cref="OnWindowRenderabilityChanged"/>).
+        /// Shadow-array change detection inside the UpdateFrom* mirrors gives
+        /// a full refresh on the first pass after a stop.</summary>
+        private void UpdatePadMirrors()
         {
-            if (_inputManager == null || !_inputManager.IsRunning)
-                return;
-
-            // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
-            ulong lap = UiThreadMeter.Mark();
-
-            // ── Feed touchpad overlay state into the virtual device ──
-            // Multi-finger path: pull the full TouchpadInputState snapshot
-            // from the overlay (slots 0..OverlayMaxFingers-1, each keyed by
-            // WPF TouchDevice.Id, with a contact id the overlay assigns when
-            // each finger lands) and forward to the engine device via
-            // UpdateStateMulti.
-            if (_touchpadOverlay?.IsVisible == true && _touchpadOverlayDevice != null)
-            {
-                var snap = _touchpadOverlay.GetMultiFingerState(out bool click);
-                _touchpadOverlayDevice.UpdateStateMulti(snap, click);
-            }
-
-            // ── Handle macro-requested touchpad overlay toggle ──
-            if (_inputManager.ToggleTouchpadOverlayRequested)
-            {
-                _inputManager.ToggleTouchpadOverlayRequested = false;
-                ToggleTouchpadOverlay();
-            }
-
-            // ── Handle macro-requested Screen Overlay toggles ──
-            if (Volatile.Read(ref _inputManager.ToggleScreenOverlayMask) != 0)
-                ToggleScreenOverlays(Interlocked.Exchange(ref _inputManager.ToggleScreenOverlayMask, 0));
-
-            // ── Crosshairs and the magnifier (#585): their macros, the
-            //    magnifier's hold, and staying above a game ──
-            TickCrosshairs();
-
-            // ── Bliss-Box Dreamcast screens (#469): ungated, like the
-            //    macro requests above ──
-            TickBlissBox();
-
-            // ── Keyboard screens (#519): ungated too ──
-            TickKeyboardScreens();
-
-            // ── Web Menus phones (#471): ungated too, since the phone is the
-            //    point while a game holds the focus ──
-            if (_webServer != null)
-            {
-                try { _webMenus.Tick(_inputManager, _mainVm.Settings.ProfileItems); }
-                catch { /* a failed pass is rebuilt on the next tick */ }
-            }
-
-            UiThreadMeter.Lap(ref lap, "overlays");
-
-            // ── Handle macro-requested profile switch ──
-            string pendingSwitch = _inputManager.PendingProfileSwitchId;
-            if (pendingSwitch != "\0")
-            {
-                bool isManual = _inputManager.PendingProfileSwitchIsManual;
-                _inputManager.PendingProfileSwitchId = "\0";
-                _inputManager.PendingProfileSwitchIsManual = false;
-
-                // One funnel for every manual switch (the shortcut here, the
-                // status-bar switcher, and the Profiles page Load and Revert
-                // buttons). It records the override AND releases an external
-                // hold, which this site used to skip: a controller shortcut
-                // switched the profile while the script's pin stayed set, so
-                // the foreground monitor remained suppressed and the tooltip's
-                // promise that switching profiles yourself releases the hold
-                // was false on two of its three paths.
-                if (isManual)
-                    NoteManualProfileSwitch();
-
-                OnProfileSwitchRequired(pendingSwitch);
-                // Display only. The switch above has already happened, so
-                // suppressing this changes nothing but the announcement.
-                if (_mainVm.Dashboard.EnableProfileOverlay)
-                    ShowProfileSwitchOverlay(pendingSwitch);
-                _settingsService?.MarkDirty();
-            }
-
-            // ── Handle macro-requested window toggle ──
-            if (_inputManager.PendingToggleWindow)
-            {
-                _inputManager.PendingToggleWindow = false;
-                ToggleMainWindow?.Invoke();
-            }
-
-            // ── Handle macro-requested bulk VC disable/enable toggle (#91) ──
-            // Action wired by MainWindow — fans out to DeviceService.SetSlotEnabled
-            // across every created slot and redraws both cards' flames.
-            // Overlay confirmation slides in afterward with the resulting state.
-            if (_inputManager.PendingToggleVCsDisabled)
-            {
-                _inputManager.PendingToggleVCsDisabled = false;
-
-                // Skip silently when no slots are created — combo pressed with
-                // an empty config produces no observable state, so no toast.
-                bool anyCreated = false;
-                for (int i = 0; i < InputManager.MaxPads; i++)
-                {
-                    if (SettingsManager.SlotCreated[i]) { anyCreated = true; break; }
-                }
-                if (anyCreated)
-                {
-                    ToggleVCsDisabled?.Invoke();
-
-                    // Resulting state: any created slot still enabled after the
-                    // bulk flip ⇒ we just enabled them; otherwise we disabled them.
-                    bool anyEnabled = false;
-                    for (int i = 0; i < InputManager.MaxPads; i++)
-                    {
-                        if (SettingsManager.SlotCreated[i] && SettingsManager.SlotEnabled[i])
-                        { anyEnabled = true; break; }
-                    }
-                    // Display only, behind its own row under Overlays
-                    // (#600 item 42). The controllers turned either way.
-                    if (_mainVm.Dashboard.EnableControllersNote)
-                        ShowVCsToggleOverlay(anyEnabled);
-                }
-            }
-
-            UiThreadMeter.Lap(ref lap, "macroflags");
-
-            // ── Update Pad ViewModels ──
-            // Display-mirror lane: every write below feeds bindings and the
-            // per-frame preview views. It stops while the window is
-            // minimized, and behind a game while the focus-loss setting is
-            // off (the gameplay overlays ride their own lanes further down).
-            // Shadow-array change detection inside the UpdateFrom* mirrors
-            // gives a full refresh on the first tick after either ends.
-            bool skipPadVmMirrors = DisplayMirrorsSuspended();
-            for (int i = 0; !skipPadVmMirrors && i < InputManager.MaxPads && i < _mainVm.Pads.Count; i++)
+            for (int i = 0; i < InputManager.MaxPads && i < _mainVm.Pads.Count; i++)
             {
                 var padVm = _mainVm.Pads[i];
                 // Telemetry-mirror scope: every write below is live display
@@ -3428,6 +3309,180 @@ namespace PadForge.Services
                 }
                 finally { padVm.SuppressSettingsDirty = suppress; }
             }
+        }
+
+        /// <summary>The Devices page's live rows and picture, and a Pad
+        /// page's mapping rows, each while its page is the one shown, the
+        /// window can render and no game in front stops the UI lanes. Page
+        /// visibility does not flip on minimize, so the probe gates it.</summary>
+        private void UpdatePageLanes()
+        {
+            if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized || BackgroundUiSuspended())
+                return;
+            if (IsDevicesPageVisible)
+            {
+                UpdateDevicesRawState();
+                UpdateDeviceRowLights();
+                UpdateSelectedDevicePicture();
+            }
+            if (IsPadPageVisible)
+                UpdateMappingLiveValues();
+        }
+
+        /// <summary>The window can render again (shown from the tray,
+        /// restored, or its first show after a start to the tray): the display
+        /// lanes the UI timer stops while it cannot render run once at once,
+        /// on the same gates as a tick, so the first frame drawn reads the
+        /// engine as it stands. The event comes inside Show and the state
+        /// change, before WPF draws, and a first show comes from OnLoaded,
+        /// which WPF raises before it renders and lays out again after.</summary>
+        private void OnWindowRenderabilityChanged(object sender, EventArgs e)
+        {
+            if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized) return;
+            if (_inputManager == null || !_inputManager.IsRunning) return;
+            if (!DisplayMirrorsSuspended())
+                UpdatePadMirrors();
+            UpdateHomeHeld();
+            if (!BackgroundUiSuspended())
+            {
+                _lastGatedDashboardTick = Environment.TickCount64;
+                UpdateDashboard();
+            }
+            UpdatePageLanes();
+        }
+
+        private void UiTimer_Tick(object sender, EventArgs e)
+        {
+            if (_inputManager == null || !_inputManager.IsRunning)
+                return;
+
+            // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
+            ulong lap = UiThreadMeter.Mark();
+
+            // ── Feed touchpad overlay state into the virtual device ──
+            // Multi-finger path: pull the full TouchpadInputState snapshot
+            // from the overlay (slots 0..OverlayMaxFingers-1, each keyed by
+            // WPF TouchDevice.Id, with a contact id the overlay assigns when
+            // each finger lands) and forward to the engine device via
+            // UpdateStateMulti.
+            if (_touchpadOverlay?.IsVisible == true && _touchpadOverlayDevice != null)
+            {
+                var snap = _touchpadOverlay.GetMultiFingerState(out bool click);
+                _touchpadOverlayDevice.UpdateStateMulti(snap, click);
+            }
+
+            // ── Handle macro-requested touchpad overlay toggle ──
+            if (_inputManager.ToggleTouchpadOverlayRequested)
+            {
+                _inputManager.ToggleTouchpadOverlayRequested = false;
+                ToggleTouchpadOverlay();
+            }
+
+            // ── Handle macro-requested Screen Overlay toggles ──
+            if (Volatile.Read(ref _inputManager.ToggleScreenOverlayMask) != 0)
+                ToggleScreenOverlays(Interlocked.Exchange(ref _inputManager.ToggleScreenOverlayMask, 0));
+
+            // ── Crosshairs and the magnifier (#585): their macros, the
+            //    magnifier's hold, and staying above a game ──
+            TickCrosshairs();
+
+            // ── Bliss-Box Dreamcast screens (#469): ungated, like the
+            //    macro requests above ──
+            TickBlissBox();
+
+            // ── Keyboard screens (#519): ungated too ──
+            TickKeyboardScreens();
+
+            // ── Web Menus phones (#471): ungated too, since the phone is the
+            //    point while a game holds the focus ──
+            if (_webServer != null)
+            {
+                try { _webMenus.Tick(_inputManager, _mainVm.Settings.ProfileItems); }
+                catch { /* a failed pass is rebuilt on the next tick */ }
+            }
+
+            UiThreadMeter.Lap(ref lap, "overlays");
+
+            // ── Handle macro-requested profile switch ──
+            string pendingSwitch = _inputManager.PendingProfileSwitchId;
+            if (pendingSwitch != "\0")
+            {
+                bool isManual = _inputManager.PendingProfileSwitchIsManual;
+                _inputManager.PendingProfileSwitchId = "\0";
+                _inputManager.PendingProfileSwitchIsManual = false;
+
+                // One funnel for every manual switch (the shortcut here, the
+                // status-bar switcher, and the Profiles page Load and Revert
+                // buttons). It records the override AND releases an external
+                // hold, which this site used to skip: a controller shortcut
+                // switched the profile while the script's pin stayed set, so
+                // the foreground monitor remained suppressed and the tooltip's
+                // promise that switching profiles yourself releases the hold
+                // was false on two of its three paths.
+                if (isManual)
+                    NoteManualProfileSwitch();
+
+                OnProfileSwitchRequired(pendingSwitch);
+                // Display only. The switch above has already happened, so
+                // suppressing this changes nothing but the announcement.
+                if (_mainVm.Dashboard.EnableProfileOverlay)
+                    ShowProfileSwitchOverlay(pendingSwitch);
+                _settingsService?.MarkDirty();
+            }
+
+            // ── Handle macro-requested window toggle ──
+            if (_inputManager.PendingToggleWindow)
+            {
+                _inputManager.PendingToggleWindow = false;
+                ToggleMainWindow?.Invoke();
+            }
+
+            // ── Handle macro-requested bulk VC disable/enable toggle (#91) ──
+            // Action wired by MainWindow — fans out to DeviceService.SetSlotEnabled
+            // across every created slot and redraws both cards' flames.
+            // Overlay confirmation slides in afterward with the resulting state.
+            if (_inputManager.PendingToggleVCsDisabled)
+            {
+                _inputManager.PendingToggleVCsDisabled = false;
+
+                // Skip silently when no slots are created — combo pressed with
+                // an empty config produces no observable state, so no toast.
+                bool anyCreated = false;
+                for (int i = 0; i < InputManager.MaxPads; i++)
+                {
+                    if (SettingsManager.SlotCreated[i]) { anyCreated = true; break; }
+                }
+                if (anyCreated)
+                {
+                    ToggleVCsDisabled?.Invoke();
+
+                    // Resulting state: any created slot still enabled after the
+                    // bulk flip ⇒ we just enabled them; otherwise we disabled them.
+                    bool anyEnabled = false;
+                    for (int i = 0; i < InputManager.MaxPads; i++)
+                    {
+                        if (SettingsManager.SlotCreated[i] && SettingsManager.SlotEnabled[i])
+                        { anyEnabled = true; break; }
+                    }
+                    // Display only, behind its own row under Overlays
+                    // (#600 item 42). The controllers turned either way.
+                    if (_mainVm.Dashboard.EnableControllersNote)
+                        ShowVCsToggleOverlay(anyEnabled);
+                }
+            }
+
+            UiThreadMeter.Lap(ref lap, "macroflags");
+
+            // ── Update Pad ViewModels ──
+            // Display-mirror lane: every write in UpdatePadMirrors feeds
+            // bindings and the per-frame preview views. It stops while the
+            // window cannot render, and behind a game while the focus-loss
+            // setting is off (the gameplay overlays ride their own lanes
+            // further down). The window's return runs it once at once
+            // (OnWindowRenderabilityChanged).
+            bool skipPadVmMirrors = DisplayMirrorsSuspended();
+            if (!skipPadVmMirrors)
+                UpdatePadMirrors();
 
             UiThreadMeter.Lap(ref lap, "padmirrors");
 
@@ -3515,23 +3570,9 @@ namespace PadForge.Services
 
             UiThreadMeter.Lap(ref lap, "osk");
 
-            // ── Update Devices page (only if visible) ──
-            // Nav-tag visibility does not flip on minimize; gate on the
-            // probe so the 30 Hz repaint stops while iconic.
-            if (IsDevicesPageVisible && !PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized
-                && !BackgroundUiSuspended())
-            {
-                UpdateDevicesRawState();
-                UpdateDeviceRowLights();
-                UpdateSelectedDevicePicture();
-            }
-
-            // ── Update mapping row live values (only if a Pad page is visible) ──
-            if (IsPadPageVisible && !PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized
-                && !BackgroundUiSuspended())
-            {
-                UpdateMappingLiveValues();
-            }
+            // ── The Devices page and a Pad page's mapping rows, each while
+            //    it shows ──
+            UpdatePageLanes();
 
             UiThreadMeter.Lap(ref lap, "pages");
 

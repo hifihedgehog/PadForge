@@ -75,6 +75,30 @@ namespace PadForge.Common
         /// Bindings never see it.</summary>
         public event System.EventHandler RenderabilityChanged;
 
+        private bool _awaitingFirstShow;
+
+        /// <summary>A start that shows no window (to the tray). The handlers
+        /// that keep this probe true are hooked when the window first loads,
+        /// which such a start reaches only at its first show, so until then
+        /// this says it: the window draws nothing and is not in front.</summary>
+        public void MarkStartedWithoutWindow()
+        {
+            _awaitingFirstShow = true;
+            IsWindowMinimized = true;
+            IsAppActive = false;
+        }
+
+        /// <summary>True once after <see cref="MarkStartedWithoutWindow"/>,
+        /// for the first state that renders: that window then reads as in
+        /// front, as a window shown at the start does until its first
+        /// activation change.</summary>
+        public bool TakeFirstShow()
+        {
+            bool first = _awaitingFirstShow;
+            _awaitingFirstShow = false;
+            return first;
+        }
+
         /// <summary>The rule for <see cref="IsWindowMinimized"/>, kept pure so
         /// it can be tested without a Window. A window that is minimized OR
         /// hidden renders nothing, and both must stop the display lanes.</summary>

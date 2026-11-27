@@ -2554,6 +2554,11 @@ namespace PadForge
             ShouldStartMinimized = firstWindow == CommandLineSwitches.WindowStart.Minimized;
             ShouldStartMaximized = firstWindow == CommandLineSwitches.WindowStart.Maximized;
             ShouldStartMinimizedToTray = firstWindow == CommandLineSwitches.WindowStart.Tray;
+            // A start to the tray shows no window and runs OnLoaded, which
+            // hooks the renderability handlers, only at its first show. Until
+            // then the probe says the window draws nothing and is not in front.
+            if (ShouldStartMinimizedToTray)
+                PadForge.Common.AmbientMotionProbe.Instance.MarkStartedWithoutWindow();
 
             // If starting minimized to tray, make the tray icon visible now.
             // With Always Show in System Tray on the icon stays up from the
@@ -3389,6 +3394,11 @@ namespace PadForge
             // tray because every display gate reads the flag this sets.
             StateChanged += (_, _) => UpdateWindowRenderability();
             IsVisibleChanged += (_, _) => UpdateWindowRenderability();
+            // The state the window loads in, read once: a start minimized to
+            // the taskbar raises no state change after these hooks, and a
+            // start to the tray loads at its first show, after the show's
+            // visibility change.
+            UpdateWindowRenderability();
 
             SetupNativeTooltip();
 
@@ -6387,7 +6397,7 @@ namespace PadForge
                 WindowState == WindowState.Minimized, IsVisible);
             PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized = cannotRender;
             if (cannotRender) SetAmbientMotion(false);
-            else if (IsActive) SetAmbientMotion(true);
+            else if (PadForge.Common.AmbientMotionProbe.Instance.TakeFirstShow() | IsActive) SetAmbientMotion(true);
         }
 
         // ── HID arrival hook, so the cloak does not wait on SDL ──

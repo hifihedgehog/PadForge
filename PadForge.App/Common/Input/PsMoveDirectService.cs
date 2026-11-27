@@ -435,6 +435,7 @@ namespace PadForge.Common.Input
             _running = false;
             if (_current == this) _current = null;
             _writeSignal.Set();
+            _lookWake.Set();
             lock (_outLock)
             {
                 if (_readPdo != IntPtr.Zero && _readPdo != INVALID_HANDLE) CancelIoEx(_readPdo, IntPtr.Zero);
@@ -451,7 +452,29 @@ namespace PadForge.Common.Input
         private const int FlapBackoffFirstMs = 125;
         private const int FlapBackoffMaxMs = 2000;
 
+        /// <summary>The watch's wait with no pad, set by Stop and by every
+        /// device change.</summary>
+        private readonly AutoResetEvent _lookWake = new(false);
+
         private void MonitorLoop()
+        {
+            DeviceChanges.Listen(_lookWake);
+            try { WatchLoop(); }
+            finally { DeviceChanges.Unlisten(_lookWake); }
+        }
+
+        /// <summary>The wait after a look that found no pad to open, the DS3
+        /// watch's (<see cref="Ds3DirectService.NoPadWaitMs"/>): the 500 ms
+        /// interval inside a gate's settle window or while the last walk found
+        /// a path that would not attach, and no timeout otherwise.</summary>
+        private void WaitForPad()
+        {
+            long now = Environment.TickCount64;
+            int looks = _usbLook.Settling(now) || _pdoLook.Settling(now) ? Ds3DirectService.LookMs : Timeout.Infinite;
+            _lookWake.WaitOne(Ds3DirectService.NoPadWaitMs(looks, _usbFound != null || _pdoFound != null, false, 0));
+        }
+
+        private void WatchLoop()
         {
             int flapBackoffMs = 0;
             while (_running)
@@ -459,7 +482,7 @@ namespace PadForge.Common.Input
                 PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.PsMove);
                 if (_suppressReconnect) { Teardown(); Thread.Sleep(250); continue; }
 
-                if (!OpenUsb() && !OpenBluetooth()) { Thread.Sleep(500); continue; }
+                if (!OpenUsb() && !OpenBluetooth()) { WaitForPad(); continue; }
 
                 lock (_outLock) { _everGotInput = false; _outDirty = true; }
                 _outWriteFailLogged = false;
@@ -803,12 +826,14 @@ namespace PadForge.Common.Input
             catch (Exception ex) { log?.Invoke("Move identity mint failed: " + ex.Message); }
         }
 
-        /// <summary>The watch looks for a pad every 500 ms, and each look
-        /// walked every HID interface and every BthPS3 interface. A pad comes
-        /// as a device change the main window hears (<see cref="DeviceChanges"/>),
-        /// so every look walks for the gate's settle window after one, a walk
-        /// runs after 15 s all the same, and the looks between take what the
-        /// last walk found.</summary>
+        /// <summary>The watch looks for a pad every 500 ms while a look is
+        /// owed, and each look walked every HID interface and every BthPS3
+        /// interface. A pad comes as a device change the main window hears
+        /// (<see cref="DeviceChanges"/>), which wakes the watch, so every look
+        /// walks for the gate's settle window after one, a walk runs after
+        /// 15 s all the same while a found path will not attach, and the looks
+        /// between take what the last walk found. With nothing found and
+        /// nothing changing the watch sleeps.</summary>
         private readonly DeviceScanGate _usbLook = new(15000);
         private readonly DeviceScanGate _pdoLook = new(15000);
         private (string DataPath, string AddrPath, bool Zcm2)? _usbFound;

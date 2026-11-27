@@ -134,6 +134,20 @@ namespace PadForge.Common.Input
         private byte _usbInPipe;
         private long _lastUsbBindAttempt;
 
+        /// <summary>True after a WinUSB bind that did not bring the pad up,
+        /// so the watch wakes for the look for a pad still needing WinUSB once
+        /// the bind's 15 s throttle has passed, with no device change: the
+        /// gate's rescan makes that look due.</summary>
+        private bool _bindRetryOwed;
+
+        /// <summary>The watch's wait with no pad, set by Stop and by every
+        /// device change.</summary>
+        private readonly System.Threading.AutoResetEvent _lookWake = new(false);
+
+        /// <summary>The interval between looks for the pad while a look is
+        /// owed.</summary>
+        internal const int LookMs = 500;
+
         // The real device-interface path of the current transport (BthPS3 PDO over BT,
         // WinUSB interface over USB). The SDL virtual joystick has no path of its own, so
         // this is surfaced for the Device Dossier (path display + BT/USB classification)
@@ -406,6 +420,7 @@ namespace PadForge.Common.Input
             if (_current == this) _current = null;
             if (_currentNav == this) _currentNav = null;
             _writeSignal.Set();
+            _lookWake.Set();
             lock (_outLock)
             {
                 if (_readPdo != IntPtr.Zero) CancelIoEx(_readPdo, IntPtr.Zero);
@@ -430,6 +445,40 @@ namespace PadForge.Common.Input
 
         private void MonitorLoop()
         {
+            DeviceChanges.Listen(_lookWake);
+            try { WatchLoop(); }
+            finally { DeviceChanges.Unlisten(_lookWake); }
+        }
+
+        /// <summary>How long the watch sleeps after a look that found no pad
+        /// to open: <see cref="LookMs"/> inside a gate's settle window and
+        /// while the last walk found a path that would not open, whose looks
+        /// walk again at the gate's 15 s rescan, up to a bind's retry, and with
+        /// no timeout otherwise, until Stop or a device change. The watch
+        /// looked every 500 ms with nothing there.</summary>
+        internal static int NoPadWaitMs(int lookWaitMs, bool pathFound, bool bindRetryOwed, long sinceBindMs)
+        {
+            if (pathFound) return LookMs;
+            int wait = lookWaitMs;
+            if (bindRetryOwed)
+            {
+                int bind = (int)Math.Clamp(15000 - sinceBindMs, 1, 15000);
+                wait = wait < 0 ? bind : Math.Min(wait, bind);
+            }
+            return wait;
+        }
+
+        private void WaitForPad()
+        {
+            long now = Environment.TickCount64;
+            bool settling = _winUsbLook.Settling(now) || _pdoLook.Settling(now) || _usbScan.Settling(now);
+            int looks = settling ? LookMs : Timeout.Infinite;
+            int wait = NoPadWaitMs(looks, _winUsbFound != null || _pdoFound != null, _bindRetryOwed, now - _lastUsbBindAttempt);
+            _lookWake.WaitOne(wait);
+        }
+
+        private void WatchLoop()
+        {
             int flapBackoffMs = 0;
             while (_running)
             {
@@ -441,7 +490,7 @@ namespace PadForge.Common.Input
                 // physically wired (it can't be on both transports at once), whereas the
                 // BthPS3 PDO node lingers present even after the pad leaves Bluetooth, so
                 // trying BT first could grab a dead node and never reach a live USB pad.
-                if (!OpenUsb() && !OpenBluetooth()) { Thread.Sleep(500); continue; }
+                if (!OpenUsb() && !OpenBluetooth()) { WaitForPad(); continue; }
 
                 lock (_outLock) { _everGotInput = false; _outDirty = true; }
                 _outWriteFailLogged = false;
@@ -560,12 +609,14 @@ namespace PadForge.Common.Input
         /// garbage for the collector (measured 2026-11-16).</summary>
         private readonly DeviceScanGate _usbScan = new(15000);
 
-        /// <summary>The watch looks for this pad every 500 ms, and each look
-        /// walked every WinUSB and every BthPS3 interface. A pad comes as a
-        /// device change the main window hears (<see cref="DeviceChanges"/>),
-        /// so every look walks for the gate's settle window after one, a walk
-        /// runs after 15 s all the same, and the looks between take what the
-        /// last walk found.</summary>
+        /// <summary>The watch looks for this pad every 500 ms while a look is
+        /// owed, and each look walked every WinUSB and every BthPS3 interface.
+        /// A pad comes as a device change the main window hears
+        /// (<see cref="DeviceChanges"/>), which wakes the watch, so every look
+        /// walks for the gate's settle window after one, a walk runs after
+        /// 15 s all the same while a found path will not open, and the looks
+        /// between take what the last walk found. With nothing found and
+        /// nothing changing the watch sleeps (<see cref="NoPadWaitMs"/>).</summary>
         private readonly DeviceScanGate _winUsbLook = new(15000);
         private readonly DeviceScanGate _pdoLook = new(15000);
         private string _winUsbFound;
@@ -617,6 +668,13 @@ namespace PadForge.Common.Input
                     }
                     catch { }
                     path = _winUsbFound = FindWinUsbDs3();
+                    _bindRetryOwed = path == null;
+                }
+                else if (_bindRetryOwed && now - _lastUsbBindAttempt >= 15000)
+                {
+                    // The look after a bind that failed found no pad in
+                    // need of WinUSB: nothing is owed until the next change.
+                    _bindRetryOwed = false;
                 }
                 if (path == null) return false;
             }

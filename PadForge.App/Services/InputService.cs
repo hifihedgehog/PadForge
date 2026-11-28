@@ -3512,8 +3512,7 @@ namespace PadForge.Services
             _inputManager.HostIsForeground = IsPadForgeForeground();
 
             var ambientProbe = PadForge.Common.AmbientMotionProbe.Instance;
-            long dashGateMs = ambientProbe.IsAppActive ? 0
-                : ambientProbe.IsWindowMinimized ? 1000 : 200;
+            long dashGateMs = ambientProbe.DashboardGateMs;
             if (BackgroundUiSuspended())
             {
                 // Setting off and we are behind the game: stop the mirror

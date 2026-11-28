@@ -6393,11 +6393,8 @@ namespace PadForge
         /// case without ever changing WindowState.</summary>
         private void UpdateWindowRenderability()
         {
-            bool cannotRender = PadForge.Common.AmbientMotionProbe.ComputeCannotRender(
-                WindowState == WindowState.Minimized, IsVisible);
-            PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized = cannotRender;
-            if (cannotRender) SetAmbientMotion(false);
-            else if (PadForge.Common.AmbientMotionProbe.Instance.TakeFirstShow() | IsActive) SetAmbientMotion(true);
+            PadForge.Common.AmbientMotionProbe.Instance.ApplyWindowState(
+                WindowState == WindowState.Minimized, IsVisible, IsActive);
         }
 
         // ── HID arrival hook, so the cloak does not wait on SDL ──

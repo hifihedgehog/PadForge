@@ -92,12 +92,30 @@ namespace PadForge.Common
         /// for the first state that renders: that window then reads as in
         /// front, as a window shown at the start does until its first
         /// activation change.</summary>
-        public bool TakeFirstShow()
+        internal bool TakeFirstShow()
         {
             bool first = _awaitingFirstShow;
             _awaitingFirstShow = false;
             return first;
         }
+
+        /// <summary>The main window's state, from its state change, its
+        /// visibility change and its load: a window that cannot render is
+        /// not in front either, and one that renders again is in front when
+        /// it is active, or at the first show of a start to the tray.</summary>
+        public void ApplyWindowState(bool minimized, bool visible, bool active)
+        {
+            bool cannotRender = ComputeCannotRender(minimized, visible);
+            IsWindowMinimized = cannotRender;
+            if (cannotRender) IsAppActive = false;
+            else if (TakeFirstShow() | active) IsAppActive = true;
+        }
+
+        /// <summary>How long the UI timer's dashboard lane waits between
+        /// refreshes: every tick while the app is in front, 200 ms while it
+        /// is behind but can be seen, 1 s while the window cannot render. A
+        /// deactivated window can sit in full view beside a game.</summary>
+        internal long DashboardGateMs => IsAppActive ? 0 : IsWindowMinimized ? 1000 : 200;
 
         /// <summary>The rule for <see cref="IsWindowMinimized"/>, kept pure so
         /// it can be tested without a Window. A window that is minimized OR

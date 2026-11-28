@@ -51,7 +51,9 @@ namespace PadForge.Tests
             var clock = Stopwatch.StartNew();
             burst.Start();
             Ds3DirectService.FloorLooks(wake, lookedAt, () => true);
-            Assert.True(clock.ElapsedMilliseconds >= Ds3DirectService.LookMs - 20, $"the look came after {clock.ElapsedMilliseconds} ms");
+            long held = clock.ElapsedMilliseconds;
+            Assert.True(burst.Join(5000));
+            Assert.True(held >= Ds3DirectService.LookMs - 20, $"the look came after {held} ms");
             clock.Restart();
             Ds3DirectService.FloorLooks(wake, Environment.TickCount64, () => false);
             Assert.True(clock.ElapsedMilliseconds < 100);

@@ -164,4 +164,63 @@ public class VcOemClaimTests
         DestroyAll(im);
         Assert.Equal(0, clears);
     }
+
+    private sealed class NoTarget : IHMaestroSubmitTarget
+    {
+        public void SubmitState(in HIDMaestro.HMGamepadState state) { }
+        public void SubmitRawReport(ReadOnlySpan<byte> report) { }
+        public void SubmitRawExtendedReport(ReadOnlySpan<byte> report) { }
+    }
+
+    /// <summary>Game Controllers reads a wired Xbox One or Series pad's OEM
+    /// name under its HID device's PID, 045E:02FF (HMProfile.HidProductId,
+    /// HIDMaestro 2.4.1), where the preset's USB PID is 02EA for
+    /// xbox-one-s-full. The live update claims the name under the HID PID,
+    /// and so does every other preset, where the two PIDs are one.</summary>
+    [Theory]
+    [InlineData("xbox-one-s-full", (ushort)0x045E, (ushort)0x02FF)]
+    [InlineData("xbox-series-xs", (ushort)0x045E, (ushort)0x02FF)]
+    [InlineData("xbox-360-wired", (ushort)0x045E, (ushort)0x028E)]
+    public void TheLiveOverrideNamesTheHidDevicesProductId(string profileId, ushort vid, ushort pid)
+    {
+        var profile = HMaestroProfileCatalog.AllProfiles.Single(p => p.Id == profileId);
+        Assert.Equal(pid, profile.HidProductId);
+        var im = new InputManager();
+        var set = new List<(ushort Vid, ushort Pid, string Label)>();
+        im.OemOverrideSet = (v, p, label) => set.Add((v, p, label));
+        im.OemOverrideClear = (_, _) => { };
+        var shell = (HIDMaestro.HMContext)System.Runtime.CompilerServices.RuntimeHelpers
+            .GetUninitializedObject(typeof(HIDMaestro.HMContext));
+        var vc = new HMaestroVirtualController(shell, profile, VirtualControllerType.Xbox)
+        {
+            CreateControllerSeam = (_, _) => null,
+            SubmitTargetSeam = () => new NoTarget(),
+        };
+        vc.Connect();
+        Assert.True(im.TryPublishCreatedController(0, vc, out _, out _));
+        im.SlotOemOverrideEnabled[0] = true;
+        im.SlotOemOverrideLabel[0] = "Named";
+        typeof(InputManager).GetMethod("ApplyLiveOemOverrideUpdates", Private)!.Invoke(im, null);
+        Assert.Equal(new[] { (vid, pid, "Named") }, set);
+        Assert.Equal(((uint)vid << 16) | pid, Field<uint[]>(im, "_oemOverrideClaimedVidPid")[0]);
+        DestroyAll(im);
+    }
+
+    /// <summary>Every preset's controller answers the HID PID its profile
+    /// names.</summary>
+    [Fact]
+    public void EveryPresetsControllerAnswersItsHidProductId()
+    {
+        var shell = (HIDMaestro.HMContext)System.Runtime.CompilerServices.RuntimeHelpers
+            .GetUninitializedObject(typeof(HIDMaestro.HMContext));
+        int differ = 0;
+        foreach (var profile in HMaestroProfileCatalog.AllProfiles)
+        {
+            var vc = new HMaestroVirtualController(shell, profile, VirtualControllerType.Extended);
+            Assert.Equal(profile.HidProductId, vc.ProfileHidProductId);
+            if (profile.HidProductId != profile.ProductId) differ++;
+        }
+        // Positive control: the wired Xbox One and Series presets differ.
+        Assert.Equal(8, differ);
+    }
 }

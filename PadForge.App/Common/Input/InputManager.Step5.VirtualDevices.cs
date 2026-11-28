@@ -668,7 +668,7 @@ namespace PadForge.Common.Input
                 bool desiredEnabled = SlotOemOverrideEnabled[padIndex];
                 string desiredLabel = SlotOemOverrideLabel[padIndex] ?? string.Empty;
                 ushort vid = vc.ProfileVendorId;
-                ushort pid = vc.ProfileProductId;
+                ushort pid = vc.ProfileHidProductId;
                 uint desiredKey = ((uint)vid << 16) | pid;
                 string lastLabel = _lastAppliedOemLabel[padIndex];
 
@@ -3098,7 +3098,7 @@ namespace PadForge.Common.Input
                     && vc is HMaestroVirtualController hmOem)
                 {
                     ushort vid = hmOem.ProfileVendorId;
-                    ushort pid = hmOem.ProfileProductId;
+                    ushort pid = hmOem.ProfileHidProductId;
                     string label = build.ProductString;
                     if (!string.IsNullOrEmpty(label) && vid != 0 && pid != 0)
                         TryAcquireOemOverrideClaim(padIndex, vid, pid, label, pending: true);

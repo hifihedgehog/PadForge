@@ -96,7 +96,11 @@ namespace PadForge.Common.Input
         public int FeedbackPadIndex { get; set; }
         public string ProfileId => _profile.Id;
         public ushort ProfileVendorId => _profile.VendorId;
-        public ushort ProfileProductId => _profile.ProductId;
+        /// <summary>The product ID the controller's HID device reports
+        /// (HMProfile.HidProductId), which Game Controllers reads an OEM name
+        /// under: 0x02FF for the wired Xbox One and Series presets, the USB
+        /// product ID for every other preset.</summary>
+        public ushort ProfileHidProductId => _profile.HidProductId;
 
         /// <summary>The composite persona's audio surfaces (HM v1.4.0,
         /// HM#39): game-rendered speaker+haptic PCM out, microphone in,

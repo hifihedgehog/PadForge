@@ -44,6 +44,20 @@ namespace PadForge.Views
         private bool _annotationRebuildQueued;
         private System.Collections.ObjectModel.ObservableCollection<MappingItem> _annotationHookedMappings;
         private DispatcherTimer _annotationTimer;
+
+        /// <summary>Runs <see cref="_annotationTimer"/> only while the view
+        /// can be seen: on, visible, and in a window that can render. A Pad
+        /// page that is not the one shown, or a window in the tray, wakes
+        /// nothing. When the view can be seen again one projection is posted
+        /// behind the frame WPF draws next, as the timer's first tick after a
+        /// return did.</summary>
+        private PadForge.Common.RenderingSubscription _annotationClock;
+
+        private void StartAnnotationClock()
+        {
+            _annotationTimer.Start();
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => AnnotationTick(this, EventArgs.Empty)));
+        }
         private readonly List<AnnotationChip> _annotationChips = new();
         private readonly List<MappingItem> _annotationSubscribedRows = new();
 
@@ -76,12 +90,16 @@ namespace PadForge.Views
                             Interval = TimeSpan.FromMilliseconds(150)
                         };
                         _annotationTimer.Tick += AnnotationTick;
+                        _annotationClock = new PadForge.Common.RenderingSubscription(this, null,
+                            PadForge.Common.AmbientMotionProbe.Instance,
+                            _ => StartAnnotationClock(), _ => _annotationTimer.Stop());
                     }
-                    _annotationTimer.Start();
+                    _annotationClock.Wanted = true;
                     RebuildAnnotations();
                 }
                 else
                 {
+                    if (_annotationClock != null) _annotationClock.Wanted = false;
                     _annotationTimer?.Stop();
                     ClearAnnotationVisuals();
                     AnnotationCanvas.Visibility = Visibility.Collapsed;
@@ -186,6 +204,7 @@ namespace PadForge.Views
         /// hosting page re-pushes the ViewModel state on the next bind.</summary>
         private void TeardownAnnotations()
         {
+            if (_annotationClock != null) _annotationClock.Wanted = false;
             _annotationTimer?.Stop();
             if (_annotationHookedMappings != null)
                 _annotationHookedMappings.CollectionChanged -= OnAnnotationMappingsChanged;
@@ -837,10 +856,12 @@ namespace PadForge.Views
         {
             if (!_annotationsEnabled || _vm == null || _currentModel == null)
                 return;
-            // Retained visibility-toggled page: keep the 6.7 Hz projection
-            // off hidden surfaces. Each tick projects the anchors again from
-            // the camera as it stands, so the first visible tick catches up.
-            // Iconic gate: IsVisible stays TRUE while minimized.
+            // The clock stops while the view cannot be seen
+            // (_annotationClock), and a tick already queued when it stopped
+            // still lands here, so the gate stays. Each tick projects the
+            // anchors again from the camera as it stands, so the first tick
+            // after a return catches up. Iconic gate: IsVisible stays TRUE
+            // while minimized.
             if (!IsVisible || PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized) return;
 
             if (!_annotationDragHidden)

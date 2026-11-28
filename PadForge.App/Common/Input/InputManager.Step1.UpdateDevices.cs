@@ -2099,13 +2099,13 @@ namespace PadForge.Common.Input
         /// device node of every class. A tracker comes or goes as a device
         /// change the main window counts, and its node can fail its start a
         /// moment later with no change of its own, so with nothing in flight
-        /// the sweep runs every 3 s for the gate's settle window after a
-        /// change, or after 15 s all the same.
+        /// the sweep runs on the first pass and every 3 s for the gate's
+        /// settle window after a change, and not with nothing changed.
         /// It keeps the 3 s interval while a known tracker is absent (its
         /// reconnect is caught by asking for its HID service), a failed node
         /// waits for its rebind, an open waits for its retry, the last
         /// enumeration failed, or a tracker waits to be registered.</summary>
-        private readonly DeviceScanGate _headsetScan = new(15000);
+        private readonly DeviceScanGate _headsetScan = new(OnlyOnDeviceChanges);
         /// <summary>The gate's ask, made once, so a device pass allocates
         /// nothing for it.</summary>
         private Func<bool> _headsetGateAsk;

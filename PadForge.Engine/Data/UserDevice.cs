@@ -732,12 +732,20 @@ namespace PadForge.Engine.Data
             get => _isOnline;
             set
             {
+                bool changed = value != _isOnline;
                 bool back = value && !_isOnline;
                 _isOnline = value;
                 if (back) OwnDrops.Back(InstanceGuid);
+                if (changed) OnlineChanged?.Invoke();
             }
         }
         private bool _isOnline;
+
+        /// <summary>Called on the writer's thread when any row's
+        /// <see cref="IsOnline"/> changes. The app's UI timer, which reads the
+        /// rows for the engine's idle state and the device notes, takes a
+        /// pass for it. Null when nothing listens.</summary>
+        public static Action OnlineChanged;
 
         /// <summary>
         /// Current input state snapshot. Written by the background thread (Step 2),

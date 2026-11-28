@@ -3808,9 +3808,9 @@ namespace PadForge.Services
         /// waits for its inactivity teardown, which keeps the engine awake.</summary>
         private bool _idleTeardownPending;
 
-        /// <summary>RefreshSwitchNfcArming's last word: an NFC-capable
-        /// Switch pad is online on Bluetooth.</summary>
-        private bool _nfcCapableOnline;
+        /// <summary>RefreshSwitchNfcArming's last word: a Nintendo pad is
+        /// online, which may carry the NFC reader or the Joy-Con camera.</summary>
+        private bool _mcuPadOnline;
 
         private static readonly bool s_benchStayAwake =
             Environment.GetEnvironmentVariable("PADFORGE_POLL_AWAKE") == "1";
@@ -3832,6 +3832,7 @@ namespace PadForge.Services
         {
             bool capable = false;
             bool remoteWanted = false;
+            bool nintendo = false;
             var devices = SettingsManager.UserDevices;
             if (devices != null)
             {
@@ -3839,6 +3840,10 @@ namespace PadForge.Services
                 {
                     foreach (var ud in devices.Items)
                     {
+                        // Any Nintendo pad online keeps the UI timer at its
+                        // rate while hidden (UiDutyLive): its reader and its
+                        // camera arm on a read the engine makes.
+                        if (ud != null && ud.IsOnline && ud.VendorId == 0x057E) nintendo = true;
                         // Classic Switch right Joy-Con (0x2007) / combined
                         // pair (0x2008, right child carries the MCU) / Pro
                         // (0x2009). Same set as UserDevice.HasNfcReader,
@@ -3877,6 +3882,8 @@ namespace PadForge.Services
                 }
             }
 
+            _mcuPadOnline = nintendo;
+
             // No registry-count term: "Any NFC Tag" must fire with ZERO
             // registered tags, exactly like the PC/SC reader's Any button
             // (#248 audit). Demand decides: the SourceCoercion read latch
@@ -3914,7 +3921,6 @@ namespace PadForge.Services
                 }
             }
 
-            _nfcCapableOnline = capable;
             bool armed = PadForge.Common.Input.NfcTagRegistry.RegistrationCaptureActive
                 || (capable && (nfcWanted || remoteWanted));
 

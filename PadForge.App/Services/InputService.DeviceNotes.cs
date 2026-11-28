@@ -150,7 +150,11 @@ namespace PadForge.Services
         private void UpdateDeviceNotes(bool noteDrops, bool noteReturns)
         {
             long now = Environment.TickCount64;
-            switch (WhenToWalk(now, _nextDeviceNoteWalk, UiTimerParked, _deviceNotesQuiet, _uiPassIsTimerTick))
+            // With both switches off a walk only forgets, at any time.
+            var step = noteDrops || noteReturns
+                ? WhenToWalk(now, _nextDeviceNoteWalk, UiTimerParked, _deviceNotesQuiet, _uiPassIsTimerTick)
+                : NoteWalk.Walk;
+            switch (step)
             {
                 case NoteWalk.Wait:
                     return;

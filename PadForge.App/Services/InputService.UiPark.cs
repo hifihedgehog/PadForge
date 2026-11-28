@@ -26,6 +26,10 @@ namespace PadForge.Services
         private bool _inFollowUpPass;
         private Action _uiWakeTarget;
 
+        /// <summary>Whether the window can render nothing, the probe's word.
+        /// A test seam.</summary>
+        internal Func<bool> WindowCannotRender = () => PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized;
+
         /// <summary>Whether the UI timer is at <see cref="ParkedIntervalMs"/>.</summary>
         internal bool UiTimerParked => Volatile.Read(ref _uiTimerParked);
 
@@ -87,7 +91,7 @@ namespace PadForge.Services
             _inUiPass = false;
             var timer = _uiTimer;
             if (timer == null) return;
-            bool park = ShouldPark(PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized, UiDutyLive());
+            bool park = ShouldPark(WindowCannotRender(), UiDutyLive());
             if (!park)
             {
                 UnparkUiTimer();
@@ -157,10 +161,11 @@ namespace PadForge.Services
             // A problem recording looks at the program in front four times
             // a second.
             if (ProblemRecorder.Instance.IsCapturing) return true;
-            // The engine's idle rule: an NFC-capable Switch pad (its arming
-            // follows a demand window), a virtual controller waiting for its
-            // teardown, a Remote Link server that may share devices.
-            if (_nfcCapableOnline || _idleTeardownPending || (_linkServer?.IsRunning ?? false)) return true;
+            // The engine's idle rule: a Nintendo pad online (the NFC reader
+            // and the Joy-Con camera arm and disarm on demand windows), a
+            // virtual controller waiting for its teardown, a Remote Link
+            // server that may share devices.
+            if (_mcuPadOnline || _idleTeardownPending || (_linkServer?.IsRunning ?? false)) return true;
             return false;
         }
 
@@ -213,6 +218,9 @@ namespace PadForge.Services
         {
             _uiWakeTarget = RequestUiPass;
             UiWake.Attach(_uiWakeTarget);
+            // A row going online or offline, from any writer: the idle state
+            // and the device notes read it.
+            PadForge.Engine.Data.UserDevice.OnlineChanged = _uiWakeTarget;
             HookForegroundChanges();
             // The engine reads every device until each reader outside it has
             // reported, so this engine hears both at its start.
@@ -225,6 +233,8 @@ namespace PadForge.Services
         private void DetachUiWakes()
         {
             if (_uiWakeTarget != null) UiWake.Detach(_uiWakeTarget);
+            if (ReferenceEquals(PadForge.Engine.Data.UserDevice.OnlineChanged, _uiWakeTarget))
+                PadForge.Engine.Data.UserDevice.OnlineChanged = null;
             UnhookForegroundChanges();
             PadForge.Common.AmbientMotionProbe.Instance.WindowHiddenChanged -= OnWindowHiddenChanged;
             Volatile.Write(ref _uiTimerParked, false);

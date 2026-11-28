@@ -190,7 +190,7 @@ namespace PadForge.Tests
             Assert.Equal(5, Regex.Matches(Text("PadForge.App", "Common", "Input", "InputManager.Step3.MappingSetEval.cs"), @"rt\.Version\+\+;\n\s+" + Regex.Escape(wake)).Count);
             Assert.Contains("                };\n                " + wake, Text("PadForge.App", "Common", "Input", "InputManager.MenuRuntime.cs"));
             Assert.Contains("if (e.IsOpen) " + wake, Text("PadForge.App", "Common", "Input", "InputManager.OnScreenKeyboard.cs"));
-            Assert.Contains("if (wasOnline) " + wake, Text("PadForge.App", "Common", "Input", "InputManager.Step2.UpdateInputStates.cs"));
+            Assert.Contains("if (changed) OnlineChanged?.Invoke();", Text("PadForge.Engine", "Data", "UserDevice.cs"));
             Assert.Contains("_requests.Enqueue(request);\n            UiWake.Request();", Text("PadForge.App", "Services", "KeyboardScreenService.cs"));
             Assert.Contains("UiWake.Request();", Text("PadForge.App", "Services", "DreamcastScreenService.cs"));
         }
@@ -213,7 +213,7 @@ namespace PadForge.Tests
                 ("_magCalGuid", Guid.NewGuid(), Guid.Empty),
                 ("_deviceNotesQuiet", false, true),
                 ("_magnifierHeld", true, false),
-                ("_nfcCapableOnline", true, false),
+                ("_mcuPadOnline", true, false),
                 ("_idleTeardownPending", true, false),
                 ("_oskOwnerSlot", 0, -1),
             })

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Management;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Threading;
 using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
@@ -299,7 +298,14 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>The image names the presence read matches, whole names
-        /// and prefixes, as WQL tests on a trace's ProcessName.</summary>
+        /// and prefixes, as WQL tests on a trace's ProcessName. A prefix is a
+        /// range, at or after the prefix and before <see cref="PrefixEnd"/>.
+        /// A LIKE test on a process trace leaves the subscription's start
+        /// unanswered while the WMI service's memory grows without bound,
+        /// about 0.3 GB a second on Windows 11 build 26200, where = and a
+        /// range start in milliseconds and cost the service nothing. WMI
+        /// compares both without regard to case, as the presence read
+        /// does.</summary>
         internal static string ProcessQuery(string traceClass)
         {
             var tests = new List<string>();
@@ -308,7 +314,7 @@ namespace PadForge.Common.Input.Peripherals
             {
                 if (string.IsNullOrWhiteSpace(name) || !seen.Add((whole ? "=" : "~") + name)) return;
                 tests.Add(whole ? "ProcessName = '" + WqlString(name + ".exe") + "'"
-                    : "ProcessName LIKE '" + WqlLike(name) + "%'");
+                    : "(ProcessName >= '" + WqlString(name) + "' AND ProcessName < '" + WqlString(PrefixEnd(name)) + "')");
             }
             foreach (string name in PadForge.Services.LogiLedEngineNative.HostProcesses) Add(name, true);
             foreach (string name in PeripheralPresence.RazerHostProcesses) Add(name, true);
@@ -323,18 +329,11 @@ namespace PadForge.Common.Input.Peripherals
         internal static string WqlString(string text)
             => text.Replace("\\", "\\\\").Replace("'", "\\'");
 
-        /// <summary>A LIKE pattern's literal text: its wildcards bracketed,
-        /// then escaped as a string.</summary>
-        internal static string WqlLike(string text)
-        {
-            var sb = new StringBuilder(text.Length + 8);
-            foreach (char c in text)
-            {
-                if (c is '[' or '%' or '_' or '^') sb.Append('[').Append(c).Append(']');
-                else sb.Append(c);
-            }
-            return WqlString(sb.ToString());
-        }
+        /// <summary>The first text after every text that starts with
+        /// <paramref name="prefix"/>: the prefix with its last character
+        /// raised by one.</summary>
+        internal static string PrefixEnd(string prefix)
+            => prefix.Substring(0, prefix.Length - 1) + (char)(prefix[prefix.Length - 1] + 1);
 
         private void StartProcesses()
         {

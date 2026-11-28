@@ -281,12 +281,28 @@ namespace PadForge.Tests
             string start = VendorStateNotice.ProcessQuery("Win32_ProcessStartTrace");
             Assert.StartsWith("SELECT * FROM Win32_ProcessStartTrace WHERE ", start);
             Assert.Contains("ProcessName = 'lghub_agent.exe'", start);
-            Assert.Contains("ProcessName LIKE 'SteelSeriesGG%'", start);
+            Assert.Contains("(ProcessName >= 'SteelSeriesGG' AND ProcessName < 'SteelSeriesGH')", start);
+            // A LIKE test on a process trace makes the WMI service grow without bound.
+            Assert.DoesNotContain(" LIKE ", start);
             foreach (var program in VendorPrograms.All)
                 foreach (string name in program.Processes)
-                    Assert.Contains(program.WholeNames ? "ProcessName = '" + VendorStateNotice.WqlString(name + ".exe") + "'"
-                        : "ProcessName LIKE '" + VendorStateNotice.WqlLike(name) + "%'", start);
-            Assert.Equal("a[_]b", VendorStateNotice.WqlLike("a_b"));
+                {
+                    if (program.WholeNames)
+                    {
+                        Assert.Contains("ProcessName = '" + VendorStateNotice.WqlString(name + ".exe") + "'", start);
+                        continue;
+                    }
+                    string end = VendorStateNotice.PrefixEnd(name);
+                    Assert.Contains("(ProcessName >= '" + VendorStateNotice.WqlString(name) + "' AND ProcessName < '"
+                        + VendorStateNotice.WqlString(end) + "')", start);
+                    // The range holds the program's names whichever way case is folded.
+                    foreach (Func<string, string> fold in new Func<string, string>[] { s => s.ToUpperInvariant(), s => s.ToLowerInvariant() })
+                    {
+                        string image = fold(name + "64.exe");
+                        Assert.True(string.CompareOrdinal(image, fold(name)) >= 0 && string.CompareOrdinal(image, fold(end)) < 0, name);
+                    }
+                }
+            Assert.Equal("SteelSeriesGH", VendorStateNotice.PrefixEnd("SteelSeriesGG"));
             Assert.Equal(@"o\'k", VendorStateNotice.WqlString("o'k"));
             Assert.Equal(@"a\\b", VendorStateNotice.WqlString(@"a\b"));
 

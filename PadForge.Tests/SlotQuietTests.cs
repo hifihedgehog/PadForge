@@ -320,6 +320,17 @@ namespace PadForge.Tests
             Assert.True(rig.Im.SlotShadowMismatchesForTest > 0);
         }
 
+        /// <summary>The reuse is on unless PADFORGE_POLL_QUIET is 0.</summary>
+        [Theory]
+        [InlineData(null, "On")]
+        [InlineData("", "On")]
+        [InlineData("1", "On")]
+        [InlineData("0", "Off")]
+        [InlineData("flip", "Flip")]
+        [InlineData("FLIP", "Flip")]
+        public void TheQuietSwitchIsOnUnlessZero(string value, string expected)
+            => Assert.Equal(expected, InputManager.ParseSlotQuiet(value).ToString());
+
         [Theory]
         [InlineData("Button 3", true)]
         [InlineData("Axis 5", true)]

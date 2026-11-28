@@ -34,10 +34,10 @@ namespace PadForge.Common.Input
         // The rows read no motion sensor, so a pass on which only a device's
         // sensors moved reuses them.
         //
-        // PADFORGE_POLL_QUIET: 0 or unset, off. 1, on while the window is
-        // hidden (the same report the read pause takes) and no program session
-        // is live, since an edit in the window or by a program changes a row
-        // in place. flip, on and off by turns, one heartbeat window each.
+        // PADFORGE_POLL_QUIET: unset or 1, on while the window is hidden (the
+        // same report the read pause takes) and no program session is live,
+        // since an edit in the window or by a program changes a row in place.
+        // 0, off. flip, on and off by turns, one heartbeat window each.
         // PADFORGE_POLL_SHADOW=1: every slot runs its rows, and on each pass
         // the skip would have reused a slot, the outputs it wrote are compared
         // with the reused ones. The heartbeat counts both.
@@ -46,9 +46,9 @@ namespace PadForge.Common.Input
 
         internal static SlotQuietMode ParseSlotQuiet(string value)
         {
-            if (value == "1") return SlotQuietMode.On;
+            if (value == "0") return SlotQuietMode.Off;
             if (string.Equals(value, "flip", StringComparison.OrdinalIgnoreCase)) return SlotQuietMode.Flip;
-            return SlotQuietMode.Off;
+            return SlotQuietMode.On;
         }
 
         private static readonly SlotQuietMode s_slotQuiet = ParseSlotQuiet(Environment.GetEnvironmentVariable("PADFORGE_POLL_QUIET"));

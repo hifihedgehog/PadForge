@@ -72,6 +72,8 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < settings.Count; i++)
                     _settingSnapshotBuffer[snapshotCount++] = settings[i];
             }
+            // The bench meter's parts (PADFORGE_DIAG), compiled out without it.
+            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsSetup);
 
             for (int si = 0; si < snapshotCount; si++)
             {
@@ -105,6 +107,7 @@ namespace PadForge.Common.Input
                         ? SettingsManager.SlotMappingSets[slotIndex]
                         : null;
                     Gamepad rawMapped;
+                    if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MapRows);
                     if (ms != null && ms.Rows != null && ms.Rows.Count > 0)
                     {
                         us.OutputState = MapInputToGamepadFromMappingSet(
@@ -116,6 +119,7 @@ namespace PadForge.Common.Input
                             us.InstanceGuidString, slotIndex, out rawMapped);
                     }
                     us.RawMappedState = rawMapped;
+                    if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsGamepad);
 
                     // Raw physical touchpad click (SDL_GAMEPAD_BUTTON_TOUCHPAD = Buttons[16],
                     // or the pad's own click on a program's device whose button 16 is its own),
@@ -231,6 +235,7 @@ namespace PadForge.Common.Input
                             ud.InputState, ps, us.TouchpadOutputState,
                             ms, deviceGuidStr, slot);
                     }
+                    if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsLanes);
                 }
                 catch (Exception ex)
                 {

@@ -138,6 +138,7 @@ namespace PadForge.Tests
             "MouseTravel", "Touchpads", "TouchSenseMice", "PressureRows", "PeripheralRows", "Tablets",
             "Crosshairs", "MotionRows", "BlissBox", "Falcon", "WinUsbKeyboards", "GameTelemetry",
             "TwitchChat", "SteeringAngleRumble", "Step3.SteeringLockFeedback", "Step6.PublishSteeringAngles",
+            "QuietCount",
         };
 
         /// <summary>The members of InputManager.cs in the inventory: the
@@ -172,6 +173,7 @@ namespace PadForge.Tests
             new("Step2.UpdateInputStates", "ComputeFinalVibrationStates", "long meterNow = Environment.TickCount64;", 1, "S2-3"),
             new("Step2.UpdateInputStates", "UpdateInputStates", "long readStart = QuietPassCount.Armed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;", 1, "Q-1"),
             new("Step2.UpdateInputStates", "UpdateInputStates", "_quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);", 1, "Q-1"),
+            new("QuietCount", "QuietPassCount", "Stopwatch.GetTimestamp()", 4, "Q-3"),
             new("MenuRuntime", "UpdateMenuContexts", "long nowMs = MenuClock.NowMs;", 1, "MR-1"),
             new("MenuRuntime", "IsMenuItemFired", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),
             new("MenuRuntime", "IsMenuItemFiredByUnrestricted", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),

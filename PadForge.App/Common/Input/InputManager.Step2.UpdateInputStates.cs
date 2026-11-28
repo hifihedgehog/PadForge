@@ -30,6 +30,9 @@ namespace PadForge.Common.Input
             // of its own reads in this pass (TravelPosition). One clock
             // reading serves it, the programs' holds and the gyro tilt.
             long passNow = System.Diagnostics.Stopwatch.GetTimestamp();
+            // The bench meter's parts (PADFORGE_DIAG). Without it the
+            // optimized code compiles them out, as the read timing below.
+            if (QuietPassCount.Armed) _quietCount?.From();
             BeginTravelReadPass(passNow);
             var devices = SettingsManager.UserDevices?.Items;
             if (devices == null) return;
@@ -63,6 +66,7 @@ namespace PadForge.Common.Input
             // device's rumble themselves (ApplyForceFeedback) and read
             // neither.
             ComputeFinalVibrationStates();
+            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Pre);
 
             // Whose reads pause while nothing reads the device
             // (InputManager.ReadGate.cs).
@@ -105,11 +109,13 @@ namespace PadForge.Common.Input
             for (int i = 0; i < _pausedMice.Count; i++)
                 if (!DrainPausedMouse(_pausedMice[i]))
                     _deviceSnapshotBuffer[snapshotCount++] = _pausedMice[i];
+            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Gather);
 
             // Programs' holds and claims (#600 item 22): the steps due land
             // before any device is read, one change per control per pass.
             ControlHolds.BeginPass(passNow);
             BeginProgramMarks();
+            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Holds);
 
             long gyroTiltTimestamp = passNow;
             for (int si = 0; si < snapshotCount; si++)
@@ -176,7 +182,10 @@ namespace PadForge.Common.Input
                     }
 
                     if (QuietPassCount.Armed)
+                    {
                         _quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);
+                        _quietCount?.From();
+                    }
 
                     if (newState == null)
                     {
@@ -264,6 +273,7 @@ namespace PadForge.Common.Input
 
                     // Apply force feedback (rumble) if applicable.
                     WriteFeedback(ud);
+                    if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Derived);
                 }
                 catch (Exception ex)
                 {
@@ -276,6 +286,7 @@ namespace PadForge.Common.Input
             // The bench count of quiet passes (PADFORGE_DIAG): a null check
             // while it is unarmed.
             _quietCount?.Pass(_deviceSnapshotBuffer, snapshotCount);
+            if (QuietPassCount.Armed) _quietCount?.From();
 
             // The programs that follow devices (#600) hear what changed on
             // this pass. The watcher only queues: it never waits on a
@@ -408,6 +419,7 @@ namespace PadForge.Common.Input
                     _sonyPokeCfg[padIndex].shareMask, padIndex);
                 UserEffectsDispatcher.OnPollingTick(padIndex, needG, needA);
             }
+            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Post);
         }
 
         // PadSetting stores ConstantForceX/Y as InvariantCulture strings

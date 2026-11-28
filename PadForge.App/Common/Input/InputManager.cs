@@ -2505,32 +2505,45 @@ namespace PadForge.Common.Input
                             // 125 Hz stream tick ships snapshots + drained deltas,
                             // never reads the wrappers (destructive mouse / JC2
                             // baseline reads split motion between two callers).
+                            // The bench meter times the parts (PADFORGE_DIAG).
+                            if (QuietPassCount.Armed) _quietCount?.From();
                             RemoteLinkPollTick?.Invoke();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Remote);
                             _pollLoad.Mark(PollStep.Read);
                             // A configuration change since Step 2 reads the
                             // paused devices now (InputManager.ReadGate.cs).
                             CheckReadGateLate();
                             UpdateGyroEngageStates();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.GyroEngage);
                             UpdateTriggerRouteEngageStates();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RouteEngage);
                             UpdateHapticMirrorEngageStates();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MirrorEngage);
                             UpdateMotionSnapshots();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Motion);
                             _pollLoad.Mark(PollStep.Engage);
                             UpdateOutputStates();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MapRows);
                             CombineOutputStates();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Combine);
                             WorkOutOutputCauses();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Causes);
                             _pollLoad.Mark(PollStep.Map);
                             CheckReadGateLate();
                             EvaluateMacros();
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MacroPass);
                             // The On-Screen Keyboard (#566) runs after the
                             // macro pass, which may switch the layer that
                             // holds it open, and before Step 5, which sends
                             // a slot's keyboard the keys it typed.
                             TickOnScreenKeyboard(step5Runs: true);
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Osk);
                             // The layers are final for this tick: the hooks
                             // eat a layer macro's trigger input only while
                             // its layer gate is open, and a layer row's
                             // inputs only while the engine evaluates the row.
                             PublishLayerGatedHookKeys(evaluating: true);
+                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Hooks);
                             _pollLoad.Mark(PollStep.Macros);
                             // The Motion Pitch, Yaw and Roll rows (#475) are
                             // evaluated in Step 3, so their motion composes

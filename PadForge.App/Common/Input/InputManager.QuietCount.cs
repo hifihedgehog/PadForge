@@ -51,6 +51,77 @@ namespace PadForge.Common.Input
             private int _lastRead;
             private long _passes, _same, _sameBeyondSensors, _ticks, _readTicks;
 
+            /// <summary>The parts of a pass the bench meter times beside the
+            /// raw reads, in the order a pass runs them.</summary>
+            internal enum Part
+            {
+                /// <summary>Step 2 before the devices: the travel frame, the bass detector, the rumble meter.</summary>
+                Pre,
+                /// <summary>Gathering the devices, the read pause and the gyro prunes included.</summary>
+                Gather,
+                /// <summary>The programs' holds and marks for the pass.</summary>
+                Holds,
+                /// <summary>Each read device's Step 2 work after its read.</summary>
+                Derived,
+                /// <summary>Step 2 after the devices: the automation watcher and the Sony keepalive.</summary>
+                Post,
+                /// <summary>Remote Link's pass.</summary>
+                Remote,
+                /// <summary>The gyro engage states.</summary>
+                GyroEngage,
+                /// <summary>The trigger route engage states.</summary>
+                RouteEngage,
+                /// <summary>The haptic mirror engage states.</summary>
+                MirrorEngage,
+                /// <summary>The motion snapshots.</summary>
+                Motion,
+                /// <summary>Step 3 before the devices: the memo, the consumed
+                /// triggers, the frame stamp, the settings gathered.</summary>
+                RowsSetup,
+                /// <summary>Step 3: each device's gamepad rows.</summary>
+                RowsGamepad,
+                /// <summary>Step 3: each device's other lanes (steering lock,
+                /// raw, MIDI, keyboard and mouse, VR, motion, pressure,
+                /// touchpad).</summary>
+                RowsLanes,
+                /// <summary>Step 3's lookups: each setting's device, pad setting
+                /// and slot found, the devices skipped, the memo's end.</summary>
+                MapRows,
+                /// <summary>Step 4: the slots' devices combined.</summary>
+                Combine,
+                /// <summary>The output causes.</summary>
+                Causes,
+                /// <summary>The macro pass.</summary>
+                MacroPass,
+                /// <summary>The On-Screen Keyboard's tick.</summary>
+                Osk,
+                /// <summary>The hooks' layer-gated keys.</summary>
+                Hooks,
+            }
+
+            private static readonly string[] s_partNames =
+            {
+                "pre", "gather", "holds", "derived", "post", "remote", "gyro", "route", "mirror", "motion",
+                "rowsetup", "gamepad", "lanes", "rows", "combine", "causes", "macros", "osk", "hooks",
+            };
+            private readonly long[] _partTicks = new long[s_partNames.Length];
+            private long _partFrom;
+
+            /// <summary>A timed part starts now.</summary>
+            internal void From() => _partFrom = Stopwatch.GetTimestamp();
+
+            /// <summary>The part since <see cref="From"/> or the last mark ended
+            /// now.</summary>
+            internal void Mark(Part part)
+            {
+                long now = Stopwatch.GetTimestamp();
+                _partTicks[(int)part] += now - _partFrom;
+                _partFrom = now;
+            }
+
+            /// <summary>Test seam: the part's ticks in the window.</summary>
+            internal long PartTicks(Part part) => _partTicks[(int)part];
+
             /// <summary>One device's raw read took <paramref name="ticks"/>:
             /// its wrapper's state copy, or the touchpad reader's, and a
             /// Bliss-Box port's merge.</summary>
@@ -157,8 +228,9 @@ namespace PadForge.Common.Input
             /// and the passes, then ",top=" the short id of the device that
             /// changed on most passes and its two counts. Empty for a window
             /// with no pass. <paramref name="detail"/> is the QUIET line:
-            /// what the count cost a pass, what the raw reads took a pass
-            /// (timed only under PADFORGE_DIAG, <see cref="Armed"/>), and each
+            /// what the count cost a pass, what the raw reads took a pass and
+            /// what each part took (timed only under PADFORGE_DIAG,
+            /// <see cref="Armed"/>), and each
             /// device read in the window, most changed first, with the slots
             /// it is assigned to. Starts the next window.</summary>
             internal string Word(out string detail)
@@ -179,6 +251,9 @@ namespace PadForge.Common.Input
                 _line.Clear();
                 double microseconds = 1e6 / Stopwatch.Frequency / _passes;
                 _line.Append(culture, $"QUIET passes={_passes} cost={_ticks * microseconds:F2}us reads={_readTicks * microseconds:F2}us");
+                _line.Append(" parts");
+                for (int i = 0; i < s_partNames.Length; i++)
+                    _line.Append(culture, $" {s_partNames[i]}={_partTicks[i] * microseconds:F2}");
                 foreach (var d in _order)
                 {
                     _line.Append(culture, $" | {d.Id} \"{d.Name}\" slots=");
@@ -198,6 +273,7 @@ namespace PadForge.Common.Input
                 foreach (var key in gone) _devices.Remove(key);
                 _windowStart = _pass + 1;
                 _passes = _same = _sameBeyondSensors = _ticks = _readTicks = 0;
+                Array.Clear(_partTicks);
                 return word;
             }
         }

@@ -291,6 +291,8 @@ namespace PadForge.Services.Automation
                 _waiting.Remove(session);
                 _sessions.Add(session);
                 _owned[session] = new Owned();
+                // Counted before the session reads a line.
+                ReportReadersLocked();
                 // The lease, judged where its holds and claims are applied.
                 session.Lease = new ControlHolds.Lease(session.LeaseMs, comesBack: session.Kind == AutomationClientKind.Script);
                 ControlHolds.Keep(session.Number, session.Lease);
@@ -328,6 +330,7 @@ namespace PadForge.Services.Automation
                 {
                     _sessions.Remove(session);
                     _settled.Remove(session);
+                    ReportReadersLocked();
                     return;
                 }
                 // Gone from what it owns first, and from the count of
@@ -348,6 +351,7 @@ namespace PadForge.Services.Automation
             lock (_sync)
             {
                 _sessions.Remove(session);
+                ReportReadersLocked();
                 if (session.Resume != null)
                 {
                     long now = _nowMs();
@@ -1060,12 +1064,42 @@ namespace PadForge.Services.Automation
         internal void AttachEngine(IAutomationEngine engine)
         {
             Devices.Attach(engine);
+            // A new engine reads every device until it hears the count once.
+            lock (_sync)
+            {
+                _readersReported = -1;
+                ReportReadersLocked();
+            }
         }
 
         internal void DetachEngine()
         {
             Devices.Detach();
             Watch.EngineStopped();
+        }
+
+        // ── The engine's read gate ──
+
+        /// <summary>Where the count of live sessions goes: the running
+        /// engine's read gate (InputManager.ReportProgramReaders), which
+        /// reads every device while a session is live, since a session can
+        /// ask for any device's state at any time. Test seam.</summary>
+        internal Action<int> ProgramReadersSink { get; set; } = static live => RecorderHost.Engine?.ReportProgramReaders(live);
+
+        /// <summary>The count the sink heard last, -1 before the first and
+        /// after an engine attached. Under _sync.</summary>
+        private int _readersReported = -1;
+
+        /// <summary>Tells the sink the count of program and plugin sessions
+        /// when it changed. Under _sync, so two reports never land out of
+        /// order.</summary>
+        private void ReportReadersLocked()
+        {
+            int live = _sessions.Count;
+            if (live == _readersReported) return;
+            _readersReported = live;
+            try { ProgramReadersSink?.Invoke(live); }
+            catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[AutomationSessions] read gate report threw: " + ex.Message); }
         }
 
         // ── Lines ──

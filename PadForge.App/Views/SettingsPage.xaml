@@ -867,7 +867,7 @@
                                                    FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/><Run Text="{Binding PollingPickTrail, Mode=OneWay}"/></TextBlock>
                                         <ProgressBar IsIndeterminate="True" Height="4" Margin="0,6,0,0"
                                                      AutomationProperties.Name="{Binding Settings_PollingPicking, Source={x:Static strings:Strings.Instance}}"
-                                                     Visibility="{Binding PollingRatePicking, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                     Visibility="{Binding PollingPickMeasuring, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                         <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
                                                     Visibility="{Binding PollingPickLinksShown, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <Button Style="{StaticResource LinkButton}" Margin="0,0,14,0" Content="{Binding PollingPickHowLink}"

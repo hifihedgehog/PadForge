@@ -1743,7 +1743,9 @@ namespace PadForge.Services
                 // override the global setting, and the resolved value lives on
                 // the manager, so reading the setting reported a rate the loop
                 // was not using and sized the gyro smoothing window from it.
-                if (_inputManager != null) return _inputManager.PollingRateHz;
+                // A measurement for the polling rate's pick holds its own rate
+                // (PassRateHz), and the window follows that too.
+                if (_inputManager != null) return _inputManager.PassRateHz();
                 return _mainVm?.Settings?.PollingRateHz ?? InputManager.DefaultPollingRateHz;
             };
 
@@ -2653,6 +2655,7 @@ namespace PadForge.Services
                 // touches PadVMs, so we keep this on the UI thread for
                 // the per-pad iteration).
                 _mainVm.Settings.PropertyChanged -= OnSettingsPropertyChanged;
+                StopRatePick();
                 _mainVm.Dashboard.PropertyChanged -= OnDashboardPropertyChanged;
                 _mainVm.Dashboard.ResetTouchpadOverlayPositionRequested -= OnResetTouchpadOverlayPosition;
                 _mainVm.Dashboard.ResetScreenOverlayPositionRequested -= OnResetScreenOverlayPosition;

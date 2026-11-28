@@ -167,16 +167,56 @@ namespace PadForge.Tests
         [Fact]
         public void WhileItMeasures_TheNoteSaysSoAndHidesItsLinks()
         {
-            var vm = new SettingsViewModel { PollingRatePick = Example, PollingPickHowShown = true };
+            var vm = new SettingsViewModel { PollingRatePick = Example, PollingPickHowShown = true, PollingRatePickEngineRuns = true };
             Assert.True(vm.PollingPickHowOpen);
             vm.PickPollingRateAgainCommand.Execute(null);
             Assert.True(vm.PollingRatePicking);
+            Assert.True(vm.PollingPickMeasuring);
             Assert.Equal("Timing this PC to pick its polling rate…", Note(vm));
             Assert.False(vm.PollingPickLinksShown);
             Assert.False(vm.PollingPickHowLinkShown);
             Assert.False(vm.PollingPickHowOpen);
             vm.PollingRatePicking = false;
             Assert.True(vm.PollingPickHowOpen);
+        }
+
+        [Fact]
+        public void PickAgainWithTheEngineStopped_WaitsForTheNextStartAndSaysSo()
+        {
+            var vm = new SettingsViewModel { PollingRatePick = Example };
+            vm.PickPollingRateAgainCommand.Execute(null);
+            Assert.True(vm.PollingRatePicking);
+            Assert.False(vm.PollingPickMeasuring);
+            Assert.Equal("This PC is timed when the engine starts.", Note(vm));
+            Assert.False(vm.PollingPickLinksShown);
+            vm.PollingRatePickEngineRuns = true;
+            Assert.True(vm.PollingPickMeasuring);
+            Assert.Equal("Timing this PC to pick its polling rate…", Note(vm));
+        }
+
+        /// <summary>The reset and a pick set a level even when the rate stays
+        /// the same, as Custom Rate on the level's own rate is.</summary>
+        [Fact]
+        public void TheResetAndAPickLeaveCustomRateWhenTheRateStaysTheSame()
+        {
+            var vm = new SettingsViewModel();
+            Assert.Equal(1000, vm.PollingRateHz);
+            vm.SelectedPollingRateChoice = Custom(vm);
+            Assert.True(vm.PollingRateIsCustom);
+            vm.ResetSettingCommand.Execute(nameof(SettingsViewModel.PollingRateHz));
+            Assert.Equal(1000, vm.PollingRateHz);
+            Assert.False(vm.PollingRateIsCustom);
+
+            vm.SelectedPollingRateChoice = Level(vm, 500);
+            vm.SelectedPollingRateChoice = Custom(vm);
+            vm.TakePollingRatePick(Example, keepRate: false);
+            Assert.Equal(500, vm.PollingRateHz);
+            Assert.False(vm.PollingRateIsCustom);
+
+            // A first launch's pick that keeps a chosen rate keeps how it shows.
+            vm.SelectedPollingRateChoice = Custom(vm);
+            vm.TakePollingRatePick(Example with { Hz = 250 }, keepRate: true);
+            Assert.True(vm.PollingRateIsCustom);
         }
 
         [Fact]

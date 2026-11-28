@@ -7101,4 +7101,5 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge timed {1} of its own passes on this PC: {2} microseconds each, the wake included, on {0} logical processor. It picks the fastest level up to {3} that keeps PadForge at or under {4} of the whole processor, the figure Task Manager shows.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rate</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>This PC is timed when the engine starts.</value></data>
 </root>

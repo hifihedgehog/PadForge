@@ -51,12 +51,38 @@ namespace PadForge.ViewModels
             }
         }
 
+        private bool _pollingRatePickEngineRuns;
+
+        /// <summary>Whether an engine runs to measure (InputService sets it at
+        /// its start and stop). Pick Again asked while none runs waits for the
+        /// next start, and the note says so.</summary>
+        internal bool PollingRatePickEngineRuns
+        {
+            get => _pollingRatePickEngineRuns;
+            set
+            {
+                if (SetProperty(ref _pollingRatePickEngineRuns, value)) RaisePollingPickNote();
+            }
+        }
+
+        /// <summary>The rate shows as its level again whatever it was: the
+        /// reset and a pick set a level even when the rate stays the same.</summary>
+        internal void LeavePollingRateCustom()
+        {
+            _pollingRateCustomChosen = false;
+            RaisePollingRateRow();
+        }
+
         /// <summary>Takes a pick made for this PC: saved, and its rate set
         /// unless <paramref name="keepRate"/>, which the first launch's pick
         /// asks when a rate was chosen while it measured.</summary>
         internal void TakePollingRatePick(PollingRatePick pick, bool keepRate)
         {
-            if (!keepRate) PollingRateHz = pick.Hz;
+            if (!keepRate)
+            {
+                PollingRateHz = pick.Hz;
+                LeavePollingRateCustom();
+            }
             PollingRatePickOwed = false;
             PollingRatePick = pick;
         }
@@ -186,7 +212,8 @@ namespace PadForge.ViewModels
         {
             var s = Strings.Instance;
             var pick = PollingRatePick;
-            if (PollingRatePicking) return (s.Settings_PollingPicking, string.Empty, string.Empty);
+            if (PollingRatePicking)
+                return (PollingRatePickEngineRuns ? s.Settings_PollingPicking : s.Settings_PollingPickAtStart, string.Empty, string.Empty);
             if (pick == null) return (s.Settings_PollingNoPick + " " + s.Settings_PollingPickTail, string.Empty, string.Empty);
             if (!PollingRateIsCustom && PollingRateHz == pick.Hz)
                 return (string.Empty, pick.AtFirstLaunch ? s.Settings_PollingPickedFirst : s.Settings_PollingPickedAgain, " " + s.Settings_PollingPickTail);
@@ -197,8 +224,11 @@ namespace PadForge.ViewModels
                 format.Substring(at + 3) + " " + s.Settings_PollingPickTail);
         }
 
+        /// <summary>Whether the progress bar shows: while an engine measures.</summary>
+        public bool PollingPickMeasuring => PollingRatePicking && PollingRatePickEngineRuns;
+
         /// <summary>Whether the note's two links show: not while it
-        /// measures. How It Was Picked needs a pick.</summary>
+        /// measures or waits to. How It Was Picked needs a pick.</summary>
         public bool PollingPickLinksShown => !PollingRatePicking;
         public bool PollingPickHowLinkShown => !PollingRatePicking && PollingRatePick != null;
 
@@ -229,6 +259,7 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(PollingPickLead));
             OnPropertyChanged(nameof(PollingPickBold));
             OnPropertyChanged(nameof(PollingPickTrail));
+            OnPropertyChanged(nameof(PollingPickMeasuring));
             OnPropertyChanged(nameof(PollingPickLinksShown));
             OnPropertyChanged(nameof(PollingPickHowLinkShown));
             OnPropertyChanged(nameof(PollingPickHowLink));

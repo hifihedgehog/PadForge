@@ -111,8 +111,32 @@ namespace PadForge.Tests
                 // With no engine running the measurement waits for the next
                 // start, still asked for.
                 Assert.Equal(owed, vm.Settings.PollingRatePicking);
+                Assert.True(vm.Settings.PollingRatePickEngineRuns);
             }
             finally { SettingsManager.Profiles = profiles; }
+        }
+
+        [Fact]
+        public void AnEngineStopEndsTheMeasurementAndClearsTheAsk()
+        {
+            var profiles = SettingsManager.Profiles;
+            try
+            {
+                SettingsManager.Profiles = new List<ProfileData>();
+                var vm = new MainViewModel();
+                using var service = new InputService(vm);
+                vm.Settings.PollingRatePickOwed = true;
+                service.StartRatePick();
+                Assert.True(vm.Settings.PollingRatePicking);
+                service.StopRatePick();
+                Assert.False(vm.Settings.PollingRatePicking);
+                Assert.False(vm.Settings.PollingRatePickEngineRuns);
+                // The first launch's pick stays owed for the next start.
+                Assert.True(vm.Settings.PollingRatePickOwed);
+            }
+            finally { SettingsManager.Profiles = profiles; }
+            string source = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
+            Assert.Matches(@"_mainVm\.Settings\.PropertyChanged -= OnSettingsPropertyChanged;\s+StopRatePick\(\);", source);
         }
     }
 }

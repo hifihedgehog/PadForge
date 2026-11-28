@@ -20,8 +20,22 @@ namespace PadForge.Services
         {
             var settings = _mainVm?.Settings;
             if (settings == null) return;
+            settings.PollingRatePickEngineRuns = true;
             if (settings.PollingRatePickOwed) settings.PollingRatePicking = true;
             RunRatePick();
+        }
+
+        /// <summary>Engine stop: a measurement running ends at once and saves
+        /// nothing, and the ask is cleared. A first launch's pick stays owed
+        /// and runs at the next start. Pick Again asked while the engine is
+        /// stopped waits for the next start (the note says so).</summary>
+        internal void StopRatePick()
+        {
+            _inputManager?.CancelRatePick();
+            var settings = _mainVm?.Settings;
+            if (settings == null) return;
+            settings.PollingRatePickEngineRuns = false;
+            settings.PollingRatePicking = false;
         }
 
         /// <summary>Measures the engine's own pass while

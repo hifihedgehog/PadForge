@@ -6856,4 +6856,5 @@ public class Strings : INotifyPropertyChanged
     public string Settings_PollingPickHow_One_Format => Get("Settings_PollingPickHow_One_Format");
     public string Settings_PollingPickRate => Get("Settings_PollingPickRate");
     public string Settings_PollingPickProcessor => Get("Settings_PollingPickProcessor");
+    public string Settings_PollingPickAtStart => Get("Settings_PollingPickAtStart");
 }

@@ -96,7 +96,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheReportedPollRateFollowsTheResolvedRate()
         {
-            Assert.Contains("if (_inputManager != null) return _inputManager.PollingRateHz;", InputService());
+            Assert.Contains("if (_inputManager != null) return _inputManager.PassRateHz();", InputService());
         }
 
         // C96: a single-slot edit reset every slot's menu runtime.

@@ -141,9 +141,11 @@ namespace PadForge.Services
                 || (_keyboardScreens?.AnyShow ?? false)) return true;
             // Web Menus phones.
             if (_webServer != null) return true;
-            // Player and World Space gyro, shake, lean and tilt read the
-            // gravity low-pass, which steps once a tick.
-            if (GravityInDemand(Environment.TickCount64) || _magCalGuid != Guid.Empty) return true;
+            // Player and World Space gyro, shake, lean, tilt and the compass
+            // read the gravity low-pass, which steps once a tick with a fixed
+            // alpha, so its cutoff is the tick rate. It steps while a device
+            // with a sensor it reads is online, as it always has.
+            if (_gravityDevicesOnline || _magCalGuid != Guid.Empty) return true;
             // Device notes with a decision still counting.
             if (!_deviceNotesQuiet) return true;
             // A layer set to stay keeps its flyout up each tick.
@@ -168,28 +170,6 @@ namespace PadForge.Services
             if (snap != null && PadForge.Engine.Menus.MenuClock.NowMs - snap.StampMs <= 250) return true;
             return _menuOverlay?.IsVisible == true;
         }
-
-        // ── Gravity demand ──
-
-        /// <summary>When the poll thread last read the gravity low-pass, the
-        /// shake envelope or the compass correction, by Environment.TickCount64.</summary>
-        private long _gravityDemandMs = long.MinValue / 2;
-
-        /// <summary>How long a read keeps the low-pass stepping at the UI
-        /// timer's rate. Every consuming descriptor is read on every active
-        /// pass, so a consumer keeps it fresh.</summary>
-        internal const int GravityDemandMs = 1000;
-
-        /// <summary>Poll thread: a consumer read the gravity state. The first
-        /// read while the timer is parked asks for a pass, and the pass sees
-        /// the demand and takes the full rate.</summary>
-        private void NoteGravityDemand()
-        {
-            Volatile.Write(ref _gravityDemandMs, Environment.TickCount64);
-            if (Volatile.Read(ref _uiTimerParked)) RequestUiPass();
-        }
-
-        internal bool GravityInDemand(long nowMs) => nowMs - Volatile.Read(ref _gravityDemandMs) < GravityDemandMs;
 
         // ── Foreground changes ──
 

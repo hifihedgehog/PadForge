@@ -51,6 +51,21 @@ namespace PadForge.Tests
             Assert.Equal(3, changes);
         }
 
+        /// <summary>A window that comes back tells the read gate first, so the
+        /// engine reads every device again before the display lanes that run
+        /// on its return read them.</summary>
+        [Fact]
+        public void A_return_reports_the_window_shown_before_the_lanes_run()
+        {
+            var probe = new AmbientMotionProbe();
+            probe.MarkStartedWithoutWindow();
+            var order = new System.Collections.Generic.List<string>();
+            probe.WindowHiddenChanged += (_, _) => order.Add("shown " + !probe.IsWindowHidden);
+            probe.RenderabilityChanged += (_, _) => order.Add("renders " + !probe.IsWindowMinimized);
+            probe.ApplyWindowState(minimized: false, visible: true, active: true);
+            Assert.Equal(new[] { "shown True", "renders True" }, order);
+        }
+
         [Fact]
         public void The_engine_hears_whether_the_window_is_shown()
         {
@@ -88,8 +103,6 @@ namespace PadForge.Tests
             string service = Text("PadForge.App", "Services", "InputService.cs");
             Assert.Contains("_remoteLinkExposedSnapshot = System.Array.Empty<(RemotePeerDeviceInfo, ISdlInputDevice, UserDevice, RemoteDeltaAccumulator, byte)>();\n                ReportRemoteLinkShared();", service);
             Assert.Contains("_remoteLinkExposedSnapshot = sources.ToArray();\n                ReportRemoteLinkShared();", service);
-            string probe = Text("PadForge.App", "Common", "AmbientMotionProbe.cs");
-            Assert.Contains("IsWindowMinimized = cannotRender;\n            IsWindowHidden = !visible;", probe);
         }
     }
 }

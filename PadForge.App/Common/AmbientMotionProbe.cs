@@ -128,8 +128,10 @@ namespace PadForge.Common
         public void ApplyWindowState(bool minimized, bool visible, bool active)
         {
             bool cannotRender = ComputeCannotRender(minimized, visible);
-            IsWindowMinimized = cannotRender;
+            // Hidden first: the engine reads every device again before the
+            // display lanes that run when the window can render read them.
             IsWindowHidden = !visible;
+            IsWindowMinimized = cannotRender;
             if (cannotRender) IsAppActive = false;
             else if (TakeFirstShow() | active) IsAppActive = true;
         }

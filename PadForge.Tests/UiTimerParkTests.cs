@@ -195,6 +195,36 @@ namespace PadForge.Tests
             Assert.Contains("UiWake.Request();", Text("PadForge.App", "Services", "DreamcastScreenService.cs"));
         }
 
+        private static void Set(object target, string field, object value)
+            => target.GetType().GetField(field, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.SetValue(target, value);
+
+        /// <summary>Each duty that keeps the full rate does, alone. With
+        /// none, the timer may park.</summary>
+        [Fact]
+        public void Each_live_duty_alone_keeps_the_full_rate()
+        {
+            var service = new InputService(new MainViewModel());
+            Set(service, "_deviceNotesQuiet", true);
+            if (ProblemRecorder.Instance.IsCapturing) return;
+            Assert.False(service.UiDutyLive());
+            foreach (var (field, on, off) in new (string, object, object)[]
+            {
+                ("_gravityDevicesOnline", true, false),
+                ("_magCalGuid", Guid.NewGuid(), Guid.Empty),
+                ("_deviceNotesQuiet", false, true),
+                ("_magnifierHeld", true, false),
+                ("_nfcCapableOnline", true, false),
+                ("_idleTeardownPending", true, false),
+                ("_oskOwnerSlot", 0, -1),
+            })
+            {
+                Set(service, field, on);
+                Assert.True(service.UiDutyLive(), field);
+                Set(service, field, off);
+                Assert.False(service.UiDutyLive(), field);
+            }
+        }
+
         [Fact]
         public void A_service_with_the_timer_running_posts_nothing_for_a_request()
         {

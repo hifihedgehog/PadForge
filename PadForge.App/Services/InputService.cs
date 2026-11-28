@@ -1597,7 +1597,6 @@ namespace PadForge.Services
             // matches the v3.2 motion-snapshot default orientation.
             PadForge.Engine.Common.Mapping.SourceCoercion.GravityProvider = deviceGuid =>
             {
-                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid)) return (0f, 0f, -1f);
                 if (!Guid.TryParse(deviceGuid, out var g)) return (0f, 0f, -1f);
                 lock (_gravityStateLock)
@@ -1610,7 +1609,6 @@ namespace PadForge.Services
             // "Motion Shake" pair reads, computed beside the gravity EMA.
             PadForge.Engine.Common.Mapping.SourceCoercion.ShakeEnvelopeProvider = deviceGuid =>
             {
-                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return 0f;
                 lock (_gravityStateLock)
                 {
@@ -1619,7 +1617,6 @@ namespace PadForge.Services
             };
             PadForge.Engine.Common.Mapping.SourceCoercion.ShakeEnvelopeProviderAux = deviceGuid =>
             {
-                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return 0f;
                 lock (_gravityStateLock)
                 {
@@ -1665,7 +1662,6 @@ namespace PadForge.Services
             // left Joy-Con), read by the "Motion Lean L" family.
             PadForge.Engine.Common.Mapping.SourceCoercion.GravityProviderAux = deviceGuid =>
             {
-                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid)) return (0f, 0f, -1f);
                 if (!Guid.TryParse(deviceGuid, out var g)) return (0f, 0f, -1f);
                 lock (_gravityStateLock)
@@ -1689,7 +1685,6 @@ namespace PadForge.Services
             // UpdateCompassEstimates on the same tick as the gravity EMA.
             PadForge.Engine.Common.Mapping.SourceCoercion.CompassYawCorrectionProvider = deviceGuid =>
             {
-                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return null;
                 lock (_gravityStateLock)
                     return _compassCorr.TryGetValue(g, out float c) ? c : (float?)null;
@@ -17962,36 +17957,21 @@ namespace PadForge.Services
         private void UpdateGravityEstimates()
         {
             const float a = 0.02f;
-            // Nothing reads the low-pass while no descriptor asks for it and
-            // the window cannot render, so it rests. The first pass after a
-            // rest seeds every device from its first sample again, as a
-            // device that connects is seeded.
-            if (!GravityInDemand(Environment.TickCount64) && _magCalGuid == Guid.Empty
-                && PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized)
-            {
-                _gravityResting = true;
-                return;
-            }
-            if (_gravityResting)
-            {
-                _gravityResting = false;
-                _lastGravityTickMs = 0;
-                lock (_gravityStateLock)
-                {
-                    _gravityState.Clear();
-                    _gravityStateAux.Clear();
-                    _shakeState.Clear();
-                    _shakeStateAux.Clear();
-                }
-            }
             // Real tick delta for the compass integrator (#271 item 5):
             // the UI tick is nominally 60 Hz but not guaranteed.
             long nowTickMs = Environment.TickCount64;
+            // A pass with no such device online steps nothing, and the timer
+            // may park then: the first step after one counts one tick.
+            if (!_gravityDevicesOnline && _lastGravityTickMs != 0)
+                _lastGravityTickMs = nowTickMs - UiTimerIntervalMs;
             float dt = _lastGravityTickMs == 0
                 ? 0.016f
                 : Math.Clamp((nowTickMs - _lastGravityTickMs) / 1000f, 0.001f, 0.25f);
             _lastGravityTickMs = nowTickMs;
             var devs = SettingsManager.UserDevices?.Items;
+            bool stepped = false;
+            try
+            {
             if (devs == null) return;
             lock (SettingsManager.UserDevices.SyncRoot)
             lock (_gravityStateLock)
@@ -18001,6 +17981,8 @@ namespace PadForge.Services
                     if (d == null || !d.IsOnline) continue;
                     var st = d.InputState;
                     if (st == null) continue;
+                    stepped |= d.HasAccel || d.HasAccelAux
+                        || (d.Device is PadForge.Engine.SdlDeviceWrapper mw && mw.HasSwitch2Magnetometer);
 
                     if (d.HasAccel && st.Accel != null && st.Accel.Length >= 3)
                     {
@@ -18043,6 +18025,8 @@ namespace PadForge.Services
                     UpdateCompassEstimate(d, st, dt);
                 }
             }
+            }
+            finally { _gravityDevicesOnline = stepped; }
         }
 
         /// <summary>One shake-state step (#364). The baseline g0 tracks the
@@ -18079,7 +18063,11 @@ namespace PadForge.Services
         // All under _gravityStateLock (written here on the UI tick, read
         // by the provider from the poll thread).
         private long _lastGravityTickMs;
-        private bool _gravityResting;
+
+        /// <summary>The last pass found an online device the low-pass steps:
+        /// an accelerometer, an auxiliary one, or a Switch 2 magnetometer.
+        /// The UI timer keeps its rate while one is online (UiDutyLive).</summary>
+        private bool _gravityDevicesOnline;
         private readonly Dictionary<Guid, (float integYaw, bool seeded)> _compassState = new();
 
         // Figure-8 magnetometer calibration capture (#271 item 5): the
@@ -21516,6 +21504,10 @@ namespace PadForge.Services
         {
             if (profile == null)
                 return;
+
+            // The pass after it carries the profile to the engine, applied
+            // from the Automation pipe or a dialog with the timer parked too.
+            RequestUiPass();
 
             _settingsService?.InvalidateAssignmentSnapshot();
 

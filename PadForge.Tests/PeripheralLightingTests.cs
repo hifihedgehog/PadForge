@@ -888,6 +888,39 @@ namespace PadForge.Tests
             Assert.Null(last);
         }
 
+        /// <summary>The watcher looks when a phase is due to change: the end
+        /// of the grace window, the lapse, and at once while a phase differs
+        /// from the one it last reported. A controller with no game color
+        /// keeps no watcher, where it looked every 250 ms.</summary>
+        [Fact]
+        public void TheGameColorWatcher_LooksOnlyWhenAPhaseIsDueToChange()
+        {
+            var bar = new GameLightbar();
+            long t0 = 1_000_000;
+            Assert.Equal(long.MaxValue, bar.NextChangeAt(t0));
+            GameLightbarCapture.Publish(0, bar);
+            Assert.Equal(System.Threading.Timeout.Infinite, GameLightbarCapture.NextWatchMs(t0));
+
+            bar.Capture(1, 2, 3, t0);
+            Assert.Equal(t0 + GameLightbarCapture.GraceMs, bar.NextChangeAt(t0 + 10));
+            Assert.Equal(1, GameLightbarCapture.NextWatchMs(t0 + 10));
+            bar.ReportedPhase = GameLightbarPhase.Fresh;
+            Assert.Equal((int)GameLightbarCapture.GraceMs - 10, GameLightbarCapture.NextWatchMs(t0 + 10));
+
+            long held = t0 + GameLightbarCapture.GraceMs;
+            Assert.Equal(held - GameLightbarCapture.GraceMs + GameLightbarCapture.LapseMs, bar.NextChangeAt(held));
+            bar.ReportedPhase = GameLightbarPhase.Held;
+            bar.NoteFrame(held + 5000);
+            Assert.Equal(held + 5000 + GameLightbarCapture.LapseMs, bar.NextChangeAt(held + 5000));
+
+            long gone = held + 5000 + GameLightbarCapture.LapseMs;
+            Assert.Equal(long.MaxValue, bar.NextChangeAt(gone));
+            Assert.Equal(1, GameLightbarCapture.NextWatchMs(gone));
+            bar.ReportedPhase = GameLightbarPhase.None;
+            Assert.Equal(System.Threading.Timeout.Infinite, GameLightbarCapture.NextWatchMs(gone));
+            GameLightbarCapture.Withdraw(0, bar);
+        }
+
         /// <summary>A reorder swap moves each controller's color with it,
         /// whichever controller moves first.</summary>
         [Fact]

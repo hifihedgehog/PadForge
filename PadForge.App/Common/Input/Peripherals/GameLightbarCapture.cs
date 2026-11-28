@@ -69,6 +69,22 @@ namespace PadForge.Common.Input.Peripherals
             Volatile.Write(ref _frameTick, 0);
         }
 
+        /// <summary>When the phase next changes with no new frame: the end of
+        /// the grace window while the color is fresh, the lapse while it is
+        /// held, and never with no color. A frame that comes first moves it
+        /// later, never sooner.</summary>
+        public long NextChangeAt(long now)
+        {
+            long packed = Volatile.Read(ref _lightbar);
+            if (packed == 0) return long.MaxValue;
+            long frameTick = Volatile.Read(ref _frameTick);
+            if (Lapsed(packed, frameTick, now)) return long.MaxValue;
+            Unpack(packed, out long tick, out _);
+            return now - tick < GameLightbarCapture.GraceMs
+                ? tick + GameLightbarCapture.GraceMs
+                : Math.Max(tick, frameTick) + GameLightbarCapture.LapseMs;
+        }
+
         public GameLightbarPhase Phase(long now)
         {
             long packed = Volatile.Read(ref _lightbar);
@@ -132,7 +148,9 @@ namespace PadForge.Common.Input.Peripherals
     /// color, the end of the grace window and the lapse each ask that slot's
     /// dispatcher for a pass (<see cref="UserEffectsDispatcher.RequestPeripheralRefresh"/>):
     /// the color on the output reader thread, the two timeouts from a
-    /// watcher that runs while any controller is registered.</para>
+    /// watcher that looks when a phase is due to change and sleeps while no
+    /// slot holds a game color. It looked every 250 ms while any controller
+    /// was registered, a game or not.</para>
     /// </summary>
     internal static class GameLightbarCapture
     {
@@ -144,8 +162,10 @@ namespace PadForge.Common.Input.Peripherals
         /// game is treated as gone.</summary>
         internal const long LapseMs = 15_000;
 
-        /// <summary>How often the watcher looks for a phase change.</summary>
-        internal const int WatchMs = 250;
+        private static int s_looks;
+
+        /// <summary>The watcher's looks so far, for the tests.</summary>
+        internal static int Looks => Volatile.Read(ref s_looks);
 
         private static readonly GameLightbar[] s_bySlot = new GameLightbar[InputManager.MaxPads];
         private static readonly object s_watchLock = new();
@@ -158,8 +178,7 @@ namespace PadForge.Common.Input.Peripherals
         {
             if ((uint)padIndex >= (uint)s_bySlot.Length || source == null) return;
             Volatile.Write(ref s_bySlot[padIndex], source);
-            lock (s_watchLock)
-                s_watch ??= new Timer(_ => Watch(), null, WatchMs, WatchMs);
+            ArmWatch();
         }
 
         /// <summary>A controller left this slot. A controller that already
@@ -193,6 +212,7 @@ namespace PadForge.Common.Input.Peripherals
         {
             if ((uint)padIndex >= (uint)s_bySlot.Length) return;
             Volatile.Read(ref s_bySlot[padIndex])?.Clear();
+            ArmWatch();
         }
 
         public static void Read(int padIndex, long nowMs, out int? fresh, out int? last)
@@ -205,13 +225,52 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>A new game color on this slot. Called from the output
         /// reader thread, which only queues the dispatcher's pass.</summary>
-        public static void NotifyChanged(int padIndex) => UserEffectsDispatcher.RequestPeripheralRefresh(padIndex);
+        public static void NotifyChanged(int padIndex)
+        {
+            UserEffectsDispatcher.RequestPeripheralRefresh(padIndex);
+            ArmWatch();
+        }
+
+        /// <summary>How long until the watcher must look: at once while a
+        /// slot's phase differs from the one last reported, else at the
+        /// soonest phase change any slot's color is due, and never while no
+        /// slot holds a game color.</summary>
+        internal static int NextWatchMs(long now)
+        {
+            long next = long.MaxValue;
+            for (int pad = 0; pad < s_bySlot.Length; pad++)
+            {
+                var source = Volatile.Read(ref s_bySlot[pad]);
+                if (source == null) continue;
+                if (source.Phase(now) != source.ReportedPhase) return 1;
+                next = Math.Min(next, source.NextChangeAt(now));
+            }
+            return next == long.MaxValue ? Timeout.Infinite : (int)Math.Clamp(next - now, 1, int.MaxValue);
+        }
+
+        /// <summary>Arms the watcher's one tick for <see cref="NextWatchMs"/>,
+        /// under the lock, so the last arm reads the newest colors.</summary>
+        private static void ArmWatch()
+        {
+            lock (s_watchLock)
+            {
+                int due = NextWatchMs(Environment.TickCount64);
+                if (due == Timeout.Infinite)
+                {
+                    s_watch?.Change(Timeout.Infinite, Timeout.Infinite);
+                    return;
+                }
+                s_watch ??= new Timer(_ => Watch(), null, Timeout.Infinite, Timeout.Infinite);
+                s_watch.Change(due, Timeout.Infinite);
+            }
+        }
 
         private static void Watch()
         {
             // Timer callbacks overlap when one runs long. The phases each
             // controller last reported belong to one pass at a time.
             if (Interlocked.Exchange(ref s_watchBusy, 1) != 0) return;
+            Interlocked.Increment(ref s_looks);
             try
             {
                 long now = Environment.TickCount64;
@@ -239,6 +298,7 @@ namespace PadForge.Common.Input.Peripherals
             {
                 Volatile.Write(ref s_watchBusy, 0);
             }
+            ArmWatch();
         }
 
         /// <summary>Test seam: forgets every slot and stops the watcher.</summary>

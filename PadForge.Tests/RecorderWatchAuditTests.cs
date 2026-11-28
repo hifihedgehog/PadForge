@@ -357,5 +357,32 @@ namespace PadForge.Tests
                 && e.Payload.StartsWith("force failed making a spring effect", StringComparison.Ordinal));
             Assert.Equal(0, allocated);
         }
+
+        /// <summary>RecordingCapture.Active and ForceTrace.Sink are one per
+        /// process, and the recorder's ears write through whichever capture
+        /// Active names. A test class that sets either runs in this
+        /// collection, so no other class that sets one runs beside it. The
+        /// macro action's test once ran beside the nine-failure test above
+        /// and pointed Active at its own capture mid-loop: the ear wrote each
+        /// kind again for a device that capture did not know, or nothing at
+        /// all once the other test put back the Active it found.</summary>
+        [Fact]
+        public void EveryClassThatSetsTheRecordingStatics_RunsInThisCollection()
+        {
+            var sets = new System.Text.RegularExpressions.Regex(@"\b(?:RecordingCapture\.Active|ForceTrace\.Sink)\s*=(?!=)");
+            string dir = Path.Combine(OffLimitsSource.RepoRoot(), "PadForge.Tests");
+            string bin = Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar;
+            string obj = Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar;
+            var outside = Directory.EnumerateFiles(dir, "*.cs", SearchOption.AllDirectories)
+                .Where(f => !f.Contains(bin, StringComparison.OrdinalIgnoreCase) && !f.Contains(obj, StringComparison.OrdinalIgnoreCase))
+                .Where(f =>
+                {
+                    string text = File.ReadAllText(f);
+                    return sets.IsMatch(text) && !text.Contains("[Collection(\"RecordingFolderStatics\")]", StringComparison.Ordinal);
+                })
+                .Select(Path.GetFileName)
+                .ToList();
+            Assert.Empty(outside);
+        }
     }
 }

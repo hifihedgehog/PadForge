@@ -24,8 +24,12 @@ namespace PadForge.Tests
     /// keyboards and mice, the one switch that writes typed letters and
     /// numbers as one key, Keep the Last 60 Seconds, a recording finished at
     /// the next start, the check that refuses to start, the search at the
-    /// stop, the macro action and the Diagnostics card's rows.
+    /// stop, the macro action and the Diagnostics card's rows. The macro
+    /// action's test points the process-wide RecordingCapture.Active at a
+    /// capture of its own, so the class runs in the collection of the other
+    /// classes that set it, never beside them.
     /// </summary>
+    [Collection("RecordingFolderStatics")]
     public class ProblemRecorderTests
     {
         private static UserDevice Mouse()

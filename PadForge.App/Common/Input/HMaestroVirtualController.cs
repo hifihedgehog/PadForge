@@ -348,8 +348,10 @@ namespace PadForge.Common.Input
             // stick axes, as HIDMaestro's HMGamepadStateHelpers.StandardAxes
             // fills them, and only a profile that declares no such stick
             // takes the XInput convention. The plain DualShock 3 (SIXAXIS)
-            // has no axis map and its right stick on Z and Rz, and the
-            // convention put that stick on Rx and Ry, which it does not have.
+            // declares its right stick on Z and Rz, where the convention put
+            // that stick on Rx and Ry. From HIDMaestro 2.4.1 its axis map
+            // names Z and Rz for that stick and Rx and Ry for L2 and R2,
+            // which its report 0x01 sends at bytes 18 and 19.
             var declaredSticks = _profile.Sticks;
             HMAxis StickAxis(int stick, bool y, HMAxis convention)
             {
@@ -364,8 +366,9 @@ namespace PadForge.Common.Input
             _axRightTrigger = ResolveAxisByRole("rightTrigger", HMAxis.Rz);
             // A trigger never lands on an axis a stick holds (StandardAxes:
             // "keeps its right stick, and the trigger values go nowhere").
-            // The DualShock 3's Z and Rz are its right stick, so its
-            // triggers wrote over it.
+            // A profile whose right stick sits on Z and Rz and whose axis map
+            // names no trigger (switch-pro-usb, logitech-f310) would have its
+            // triggers write over that stick.
             if (HeldByStick(_axLeftTrigger)) _axLeftTrigger = HMAxis.None;
             if (HeldByStick(_axRightTrigger)) _axRightTrigger = HMAxis.None;
 

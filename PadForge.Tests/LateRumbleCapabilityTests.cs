@@ -147,7 +147,9 @@ namespace PadForge.Tests
 
         /// <summary>The state read asks on both read paths, beside the
         /// firmware it reads again for the same reason, and not in the
-        /// gamepad path alone.</summary>
+        /// gamepad path alone. The gamepad path takes the snapshot
+        /// GetCurrentState read, so its signature is matched to the open
+        /// parenthesis.</summary>
         [Fact]
         public void TheStateReadAsksOnBothReadPaths()
         {
@@ -162,7 +164,7 @@ namespace PadForge.Tests
             Assert.True(firmware >= 0 && ask > firmware && done > ask, "the state read does not ask after the firmware read");
             // Once, and the gamepad path has no second copy.
             Assert.Equal(ask, body.LastIndexOf("TakeLateRumbleCapability(", StringComparison.Ordinal));
-            int gamepad = source.IndexOf("private CustomInputState GetGamepadState()", StringComparison.Ordinal);
+            int gamepad = source.IndexOf("private CustomInputState GetGamepadState(", StringComparison.Ordinal);
             Assert.True(gamepad > end);
             Assert.DoesNotContain("TakeLateRumbleCapability(", source.Substring(gamepad));
         }

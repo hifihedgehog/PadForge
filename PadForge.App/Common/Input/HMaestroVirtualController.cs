@@ -144,20 +144,42 @@ namespace PadForge.Common.Input
         // SubmitRawHidState, and Sony rides the extended overload).
         // See the contract note at the skip site.
         //
-        // 16 ms, NOT longer: the GIP companion's stale watchdog counts
-        // READS (companion.c ReadGipData, incremented by the 8 ms pump AND
-        // by every IOCTL_XUSB_GET_STATE), and at >500 unchanged-SeqNo reads
-        // it tears the mapping down and zeroes the XInput state. A 250 ms
-        // keepalive let any consumer mix totaling ~2 000 reads/sec force
-        // repeated one-frame releases of held inputs (audit
-        // 2026-07-16). 16 ms tolerates ~31 000 reads/sec, which matches the
-        // watchdog margin the slowest configurable baseline poll interval
-        // (16 ms) already had, and still cuts idle submits ~94% at the
-        // default 1 kHz poll.
+        // An unchanged frame is sent again every 16 ms. The interval was set
+        // in July 2026 against HIDMaestro before v1.3.19, whose XUSB
+        // companion zeroed the XInput state after 500 reads of an unchanged
+        // SeqNo, and whose driver recycled its handles after every 500 ms
+        // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and the
+        // bundled 2.4.0 keeps that: the companion remaps after 500 such
+        // reads and keeps the last frame's state (companion.c
+        // ReadGipDataLocked), and the driver recycles after 8 idle 500 ms
+        // waits and keeps the frame it read last (driver.c
+        // SharedInputWorkerProc). What the resend still does: each one
+        // advances SeqNo, so the companion skips that remap and the driver
+        // that recycle, and HID readers of the device get one more report
+        // of the unchanged state. XInput readers see no change, since the
+        // companion counts a packet only when the decoded state changes
+        // (companion.c CompanionReportLocked). PADFORGE_XBOX_KEEPALIVE=0
+        // stops the resend, for a bench.
         private Gamepad _lastSubmittedGp;
         private long _lastSubmitTick;
         private bool _hasSubmitted;
         private const int SubmitKeepaliveMs = 16;
+
+        /// <summary>PADFORGE_XBOX_KEEPALIVE=0 at launch: the plain path sends
+        /// an unchanged frame once, never again. Unset or any other value, the
+        /// 16 ms resend runs.</summary>
+        private static readonly bool s_xboxKeepalive =
+            KeepaliveFromEnvironment(System.Environment.GetEnvironmentVariable("PADFORGE_XBOX_KEEPALIVE"));
+
+        /// <summary>The bench switch's reading of its value: only "0" turns
+        /// the resend off.</summary>
+        internal static bool KeepaliveFromEnvironment(string value) => value != "0";
+
+        /// <summary>True when the plain path skips this frame: one has gone
+        /// out before, this one is the same, and the resend is off or not due
+        /// (<paramref name="sinceLastMs"/> under the keepalive).</summary>
+        internal static bool SkipsUnchangedFrame(bool hasSubmitted, bool same, long sinceLastMs, bool keepalive)
+            => hasSubmitted && same && (!keepalive || sinceLastMs < SubmitKeepaliveMs);
 
         /// <summary>True for a profile whose inbound feedback is decoded here
         /// rather than read off a PID block in its descriptor. A gate that
@@ -968,25 +990,14 @@ namespace PadForge.Common.Input
             // identical frame: the driver reads a seqlocked LATCH (shared
             // section, HMController class doc: "no internal pumping thread;
             // the consumer drives the cadence"), so skipping an identical
-            // write changes nothing for state-latching consumers. Three
-            // driver watchdogs bound how long SeqNo may sit still:
-            //   * driver.c SharedInputWorkerProc: recycles all handles on any
-            //     500 ms without an event signal (WAIT_TIMEOUT -> recycle).
-            //   * driver.c: staleWakeups > 250 signals-without-SeqNo-advance
-            //     recycles too (keepalives advance SeqNo, resetting it).
-            //   * companion.c ReadGipData: > 500 consecutive unchanged-SeqNo
-            //     READS (8 ms pump + every XInput GET_STATE) tears the GIP
-            //     mapping down and DecodeGipToXInput ZEROES the XInput
-            //     state. The count is read-rate-bound, not time-bound, which
-            //     is why the keepalive is 16 ms (see the field note).
-            // Changes still submit the same tick they happen, so latency is
-            // untouched; only redundant identical frames drop. RawInput
-            // consumers see idle reports at ~62 Hz instead of the poll rate,
-            // which is within the app's configurable baseline range.
+            // write changes nothing for state-latching consumers. A change
+            // submits the same tick it happens, so latency is untouched. An
+            // unchanged frame goes out again every 16 ms (the field note says
+            // what that resend does at HIDMaestro 2.4.0), so Raw Input
+            // readers see idle reports at about 62 Hz.
             long nowTick = Environment.TickCount64;
-            if (_hasSubmitted
-                && nowTick - _lastSubmitTick < SubmitKeepaliveMs
-                && FrameContent.Same(in gp, in _lastSubmittedGp))
+            if (SkipsUnchangedFrame(_hasSubmitted, FrameContent.Same(in gp, in _lastSubmittedGp),
+                    nowTick - _lastSubmitTick, s_xboxKeepalive))
             {
                 return;
             }
@@ -1325,12 +1336,12 @@ namespace PadForge.Common.Input
             if (_target == null) return;
             TickFfb();
 
-            // Idle dedup, the EXACT basic-path shape (16 ms keepalive):
-            // identical frame within the window skips the seqlock publish +
-            // SetEvent. driver.c bounds how long SeqNo may sit still (500 ms
-            // wait-timeout recycle; 250 stale WAKES recycle), and the 16 ms
-            // keepalive republishes well inside both. Motion frames never
-            // dedup: SensorTimestamp must advance for downstream fusion.
+            // Idle dedup, the basic path's shape (16 ms keepalive): an
+            // identical frame within the window skips the seqlock publish
+            // and SetEvent, and one past it goes out again (the field note
+            // on SubmitKeepaliveMs says what that resend does at HIDMaestro
+            // 2.4.0). Motion frames never dedup: SensorTimestamp must
+            // advance for downstream fusion.
             long nowRawTick = Environment.TickCount64;
             if (!s_noRawDedup
                 && _hasRawSubmitted

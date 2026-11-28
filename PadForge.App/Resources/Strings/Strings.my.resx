@@ -3259,7 +3259,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>ပရိုဖိုင်အသစ်</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>၎င်းကို ဖွင့်သော ဂိမ်းများ</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>စစ်ဆေးနှုန်း</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>မူလ (အထွေထွေ ဆက်တင်)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>အထွေထွေ နှုန်းကို သုံးရန်</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>ပရိုဖိုင် “{0}” အသက်ဝင်နေစဉ် အစားထိုးထားသည်: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>ကွန်ထရိုလာတိုင်း၏ မက်ပင်းများနှင့် ဆက်တင်များကို အမည်တစ်ခုတည်းအောက်တွင် သိမ်းဆည်းသည်။ ၎င်း၏ ဂိမ်းတစ်ခု ရှေ့တွင်ရှိသည့်အခါ အလိုအလျောက် ဖွင့်သည်။</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>ပရိုဖိုင်သည် ၎င်း၏ ဂိမ်းတစ်ခု ရှေ့တွင်ရှိသည့်အခါ အလိုအလျောက် ဖွင့်သည်။</value></data>
@@ -6220,4 +6220,32 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge သည် Python ကို မတွေ့ပါ: မှတ်ပုံတင်ထားသော၊ Microsoft Store မှ ထည့်သွင်းထားသော၊ py launcher က ဖော်ပြသော သို့မဟုတ် သင့် PATH ပေါ်တွင် ရှိသော Python တစ်ခုမျှ မရှိပါ။</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge တွေ့ရှိသော မည်သည့် Python မျှ {0} စက္ကန့်အတွင်း မဖြေပါ။</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>လုပ်ဆောင်မှုသည် PadForge သိသော အကြောင်းရင်း မပေးခဲ့ပါ။</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>စွမ်းအင်ချွေတာ</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>ပေါ့ပါး</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>မျှတ</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>တုံ့ပြန်မှုကောင်း</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>မြန်</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>ပိုမြန်</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>အမြန်ဆုံး</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>အမြင့်ဆုံး</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>စိတ်ကြိုက် နှုန်း</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ဟတ်ဇ်ဖြင့် စိတ်ကြိုက် စစ်ဆေးနှုန်း</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ဤ PC အတွက် ရွေးထားသည်</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}၊ {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ပထမဆုံး ဖွင့်ချိန်တွင် ဤ PC အတွက် ရွေးထားသည်။</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ပထမဆုံး ဖွင့်ချိန်တွင် ဤ PC အတွက် ရွေးထားသည်: {0}။</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ဤ PC အတွက် ထပ်မံ ရွေးထားသည်။</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ဤ PC အတွက် ထပ်မံ ရွေးထားသည်: {0}။</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ဤ PC အတွက် အဆင့် မရွေးရသေးပါ။</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>နှုန်း မြင့်လေ ပိုမြန်စွာ တုံ့ပြန်ပြီး ပရိုဆက်ဆာ အချိန်ကို ပိုသုံးလေ ဖြစ်သည်။</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>စစ်ဆေးနှုန်း ရွေးရန် ဤ PC ကို အချိန်တိုင်းနေသည်…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>ရွေးချယ်ခဲ့ပုံ</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ရွေးချယ်ခဲ့ပုံကို ဖျောက်ရန်</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ထပ်မံ ရွေးရန်</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>ဤ PC အတွက် ရွေးရန်</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ၎င်း၏ ကိုယ်ပိုင် လုပ်ဆောင်မှု အကြိမ်ပတ် {1} ကို အချိန်တိုင်းခဲ့သည်: လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0} ခုပေါ်တွင် နိုးထချိန် အပါအဝင် တစ်ကြိမ်လျှင် {2} မိုက်ခရိုစက္ကန့်။ PadForge ကို Task Manager ပြသော ပရိုဆက်ဆာ တစ်ခုလုံး၏ {4} သို့မဟုတ် ထို့အောက်တွင် ထားနိုင်သည့် {3} အဆင့်အထိ အမြန်ဆုံး အဆင့်ကို ရွေးသည်။</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ၎င်း၏ ကိုယ်ပိုင် လုပ်ဆောင်မှု အကြိမ်ပတ် {1} ကို အချိန်တိုင်းခဲ့သည်: လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0} ခုပေါ်တွင် နိုးထချိန် အပါအဝင် တစ်ကြိမ်လျှင် {2} မိုက်ခရိုစက္ကန့်။ PadForge ကို Task Manager ပြသော ပရိုဆက်ဆာ တစ်ခုလုံး၏ {4} သို့မဟုတ် ထို့အောက်တွင် ထားနိုင်သည့် {3} အဆင့်အထိ အမြန်ဆုံး အဆင့်ကို ရွေးသည်။</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>နှုန်း</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ပရိုဆက်ဆာ</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>အင်ဂျင် စတင်သည့်အခါ ဤ PC ကို အချိန်တိုင်းသည်။</value></data>
 </root>

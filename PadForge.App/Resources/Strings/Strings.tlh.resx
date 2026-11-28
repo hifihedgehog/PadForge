@@ -3504,7 +3504,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>tu'qom chu'</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>lo'bogh Qujmey</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>laD chaDvay'</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>motlh (Hoch DuH)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Hoch DuH chaDvay' yIlo'</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>“{0}” tu'qom lo'lu'taHvIS: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>wa' pongDaq Hoch SeHjan neltaHghachmey DuHmey je pol. wa' QujDaj Dalo'taHvIS, tu'qom lo' PadForge.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>wa' QujDaj Dalo'taHvIS, tu'qom lo' PadForge.</value></data>
@@ -7074,4 +7074,32 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>vaghlogh muj nIDlu'pu'mo', SoQ ghItlhlu'bogh ngoq. {0} ghoSpa', QaptaH QR ngoq.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>rInpu' ngoq. jan yInel leQ, ngoq chu' chenmoH.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>{0} SIr'o' ngoq 'aqroS 'uch PadForge. wa'DIch, 'oHvaD chaw' yIteq.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Do jot</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Do ngeD</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Do ngaD</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Do jej</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Do jen</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Do jenqu'</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Do jenchu'</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Do veH</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>lo'wI' wIv chaDvay'</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>lo'wI' wIv laD chaDvay', chaDvay' mI'</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>De'wI'vamvaD wIvlu'pu'</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>wa'DIch taghDI' PadForge, De'wI'vamvaD wIvlu'pu'.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>wa'DIch taghDI' PadForge, De'wI'vamvaD wIvlu'pu': {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>De'wI'vamvaD wIvqa'lu'pu'.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>De'wI'vamvaD wIvqa'lu'pu': {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>De'wI'vamvaD Do wIvlu'pu'be'.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>chaDvay' law' lo'lu'DI', nom jang PadForge 'ej De'wI' poH law' lo'.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>laD chaDvay'Daj wIvmeH De'wI'vam poHtaH…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>wIvpu'ghach De'</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>wIvpu'ghach De' yISo'</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>yIwIvqa'</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>De'wI'vamvaD yIwIv</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>De'wI'vamDaq {1} laDmeH Qu'Daj poHpu' PadForge. Hoch Qu' {2} lup 'ay' poQ (wa' lupDaq 'uy' lup 'ay' tu'lu'), jonta' vemmoHlu'meH poH je, 'ej {0} meq De'wI' lo'lu'. {3} juSbe'bogh 'aqroS Do wIv PadForge, {4} Hoch meq De'wI' poH juSbe'chugh PadForge lo'bogh poH, Task Manager 'aghbogh mI'.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>De'wI'vamDaq {1} laDmeH Qu'Daj poHpu' PadForge. Hoch Qu' {2} lup 'ay' poQ (wa' lupDaq 'uy' lup 'ay' tu'lu'), jonta' vemmoHlu'meH poH je, 'ej {0} meq De'wI' lo'lu'. {3} juSbe'bogh 'aqroS Do wIv PadForge, {4} Hoch meq De'wI' poH juSbe'chugh PadForge lo'bogh poH, Task Manager 'aghbogh mI'.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>chaDvay'</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>De'wI'</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>taghDI' jonta', De'wI'vam poHlu'.</value></data>
 </root>

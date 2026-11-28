@@ -3255,7 +3255,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>አዲስ መገለጫ</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>የሚጭኑት ጨዋታዎች</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>የንባብ ድግግሞሽ</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ነባሪ (አጠቃላይ ቅንብር)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>አጠቃላዩን ድግግሞሽ ተጠቀም</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>መገለጫ «{0}» ገባሪ ሆኖ ሳለ ተሽሯል: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>የእያንዳንዱን መቆጣጠሪያ ማዛመጃዎችና ቅንብሮች በአንድ ስም ያስቀምጣል። ከጨዋታዎቹ አንዱ ፊት ለፊት ሲሆን በራሱ ይጫናል።</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>መገለጫ ከጨዋታዎቹ አንዱ ፊት ለፊት ሲሆን በራሱ ይጫናል።</value></data>
@@ -6201,4 +6201,32 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ምንም Python አያገኝም፦ የተመዘገበ፣ ከMicrosoft Store የተጫነ፣ በpy ማስጀመሪያ የተዘረዘረ ወይም በእርስዎ PATH ላይ ያለ የለም።</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge ያገኘው ምንም Python በ{0} ሰከንድ ውስጥ አልመለሰም።</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>ሂደቱ PadForge የሚያውቀውን ምክንያት አልሰጠም።</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>ኃይል ቆጣቢ</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>ቀላል</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>የተመጣጠነ</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>ምላሽ ሰጪ</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>ፈጣን</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>የበለጠ ፈጣን</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>እጅግ ፈጣን</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>ከፍተኛ</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>ብጁ ድግግሞሽ</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ብጁ የንባብ ድግግሞሽ በኸርትዝ</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ለዚህ ኮምፒውተር የተመረጠ</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}፣ {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>በመጀመሪያ ሲጀመር ለዚህ ኮምፒውተር ተመርጧል።</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>በመጀመሪያ ሲጀመር ለዚህ ኮምፒውተር ተመርጧል፦ {0}።</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ለዚህ ኮምፒውተር እንደገና ተመርጧል።</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ለዚህ ኮምፒውተር እንደገና ተመርጧል፦ {0}።</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ለዚህ ኮምፒውተር ምንም ደረጃ አልተመረጠም።</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ከፍ ያሉ ድግግሞሾች ቶሎ ምላሽ ይሰጣሉ እና ተጨማሪ የፕሮሰሰር ጊዜ ይወስዳሉ።</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>የንባብ ድግግሞሹን ለመምረጥ ይህን ኮምፒውተር በመለካት ላይ…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>እንዴት እንደተመረጠ</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>እንዴት እንደተመረጠ ደብቅ</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>እንደገና ምረጥ</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>ለዚህ ኮምፒውተር ምረጥ</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge በዚህ ኮምፒውተር ላይ የራሱን {1} ዙሮች ለክቷል፦ እያንዳንዱ {2} ማይክሮሰከንድ፣ መቀስቀሱን ጨምሮ፣ በ{0} ሎጂካዊ ፕሮሰሰሮች ላይ። እስከ ደረጃ {3} ድረስ፣ PadForge ከጠቅላላው ፕሮሰሰር ከ{4} በላይ እንዳይጠቀም የሚያደርገውን ፈጣኑን ደረጃ ይመርጣል። ይህ ተግባር አስተዳዳሪ የሚያሳየው አኃዝ ነው።</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge በዚህ ኮምፒውተር ላይ የራሱን {1} ዙሮች ለክቷል፦ እያንዳንዱ {2} ማይክሮሰከንድ፣ መቀስቀሱን ጨምሮ፣ በ{0} ሎጂካዊ ፕሮሰሰር ላይ። እስከ ደረጃ {3} ድረስ፣ PadForge ከጠቅላላው ፕሮሰሰር ከ{4} በላይ እንዳይጠቀም የሚያደርገውን ፈጣኑን ደረጃ ይመርጣል። ይህ ተግባር አስተዳዳሪ የሚያሳየው አኃዝ ነው።</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>ድግግሞሽ</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ፕሮሰሰር</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ሞተሩ ሲጀምር ይህ ኮምፒውተር ይለካል።</value></data>
 </root>

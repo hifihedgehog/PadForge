@@ -3503,7 +3503,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profil baru</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Game yang memuatnya</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Laju polling</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Default (pengaturan global)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Gunakan laju global</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Digantikan selama profil “{0}” aktif: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Menyimpan pemetaan dan pengaturan setiap kontroler di bawah satu nama. Profil dimuat sendiri saat salah satu gamenya berada di depan.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profil dimuat sendiri saat salah satu gamenya berada di depan.</value></data>
@@ -6998,6 +6998,34 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Kode yang diketik ditutup setelah lima kali salah. Kode QR tetap berfungsi sampai {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kode telah habis. Pasangkan perangkat membuat yang baru.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge menyimpan paling banyak {0} kunci jaringan. Cabut kunci itu lebih dulu.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Penghemat daya</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Ringan</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Seimbang</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Responsif</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Cepat</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Lebih cepat</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Tercepat</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimum</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Laju kustom</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Laju polling kustom dalam hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Dipilih untuk PC ini</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Dipilih untuk PC ini saat peluncuran pertama.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Dipilih untuk PC ini saat peluncuran pertama: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Dipilih lagi untuk PC ini.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Dipilih lagi untuk PC ini: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Belum ada level yang dipilih untuk PC ini.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Laju yang lebih tinggi merespons lebih cepat dan memakai lebih banyak waktu prosesor.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Mengukur waktu PC ini untuk memilih laju polling…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Cara pemilihannya</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Sembunyikan cara pemilihannya</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Pilih lagi</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Pilih untuk PC ini</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mengukur waktu {1} putarannya sendiri di PC ini: {2} mikrodetik per putaran, termasuk waktu bangun, pada {0} prosesor logis. PadForge memilih level tercepat hingga level {3} yang menjaga PadForge tetap di bawah atau sama dengan {4} dari seluruh prosesor, angka yang ditampilkan Pengelola Tugas.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mengukur waktu {1} putarannya sendiri di PC ini: {2} mikrodetik per putaran, termasuk waktu bangun, pada {0} prosesor logis. PadForge memilih level tercepat hingga level {3} yang menjaga PadForge tetap di bawah atau sama dengan {4} dari seluruh prosesor, angka yang ditampilkan Pengelola Tugas.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Laju</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ini diukur waktunya saat mesin dimulai.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Warna dikirim langsung ke {0}. Warna yang berubah, seperti siklus warna atau warna yang mengikuti suara, tidak sampai ke sana. Warna yang tetap sama sampai.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Semua file (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

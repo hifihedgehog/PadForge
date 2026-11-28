@@ -6034,4 +6034,32 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge vind geen Python nie: geen is geregistreer, uit die Microsoft Store geïnstalleer, deur 'n py-lanseerder gelys of op jou PATH nie.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Geen Python wat PadForge gevind het, het binne {0} sekondes geantwoord nie.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Die lopie het geen rede gegee wat PadForge ken nie.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Kragbespaarder</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Lig</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Gebalanseerd</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Responsief</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Vinnig</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Vinniger</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Vinnigste</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimum</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Pasgemaakte frekwensie</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Pasgemaakte pollingfrekwensie in hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Gekies vir hierdie rekenaar</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Gekies vir hierdie rekenaar met die eerste begin.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Gekies vir hierdie rekenaar met die eerste begin: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Weer gekies vir hierdie rekenaar.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Weer gekies vir hierdie rekenaar: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Geen vlak is vir hierdie rekenaar gekies nie.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Hoër frekwensies reageer vinniger en gebruik meer verwerkertyd.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Tyd hierdie rekenaar om sy pollingfrekwensie te kies…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Hoe dit gekies is</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Versteek hoe dit gekies is</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Kies weer</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kies vir hierdie rekenaar</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge het {1} van sy eie rondtes op hierdie rekenaar getyd: {2} mikrosekondes elk, die wakker word ingesluit, op {0} logiese verwerkers. Dit kies die vinnigste vlak tot by die vlak {3} wat PadForge by of onder {4} van die hele verwerker hou, die syfer wat Taakbestuurder wys.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge het {1} van sy eie rondtes op hierdie rekenaar getyd: {2} mikrosekondes elk, die wakker word ingesluit, op {0} logiese verwerker. Dit kies die vinnigste vlak tot by die vlak {3} wat PadForge by of onder {4} van die hele verwerker hou, die syfer wat Taakbestuurder wys.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekwensie</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Verwerker</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Hierdie rekenaar word getyd wanneer die enjin begin.</value></data>
 </root>

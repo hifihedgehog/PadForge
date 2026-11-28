@@ -3262,7 +3262,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Novi profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Igre koje ga učitavaju</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Učestalost prozivanja</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Zadano (globalna postavka)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Koristi globalnu učestalost</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Nadjačano dok je aktivan profil „{0}“: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Sprema mapiranja i postavke svakog kontrolera pod jednim nazivom. Učitava se sam kad je jedna od njegovih igara ispred.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profil se sam učitava kad je jedna od njegovih igara ispred.</value></data>
@@ -6230,4 +6230,32 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ne nalazi Python: nijedan nije registriran, instaliran iz Microsoft Store, naveden preko py pokretača ni na vašem PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Nijedan Python koji je PadForge pronašao nije odgovorio u roku od {0} sekundi.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Izvođenje nije dalo razlog koji PadForge poznaje.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Štednja energije</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Lagano</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Uravnoteženo</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Odzivno</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Brzo</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Brže</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Najbrže</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimalno</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Prilagođena učestalost</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Prilagođena učestalost prozivanja u hercima</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Odabrano za ovo računalo</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Odabrano za ovo računalo pri prvom pokretanju.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Odabrano za ovo računalo pri prvom pokretanju: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Ponovno odabrano za ovo računalo.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Ponovno odabrano za ovo računalo: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Za ovo računalo nije odabrana nijedna razina.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Veća učestalost odgovara brže i troši više procesorskog vremena.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Mjerenje ovog računala radi odabira učestalosti prozivanja…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Kako je odabrano</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Sakrij kako je odabrano</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Odaberi ponovno</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Odaberi za ovo računalo</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge je izmjerio {1} vlastitih prolaza na ovom računalu: {2} mikrosekundi po prolazu, uključujući buđenje, uz logičke procesore: {0}. Odabire najbržu razinu do razine {3} koja drži PadForge na {4} cijelog procesora ili manje, prema vrijednosti koju prikazuje Upravitelj zadataka.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge je izmjerio {1} vlastitih prolaza na ovom računalu: {2} mikrosekundi po prolazu, uključujući buđenje, uz {0} logički procesor. Odabire najbržu razinu do razine {3} koja drži PadForge na {4} cijelog procesora ili manje, prema vrijednosti koju prikazuje Upravitelj zadataka.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Učestalost</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ovo se računalo mjeri kada se mehanizam pokrene.</value></data>
 </root>

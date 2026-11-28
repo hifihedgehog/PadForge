@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Νέο προφίλ</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Παιχνίδια που το φορτώνουν</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Ρυθμός δειγματοληψίας</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Προεπιλογή (γενική ρύθμιση)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Χρήση του γενικού ρυθμού</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Παρακάμπτεται όσο το προφίλ «{0}» είναι ενεργό: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Αποθηκεύει τις αντιστοιχίσεις και τις ρυθμίσεις κάθε χειριστηρίου με ένα όνομα. Φορτώνεται από μόνο του όταν ένα από τα παιχνίδια του είναι σε πρώτο πλάνο.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Ένα προφίλ φορτώνεται από μόνο του όταν ένα από τα παιχνίδια του είναι σε πρώτο πλάνο.</value></data>
@@ -6998,6 +6998,34 @@
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Ο πληκτρολογημένος κωδικός κλείνει μετά από πέντε λάθος προσπάθειες. Ο κωδικός QR εξακολουθεί να λειτουργεί έως τις {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Ο κωδικός έληξε. Η «Αντιστοίχιση συσκευής» φτιάχνει νέον.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>Το PadForge κρατά έως {0} κλειδί δικτύου. Κάντε πρώτα «Ανάκληση» σε αυτό.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Εξοικονόμηση ενέργειας</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Ελαφρύ</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Ισορροπημένο</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Αποκριτικό</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Γρήγορο</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Γρηγορότερο</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Γρηγορότατο</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Μέγιστο</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Προσαρμοσμένος ρυθμός δειγματοληψίας</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Προσαρμοσμένος ρυθμός δειγματοληψίας σε χερτζ</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Επιλέχθηκε για αυτόν τον υπολογιστή</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Επιλέχθηκε για αυτόν τον υπολογιστή κατά την πρώτη εκκίνηση.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Επιλέχθηκε για αυτόν τον υπολογιστή κατά την πρώτη εκκίνηση: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Επιλέχθηκε ξανά για αυτόν τον υπολογιστή.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Επιλέχθηκε ξανά για αυτόν τον υπολογιστή: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Δεν έχει επιλεγεί επίπεδο για αυτόν τον υπολογιστή.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Οι υψηλότεροι ρυθμοί ανταποκρίνονται νωρίτερα και καταναλώνουν περισσότερο χρόνο επεξεργαστή.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Χρονομέτρηση αυτού του υπολογιστή για την επιλογή του ρυθμού δειγματοληψίας…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Πώς επιλέχθηκε</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Απόκρυψη του τρόπου επιλογής</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Νέα επιλογή</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Επιλογή για αυτόν τον υπολογιστή</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Το PadForge χρονομέτρησε {1} δικά του περάσματα σε αυτόν τον υπολογιστή: {2} μικροδευτερόλεπτα το καθένα, μαζί με το ξύπνημα, σε {0} λογικούς επεξεργαστές. Επιλέγει το ταχύτερο επίπεδο έως το {3} που κρατά το PadForge στο ή κάτω από το {4} του συνολικού επεξεργαστή, την τιμή που δείχνει η Διαχείριση Εργασιών.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Το PadForge χρονομέτρησε {1} δικά του περάσματα σε αυτόν τον υπολογιστή: {2} μικροδευτερόλεπτα το καθένα, μαζί με το ξύπνημα, σε {0} λογικό επεξεργαστή. Επιλέγει το ταχύτερο επίπεδο έως το {3} που κρατά το PadForge στο ή κάτω από το {4} του συνολικού επεξεργαστή, την τιμή που δείχνει η Διαχείριση Εργασιών.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Ρυθμός</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Επεξεργαστής</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ο χρόνος αυτού του υπολογιστή μετριέται όταν ξεκινά η μηχανή.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Τα χρώματα στέλνονται απευθείας στη συσκευή {0}. Τα χρώματα που αλλάζουν, όπως η κυκλική εναλλαγή χρωμάτων ή τα χρώματα που ακολουθούν τον ήχο, δεν φτάνουν σε αυτήν. Ένα χρώμα που μένει σταθερό φτάνει.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Όλα τα αρχεία (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Προφίλ PadForge (*{0})|*{0}</value></data>

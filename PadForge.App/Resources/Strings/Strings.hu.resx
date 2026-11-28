@@ -3503,7 +3503,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Új profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>A profilt betöltő játékok</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Lekérdezési gyakoriság</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Alapértelmezett (globális beállítás)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>A globális gyakoriság használata</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Felülbírálva, amíg a(z) „{0}” profil aktív: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Egy név alatt menti minden kontroller hozzárendeléseit és beállításait. Magától betöltődik, amikor valamelyik játéka előtérben van.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>A profil magától betöltődik, amikor valamelyik játéka előtérben van.</value></data>
@@ -6998,6 +6998,34 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>A begépelt kód öt hibás próbálkozás után lezárult. A QR-kód még eddig működik: {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>A kód lejárt. Az Eszköz párosítása újat készít.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>A PadForge legfeljebb {0} hálózati kulcsot tart meg. Előbb vonja vissza.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Energiatakarékos</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Könnyű</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Kiegyensúlyozott</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reagáló</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Gyors</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Gyorsabb</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Leggyorsabb</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Egyéni gyakoriság</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Egyéni lekérdezési gyakoriság hertzben</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ehhez a számítógéphez kiválasztva</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ehhez a számítógéphez kiválasztva az első indításkor.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ehhez a számítógéphez kiválasztva az első indításkor: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Ehhez a számítógéphez újra kiválasztva.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Ehhez a számítógéphez újra kiválasztva: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Ehhez a számítógéphez még nincs kiválasztva szint.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>A magasabb gyakoriság hamarabb reagál, és több processzoridőt használ.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>A számítógép mérése a lekérdezési gyakoriság kiválasztásához…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Hogyan történt a választás</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>A választás menetének elrejtése</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Újraválasztás</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kiválasztás ehhez a számítógéphez</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>A PadForge lemérte a saját {1} körét ezen a számítógépen: körönként {2} mikroszekundum, az ébresztéssel együtt, {0} logikai processzoron. A leggyorsabb szintet választja eddig a szintig: {3}, amely mellett a PadForge legfeljebb az egész processzor {4} részét használja, a Feladatkezelőben látható érték szerint.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>A PadForge lemérte a saját {1} körét ezen a számítógépen: körönként {2} mikroszekundum, az ébresztéssel együtt, {0} logikai processzoron. A leggyorsabb szintet választja eddig a szintig: {3}, amely mellett a PadForge legfeljebb az egész processzor {4} részét használja, a Feladatkezelőben látható érték szerint.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Gyakoriság</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processzor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ez a számítógép a bemeneti motor indulásakor lesz lemérve.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>A színek közvetlenül ide jutnak: {0}. A változó színek, például a színváltás vagy a hangot követő színek nem jutnak el hozzá. Az állandó szín igen.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Minden fájl (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

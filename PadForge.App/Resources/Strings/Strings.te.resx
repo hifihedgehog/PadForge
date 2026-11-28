@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>కొత్త ప్రొఫైల్</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>దీన్ని లోడ్ చేసే గేమ్‌లు</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>పోలింగ్ రేటు</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>డిఫాల్ట్ (గ్లోబల్ సెట్టింగ్)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>గ్లోబల్ పోలింగ్ రేటును వాడు</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>ప్రొఫైల్ “{0}” యాక్టివ్‌గా ఉన్నంత వరకు భర్తీ చేయబడింది: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>ప్రతి కంట్రోలర్ మ్యాపింగ్‌లను, సెట్టింగులను ఒకే పేరుతో సేవ్ చేస్తుంది. దాని గేమ్‌లలో ఒకటి ముందున్నప్పుడు అదే లోడ్ అవుతుంది.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>ప్రొఫైల్ దాని గేమ్‌లలో ఒకటి ముందున్నప్పుడు అదే లోడ్ అవుతుంది.</value></data>
@@ -6998,6 +6998,34 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>టైప్ చేసే కోడ్ ఐదు తప్పు ప్రయత్నాల తర్వాత మూసుకుంది. QR కోడ్ {0} వరకు ఇంకా పని చేస్తుంది.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>కోడ్ గడువు ముగిసింది. పరికరాన్ని జత చేయి కొత్తది చేస్తుంది.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge గరిష్టంగా {0} నెట్‌వర్క్ కీని ఉంచుతుంది. ముందు దాన్ని ఉపసంహరించండి.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>పవర్ సేవర్</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>తేలిక</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>బ్యాలెన్స్‌డ్</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>ప్రతిస్పందన</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>వేగం</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>ఇంకా వేగం</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>అత్యంత వేగం</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>గరిష్ఠం</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>కస్టమ్ రేటు</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>హెర్ట్జ్‌లో కస్టమ్ పోలింగ్ రేటు</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ఈ PC కోసం ఎంచుకున్నది</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>మొదటి ప్రారంభంలో ఈ PC కోసం ఎంచుకున్నది.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>మొదటి ప్రారంభంలో ఈ PC కోసం ఎంచుకున్నది: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ఈ PC కోసం మళ్లీ ఎంచుకున్నది.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ఈ PC కోసం మళ్లీ ఎంచుకున్నది: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ఈ PC కోసం ఏ స్థాయీ ఎంచుకోలేదు.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ఎక్కువ రేటు త్వరగా స్పందిస్తుంది, ప్రాసెసర్ సమయాన్ని ఎక్కువగా వినియోగిస్తుంది.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>పోలింగ్ రేటును ఎంచుకోవడానికి ఈ PC సమయాన్ని కొలుస్తోంది…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>ఎలా ఎంచుకున్నారు</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ఎలా ఎంచుకున్నారో దాచు</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>మళ్లీ ఎంచు</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>ఈ PC కోసం ఎంచు</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ఈ PCలో తన స్వంత {1} పాస్‌లను కొలిచింది: మేల్కొలుపుతో సహా ఒక్కో పాస్‌కు {2} మైక్రోసెకన్లు, {0} లాజికల్ ప్రాసెసర్లపై. టాస్క్ మేనేజర్ చూపే మొత్తం ప్రాసెసర్‌లో PadForge వినియోగం {4} లేదా అంతకంటే తక్కువగా ఉంచే వేగవంతమైన స్థాయిని, {3} స్థాయి వరకు ఉన్న వాటిలో నుండి ఎంచుకుంటుంది.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ఈ PCలో తన స్వంత {1} పాస్‌లను కొలిచింది: మేల్కొలుపుతో సహా ఒక్కో పాస్‌కు {2} మైక్రోసెకన్లు, {0} లాజికల్ ప్రాసెసర్‌పై. టాస్క్ మేనేజర్ చూపే మొత్తం ప్రాసెసర్‌లో PadForge వినియోగం {4} లేదా అంతకంటే తక్కువగా ఉంచే వేగవంతమైన స్థాయిని, {3} స్థాయి వరకు ఉన్న వాటిలో నుండి ఎంచుకుంటుంది.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>రేటు</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ప్రాసెసర్</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ఇంజిన్ ప్రారంభమైనప్పుడు ఈ PC సమయాన్ని కొలుస్తారు.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>రంగులు నేరుగా {0}కు వెళ్తాయి. రంగుల చక్రం లేదా ధ్వనిని అనుసరించే రంగుల వంటి మారే రంగులు దానికి చేరవు. మారని రంగు చేరుతుంది.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>అన్ని ఫైళ్లు (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge ప్రొఫైల్ (*{0})|*{0}</value></data>

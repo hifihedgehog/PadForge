@@ -3261,7 +3261,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>ملف تعريف جديد</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>الألعاب التي تحمّله</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>معدل الاستقصاء</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>افتراضي (الإعداد العام)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>استخدام المعدل العام</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>تم تجاوزه ما دام ملف التعريف «{0}» نشطا: {1} هرتز</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>يحفظ تعيينات وإعدادات كل وحدة تحكم تحت اسم واحد. يُحمَّل تلقائيا عندما تكون إحدى ألعابه في المقدمة.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>يُحمَّل ملف التعريف تلقائيا عندما تكون إحدى ألعابه في المقدمة.</value></data>
@@ -6239,4 +6239,32 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>لا يجد PadForge أي Python: لا يوجد مسجل، ولا مثبت من Microsoft Store، ولا مدرج في مشغّل py، ولا في PATH الخاص بك.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>لم يجب أي Python وجده PadForge خلال {0} ثانية.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>لم يعطِ التشغيل أي سبب يعرفه PadForge.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>توفير الطاقة</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>خفيف</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>متوازن</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>سريع الاستجابة</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>سريع</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>أسرع</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>الأسرع</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>الحد الأقصى</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>معدل مخصص</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>معدل الاستقصاء المخصص بالهرتز</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>اختاره PadForge لهذا الكمبيوتر</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}، {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>اختير لهذا الكمبيوتر عند أول تشغيل.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>اختير لهذا الكمبيوتر عند أول تشغيل: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>اختير مجددا لهذا الكمبيوتر.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>اختير مجددا لهذا الكمبيوتر: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>لم يُختر أي مستوى لهذا الكمبيوتر.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>المعدلات الأعلى تستجيب أسرع وتستهلك وقتا أطول من المعالج.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>جارٍ قياس أداء هذا الكمبيوتر لاختيار معدل الاستقصاء…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>كيف تم الاختيار</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>إخفاء كيف تم الاختيار</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>اختيار مجددا</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>اختيار لهذا الكمبيوتر</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>قاس PadForge زمن {1} من دوراته على هذا الكمبيوتر: {2} ميكروثانية لكل دورة، شاملة الإيقاظ، وعدد المعالجات المنطقية: {0}. يختار أسرع مستوى حتى المستوى {3} يُبقي PadForge عند {4} أو أقل من المعالج بأكمله، وهي النسبة التي تعرضها «إدارة المهام».</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>قاس PadForge زمن {1} من دوراته على هذا الكمبيوتر: {2} ميكروثانية لكل دورة، شاملة الإيقاظ، على {0} معالج منطقي. يختار أسرع مستوى حتى المستوى {3} يُبقي PadForge عند {4} أو أقل من المعالج بأكمله، وهي النسبة التي تعرضها «إدارة المهام».</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>المعدل</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>المعالج</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>يُقاس أداء هذا الكمبيوتر عند بدء تشغيل المحرك.</value></data>
 </root>

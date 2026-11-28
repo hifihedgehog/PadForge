@@ -3256,7 +3256,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Naujas profilis</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Jį įkeliantys žaidimai</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Apklausos dažnis</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Numatytasis (bendrasis nustatymas)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Naudoti bendrąjį dažnį</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Pakeista, kol aktyvus profilis „{0}“: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Išsaugo visų valdiklių priskyrimus ir nustatymus vienu pavadinimu. Jis įkeliamas pats, kai priekyje yra vienas iš jo žaidimų.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profilis įkeliamas pats, kai priekyje yra vienas iš jo žaidimų.</value></data>
@@ -6226,4 +6226,32 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>„PadForge“ nerado Python: nė viena neregistruota, neįdiegta iš „Microsoft Store“, nenurodyta py paleidiklio ir nėra jūsų PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Joks „PadForge“ rastas Python neatsakė per {0} sek.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Paleidimas nenurodė „PadForge“ žinomos priežasties.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Taupus</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Lengvas</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Subalansuotas</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Jautrus</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Greitas</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Greitesnis</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Greičiausias</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Didžiausias</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Pasirinktinis dažnis</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Pasirinktinis apklausos dažnis hercais</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Parinkta šiam kompiuteriui</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Parinkta šiam kompiuteriui pirmo paleidimo metu.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Parinkta šiam kompiuteriui pirmo paleidimo metu: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Šiam kompiuteriui parinkta iš naujo.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Šiam kompiuteriui iš naujo parinkta: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Šiam kompiuteriui lygis dar neparinktas.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Didesni dažniai reaguoja greičiau ir naudoja daugiau procesoriaus laiko.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Matuojamas šis kompiuteris, kad būtų parinktas apklausos dažnis…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Kaip buvo parinkta</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Slėpti, kaip buvo parinkta</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Parinkti iš naujo</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Parinkti šiam kompiuteriui</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>„PadForge“ šiame kompiuteryje išmatavo {1} savo ciklų. Vieno ciklo trukmė su pažadinimu, mikrosekundėmis: {2}. Loginių procesorių skaičius: {0}. Parenkamas sparčiausias lygis iki „{3}“, kuriam esant „PadForge“ naudoja ne daugiau kaip {4} viso procesoriaus, kaip rodo užduočių tvarkytuvė.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>„PadForge“ šiame kompiuteryje išmatavo {1} savo ciklų. Vieno ciklo trukmė su pažadinimu, mikrosekundėmis: {2}. Yra {0} loginis procesorius. Parenkamas sparčiausias lygis iki „{3}“, kuriam esant „PadForge“ naudoja ne daugiau kaip {4} viso procesoriaus, kaip rodo užduočių tvarkytuvė.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Dažnis</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesorius</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Šis kompiuteris bus išmatuotas, kai variklis pasileis.</value></data>
 </root>

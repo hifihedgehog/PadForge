@@ -3504,7 +3504,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Panu cîw</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Teliais i edrar</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Noth cethad</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Senu (cilith pân)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Maetho i noth pân</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Gwistant lo i phanu “{0}” carweg: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Haudha i theinas a i cilith ilphen maethas nu eneth min. Edra im ir telias dîn nui.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Panu edra im ir telias dîn nui.</value></data>
@@ -7074,4 +7074,32 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>I têw teithannen hollen ab leben dýgar. I têw QR maetha eno naden {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>I têw telant. Ialtho carf cara min cîr.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge heb ledil raew {0} ero. Haedo davad an hon minui.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Pell</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Colui</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Colthannen</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Ferui</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Lim</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Am lim</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Rolim</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Pant</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Noth garnen</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Noth cethad garnen, lû vi pân luig</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Cilant an PC hen</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Cilant an PC hen vi iestad minui.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Cilant an PC hen vi iestad minui: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Adgilant an PC hen.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Adgilant an PC hen: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>PadForge ú chilant pâd an PC hen.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Noth beleg dambed rong a maetha am o i ind i garf nediad.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Genediad PC hen an ciled i noth cethad…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Movan cilant</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Toblo movan cilant</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Adgilo</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Cilo an PC hen</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge genediant {1} lû în vi PC hen: {2} µs ab pân lû, ah i echuidad, vi {0} ind nem. Cîl i bâd rolim naden i bâd {3} i heb PadForge naden {4} o i ind pân, i noth i tana Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge genediant {1} lû în vi PC hen: {2} µs ab pân lû, ah i echuidad, vi {0} ind nem. Cîl i bâd rolim naden i bâd {3} i heb PadForge naden {4} o i ind pân, i noth i tana Task Manager.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Noth</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Ind</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PadForge genedia PC hen ir i noriod iesta.</value></data>
 </root>

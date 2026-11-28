@@ -3191,7 +3191,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Pangalan</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Bagong Profile</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Mga Larong Naglo-load Nito</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Default (Pandaigdigang Setting)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Gamitin ang pandaigdigang polling rate</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Napapalitan habang aktibo ang profile na “{0}”: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Sine-save ang mga mapping at setting ng bawat controller sa ilalim ng isang pangalan. Kusa itong naglo-load kapag nasa harap ang isa sa mga laro nito.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Kusang naglo-load ang profile kapag nasa harap ang isa sa mga laro nito.</value></data>
@@ -6037,4 +6037,32 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Walang makitang Python ang PadForge: wala ni isang nakarehistro, na-install mula sa Microsoft Store, nakalista ng py launcher o nasa iyong PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Walang Python na nakita ng PadForge ang sumagot sa loob ng {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Walang ibinigay na dahilan ang takbo na alam ng PadForge.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Tipid-kuryente</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Magaan</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Balanse</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Matugon</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Mabilis</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Mas mabilis</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Pinakamabilis</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Custom na rate</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Custom na polling rate sa hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Pinili para sa PC na ito</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Pinili para sa PC na ito noong unang paglulunsad.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Pinili para sa PC na ito noong unang paglulunsad: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Muling pinili para sa PC na ito.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Muling pinili para sa PC na ito: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Wala pang level na napili para sa PC na ito.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Mas mabilis tumugon ang mas mataas na rate at mas maraming oras ng processor ang ginagamit.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Sinusukat ang PC na ito para piliin ang polling rate…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Paano ito napili</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Itago kung paano ito napili</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Pumili muli</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Pumili para sa PC na ito</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Sinukat ng PadForge ang {1} sa sarili nitong mga pass sa PC na ito: {2} microsecond bawat isa, kasama ang paggising, sa {0} logical processor. Pinipili nito ang pinakamabilis na level hanggang sa {3} na nagpapanatili sa PadForge sa o mas mababa sa {4} ng buong processor, ang figure na ipinapakita ng Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Sinukat ng PadForge ang {1} sa sarili nitong mga pass sa PC na ito: {2} microsecond bawat isa, kasama ang paggising, sa {0} logical processor. Pinipili nito ang pinakamabilis na level hanggang sa {3} na nagpapanatili sa PadForge sa o mas mababa sa {4} ng buong processor, ang figure na ipinapakita ng Task Manager.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rate</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Susukatin ang PC na ito kapag nagsimula ang engine.</value></data>
 </root>

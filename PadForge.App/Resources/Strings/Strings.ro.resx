@@ -3503,7 +3503,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profil nou</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Jocuri care îl încarcă</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Rată de interogare</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Implicit (setare globală)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Folosește rata globală</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Înlocuit cât timp profilul „{0}” este activ: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Salvează mapările și setările fiecărui controler sub un singur nume. Se încarcă automat când unul dintre jocurile sale este în prim-plan.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Un profil se încarcă automat când unul dintre jocurile sale este în prim-plan.</value></data>
@@ -6998,6 +6998,34 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Codul introdus este închis după cinci încercări greșite. Codul QR funcționează în continuare până la {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Codul a expirat. Asociere dispozitiv creează unul nou.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge păstrează cel mult {0} cheie de rețea. Folosiți mai întâi Revocare pentru ea.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Economisire energie</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Ușor</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Echilibrat</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Receptiv</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Rapid</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Mai rapid</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Cel mai rapid</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maxim</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Rată personalizată</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Rată de interogare personalizată în herți</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ales pentru acest PC</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ales pentru acest PC la prima lansare.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ales pentru acest PC la prima lansare: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Ales din nou pentru acest PC.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Ales din nou pentru acest PC: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Pentru acest PC nu a fost ales niciun nivel.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Ratele mai mari răspund mai repede și folosesc mai mult timp de procesor.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Se măsoară acest PC pentru a alege rata de interogare…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Cum a fost ales</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ascundere mod de alegere</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Alege din nou</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Alege pentru acest PC</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge a măsurat {1} dintre propriile cicluri pe acest PC: {2} microsecunde fiecare, trezirea inclusă, pe {0} procesoare logice. Alege cel mai rapid nivel până la nivelul {3} care ține PadForge la cel mult {4} din întregul procesor, valoarea afișată de Managerul de activități.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge a măsurat {1} dintre propriile cicluri pe acest PC: {2} microsecunde fiecare, trezirea inclusă, pe {0} procesor logic. Alege cel mai rapid nivel până la nivelul {3} care ține PadForge la cel mult {4} din întregul procesor, valoarea afișată de Managerul de activități.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rată</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Acest PC este măsurat când pornește motorul.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Culorile ajung direct la {0}. Culorile care se schimbă, cum ar fi un ciclu de culori sau culorile care urmează sunetul, nu ajung la el. O culoare fixă ajunge.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Toate fișierele (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

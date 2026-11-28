@@ -3503,7 +3503,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Hồ sơ mới</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Trò chơi tải nó</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Tần số thăm dò</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Mặc định (thiết lập chung)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Dùng tần số thăm dò chung</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Bị ghi đè khi hồ sơ “{0}” đang hoạt động: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Lưu ánh xạ và thiết lập của mọi tay cầm dưới một tên. Hồ sơ tự tải khi một trong các trò chơi của nó ở phía trước.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Hồ sơ tự tải khi một trong các trò chơi của nó ở phía trước.</value></data>
@@ -6998,6 +6998,34 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Mã đã nhập bị đóng sau năm lần sai. Mã QR vẫn dùng được đến {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Mã đã hết hạn. Ghép nối thiết bị sẽ tạo mã mới.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge giữ tối đa {0} khóa mạng. Hãy Thu hồi nó trước.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Tiết kiệm điện</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Nhẹ</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Cân bằng</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Nhạy</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Nhanh</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Nhanh hơn</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Nhanh nhất</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Tối đa</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Tần số tùy chỉnh</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Tần số thăm dò tùy chỉnh tính bằng héc</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Đã chọn cho PC này</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Đã chọn cho PC này ở lần khởi chạy đầu tiên.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Đã chọn cho PC này ở lần khởi chạy đầu tiên: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Đã chọn lại cho PC này.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Đã chọn lại cho PC này: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Chưa có mức nào được chọn cho PC này.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Tần số càng cao thì phản hồi càng sớm và càng tốn thời gian của bộ xử lý.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Đang đo PC này để chọn tần số thăm dò…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Cách đã chọn</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ẩn cách đã chọn</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Chọn lại</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Chọn cho PC này</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge đã đo {1} lượt chạy của chính nó trên PC này: mỗi lượt {2} micro giây, tính cả lần đánh thức, trên {0} bộ xử lý logic. PadForge chọn mức nhanh nhất cho đến mức {3} mà vẫn giữ PadForge ở mức không quá {4} toàn bộ bộ xử lý, con số Trình quản lý Tác vụ hiển thị.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge đã đo {1} lượt chạy của chính nó trên PC này: mỗi lượt {2} micro giây, tính cả lần đánh thức, trên {0} bộ xử lý logic. PadForge chọn mức nhanh nhất cho đến mức {3} mà vẫn giữ PadForge ở mức không quá {4} toàn bộ bộ xử lý, con số Trình quản lý Tác vụ hiển thị.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Tần số</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Bộ xử lý</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC này sẽ được đo khi bộ máy khởi động.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Màu được gửi thẳng đến {0}. Các màu thay đổi, như màu chuyển vòng hoặc màu theo âm thanh, sẽ không đến được thiết bị. Màu giữ nguyên thì vẫn đến.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tất cả tệp (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Hồ sơ PadForge (*{0})|*{0}</value></data>

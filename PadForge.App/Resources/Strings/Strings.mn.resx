@@ -3262,7 +3262,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Шинэ профайл</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Үүнийг ачаалах тоглоомууд</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Уншилтын давтамж</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Үндсэн (ерөнхий тохиргоо)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Ерөнхий давтамжийг ашиглах</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>“{0}” профайл идэвхтэй үед өөрчлөгдсөн: {1} Гц</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Бүх контроллерын оноолт болон тохиргоог нэг нэрийн дор хадгална. Түүний тоглоомуудын аль нэг нь урд гарахад автоматаар ачаалагдана.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Профайл нь түүний тоглоомуудын аль нэг нь урд гарахад автоматаар ачаалагдана.</value></data>
@@ -6212,4 +6212,32 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge Python олсонгүй: бүртгэгдсэн, Microsoft Store-оос суулгасан, py эхлүүлэгчийн жагсаалтад орсон эсвэл таны PATH-д байгаа нэг ч Python алга.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge-ийн олсон ямар ч Python {0} секундийн дотор хариулсангүй.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ажиллуулалт PadForge-ийн мэдэх шалтгаан өгсөнгүй.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Хэмнэлттэй</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Хөнгөн</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Тэнцвэртэй</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Мэдрэмтгий</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Хурдан</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Илүү хурдан</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Хамгийн хурдан</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Дээд зэргийн</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Өөрийн давтамж</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Өөрийн уншилтын давтамж, герцээр</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Энэ компьютерт сонгосон</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Анх ажиллуулахад энэ компьютерт сонгосон.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Анх ажиллуулахад энэ компьютерт сонгосон: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Энэ компьютерт дахин сонгосон.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Энэ компьютерт дахин сонгосон: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Энэ компьютерт түвшин сонгоогүй байна.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Давтамж өндөр байх тусам хариу хурдан өгч, процессорын илүү их хугацааг ашиглана.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Уншилтын давтамжийг сонгохын тулд энэ компьютерийг хэмжиж байна…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Хэрхэн сонгосныг харуулах</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Хэрхэн сонгосныг нуух</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Дахин сонгох</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Энэ компьютерт сонгох</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge энэ компьютер дээр өөрийн {1} давталтыг хэмжсэн: {0} логик процессор дээр давталт бүр сэрэлтийг оролцуулан {2} микросекунд зарцуулсан. PadForge {3} түвшин хүртэлх түвшнүүдээс өөрийн ачааллыг бүх процессорын {4} буюу түүнээс доош байлгах хамгийн хурданг нь сонгодог бөгөөд энэ нь Task Manager-т харагдах үзүүлэлт юм.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge энэ компьютер дээр өөрийн {1} давталтыг хэмжсэн: {0} логик процессор дээр давталт бүр сэрэлтийг оролцуулан {2} микросекунд зарцуулсан. PadForge {3} түвшин хүртэлх түвшнүүдээс өөрийн ачааллыг бүх процессорын {4} буюу түүнээс доош байлгах хамгийн хурданг нь сонгодог бөгөөд энэ нь Task Manager-т харагдах үзүүлэлт юм.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Давтамж</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Хөдөлгүүр эхлэхэд энэ компьютерийг хэмжинэ.</value></data>
 </root>

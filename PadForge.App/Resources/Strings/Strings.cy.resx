@@ -3258,7 +3258,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Proffil Newydd</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Gemau sy'n ei Lwytho</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Cyfradd Holi</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Rhagosodedig (Gosodiad Cyffredinol)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Defnyddio'r gyfradd gyffredinol</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Wedi'i ddiystyru tra bo proffil “{0}” yn weithredol: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Mae'n cadw mapiadau a gosodiadau pob rheolydd dan un enw. Mae'n llwytho ei hun pan fydd un o'i gemau o'ch blaen.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Mae proffil yn llwytho ei hun pan fydd un o'i gemau o'ch blaen.</value></data>
@@ -6194,4 +6194,32 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Nid yw PadForge yn dod o hyd i Python: nid oes un wedi'i gofrestru, wedi'i osod o'r Microsoft Store, wedi'i restru gan lansiwr py nac ar eich PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Ni atebodd unrhyw Python a ganfu PadForge o fewn {0} eiliad.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ni roddodd y rhediad unrhyw reswm y mae PadForge yn ei wybod.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Arbed pŵer</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Ysgafn</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Cytbwys</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Ymatebol</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Cyflym</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Cyflymach</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Cyflymaf</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Uchafswm</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Cyfradd bersonol</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Cyfradd holi bersonol mewn hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn wrth lansio gyntaf.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn wrth lansio gyntaf: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Dewiswyd eto ar gyfer y PC hwn.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Dewiswyd eto ar gyfer y PC hwn: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Nid oes lefel wedi'i dewis ar gyfer y PC hwn.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Mae cyfraddau uwch yn ateb yn gynt ac yn defnyddio mwy o amser prosesydd.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Yn amseru'r PC hwn i ddewis ei gyfradd holi…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Sut y dewiswyd hi</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Cuddio sut y dewiswyd hi</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Dewis eto</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Dewis ar gyfer y PC hwn</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Amserodd PadForge {1} o'i basiau ei hun ar y PC hwn: {2} microeiliad yr un, gan gynnwys y deffroad, ar {0} prosesydd rhesymegol. Mae'n dewis y lefel gyflymaf hyd at {3} sy'n cadw PadForge ar neu islaw {4} o'r prosesydd cyfan, y ffigur a ddengys Rheolwr Tasgau.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Amserodd PadForge {1} o'i basiau ei hun ar y PC hwn: {2} microeiliad yr un, gan gynnwys y deffroad, ar {0} prosesydd rhesymegol. Mae'n dewis y lefel gyflymaf hyd at {3} sy'n cadw PadForge ar neu islaw {4} o'r prosesydd cyfan, y ffigur a ddengys Rheolwr Tasgau.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Cyfradd</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesydd</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Amserir y PC hwn pan fydd yr injan yn cychwyn.</value></data>
 </root>

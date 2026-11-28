@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>புதிய சுயவிவரம்</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>ஏற்றும் கேம்கள்</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>போலிங் வீதம்</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>இயல்புநிலை (பொது அமைப்பு)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>பொது வீதத்தைப் பயன்படுத்து</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>“{0}” சுயவிவரம் செயலில் இருக்கும்போது மேலெழுதப்படும்: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>ஒவ்வொரு கட்டுப்படுத்தியின் மேப்பிங்குகளையும் அமைப்புகளையும் ஒரே பெயரின் கீழ் சேமிக்கும். அதன் கேம்களில் ஒன்று முன்னணியில் இருக்கும்போது தானாக ஏற்றப்படும்.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>சுயவிவரம், அதன் கேம்களில் ஒன்று முன்னணியில் இருக்கும்போது தானாக ஏற்றப்படும்.</value></data>
@@ -6998,6 +6998,34 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>ஐந்து தவறான முயற்சிகளுக்குப் பிறகு உள்ளிடும் குறியீடு மூடப்பட்டது. QR குறியீடு {0} வரை தொடர்ந்து செயல்படும்.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>குறியீட்டின் நேரம் முடிந்தது. சாதனத்தை இணை புதியதை உருவாக்கும்.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge அதிகபட்சம் {0} நெட்வொர்க் விசையை வைத்திருக்கும். முதலில் அதைத் திரும்பப்பெறு.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>மின் சேமிப்பு</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>இலகு</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>சமநிலை</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>விரைவு பதில்</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>வேகம்</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>அதிவேகம்</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>மிகவேகம்</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>அதிகபட்சம்</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>தனிப்பயன் வீதம்</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ஹெர்ட்ஸில் தனிப்பயன் போலிங் வீதம்</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>இந்த PC-க்குத் தேர்ந்தெடுக்கப்பட்டது</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>முதல் தொடக்கத்தில் இந்த PC-க்குத் தேர்ந்தெடுக்கப்பட்டது.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>முதல் தொடக்கத்தில் இந்த PC-க்குத் தேர்ந்தெடுக்கப்பட்டது: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>இந்த PC-க்கு மீண்டும் தேர்ந்தெடுக்கப்பட்டது.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>இந்த PC-க்கு மீண்டும் தேர்ந்தெடுக்கப்பட்டது: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>இந்த PC-க்கு எந்த நிலையும் தேர்ந்தெடுக்கப்படவில்லை.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>அதிக வீதம் விரைவாகப் பதிலளிக்கும், அதிகச் செயலி நேரத்தையும் பயன்படுத்தும்.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>போலிங் வீதத்தைத் தேர்ந்தெடுக்க இந்த PC-யின் நேரத்தை அளக்கிறது…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>எப்படித் தேர்ந்தெடுக்கப்பட்டது</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>எப்படித் தேர்ந்தெடுக்கப்பட்டது என்பதை மறை</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>மீண்டும் தேர்ந்தெடு</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>இந்த PC-க்குத் தேர்ந்தெடு</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge இந்த PC-யில் தன் சொந்தச் சுற்றுகளில் {1}-ஐ அளந்தது: எழுப்பலுடன் சேர்த்து ஒவ்வொன்றும் {2} மைக்ரோவினாடிகள், {0} லாஜிக்கல் ப்ராசஸர்களில். பணி நிர்வாகி காட்டும் முழுச் செயலியில் PadForge {4} அல்லது அதற்குக் குறைவாகவே இருக்கும் வேகமான நிலையை, {3} நிலை வரை தேர்ந்தெடுக்கிறது.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge இந்த PC-யில் தன் சொந்தச் சுற்றுகளில் {1}-ஐ அளந்தது: எழுப்பலுடன் சேர்த்து ஒவ்வொன்றும் {2} மைக்ரோவினாடிகள், {0} லாஜிக்கல் ப்ராசஸரில். பணி நிர்வாகி காட்டும் முழுச் செயலியில் PadForge {4} அல்லது அதற்குக் குறைவாகவே இருக்கும் வேகமான நிலையை, {3} நிலை வரை தேர்ந்தெடுக்கிறது.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>வீதம்</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>செயலி</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>இன்ஜின் தொடங்கும்போது இந்த PC-யின் நேரம் அளக்கப்படும்.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>நிறங்கள் நேரடியாக {0}-க்குச் செல்லும். நிறச் சுழற்சி அல்லது ஒலியைப் பின்தொடரும் நிறங்கள் போன்ற மாறும் நிறங்கள் அதைச் சென்றடையாது. மாறாத நிறம் சென்றடையும்.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>அனைத்துக் கோப்புகள் (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge சுயவிவரம் (*{0})|*{0}</value></data>

@@ -3262,7 +3262,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Novo perfil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Jogos que o carregam</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Taxa de sondagem</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Predefinido (definição global)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Usar a taxa global</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Substituído enquanto o perfil “{0}” está ativo: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Guarda os mapeamentos e as definições de todos os comandos sob um único nome. Carrega sozinho quando um dos seus jogos está em primeiro plano.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Um perfil carrega sozinho quando um dos seus jogos está em primeiro plano.</value></data>
@@ -6231,4 +6231,32 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>O PadForge não encontra nenhum Python: nenhum está registado, instalado a partir da Microsoft Store, listado por um lançador py nem no seu PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Nenhum Python que o PadForge encontrou respondeu em {0} segundos.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>A execução não deu nenhum motivo que o PadForge conheça.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Economia de energia</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Leve</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Equilibrado</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reativo</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Rápido</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Mais rápido</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Rapidíssimo</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Máximo</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Taxa personalizada</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Taxa de sondagem personalizada em hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Escolhido para este PC</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Escolhido para este PC no primeiro arranque.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Escolhido para este PC no primeiro arranque: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Escolhido novamente para este PC.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Escolhido novamente para este PC: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Nenhum nível foi escolhido para este PC.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Taxas mais altas respondem mais depressa e utilizam mais tempo do processador.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>A medir este PC para escolher a taxa de sondagem…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Como foi escolhido</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ocultar como foi escolhido</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Escolher novamente</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Escolher para este PC</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>O PadForge mediu {1} passagens próprias neste PC: {2} microssegundos cada, incluindo a ativação, com {0} processadores lógicos. Escolhe o nível mais rápido até ao nível {3} que mantém o PadForge a {4} ou menos do processador total, o valor que o Gestor de Tarefas mostra.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>O PadForge mediu {1} passagens próprias neste PC: {2} microssegundos cada, incluindo a ativação, com {0} processador lógico. Escolhe o nível mais rápido até ao nível {3} que mantém o PadForge a {4} ou menos do processador total, o valor que o Gestor de Tarefas mostra.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Taxa</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Este PC é medido quando o motor arranca.</value></data>
 </root>

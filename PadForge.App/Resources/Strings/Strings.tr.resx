@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Yeni profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Yükleyen oyunlar</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Yoklama hızı</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Varsayılan (genel ayar)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Genel yoklama hızını kullan</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>“{0}” profili etkinken geçersiz kılınır: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Her kontrolcünün eşlemelerini ve ayarlarını tek bir ad altında kaydeder. Oyunlarından biri öndeyken kendiliğinden yüklenir.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Bir profil, oyunlarından biri öndeyken kendiliğinden yüklenir.</value></data>
@@ -6998,6 +6998,34 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Yazılan kod beş yanlış denemeden sonra kapandı. QR kodu {0} saatine kadar yine de çalışır.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kodun süresi doldu. Cihaz eşleştir yenisini oluşturur.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge en fazla {0} ağ anahtarı tutar. Önce onu geri alın.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Güç tasarrufu</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Hafif</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Dengeli</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Duyarlı</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Hızlı</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Daha hızlı</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>En hızlı</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimum</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Özel yoklama hızı</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Hertz cinsinden özel yoklama hızı</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Bu bilgisayar için seçildi</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>İlk açılışta bu bilgisayar için seçildi.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>İlk açılışta bu bilgisayar için seçilen: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Bu bilgisayar için yeniden seçildi.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Bu bilgisayar için yeniden seçilen: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Bu bilgisayar için henüz bir düzey seçilmedi.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Yüksek hızlar daha çabuk yanıt verir ve daha fazla işlemci zamanı kullanır.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Yoklama hızını seçmek için bu bilgisayar zamanlanıyor…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Nasıl seçildi</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Nasıl seçildiğini gizle</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Yeniden seç</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Bu bilgisayar için seç</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge bu bilgisayarda kendi {1} geçişini zamanladı: {0} mantıksal işlemcide, uyanma dahil, her biri {2} mikrosaniye. PadForge'u tüm işlemcinin Görev Yöneticisi'nde görünen {4} değerinde veya altında tutan, {3} düzeyine kadar olan en hızlı düzeyi seçer.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge bu bilgisayarda kendi {1} geçişini zamanladı: {0} mantıksal işlemcide, uyanma dahil, her biri {2} mikrosaniye. PadForge'u tüm işlemcinin Görev Yöneticisi'nde görünen {4} değerinde veya altında tutan, {3} düzeyine kadar olan en hızlı düzeyi seçer.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Hız</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>İşlemci</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Bu bilgisayar, motor başlarken zamanlanır.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Renkler doğrudan {0} cihazına gider. Renk döngüsü veya sese uyan renkler gibi değişen renkler ona ulaşmaz. Sabit kalan bir renk ulaşır.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tüm dosyalar (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profili (*{0})|*{0}</value></data>

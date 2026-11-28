@@ -3251,7 +3251,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Նոր պրոֆիլ</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Խաղեր, որոնք այն բեռնում են</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Հարցման հաճախականություն</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Լռելյայն (ընդհանուր կարգավորում)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Օգտագործել ընդհանուր հաճախականությունը</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Վերասահմանված է «{0}» պրոֆիլի ակտիվության ընթացքում՝ {1} Հց</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Պահում է յուրաքանչյուր կառավարչի կապակցումներն ու կարգավորումները մեկ անվան տակ։ Այն բեռնվում է ինքնաբերաբար, երբ նրա խաղերից մեկը առջևում է։</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Պրոֆիլը բեռնվում է ինքնաբերաբար, երբ նրա խաղերից մեկը առջևում է։</value></data>
@@ -6191,4 +6191,32 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge-ը Python չի գտնում՝ ոչ մեկը գրանցված չէ, տեղադրված չէ Microsoft Store-ից, ցուցակագրված չէ py գործարկիչում և չկա ձեր PATH-ում։</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge-ի գտած ոչ մի Python {0} վայրկյանում չպատասխանեց։</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Գործարկումը պատճառ չտվեց, որը PadForge-ը գիտի։</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Խնայող</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Թեթև</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Հավասարակշռված</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Արձագանքող</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Արագ</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Ավելի արագ</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Ամենաարագ</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Առավելագույն</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Հարցման հարմարեցված հաճախականություն</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Հարցման հաճախականությունը հերցերով</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար առաջին գործարկման ժամանակ։</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար առաջին գործարկման ժամանակ՝ {0}։</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Նորից ընտրված է այս համակարգչի համար։</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Նորից ընտրված է այս համակարգչի համար՝ {0}։</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Այս համակարգչի համար մակարդակ ընտրված չէ։</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Ավելի բարձր հաճախականությունը արագ է արձագանքում և ավելի շատ պրոցեսորային ժամանակ է օգտագործում։</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Չափվում է այս համակարգչի արագությունը՝ հարցման հաճախականությունն ընտրելու համար…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Ինչպես է ընտրվել</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Թաքցնել, թե ինչպես է ընտրվել</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Ընտրել նորից</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Ընտրել այս համակարգչի համար</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-ը չափեց իր {1} անցումը այս համակարգչում՝ յուրաքանչյուրը {2} միկրովայրկյան, արթնացումը ներառյալ, {0} տրամաբանական պրոցեսորի վրա։ Այն ընտրում է ամենաարագ մակարդակը մինչև {3}, որի դեպքում PadForge-ը մնում է ամբողջ պրոցեսորի {4}-ի սահմաններում, ինչպես ցույց է տալիս Task Manager-ը։</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-ը չափեց իր {1} անցումը այս համակարգչում՝ յուրաքանչյուրը {2} միկրովայրկյան, արթնացումը ներառյալ, {0} տրամաբանական պրոցեսորի վրա։ Այն ընտրում է ամենաարագ մակարդակը մինչև {3}, որի դեպքում PadForge-ը մնում է ամբողջ պրոցեսորի {4}-ի սահմաններում, ինչպես ցույց է տալիս Task Manager-ը։</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Հաճախականություն</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Պրոցեսոր</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Այս համակարգչի արագությունը կչափվի մեխանիզմի գործարկման ժամանակ։</value></data>
 </root>

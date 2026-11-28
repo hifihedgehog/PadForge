@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>โปรไฟล์ใหม่</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>เกมที่โหลดโปรไฟล์นี้</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>อัตราการโพล</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ค่าเริ่มต้น (การตั้งค่าส่วนกลาง)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ใช้อัตราส่วนกลาง</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>ถูกแทนที่ขณะโปรไฟล์ “{0}” ทำงานอยู่: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>บันทึกการแมปและการตั้งค่าของทุกคอนโทรลเลอร์ไว้ภายใต้ชื่อเดียว โปรไฟล์จะโหลดเองเมื่อเกมของโปรไฟล์อยู่ด้านหน้า</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>โปรไฟล์จะโหลดเองเมื่อเกมของโปรไฟล์อยู่ด้านหน้า</value></data>
@@ -6998,6 +6998,34 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>รหัสที่พิมพ์ถูกปิดหลังพิมพ์ผิดห้าครั้ง รหัส QR ยังใช้ได้จนถึง {0}</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>รหัสหมดอายุแล้ว “จับคู่อุปกรณ์” จะสร้างรหัสใหม่</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge เก็บคีย์เครือข่ายได้สูงสุด {0} คีย์ ให้เพิกถอนคีย์นั้นก่อน</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>ประหยัดพลังงาน</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>เบา</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>สมดุล</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>ตอบสนองไว</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>เร็ว</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>เร็วขึ้น</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>เร็วที่สุด</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>สูงสุด</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>อัตรากำหนดเอง</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>อัตราการโพลกำหนดเองเป็นเฮิรตซ์</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้ตอนเปิดครั้งแรก</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้ตอนเปิดครั้งแรก: {0}</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>เลือกใหม่ให้พีซีเครื่องนี้แล้ว</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>เลือกใหม่ให้พีซีเครื่องนี้แล้ว: {0}</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ยังไม่ได้เลือกระดับให้พีซีเครื่องนี้</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>อัตราที่สูงขึ้นตอบสนองเร็วขึ้นและใช้เวลาของโปรเซสเซอร์มากขึ้น</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>กำลังจับเวลาพีซีเครื่องนี้เพื่อเลือกอัตราการโพล…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>วิธีที่เลือก</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ซ่อนวิธีที่เลือก</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>เลือกใหม่</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge จับเวลารอบการทำงานของตัวเอง {1} รอบบนพีซีเครื่องนี้: รอบละ {2} ไมโครวินาที รวมการปลุกแล้ว บนโปรเซสเซอร์แบบลอจิคัล {0} ตัว โดยเลือกระดับที่เร็วที่สุดไม่เกินระดับ {3} ที่ทำให้ PadForge ใช้ไม่เกิน {4} ของโปรเซสเซอร์ทั้งหมด ตามตัวเลขที่ตัวจัดการงานแสดง</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge จับเวลารอบการทำงานของตัวเอง {1} รอบบนพีซีเครื่องนี้: รอบละ {2} ไมโครวินาที รวมการปลุกแล้ว บนโปรเซสเซอร์แบบลอจิคัล {0} ตัว โดยเลือกระดับที่เร็วที่สุดไม่เกินระดับ {3} ที่ทำให้ PadForge ใช้ไม่เกิน {4} ของโปรเซสเซอร์ทั้งหมด ตามตัวเลขที่ตัวจัดการงานแสดง</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>อัตรา</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>โปรเซสเซอร์</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>พีซีเครื่องนี้จะถูกจับเวลาเมื่อเอนจินเริ่มทำงาน</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>สีจะส่งตรงไปยัง {0} สีที่เปลี่ยนไปเรื่อย ๆ เช่น สีวนรอบหรือสีที่ตามเสียงจะไม่ไปถึงอุปกรณ์ สีที่คงที่จะไปถึง</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ไฟล์ทั้งหมด (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>โปรไฟล์ PadForge (*{0})|*{0}</value></data>

@@ -3259,7 +3259,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Xīn pèizhì wénjiàn</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Jiāzài tā de yóuxì</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Lúnxún lǜ</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Mòrèn (quánjú shèzhì)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Shǐyòng quánjú lúnxún lǜ</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Pèizhì wénjiàn “{0}” jīhuó qījiān bèi fùgài: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Jiāng měi gè kòngzhìqì de yìngshè hé shèzhì yǐ yí gè míngchēng bǎocún. Dāng qí rènyì yóuxì zài qiántái shí, tā huì zìdòng jiāzài.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Dāng pèizhì wénjiàn de rènyì yóuxì zài qiántái shí, tā huì zìdòng jiāzài.</value></data>
@@ -6126,4 +6126,32 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge wèi zhǎodào Python: méiyǒu yǐ zhùcè de, cóng Microsoft Store ānzhuāng de, py qǐdòngqì liè chū de huò wèiyú nín PATH zhōng de Python.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge zhǎodào de Python jūn wèi zài {0} miǎo nèi yìngdá.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Yùnxíng wèi gěichū PadForge kě shíbié de yuányīn.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Jiénéng</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Qīngdù</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Pínghéng</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Língmǐn</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Kuài</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Gèng kuài</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Zuì kuài</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Jíxiàn</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Zìdìngyì lúnxún lǜ</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Zìdìngyì lúnxún lǜ, dānwèi wéi hèzī</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Yǐ wèi cǐ diànnǎo xuǎndìng</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Shǒucì qǐdòng shí yǐ wèi cǐ diànnǎo xuǎndìng.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Shǒucì qǐdòng shí yǐ wèi cǐ diànnǎo xuǎndìng: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Yǐ wèi cǐ diànnǎo chóngxīn xuǎndìng.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Yǐ wèi cǐ diànnǎo chóngxīn xuǎndìng: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Shàngwèi wèi cǐ diànnǎo xuǎndìng rènhé dàngwèi.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Lúnxún lǜ yuè gāo, xiǎngyìng yuè kuài, zhànyòng de chǔlǐqì shíjiān yuè duō.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Zhèngzài duì cǐ diànnǎo jìshí yǐ xuǎndìng lúnxún lǜ…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Xuǎndìng fāngshì</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Yǐncáng xuǎndìng fāngshì</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Chóngxīn xuǎndìng</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Wèi cǐ diànnǎo xuǎndìng</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge zài cǐ diànnǎo shàng duì zìshēn de {1} lún yùnxíng jìnxíng le jìshí: zài {0} gè luójí chǔlǐqì shàng, měi lún {2} wēimiǎo, hán huànxǐng shíjiān. Tā xuǎnzé bù gāoyú dàngwèi {3} de zuì kuài dàngwèi, qiě shǐ PadForge zhànyòng zhěnggè chǔlǐqì de bǐlì bù chāoguò {4}, jí rènwù guǎnlǐqì xiǎnshì de shùzhí.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge zài cǐ diànnǎo shàng duì zìshēn de {1} lún yùnxíng jìnxíng le jìshí: zài {0} gè luójí chǔlǐqì shàng, měi lún {2} wēimiǎo, hán huànxǐng shíjiān. Tā xuǎnzé bù gāoyú dàngwèi {3} de zuì kuài dàngwèi, qiě shǐ PadForge zhànyòng zhěnggè chǔlǐqì de bǐlì bù chāoguò {4}, jí rènwù guǎnlǐqì xiǎnshì de shùzhí.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Lúnxún lǜ</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Chǔlǐqì</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Yǐnqíng qǐdòng shí huì duì cǐ diànnǎo jìshí.</value></data>
 </root>

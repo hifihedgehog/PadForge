@@ -3503,7 +3503,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nov profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Igre, ki ga naložijo</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Hitrost poizvedovanja</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Privzeto (splošna nastavitev)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Uporabi splošno hitrost</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Preglašeno, dokler je aktiven profil „{0}“: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Preslikave in nastavitve vseh krmilnikov shrani pod enim imenom. Naloži se samodejno, ko je katera od njegovih iger v ospredju.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profil se naloži samodejno, ko je katera od njegovih iger v ospredju.</value></data>
@@ -6998,6 +6998,34 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Vnesena koda je po petih napačnih poskusih zaprta. Koda QR še deluje do {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Koda je potekla. Seznani napravo ustvari novo.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge hrani največ {0} omrežni ključ. Najprej ga prekličite.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Varčno</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Lahko</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Uravnoteženo</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Odzivno</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Hitro</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Hitreje</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Najhitreje</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Največje</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Hitrost po meri</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Hitrost poizvedovanja po meri v hercih</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Izbrano za ta računalnik</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Izbrano za ta računalnik ob prvem zagonu.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Izbrano za ta računalnik ob prvem zagonu: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Znova izbrano za ta računalnik.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Znova izbrano za ta računalnik: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Za ta računalnik ni bila izbrana nobena raven.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Višje hitrosti se odzovejo prej in porabijo več procesorskega časa.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Merjenje tega računalnika za izbiro hitrosti poizvedovanja …</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Kako je bilo izbrano</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Skrij, kako je bilo izbrano</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Izberi znova</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Izberi za ta računalnik</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge je na tem računalniku izmeril {1} svojih prehodov: {2} mikrosekunde na prehod, vključno z zbuditvijo, na logičnih procesorjih: {0}. Izbere najhitrejšo raven do ravni {3}, pri kateri PadForge ne preseže {4} celotnega procesorja, kot ga prikazuje upravitelj opravil.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge je na tem računalniku izmeril {1} svojih prehodov: {2} mikrosekunde na prehod, vključno z zbuditvijo, na logičnem procesorju: {0}. Izbere najhitrejšo raven do ravni {3}, pri kateri PadForge ne preseže {4} celotnega procesorja, kot ga prikazuje upravitelj opravil.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Hitrost</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ta računalnik se izmeri ob zagonu mehanizma.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Barve gredo neposredno na {0}. Spreminjajoče se barve, na primer kroženje barv ali barve, ki sledijo zvoku, ne dosežejo naprave. Barva, ki ostane enaka, jo doseže.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Vse datoteke (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

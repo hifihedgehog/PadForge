@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>پروفایل جدید</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>بازی‌هایی که آن را بارگذاری می‌کنند</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>نرخ نمونه‌برداری</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>پیش‌فرض (تنظیم سراسری)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>استفاده از نرخ سراسری</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>تا وقتی پروفایل «{0}» فعال است مقدار دیگری اعمال می‌شود: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>نگاشت‌ها و تنظیمات همه کنترلرها را با یک نام ذخیره می‌کند. وقتی یکی از بازی‌هایش در جلو باشد، خودکار بارگذاری می‌شود.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>پروفایل وقتی یکی از بازی‌هایش در جلو باشد، خودکار بارگذاری می‌شود.</value></data>
@@ -6998,6 +6998,34 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>کد تایپ‌شده پس از پنج تلاش نادرست بسته شد. کد QR همچنان تا {0} کار می‌کند.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>کد منقضی شد. «جفت کردن یک دستگاه» کد تازه‌ای می‌سازد.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge حداکثر {0} کلید شبکه نگه می‌دارد. ابتدا آن را با «لغو مجوز» بردارید.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>صرفه‌جویی در انرژی</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>سبک</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>متعادل</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>پاسخگو</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>سریع</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>سریع‌تر</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>سریع‌ترین</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>حداکثر</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>نرخ سفارشی</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>نرخ نمونه‌برداری سفارشی بر حسب هرتز</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>انتخاب‌شده برای این رایانه</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}، {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>در نخستین اجرا برای این رایانه انتخاب شد.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>در نخستین اجرا برای این رایانه انتخاب شد: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>دوباره برای این رایانه انتخاب شد.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>دوباره برای این رایانه انتخاب شد: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>هنوز هیچ سطحی برای این رایانه انتخاب نشده است.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>نرخ‌های بالاتر پاسخ را زودتر می‌رسانند و زمان بیشتری از پردازنده را مصرف می‌کنند.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>در حال زمان‌سنجی این رایانه برای انتخاب نرخ نمونه‌برداری…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>نحوه انتخاب</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>پنهان کردن نحوه انتخاب</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>انتخاب دوباره</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>انتخاب برای این رایانه</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge تعداد {1} اجرای خودش را روی این رایانه زمان‌سنجی کرد: هر اجرا {2} میکروثانیه، با احتساب بیدارسازی، روی {0} پردازنده منطقی. سریع‌ترین سطح تا سطح {3} را انتخاب می‌کند که PadForge را در حد {4} کل پردازنده یا کمتر نگه دارد، همان عددی که Task Manager نشان می‌دهد.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge تعداد {1} اجرای خودش را روی این رایانه زمان‌سنجی کرد: هر اجرا {2} میکروثانیه، با احتساب بیدارسازی، روی {0} پردازنده منطقی. سریع‌ترین سطح تا سطح {3} را انتخاب می‌کند که PadForge را در حد {4} کل پردازنده یا کمتر نگه دارد، همان عددی که Task Manager نشان می‌دهد.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>نرخ</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پردازنده</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>این رایانه هنگام شروع به کار موتور زمان‌سنجی می‌شود.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>رنگ‌ها مستقیماً به {0} می‌روند. رنگ‌های متغیر، مانند چرخش رنگ یا رنگ‌هایی که صدا را دنبال می‌کنند، به آن نمی‌رسند. رنگ ثابت می‌رسد.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>همه فایل‌ها (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>پروفایل PadForge (*{0})|*{0}</value></data>

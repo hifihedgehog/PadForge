@@ -3262,7 +3262,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Новий профіль</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Ігри, що його завантажують</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Частота опитування</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Типово (глобальне налаштування)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Використовувати глобальну частоту</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Перевизначено, поки активний профіль «{0}»: {1} Гц</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Зберігає прив'язки й налаштування кожного контролера під однією назвою. Завантажується сам, коли попереду одна з його ігор.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Профіль завантажується сам, коли попереду одна з його ігор.</value></data>
@@ -6227,4 +6227,32 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge не знаходить Python: жодного не зареєстровано, не встановлено з Microsoft Store, не вказано запускачем py і немає у вашому PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Жоден Python, який знайшов PadForge, не відповів за {0} с.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Запуск не дав причини, яку знає PadForge.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Економний</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Легкий</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Збалансований</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Чутливий</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Швидкий</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Швидший</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Найшвидший</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Максимальний</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Власна частота</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Власна частота опитування в герцах</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Підібрано для цього ПК</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Підібрано для цього ПК під час першого запуску.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Підібрано для цього ПК під час першого запуску: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Підібрано для цього ПК повторно.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Підібрано для цього ПК повторно: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Для цього ПК рівень не підібрано.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Вищі частоти реагують швидше й використовують більше процесорного часу.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Вимірювання цього ПК для добору частоти опитування…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Як це було підібрано</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Сховати, як це було підібрано</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Підібрати знову</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Підібрати для цього ПК</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge виміряв власні проходи на цьому ПК (проходів: {1}). Тривалість одного, разом із пробудженням: {2} мкс. Логічних процесорів: {0}. Вибирається найшвидший рівень до рівня «{3}», за якого PadForge займає не більше ніж {4} усього процесора, як показує Диспетчер завдань.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge виміряв власні проходи на цьому ПК (проходів: {1}). Тривалість одного, разом із пробудженням: {2} мкс. Логічний процесор: {0}. Вибирається найшвидший рівень до рівня «{3}», за якого PadForge займає не більше ніж {4} усього процесора, як показує Диспетчер завдань.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Частота</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процесор</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Цей ПК буде виміряно, коли рушій запуститься.</value></data>
 </root>

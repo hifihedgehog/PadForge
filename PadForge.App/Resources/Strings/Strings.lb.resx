@@ -3244,7 +3244,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Numm</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Neit Profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Spiller, déi et lueden</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Standard (global Astellung)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Déi global Frequenz benotzen</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Wärend d'Profil „{0}“ aktiv ass, gëllt amplaz: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Späichert d'Zouuerdnungen an d'Astellunge vun all Controller ënner engem Numm. Et lued sech vum selwen, wann ee vu senge Spiller am Virdergrond ass.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>E Profil lued sech vum selwen, wann ee vu senge Spiller am Virdergrond ass.</value></data>
@@ -6187,4 +6187,32 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge fënnt kee Python: keen ass registréiert, aus dem Microsoft Store installéiert, vun engem py-Launcher opgelëscht oder an Ärem PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Kee Python, deen PadForge fonnt huet, huet bannent {0} s geäntwert.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>De Laf huet kee Grond ginn, deen PadForge kennt.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Spuersam</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Liicht</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Ausgeglach</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reaktiv</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Séier</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Méi séier</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Am séiersten</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximal</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Benotzerdefinéiert Frequenz</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Benotzerdefinéiert Ofrofrequenz an Hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Fir dëse PC gewielt</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Beim éischte Start fir dëse PC gewielt.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Beim éischte Start fir dëse PC gewielt: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Nees fir dëse PC gewielt.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Nees fir dëse PC gewielt: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Fir dëse PC gouf nach keen Niveau gewielt.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Méi héich Frequenze reagéiere méi séier a brauche méi Prozessorzäit.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Dëse PC gëtt gemooss, fir seng Ofrofrequenz auszewielen…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Wéi et gewielt gouf</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Verstoppen, wéi et gewielt gouf</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Nees wielen</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Fir dëse PC wielen</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge huet {1} vu sengen eegenen Duerchgäng op dësem PC gemooss: {2} Mikrosekonne pro Duerchgang, d'Wecken abegraff, op {0} logesche Prozessoren. Et wielt de séiersten Niveau bis zum Niveau {3}, bei deem PadForge héchstens {4} vum ganze Prozessor brauch, de Wäert, deen den Task-Manager weist.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge huet {1} vu sengen eegenen Duerchgäng op dësem PC gemooss: {2} Mikrosekonne pro Duerchgang, d'Wecken abegraff, op {0} logesche Prozessor. Et wielt de séiersten Niveau bis zum Niveau {3}, bei deem PadForge héchstens {4} vum ganze Prozessor brauch, de Wäert, deen den Task-Manager weist.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frequenz</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozessor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dëse PC gëtt gemooss, wann d'Engine gestart gëtt.</value></data>
 </root>

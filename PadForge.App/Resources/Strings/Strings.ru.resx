@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Новый профиль</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Игры, которые его загружают</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Частота опроса</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>По умолчанию (общая настройка)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Использовать общую частоту опроса</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Переопределено, пока активен профиль «{0}»: {1} Гц</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Сохраняет назначения и настройки всех контроллеров под одним названием. Профиль загружается сам, когда на переднем плане одна из его игр.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Профиль загружается сам, когда на переднем плане одна из его игр.</value></data>
@@ -6998,6 +6998,34 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Введенный код закрыт после пяти неверных попыток. QR-код продолжает работать до {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Срок действия кода истек. «Сопрячь устройство» создает новый.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge хранит не более {0} сетевого ключа. Сначала отзовите его.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Экономия энергии</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Лёгкая</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Сбалансированная</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Отзывчивая</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Быстрая</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Более быстрая</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Самая быстрая</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Максимальная</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Пользовательская частота</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Пользовательская частота опроса в герцах</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Выбрано для этого ПК</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Выбрано для этого ПК при первом запуске.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Для этого ПК при первом запуске выбрано: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Выбрано для этого ПК заново.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Для этого ПК заново выбрано: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Для этого ПК уровень не выбран.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Чем выше частота, тем быстрее отклик и тем больше времени процессора она занимает.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Замер этого ПК для выбора частоты опроса…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Как это было выбрано</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Скрыть, как это было выбрано</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Выбрать заново</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Выбрать для этого ПК</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge замерил {1} собственных проходов на этом ПК: по {2} мкс каждый, включая пробуждение, при числе логических процессоров {0}. Он выбирает самый быстрый уровень вплоть до уровня «{3}», при котором PadForge занимает не более {4} всего процессора по данным диспетчера задач.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge замерил {1} собственных проходов на этом ПК: по {2} мкс каждый, включая пробуждение, при числе логических процессоров {0}. Он выбирает самый быстрый уровень вплоть до уровня «{3}», при котором PadForge занимает не более {4} всего процессора по данным диспетчера задач.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Частота</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Замер этого ПК выполнится при запуске движка.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Цвета идут напрямую на {0}. Меняющиеся цвета, например смена цветов по кругу или цвета, следующие за звуком, до него не доходят. Неизменный цвет доходит.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Все файлы (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профиль PadForge (*{0})|*{0}</value></data>

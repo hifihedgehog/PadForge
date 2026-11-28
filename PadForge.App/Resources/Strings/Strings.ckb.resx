@@ -3255,7 +3255,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>پرۆفایلی نوێ</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>ئەو یارییانەی باری دەکەن</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>ڕێژەی پشکنین</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>بنەڕەت (ڕێکخستنی گشتی)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ڕێژەی گشتی بەکاربهێنە</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>لە کاتێکدا پرۆفایلی «{0}» چالاکە گۆڕدراوە: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>بەستنەوە و ڕێکخستنەکانی هەموو کۆنترۆڵەرێک لە ژێر یەک ناودا پاشەکەوت دەکات. خۆی بار دەبێت کاتێک یەکێک لە یارییەکانی لە پێشەوەیە.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>پرۆفایل خۆی بار دەبێت کاتێک یەکێک لە یارییەکانی لە پێشەوەیە.</value></data>
@@ -6223,4 +6223,32 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge هیچ Python ێک نادۆزێتەوە: هیچیان تۆمار نەکراوە، لە Microsoft Store ەوە دانەمەزراوە، لەلایەن دەستپێکەری py لیست نەکراوە یان لە PATH ەکەتدا نییە.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>هیچ Python ێک کە PadForge دۆزییەوە لە ماوەی {0} چرکەدا وەڵامی نەدایەوە.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>کارپێکردنەکە هیچ هۆکارێکی نەدا کە PadForge بیناسێت.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>پاشەکەوتی وزە</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>سووک</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>هاوسەنگ</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>وەڵامدەرەوە</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>خێرا</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>خێراتر</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>خێراترین</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>زۆرترین</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>ڕێژەی دڵخواز</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ڕێژەی پشکنینی دڵخواز بە هێرتز</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>هەڵبژێردراو بۆ ئەم کۆمپیوتەرە</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}، {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>لە یەکەم کردنەوەدا بۆ ئەم کۆمپیوتەرە هەڵبژێردرا.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>لە یەکەم کردنەوەدا بۆ ئەم کۆمپیوتەرە هەڵبژێردرا: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>دووبارە بۆ ئەم کۆمپیوتەرە هەڵبژێردرا.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>دووبارە بۆ ئەم کۆمپیوتەرە هەڵبژێردرا: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>هیچ ئاستێک بۆ ئەم کۆمپیوتەرە هەڵنەبژێردراوە.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ڕێژەی بەرزتر زووتر وەڵام دەداتەوە و کاتی زیاتری پرۆسێسەر بەکاردەهێنێت.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>کاتپێوانی ئەم کۆمپیوتەرە بۆ هەڵبژاردنی ڕێژەی پشکنینەکەی…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>چۆن هەڵبژێردرا</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>شاردنەوەی چۆنیەتی هەڵبژاردن</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>دووبارە هەڵبژاردنەوە</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>هەڵبژاردن بۆ ئەم کۆمپیوتەرە</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge کاتی {1} خولی خۆی لەسەر ئەم کۆمپیوتەرە پێوا: هەر خولێک {2} مایکرۆچرکە، بەئاگاهێنانەوەکەشی لەگەڵدا، لەسەر {0} پرۆسێسەری لۆجیکی. خێراترین ئاست تا ئاستی {3} هەڵدەبژێرێت کە بەشی PadForge لە هەموو پرۆسێسەرەکە لە {4} زیاتر نەکات، ئەو ژمارەیەی Task Manager پیشانی دەدات.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge کاتی {1} خولی خۆی لەسەر ئەم کۆمپیوتەرە پێوا: هەر خولێک {2} مایکرۆچرکە، بەئاگاهێنانەوەکەشی لەگەڵدا، لەسەر {0} پرۆسێسەری لۆجیکی. خێراترین ئاست تا ئاستی {3} هەڵدەبژێرێت کە بەشی PadForge لە هەموو پرۆسێسەرەکە لە {4} زیاتر نەکات، ئەو ژمارەیەی Task Manager پیشانی دەدات.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>ڕێژە</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پرۆسێسەر</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>کاتپێوانی ئەم کۆمپیوتەرە کاتێک بزوێنەر دەست پێدەکات ئەنجام دەدرێت.</value></data>
 </root>

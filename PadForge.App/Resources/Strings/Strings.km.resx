@@ -3259,7 +3259,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>ប្រូហ្វាល់ថ្មី</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>ហ្គេមដែលផ្ទុកវា</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>អត្រាអានទិន្នន័យ</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>លំនាំដើម (ការកំណត់សកល)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ប្រើអត្រាសកល</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>ត្រូវបានជំនួស ខណៈពេលប្រូហ្វាល់ “{0}” សកម្ម៖ {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>រក្សាទុកការម៉ាប និងការកំណត់របស់ឧបករណ៍បញ្ជានីមួយៗ ក្រោមឈ្មោះតែមួយ។ វាផ្ទុកដោយខ្លួនឯង នៅពេលហ្គេមមួយរបស់វានៅខាងមុខ។</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>ប្រូហ្វាល់ផ្ទុកដោយខ្លួនឯង នៅពេលហ្គេមមួយរបស់វានៅខាងមុខ។</value></data>
@@ -6226,4 +6226,32 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge រកមិនឃើញ Python ទេ៖ គ្មាន Python ណាត្រូវបានចុះបញ្ជី ដំឡើងពី Microsoft Store រាយដោយកម្មវិធីចាប់ផ្ដើម py ឬនៅលើ PATH របស់អ្នកទេ។</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>គ្មាន Python ណាដែល PadForge បានរកឃើញ បានឆ្លើយក្នុងរយៈពេល {0} វិនាទីទេ។</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>ការដំណើរការមិនបានផ្ដល់មូលហេតុដែល PadForge ស្គាល់ទេ។</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>សន្សំថាមពល</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>ស្រាល</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>មានតុល្យភាព</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>ឆ្លើយតបរហ័ស</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>លឿន</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>លឿនជាង</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>លឿនបំផុត</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>អតិបរមា</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>អត្រាផ្ទាល់ខ្លួន</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>អត្រាអានទិន្នន័យផ្ទាល់ខ្លួន គិតជាហឺត</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះ</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះ នៅពេលបើកដំណើរការលើកដំបូង។</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះ នៅពេលបើកដំណើរការលើកដំបូង៖ {0}។</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>បានជ្រើសម្ដងទៀតសម្រាប់កុំព្យូទ័រនេះ។</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>បានជ្រើសម្ដងទៀតសម្រាប់កុំព្យូទ័រនេះ៖ {0}។</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>មិនទាន់មានកម្រិតណាមួយត្រូវបានជ្រើសសម្រាប់កុំព្យូទ័រនេះទេ។</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>អត្រាកាន់តែខ្ពស់ ឆ្លើយតបកាន់តែឆាប់ ហើយប្រើពេលវេលាប្រូសេស្ស័រកាន់តែច្រើន។</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>កំពុងវាស់ពេលកុំព្យូទ័រនេះ ដើម្បីជ្រើសអត្រាអានទិន្នន័យរបស់វា…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>របៀបដែលវាត្រូវបានជ្រើស</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>លាក់របៀបដែលវាត្រូវបានជ្រើស</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ជ្រើសម្ដងទៀត</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>ជ្រើសសម្រាប់កុំព្យូទ័រនេះ</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge បានវាស់ពេល {1} ជុំនៃដំណើរការផ្ទាល់ខ្លួនរបស់វា នៅលើកុំព្យូទ័រនេះ៖ {2} មីក្រូវិនាទីក្នុងមួយជុំ រួមទាំងការដាស់ផង នៅលើប្រូសេស្ស័រឡូជីខល {0}។ វាជ្រើសកម្រិតលឿនបំផុតរហូតដល់កម្រិត {3} ដែលរក្សា PadForge ឲ្យនៅត្រឹម ឬក្រោម {4} នៃប្រូសេស្ស័រទាំងមូល ដែលជាតួលេខដែល Task Manager បង្ហាញ។</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge បានវាស់ពេល {1} ជុំនៃដំណើរការផ្ទាល់ខ្លួនរបស់វា នៅលើកុំព្យូទ័រនេះ៖ {2} មីក្រូវិនាទីក្នុងមួយជុំ រួមទាំងការដាស់ផង នៅលើប្រូសេស្ស័រឡូជីខល {0}។ វាជ្រើសកម្រិតលឿនបំផុតរហូតដល់កម្រិត {3} ដែលរក្សា PadForge ឲ្យនៅត្រឹម ឬក្រោម {4} នៃប្រូសេស្ស័រទាំងមូល ដែលជាតួលេខដែល Task Manager បង្ហាញ។</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>អត្រា</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ប្រូសេស្ស័រ</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>កុំព្យូទ័រនេះត្រូវបានវាស់ពេល នៅពេលម៉ាស៊ីនចាប់ផ្ដើម។</value></data>
 </root>

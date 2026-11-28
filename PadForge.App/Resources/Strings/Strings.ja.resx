@@ -1740,7 +1740,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>新規プロファイル</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>読み込むゲーム</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>ポーリングレート</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>既定（グローバル設定）</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>グローバルのレートを使う</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>プロファイル「{0}」が有効な間は上書きされます: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>すべてのコントローラーのマッピングと設定を 1 つの名前で保存します。ゲームのどれかが前面に来ると、自動的に読み込まれます。</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>プロファイルは、ゲームのどれかが前面に来ると自動的に読み込まれます。</value></data>
@@ -6953,6 +6953,34 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>入力するコードは 5 回間違えたため無効になりました。QR コードは {0} まで使えます。</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>コードの有効期限が切れました。「デバイスをペアリング」で新しいコードを作成してください。</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge が保持するネットワークキーは最大 {0} 個です。先に「取り消す」でそれを取り消してください。</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>省電力</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>軽量</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>バランス</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>高応答</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>高速</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>超高速</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>最高速</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>最大</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>カスタムレート</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>カスタムのポーリングレート（ヘルツ）</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>この PC 用に選択</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}、{1} {2}（{3} {4}）</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>初回起動時にこの PC 用に選択されました。</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>初回起動時にこの PC 用に選択されたレベル: {0}。</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>この PC 用に選択し直されました。</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>この PC 用に選択し直されたレベル: {0}。</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>この PC 用のレベルは選択されていません。</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>レートが高いほど応答は速くなり、プロセッサの使用時間は増えます。</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>この PC を計測してポーリングレートを選択しています…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>選択方法を表示</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>選択方法を非表示</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>選択し直す</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>この PC 用に選択</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge は、この PC で自身のパスを {1} 回計測しました。1 回あたり {2} マイクロ秒で、エンジンを起こす時間も含み、論理プロセッサ数は {0} です。レベル {3} までのうち、PadForge の使用率がプロセッサ全体の {4} 以下に収まる最も速いレベルを選びます。この値はタスクマネージャーに表示される数値です。</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge は、この PC で自身のパスを {1} 回計測しました。1 回あたり {2} マイクロ秒で、エンジンを起こす時間も含み、論理プロセッサ数は {0} です。レベル {3} までのうち、PadForge の使用率がプロセッサ全体の {4} 以下に収まる最も速いレベルを選びます。この値はタスクマネージャーに表示される数値です。</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>レート</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>プロセッサ</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>この PC はエンジンの開始時に計測されます。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>色は {0} に直接送られます。カラーサイクルや音に追従する色のような変化する色は届きません。変化しない色は届きます。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>すべてのファイル (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge プロファイル (*{0})|*{0}</value></data>

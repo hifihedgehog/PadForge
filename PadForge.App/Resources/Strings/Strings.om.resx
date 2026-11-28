@@ -976,7 +976,7 @@
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Piroofaayilii haaraa</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Maqaa</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Piroofaayilii haaraa</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Durtii (qindaa'ina waliigalaa)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Saffisa waliigalaa fayyadami</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
   <data name="CopyFrom_Title" xml:space="preserve"><value>Irraa garagalchi</value></data>

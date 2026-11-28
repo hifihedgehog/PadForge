@@ -3503,7 +3503,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Ny profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Spil, der indlæser den</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Aflæsningsfrekvens</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Standard (global indstilling)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Brug den globale frekvens</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Tilsidesat, mens profilen ”{0}” er aktiv: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Gemmer alle controlleres tildelinger og indstillinger under ét navn. Den indlæses af sig selv, når et af dens spil er forrest.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>En profil indlæses af sig selv, når et af dens spil er forrest.</value></data>
@@ -6998,6 +6998,34 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Den skrevne kode er lukket efter fem forkerte forsøg. QR-koden virker stadig indtil {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Koden udløb. Par en enhed opretter en ny.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge beholder højst {0} netværksnøgle. Tilbagekald den først.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Strømsparer</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Let</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Afbalanceret</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Responsiv</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Hurtig</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Hurtigere</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Hurtigst</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimal</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Brugerdefineret frekvens</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Brugerdefineret aflæsningsfrekvens i hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Valgt til denne pc</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Valgt til denne pc ved første start.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Valgt til denne pc ved første start: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Valgt igen til denne pc.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Valgt igen til denne pc: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Der er ikke valgt noget niveau til denne pc.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Højere frekvenser svarer hurtigere og bruger mere processortid.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Måler denne pc for at vælge aflæsningsfrekvens…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Sådan blev det valgt</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Skjul, hvordan det blev valgt</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Vælg igen</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Vælg til denne pc</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge målte {1} af sine egne gennemløb på denne pc: {2} mikrosekunder hver, opvågningen medregnet, på {0} logiske processorer. Den vælger det hurtigste niveau op til niveauet {3}, der holder PadForge på højst {4} af hele processoren, det tal Jobliste viser.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge målte {1} af sine egne gennemløb på denne pc: {2} mikrosekunder hver, opvågningen medregnet, på {0} logisk processor. Den vælger det hurtigste niveau op til niveauet {3}, der holder PadForge på højst {4} af hele processoren, det tal Jobliste viser.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekvens</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Denne pc måles, når motoren starter.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Farverne sendes direkte til {0}. Skiftende farver, for eksempel et farveskift eller farver, der følger lyd, når den ikke. En farve, der forbliver den samme, gør.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle filer (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

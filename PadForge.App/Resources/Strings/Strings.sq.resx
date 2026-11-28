@@ -3250,7 +3250,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profil i ri</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Lojërat që e ngarkojnë</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Frekuenca e leximit</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Parazgjedhje (cilësim global)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Përdor frekuencën globale</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Mbishkruar ndërsa profili “{0}” është aktiv: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Ruan hartëzimet dhe cilësimet e çdo kontrolluesi nën një emër. Ngarkohet vetë kur një nga lojërat e tij është përpara.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Një profil ngarkohet vetë kur një nga lojërat e tij është përpara.</value></data>
@@ -6175,4 +6175,32 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge nuk gjen Python: asnjë nuk është i regjistruar, i instaluar nga Microsoft Store, i listuar nga një nisës py ose në PATH tënd.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Asnjë Python që gjeti PadForge nuk u përgjigj brenda {0} sekondash.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ekzekutimi nuk dha asnjë arsye që e di PadForge.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Kursim energjie</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>I lehtë</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>I balancuar</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>I përgjegjshëm</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>I shpejtë</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Më i shpejtë</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Shumë i shpejtë</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimal</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Frekuencë e personalizuar</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Frekuenca e personalizuar e leximit në herc</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Zgjedhur për këtë kompjuter</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Zgjedhur për këtë kompjuter në nisjen e parë.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Zgjedhur për këtë kompjuter në nisjen e parë: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Zgjedhur përsëri për këtë kompjuter.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Zgjedhur përsëri për këtë kompjuter: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Për këtë kompjuter nuk është zgjedhur asnjë nivel.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Frekuencat më të larta përgjigjen më shpejt dhe përdorin më shumë kohë procesori.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Po matet ky kompjuter për të zgjedhur frekuencën e leximit…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Si u zgjodh</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Fshih si u zgjodh</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Zgjidh përsëri</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Zgjidh për këtë kompjuter</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mati {1} nga kalimet e veta në këtë kompjuter: {2} mikrosekonda secili, zgjimi i përfshirë, në {0} procesorë logjikë. Zgjedh nivelin më të shpejtë deri te niveli {3} që e mban PadForge në ose nën {4} të të gjithë procesorit, shifra që shfaq Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mati {1} nga kalimet e veta në këtë kompjuter: {2} mikrosekonda secili, zgjimi i përfshirë, në {0} procesor logjik. Zgjedh nivelin më të shpejtë deri te niveli {3} që e mban PadForge në ose nën {4} të të gjithë procesorit, shifra që shfaq Task Manager.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekuenca</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesori</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ky kompjuter matet kur nis motori.</value></data>
 </root>

@@ -3256,7 +3256,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Perfil nou</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Jocs que el carreguen</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Freqüència de sondeig</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Per defecte (configuració global)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Usa la freqüència global</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Substituït mentre el perfil «{0}» està actiu: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Desa les assignacions i la configuració de tots els comandaments amb un sol nom. Es carrega automàticament quan un dels seus jocs és al davant.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Un perfil es carrega automàticament quan un dels seus jocs és al davant.</value></data>
@@ -6238,4 +6238,32 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge no troba cap Python: cap no està registrat, instal·lat des de Microsoft Store, llistat per un llançador py ni al teu PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Cap Python que PadForge ha trobat no ha respost en {0} segons.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>L'execució no ha donat cap motiu que PadForge conegui.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Estalvi d'energia</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Lleuger</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Equilibrat</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reactiu</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Ràpid</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Més ràpid</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Ràpidíssim</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Màxim</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Freqüència personalitzada</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Freqüència de sondeig personalitzada en hertzs</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Triat per a aquest PC</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Triat per a aquest PC en la primera execució.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Triat per a aquest PC en la primera execució: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Triat de nou per a aquest PC.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Triat de nou per a aquest PC: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>No s'ha triat cap nivell per a aquest PC.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Les freqüències més altes responen abans i consumeixen més temps de processador.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>S'està cronometrant aquest PC per triar la freqüència de sondeig…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Com s'ha triat</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Amaga com s'ha triat</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Torna a triar</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Tria per a aquest PC</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ha cronometrat {1} de les seves passades en aquest PC: {2} microsegons cadascuna, inclòs el despertar, en {0} processadors lògics. Tria el nivell més ràpid fins al nivell {3} que mantingui PadForge en {4} o menys de tot el processador, la xifra que mostra l'Administrador de tasques.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ha cronometrat {1} de les seves passades en aquest PC: {2} microsegons cadascuna, inclòs el despertar, en {0} processador lògic. Tria el nivell més ràpid fins al nivell {3} que mantingui PadForge en {4} o menys de tot el processador, la xifra que mostra l'Administrador de tasques.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Freqüència</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Aquest PC es cronometra quan s'inicia el motor.</value></data>
 </root>

@@ -1081,7 +1081,7 @@
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Profil vaovao</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Anarana</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profil vaovao</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Par défaut (fikirakirana ankapobeny)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Ampiasao ny taha ankapobeny</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
   <data name="CopyFrom_Title" xml:space="preserve"><value>Adikao avy amin'ny</value></data>

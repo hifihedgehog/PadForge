@@ -3255,7 +3255,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>പുതിയ പ്രൊഫൈൽ</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>ലോഡ് ചെയ്യുന്ന ഗെയിമുകൾ</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>പോളിംഗ് നിരക്ക്</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>സ്ഥിരസ്ഥിതി (ആഗോള ക്രമീകരണം)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ആഗോള നിരക്ക് ഉപയോഗിക്കുക</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>പ്രൊഫൈൽ “{0}” സജീവമായിരിക്കുമ്പോൾ അസാധുവാക്കിയിരിക്കുന്നു: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>ഓരോ കൺട്രോളറിന്റെയും മാപ്പിംഗുകളും ക്രമീകരണങ്ങളും ഒരു പേരിൽ സേവ് ചെയ്യുന്നു. അതിന്റെ ഒരു ഗെയിം മുന്നിലെത്തുമ്പോൾ സ്വയം ലോഡ് ആകും.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>ഒരു പ്രൊഫൈലിന്റെ ഒരു ഗെയിം മുന്നിലെത്തുമ്പോൾ അത് സ്വയം ലോഡ് ആകും.</value></data>
@@ -6196,4 +6196,32 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge-ന് Python കണ്ടെത്താനായില്ല: ഒന്നും രജിസ്റ്റർ ചെയ്തിട്ടില്ല, Microsoft Store-ൽ നിന്ന് ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ല, py ലോഞ്ചർ പട്ടികപ്പെടുത്തുന്നില്ല, നിങ്ങളുടെ PATH-ലും ഇല്ല.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge കണ്ടെത്തിയ ഒരു Python-ഉം {0} സെക്കൻഡിനുള്ളിൽ മറുപടി നൽകിയില്ല.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>PadForge-ന് അറിയാവുന്ന ഒരു കാരണവും ഈ റൺ നൽകിയില്ല.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>പവർ സേവർ</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>ലഘു</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>സന്തുലിതം</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>പ്രതികരണക്ഷമം</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>വേഗം</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>കൂടുതൽ വേഗം</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>ഏറ്റവും വേഗം</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>പരമാവധി</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>ഇഷ്ടാനുസൃത നിരക്ക്</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ഹെർട്സിൽ ഇഷ്ടാനുസൃത പോളിംഗ് നിരക്ക്</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ഈ PC-യ്ക്കായി തിരഞ്ഞെടുത്തത്</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ആദ്യ ലോഞ്ചിൽ ഈ PC-യ്ക്കായി തിരഞ്ഞെടുത്തത്.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ആദ്യ ലോഞ്ചിൽ ഈ PC-യ്ക്കായി തിരഞ്ഞെടുത്തത്: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ഈ PC-യ്ക്കായി വീണ്ടും തിരഞ്ഞെടുത്തത്.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ഈ PC-യ്ക്കായി വീണ്ടും തിരഞ്ഞെടുത്തത്: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ഈ PC-യ്ക്കായി ഒരു ലെവലും തിരഞ്ഞെടുത്തിട്ടില്ല.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ഉയർന്ന നിരക്കുകൾ വേഗത്തിൽ പ്രതികരിക്കുകയും പ്രോസസ്സറിന്റെ കൂടുതൽ സമയം ഉപയോഗിക്കുകയും ചെയ്യുന്നു.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>പോളിംഗ് നിരക്ക് തിരഞ്ഞെടുക്കാൻ ഈ PC-യുടെ സമയം അളക്കുന്നു…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>എങ്ങനെ തിരഞ്ഞെടുത്തു</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>എങ്ങനെ തിരഞ്ഞെടുത്തു എന്നത് മറയ്ക്കുക</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>വീണ്ടും തിരഞ്ഞെടുക്കുക</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>ഈ PC-യ്ക്കായി തിരഞ്ഞെടുക്കുക</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>ഈ PC-യിൽ PadForge സ്വന്തം {1} പാസുകളുടെ സമയം അളന്നു: ഉണർത്തൽ ഉൾപ്പെടെ ഓരോന്നിനും {2} മൈക്രോസെക്കൻഡ്, {0} ലോജിക്കൽ പ്രോസസ്സറുകളിൽ. മുഴുവൻ പ്രോസസ്സറിന്റെ {4} അല്ലെങ്കിൽ അതിൽ കുറവ് മാത്രം PadForge ഉപയോഗിക്കുന്ന, {3} വരെയുള്ള ഏറ്റവും വേഗമേറിയ ലെവൽ അത് തിരഞ്ഞെടുക്കുന്നു. ടാസ്ക് മാനേജർ കാണിക്കുന്ന കണക്കാണിത്.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>ഈ PC-യിൽ PadForge സ്വന്തം {1} പാസുകളുടെ സമയം അളന്നു: ഉണർത്തൽ ഉൾപ്പെടെ ഓരോന്നിനും {2} മൈക്രോസെക്കൻഡ്, {0} ലോജിക്കൽ പ്രോസസ്സറിൽ. മുഴുവൻ പ്രോസസ്സറിന്റെ {4} അല്ലെങ്കിൽ അതിൽ കുറവ് മാത്രം PadForge ഉപയോഗിക്കുന്ന, {3} വരെയുള്ള ഏറ്റവും വേഗമേറിയ ലെവൽ അത് തിരഞ്ഞെടുക്കുന്നു. ടാസ്ക് മാനേജർ കാണിക്കുന്ന കണക്കാണിത്.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>നിരക്ക്</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>പ്രോസസ്സർ</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>എഞ്ചിൻ ആരംഭിക്കുമ്പോൾ ഈ PC-യുടെ സമയം അളക്കും.</value></data>
 </root>

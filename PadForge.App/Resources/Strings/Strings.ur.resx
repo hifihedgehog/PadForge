@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>نیا پروفائل</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>وہ گیمز جو اسے لوڈ کرتے ہیں</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>پولنگ ریٹ</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ڈیفالٹ (عمومی ترتیب)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>عمومی ریٹ استعمال کریں</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>جب تک پروفائل "{0}" فعال ہے اوور رائیڈ ہے: {1} ہرٹز</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>ہر کنٹرولر کی میپنگز اور ترتیبات کو ایک نام کے تحت محفوظ کرتا ہے۔ اس کا کوئی گیم سامنے ہو تو یہ خود لوڈ ہو جاتا ہے۔</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>پروفائل اس کا کوئی گیم سامنے ہونے پر خود لوڈ ہو جاتا ہے۔</value></data>
@@ -6998,6 +6998,34 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>پانچ غلط کوششوں کے بعد لکھا جانے والا کوڈ بند ہو گیا۔ QR کوڈ {0} تک پھر بھی کام کرتا ہے۔</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>کوڈ کی مدت ختم ہو گئی۔ "آلہ جوڑیں" نیا کوڈ بناتا ہے۔</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge زیادہ سے زیادہ {0} نیٹ ورک کلید رکھتا ہے۔ پہلے اسے منسوخ کریں۔</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>پاور سیور</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>ہلکا</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>متوازن</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>فوری</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>تیز</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>زیادہ تیز</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>سب سے تیز</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>زیادہ سے زیادہ</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>حسب ضرورت ریٹ</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ہرٹز میں حسب ضرورت پولنگ ریٹ</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>اس PC کے لیے منتخب</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}، {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>اس PC کے لیے پہلی بار چلنے پر منتخب کیا گیا۔</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>اس PC کے لیے پہلی بار چلنے پر منتخب کیا گیا: {0}۔</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>اس PC کے لیے دوبارہ منتخب کیا گیا۔</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>اس PC کے لیے دوبارہ منتخب کیا گیا: {0}۔</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>اس PC کے لیے کوئی سطح منتخب نہیں کی گئی۔</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>زیادہ ریٹ جلدی جواب دیتے ہیں اور پروسیسر کا زیادہ وقت استعمال کرتے ہیں۔</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>پولنگ ریٹ منتخب کرنے کے لیے اس PC کی پیمائش کی جا رہی ہے…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>یہ کیسے منتخب ہوا</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>یہ کیسے منتخب ہوا چھپائیں</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>دوبارہ منتخب کریں</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>اس PC کے لیے منتخب کریں</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge نے اس PC پر اپنے {1} پاسز کی پیمائش کی: ہر ایک {2} مائیکرو سیکنڈ، جاگنے کا وقت شامل، {0} منطقی پروسیسر پر۔ یہ سطح {3} تک کی سب سے تیز سطح چنتا ہے جو PadForge کو پورے پروسیسر کے {4} یا اس سے کم پر رکھے، یہی اعداد Task Manager دکھاتا ہے۔</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge نے اس PC پر اپنے {1} پاسز کی پیمائش کی: ہر ایک {2} مائیکرو سیکنڈ، جاگنے کا وقت شامل، {0} منطقی پروسیسر پر۔ یہ سطح {3} تک کی سب سے تیز سطح چنتا ہے جو PadForge کو پورے پروسیسر کے {4} یا اس سے کم پر رکھے، یہی اعداد Task Manager دکھاتا ہے۔</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>ریٹ</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پروسیسر</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>انجن شروع ہونے پر اس PC کی پیمائش کی جائے گی۔</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>رنگ سیدھے {0} کو جاتے ہیں۔ بدلتے رنگ، جیسے رنگوں کا چکر یا آواز کے ساتھ چلنے والے رنگ، اس تک نہیں پہنچتے۔ جو رنگ ایک جیسا رہے وہ پہنچتا ہے۔</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>تمام فائلیں (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge پروفائل (*{0})|*{0}</value></data>

@@ -3255,7 +3255,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>ໂປຣໄຟລ໌ໃໝ່</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>ເກມທີ່ໂຫຼດມັນ</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>ອັດຕາການອ່ານຂໍ້ມູນ</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ຄ່າເລີ່ມຕົ້ນ (ການຕັ້ງຄ່າທົ່ວໄປ)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ໃຊ້ອັດຕາທົ່ວໄປ</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>ຖືກແທນທີ່ໃນຂະນະທີ່ໂປຣໄຟລ໌ “{0}” ເຮັດວຽກ: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>ບັນທຶກການແມັບ ແລະ ການຕັ້ງຄ່າຂອງທຸກຕົວຄວບຄຸມໄວ້ໃນຊື່ດຽວ. ມັນຈະໂຫຼດເອງເມື່ອເກມໃດໜຶ່ງຂອງມັນຢູ່ດ້ານໜ້າ.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>ໂປຣໄຟລ໌ຈະໂຫຼດເອງເມື່ອເກມໃດໜຶ່ງຂອງມັນຢູ່ດ້ານໜ້າ.</value></data>
@@ -6211,4 +6211,32 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ບໍ່ພົບ Python: ບໍ່ມີອັນໃດລົງທະບຽນໄວ້, ຕິດຕັ້ງຈາກ Microsoft Store, ຢູ່ໃນລາຍການຂອງຕົວເປີດ py ຫຼື ຢູ່ໃນ PATH ຂອງທ່ານ.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>ບໍ່ມີ Python ໃດທີ່ PadForge ພົບຕອບພາຍໃນ {0} ວິນາທີ.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>ການເຮັດວຽກບໍ່ໄດ້ໃຫ້ເຫດຜົນທີ່ PadForge ຮູ້ຈັກ.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>ປະຢັດພະລັງງານ</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>ເບົາ</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>ສົມດຸນ</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>ຕອບສະໜອງໄວ</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>ໄວ</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>ໄວກວ່າ</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>ໄວທີ່ສຸດ</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>ສູງສຸດ</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>ອັດຕາກຳນົດເອງ</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ອັດຕາການອ່ານຂໍ້ມູນແບບກຳນົດເອງເປັນເຮີດ</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ຕອນເປີດໃຊ້ຄັ້ງທຳອິດ.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ຕອນເປີດໃຊ້ຄັ້ງທຳອິດ: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ອີກຄັ້ງ.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ອີກຄັ້ງ: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ຍັງບໍ່ໄດ້ເລືອກລະດັບໃຫ້ PC ນີ້.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ອັດຕາທີ່ສູງຂຶ້ນຈະຕອບສະໜອງໄວຂຶ້ນ ແລະ ໃຊ້ເວລາຂອງໂປຣເຊັສເຊີຫຼາຍຂຶ້ນ.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>ກຳລັງຈັບເວລາ PC ນີ້ເພື່ອເລືອກອັດຕາການອ່ານຂໍ້ມູນ…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>ວິທີທີ່ເລືອກ</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ເຊື່ອງວິທີທີ່ເລືອກ</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ເລືອກອີກຄັ້ງ</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ຈັບເວລາການເຮັດວຽກຂອງຕົນເອງ {1} ຮອບໃນ PC ນີ້: ຮອບລະ {2} ໄມໂຄຣວິນາທີ ລວມທັງການປຸກ, ເທິງໂປຣເຊັສເຊີແບບລອຈິກ {0} ຕົວ. ມັນເລືອກລະດັບທີ່ໄວທີ່ສຸດຈົນເຖິງລະດັບ {3} ທີ່ເຮັດໃຫ້ PadForge ໃຊ້ບໍ່ເກີນ {4} ຂອງໂປຣເຊັສເຊີທັງໝົດ, ຕາມຕົວເລກທີ່ Task Manager ສະແດງ.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ຈັບເວລາການເຮັດວຽກຂອງຕົນເອງ {1} ຮອບໃນ PC ນີ້: ຮອບລະ {2} ໄມໂຄຣວິນາທີ ລວມທັງການປຸກ, ເທິງໂປຣເຊັສເຊີແບບລອຈິກ {0} ຕົວ. ມັນເລືອກລະດັບທີ່ໄວທີ່ສຸດຈົນເຖິງລະດັບ {3} ທີ່ເຮັດໃຫ້ PadForge ໃຊ້ບໍ່ເກີນ {4} ຂອງໂປຣເຊັສເຊີທັງໝົດ, ຕາມຕົວເລກທີ່ Task Manager ສະແດງ.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>ອັດຕາ</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ໂປຣເຊັສເຊີ</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ນີ້ຈະຖືກຈັບເວລາເມື່ອເອັນຈິນເລີ່ມເຮັດວຽກ.</value></data>
 </root>

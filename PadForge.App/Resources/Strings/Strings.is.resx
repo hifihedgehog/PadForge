@@ -3503,7 +3503,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nýtt snið</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Leikir sem hlaða það</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Könnunartíðni</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Sjálfgefið (almenn stilling)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Nota almenna tíðni</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Hnekkt á meðan sniðið „{0}“ er virkt: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Vistar varpanir og stillingar allra leikjastýringa undir einu heiti. Það hleðst sjálfkrafa þegar einn af leikjum þess er fremst.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Snið hleðst sjálfkrafa þegar einn af leikjum þess er fremst.</value></data>
@@ -6998,6 +6998,34 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Innslegna kóðanum er lokað eftir fimm röng skipti. QR kóðinn virkar áfram til klukkan {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kóðinn rann út. Para tæki býr til nýjan.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge geymir mest {0} netlykil. Afturkallaðu hann fyrst.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Orkusparnaður</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Létt</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Jafnvægi</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Svörult</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Hratt</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Hraðar</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Hraðast</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Hámark</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Sérsniðin tíðni</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Sérsniðin könnunartíðni í rið</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Valið fyrir þessa tölvu</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Valið fyrir þessa tölvu við fyrstu ræsingu.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Valið fyrir þessa tölvu við fyrstu ræsingu: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Valið aftur fyrir þessa tölvu.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Valið aftur fyrir þessa tölvu: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Ekkert stig hefur verið valið fyrir þessa tölvu.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Hærri tíðni svarar fyrr og notar meiri örgjörvatíma.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Tímamæli þessa tölvu til að velja könnunartíðni…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Hvernig þetta var valið</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Fela hvernig þetta var valið</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Velja aftur</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Velja fyrir þessa tölvu</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge tímamældi {1} umferðir sínar á þessari tölvu: {2} míkrósekúndur hver, með vökunni, á {0} rökrænum örgjörvum. Það velur hraðasta stigið upp að stiginu {3} sem heldur PadForge við eða undir {4} af öllum örgjörvanum, tölunni sem Verkefnastjórnun sýnir.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge tímamældi {1} umferðir sínar á þessari tölvu: {2} míkrósekúndur hver, með vökunni, á {0} rökrænum örgjörva. Það velur hraðasta stigið upp að stiginu {3} sem heldur PadForge við eða undir {4} af öllum örgjörvanum, tölunni sem Verkefnastjórnun sýnir.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Tíðni</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Örgjörvi</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Þessi tölva er tímamæld þegar vélin ræsist.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Litir fara beint til {0}. Breytilegir litir, eins og litahringrás eða litir sem fylgja hljóði, berast ekki til þess. Litur sem helst óbreyttur gerir það.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Allar skrár (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-snið (*{0})|*{0}</value></data>

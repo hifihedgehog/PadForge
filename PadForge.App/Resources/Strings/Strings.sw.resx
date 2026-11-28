@@ -3239,7 +3239,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Wasifu Mpya</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Michezo Inayoupakia</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Kasi ya Kusoma</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Chaguomsingi (Mpangilio wa Jumla)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Tumia kasi ya jumla</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Imebatilishwa wakati wasifu “{0}” unatumika: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Huhifadhi ramani na mipangilio ya kila kidhibiti chini ya jina moja. Hupakia yenyewe mchezo wake mmoja ukiwa mbele.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Wasifu hupakia yenyewe mchezo wake mmoja ukiwa mbele.</value></data>
@@ -6161,4 +6161,32 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge haipati Python: hakuna iliyosajiliwa, iliyosakinishwa kutoka Microsoft Store, iliyoorodheshwa na kizinduzi cha py wala iliyo kwenye PATH yako.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Hakuna Python ambayo PadForge iliipata iliyojibu ndani ya sekunde {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Uendeshaji haukutoa sababu ambayo PadForge inaijua.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Kiokoa nguvu</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Nyepesi</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Sawia</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Sikivu</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Haraka</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Haraka zaidi</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Haraka mno</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Upeo</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Kasi maalum</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Kasi maalum ya kusoma kwa hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii wakati wa uzinduzi wa kwanza.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii wakati wa uzinduzi wa kwanza: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Imechaguliwa tena kwa kompyuta hii.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Imechaguliwa tena kwa kompyuta hii: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Hakuna kiwango kilichochaguliwa kwa kompyuta hii.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Kasi za juu hujibu mapema zaidi na hutumia muda zaidi wa kichakataji.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Inapima kompyuta hii ili kuchagua kasi ya kusoma…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Jinsi ilivyochaguliwa</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ficha jinsi ilivyochaguliwa</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Chagua tena</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Chagua kwa kompyuta hii</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ilipima mizunguko {1} yake yenyewe kwenye kompyuta hii: mikrosekunde {2} kila mmoja, ikijumuisha kuamsha, kwenye vichakataji mantiki {0}. Huchagua kiwango cha haraka zaidi hadi kiwango cha {3} kinachoweka PadForge kwa au chini ya {4} ya kichakataji chote, kielelezo ambacho Task Manager huonyesha.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ilipima mizunguko {1} yake yenyewe kwenye kompyuta hii: mikrosekunde {2} kila mmoja, ikijumuisha kuamsha, kwenye kichakataji mantiki {0}. Huchagua kiwango cha haraka zaidi hadi kiwango cha {3} kinachoweka PadForge kwa au chini ya {4} ya kichakataji chote, kielelezo ambacho Task Manager huonyesha.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Kasi</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Kichakataji</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Kompyuta hii itapimwa injini itakapoanza.</value></data>
 </root>

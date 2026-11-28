@@ -3262,7 +3262,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Жаңа профиль</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Оны жүктейтін ойындар</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Сұрау жиілігі</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Әдепкі (жалпы параметр)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Жалпы жиілікті пайдалану</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>«{0}» профилі белсенді кезде қайта анықталған: {1} Гц</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Әр контроллердің сәйкестендірулері мен параметрлерін бір атаумен сақтайды. Ойындарының бірі алдыңғы қатарда тұрғанда өздігінен жүктеледі.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Профиль ойындарының бірі алдыңғы қатарда тұрғанда өздігінен жүктеледі.</value></data>
@@ -6226,4 +6226,32 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge Python таппайды: ол тіркелмеген, Microsoft Store арқылы орнатылмаған, py іске қосқышы тізімдемейді және PATH ішінде жоқ.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge тапқан бірде-бір Python {0} секунд ішінде жауап бермеді.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Орындау PadForge біле алатын себеп бермеді.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Қуатты үнемдеу</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Жеңіл</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Теңдестірілген</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Сезімтал</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Жылдам</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Жылдамырақ</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Ең жылдам</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Ең жоғары</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Теңшелетін жиілік</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Герцпен берілген теңшелетін сұрау жиілігі</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Осы компьютер үшін таңдалған</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Осы компьютер үшін алғашқы іске қосылғанда таңдалды.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Осы компьютер үшін алғашқы іске қосылғанда таңдалды: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Осы компьютер үшін қайта таңдалды.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Осы компьютер үшін қайта таңдалды: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Осы компьютер үшін деңгей таңдалмаған.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Жиілік жоғары болған сайын жауап тезірек беріледі және процессор уақыты көбірек жұмсалады.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Сұрау жиілігін таңдау үшін осы компьютер өлшенуде…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Қалай таңдалды</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Қалай таңдалғанын жасыру</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Қайта таңдау</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Осы компьютер үшін таңдау</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge осы компьютерде өз жүрістерінің {1} данасын өлшеді: әрқайсысы {2} микросекунд, оянуды қоса алғанда, {0} логикалық процессорда. Ол PadForge бүкіл процессордың {4} немесе одан азын алатындай, {3} деңгейіне дейінгі ең жылдам деңгейді таңдайды, бұл мән Тапсырмалар диспетчерінде көрінеді.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge осы компьютерде өз жүрістерінің {1} данасын өлшеді: әрқайсысы {2} микросекунд, оянуды қоса алғанда, {0} логикалық процессорда. Ол PadForge бүкіл процессордың {4} немесе одан азын алатындай, {3} деңгейіне дейінгі ең жылдам деңгейді таңдайды, бұл мән Тапсырмалар диспетчерінде көрінеді.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Жиілік</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Осы компьютер қозғалтқыш іске қосылғанда өлшенеді.</value></data>
 </root>

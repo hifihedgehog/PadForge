@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>नयाँ प्रोफाइल</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>यसलाई लोड गर्ने खेलहरू</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>पोलिङ दर</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>पूर्वनिर्धारित (विश्वव्यापी सेटिङ)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>विश्वव्यापी दर प्रयोग गर्नुहोस्</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>प्रोफाइल “{0}” सक्रिय रहँदा अधिलेखित: {1} हर्ज</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>हरेक कन्ट्रोलरका म्यापिङ र सेटिङहरू एउटै नाममा सेभ गर्छ। यसको कुनै खेल अगाडि हुँदा यो आफैँ लोड हुन्छ।</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>प्रोफाइल यसको कुनै खेल अगाडि हुँदा आफैँ लोड हुन्छ।</value></data>
@@ -6998,6 +6998,34 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>पाँच पटक गलत प्रयासपछि टाइप गर्ने कोड बन्द भयो। QR कोड {0} सम्म अझै काम गर्छ।</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>कोडको समय सकियो। “यन्त्र जोड्नुहोस्” ले नयाँ कोड बनाउँछ।</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ले बढीमा {0} वटा नेटवर्क कुञ्जी राख्छ। पहिले त्यसलाई रद्द गर्नुहोस्।</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>ऊर्जा बचत</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>हल्का</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>सन्तुलित</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>प्रतिक्रियाशील</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>छिटो</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>अझ छिटो</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>सबैभन्दा छिटो</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>अधिकतम</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>अनुकूल दर</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>हर्जमा अनुकूल पोलिङ दर</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>यो PC का लागि छानिएको</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>पहिलो पटक सुरु गर्दा यो PC का लागि छानिएको।</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>पहिलो पटक सुरु गर्दा यो PC का लागि छानिएको: {0}।</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>यो PC का लागि फेरि छानिएको।</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>यो PC का लागि फेरि छानिएको: {0}।</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>यो PC का लागि कुनै स्तर छानिएको छैन।</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>उच्च दरले छिटो प्रतिक्रिया दिन्छ र प्रोसेसरको बढी समय लिन्छ।</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>पोलिङ दर छान्न यो PC मा समय मापन गर्दै…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>कसरी छानियो</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>कसरी छानियो लुकाउनुहोस्</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>फेरि छान्नुहोस्</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>यो PC का लागि छान्नुहोस्</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ले यो PC मा आफ्ना {1} चक्रको समय मापन गर्यो: ब्युँझाइ समेत प्रत्येक चक्र {2} माइक्रोसेकेन्ड, {0} लजिकल प्रोसेसरमा। यसले {3} स्तरसम्मको त्यो सबैभन्दा छिटो स्तर छान्छ जसले PadForge लाई सम्पूर्ण प्रोसेसरको {4} वा सोभन्दा कममा राख्छ, जुन अङ्क टास्क म्यानेजरले देखाउँछ।</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ले यो PC मा आफ्ना {1} चक्रको समय मापन गर्यो: ब्युँझाइ समेत प्रत्येक चक्र {2} माइक्रोसेकेन्ड, {0} लजिकल प्रोसेसरमा। यसले {3} स्तरसम्मको त्यो सबैभन्दा छिटो स्तर छान्छ जसले PadForge लाई सम्पूर्ण प्रोसेसरको {4} वा सोभन्दा कममा राख्छ, जुन अङ्क टास्क म्यानेजरले देखाउँछ।</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>दर</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>प्रोसेसर</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>इन्जिन सुरु हुँदा यो PC मा समय मापन गरिन्छ।</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>रङहरू सिधै {0} मा जान्छन्। रङ चक्र वा आवाजअनुसार चल्ने रङ जस्ता बदलिने रङहरू त्यहाँ पुग्दैनन्। एउटै रहने रङ पुग्छ।</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>सबै फाइलहरू (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge प्रोफाइल (*{0})|*{0}</value></data>

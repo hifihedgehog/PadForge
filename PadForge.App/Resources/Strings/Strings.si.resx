@@ -3257,7 +3257,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>නව පැතිකඩ</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>එය පූරණය කරන ක්‍රීඩා</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>විමසුම් අනුපාතය</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>පෙරනිමි (ගෝලීය සැකසුම)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>ගෝලීය අනුපාතය භාවිත කරන්න</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>“{0}” පැතිකඩ සක්‍රියව ඇති අතරතුර අභිබවා ඇත: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>සෑම පාලකයකම සිතියම්ගත කිරීම් සහ සැකසීම් එක් නමක් යටතේ සුරකියි. එහි ක්‍රීඩාවක් ඉදිරියෙන් ඇති විට එය ස්වයංක්‍රීයව පූරණය වේ.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>පැතිකඩක් එහි ක්‍රීඩාවක් ඉදිරියෙන් ඇති විට ස්වයංක්‍රීයව පූරණය වේ.</value></data>
@@ -6187,4 +6187,32 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge හට Python හමු නොවේ: කිසිවක් ලියාපදිංචි කර නැත, Microsoft Store වෙතින් ස්ථාපනය කර නැත, py දියත්කරුවෙකු මඟින් ලැයිස්තුගත කර නැත, හෝ ඔබේ PATH හි නැත.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge හට හමු වූ කිසිදු Python එකක් තත්පර {0}ක් තුළ පිළිතුරු දුන්නේ නැත.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>ධාවනය PadForge දන්නා කිසිදු හේතුවක් ලබා දුන්නේ නැත.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>බල ඉතිරිකරු</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>සැහැල්ලු</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>සමබර</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>ප්‍රතිචාරාත්මක</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>වේගවත්</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>වඩා වේගවත්</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>වේගවත්ම</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>උපරිම</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>අභිරුචි අනුපාතය</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>හර්ට්ස් වලින් අභිරුචි විමසුම් අනුපාතය</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>මෙම පරිගණකය සඳහා තෝරා ඇත</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>පළමු දියත් කිරීමේදී මෙම පරිගණකය සඳහා තෝරා ගන්නා ලදී.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>පළමු දියත් කිරීමේදී මෙම පරිගණකය සඳහා තෝරා ගන්නා ලදී: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>මෙම පරිගණකය සඳහා නැවත තෝරා ගන්නා ලදී.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>මෙම පරිගණකය සඳහා නැවත තෝරා ගන්නා ලදී: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>මෙම පරිගණකය සඳහා කිසිදු මට්ටමක් තෝරා ගෙන නැත.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ඉහළ අනුපාත ඉක්මනින් ප්‍රතිචාර දක්වන අතර වැඩි ප්‍රොසෙසර කාලයක් භාවිත කරයි.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>විමසුම් අනුපාතය තෝරා ගැනීමට මෙම පරිගණකයේ කාලය මනිමින්…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>එය තෝරා ගත් ආකාරය</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>එය තෝරා ගත් ආකාරය සඟවන්න</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>නැවත තෝරන්න</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>මෙම පරිගණකය සඳහා තෝරන්න</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge මෙම පරිගණකයේ තමන්ගේම ධාවන වට {1} ක කාලය මැන්නේය: තාර්කික ප්‍රොසෙසර {0} ක් මත, අවදි කිරීමද ඇතුළුව, එක් වටයකට මයික්‍රොතත්පර {2} බැගින්. කාර්ය කළමනාකරු පෙන්වන අගය වන සමස්ත ප්‍රොසෙසරයෙන් {4} හෝ ඊට අඩුවෙන් PadForge තබා ගන්නා, {3} මට්ටම දක්වා වූ වේගවත්ම මට්ටම එය තෝරා ගනී.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge මෙම පරිගණකයේ තමන්ගේම ධාවන වට {1} ක කාලය මැන්නේය: තාර්කික ප්‍රොසෙසර {0} ක් මත, අවදි කිරීමද ඇතුළුව, එක් වටයකට මයික්‍රොතත්පර {2} බැගින්. කාර්ය කළමනාකරු පෙන්වන අගය වන සමස්ත ප්‍රොසෙසරයෙන් {4} හෝ ඊට අඩුවෙන් PadForge තබා ගන්නා, {3} මට්ටම දක්වා වූ වේගවත්ම මට්ටම එය තෝරා ගනී.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>අනුපාතය</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ප්‍රොසෙසරය</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>එන්ජිම ආරම්භ වන විට මෙම පරිගණකයේ කාලය මනිනු ලැබේ.</value></data>
 </root>

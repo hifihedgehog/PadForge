@@ -1740,7 +1740,7 @@ Een kopie van de vorige versie staat in deze map: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nieuw profiel</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Games die het laden</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Pollingfrequentie</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Standaard (globale instelling)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Globale frequentie gebruiken</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Overschreven zolang profiel “{0}” actief is: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Slaat de toewijzingen en instellingen van elke controller op onder één naam. Het laadt vanzelf wanneer een van de bijbehorende games vooraan staat.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Een profiel laadt vanzelf wanneer een van de bijbehorende games vooraan staat.</value></data>
@@ -6973,6 +6973,34 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>De getypte code is gesloten na vijf foute pogingen. De QR-code werkt nog tot {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>De code is verlopen. Een apparaat koppelen maakt een nieuwe.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge bewaart maximaal {0} netwerksleutel. Gebruik eerst Intrekken erop.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Energiebesparing</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Licht</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Evenwichtig</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Responsief</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Snel</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Sneller</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Snelst</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximaal</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Aangepaste frequentie</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Aangepaste pollingfrequentie in hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Gekozen voor deze pc</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Gekozen voor deze pc bij de eerste start.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Gekozen voor deze pc bij de eerste start: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Opnieuw gekozen voor deze pc.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Opnieuw gekozen voor deze pc: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Er is geen niveau gekozen voor deze pc.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Hogere frequenties reageren sneller en kosten meer processortijd.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Deze pc wordt getimed om de pollingfrequentie te kiezen…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Hoe het gekozen is</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Hoe het gekozen is verbergen</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Opnieuw kiezen</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kiezen voor deze pc</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge heeft {1} eigen rondes op deze pc getimed: {2} microseconden per ronde, inclusief het wakker worden, op {0} logische processors. Het kiest het snelste niveau tot en met {3} waarbij PadForge op of onder {4} van de hele processor blijft, het cijfer dat Taakbeheer toont.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge heeft {1} eigen rondes op deze pc getimed: {2} microseconden per ronde, inclusief het wakker worden, op {0} logische processor. Het kiest het snelste niveau tot en met {3} waarbij PadForge op of onder {4} van de hele processor blijft, het cijfer dat Taakbeheer toont.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frequentie</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Deze pc wordt getimed zodra de engine start.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>De kleuren gaan rechtstreeks naar {0}. Wisselende kleuren, zoals een kleurencyclus of kleuren die het geluid volgen, komen er niet aan. Een kleur die gelijk blijft wel.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle bestanden (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profiel (*{0})|*{0}</value></data>

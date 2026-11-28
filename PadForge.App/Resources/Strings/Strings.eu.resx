@@ -3257,7 +3257,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profil berria</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Kargatzen duten jokoak</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Galdeketa-maiztasuna</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Lehenetsia (ezarpen orokorra)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Erabili maiztasun orokorra</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>«{0}» profila aktibo dagoen bitartean gainidatzita: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Kontrolagailu guztien esleipenak eta ezarpenak gordetzen ditu izen bakar baten pean. Bere jokoetako bat aurrealdean dagoenean berez kargatzen da.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profil bat berez kargatzen da bere jokoetako bat aurrealdean dagoenean.</value></data>
@@ -6223,4 +6223,32 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge-k ez du Python aurkitzen: bat ere ez dago erregistratuta, Microsoft Store-tik instalatuta, py abiarazle batek zerrendatuta edo zure PATH-ean.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge-k aurkitu duen Python-ek ez du {0} segundotan erantzun.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Exekuzioak ez du PadForge-k ezagutzen duen zergatirik eman.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Energia-aurrezlea</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Arina</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Orekatua</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Sentikorra</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Azkarra</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Azkarragoa</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Azkarrena</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Gehienekoa</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Maiztasun pertsonalizatua</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Galdeketa-maiztasun pertsonalizatua hertzetan</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>PC honetarako hautatua</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>PC honetarako hautatua lehen abioan.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>PC honetarako hautatua lehen abioan: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>PC honetarako berriro hautatua.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>PC honetarako berriro hautatua: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>PC honetarako ez da mailarik hautatu.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Maiztasun altuagoek lehenago erantzuten dute eta prozesadorearen denbora gehiago erabiltzen dute.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>PC hau neurtzen galdeketa-maiztasuna hautatzeko…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Nola hautatu zen</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ezkutatu nola hautatu zen</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Hautatu berriro</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Hautatu PC honetarako</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-k PC honetan bere {1} pasaldi neurtu ditu: {2} mikrosegundo bakoitza, esnatzea barne. Prozesadore logikoak: {0}. {3} izeneko mailara arte, PadForge prozesadore osoaren {4} edo gutxiagoan mantentzen duen mailarik azkarrena hautatzen du, Ataza-kudeatzailean ikusten den zifra.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-k PC honetan bere {1} pasaldi neurtu ditu: {2} mikrosegundo bakoitza, esnatzea barne. Prozesadore logikoa: {0}. {3} izeneko mailara arte, PadForge prozesadore osoaren {4} edo gutxiagoan mantentzen duen mailarik azkarrena hautatzen du, Ataza-kudeatzailean ikusten den zifra.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Maiztasuna</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozesadorea</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC hau motorra abiatzean neurtzen da.</value></data>
 </root>

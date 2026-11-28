@@ -3503,7 +3503,7 @@
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>新設定檔</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>會載入它的遊戲</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>輪詢率</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>預設（全域設定）</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>使用全域輪詢率</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>設定檔「{0}」生效期間被覆寫：{1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>把每個控制器的對應和設定，以一個名稱儲存。其中一款遊戲位於前台時，設定檔會自動載入。</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>其中一款遊戲位於前台時，設定檔會自動載入。</value></data>
@@ -6998,6 +6998,34 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>輸入的代碼在錯誤五次後已關閉。QR 碼在 {0} 前仍然有效。</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>代碼已過期。「配對裝置」會建立新的代碼。</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge 最多保留 {0} 個網絡金鑰。請先撤銷它。</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>省電</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>輕量</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>平衡</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>靈敏</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>快速</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>更快</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>最快</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>極限</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>自訂輪詢率</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>自訂輪詢率（赫茲）</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>已為這部電腦選定</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}，{1} {2}（{3} {4}）</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>首次啟動時已為這部電腦選定。</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>首次啟動時已為這部電腦選定：{0}。</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>已為這部電腦重新選定。</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>已為這部電腦重新選定：{0}。</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>尚未為這部電腦選定任何等級。</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>輪詢率越高，回應越快，佔用的處理器時間也越多。</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>正在為這部電腦計時，以選定輪詢率…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>選定方式</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>隱藏選定方式</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>重新選定</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>為這部電腦選定</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge 在這部電腦上為自己的 {1} 次運算計時：每次 {2} 微秒（包括喚醒時間），共有 {0} 個邏輯處理器。它會選出不超過「{3}」等級中最快的一級，使 PadForge 佔用整個處理器不超過 {4}，即「工作管理員」顯示的數字。</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge 在這部電腦上為自己的 {1} 次運算計時：每次 {2} 微秒（包括喚醒時間），共有 {0} 個邏輯處理器。它會選出不超過「{3}」等級中最快的一級，使 PadForge 佔用整個處理器不超過 {4}，即「工作管理員」顯示的數字。</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>輪詢率</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>處理器</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>引擎啟動時會為這部電腦計時。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>顏色會直接傳送到 {0}。會變化的顏色，例如顏色循環或隨聲音變化的顏色，不會傳到它。固定不變的顏色則可以。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>所有檔案 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 設定檔 (*{0})|*{0}</value></data>

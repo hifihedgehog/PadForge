@@ -3503,7 +3503,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nový profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Hry, ktoré ho načítajú</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Frekvencia dotazovania</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Predvolené (globálne nastavenie)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Použiť globálnu frekvenciu</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Prepísané, kým je aktívny profil „{0}“: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Uloží mapovania a nastavenia všetkých ovládačov pod jedným názvom. Načíta sa sám, keď je vpredu jedna z jeho hier.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profil sa načíta sám, keď je vpredu jedna z jeho hier.</value></data>
@@ -6998,6 +6998,34 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Zadaný kód je po piatich nesprávnych pokusoch zatvorený. Kód QR stále funguje do {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Platnosť kódu vypršala. Spárovať zariadenie vytvorí nový.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge uchováva najviac {0} sieťový kľúč. Najprv ho odvolajte.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Úsporný</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Ľahký</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Vyvážený</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Pohotový</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Rýchly</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Rýchlejší</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Najrýchlejší</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximálny</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Vlastná frekvencia</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Vlastná frekvencia dotazovania v hertzoch</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Vybrané pre tento počítač</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Vybrané pre tento počítač pri prvom spustení.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Vybrané pre tento počítač pri prvom spustení: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Znova vybrané pre tento počítač.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Znova vybrané pre tento počítač: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Pre tento počítač nebola vybraná žiadna úroveň.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Vyššie frekvencie reagujú rýchlejšie a využívajú viac času procesora.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Meria sa tento počítač na výber frekvencie dotazovania…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Ako sa vybralo</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Skryť, ako sa vybralo</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Vybrať znova</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Vybrať pre tento počítač</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge zmeral {1} vlastných prechodov na tomto počítači: {2} mikrosekúnd na jeden vrátane prebudenia, na {0} logických procesoroch. Vyberie najrýchlejšiu úroveň až po {3}, pri ktorej PadForge využíva najviac {4} celého procesora, teda hodnotu, ktorú zobrazuje Správca úloh.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge zmeral {1} vlastných prechodov na tomto počítači: {2} mikrosekúnd na jeden vrátane prebudenia, na {0} logickom procesore. Vyberie najrýchlejšiu úroveň až po {3}, pri ktorej PadForge využíva najviac {4} celého procesora, teda hodnotu, ktorú zobrazuje Správca úloh.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekvencia</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Tento počítač sa zmeria pri spustení jadra.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Farby sa posielajú priamo do zariadenia {0}. Meniace sa farby, napríklad cyklus farieb alebo farby reagujúce na zvuk, sa k nemu nedostanú. Farba, ktorá sa nemení, áno.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Všetky súbory (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

@@ -3237,7 +3237,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profil ġdid</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Logħbiet li jgħabbuh</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Rata ta' polling</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Default (setting globali)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Uża r-rata globali</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Mibdul waqt li l-profil “{0}” huwa attiv: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Jissejvja l-mappjar u s-settings ta' kull kontrollur taħt isem wieħed. Jitgħabba waħdu meta waħda mil-logħbiet tiegħu tkun quddiem.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Profil jitgħabba waħdu meta waħda mil-logħbiet tiegħu tkun quddiem.</value></data>
@@ -6160,4 +6160,32 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ma jsib l-ebda Python: l-ebda wieħed mhu rreġistrat, installat mill-Microsoft Store, elenkat minn launcher py jew fuq il-PATH tiegħek.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>L-ebda Python li PadForge sab ma weġibx fi {0} sekondi.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>It-tħaddim ma tax ebda raġuni li PadForge jaf biha.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Tfaddil tal-enerġija</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Ħafif</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Bilanċjat</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reattiv</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Mgħaġġel</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Aktar mgħaġġel</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>L-aktar mgħaġġel</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Massimu</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Rata personalizzata</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Rata tal-polling personalizzata f'hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Magħżul għal dan il-PC</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Magħżul għal dan il-PC fl-ewwel tnedija.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Magħżul għal dan il-PC fl-ewwel tnedija: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Magħżul mill-ġdid għal dan il-PC.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Magħżul mill-ġdid għal dan il-PC: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>L-ebda livell ma ġie magħżul għal dan il-PC.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Rati ogħla jirrispondu aktar malajr u jużaw aktar ħin tal-proċessur.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Qed jitkejjel dan il-PC biex tintgħażel ir-rata tal-polling…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Kif intgħażel</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Aħbi kif intgħażel</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Agħżel mill-ġdid</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Agħżel għal dan il-PC</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge kejjel {1} mill-passi tiegħu stess fuq dan il-PC: {2} mikrosekondi kull wieħed, inkluż il-qawmien. Proċessuri loġiċi: {0}. Jagħżel l-aktar livell mgħaġġel sal-livell {3} li jżomm lil PadForge f'{4} jew inqas tal-proċessur kollu, il-figura li juri t-Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge kejjel {1} mill-passi tiegħu stess fuq dan il-PC: {2} mikrosekondi kull wieħed, inkluż il-qawmien. Proċessur loġiku: {0}. Jagħżel l-aktar livell mgħaġġel sal-livell {3} li jżomm lil PadForge f'{4} jew inqas tal-proċessur kollu, il-figura li juri t-Task Manager.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rata</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Proċessur</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dan il-PC jitkejjel meta jibda l-engine.</value></data>
 </root>

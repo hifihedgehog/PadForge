@@ -2689,7 +2689,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Nouvo pwofil</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Non</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nouvo pwofil</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Pa defo (paramèt global)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Sèvi ak frekans global la</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Ranplase pandan pwofil “{0}” aktif: {1} Hz</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
@@ -5539,4 +5539,32 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge pa jwenn okenn Python: okenn pa anrejistre, enstale sou Microsoft Store, nan lis yon lansè py oswa sou PATH ou.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Okenn Python PadForge jwenn pa t reponn nan {0} segonn.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Egzekisyon an pa bay okenn rezon PadForge konnen.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Ekonomi enèji</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Lejè</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Ekilibre</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reyaktif</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Rapid</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Pi rapid</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Pi rapid nèt</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maksimòm</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Frekans pèsonalize</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Frekans lekti pèsonalize an èts</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Chwazi pou PC sa a</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Chwazi pou PC sa a nan premye lansman an.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Chwazi pou PC sa a nan premye lansman an: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Chwazi ankò pou PC sa a.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Chwazi ankò pou PC sa a: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Pa gen okenn nivo ki chwazi pou PC sa a.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Frekans ki pi wo yo reyaji pi vit epi yo sèvi ak plis tan pwosesè.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Ap mezire PC sa a pou chwazi frekans lekti li…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Kijan yo te chwazi l</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Kache kijan yo te chwazi l</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Chwazi ankò</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Chwazi pou PC sa a</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mezire {1} nan pwòp pasaj li yo sou PC sa a: {2} mikwosegonn chak, reveye a ladan l, sou {0} pwosesè lojik. Li chwazi nivo ki pi rapid la, jiska nivo {3}, ki kenbe PadForge nan {4} oswa mwens nan tout pwosesè a, chif Task Manager montre a.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mezire {1} nan pwòp pasaj li yo sou PC sa a: {2} mikwosegonn chak, reveye a ladan l, sou {0} pwosesè lojik. Li chwazi nivo ki pi rapid la, jiska nivo {3}, ki kenbe PadForge nan {4} oswa mwens nan tout pwosesè a, chif Task Manager montre a.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekans</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Pwosesè</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Y ap mezire PC sa a lè motè a demare.</value></data>
 </root>

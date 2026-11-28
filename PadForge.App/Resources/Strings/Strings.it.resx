@@ -1740,7 +1740,7 @@ Una copia della versione precedente si trova in questa cartella: {1}</value></da
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nuovo profilo</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Giochi che lo caricano</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Frequenza di polling</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Predefinita (impostazione globale)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Usa la frequenza globale</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Sostituito mentre il profilo “{0}” è attivo: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Salva le mappature e le impostazioni di ogni controller sotto un unico nome. Si carica da solo quando uno dei suoi giochi è in primo piano.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>Un profilo si carica da solo quando uno dei suoi giochi è in primo piano.</value></data>
@@ -6975,6 +6975,34 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Il codice digitato è chiuso dopo cinque tentativi errati. Il codice QR funziona ancora fino alle {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Il codice è scaduto. Associa un dispositivo ne crea uno nuovo.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge conserva al massimo {0} chiave di rete. Prima usa Revoca su di essa.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Risparmio energia</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Leggero</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Bilanciato</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Reattivo</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Veloce</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Più veloce</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Velocissimo</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Massimo</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Frequenza personalizzata</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Frequenza di polling personalizzata in hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Scelto per questo PC</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Scelto per questo PC al primo avvio.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Scelto per questo PC al primo avvio: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Scelto di nuovo per questo PC.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Scelto di nuovo per questo PC: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Nessun livello è stato scelto per questo PC.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Frequenze più alte rispondono prima e usano più tempo del processore.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Misurazione di questo PC per scegliere la frequenza di polling…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Come è stato scelto</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Nascondi come è stato scelto</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Scegli di nuovo</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Scegli per questo PC</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ha misurato {1} dei propri passaggi su questo PC: {2} microsecondi ciascuno, riattivazione compresa, su {0} processori logici. Sceglie il livello più veloce fino al livello {3} che mantiene PadForge entro {4} dell'intero processore, il valore mostrato da Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ha misurato {1} dei propri passaggi su questo PC: {2} microsecondi ciascuno, riattivazione compresa, su {0} processore logico. Sceglie il livello più veloce fino al livello {3} che mantiene PadForge entro {4} dell'intero processore, il valore mostrato da Task Manager.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frequenza</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processore</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Questo PC viene misurato all'avvio del motore.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>I colori arrivano direttamente a {0}. I colori che cambiano, come un ciclo di colori o colori che seguono il suono, non lo raggiungono. Un colore fisso sì.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tutti i file (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profilo PadForge (*{0})|*{0}</value></data>

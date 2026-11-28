@@ -170,6 +170,8 @@ namespace PadForge.Tests
             new("Step2.UpdateInputStates", "ApplyForceFeedback", "bool blinkOn = (Environment.TickCount / 60) % 2 == 0;", 2, "FF-21"),
             new("Step2.UpdateInputStates", "StepWheelCentering", "WheelCenteringRuntime.NowMs(), out testing);", 1, "FF-20"),
             new("Step2.UpdateInputStates", "ComputeFinalVibrationStates", "long meterNow = Environment.TickCount64;", 1, "S2-3"),
+            new("Step2.UpdateInputStates", "UpdateInputStates", "long readStart = QuietPassCount.Armed ? System.Diagnostics.Stopwatch.GetTimestamp() : 0;", 1, "Q-1"),
+            new("Step2.UpdateInputStates", "UpdateInputStates", "_quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);", 1, "Q-1"),
             new("MenuRuntime", "UpdateMenuContexts", "long nowMs = MenuClock.NowMs;", 1, "MR-1"),
             new("MenuRuntime", "IsMenuItemFired", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),
             new("MenuRuntime", "IsMenuItemFiredByUnrestricted", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),

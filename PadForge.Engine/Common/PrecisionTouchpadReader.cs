@@ -48,8 +48,14 @@ namespace PadForge.Engine
         private const ushort HID_USAGE_GENERIC_X = 0x30;
         private const ushort HID_USAGE_GENERIC_Y = 0x31;
 
+        private const uint RIDEV_REMOVE = 0x00000001;
         private const uint RIDEV_INPUTSINK = 0x00000100;
         private const uint RIDEV_DEVNOTIFY = 0x00002000;
+
+        /// <summary>Posted to the loop's thread when <see cref="SetListening"/>
+        /// changes, so the registration is made on the thread that owns the
+        /// window.</summary>
+        private const uint WM_APP_LISTEN = 0x8000 + 0x50;
         private const uint RID_INPUT = 0x10000003;
         private const uint RIM_TYPEHID = 2;
 
@@ -462,6 +468,58 @@ namespace PadForge.Engine
             _running = true;
             _thread = new Thread(MessageLoop) { IsBackground = true, Name = "PTP-RawInput" };
             _thread.Start();
+        }
+
+        private volatile bool _listening = true;
+
+        /// <summary>Whether the reader takes the touchpads' reports while
+        /// PadForge is in the background. On from the start. Off, the Touch
+        /// Pad usage stays registered with RIDEV_DEVNOTIFY alone: a touchpad's
+        /// removal still reaches the loop, and Windows sends reports only "as
+        /// long as it has the window focus" (RAWINPUTDEVICE, dwFlags), so a
+        /// touchpad the user moves the pointer with costs the loop nothing
+        /// while nothing reads it. A touchpad not yet listed is listed by its
+        /// first report after the reader listens again. The engine decides
+        /// when nothing reads the touchpads. Any thread.</summary>
+        public void SetListening(bool listening)
+        {
+            if (_listening == listening) return;
+            _listening = listening;
+            if (_threadId != 0) PostThreadMessage(_threadId, WM_APP_LISTEN, IntPtr.Zero, IntPtr.Zero);
+        }
+
+        /// <summary>Whether the reader takes reports in the background now.</summary>
+        public bool Listening => _listening;
+
+        /// <summary>The registration flags for the Touch Pad usage.</summary>
+        internal static uint RegistrationFlags(bool listening)
+            => listening ? RIDEV_INPUTSINK | RIDEV_DEVNOTIFY : RIDEV_DEVNOTIFY;
+
+        /// <summary>Registers the Touch Pad usage for the window with the
+        /// flags <see cref="Listening"/> asks for. Loop thread only. A change
+        /// removes the usage first, since the documentation does not say
+        /// whether a second registration of a usage replaces its flags.</summary>
+        private bool Register(bool again)
+        {
+            if (again)
+            {
+                var remove = new[] { new RAWINPUTDEVICE { usUsagePage = HID_USAGE_PAGE_DIGITIZER, usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD, dwFlags = RIDEV_REMOVE, hwndTarget = IntPtr.Zero } };
+                RegisterRawInputDevices(remove, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
+            }
+            var devices = new RAWINPUTDEVICE[]
+            {
+                new RAWINPUTDEVICE
+                {
+                    usUsagePage = HID_USAGE_PAGE_DIGITIZER,
+                    usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD,
+                    // DEVNOTIFY so the loop receives WM_INPUT_DEVICE_CHANGE and can
+                    // free a removed touchpad's cached preparsed/HID buffers instead
+                    // of holding every handle ever seen until Dispose.
+                    dwFlags = RegistrationFlags(_listening),
+                    hwndTarget = _hwnd
+                }
+            };
+            return RegisterRawInputDevices(devices, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
         }
 
         /// <summary>Stops the message loop and cleans up.</summary>
@@ -885,21 +943,7 @@ namespace PadForge.Engine
             }
 
             // Register for Precision Touchpad
-            var devices = new RAWINPUTDEVICE[]
-            {
-                new RAWINPUTDEVICE
-                {
-                    usUsagePage = HID_USAGE_PAGE_DIGITIZER,
-                    usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD,
-                    // DEVNOTIFY so the loop receives WM_INPUT_DEVICE_CHANGE and can
-                    // free a removed touchpad's cached preparsed/HID buffers instead
-                    // of holding every handle ever seen until Dispose.
-                    dwFlags = RIDEV_INPUTSINK | RIDEV_DEVNOTIFY,
-                    hwndTarget = _hwnd
-                }
-            };
-
-            if (!RegisterRawInputDevices(devices, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>()))
+            if (!Register(again: false))
             {
                 DestroyWindow(_hwnd);
                 _hwnd = IntPtr.Zero;
@@ -913,6 +957,11 @@ namespace PadForge.Engine
             var msg = new MSG();
             while (_running && GetMessageW(ref msg, IntPtr.Zero, 0, 0))
             {
+                if (msg.hwnd == IntPtr.Zero && msg.message == WM_APP_LISTEN)
+                {
+                    Register(again: true);
+                    continue;
+                }
                 TranslateMessage(ref msg);
                 DispatchMessageW(ref msg);
             }

@@ -466,6 +466,48 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A setting whose outputs another writer changed (a
+        /// device's teardown neutralizes them) runs its rows on the next pass,
+        /// as it would with no reuse.</summary>
+        [Fact]
+        public void AnOutputWrittenOutsideTheRows_RunsThemOnTheNextPass()
+        {
+            var guid = Guid.NewGuid();
+            var set = new MappingSet();
+            set.Rows.Add(new MappingRow { Target = "ButtonA", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Button 0", DeviceGuid = guid.ToString() } } });
+            using var rig = new Rig(new[] { guid }, set, () => new PadSetting());
+            rig.Im.SlotQuietForTest = InputManager.SlotQuietMode.On;
+            rig.Pads[0].Pad.UpdateButton(0, true);
+            rig.Pass();
+            rig.Pass();
+            rig.Pass();
+            Assert.True(rig.Im.SlotSkippedForTest(0));
+            rig.Pads[0].Setting.OutputState = default;
+            rig.Pads[0].Setting.RawMappedState = default;
+            rig.Pass();
+            Assert.False(rig.Im.SlotSkippedForTest(0));
+            Assert.True(rig.Pads[0].Setting.OutputState.IsButtonPressed(Gamepad.A));
+            rig.Pass();
+            Assert.True(rig.Im.SlotSkippedForTest(0));
+        }
+
+        /// <summary>The gamepad compare reads every field of Gamepad.</summary>
+        [Fact]
+        public void TheGamepadCompare_ReadsEveryField()
+        {
+            foreach (var field in typeof(Gamepad).GetFields(BindingFlags.Public | BindingFlags.Instance))
+            {
+                object boxed = new Gamepad();
+                object value = field.FieldType == typeof(bool) ? true
+                    : field.FieldType == typeof(ushort) ? (object)(ushort)1
+                    : field.FieldType == typeof(short) ? (object)(short)1
+                    : throw new InvalidOperationException($"Gamepad.{field.Name} is a {field.FieldType.Name}, which the compare does not know");
+                field.SetValue(boxed, value);
+                Assert.False(InputManager.SameGamepad(new Gamepad(), (Gamepad)boxed), $"Gamepad.{field.Name}");
+            }
+            Assert.True(InputManager.SameGamepad(new Gamepad(), new Gamepad()));
+        }
+
         /// <summary>A configuration decided on is reused only from a pass
         /// that ran more than 250 ms after it, when every provider's answer
         /// from before it has expired.</summary>

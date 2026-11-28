@@ -107,6 +107,13 @@ namespace PadForge.Common.Input
             // the settle wait ended (SlotSettleMs).
             public long DecidedMs;
             public bool Settled;
+            // What the rows wrote to each of the slot's settings when they
+            // last ran. Another writer (a device's teardown neutralizes its
+            // settings' outputs) makes the next pass run the rows.
+            public UserSetting[] KeptSettings = Array.Empty<UserSetting>();
+            public Gamepad[] KeptOutput = Array.Empty<Gamepad>();
+            public Gamepad[] KeptRaw = Array.Empty<Gamepad>();
+            public int KeptCount;
             // The pad settings of the slot's settings the purity was decided on.
             public readonly HashSet<PadSetting> Pads = new(ReferenceEqualityComparer.Instance);
         }
@@ -378,7 +385,7 @@ namespace PadForge.Common.Input
                 if (!pure) { q.Valid = false; continue; }
                 _slotPureNow[slot] = true;
                 _slotPassesPure++;
-                if (q.Valid && q.Settled && SameReads(q)) _slotSkip[slot] = true;
+                if (q.Valid && q.Settled && SameReads(q) && SameOutputs(q)) _slotSkip[slot] = true;
             }
         }
 
@@ -442,6 +449,7 @@ namespace PadForge.Common.Input
                     CompareShadow(slot, q, settingsCount);
                 }
                 Remember(q);
+                RememberOutputs(q, slot, settingsCount);
                 q.Click = SlotRawTouchpadClick[slot];
                 // This pass's rows read the providers' answers to the
                 // configuration decided on once the settle wait is over.
@@ -477,6 +485,54 @@ namespace PadForge.Common.Input
             }
             q.Valid = true;
         }
+
+        /// <summary>Keeps what the slot's rows wrote to each of its settings
+        /// on this pass. Allocates only when the slot gains settings.</summary>
+        private void RememberOutputs(SlotQuietState q, int slot, int settingsCount)
+        {
+            int n = 0;
+            for (int i = 0; i < settingsCount; i++)
+                if (_settingSnapshotBuffer[i].MapTo == slot) n++;
+            if (q.KeptSettings.Length < n)
+            {
+                q.KeptSettings = new UserSetting[n];
+                q.KeptOutput = new Gamepad[n];
+                q.KeptRaw = new Gamepad[n];
+            }
+            n = 0;
+            for (int i = 0; i < settingsCount; i++)
+            {
+                var us = _settingSnapshotBuffer[i];
+                if (us.MapTo != slot) continue;
+                q.KeptSettings[n] = us;
+                q.KeptOutput[n] = us.OutputState;
+                q.KeptRaw[n] = us.RawMappedState;
+                n++;
+            }
+            q.KeptCount = n;
+        }
+
+        /// <summary>Whether every setting of the slot still holds what its
+        /// rows wrote when they last ran: nothing else wrote it since.</summary>
+        private static bool SameOutputs(SlotQuietState q)
+        {
+            for (int i = 0; i < q.KeptCount; i++)
+            {
+                var us = q.KeptSettings[i];
+                if (!SameGamepad(us.OutputState, q.KeptOutput[i]) || !SameGamepad(us.RawMappedState, q.KeptRaw[i]))
+                    return false;
+            }
+            return true;
+        }
+
+        /// <summary>Field by field, with no boxing (Gamepad has no Equals of
+        /// its own, and ValueType.Equals boxes its argument). SlotQuietTests
+        /// holds it to every field of Gamepad.</summary>
+        internal static bool SameGamepad(in Gamepad a, in Gamepad b)
+            => a.Buttons == b.Buttons && a.LeftTrigger == b.LeftTrigger && a.RightTrigger == b.RightTrigger
+               && a.ThumbLX == b.ThumbLX && a.ThumbLY == b.ThumbLY && a.ThumbRX == b.ThumbRX && a.ThumbRY == b.ThumbRY
+               && a.Share == b.Share && a.MicMute == b.MicMute && a.LeftPaddle == b.LeftPaddle
+               && a.RightPaddle == b.RightPaddle && a.LeftFunction == b.LeftFunction && a.RightFunction == b.RightFunction;
 
         /// <summary>Shadow, before a would-be skipped slot's rows run: what the
         /// skip would have kept.</summary>

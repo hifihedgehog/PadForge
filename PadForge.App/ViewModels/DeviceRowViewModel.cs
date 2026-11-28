@@ -770,9 +770,32 @@ namespace PadForge.ViewModels
         /// record's own serial, address non-zero), with no vendor gate,
         /// because the feature fires for any pad that reports its radio's
         /// MAC as the serial on both transports, and a setting the engine
-        /// acts on must have its card wherever it acts.</summary>
+        /// acts on must have its card wherever it acts.
+        ///
+        /// <para>An XInput pad that is not on Bluetooth has no card: a
+        /// wired pad, an Xbox 360 wireless pad on its receiver, or an Xbox
+        /// pad on the Xbox Wireless Adapter. XInput's battery report has a
+        /// type and a level and no charging state, and SDL reads an XInput
+        /// pad as charging only when the type is wired
+        /// (SDL_xinputjoystick.c:201-202). xusb22.sys answers a 360 wireless
+        /// pad with its battery pack's type and level and never as wired
+        /// (its GetBatteryInformation), so a cable on that pad is never
+        /// read. An XInput pad has no serial, so neither of
+        /// CheckQuickCharge's lanes can reach a pad that is not on
+        /// Bluetooth. A pad on the Xbox Wireless Adapter turns off only
+        /// through xboxgip.sys's ControlTurnOff on \\.\XboxGIP_Admin,
+        /// which opens only for SYSTEM.</para>
+        ///
+        /// <para>A Bluetooth Xbox pad keeps the card. Its battery report
+        /// (Battery Strength, usage 0x06:0x20) says in bits 2 and 3 that it
+        /// is powered by USB while a cable is in, xinputhid.sys answers that
+        /// as wired (its DispatchGetBatteryInformation), and SDL reads it as
+        /// charging. The drop goes through the idle timeout's lane.</para></summary>
         internal static bool ComputeShowQuickCharge(string devicePath, ushort vendorId, ushort productId, string serial)
         {
+            if (PadForge.Common.Input.BluetoothLinkHelper.TryParseXInputSlot(devicePath, out _)
+                && !PadForge.Common.DeviceTransport.IsBluetooth(devicePath, vendorId, productId))
+                return false;
             if (PadForge.Common.Input.BluetoothLinkHelper.IsDisconnectTarget(devicePath, vendorId, productId, serial))
                 return true;
             return PadForge.Common.Input.BluetoothLinkHelper.TryParseAddress(serial, out long address) && address != 0;

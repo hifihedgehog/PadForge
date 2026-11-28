@@ -7010,8 +7010,8 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Hertz cinsinden özel yoklama hızı</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Bu bilgisayar için seçildi</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>İlk açılışta bu bilgisayar için seçildi.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>İlk açılışta bu bilgisayar için seçilen: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Bu bilgisayar için otomatik olarak seçildi.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Bu bilgisayar için otomatik olarak seçilen: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Bu bilgisayar için yeniden seçildi.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Bu bilgisayar için yeniden seçilen: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Bu bilgisayar için henüz bir düzey seçilmedi.</value></data>
@@ -7021,11 +7021,12 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Nasıl seçildiğini gizle</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Yeniden seç</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Bu bilgisayar için seç</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge bu bilgisayarda kendi {1} geçişini zamanladı: {0} mantıksal işlemcide, uyanma dahil, her biri {2} mikrosaniye. PadForge'u tüm işlemcinin Görev Yöneticisi'nde görünen {4} değerinde veya altında tutan, {3} düzeyine kadar olan en hızlı düzeyi seçer.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge bu bilgisayarda kendi {1} geçişini zamanladı: {0} mantıksal işlemcide, uyanma dahil, her biri {2} mikrosaniye. PadForge'u tüm işlemcinin Görev Yöneticisi'nde görünen {4} değerinde veya altında tutan, {3} düzeyine kadar olan en hızlı düzeyi seçer.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge bu bilgisayarda kendi {1} geçişini zamanladı: {0} mantıksal işlemcide, uyanma dahil, her biri {2} mikrosaniye. PadForge, {3} düzeyine kadar, bu geçişlerin tüm işlemcinin en çok {4} kadarını aldığı en hızlı düzeyi seçer.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge bu bilgisayarda kendi {1} geçişini zamanladı: {0} mantıksal işlemcide, uyanma dahil, her biri {2} mikrosaniye. PadForge, {3} düzeyine kadar, bu geçişlerin tüm işlemcinin en çok {4} kadarını aldığı en hızlı düzeyi seçer.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Hız</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>İşlemci</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Bu bilgisayar, motor başlarken zamanlanır.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>En yavaş düzey bile bu bilgisayarda daha fazlasını alır, bu yüzden PadForge en yavaşı seçer.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Renkler doğrudan {0} cihazına gider. Renk döngüsü veya sese uyan renkler gibi değişen renkler ona ulaşmaz. Sabit kalan bir renk ulaşır.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tüm dosyalar (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profili (*{0})|*{0}</value></data>

@@ -735,6 +735,7 @@ namespace PadForge.Tests
         private int _queryOpens;
         private int _claimOpens;
         private int _litReads;
+        private readonly FakeLitWatch _litWatch = new();
         private int _containerLookups;
         private int _notices;
         private int _walkAsks;
@@ -803,6 +804,11 @@ namespace PadForge.Tests
                     Interlocked.Increment(ref _litReads);
                     if (_litFault) throw new InvalidOperationException("scripted");
                     return _windowsLit.TryGetValue(path, out bool lit) && lit;
+                },
+                WatchLit = changed =>
+                {
+                    _litWatch.Changed = changed;
+                    return _litWatch;
                 },
                 Ticks = Tick,
                 SetFeatureOnce = (path, frame, timeoutMs) =>
@@ -1961,6 +1967,30 @@ namespace PadForge.Tests
             Assert.Equal(new[] { "set 06 00" }, board.Take());
         }
 
+        /// <summary>A collection that did not answer has nothing to do on
+        /// the tick while it waits out its backoff, so the worker sleeps to
+        /// the next try, where it woke every tick.</summary>
+        [Fact]
+        public void ACollectionInItsBackoff_LetsTheWorkerSleepToTheNextTry()
+        {
+            var board = Board();
+            board.Unreadable = true;
+            var backend = Backend();
+            backend.Start();
+            Walk(backend, board);
+            Passes(backend);
+            Assert.Equal(1, board.DescriptorReads);
+            Assert.Empty(backend.Snapshot.Units);
+            Assert.Equal(LampArrayBackend.FirstRetryMs, backend.WaitMs);
+            Advance(LampArrayBackend.FirstRetryMs / 2);
+            Passes(backend);
+            Assert.Equal(LampArrayBackend.FirstRetryMs / 2, backend.WaitMs);
+            board.Unreadable = false;
+            Advance(LampArrayBackend.FirstRetryMs / 2);
+            Passes(backend);
+            Assert.NotNull(Unit(backend, board));
+        }
+
         /// <summary>A unit nothing claims has no work on the tick, so the
         /// worker sleeps to the next read of Windows' switches, where it woke
         /// every tick, and a link table wakes it.</summary>
@@ -2026,6 +2056,86 @@ namespace PadForge.Tests
             Passes(backend);
             Assert.Equal(notices + 1, _notices);
             Assert.Equal(1000, LampArrayBackend.LitReadMs);
+        }
+
+        /// <summary>A watch on Windows' lighting key that a test sets
+        /// standing or not and fires itself.</summary>
+        private sealed class FakeLitWatch : ILightingWatch
+        {
+            private int _fired;
+            public volatile bool Watching;
+            public volatile Action Changed;
+            public int Tries;
+
+            bool ILightingWatch.Watching => Watching;
+
+            public bool TakeChange(bool retry)
+            {
+                if (!Watching)
+                {
+                    if (retry) Interlocked.Increment(ref Tries);
+                    return retry;
+                }
+                return Interlocked.Exchange(ref _fired, 0) != 0;
+            }
+
+            public void Fire()
+            {
+                Interlocked.Exchange(ref _fired, 1);
+                Changed?.Invoke();
+            }
+
+            public void Dispose() { }
+        }
+
+        /// <summary>With Windows' lighting key watched, the switches are
+        /// read when it changes and not on a clock: the worker with a unit
+        /// nothing claims sleeps, where it woke once a second to read them,
+        /// and a change wakes it and is listed.</summary>
+        [Fact]
+        public void WithTheirKeyWatched_TheSwitchesAreReadOnlyWhenTheKeyChanges()
+        {
+            _litWatch.Watching = true;
+            var board = Board();
+            var backend = Backend();
+            backend.Start();
+            Walk(backend, board);
+            Passes(backend);
+            Assert.NotNull(Unit(backend, board));
+            int reads = _litReads;
+            Advance(LampArrayBackend.LitReadMs * 3);
+            Passes(backend);
+            Assert.Equal(reads, _litReads);
+            Assert.Equal(Timeout.Infinite, backend.WaitMs);
+
+            _windowsLit[BoardPath] = true;
+            _litWatch.Fire();
+            Assert.True(SpinWait.SpinUntil(() => Unit(backend, board).WindowsLit, 30000), "the change woke the worker and was listed");
+            Assert.Equal(reads + 1, _litReads);
+        }
+
+        /// <summary>A watch that is lost, its key deleted, hands the reads
+        /// back to the clock, and each timed read tries the watch again.</summary>
+        [Fact]
+        public void ALostWatch_HandsTheReadsBackToTheClock()
+        {
+            _litWatch.Watching = true;
+            var board = Board();
+            var backend = Backend();
+            backend.Start();
+            Walk(backend, board);
+            Passes(backend);
+            Assert.NotNull(Unit(backend, board));
+            int reads = _litReads;
+            _litWatch.Watching = false;
+            Passes(backend);
+            Assert.Equal(reads + 1, _litReads);
+            Assert.Equal(LampArrayBackend.LitReadMs, backend.WaitMs);
+            int tries = _litWatch.Tries;
+            Advance(LampArrayBackend.LitReadMs);
+            Passes(backend);
+            Assert.Equal(reads + 2, _litReads);
+            Assert.Equal(tries + 1, _litWatch.Tries);
         }
 
         /// <summary>A unit found between two reads of the switches is
@@ -4552,7 +4662,7 @@ namespace PadForge.Tests
                 "CM_Get_Device_Interface_PropertyW", "CM_Locate_DevNodeW", "CM_Get_Parent", "CM_Get_Device_IDW",
                 "CM_Get_DevNode_PropertyW",
                 "GetShellWindow", "GetWindowThreadProcessId", "OpenProcess", "OpenProcessToken",
-                "CloseHandle",
+                "CloseHandle", "RegNotifyChangeKeyValue",
             };
             Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal), declared);
         }
@@ -4573,7 +4683,7 @@ namespace PadForge.Tests
             // Each key is opened by its name alone, which opens it for
             // reading.
             var opens = Regex.Matches(Code(source), @"OpenSubKey\(([^()]*)\)");
-            Assert.Equal(3, opens.Count);
+            Assert.Equal(4, opens.Count);
             Assert.All(opens, open => Assert.DoesNotContain(",", open.Groups[1].Value));
             // Neither of the other two files of the lane touches the
             // registry at all.
@@ -4621,6 +4731,110 @@ namespace PadForge.Tests
             string protocolTests = AuditDelta20261002Tests.RepoText("PadForge.Tests", "LampArrayProtocolTests.cs");
             foreach (string real in new[] { "Enumerate(", "HidReportChannel.Open", "AllowForTest", "LampArrayDescriptors", "LampArrayContainers" })
                 Assert.DoesNotContain(real, protocolTests);
+        }
+    }
+
+    /// <summary>
+    /// The watch on Windows' lighting key, on keys of a test's own under
+    /// HKEY_CURRENT_USER\Software\PadForgeTests that stand in for the
+    /// user's hive. Windows' own lighting key is never opened here.
+    /// </summary>
+    public sealed class WindowsLightingWatchTests : IDisposable
+    {
+        private readonly string _root = @"Software\PadForgeTests\LightingWatch\" + Guid.NewGuid().ToString("N");
+        private int _changes;
+
+        public void Dispose()
+        {
+            try { Registry.CurrentUser.DeleteSubKeyTree(_root, throwOnMissingSubKey: false); } catch { }
+        }
+
+        private WindowsLightingWatch Watch()
+            => new(() => Interlocked.Increment(ref _changes), path => Registry.CurrentUser.OpenSubKey(_root + @"\" + path));
+
+        private RegistryKey Make(string path) => Registry.CurrentUser.CreateSubKey(_root + @"\" + path, writable: true);
+
+        private void Heard(int before)
+            => Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref _changes) > before, 10000), "the change was heard");
+
+        /// <summary>A value set under the lighting key, on a device's key or
+        /// on the key itself, is heard, and the watch stands again after
+        /// each change.</summary>
+        [Fact]
+        public void AValueSetUnderTheLightingKey_IsHeard()
+        {
+            using (Make(WindowsLightingState.LightingKey + @"\" + WindowsLightingState.DevicesKey)) { }
+            using var watch = Watch();
+            Assert.True(watch.TakeChange(retry: true));
+            Assert.True(watch.Watching);
+            Assert.False(watch.OnParent);
+            Assert.False(watch.TakeChange(retry: true));
+
+            int before = Volatile.Read(ref _changes);
+            using (var device = Make(WindowsLightingState.LightingKey + @"\" + WindowsLightingState.DevicesKey + @"\bench"))
+                device.SetValue(WindowsLightingState.EnabledValue, 0);
+            Heard(before);
+            Assert.True(watch.TakeChange(retry: false));
+            Assert.True(watch.Watching);
+            Assert.False(watch.TakeChange(retry: false));
+
+            before = Volatile.Read(ref _changes);
+            using (var lighting = Make(WindowsLightingState.LightingKey))
+                lighting.SetValue(WindowsLightingState.EnabledValue, 0);
+            Heard(before);
+            Assert.True(watch.TakeChange(retry: false));
+            Assert.True(watch.Watching);
+        }
+
+        /// <summary>With no lighting key, its parent is watched, and the
+        /// lighting key is watched from the moment it is made.</summary>
+        [Fact]
+        public void WithNoLightingKey_TheParentIsWatchedUntilOneIsMade()
+        {
+            using (Make(WindowsLightingWatch.ParentKey)) { }
+            using var watch = Watch();
+            Assert.True(watch.TakeChange(retry: true));
+            Assert.True(watch.Watching);
+            Assert.True(watch.OnParent);
+
+            int before = Volatile.Read(ref _changes);
+            using (Make(WindowsLightingState.LightingKey)) { }
+            Heard(before);
+            Assert.True(watch.TakeChange(retry: false));
+            Assert.True(watch.Watching);
+            Assert.False(watch.OnParent);
+        }
+
+        /// <summary>A deleted lighting key ends the watch, so the switches
+        /// are read on the clock, and the next try watches the parent.</summary>
+        [Fact]
+        public void ADeletedLightingKey_EndsTheWatch()
+        {
+            using (Make(WindowsLightingState.LightingKey)) { }
+            using var watch = Watch();
+            Assert.True(watch.TakeChange(retry: true));
+            Assert.False(watch.OnParent);
+
+            int before = Volatile.Read(ref _changes);
+            Registry.CurrentUser.DeleteSubKeyTree(_root + @"\" + WindowsLightingState.LightingKey);
+            Heard(before);
+            Assert.True(watch.TakeChange(retry: false));
+            Assert.False(watch.Watching);
+            Assert.True(watch.TakeChange(retry: true));
+            Assert.True(watch.Watching);
+            Assert.True(watch.OnParent);
+        }
+
+        /// <summary>With no key to watch, nothing is watched and every
+        /// try asks for a read.</summary>
+        [Fact]
+        public void WithNoKey_NothingIsWatched()
+        {
+            using var watch = Watch();
+            Assert.True(watch.TakeChange(retry: true));
+            Assert.False(watch.Watching);
+            Assert.False(watch.TakeChange(retry: false));
+            Assert.True(watch.TakeChange(retry: true));
         }
     }
 }

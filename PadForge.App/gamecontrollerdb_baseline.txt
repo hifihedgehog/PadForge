@@ -5,7 +5,7 @@
 # K: the fork carries the row. S: SDL maps it in its Windows section.
 # O: SDL maps it on other platforms only. N: left out for another reason.
 format 1
-fork 85535d5409ef6e2c2f41aa3626b49c60475dbbcd
+fork 35fd67ff9cf19d8b81ef9763a2e2d1c2b2052083
 pin 01af257a606ebec9b932f274129c383873bbda67 2026-11-26T08:03:53Z
 sha256 70215ee73f266b91e863fe42bd798bd5a1cee471932748c6660d9c9b97b96c7c
 windows-rows 873

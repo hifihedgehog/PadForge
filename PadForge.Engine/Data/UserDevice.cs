@@ -53,7 +53,7 @@ namespace PadForge.Engine.Data
 
         /// <summary>
         /// Cached <see cref="Guid.ToString()"/> form of <see cref="InstanceGuid"/>.
-        /// Mirrors <see cref="UserSetting.InstanceGuidString"/>: the ~1000Hz poll
+        /// Mirrors <see cref="UserSetting.InstanceGuidString"/>: the poll
         /// loop (motion snapshots, per-target descriptor reads) passes the guid
         /// as a string, and stringifying per tick is pure GC pressure on the
         /// rate-holding thread. Invalidated when <see cref="InstanceGuid"/> is
@@ -736,16 +736,28 @@ namespace PadForge.Engine.Data
                 bool back = value && !_isOnline;
                 _isOnline = value;
                 if (back) OwnDrops.Back(InstanceGuid);
-                if (changed) OnlineChanged?.Invoke();
+                if (changed) RaiseOnlineNotice();
             }
         }
         private bool _isOnline;
 
-        /// <summary>Called on the writer's thread when any row's
-        /// <see cref="IsOnline"/> changes. The app's UI timer, which reads the
-        /// rows for the engine's idle state and the device notes, takes a
-        /// pass for it. Null when nothing listens.</summary>
-        public static Action OnlineChanged;
+        /// <summary>Raised on the writer's thread when any row's
+        /// <see cref="IsOnline"/> changes: the app's UI timer, which reads the
+        /// rows for the engine's idle state and the device notes, takes a pass
+        /// for it, and the voice worker reconciles. Each handler runs in its
+        /// own try, so one that throws reaches neither the writer nor a later
+        /// handler. Handlers must not block.</summary>
+        public static event Action OnlineNotice;
+
+        private static void RaiseOnlineNotice()
+        {
+            var handlers = OnlineNotice;
+            if (handlers == null) return;
+            foreach (Action handler in Delegate.EnumerateInvocationList(handlers))
+            {
+                try { handler(); } catch { }
+            }
+        }
 
         /// <summary>
         /// Current input state snapshot. Written by the background thread (Step 2),

@@ -1236,8 +1236,8 @@ namespace PadForge.Common.Input
 
                 // Button pressure (discussion #476): a DualShock 3 that
                 // reports it in SDL's order, an original Xbox controller
-                // (#483), or a DualShock 2 in a Bliss-Box port, on the preset
-                // whose report carries it.
+                // (#483), or a DualShock 2 in a Bliss-Box port, on either
+                // DualShock 3 preset, the two whose reports carry it.
                 if (outputType == Engine.VirtualControllerType.PlayStation
                     && HMaestroProfileCatalog.ReportCarriesPressure(profileId)
                     && (placement != null ? placement.PressureAxes : ButtonPressureSources.AxesFor(ud)) is { } pressureAxes)

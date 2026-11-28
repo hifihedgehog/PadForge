@@ -7010,8 +7010,8 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ہرٹز میں حسب ضرورت پولنگ ریٹ</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>اس PC کے لیے منتخب</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}، {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>اس PC کے لیے پہلی بار چلنے پر منتخب کیا گیا۔</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>اس PC کے لیے پہلی بار چلنے پر منتخب کیا گیا: {0}۔</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>اس PC کے لیے خود بخود منتخب کیا گیا۔</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>اس PC کے لیے خود بخود منتخب کیا گیا: {0}۔</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>اس PC کے لیے دوبارہ منتخب کیا گیا۔</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>اس PC کے لیے دوبارہ منتخب کیا گیا: {0}۔</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>اس PC کے لیے کوئی سطح منتخب نہیں کی گئی۔</value></data>
@@ -7021,11 +7021,12 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>یہ کیسے منتخب ہوا چھپائیں</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>دوبارہ منتخب کریں</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>اس PC کے لیے منتخب کریں</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge نے اس PC پر اپنے {1} پاسز کی پیمائش کی: ہر ایک {2} مائیکرو سیکنڈ، جاگنے کا وقت شامل، {0} منطقی پروسیسر پر۔ یہ سطح {3} تک کی سب سے تیز سطح چنتا ہے جو PadForge کو پورے پروسیسر کے {4} یا اس سے کم پر رکھے، یہی اعداد Task Manager دکھاتا ہے۔</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge نے اس PC پر اپنے {1} پاسز کی پیمائش کی: ہر ایک {2} مائیکرو سیکنڈ، جاگنے کا وقت شامل، {0} منطقی پروسیسر پر۔ یہ سطح {3} تک کی سب سے تیز سطح چنتا ہے جو PadForge کو پورے پروسیسر کے {4} یا اس سے کم پر رکھے، یہی اعداد Task Manager دکھاتا ہے۔</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge نے اس PC پر اپنے {1} پاسز کی پیمائش کی: ہر ایک {2} مائیکرو سیکنڈ، جاگنے کا وقت شامل، {0} منطقی پروسیسر پر۔ یہ {3} تک کی سب سے تیز وہ سطح چنتا ہے جس پر یہ پاسز پورے پروسیسر کے زیادہ سے زیادہ {4} لیتے ہیں۔</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge نے اس PC پر اپنے {1} پاسز کی پیمائش کی: ہر ایک {2} مائیکرو سیکنڈ، جاگنے کا وقت شامل، {0} منطقی پروسیسر پر۔ یہ {3} تک کی سب سے تیز وہ سطح چنتا ہے جس پر یہ پاسز پورے پروسیسر کے زیادہ سے زیادہ {4} لیتے ہیں۔</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>ریٹ</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پروسیسر</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>انجن شروع ہونے پر اس PC کی پیمائش کی جائے گی۔</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>سب سے سست سطح بھی اس PC پر زیادہ لیتی ہے، اس لیے یہ سب سے سست سطح چنتا ہے۔</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>رنگ سیدھے {0} کو جاتے ہیں۔ بدلتے رنگ، جیسے رنگوں کا چکر یا آواز کے ساتھ چلنے والے رنگ، اس تک نہیں پہنچتے۔ جو رنگ ایک جیسا رہے وہ پہنچتا ہے۔</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>تمام فائلیں (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge پروفائل (*{0})|*{0}</value></data>

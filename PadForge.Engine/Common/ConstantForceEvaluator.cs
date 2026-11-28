@@ -100,7 +100,7 @@ namespace PadForge.Engine
             => s == "1" || string.Equals(s, "true", StringComparison.OrdinalIgnoreCase);
 
         // Memoized: ConstantForceX/Y change only on user edit, but this
-        // parses per device per slot per 1 kHz tick while constant force
+        // parses per device per slot per poll tick while constant force
         // is enabled. Same capped-invariant policy as the Step 3 tuning
         // parse memos.
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, double>

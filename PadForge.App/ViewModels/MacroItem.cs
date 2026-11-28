@@ -660,7 +660,7 @@ namespace PadForge.ViewModels
 
             private string _deviceGuidStr;
             /// <summary>Cached <c>DeviceGuid.ToString()</c>. The macro
-            /// evaluator runs per polling tick on the 1 kHz thread, and
+            /// evaluator runs per polling tick on the poll thread, and
             /// the gesture provider is keyed by guid STRING; caching
             /// keeps the gesture checker allocation-free like its button
             /// and POV siblings.</summary>
@@ -790,7 +790,7 @@ namespace PadForge.ViewModels
                 _resetDescriptorDeadZoneCommand ??= new CommunityToolkit.Mvvm.Input.RelayCommand(() => DescriptorDeadZone = 0);
 
             /// <summary>Cached <see cref="PadForge.Engine.Data.MappingSource"/>
-            /// wrapper for <see cref="SourceDescriptor"/>, so the 1 kHz trigger
+            /// wrapper for <see cref="SourceDescriptor"/>, so the per-pass trigger
             /// evaluation never allocates (mirrors <see cref="TryGetGestureParts"/>).
             /// DeadZone is left at 0 (unset) unless a
             /// <see cref="DescriptorDeadZone"/> was stamped, so axis-class
@@ -1718,25 +1718,35 @@ namespace PadForge.ViewModels
             TriggerAxisDirections = dirs.ToArray();
         }
 
+        /// <summary>Test seam: runs in a lazy setup between building its list
+        /// and publishing it.</summary>
+        internal static Action LazySetupForTest;
+
+        /// <summary>Builds the entries from the legacy single-device fields on
+        /// first access. The poll thread's macro pass and the window thread
+        /// both read them, so the list is built whole on the side and
+        /// published once: a thread that loses the race takes the list the
+        /// other published, and no thread sees a half-built one.</summary>
         private void EnsureTriggerInputEntries()
         {
-            if (_triggerInputEntries != null) return;
-            _triggerInputEntries = new List<TriggerInputEntry>();
-            // Migrate from legacy single-device fields on first access.
+            if (System.Threading.Volatile.Read(ref _triggerInputEntries) != null) return;
+            var entries = new List<TriggerInputEntry>();
             if (_triggerDeviceGuid != Guid.Empty)
             {
                 if (_triggerRawButtons != null)
                 {
                     foreach (var btn in _triggerRawButtons)
-                        _triggerInputEntries.Add(new TriggerInputEntry { DeviceGuid = _triggerDeviceGuid, RawButton = btn });
+                        entries.Add(new TriggerInputEntry { DeviceGuid = _triggerDeviceGuid, RawButton = btn });
                 }
                 if (_triggerPovs != null)
                 {
                     foreach (var pov in _triggerPovs)
-                        _triggerInputEntries.Add(new TriggerInputEntry { DeviceGuid = _triggerDeviceGuid, Pov = pov });
+                        entries.Add(new TriggerInputEntry { DeviceGuid = _triggerDeviceGuid, Pov = pov });
                 }
             }
-            WireTriggerInputEntries();
+            LazySetupForTest?.Invoke();
+            if (System.Threading.Interlocked.CompareExchange(ref _triggerInputEntries, entries, null) == null)
+                WireTriggerInputEntries();
         }
 
         /// <summary>Subscribes each <see cref="TriggerInputEntry"/>'s
@@ -2445,12 +2455,17 @@ namespace PadForge.ViewModels
         {
             get
             {
-                if (_triggerExpressionVariables == null)
-                {
-                    _triggerExpressionVariables = new ObservableCollection<MacroExpressionVariable>();
-                    _triggerExpressionVariables.CollectionChanged += OnTriggerExpressionVariablesChanged;
-                }
-                return _triggerExpressionVariables;
+                // Built on the side and published once, as the trigger
+                // entries are: the poll thread's macro pass reads it too.
+                var variables = System.Threading.Volatile.Read(ref _triggerExpressionVariables);
+                if (variables != null) return variables;
+                var created = new ObservableCollection<MacroExpressionVariable>();
+                created.CollectionChanged += OnTriggerExpressionVariablesChanged;
+                LazySetupForTest?.Invoke();
+                variables = System.Threading.Interlocked.CompareExchange(ref _triggerExpressionVariables, created, null);
+                if (variables == null) return created;
+                created.CollectionChanged -= OnTriggerExpressionVariablesChanged;
+                return variables;
             }
             set
             {
@@ -3976,7 +3991,7 @@ namespace PadForge.ViewModels
         /// <summary>
         /// Parses KeyString into an array of VK codes. Falls back to legacy KeyCode
         /// if KeyString is empty but KeyCode is set. Memoized against the inputs it
-        /// was computed from because the macro executor reads this on the ~1000Hz
+        /// was computed from because the macro executor reads this on the
         /// poll thread every held frame, where a per-call regex parse and array
         /// allocation are not affordable.
         /// </summary>

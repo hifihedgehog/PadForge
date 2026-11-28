@@ -27,10 +27,58 @@ namespace PadForge.Common.Input
             => k == "WindingStick" || k == "AngleToAxisX" || k == "AngleToAxisY"
             || k == "MotionLeanX" || k == "MotionLeanAuxX";
 
-        /// <summary>Per-slot continuous steering AT-resistance (0..1), set by the
-        /// lock-feedback pass and read by UserEffectsDispatcher to ramp DualSense
-        /// trigger resistance as a steering source approaches lock. 0 = inactive.</summary>
+        /// <summary>Per-slot continuous steering AT-resistance (0..1), the largest
+        /// any device on the slot fed this pass, published once at the end of
+        /// Step 3, and read by UserEffectsDispatcher to ramp DualSense trigger
+        /// resistance as a steering source approaches lock. 0 = inactive, and
+        /// 0 on a slot no device fed on a pass that ran its rows.</summary>
         public readonly float[] SteeringAtResistance = new float[MaxPads];
+
+        // This pass's steering resistance per slot, the largest each device's
+        // feedback gave, the slots a device fed, and the slots whose rows this
+        // pass did not run, which keep the value they had when no device fed
+        // them. Step 3's thread only.
+        private readonly float[] _steeringAtResistancePass = new float[MaxPads];
+        private int _steeringAtResistanceFed, _steeringAtResistanceKept;
+
+        /// <summary>Starts a pass's steering resistance: no device has fed any
+        /// slot yet.</summary>
+        internal void BeginSteeringResistancePass()
+        {
+            Array.Clear(_steeringAtResistancePass);
+            _steeringAtResistanceFed = 0;
+            _steeringAtResistanceKept = 0;
+        }
+
+        /// <summary>A slot whose rows this pass did not run, a quiet slot, an
+        /// online device with no input yet or one whose mapping threw, keeps its
+        /// value unless another device on it fed one. An offline device feeds
+        /// nothing and keeps nothing, as a removed one.</summary>
+        internal void KeepSteeringResistance(int slotIndex)
+        {
+            if ((uint)slotIndex < MaxPads) _steeringAtResistanceKept |= 1 << slotIndex;
+        }
+
+        /// <summary>One device's resistance on the slot. The slot takes the
+        /// largest.</summary>
+        private void FeedSteeringResistance(int slotIndex, float value)
+        {
+            _steeringAtResistanceFed |= 1 << slotIndex;
+            if (value > _steeringAtResistancePass[slotIndex]) _steeringAtResistancePass[slotIndex] = value;
+        }
+
+        /// <summary>Ends the pass: every slot a device fed takes the largest
+        /// value fed, a kept slot no device fed keeps its value, and any other
+        /// slot takes 0.</summary>
+        internal void PublishSteeringResistance()
+        {
+            for (int slot = 0; slot < MaxPads; slot++)
+            {
+                int bit = 1 << slot;
+                if ((_steeringAtResistanceFed & bit) != 0 || (_steeringAtResistanceKept & bit) == 0)
+                    SteeringAtResistance[slot] = _steeringAtResistancePass[slot];
+            }
+        }
 
         /// <summary>Per-slot PaletteStep cursor for the steering-lock lightbar's dedicated
         /// palette, advancing one entry per lock entry. Not persisted — restarts at 0.</summary>
@@ -53,8 +101,9 @@ namespace PadForge.Common.Input
         /// <summary>Fires the steering at-lock feedback channels for one device's
         /// frame. Rumble + impulse pulse on lock entry; the lightbar pulses to the
         /// configured color and fades on exit; a continuous AT-resistance value
-        /// tracks how close the source is to lock. No-op (and clears the AT value)
-        /// when every channel is off.</summary>
+        /// tracks how close the source is to lock and is fed to the slot's pass
+        /// (<see cref="FeedSteeringResistance"/>). Feeds nothing when every
+        /// channel is off.</summary>
         private void ApplySteeringLockFeedback(MappingSet ms, int slotIndex, PadSetting ps, UserDevice ud)
         {
             if (ms?.Rows == null || ps == null || slotIndex < 0 || slotIndex >= MaxPads) return;
@@ -63,11 +112,7 @@ namespace PadForge.Common.Input
             bool trigVib  = ps.SteeringLockTriggerVibEnabled == "1";
             bool lightbar = ps.SteeringLockLightbarEnabled == "1";
             bool atRes    = ps.SteeringLockATResistanceEnabled == "1";
-            if (!rumble && !trigVib && !lightbar && !atRes)
-            {
-                SteeringAtResistance[slotIndex] = 0f;
-                return;
-            }
+            if (!rumble && !trigVib && !lightbar && !atRes) return;
 
             var runtime = GetSlotSourceKindRuntime(slotIndex);
             if (runtime == null) return;
@@ -82,25 +127,11 @@ namespace PadForge.Common.Input
             // the edge the test target was about to act on, so whether the
             // pulse fired depended on device iteration order.
             //
-            // Returning here deliberately leaves SteeringAtResistance alone
-            // rather than zeroing it. This pass is not the slot's authority
-            // while another device is the test target, and zeroing would fight
-            // the value that device just published.
-            //
-            // Unless nothing on this slot IS the target. The old line zeroed
-            // the value on every not-allowed device, so an absent target still
-            // ended the tick at zero. With the plain return above, an absent
-            // target means NO pass writes the value and the last non-zero
-            // reading sticks forever, leaving UserEffectsDispatcher applying
-            // adaptive-trigger resistance that nothing is driving. Only the
-            // not-allowed path pays for this lookup, and that path exists only
-            // while a test target is set, never during normal polling.
-            if (!deviceAllowed)
-            {
-                if (FindSlotDeviceByInstanceGuid(testTarget, slotIndex) == null)
-                    SteeringAtResistance[slotIndex] = 0f;
-                return;
-            }
+            // A device that is not the test target feeds no resistance. The
+            // target's own pass feeds the slot's value, and with the target
+            // absent from the slot nothing feeds it, so the pass ends it at 0
+            // (PublishSteeringResistance).
+            if (!deviceAllowed) return;
 
             int pulseMs        = ParsePositiveInt(ps.SteeringLockPulseMs, 80);          // rumble / trigger pulse
             int lightbarHoldMs = ParsePositiveInt(ps.SteeringLockLightbarHoldMs, 80);   // lightbar hold (its own)
@@ -163,9 +194,10 @@ namespace PadForge.Common.Input
                 }
             }
 
-            // Channel 4: continuous AT resistance, the max approach across the slot's
-            // steering rows. UserEffectsDispatcher reads this when the toggle is on.
-            SteeringAtResistance[slotIndex] = atRes ? maxApproach : 0f;
+            // Channel 4: continuous AT resistance, the max approach across this
+            // device's steering rows, and across the slot's devices at the end of
+            // the pass. UserEffectsDispatcher reads it when the toggle is on.
+            if (atRes) FeedSteeringResistance(slotIndex, maxApproach);
         }
 
         // Pulses every per-device lightbar on the slot to the lock color through the
@@ -203,7 +235,7 @@ namespace PadForge.Common.Input
         private static int ParsePositiveInt(string s, int dflt)
         {
             // Memoized via Step 3's capped invariant cache; these settings
-            // strings are parsed per device per 1 kHz tick while any
+            // strings are parsed per device per poll tick while any
             // steering-lock channel is enabled.
             int v = TryParseIntStatic(s, int.MinValue);
             return v >= 0 ? v : dflt;

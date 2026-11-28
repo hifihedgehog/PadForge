@@ -7010,8 +7010,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>نرخ نمونه‌برداری سفارشی بر حسب هرتز</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>انتخاب‌شده برای این رایانه</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}، {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>در نخستین اجرا برای این رایانه انتخاب شد.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>در نخستین اجرا برای این رایانه انتخاب شد: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>به‌طور خودکار برای این رایانه انتخاب شد.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>به‌طور خودکار برای این رایانه انتخاب شد: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>دوباره برای این رایانه انتخاب شد.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>دوباره برای این رایانه انتخاب شد: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>هنوز هیچ سطحی برای این رایانه انتخاب نشده است.</value></data>
@@ -7021,11 +7021,12 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>پنهان کردن نحوه انتخاب</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>انتخاب دوباره</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>انتخاب برای این رایانه</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge تعداد {1} اجرای خودش را روی این رایانه زمان‌سنجی کرد: هر اجرا {2} میکروثانیه، با احتساب بیدارسازی، روی {0} پردازنده منطقی. سریع‌ترین سطح تا سطح {3} را انتخاب می‌کند که PadForge را در حد {4} کل پردازنده یا کمتر نگه دارد، همان عددی که Task Manager نشان می‌دهد.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge تعداد {1} اجرای خودش را روی این رایانه زمان‌سنجی کرد: هر اجرا {2} میکروثانیه، با احتساب بیدارسازی، روی {0} پردازنده منطقی. سریع‌ترین سطح تا سطح {3} را انتخاب می‌کند که PadForge را در حد {4} کل پردازنده یا کمتر نگه دارد، همان عددی که Task Manager نشان می‌دهد.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge تعداد {1} اجرای خودش را روی این رایانه زمان‌سنجی کرد: هر اجرا {2} میکروثانیه، با احتساب بیدارسازی، روی {0} پردازنده منطقی. سریع‌ترین سطح تا سطح {3} را انتخاب می‌کند که در آن این اجراها حداکثر {4} کل پردازنده را بگیرند.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge تعداد {1} اجرای خودش را روی این رایانه زمان‌سنجی کرد: هر اجرا {2} میکروثانیه، با احتساب بیدارسازی، روی {0} پردازنده منطقی. سریع‌ترین سطح تا سطح {3} را انتخاب می‌کند که در آن این اجراها حداکثر {4} کل پردازنده را بگیرند.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>نرخ</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پردازنده</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>این رایانه هنگام شروع به کار موتور زمان‌سنجی می‌شود.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>حتی کندترین سطح در این رایانه بیشتر از آن می‌گیرد، برای همین PadForge کندترین سطح را انتخاب می‌کند.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>رنگ‌ها مستقیماً به {0} می‌روند. رنگ‌های متغیر، مانند چرخش رنگ یا رنگ‌هایی که صدا را دنبال می‌کنند، به آن نمی‌رسند. رنگ ثابت می‌رسد.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>همه فایل‌ها (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>پروفایل PadForge (*{0})|*{0}</value></data>

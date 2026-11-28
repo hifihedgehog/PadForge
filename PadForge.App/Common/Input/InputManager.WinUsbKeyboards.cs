@@ -175,7 +175,7 @@ namespace PadForge.Common.Input
                     {
                         (gone ??= new List<string>()).Add(pair.Key);
                     }
-                    else if (FindOnlineDeviceByInstanceGuid(row.InstanceGuid) == null)
+                    else if (FindFirstDeviceByInstanceGuid(row.InstanceGuid) == null)
                     {
                         // Removed from the Devices page. The keyboard is
                         // still there and still read, so its row comes back
@@ -324,7 +324,7 @@ namespace PadForge.Common.Input
         /// when it returns. Caller holds _winUsbKeyboardLock.</summary>
         private void RetireWinUsbKeyboard(IWinUsbInputRow row, bool wait)
         {
-            var ud = FindOnlineDeviceByInstanceGuid(row.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(row.InstanceGuid);
             if (ud != null && (ud.Device == null || ReferenceEquals(ud.Device, row)))
             {
                 ud.IsOnline = false;

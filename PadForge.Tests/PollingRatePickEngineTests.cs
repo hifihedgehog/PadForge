@@ -29,6 +29,9 @@ namespace PadForge.Tests
         public async Task AMeasurementHoldsTheRateUntilItsPassesAreCounted()
         {
             using var engine = new InputManager();
+            // A rated speed of the test's own: this PC's registry value
+            // may be missing, and then no measurement runs (MeasurePass).
+            engine.RatedCyclesPerSecond = () => 1e9;
             engine.PollingRateHz = 4000;
             Assert.False(engine.RatePickHolds);
             Assert.Equal(4000, engine.PassRateHz());
@@ -49,11 +52,11 @@ namespace PadForge.Tests
             Assert.False(engine.RatePickHolds);
             // The set rate returns the pass after.
             Assert.Equal(4000, engine.PassRateHz());
-            // Eight windows of 250 passes, and the pass costs the median one.
+            // Eight windows of 250 passes. The pass costs the median one
+            // (APassCostsTheMedianWindow).
             var taken = await measure;
-            Assert.Equal(InputManager.RatePickWindows, taken.WindowMicroseconds.Length);
             Assert.Equal(InputManager.RatePickPasses, InputManager.RatePickWindows * InputManager.RatePickWindowPasses);
-            Assert.Equal(InputManager.Median(taken.WindowMicroseconds), taken.PassMicroseconds);
+            Assert.True(taken.PassMicroseconds >= 0);
             Assert.InRange(taken.BusyPercent, 0, 100);
         }
 
@@ -102,8 +105,8 @@ namespace PadForge.Tests
             Assert.False(InputService.MeasureAgain(90, InputService.RatePickRetryBoundMs - InputService.RatePickRetryWaitMs + 1));
 
             var none = InputManager.RatePickMeasure.None;
-            var busy = new InputManager.RatePickMeasure(72.4, new double[8], 85);
-            var quiet = new InputManager.RatePickMeasure(37, new double[8], 6);
+            var busy = new InputManager.RatePickMeasure(72.4, 85);
+            var quiet = new InputManager.RatePickMeasure(37, 6);
             Assert.Equal(busy, InputService.Quieter(none, busy));
             Assert.Equal(quiet, InputService.Quieter(busy, quiet));
             Assert.Equal(quiet, InputService.Quieter(quiet, busy));
@@ -113,6 +116,9 @@ namespace PadForge.Tests
         public void APassAfterARestStartsTheWarmUpAgain()
         {
             using var engine = new InputManager();
+            // A rated speed of the test's own: this PC's registry value
+            // may be missing, and then no measurement runs (MeasurePass).
+            engine.RatedCyclesPerSecond = () => 1e9;
             Task<InputManager.RatePickMeasure> measure = engine.MeasurePass();
             for (int i = 0; i < InputManager.RatePickWarmupPasses + InputManager.RatePickPasses - 10; i++)
                 engine.RatePickPass(passGap: 1);
@@ -129,6 +135,9 @@ namespace PadForge.Tests
         public async Task AMeasurementGivenUpAnswersNothingAndLetsTheRateGo()
         {
             using var engine = new InputManager();
+            // A rated speed of the test's own: this PC's registry value
+            // may be missing, and then no measurement runs (MeasurePass).
+            engine.RatedCyclesPerSecond = () => 1e9;
             engine.PollingRateHz = 250;
             Task<InputManager.RatePickMeasure> measure = engine.MeasurePass();
             engine.CancelRatePick();
@@ -197,6 +206,206 @@ namespace PadForge.Tests
             finally { SettingsManager.Profiles = profiles; }
             string source = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
             Assert.Matches(@"_mainVm\.Settings\.PropertyChanged -= OnSettingsPropertyChanged;\s+StopRatePick\(\);", source);
+        }
+
+        [Fact]
+        public async Task APcThatDoesNotSayItsSpeed_IsNotHeldAwakeForAMeasurement()
+        {
+            using var engine = new InputManager();
+            engine.PollingRateHz = 250;
+            engine.RatedCyclesPerSecond = () => 0;
+            var measure = engine.MeasurePass();
+            Assert.True(measure.IsCompleted);
+            Assert.Equal(0, (await measure).PassMicroseconds);
+            Assert.False(engine.RatePickHolds);
+            Assert.Equal(250, engine.PassRateHz());
+        }
+
+        // ── A pick's run, with the bench's measurements and waits ──
+
+        /// <summary>An InputService whose engine is a constructed InputManager
+        /// and whose pick measures and waits at once: each measurement takes
+        /// the next of <see cref="Answers"/> (none left: given up), after
+        /// <see cref="DuringMeasure"/>, and the wait before a measurement is
+        /// taken again runs <see cref="DuringWait"/>. The timeout never ends.</summary>
+        private sealed class PickBench : IDisposable
+        {
+            private static readonly System.Reflection.FieldInfo EngineField = typeof(InputService).GetField("_inputManager",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+
+            private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
+            private readonly List<InputManager> _engines = new();
+            internal readonly MainViewModel Vm;
+            internal readonly InputService Service;
+            internal readonly List<InputManager> Measured = new();
+            internal readonly List<InputManager.RatePickMeasure> Answers = new();
+            internal Action<int> DuringMeasure;
+            internal Action DuringWait;
+
+            internal PickBench()
+            {
+                SettingsManager.Profiles = new List<ProfileData>();
+                Vm = new MainViewModel();
+                Service = new InputService(Vm);
+                Engine = NewEngine();
+                Service.RatePickMeasureOf = engine =>
+                {
+                    int call = Measured.Count;
+                    Measured.Add(engine);
+                    DuringMeasure?.Invoke(call);
+                    return Task.FromResult(call < Answers.Count ? Answers[call] : InputManager.RatePickMeasure.None);
+                };
+                Service.RatePickWait = ms =>
+                {
+                    if (ms == InputService.RatePickTimeoutMs) return new TaskCompletionSource().Task;
+                    DuringWait?.Invoke();
+                    return Task.CompletedTask;
+                };
+            }
+
+            internal InputManager Engine
+            {
+                get => (InputManager)EngineField.GetValue(Service);
+                set => EngineField.SetValue(Service, value);
+            }
+
+            internal InputManager NewEngine()
+            {
+                var engine = new InputManager();
+                _engines.Add(engine);
+                return engine;
+            }
+
+            internal PollingRateChoice Level(int hz)
+                => Vm.Settings.PollingRateChoices.Single(c => !c.IsCustom && !c.IsSeparator && c.Hz == hz);
+
+            public void Dispose()
+            {
+                Engine = null;
+                Service.Dispose();
+                foreach (var engine in _engines) engine.Dispose();
+                SettingsManager.Profiles = _profiles;
+            }
+        }
+
+        /// <summary>A measurement taken on a processor over the busy limit is
+        /// never saved: a first launch's pick stays owed for the next start,
+        /// and Pick Again leaves the pick and the rate as they were. A quiet
+        /// one is saved (the control).</summary>
+        [Fact]
+        public void APickSavesNothingMeasuredOnABusyProcessor()
+        {
+            var busy = new InputManager.RatePickMeasure(72.4, InputService.RatePickBusyLimitPercent + 1);
+            using (var bench = new PickBench())
+            {
+                var s = bench.Vm.Settings;
+                s.PollingRatePickOwed = true;
+                // Busy, then a measurement given up.
+                bench.Answers.Add(busy);
+                bench.Service.StartRatePick();
+                Assert.Equal(2, bench.Measured.Count);
+                Assert.Null(s.PollingRatePick);
+                Assert.True(s.PollingRatePickOwed);
+                Assert.False(s.PollingRatePicking);
+            }
+            using (var bench = new PickBench())
+            {
+                var s = bench.Vm.Settings;
+                var before = new PollingRatePick(500, 31, Environment.ProcessorCount, new DateTime(2026, 11, 27), true);
+                s.PollingRateHz = 500;
+                s.PollingRatePick = before;
+                s.PollingRatePicking = true;
+                bench.Answers.Add(busy);
+                bench.Service.StartRatePick();
+                Assert.Same(before, s.PollingRatePick);
+                Assert.Equal(500, s.PollingRateHz);
+                Assert.False(s.PollingRatePicking);
+            }
+            using (var bench = new PickBench())
+            {
+                var s = bench.Vm.Settings;
+                s.PollingRatePickOwed = true;
+                bench.Answers.Add(busy);
+                bench.Answers.Add(new InputManager.RatePickMeasure(37, 5));
+                bench.Service.StartRatePick();
+                Assert.Equal(37, s.PollingRatePick.PassMicroseconds);
+                Assert.False(s.PollingRatePickOwed);
+            }
+        }
+
+        /// <summary>The engine stopped and started again while a pick waited
+        /// to measure again, or while it measured: nothing the old engine
+        /// measured is saved, and the new engine measures for the new
+        /// start's pick.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AStopAndStartDuringAPick_SavesNothingOfTheOldEngine_AndTheNewOneMeasures(bool inTheWait)
+        {
+            using var bench = new PickBench();
+            var s = bench.Vm.Settings;
+            s.PollingRatePickOwed = true;
+            var second = bench.NewEngine();
+            void Restart()
+            {
+                // Home's button: the engine stops and a new one starts.
+                bench.Service.StopRatePick();
+                bench.Engine = second;
+                bench.Service.StartRatePick();
+            }
+            bench.Answers.Add(new InputManager.RatePickMeasure(72.4, 85));
+            if (inTheWait)
+            {
+                bench.Answers.Add(new InputManager.RatePickMeasure(37, 5));
+                bench.DuringWait = () => { bench.DuringWait = null; Restart(); };
+            }
+            else
+            {
+                // The stop gives up the second measurement: it answers nothing.
+                bench.Answers.Add(InputManager.RatePickMeasure.None);
+                bench.Answers.Add(new InputManager.RatePickMeasure(37, 5));
+                bench.DuringMeasure = call => { if (call == 1) Restart(); };
+            }
+            bench.Service.StartRatePick();
+            Assert.Same(second, bench.Measured[^1]);
+            Assert.Equal(37, s.PollingRatePick?.PassMicroseconds);
+            Assert.False(s.PollingRatePickOwed);
+            Assert.False(s.PollingRatePicking);
+        }
+
+        /// <summary>A rate the user chooses while Pick Again measures stays,
+        /// and Custom Rate chosen on the rate already set stays chosen. Only
+        /// the pick is saved.</summary>
+        [Fact]
+        public void PickAgainKeepsARateChosenWhileItMeasures()
+        {
+            using var bench = new PickBench();
+            var s = bench.Vm.Settings;
+            s.PollingRateHz = 500;
+            // 1 us a pass fits Responsive on any PC.
+            bench.Answers.Add(new InputManager.RatePickMeasure(1, 5));
+            bench.DuringMeasure = _ => s.SelectedPollingRateChoice = bench.Level(250);
+            s.PollingRatePicking = true;
+            bench.Service.StartRatePick();
+            Assert.Equal(1000, s.PollingRatePick.Hz);
+            Assert.Equal(250, s.PollingRateHz);
+
+            s.PollingRateHz = 1000;
+            bench.Answers.Add(new InputManager.RatePickMeasure(1, 5));
+            bench.DuringMeasure = _ => s.SelectedPollingRateChoice = s.PollingRateChoices.Single(c => c.IsCustom);
+            s.PollingRatePicking = true;
+            bench.Service.StartRatePick();
+            Assert.Equal(1000, s.PollingRateHz);
+            Assert.True(s.PollingRateIsCustom);
+
+            // With no choice while it measures, the pick sets its rate.
+            s.SelectedPollingRateChoice = bench.Level(250);
+            bench.Answers.Add(new InputManager.RatePickMeasure(1, 5));
+            bench.DuringMeasure = null;
+            s.PollingRatePicking = true;
+            bench.Service.StartRatePick();
+            Assert.Equal(1000, s.PollingRateHz);
+            Assert.False(s.PollingRateIsCustom);
         }
     }
 }

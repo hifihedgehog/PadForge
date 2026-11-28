@@ -283,7 +283,7 @@ namespace PadForge.Engine.Common
         /// Absolute cursor positioning uses SetCursorPos, outside this
         /// SendInput tagging path. It is no physical
         /// input, so the hooks pass it straight on: never consumed, never
-        /// recorded as a hooked key, never fed to the chords or the hotkeys.
+        /// recorded as a hooked key, never fed to the chords.
         /// The Raw Input reader drops it too, so the merged keyboard and mouse
         /// devices never read PadForge's own output back as input. It fits in
         /// 32 bits, the width of a Raw Input record's ExtraInformation.
@@ -593,11 +593,6 @@ namespace PadForge.Engine.Common
         /// </summary>
         public bool HasAnySuppression =>
             _suppressedVKeys.Count > 0 || _suppressedMouseButtons.Count > 0;
-
-        /// <summary>
-        /// Does nothing. The engine's teardown in InputService still calls it.
-        /// </summary>
-        public void ClearGlobalHotkeys() { }
 
         /// <summary>
         /// Merges suppressed-key state into a destination boolean array.

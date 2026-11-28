@@ -186,7 +186,7 @@ namespace PadForge.Common.Input
         /// not one SDL lists.</summary>
         internal SdlDeviceFacts ReadSdlFacts(Guid instance)
         {
-            var ud = FindOnlineDeviceByInstanceGuid(instance);
+            var ud = FindFirstDeviceByInstanceGuid(instance);
             if (ud?.Device is not SdlDeviceWrapper wrapper) return null;
             uint id = wrapper.SdlInstanceId;
             string guid = GetJoystickGUIDStringForID(id);

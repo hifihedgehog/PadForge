@@ -32,6 +32,35 @@ namespace PadForge.Tests
         internal static void Set() => DirectDeviceAccess.OffLimitsForTest = true;
     }
 
+    /// <summary>A recording made while the driver cards are owed reads no
+    /// driver store, registry or service: its two driver reads answer not
+    /// installed unless a test hands it its own.</summary>
+    internal static class RecorderDriverReadsOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set()
+        {
+            RecorderHost.ReadHIDMaestroNow = () => (false, null);
+            RecorderHost.ReadHidHideNow = () => (false, string.Empty);
+        }
+    }
+
+    /// <summary>No audio service is opened and no thread waits on their
+    /// notices.</summary>
+    internal static class AudioServiceWatchOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => AudioServiceWatch.OffLimitsForTest = true;
+    }
+
+    /// <summary>No registry, folder or WMI process trace is watched for the
+    /// vendor programs.</summary>
+    internal static class VendorStateNoticeOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => VendorStateNotice.OffLimitsForTest = true;
+    }
+
     /// <summary>xinput1_4.dll is not loaded for OpenXInput's identity call,
     /// since its DllMain is not safe once other threads run (#583).</summary>
     internal static class XInputIdentityOffLimits
@@ -176,6 +205,15 @@ namespace PadForge.Tests
     {
         [ModuleInitializer]
         internal static void Set() => TabletNative.OffLimitsForTest = true;
+    }
+
+    /// <summary>The precision touchpad reader registers no Raw Input usage
+    /// and reads no device list, so no touchpad of the PC reaches a test
+    /// that starts one.</summary>
+    internal static class TouchpadReaderOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest = true;
     }
 
     /// <summary>The PC's device tree is not read for a device's link, so a

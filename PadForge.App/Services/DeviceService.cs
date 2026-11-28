@@ -104,6 +104,9 @@ namespace PadForge.Services
                 SettingsManager.StampNintendoWire(slotIndex, _mainVm.Pads[slotIndex].ProfileId);
                 SettingsManager.SlotCreated[slotIndex] = true;
                 SettingsManager.SlotEnabled[slotIndex] = true;
+                // A parked UI timer runs the engine's idle rule at once, also
+                // when the assignment below returns early.
+                UiWake.Request();
                 SettingsManager.SlotOrders.Add(slotIndex, _mainVm.Pads[slotIndex].OutputType);
             }
 
@@ -152,6 +155,8 @@ namespace PadForge.Services
             _settingsService.MarkDirty();
             SettingsService.RefreshMappingSetsFromLegacy();
             _mainVm.StatusText = string.Format(Strings.Instance.Status_DeviceAssigned_Format, row.DeviceName, ResolveDisplaySlotNumber(slotIndex));
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
             DeviceAssignmentChanged?.Invoke(this, EventArgs.Empty);
             DeviceHidingStateChanged?.Invoke(this, EventArgs.Empty);
         }
@@ -213,6 +218,8 @@ namespace PadForge.Services
             _mainVm.StatusText = string.Format(Strings.Instance.Status_DeviceUnassignedSlot_Format,
                 row.DeviceName, ResolveDisplaySlotNumber(slotIndex));
             _settingsService.MarkDirty();
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
             DeviceAssignmentChanged?.Invoke(this, EventArgs.Empty);
             DeviceHidingStateChanged?.Invoke(this, EventArgs.Empty);
         }
@@ -242,6 +249,8 @@ namespace PadForge.Services
             _mainVm.StatusText = Strings.Instance.Status_DeviceRemoved;
 
             // Refresh sidebar/Home device info (slot persists, just empty now).
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
             DeviceAssignmentChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -355,6 +364,8 @@ namespace PadForge.Services
 
             _settingsService.MarkDirty();
 
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
             DeviceAssignmentChanged?.Invoke(this, EventArgs.Empty);
             DeviceHidingStateChanged?.Invoke(this, EventArgs.Empty);
         }
@@ -405,6 +416,8 @@ namespace PadForge.Services
 
                     SettingsManager.SlotCreated[i] = true;
                     SettingsManager.SlotEnabled[i] = true;
+                    // A parked UI timer runs the engine's idle rule at once.
+                    UiWake.Request();
                     SettingsManager.SlotOrders.Add(i, controllerType);
                     _settingsService.MarkDirty();
                     DeviceAssignmentChanged?.Invoke(this, EventArgs.Empty);
@@ -443,6 +456,8 @@ namespace PadForge.Services
 
             SettingsManager.SlotCreated[slotIndex] = false;
             SettingsManager.SlotEnabled[slotIndex] = true; // Reset to default.
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
             SettingsManager.SlotOrders.Remove(slotIndex, deletedType);
             // The slot's mapping data goes with it, so no wire owns the
             // index any more.
@@ -488,13 +503,16 @@ namespace PadForge.Services
         }
 
         /// <summary>
-        /// Sets the enabled state of a virtual controller slot.
+        /// Sets the enabled state of a virtual controller slot. A parked UI
+        /// timer takes it on the pass the wake posts, so the engine leaves or
+        /// enters idle at once.
         /// </summary>
         public void SetSlotEnabled(int slotIndex, bool enabled)
         {
             if (slotIndex < 0 || slotIndex >= InputManager.MaxPads) return;
 
             SettingsManager.SlotEnabled[slotIndex] = enabled;
+            UiWake.Request();
             _settingsService.MarkDirty();
         }
 
@@ -563,8 +581,8 @@ namespace PadForge.Services
         /// <summary>The PlayStation targets whose default mapping depends on
         /// the preset (SettingsManager.CreateDefaultPadSetting): the DualSense
         /// family's Mic Mute, the Edge's paddles and Fn buttons, the touchpad
-        /// on every preset whose report carries one, and the DualShock 3
-        /// Full's button pressure.</summary>
+        /// on every preset whose report carries one, and the button pressure
+        /// of the two DualShock 3 presets.</summary>
         internal static readonly string[] PresetGatedPlayStationTargets =
             new[]
             {
@@ -580,10 +598,13 @@ namespace PadForge.Services
         /// another, the empty fields of every device on a slot that the new
         /// preset's default maps and the outgoing preset's default leaves
         /// empty: the touchpad, Mic Mute and Edge rows a DualShock 3 preset
-        /// withheld at assign, and the DualShock 3 Full's pressure rows. A
+        /// withheld at assign, and the DualShock 3 presets' pressure rows. A
         /// field the outgoing default mapped and the user cleared on that
         /// wire stays cleared, and every other binding stays as the user left
-        /// it. The slot is snapshot under the UserSettings lock and its devices
+        /// it. The pressure rows of a slot the settings load owes them
+        /// (<see cref="UserSetting.DualShock3PressureOwed"/>) were never
+        /// there to clear, so they fill whatever the outgoing default maps,
+        /// and the debt ends once they do. The slot is snapshot under the UserSettings lock and its devices
         /// resolved outside it, the order <see cref="FillEmptyAutoMappingsForSlot"/>
         /// gives for the same reason.
         ///
@@ -617,17 +638,25 @@ namespace PadForge.Services
                 if (fresh == null) continue;
                 var outgoing = SettingsManager.CreateDefaultPadSetting(ud,
                     Engine.VirtualControllerType.PlayStation, fromProfileId);
-                bool changed = false;
+                // A plain DualShock 3 slot whose pressure the settings load
+                // could not fill never had its pressure rows, so the outgoing
+                // default does not speak for them, as before HIDMaestro 2.4.1.
+                bool owedPressure = us.DualShock3PressureOwed;
+                bool changed = false, pressureFilled = false;
                 foreach (var target in PresetGatedPlayStationTargets)
                 {
                     var prop = typeof(PadSetting).GetProperty(target);
                     if (prop == null || !string.IsNullOrEmpty(prop.GetValue(ps) as string)) continue;
                     string value = prop.GetValue(fresh) as string;
                     if (string.IsNullOrEmpty(value)) continue;
-                    if (outgoing != null && !string.IsNullOrEmpty(prop.GetValue(outgoing) as string)) continue;
+                    bool pressure = MappingSetMigrator.IsPressureTarget(target);
+                    if (outgoing != null && !(owedPressure && pressure)
+                        && !string.IsNullOrEmpty(prop.GetValue(outgoing) as string)) continue;
                     prop.SetValue(ps, value);
                     changed = true;
+                    pressureFilled |= pressure;
                 }
+                if (owedPressure && pressureFilled) us.DualShock3PressureOwed = false;
                 if (!changed) continue;
                 ps.UpdateChecksum();
                 us.PadSettingChecksum = ps.PadSettingChecksum;
@@ -760,14 +789,15 @@ namespace PadForge.Services
 
         /// <summary>The user replaced or cleared the slot's whole routing
         /// (Clear All, a paste, Copy From), so no Bliss-Box port owes the slot
-        /// anything after.</summary>
+        /// anything after, and no pad its plain DualShock 3 pressure fill
+        /// (<see cref="UserSetting.DualShock3PressureOwed"/>).</summary>
         /// <returns>True when anything owed was dropped, so the caller
         /// saves.</returns>
         public static bool CancelOwedMappingForSlot(int slot)
             => CancelOwedMappings(us => us.MapTo == slot);
 
         /// <summary>Force Raw Joystick Mode went on for the device. Its
-        /// mapping is manual from then on, so nothing its port owed a slot is
+        /// mapping is manual from then on, so nothing it owed a slot is
         /// filled.</summary>
         public static bool CancelOwedMappingForDevice(Guid instanceGuid)
             => CancelOwedMappings(us => us.InstanceGuid == instanceGuid);
@@ -776,10 +806,12 @@ namespace PadForge.Services
         /// setting.</summary>
         public static bool CancelOwedMapping(UserSetting us)
         {
-            if (us == null || (us.BlissBoxOwed == BlissBoxOwedMapping.None && us.BlissBoxKeptTargets == null))
+            if (us == null || (us.BlissBoxOwed == BlissBoxOwedMapping.None && us.BlissBoxKeptTargets == null
+                    && !us.DualShock3PressureOwed))
                 return false;
             us.BlissBoxOwed = BlissBoxOwedMapping.None;
             us.BlissBoxKeptTargets = null;
+            us.DualShock3PressureOwed = false;
             return true;
         }
 

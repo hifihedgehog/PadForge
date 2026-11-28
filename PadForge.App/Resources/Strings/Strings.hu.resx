@@ -7010,8 +7010,8 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Egyéni lekérdezési gyakoriság hertzben</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ehhez a számítógéphez kiválasztva</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ehhez a számítógéphez kiválasztva az első indításkor.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ehhez a számítógéphez kiválasztva az első indításkor: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Ehhez a számítógéphez automatikusan kiválasztva.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Ehhez a számítógéphez automatikusan kiválasztva: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Ehhez a számítógéphez újra kiválasztva.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Ehhez a számítógéphez újra kiválasztva: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Ehhez a számítógéphez még nincs kiválasztva szint.</value></data>
@@ -7021,11 +7021,12 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>A választás menetének elrejtése</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Újraválasztás</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kiválasztás ehhez a számítógéphez</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>A PadForge lemérte a saját {1} körét ezen a számítógépen: körönként {2} mikroszekundum, az ébresztéssel együtt, {0} logikai processzoron. A leggyorsabb szintet választja eddig a szintig: {3}, amely mellett a PadForge legfeljebb az egész processzor {4} részét használja, a Feladatkezelőben látható érték szerint.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>A PadForge lemérte a saját {1} körét ezen a számítógépen: körönként {2} mikroszekundum, az ébresztéssel együtt, {0} logikai processzoron. A leggyorsabb szintet választja eddig a szintig: {3}, amely mellett a PadForge legfeljebb az egész processzor {4} részét használja, a Feladatkezelőben látható érték szerint.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>A PadForge lemérte a saját {1} körét ezen a számítógépen: körönként {2} mikroszekundum, az ébresztéssel együtt, {0} logikai processzoron. A leggyorsabb szintet választja eddig a szintig: {3}, amelynél ezek a körök legfeljebb az egész processzor {4} részét veszik igénybe.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>A PadForge lemérte a saját {1} körét ezen a számítógépen: körönként {2} mikroszekundum, az ébresztéssel együtt, {0} logikai processzoron. A leggyorsabb szintet választja eddig a szintig: {3}, amelynél ezek a körök legfeljebb az egész processzor {4} részét veszik igénybe.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Gyakoriság</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processzor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ez a számítógép a bemeneti motor indulásakor lesz lemérve.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Még a leglassabb szint is többet vesz igénybe ezen a számítógépen, ezért a leglassabbat választja.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>A színek közvetlenül ide jutnak: {0}. A változó színek, például a színváltás vagy a hangot követő színek nem jutnak el hozzá. Az állandó szín igen.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Minden fájl (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

@@ -785,9 +785,13 @@ namespace PadForge.Tests
             finally { Directory.Delete(dir, true); }
         }
 
-        /// <summary>The tolerance Replay keeps: no line leaves more than a
-        /// millisecond before its time, half leave within 10 ms of it and
-        /// nineteen in twenty within 30 ms.</summary>
+        /// <summary>On the real clock, what load cannot move: every line
+        /// leaves, none more than a millisecond before its time, the lines
+        /// carry the file's times 20 ms apart, and each device rests at the
+        /// end. How late a line leaves is the machine's, and is written out,
+        /// not judged: under load the release build at 4702f18cb missed the
+        /// old bounds (median 37.6 ms, 95th percentile 92 ms) as the later
+        /// builds did.</summary>
         [Fact]
         public void Frames_LeaveAtTheFilesTiming_WithinTheStatedTolerance()
         {
@@ -806,14 +810,54 @@ namespace PadForge.Tests
             var lags = sent.Select(s => s.Left - s.At).OrderBy(l => l).ToList();
             _output.WriteLine($"{sent.Count} lines over {file.LengthMicros / 1000} ms, lag min {lags[0]} us, median {lags[lags.Count / 2]} us, p95 {lags[lags.Count * 95 / 100]} us, max {lags[^1]} us");
             Assert.True(lags[0] >= -1000, "a line left early: " + lags[0] + " us");
-            Assert.True(lags[lags.Count / 2] <= 10_000, "median lag " + lags[lags.Count / 2] + " us");
-            Assert.True(lags[lags.Count * 95 / 100] <= 30_000, "95th percentile lag " + lags[lags.Count * 95 / 100] + " us");
             // The file's times run 20 ms apart, and so did the lines.
             var firstDevice = sent.Where(s => s.Device == 1).Select(s => s.At).Distinct().ToList();
             Assert.InRange(firstDevice[^1] - firstDevice[0], 770_000, 790_000);
             Assert.False(player.Playing);
             // Each device rests at the end, as at a Stop.
             Assert.False(devices[1].PeekState().Buttons[0]);
+        }
+
+        /// <summary>On a clock of the test's own, which no load moves: each
+        /// line leaves at its time to the microsecond, a wait is cut into
+        /// slices of 50 ms at most, and a wait that overruns makes its own
+        /// line late by the overrun and none after it, since every time is
+        /// counted from the start of the pass.</summary>
+        [Fact]
+        public void Frames_LeaveAtTheirTimes_AndAnOverrunMakesOnlyItsLineLate()
+        {
+            using var recording = new TestRecording(1, 40, 0.1, Moving);
+            var file = ReplayFile.Read(recording.Path, out _);
+            var devices = file.Devices.ToDictionary(d => d.Number, d => new ProgramDevice(Guid.NewGuid(), Guid.NewGuid(), "program://t" + d.Number, d.Name, d.Shape));
+            using var player = new ReplayPlayer(file, devices);
+            long now = 0, longest = 0;
+            int sleeps = 0;
+            long overrun = 7 * Stopwatch.Frequency / 1000;
+            var sent = new List<(long At, long Left)>();
+            var ended = new ManualResetEventSlim();
+            player.ClockForTest = () => Interlocked.Read(ref now);
+            player.SleepForTest = ticks =>
+            {
+                longest = Math.Max(longest, ticks);
+                // The tenth wait overruns by 7 ms, as a loaded machine's
+                // might.
+                Interlocked.Add(ref now, ticks + (++sleeps == 10 ? overrun : 0));
+            };
+            player.Sent += (_, at, left) => { lock (sent) sent.Add((at, left)); };
+            player.Ended += ended.Set;
+            player.Play();
+            Assert.True(ended.Wait(10000), "playback did not end");
+
+            Assert.Equal(file.Frames, sent.Count);
+            Assert.True(longest <= Stopwatch.Frequency / 20, "a wait of " + longest + " ticks");
+            int late = 0;
+            foreach (var (at, left) in sent)
+            {
+                long lag = left - at;
+                Assert.True(lag >= -1 && lag <= 7001, "line at " + at + " us left " + lag + " us after it");
+                if (lag > 1) late++;
+            }
+            Assert.Equal(1, late);
         }
 
         [Fact]

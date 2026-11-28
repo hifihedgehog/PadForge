@@ -6223,8 +6223,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ອັດຕາການອ່ານຂໍ້ມູນແບບກຳນົດເອງເປັນເຮີດ</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ຕອນເປີດໃຊ້ຄັ້ງທຳອິດ.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ຕອນເປີດໃຊ້ຄັ້ງທຳອິດ: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ໂດຍອັດຕະໂນມັດ.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ໂດຍອັດຕະໂນມັດ: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ອີກຄັ້ງ.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້ອີກຄັ້ງ: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ຍັງບໍ່ໄດ້ເລືອກລະດັບໃຫ້ PC ນີ້.</value></data>
@@ -6234,9 +6234,10 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ເຊື່ອງວິທີທີ່ເລືອກ</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ເລືອກອີກຄັ້ງ</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ເລືອກໃຫ້ PC ນີ້</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ຈັບເວລາການເຮັດວຽກຂອງຕົນເອງ {1} ຮອບໃນ PC ນີ້: ຮອບລະ {2} ໄມໂຄຣວິນາທີ ລວມທັງການປຸກ, ເທິງໂປຣເຊັສເຊີແບບລອຈິກ {0} ຕົວ. ມັນເລືອກລະດັບທີ່ໄວທີ່ສຸດຈົນເຖິງລະດັບ {3} ທີ່ເຮັດໃຫ້ PadForge ໃຊ້ບໍ່ເກີນ {4} ຂອງໂປຣເຊັສເຊີທັງໝົດ, ຕາມຕົວເລກທີ່ Task Manager ສະແດງ.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ຈັບເວລາການເຮັດວຽກຂອງຕົນເອງ {1} ຮອບໃນ PC ນີ້: ຮອບລະ {2} ໄມໂຄຣວິນາທີ ລວມທັງການປຸກ, ເທິງໂປຣເຊັສເຊີແບບລອຈິກ {0} ຕົວ. ມັນເລືອກລະດັບທີ່ໄວທີ່ສຸດຈົນເຖິງລະດັບ {3} ທີ່ເຮັດໃຫ້ PadForge ໃຊ້ບໍ່ເກີນ {4} ຂອງໂປຣເຊັສເຊີທັງໝົດ, ຕາມຕົວເລກທີ່ Task Manager ສະແດງ.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ຈັບເວລາການເຮັດວຽກຂອງຕົນເອງ {1} ຮອບໃນ PC ນີ້: ຮອບລະ {2} ໄມໂຄຣວິນາທີ ລວມທັງການປຸກ, ເທິງໂປຣເຊັສເຊີແບບລອຈິກ {0} ຕົວ. ມັນເລືອກລະດັບທີ່ໄວທີ່ສຸດຈົນເຖິງລະດັບ {3} ທີ່ຮອບເຫຼົ່ານີ້ໃຊ້ບໍ່ເກີນ {4} ຂອງໂປຣເຊັສເຊີທັງໝົດ.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ຈັບເວລາການເຮັດວຽກຂອງຕົນເອງ {1} ຮອບໃນ PC ນີ້: ຮອບລະ {2} ໄມໂຄຣວິນາທີ ລວມທັງການປຸກ, ເທິງໂປຣເຊັສເຊີແບບລອຈິກ {0} ຕົວ. ມັນເລືອກລະດັບທີ່ໄວທີ່ສຸດຈົນເຖິງລະດັບ {3} ທີ່ຮອບເຫຼົ່ານີ້ໃຊ້ບໍ່ເກີນ {4} ຂອງໂປຣເຊັສເຊີທັງໝົດ.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>ອັດຕາ</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ໂປຣເຊັສເຊີ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ນີ້ຈະຖືກຈັບເວລາເມື່ອເອັນຈິນເລີ່ມເຮັດວຽກ.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ແມ່ນແຕ່ລະດັບທີ່ຊ້າທີ່ສຸດກໍຍັງໃຊ້ຫຼາຍກວ່ານັ້ນໃນ PC ນີ້, ສະນັ້ນມັນຈຶ່ງເລືອກລະດັບທີ່ຊ້າທີ່ສຸດ.</value></data>
 </root>

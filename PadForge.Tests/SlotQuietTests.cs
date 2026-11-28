@@ -789,6 +789,13 @@ namespace PadForge.Tests
             new object[] { "toggle on an online device", (Action<MappingSet, Rig>)((s, r) => s.Rows[0].Sources.Add(new MappingSource { Descriptor = "Button 1", Kind = "Toggle", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() })) },
             new object[] { "not an Xbox slot", (Action<MappingSet, Rig>)((_, r) => r.Im.SlotControllerTypes[0] = VirtualControllerType.PlayStation) },
             new object[] { "steering lock", (Action<MappingSet, Rig>)((_, r) => r.Pads[0].Setting.GetPadSetting().SteeringLockRumbleEnabled = "1") },
+            new object[] { "steering lock trigger", (Action<MappingSet, Rig>)((_, r) => r.Pads[0].Setting.GetPadSetting().SteeringLockTriggerVibEnabled = "1") },
+            new object[] { "steering lock lightbar", (Action<MappingSet, Rig>)((_, r) => r.Pads[0].Setting.GetPadSetting().SteeringLockLightbarEnabled = "1") },
+            new object[] { "steering lock resistance", (Action<MappingSet, Rig>)((_, r) => r.Pads[0].Setting.GetPadSetting().SteeringLockATResistanceEnabled = "1") },
+            new object[] { "raw surface", (Action<MappingSet, Rig>)((_, r) => r.Im.SlotRawHidSurface[0] = true) },
+            new object[] { "motion rows", (Action<MappingSet, Rig>)((_, r) => ((bool[])typeof(InputManager)
+                .GetField("_motionRowsActive", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(r.Im))[0] = true) },
+            new object[] { "a combine the stateless list does not name", (Action<MappingSet, Rig>)((s, _) => s.Rows[0].CombineMode = "Priority") },
             new object[] { "motion stream on a gamepad target", (Action<MappingSet, Rig>)((s, r) => s.Rows[0].Sources.Add(new MappingSource { Descriptor = "Motion Gyro", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() })) },
             new object[] { "gyro axis on a dropped row", (Action<MappingSet, Rig>)((s, r) => s.Rows.Add(new MappingRow { Target = "MotionGyro", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Gyro X", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() } } })) },
             new object[] { "toggle on a dropped row", (Action<MappingSet, Rig>)((s, r) => s.Rows.Add(new MappingRow { Target = "TouchpadClick", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Touchpad 0 Click", Kind = "Toggle", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() } } })) },

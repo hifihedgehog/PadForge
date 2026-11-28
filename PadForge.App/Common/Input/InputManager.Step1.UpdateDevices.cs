@@ -145,7 +145,7 @@ namespace PadForge.Common.Input
         /// did. Such a look reads only Raw Input's handles
         /// (<see cref="RawInputListener.ReadHandles"/>), and reads the lists
         /// in full when they differ from the last full read's, or a listed
-        /// device's path was not read. A Raw Input entry that settles after
+        /// device's path or name did not read. A Raw Input entry that settles after
         /// every device change's settle window is found when it was before.</summary>
         private readonly DeviceScanGate _rawInputTimed = new(15000);
         private Func<bool> _rawInputTimedAsk;
@@ -186,11 +186,11 @@ namespace PadForge.Common.Input
 
         /// <summary>Whether a timed look reads the lists in full: the handles
         /// could not be read, no full read recorded any, they moved since,
-        /// or a listed device's path was not read.</summary>
+        /// or a listed device's path or name did not read.</summary>
         internal static bool RawInputListMoved(bool read, bool known,
-            List<(long Handle, uint Type, bool Claimed)> now, List<(long Handle, uint Type, bool Claimed)> last, bool pathUnread)
+            List<(long Handle, uint Type, bool Claimed)> now, List<(long Handle, uint Type, bool Claimed)> last, bool entryUnread)
         {
-            if (!read || !known || pathUnread || now.Count != last.Count) return true;
+            if (!read || !known || entryUnread || now.Count != last.Count) return true;
             for (int i = 0; i < now.Count; i++)
                 if (now[i] != last[i]) return true;
             return false;
@@ -204,7 +204,7 @@ namespace PadForge.Common.Input
         {
             var now = new List<(long Handle, uint Type, bool Claimed)>();
             bool read = (RawInputHandlesSeam ?? RawInputListener.ReadHandles)(now);
-            if (timed && !RawInputListMoved(read, _rawInputHandlesKnown, now, _rawInputHandles, RawInputPathUnread()))
+            if (timed && !RawInputListMoved(read, _rawInputHandlesKnown, now, _rawInputHandles, RawInputEntryUnread()))
             {
                 lock (_rawInputCacheLock) _rawInputEnumPending = true;
                 return;
@@ -215,8 +215,10 @@ namespace PadForge.Common.Input
             _rawInputHandlesKnown = read && whole;
         }
 
-        /// <summary>Whether a listed device came with no path read.</summary>
-        private bool RawInputPathUnread()
+        /// <summary>Whether a listed device came with no path read, or with
+        /// the generic name the name read falls back to, which the full read
+        /// that the 15 s timer made before read again.</summary>
+        private bool RawInputEntryUnread()
         {
             lock (_rawInputCacheLock)
             {
@@ -224,7 +226,7 @@ namespace PadForge.Common.Input
                 {
                     if (list == null) return true;
                     for (int i = 1; i < list.Length; i++)
-                        if (string.IsNullOrEmpty(list[i].DevicePath)) return true;
+                        if (string.IsNullOrEmpty(list[i].DevicePath) || list[i].NameIsFallback) return true;
                 }
             }
             return false;
@@ -580,7 +582,7 @@ namespace PadForge.Common.Input
                     // the handle is still tracked but the UserDevice is gone.
                     // Reset tracking so it gets recreated.
                     if (_openedPtpHandles.Contains(handle) &&
-                        FindOnlineDeviceByInstanceGuid(guid) == null)
+                        FindFirstDeviceByInstanceGuid(guid) == null)
                     {
                         _openedPtpHandles.Remove(handle);
                     }
@@ -615,7 +617,7 @@ namespace PadForge.Common.Input
                     {
                         if (_ptpHandleToGuid.TryGetValue(h, out var guid))
                         {
-                            var ud = currentPtpGuids.Contains(guid) ? null : FindOnlineDeviceByInstanceGuid(guid);
+                            var ud = currentPtpGuids.Contains(guid) ? null : FindFirstDeviceByInstanceGuid(guid);
                             if (ud != null)
                             {
                                 ud.IsOnline = false;
@@ -638,7 +640,7 @@ namespace PadForge.Common.Input
 
                 // "All Touchpads (Merged)" aggregate device. Always present when PTP is available.
                 // Reset flag if the user removed the merged device from the Devices page.
-                if (_ptpMergedCreated && FindOnlineDeviceByInstanceGuid(PtpMergedGuid) == null)
+                if (_ptpMergedCreated && FindFirstDeviceByInstanceGuid(PtpMergedGuid) == null)
                     _ptpMergedCreated = false;
 
                 if (!_ptpMergedCreated)
@@ -697,7 +699,7 @@ namespace PadForge.Common.Input
             }
             else if (_ptpMergedCreated)
             {
-                var mergedUd = FindOnlineDeviceByInstanceGuid(PtpMergedGuid);
+                var mergedUd = FindFirstDeviceByInstanceGuid(PtpMergedGuid);
                 if (mergedUd != null)
                 {
                     mergedUd.IsOnline = false;
@@ -901,22 +903,47 @@ namespace PadForge.Common.Input
         /// <summary>The scan a worker runs. Tests replace it.</summary>
         internal Action FlydigiWatchScan = () => FlydigiServiceWatch.Refresh();
 
+        /// <summary>Whether the Devices list holds a Flydigi device, online or
+        /// not. Tests replace it.</summary>
+        internal Func<bool> FlydigiListed = AnyFlydigiListed;
+
+        private bool _flydigiListedBefore;
+        private long _flydigiUnlistedAt = long.MinValue;
+
+        private static bool AnyFlydigiListed()
+        {
+            var devices = SettingsManager.UserDevices;
+            if (devices == null) return false;
+            lock (devices.SyncRoot)
+                foreach (var ud in devices.Items)
+                    if (ud != null && FlydigiServiceWatch.IsFlydigiDevice(ud.VendorId, ud.ProdId)) return true;
+            return false;
+        }
+
         /// <summary>Starts the Flydigi service scan on a worker when none is
-        /// running and the interval has passed, as the handheld sweep starts
-        /// its worker half, and reports a change of
+        /// running, a Flydigi device is listed and the interval has passed, as
+        /// the handheld sweep starts its worker half, and reports a change of
         /// <see cref="FlydigiServiceWatch.Running"/> the rows have not had yet.
         /// A scan an arrival started counts too, since it sets the same value.
-        /// Polling thread only.
+        /// Only a Flydigi row and the Flydigi screen dialog read the answer,
+        /// so with no Flydigi device listed no scan runs. A Flydigi device
+        /// listed again is scanned for at once when no scan has run since the
+        /// list last held none. Polling thread only.
         ///
-        /// <para>The scan walks every process on the PC. On a PC with about
-        /// 480 processes and 10,000 threads that took 230 to 290 ms (the
-        /// kernel's own process query costs that much, so no lighter call
-        /// helps), and run here it stopped the 1000 Hz loop for that long
-        /// every 10 s: the polling rate read 700 to 750 Hz and a virtual
-        /// controller hung for the length of each scan.</para></summary>
+        /// <para>The scan reads the running processes through
+        /// <see cref="RunningProcessList"/>: the id list, then one limited
+        /// query per process, 7 ms on a PC with about 400 processes. An
+        /// earlier scan took the kernel's whole process query, 230 to 290 ms
+        /// on a PC with about 480 processes, and run here it stopped the
+        /// 1000 Hz loop for that long every 10 s, so the scan stays on a
+        /// worker.</para></summary>
         internal bool FlydigiWatchTick(long now, out string running)
         {
-            if (!_flydigiWatchRunning && now - _flydigiWatchTick >= FlydigiWatchIntervalMs)
+            bool listed = FlydigiListed();
+            bool relisted = listed && !_flydigiListedBefore && _flydigiWatchTick < _flydigiUnlistedAt;
+            if (!listed) _flydigiUnlistedAt = now;
+            _flydigiListedBefore = listed;
+            if (listed && !_flydigiWatchRunning && (relisted || now - _flydigiWatchTick >= FlydigiWatchIntervalMs))
             {
                 _flydigiWatchTick = now;
                 _flydigiWatchRunning = true;
@@ -1089,7 +1116,7 @@ namespace PadForge.Common.Input
         // ─────────────────────────────────────────────
 
         /// <summary>Capped memo for config Guid strings parsed on the
-        /// 1 kHz path (motion-source resolution). Same policy as the
+        /// per-pass path (motion-source resolution). Same policy as the
         /// tuning parse memos.</summary>
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Guid>
             s_guidParseCache = new(System.StringComparer.Ordinal);
@@ -1105,10 +1132,12 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>
-        /// Finds a UserDevice by its instance GUID.
+        /// Finds the first UserDevice with this instance GUID, online or
+        /// not, or null when no record has it. Callers that need an online
+        /// row test IsOnline themselves.
         /// Uses a manual loop to avoid LINQ closure allocations in the hot path.
         /// </summary>
-        private UserDevice FindOnlineDeviceByInstanceGuid(Guid instanceGuid)
+        private UserDevice FindFirstDeviceByInstanceGuid(Guid instanceGuid)
         {
             var devices = SettingsManager.UserDevices?.Items;
             if (devices == null) return null;
@@ -1401,7 +1430,7 @@ namespace PadForge.Common.Input
 
                 // 1c. The entry this device was saved under before it reported
                 //    a serial (#562). A Wii Remote on a Mayflash DolphinBar had
-                //    none until fork f1caa192db gave it one from its
+                //    none until fork 491d46db5d gave it one from its
                 //    calibration, so its entry is keyed by the bar slot's path.
                 //    The first time a remote arrives with a serial it takes the
                 //    offline entry of the slot it sits in, with that slot's
@@ -1418,6 +1447,11 @@ namespace PadForge.Common.Input
                         MigrateUserSettingGuid(pathGuid, instanceGuid);
                         lock (PendingDeviceGuidMigrationsLock)
                             PendingDeviceGuidMigrations.Add((pathGuid, instanceGuid));
+                        // The row and its settings are renamed in place,
+                        // which neither a quiet slot's key nor the read
+                        // pause's key sees.
+                        NoteConfigurationEdited();
+                        NoteNamesMoved();
                         return d;
                     }
                 }
@@ -1481,6 +1515,11 @@ namespace PadForge.Common.Input
                         // rows produced no output and its lighting reset).
                         lock (PendingDeviceGuidMigrationsLock)
                             PendingDeviceGuidMigrations.Add((oldGuid, instanceGuid));
+                        // The device row and its settings changed in place,
+                        // which neither a quiet slot's key nor the read
+                        // pause's key sees.
+                        NoteConfigurationEdited();
+                        NoteNamesMoved();
 
                         return fallback;
                     }
@@ -1642,6 +1681,10 @@ namespace PadForge.Common.Input
             }
 
             NeutralizeMappedOutputsFor(ud);
+            // After NeutralizeMappedOutputsFor took the row offline, so a UI
+            // pass between the two cannot seed the low-pass again from the
+            // last sample.
+            SensorDeviceGone?.Invoke(ud.InstanceGuid);
 
             // Any confirmed disconnect can reshuffle the synthetic "XInput#N"
             // paths the impulse writer caches its handles under, and a stale
@@ -1974,28 +2017,54 @@ namespace PadForge.Common.Input
         /// <summary>The endpoint query asked the MIDI service for every
         /// endpoint on every device pass (2 s). An endpoint comes and goes as
         /// a device node, a change the main window counts, so the query runs
-        /// on every pass for the gate's settle window after one, after 15 s
-        /// all the same, and on the next pass after
-        /// a new backend, a query that failed or a list dropped by a
-        /// shutdown or resume. While any endpoint is listed it runs on every
-        /// pass, since a renamed endpoint or one the service adds with no
-        /// device node raises no device change and PadForge watches no MIDI
-        /// endpoint events. The service check runs on
-        /// every pass while the probe has recorded a MIDI service instance to
-        /// watch (<see cref="MidiWorkerDue"/>).</summary>
+        /// on every pass for the gate's settle window after one, and on the
+        /// next pass after a new backend, a query that failed, a list dropped
+        /// by a shutdown or resume, or an event of the endpoint watch
+        /// (<see cref="IMidiBackend.WatchEndpoints"/>). A Windows MIDI
+        /// Services backend watches the endpoints from its first query, and
+        /// the watch reports a renamed endpoint and one the service adds with
+        /// no device node. With no watch reporting, which is the legacy API
+        /// and a watch that could not start or has ended, the query runs
+        /// after 15 s all the same and on every pass while any endpoint is
+        /// listed. The service check runs on every pass while the probe has
+        /// recorded a MIDI service instance to watch
+        /// (<see cref="MidiWorkerDue"/>).</summary>
         private readonly DeviceScanGate _midiScan = new(15000);
-        /// <summary>The gate's ask, made once, so a device pass allocates
-        /// nothing for it.</summary>
-        private Func<bool> _midiGateAsk;
+        /// <summary>The gate while the endpoint watch reports: a device
+        /// change and its settle window, and no rescan.</summary>
+        private readonly DeviceScanGate _midiScanWatched = new(DeviceScanGate.NoRescan);
+        /// <summary>The gates' asks, made once, so a device pass allocates
+        /// nothing for them.</summary>
+        private Func<bool> _midiGateAsk, _midiWatchedGateAsk;
         private volatile bool _midiEnumAgain = true;
+        /// <summary>The endpoint watch's events: the next pass queries.</summary>
+        private Action _midiEndpointsChanged;
 
         /// <summary>Whether this pass's worker runs the endpoint query: when
         /// it is asked for again, when no list was read, while the last list
-        /// holds an endpoint, or when the gate says. The gate is asked only
-        /// when nothing else asks for the query, since a yes counts as the
-        /// walk.</summary>
-        internal static bool MidiQueryDue(bool again, List<(string Id, string Name)> listed, Func<bool> changed)
-            => again || listed == null || listed.Count > 0 || changed();
+        /// holds an endpoint and no endpoint watch reports
+        /// (<paramref name="watched"/>), or when the gate says. The gate is
+        /// asked only when nothing else asks for the query, since a yes
+        /// counts as the walk.</summary>
+        internal static bool MidiQueryDue(bool again, List<(string Id, string Name)> listed, Func<bool> changed, bool watched = false)
+            => again || listed == null || (!watched && listed.Count > 0) || changed();
+
+        /// <summary>Whether a query's list holds the normal message endpoints
+        /// the endpoint watch lists, by id. True with no watch reporting
+        /// (<paramref name="watched"/> answers null). A read of the watch's
+        /// list that throws, which a change made while it is read does,
+        /// disagrees.</summary>
+        internal static bool MidiQueryAgrees(List<(string Id, string Name)> found, Func<List<string>> watched)
+        {
+            List<string> ids;
+            try { ids = watched(); }
+            catch { return false; }
+            if (ids == null) return true;
+            if (found == null) return false;
+            var listed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var endpoint in found) listed.Add(endpoint.Id);
+            return listed.SetEquals(ids);
+        }
 
         /// <summary>Whether this pass starts the MIDI worker: for the endpoint
         /// query, or for the service check while a MIDI backend runs through a
@@ -2197,7 +2266,9 @@ namespace PadForge.Common.Input
         /// It keeps the 3 s interval while a known tracker is absent (its
         /// reconnect is caught by asking for its HID service), a failed node
         /// waits for its rebind, an open waits for its retry, the last
-        /// enumeration failed, or a tracker waits to be registered.</summary>
+        /// enumeration failed, or a tracker waits to be registered, and from
+        /// the poll thread's retiring an opened tracker to the sweep that
+        /// opens it again.</summary>
         private readonly DeviceScanGate _headsetScan = new(OnlyOnDeviceChanges);
         /// <summary>The gate's ask, made once, so a device pass allocates
         /// nothing for it.</summary>
@@ -2205,12 +2276,6 @@ namespace PadForge.Common.Input
         private volatile bool _headsetKeepSweeping = true;
         private volatile int _headsetRepairMatches;
         private volatile bool _headsetEnumFailed;
-
-        /// <summary>Whether to start a headset sweep now. The gate is asked
-        /// only when nothing keeps the interval, since a yes counts as the
-        /// walk.</summary>
-        internal static bool HeadsetSweepDue(bool running, long now, long nextAt, bool keepSweeping, Func<bool> changed)
-            => HeadsetSweepKind(running, now, nextAt, keepSweeping, changed, () => false) == HeadsetLook.Sweep;
 
         /// <summary>The 15 s timer the sweep ran on before, asked on the same
         /// passes the gate is, so its looks fall where the old timed sweeps
@@ -2225,15 +2290,15 @@ namespace PadForge.Common.Input
 
         /// <summary>Set when the poll thread retired an opened tracker (a dead
         /// reader, a row the user removed), which the next sweep opens
-        /// again.</summary>
+        /// again. It keeps the 3 s interval until that sweep starts.</summary>
         private volatile bool _headsetRetired;
 
         /// <summary>What a pass starts.</summary>
         internal enum HeadsetLook
         {
             None,
-            /// <summary>Read the HID interface list and the failed Bluetooth
-            /// child check, and sweep when either found work.</summary>
+            /// <summary>Read the HID interface list and the failed tracker
+            /// check, and sweep when either found work.</summary>
             Look,
             Sweep,
         }
@@ -2252,13 +2317,13 @@ namespace PadForge.Common.Input
 
         /// <summary>Whether a timed look finds work a sweep would do, with
         /// nothing in flight: a tracker retired while its node may remain, the
-        /// HID interfaces moved or could not be read, or a present Bluetooth
-        /// node has a child that failed its start (or Windows did not say).
-        /// Otherwise a sweep would enumerate the same interfaces into the same
-        /// cached verdicts and walk for no failed node.</summary>
-        internal static bool HeadsetLookFindsWork(bool retired, string[] lastPaths, string[] paths, int failedBluetoothChild)
+        /// HID interfaces moved or could not be read, or the failed tracker
+        /// check found a head-tracker node that failed its start (or Windows
+        /// did not say). Otherwise a sweep would enumerate the same interfaces
+        /// into the same cached verdicts and find no failed tracker.</summary>
+        internal static bool HeadsetLookFindsWork(bool retired, string[] lastPaths, string[] paths, int failedTrackers)
         {
-            if (retired || paths == null || lastPaths == null || failedBluetoothChild != 0) return true;
+            if (retired || paths == null || lastPaths == null || failedTrackers != 0) return true;
             if (paths.Length != lastPaths.Length) return true;
             for (int i = 0; i < paths.Length; i++)
                 if (!string.Equals(paths[i], lastPaths[i], StringComparison.OrdinalIgnoreCase)) return true;
@@ -2269,41 +2334,66 @@ namespace PadForge.Common.Input
         internal static Func<string[]> HeadsetHidPathsSeam;
 
         /// <summary>Whether the sweep just ended left work for the next
-        /// interval.</summary>
+        /// interval. A known or persisted tracker counts only while no opened
+        /// tracker carries its address: an open one is present, and its
+        /// leaving is a device change or a retirement.</summary>
         private bool HeadsetSweepMustRepeat()
         {
             if (_headsetEnumFailed || _headsetRepairMatches > 0) return true;
-            if (SonyHeadsetMotionRuntime.GetPersistedAddresses().Length > 0) return true;
+            ulong[] persisted = SonyHeadsetMotionRuntime.GetPersistedAddresses();
             lock (_headsetLock)
-                return _headsetKnownAddresses.Count > 0
-                    || _headsetOpenFailedAt.Count > 0
-                    || _headsetPendingRegister.Count > 0;
+            {
+                if (_headsetOpenFailedAt.Count > 0 || _headsetPendingRegister.Count > 0) return true;
+                foreach (ulong address in persisted)
+                    if (!HeadsetAddressOpen(address)) return true;
+                foreach (ulong address in _headsetKnownAddresses)
+                    if (!HeadsetAddressOpen(address)) return true;
+                return false;
+            }
+        }
+
+        /// <summary>Whether an opened tracker carries the address. Under
+        /// <see cref="_headsetLock"/>.</summary>
+        private bool HeadsetAddressOpen(ulong address)
+        {
+            foreach (var dev in _openedHeadsets.Values)
+                if (dev.BluetoothAddress == address) return true;
+            return false;
         }
         private const int _headsetOpenRetryMs = 60000;
         // Unattended rebind of a failed-start head-tracker node (worker
         // thread). Every sweep looks, so a node that fails right after a
         // Bluetooth connect is fixed within one sweep interval. The look
-        // first asks whether any present Bluetooth node has a child that
-        // failed its start (HeadsetTrackerRepair.FailedBluetoothChild), and
-        // walks every node of every class only when one has or the answer
-        // did not come: a failed tracker node is such a child, so without
-        // one the walk would find none. The backoff is per node instance,
-        // so only a node that refuses to start under the inbox driver is
-        // left alone between retries. A blanket 30 s cooldown here was the
+        // reads the failed children of present Bluetooth nodes and their
+        // hardware ids (HeadsetTrackerRepair.FailedTrackerChildren), which
+        // are the nodes the walk of every node of every class tests, and
+        // walks only when that read got no answer. The backoff is per
+        // node instance, so only a node that refuses to start under the
+        // inbox driver is left alone between retries. A blanket 30 s cooldown here was the
         // owner-reported 10-20 s connect-to-row latency.
         private string _headsetLastRebindInstance;
         private long _headsetLastRebindTicks;
         private const int _headsetRebindRetryMs = 60000;
 
-        /// <summary>Test seam: the failed Bluetooth child check in place of
+        /// <summary>Test seam: the failed tracker check in place of
         /// Windows.</summary>
-        internal static Func<int> HeadsetFailedChildSeam;
+        internal static Func<PadForge.Services.HeadsetTrackerRepair.FailedTrackers> HeadsetFailedTrackersSeam;
+
+        /// <summary>The walk of every node for failed head-tracker nodes.</summary>
+        internal delegate int FailedStartWalk(out string instanceId, out string hardwareId);
+
+        /// <summary>Test seam: the walk in place of Windows.</summary>
+        internal static FailedStartWalk HeadsetWalkSeam;
+
+        /// <summary>Test seam: the tracker enumeration in place of
+        /// Windows.</summary>
+        internal static Func<List<SonyHeadsetMotionRuntime.Candidate>> HeadsetEnumerateSeam;
 
         /// <summary>Whether a sweep walks every node for a head-tracker node
-        /// that failed its start: a present Bluetooth node has a failed child
-        /// (1), or Windows did not say (-1). With none (0) the walk would find
-        /// none, and the count is 0.</summary>
-        internal static bool HeadsetRepairWalkDue(int failedBluetoothChild) => failedBluetoothChild != 0;
+        /// that failed its start: only when the failed tracker check got no
+        /// answer (-1). Otherwise its count, instance and hardware id are the
+        /// ones the walk finds.</summary>
+        internal static bool HeadsetRepairWalkDue(int failedTrackers) => failedTrackers < 0;
 
         /// <summary>Whether a walk that found <paramref name="matches"/>
         /// failed nodes rebinds the one it found: a node other than the last
@@ -2359,7 +2449,7 @@ namespace PadForge.Common.Input
             {
                 foreach (var kvp in _openedMidiInputs)
                 {
-                    var ud = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid);
                     if (ud != null)
                     {
                         // PadForge's own close: no connection note (#600 item 42).
@@ -2423,7 +2513,7 @@ namespace PadForge.Common.Input
             {
                 foreach (var kvp in _openedMidiInputs)
                 {
-                    var ud = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid);
                     if (ud != null)
                     {
                         // The endpoint is still there and the sweep opens it
@@ -2464,7 +2554,7 @@ namespace PadForge.Common.Input
                 foreach (var id in matches)
                 {
                     var dev = _openedMidiInputs[id];
-                    var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
                     if (ud != null)
                     {
                         // PadForge's own endpoint, closed by PadForge: no
@@ -2564,7 +2654,10 @@ namespace PadForge.Common.Input
             long midiEnumNow = Environment.TickCount64;
             if (!_midiEnumRunning)
             {
-                bool query = MidiQueryDue(_midiEnumAgain, _cachedMidiEndpoints, _midiGateAsk ??= () => _midiScan.Due(Environment.TickCount64));
+                bool watched = MidiVirtualController.Backend?.EndpointsWatched == true;
+                bool query = watched
+                    ? MidiQueryDue(_midiEnumAgain, _cachedMidiEndpoints, _midiWatchedGateAsk ??= () => _midiScanWatched.Due(Environment.TickCount64), watched: true)
+                    : MidiQueryDue(_midiEnumAgain, _cachedMidiEndpoints, _midiGateAsk ??= () => _midiScan.Due(Environment.TickCount64));
                 if (query) _midiEnumAgain = false;
                 if (MidiWorkerDue(query, MidiVirtualController.ServiceInstanceRecorded))
                 {
@@ -2584,10 +2677,22 @@ namespace PadForge.Common.Input
                             // rebuilds them.
                             MidiVirtualController.CheckServiceInstance();
                             if (!query) return;
+                            // The watch starts before the query, so a change
+                            // made while the query runs asks for the next one.
+                            // A backend that cannot watch, or a watch that does
+                            // not start, leaves the 15 s rescan in place.
+                            var watching = MidiVirtualController.IsAvailable() ? MidiVirtualController.Backend : null;
+                            watching?.WatchEndpoints(_midiEndpointsChanged ??= () => _midiEnumAgain = true);
                             var found = MidiInputRuntime.EnumerateEndpoints(
                                 () => Volatile.Write(ref _midiEnumQueryStartedMs, Math.Max(1, Environment.TickCount64)));
                             if (MidiVirtualController.Generation == enumGeneration)
                                 _cachedMidiEndpoints = found;
+                            // A query that fails answers an empty or short list
+                            // and throws nothing (FindAll and the backends catch).
+                            // With no 15 s rescan behind it, a list the watch
+                            // does not agree with asks for the next query.
+                            if (watching != null && !MidiQueryAgrees(found, watching.WatchedNormalEndpointIds))
+                                _midiEnumAgain = true;
                         }
                         catch (Exception ex)
                         {
@@ -2681,7 +2786,7 @@ namespace PadForge.Common.Input
                         // the connection is still tracked but the UserDevice is
                         // gone. Reset tracking so it gets recreated. (Same
                         // pattern as the PTP phase above.)
-                        if (FindOnlineDeviceByInstanceGuid(existing.InstanceGuid) != null)
+                        if (FindFirstDeviceByInstanceGuid(existing.InstanceGuid) != null)
                         {
                             if (assignedOnly)
                                 SyncAssignedMidiInput(existing, id, midiNow);
@@ -2735,7 +2840,7 @@ namespace PadForge.Common.Input
                     foreach (var id in gone)
                     {
                         var dev = _openedMidiInputs[id];
-                        var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+                        var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
                         if (ud != null)
                         {
                             ud.IsOnline = false;
@@ -2755,10 +2860,6 @@ namespace PadForge.Common.Input
             return changed;
         }
 
-        /// <summary>
-        /// Tears down every open NFC reader device and the shared monitor
-        /// service. Called on app shutdown alongside ShutdownMidiInputs.
-        /// </summary>
         // ── Standalone microphones (issue #317) ──
         private readonly object _micDevicesLock = new object();
         private readonly Dictionary<string, MicrophoneInputDevice> _openedMicDevices =
@@ -2783,11 +2884,34 @@ namespace PadForge.Common.Input
         private volatile MicEndpointWatch _micWatch;
 
         /// <summary>A watched list is walked after a device change too, at
-        /// the 4 s interval through the gate's settle window, and once a
-        /// minute all the same: a registration that stops reporting (an
-        /// audio service restart) would otherwise freeze the rows. Asked on
+        /// the 4 s interval through the gate's settle window, and every
+        /// <see cref="MicBackstopMs"/> all the same, for a registration that
+        /// stops reporting with no audio service restart to say so. A restart
+        /// of AudioEndpointBuilder or Audiosrv registers again and walks at
+        /// the next device pass (<see cref="AudioServiceWatch"/>). Asked on
         /// the polling thread only.</summary>
-        private readonly DeviceScanGate _micScan = new(60000);
+        private readonly DeviceScanGate _micScan = new(MicBackstopMs);
+
+        /// <summary>The longest time between two walks of a watched list.</summary>
+        internal const int MicBackstopMs = 600_000;
+
+        /// <summary>Hears the audio services start again, started with the
+        /// first registration. Sweep worker only, and the shutdown.</summary>
+        private AudioServiceWatch _audioServices;
+
+        /// <summary>An audio service entered the running state again: the
+        /// registration may report nothing more, so it is dropped, and the
+        /// next device pass registers again and walks. Called on the audio
+        /// services' own thread inside its notice, which makes no service
+        /// call here: the registration is let go through Core Audio
+        /// (UnregisterEndpointNotificationCallback), on that thread.</summary>
+        internal void OnAudioServiceRestarted()
+        {
+            var watch = _micWatch;
+            _micWatch = null;
+            System.Threading.Interlocked.Exchange(ref _micNextSweepTicks, 0);
+            watch?.Dispose();
+        }
         /// <summary>The gate's ask, made once, so a device pass allocates
         /// nothing for it.</summary>
         private Func<bool> _micGateAsk;
@@ -2869,14 +2993,15 @@ namespace PadForge.Common.Input
 
             long now = Environment.TickCount64;
             // The COM endpoint enumeration is NOT allowed on this thread: it
-            // costs 5-20 ms and this is the 1000 Hz poll loop, so running it
+            // costs 5-20 ms and this is the poll loop, so running it
             // inline read as periodic ~920 Hz dips (owner report,
             // 2026-08-16). A worker enumerates and publishes a snapshot. This
             // phase only consumes it, the same split the headset sweep uses
             // for its Bluetooth I/O. The walk took about 100 ms of the audio
             // service's time, so it runs after Windows reports an endpoint
             // change (MicEndpointWatch), after a device change (_micScan),
-            // once a minute all the same, and every 4 s only while no report
+            // after an audio service restart (AudioServiceWatch), every
+            // 10 minutes all the same, and every 4 s only while no report
             // could be registered.
             var micWatch = _micWatch;
             bool reported = micWatch != null && micWatch.Stale;
@@ -2902,11 +3027,16 @@ namespace PadForge.Common.Input
                         {
                             watch = MicEndpointWatch.TryRegister();
                             _micWatch = watch;
+                            if (watch != null)
+                                _audioServices ??= AudioServiceWatch.TryStart(OnAudioServiceRestarted);
                             if (_micInputsSuppressed)
                             {
                                 _micWatch = null;
                                 watch?.Dispose();
                                 watch = null;
+                                var services = _audioServices;
+                                _audioServices = null;
+                                services?.Dispose();
                             }
                         }
                         watch?.Take();
@@ -2935,7 +3065,7 @@ namespace PadForge.Common.Input
             // Consume each snapshot once, and the last one again every 4 s.
             // The reconcile below takes the mic lock and resolves every
             // endpoint's row, which has no business running per poll on the
-            // 1000 Hz thread. The 4 s pass brings back a row the user removed
+            // poll thread. The 4 s pass brings back a row the user removed
             // from the Devices page and retries an endpoint that would not
             // open, with no walk of the endpoints.
             int ver = System.Threading.Volatile.Read(ref _micSnapshotVersion);
@@ -2961,7 +3091,7 @@ namespace PadForge.Common.Input
                 {
                     if (_openedMicDevices.TryGetValue(kv.Key, out var existing))
                     {
-                        if (FindOnlineDeviceByInstanceGuid(existing.InstanceGuid) != null)
+                        if (FindFirstDeviceByInstanceGuid(existing.InstanceGuid) != null)
                             continue;
                         // Recreate if the user removed it from the Devices page.
                         existing.Dispose();
@@ -2992,7 +3122,7 @@ namespace PadForge.Common.Input
                     foreach (var id in gone)
                     {
                         var dev = _openedMicDevices[id];
-                        var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+                        var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
                         if (ud != null)
                         {
                             ud.IsOnline = false;
@@ -3015,12 +3145,15 @@ namespace PadForge.Common.Input
             var micWatch = _micWatch;
             _micWatch = null;
             micWatch?.Dispose();
+            var audioServices = _audioServices;
+            _audioServices = null;
+            audioServices?.Dispose();
             PadForge.Services.VoiceMacroService.SuppressStart = true;
             lock (_micDevicesLock)
             {
                 foreach (var kv in _openedMicDevices)
                 {
-                    var ud = FindOnlineDeviceByInstanceGuid(kv.Value.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(kv.Value.InstanceGuid);
                     if (ud != null)
                     {
                         ud.IsOnline = false;
@@ -3034,6 +3167,10 @@ namespace PadForge.Common.Input
             try { PadForge.Services.VoiceMacroService.Shutdown(); } catch { }
         }
 
+        /// <summary>
+        /// Tears down every open NFC reader device and the shared monitor
+        /// service. Called on app shutdown alongside ShutdownMidiInputs.
+        /// </summary>
         public void ShutdownNfcReaders()
         {
             _nfcInputsSuppressed = true;
@@ -3041,7 +3178,7 @@ namespace PadForge.Common.Input
             {
                 foreach (var kvp in _openedNfcReaders)
                 {
-                    var ud = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid);
                     if (ud != null)
                     {
                         ud.IsOnline = false;
@@ -3103,7 +3240,7 @@ namespace PadForge.Common.Input
                     if (_openedNfcReaders.TryGetValue(reader, out var existing))
                     {
                         // Recreate if the user removed it from the Devices page.
-                        if (FindOnlineDeviceByInstanceGuid(existing.InstanceGuid) != null)
+                        if (FindFirstDeviceByInstanceGuid(existing.InstanceGuid) != null)
                             continue;
                         existing.Dispose();
                         _openedNfcReaders.Remove(reader);
@@ -3139,7 +3276,7 @@ namespace PadForge.Common.Input
                     foreach (var reader in gone)
                     {
                         var dev = _openedNfcReaders[reader];
-                        var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+                        var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
                         if (ud != null)
                         {
                             ud.IsOnline = false;
@@ -3173,7 +3310,7 @@ namespace PadForge.Common.Input
                 return false;
 
             long now = Environment.TickCount64;
-            var kind = HeadsetSweepKind(_headsetSweepRunning, now, _headsetNextSweepTicks, _headsetKeepSweeping,
+            var kind = HeadsetSweepKind(_headsetSweepRunning, now, _headsetNextSweepTicks, _headsetKeepSweeping || _headsetRetired,
                 _headsetGateAsk ??= () => _headsetScan.Due(Environment.TickCount64),
                 _headsetTimedAsk ??= () => _headsetTimed.Due(Environment.TickCount64));
             if (kind != HeadsetLook.None)
@@ -3189,14 +3326,20 @@ namespace PadForge.Common.Input
                     {
                         // Work a sweep would take on since the last one (a persisted
                         // tracker address, say) sweeps as the old timed sweep did.
-                        if (look && !HeadsetSweepMustRepeat() && !HeadsetLookFindsWork(_headsetRetired, _headsetHidPaths,
-                                (HeadsetHidPathsSeam ?? PadForge.Services.HeadsetTrackerRepair.HidInterfacePaths)(),
-                                (HeadsetFailedChildSeam ?? PadForge.Services.HeadsetTrackerRepair.FailedBluetoothChild)()))
+                        // A look that finds work hands its tracker check to the sweep.
+                        PadForge.Services.HeadsetTrackerRepair.FailedTrackers? looked = null;
+                        if (look && !HeadsetSweepMustRepeat())
                         {
-                            repeat = false;
-                            return;
+                            string[] paths = (HeadsetHidPathsSeam ?? PadForge.Services.HeadsetTrackerRepair.HidInterfacePaths)();
+                            var found = (HeadsetFailedTrackersSeam ?? PadForge.Services.HeadsetTrackerRepair.FailedTrackerChildren)();
+                            if (!HeadsetLookFindsWork(_headsetRetired, _headsetHidPaths, paths, found.Matches))
+                            {
+                                repeat = false;
+                                return;
+                            }
+                            looked = found;
                         }
-                        HeadsetMotionSweep();
+                        HeadsetMotionSweep(looked);
                         repeat = HeadsetSweepMustRepeat();
                     }
                     catch { }
@@ -3245,7 +3388,7 @@ namespace PadForge.Common.Input
                 {
                     bool vanished = present != null && !present.Contains(kvp.Key);
                     bool dead = !kvp.Value.IsAttached;
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid) == null;
                     if (vanished || dead || removedByUser)
                         (gone ??= new List<string>()).Add(kvp.Key);
                 }
@@ -3255,7 +3398,7 @@ namespace PadForge.Common.Input
                     foreach (var path in gone)
                     {
                         var dev = _openedHeadsets[path];
-                        var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+                        var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
                         if (ud != null)
                         {
                             ud.IsOnline = false;
@@ -3286,8 +3429,10 @@ namespace PadForge.Common.Input
 
         /// <summary>Worker half of Phase 1g: enumerate qualified trackers,
         /// open and configure the new ones, queue them for poll-thread
-        /// registration. All blocking I/O lives here.</summary>
-        private void HeadsetMotionSweep()
+        /// registration. All blocking I/O lives here.
+        /// <paramref name="looked"/> is the failed tracker check of the timed
+        /// look that started it, read a moment before, or null.</summary>
+        private void HeadsetMotionSweep(PadForge.Services.HeadsetTrackerRepair.FailedTrackers? looked)
         {
             // What the next timed look compares with, read before the
             // enumeration, so an interface that arrives during it reads as
@@ -3299,17 +3444,24 @@ namespace PadForge.Common.Input
             // class driver (hardware-confirmed 2026-08-07 on a WH-1000XM5),
             // and a failed node never qualifies, so no row exists exactly
             // when the repair is needed. Detection runs every sweep, through
-            // the failed Bluetooth child check first (HeadsetRepairWalkDue).
+            // the failed tracker check, and walks every node only when that
+            // check got no answer (HeadsetRepairWalkDue).
             // The rebind acts only on exactly one matching node (the
             // reference's own gate) with a per-node retry backoff.
             long repairTick = Environment.TickCount64;
-            int failedChild = (HeadsetFailedChildSeam ?? PadForge.Services.HeadsetTrackerRepair.FailedBluetoothChild)();
-            if (!HeadsetRepairWalkDue(failedChild)) _headsetRepairMatches = 0;
-            else
+            var failed = looked ?? (HeadsetFailedTrackersSeam ?? PadForge.Services.HeadsetTrackerRepair.FailedTrackerChildren)();
             try
             {
-                int matches = PadForge.Services.HeadsetTrackerRepair.FindFailedStartNode(
-                    out string failedInstance, out string failedHardwareId);
+                if (HeadsetRepairWalkDue(failed.Matches))
+                {
+                    string walkedInstance, walkedHardwareId;
+                    int walked = HeadsetWalkSeam != null
+                        ? HeadsetWalkSeam(out walkedInstance, out walkedHardwareId)
+                        : PadForge.Services.HeadsetTrackerRepair.FindFailedStartNode(out walkedInstance, out walkedHardwareId);
+                    failed = new PadForge.Services.HeadsetTrackerRepair.FailedTrackers(walked, walkedInstance, walkedHardwareId);
+                }
+                int matches = failed.Matches;
+                string failedInstance = failed.Instance;
                 _headsetRepairMatches = matches;
                 if (HeadsetRebindDue(matches, failedInstance, _headsetLastRebindInstance, repairTick, _headsetLastRebindTicks))
                 {
@@ -3317,7 +3469,7 @@ namespace PadForge.Common.Input
                     _headsetLastRebindTicks = repairTick;
                     PadForge.Engine.SdlDiagLog.WriteLine(
                         $"Headset auto-repair: binding {failedInstance} to inbox input.inf");
-                    if (PadForge.Services.HeadsetTrackerRepair.RebindNode(failedHardwareId,
+                    if (PadForge.Services.HeadsetTrackerRepair.RebindNode(failed.HardwareId,
                             line => PadForge.Engine.SdlDiagLog.WriteLine("Headset auto-repair: " + line)))
                         SonyHeadsetMotionRuntime.InvalidateCache();
                 }
@@ -3329,7 +3481,7 @@ namespace PadForge.Common.Input
             }
             catch { }
 
-            var candidates = SonyHeadsetMotionRuntime.Enumerate();
+            var candidates = (HeadsetEnumerateSeam ?? SonyHeadsetMotionRuntime.Enumerate)();
             _headsetEnumFailed = candidates == null;
             if (candidates == null)
                 return; // enumeration failed, so keep the previous snapshot
@@ -3523,7 +3675,7 @@ namespace PadForge.Common.Input
 
                 // Button row: recreate if the user removed it from the
                 // Devices page (the NFC recreate pattern).
-                if (_handheldDevice != null && FindOnlineDeviceByInstanceGuid(_handheldDevice.InstanceGuid) == null)
+                if (_handheldDevice != null && FindFirstDeviceByInstanceGuid(_handheldDevice.InstanceGuid) == null)
                 {
                     _handheldDevice.Dispose();
                     _handheldDevice = null;
@@ -3571,10 +3723,10 @@ namespace PadForge.Common.Input
                 if (_systemMotionDevice != null)
                 {
                     bool dead = !_systemMotionDevice.IsAttached;
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(_systemMotionDevice.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(_systemMotionDevice.InstanceGuid) == null;
                     if (dead || removedByUser)
                     {
-                        var ud = FindOnlineDeviceByInstanceGuid(_systemMotionDevice.InstanceGuid);
+                        var ud = FindFirstDeviceByInstanceGuid(_systemMotionDevice.InstanceGuid);
                         if (ud != null)
                         {
                             ud.IsOnline = false;
@@ -3661,7 +3813,7 @@ namespace PadForge.Common.Input
             bool changed = false;
             if (_handheldDevice != null)
             {
-                var ud = FindOnlineDeviceByInstanceGuid(_handheldDevice.InstanceGuid);
+                var ud = FindFirstDeviceByInstanceGuid(_handheldDevice.InstanceGuid);
                 if (ud != null)
                 {
                     ud.IsOnline = false;
@@ -3680,7 +3832,7 @@ namespace PadForge.Common.Input
             }
             if (_systemMotionDevice != null)
             {
-                var ud = FindOnlineDeviceByInstanceGuid(_systemMotionDevice.InstanceGuid);
+                var ud = FindFirstDeviceByInstanceGuid(_systemMotionDevice.InstanceGuid);
                 if (ud != null)
                 {
                     ud.IsOnline = false;
@@ -3722,12 +3874,12 @@ namespace PadForge.Common.Input
                     // meant deleting a controller on the Devices page left it
                     // gone for the session, since the recreate is keyed on the
                     // row that was still present.
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(dev.InstanceGuid) == null;
                     if (!removedByUser)
                         foreach (var hand in new[] { dev.LeftHand, dev.RightHand })
                         {
                             if (hand == null) continue;
-                            if (FindOnlineDeviceByInstanceGuid(hand.InstanceGuid) != null) continue;
+                            if (FindFirstDeviceByInstanceGuid(hand.InstanceGuid) != null) continue;
                             removedByUser = true;
                             break;
                         }
@@ -3778,7 +3930,7 @@ namespace PadForge.Common.Input
         {
             var dev = _headTrackerDevice;
             if (dev == null) return;
-            var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
             if (ud != null)
             {
                 ud.IsOnline = false;
@@ -3788,7 +3940,7 @@ namespace PadForge.Common.Input
             foreach (var hand in new[] { dev.LeftHand, dev.RightHand })
             {
                 if (hand == null) continue;
-                var hud = FindOnlineDeviceByInstanceGuid(hand.InstanceGuid);
+                var hud = FindFirstDeviceByInstanceGuid(hand.InstanceGuid);
                 if (hud == null) continue;
                 hud.IsOnline = false;
                 hud.Device = null;
@@ -3834,7 +3986,7 @@ namespace PadForge.Common.Input
                 var dev = _logitechGKeysDevice;
                 if (dev != null)
                 {
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(dev.InstanceGuid) == null;
                     bool reconfigured = _logitechGKeysVersion != LogitechGKeysRuntime.Version;
                     // The status line tells a user to start Logitech Gaming
                     // Software, so starting it has to be enough. Without this
@@ -3884,7 +4036,7 @@ namespace PadForge.Common.Input
         {
             var dev = _logitechGKeysDevice;
             if (dev == null) return;
-            var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
             if (ud != null)
             {
                 ud.IsOnline = false;
@@ -4030,7 +4182,7 @@ namespace PadForge.Common.Input
                 {
                     bool vanished = present != null && !present.Contains(kvp.Key);
                     bool dead = !kvp.Value.IsAttached;
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid) == null;
                     if (!enabled || vanished || dead || removedByUser)
                         (gone ??= new List<string>()).Add(kvp.Key);
                     // A reader that stopped on a collection that is still
@@ -4052,7 +4204,7 @@ namespace PadForge.Common.Input
                     foreach (var path in gone)
                     {
                         var dev = _openedAnalogKeyboards[path];
-                        var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+                        var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
                         if (ud != null)
                         {
                             // The feature switched off is PadForge's own
@@ -4346,7 +4498,7 @@ namespace PadForge.Common.Input
             {
                 foreach (var kvp in _openedAnalogKeyboards)
                 {
-                    var ud = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid);
                     if (ud != null)
                     {
                         ud.IsOnline = false;
@@ -4426,7 +4578,7 @@ namespace PadForge.Common.Input
             {
                 foreach (var kvp in _openedHeadsets)
                 {
-                    var ud = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid);
                     if (ud != null)
                     {
                         ud.IsOnline = false;
@@ -4565,6 +4717,10 @@ namespace PadForge.Common.Input
         //  External device registration (web controllers)
         // ─────────────────────────────────────────────
 
+        /// <summary>Test seam: runs in a registration off the poll thread
+        /// between taking the device's row and loading it.</summary>
+        internal static Action RegistrationFoundForTest;
+
         /// <summary>
         /// Registers the touchpad overlay as a virtual device in the device list.
         /// </summary>
@@ -4588,9 +4744,16 @@ namespace PadForge.Common.Input
         {
             if (device == null) return;
 
-            UserDevice ud = FindOrCreateUserDevice(device.InstanceGuid, device.ProductGuid);
-            ud.LoadFromWebDevice(device);
-            ud.IsOnline = true;
+            // The row is taken and loaded under the list's lock, so a settings
+            // reload on the window thread sees it either before the find or
+            // loaded and online, and never drops it in between.
+            lock (SettingsManager.UserDevices?.SyncRoot ?? new object())
+            {
+                UserDevice ud = FindOrCreateUserDevice(device.InstanceGuid, device.ProductGuid);
+                RegistrationFoundForTest?.Invoke();
+                ud.LoadFromWebDevice(device);
+                ud.IsOnline = true;
+            }
 
             // A web pad's motion caps flip on the first motion message, AFTER
             // this connect-time snapshot, so re-sync the UserDevice and refresh
@@ -4635,9 +4798,15 @@ namespace PadForge.Common.Input
         {
             if (device == null) return;
 
-            UserDevice ud = FindOrCreateUserDevice(device.InstanceGuid, device.ProductGuid);
-            ud.LoadFromExternalDevice(device);
-            ud.IsOnline = true;
+            // Taken and loaded under the list's lock, as RegisterExternalDevice
+            // does.
+            lock (SettingsManager.UserDevices?.SyncRoot ?? new object())
+            {
+                UserDevice ud = FindOrCreateUserDevice(device.InstanceGuid, device.ProductGuid);
+                RegistrationFoundForTest?.Invoke();
+                ud.LoadFromExternalDevice(device);
+                ud.IsOnline = true;
+            }
 
             DevicesUpdated?.Invoke(this, EventArgs.Empty);
         }
@@ -4830,7 +4999,18 @@ namespace PadForge.Common.Input
     public static partial class SettingsManager
     {
         public static DeviceCollection UserDevices { get; set; }
-        public static SettingsCollection UserSettings { get; set; }
+        /// <summary>The setting records. A new collection is a new set of
+        /// assignments (<see cref="UserSetting.AssignmentNotice"/>).</summary>
+        public static SettingsCollection UserSettings
+        {
+            get => s_userSettings;
+            set
+            {
+                s_userSettings = value;
+                UserSetting.RaiseAssignmentNotice();
+            }
+        }
+        private static SettingsCollection s_userSettings;
     }
 
     /// <summary>
@@ -4845,9 +5025,12 @@ namespace PadForge.Common.Input
     /// <summary>The device records, counting each change to which records
     /// it holds (<see cref="Version"/>). A reader that keeps a record it
     /// found asks the list again only once the count moved, with no lock
-    /// taken to learn that. The changes are made through this type, so
-    /// each one counts: a change made through a List or IList reference
-    /// to it is not counted.</summary>
+    /// taken to learn that. The count moves as a change starts and again
+    /// when it ends, so it is odd while a change is under way, and a count
+    /// read equal to an even one a reader kept means no change started
+    /// since. The changes are made through this type, so each one counts:
+    /// a change made through a List or IList reference to it is not
+    /// counted.</summary>
     public sealed class DeviceList : List<UserDevice>
     {
         private int _version;
@@ -4860,15 +5043,57 @@ namespace PadForge.Common.Input
         public new UserDevice this[int index]
         {
             get => base[index];
+            set { Changed(); try { base[index] = value; } finally { Changed(); } }
+        }
+
+        public new void Add(UserDevice item) { Changed(); try { base.Add(item); } finally { Changed(); } }
+        public new void AddRange(IEnumerable<UserDevice> items) { Changed(); try { base.AddRange(items); } finally { Changed(); } }
+        public new void Insert(int index, UserDevice item) { Changed(); try { base.Insert(index, item); } finally { Changed(); } }
+        public new void InsertRange(int index, IEnumerable<UserDevice> items) { Changed(); try { base.InsertRange(index, items); } finally { Changed(); } }
+
+        public new bool Remove(UserDevice item)
+        {
+            int at = IndexOf(item);
+            if (at < 0) return false;
+            RemoveAt(at);
+            return true;
+        }
+
+        public new void RemoveAt(int index) { Changed(); try { base.RemoveAt(index); } finally { Changed(); } }
+        public new void RemoveRange(int index, int count) { Changed(); try { base.RemoveRange(index, count); } finally { Changed(); } }
+
+        public new int RemoveAll(Predicate<UserDevice> match)
+        {
+            if (FindIndex(match) < 0) return 0;
+            Changed();
+            try { return base.RemoveAll(match); }
+            finally { Changed(); }
+        }
+
+        public new void Clear() { Changed(); try { base.Clear(); } finally { Changed(); } }
+    }
+
+    /// <summary>The setting records, raising
+    /// <see cref="UserSetting.AssignmentNotice"/> on each change to which
+    /// records it holds, as <see cref="DeviceList"/> counts its own. The
+    /// changes are made through this type, so each one is heard: a change
+    /// made through a List or IList reference to it is not.</summary>
+    public sealed class SettingList : List<UserSetting>
+    {
+        private static void Changed() => UserSetting.RaiseAssignmentNotice();
+
+        public new UserSetting this[int index]
+        {
+            get => base[index];
             set { base[index] = value; Changed(); }
         }
 
-        public new void Add(UserDevice item) { base.Add(item); Changed(); }
-        public new void AddRange(IEnumerable<UserDevice> items) { base.AddRange(items); Changed(); }
-        public new void Insert(int index, UserDevice item) { base.Insert(index, item); Changed(); }
-        public new void InsertRange(int index, IEnumerable<UserDevice> items) { base.InsertRange(index, items); Changed(); }
+        public new void Add(UserSetting item) { base.Add(item); Changed(); }
+        public new void AddRange(IEnumerable<UserSetting> items) { base.AddRange(items); Changed(); }
+        public new void Insert(int index, UserSetting item) { base.Insert(index, item); Changed(); }
+        public new void InsertRange(int index, IEnumerable<UserSetting> items) { base.InsertRange(index, items); Changed(); }
 
-        public new bool Remove(UserDevice item)
+        public new bool Remove(UserSetting item)
         {
             bool removed = base.Remove(item);
             if (removed) Changed();
@@ -4878,7 +5103,7 @@ namespace PadForge.Common.Input
         public new void RemoveAt(int index) { base.RemoveAt(index); Changed(); }
         public new void RemoveRange(int index, int count) { base.RemoveRange(index, count); Changed(); }
 
-        public new int RemoveAll(Predicate<UserDevice> match)
+        public new int RemoveAll(Predicate<UserSetting> match)
         {
             int removed = base.RemoveAll(match);
             if (removed > 0) Changed();
@@ -4893,7 +5118,7 @@ namespace PadForge.Common.Input
     /// </summary>
     public class SettingsCollection
     {
-        public List<UserSetting> Items { get; } = new List<UserSetting>();
+        public SettingList Items { get; } = new SettingList();
         public object SyncRoot { get; } = new object();
 
         /// <summary>Live record count under the lock. Used by hot-path callers
@@ -4922,7 +5147,7 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>
-        /// Non-allocating overload: fills a pre-allocated buffer with all UserSettings
+        /// Fills a pre-allocated buffer with all UserSettings
         /// for a given device (by InstanceGuid) that have a valid MapTo (>= 0).
         /// Returns the count of matches. Skips orphaned entries (MapTo == -1).
         /// </summary>

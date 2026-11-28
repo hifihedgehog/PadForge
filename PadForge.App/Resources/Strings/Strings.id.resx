@@ -7010,8 +7010,8 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Laju polling kustom dalam hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Dipilih untuk PC ini</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Dipilih untuk PC ini saat peluncuran pertama.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Dipilih untuk PC ini saat peluncuran pertama: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Dipilih untuk PC ini secara otomatis.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Dipilih untuk PC ini secara otomatis: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Dipilih lagi untuk PC ini.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Dipilih lagi untuk PC ini: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Belum ada level yang dipilih untuk PC ini.</value></data>
@@ -7021,11 +7021,12 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Sembunyikan cara pemilihannya</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Pilih lagi</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Pilih untuk PC ini</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mengukur waktu {1} putarannya sendiri di PC ini: {2} mikrodetik per putaran, termasuk waktu bangun, pada {0} prosesor logis. PadForge memilih level tercepat hingga level {3} yang menjaga PadForge tetap di bawah atau sama dengan {4} dari seluruh prosesor, angka yang ditampilkan Pengelola Tugas.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mengukur waktu {1} putarannya sendiri di PC ini: {2} mikrodetik per putaran, termasuk waktu bangun, pada {0} prosesor logis. PadForge memilih level tercepat hingga level {3} yang menjaga PadForge tetap di bawah atau sama dengan {4} dari seluruh prosesor, angka yang ditampilkan Pengelola Tugas.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mengukur waktu {1} putarannya sendiri di PC ini: {2} mikrodetik per putaran, termasuk waktu bangun, pada {0} prosesor logis. PadForge memilih level tercepat hingga level {3} yang membuat putaran ini memakai paling banyak {4} dari seluruh prosesor.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mengukur waktu {1} putarannya sendiri di PC ini: {2} mikrodetik per putaran, termasuk waktu bangun, pada {0} prosesor logis. PadForge memilih level tercepat hingga level {3} yang membuat putaran ini memakai paling banyak {4} dari seluruh prosesor.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Laju</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ini diukur waktunya saat mesin dimulai.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Bahkan level paling lambat memakai lebih banyak di PC ini, jadi PadForge memilih yang paling lambat.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Warna dikirim langsung ke {0}. Warna yang berubah, seperti siklus warna atau warna yang mengikuti suara, tidak sampai ke sana. Warna yang tetap sama sampai.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Semua file (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

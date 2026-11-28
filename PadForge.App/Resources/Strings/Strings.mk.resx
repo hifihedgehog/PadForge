@@ -7010,8 +7010,8 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Прилагодена фреквенција на читање во херци</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Избрано за овој компјутер</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Избрано за овој компјутер при првото стартување.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Избрано за овој компјутер при првото стартување: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Автоматски избрано за овој компјутер.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Автоматски избрано за овој компјутер: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Повторно избрано за овој компјутер.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Повторно избрано за овој компјутер: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>За овој компјутер не е избрано ниво.</value></data>
@@ -7021,11 +7021,12 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Скриј како е избрано</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Избери повторно</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Избери за овој компјутер</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge мери {1} свои циклуси на овој компјутер: по {2} микросекунди секој, со будењето, на {0} логички процесори. Го избира најбрзото ниво до {3} што го држи PadForge на или под {4} од целиот процесор, бројката што ја покажува Управувачот со задачи.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge мери {1} свои циклуси на овој компјутер: по {2} микросекунди секој, со будењето, на {0} логички процесор. Го избира најбрзото ниво до {3} што го држи PadForge на или под {4} од целиот процесор, бројката што ја покажува Управувачот со задачи.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge мери {1} свои циклуси на овој компјутер: по {2} микросекунди секој, со будењето, на {0} логички процесори. Го избира најбрзото ниво до {3} при кое овие циклуси земаат најмногу {4} од целиот процесор.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge мери {1} свои циклуси на овој компјутер: по {2} микросекунди секој, со будењето, на {0} логички процесор. Го избира најбрзото ниво до {3} при кое овие циклуси земаат најмногу {4} од целиот процесор.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Фреквенција</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процесор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Овој компјутер се мери кога моторот ќе стартува.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Дури и најбавното ниво зема повеќе на овој компјутер, па го избира најбавното.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Боите одат директно до {0}. Променливите бои, како циклус на бои или бои што го следат звукот, не стигнуваат до него. Боја што останува иста стигнува.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Сите датотеки (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профил на PadForge (*{0})|*{0}</value></data>

@@ -190,7 +190,7 @@ namespace PadForge.Tests
             Assert.Equal(5, Regex.Matches(Text("PadForge.App", "Common", "Input", "InputManager.Step3.MappingSetEval.cs"), @"rt\.Version\+\+;\n\s+" + Regex.Escape(wake)).Count);
             Assert.Contains("                };\n                " + wake, Text("PadForge.App", "Common", "Input", "InputManager.MenuRuntime.cs"));
             Assert.Contains("if (e.IsOpen) " + wake, Text("PadForge.App", "Common", "Input", "InputManager.OnScreenKeyboard.cs"));
-            Assert.Contains("if (changed) OnlineChanged?.Invoke();", Text("PadForge.Engine", "Data", "UserDevice.cs"));
+            Assert.Contains("if (changed) RaiseOnlineNotice();", Text("PadForge.Engine", "Data", "UserDevice.cs"));
             Assert.Contains("_requests.Enqueue(request);\n            UiWake.Request();", Text("PadForge.App", "Services", "KeyboardScreenService.cs"));
             Assert.Contains("UiWake.Request();", Text("PadForge.App", "Services", "DreamcastScreenService.cs"));
         }
@@ -222,18 +222,6 @@ namespace PadForge.Tests
                 Set(service, field, off);
                 Assert.False(service.UiDutyLive(), field);
             }
-
-            // A gyro pad online keeps the full rate only with a reader of the
-            // low-pass in the configuration.
-            long wakes = (long)typeof(InputService).GetField("_uiWakes", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(service);
-            Set(service, "_gravityScanWakes", wakes);
-            Set(service, "_gravityDevicesOnline", true);
-            Set(service, "_gravityReadConfigured", false);
-            Assert.False(service.UiDutyLive());
-            Set(service, "_gravityReadConfigured", true);
-            Assert.True(service.UiDutyLive());
-            Set(service, "_gravityDevicesOnline", false);
-            Assert.False(service.UiDutyLive());
         }
 
         [Fact]

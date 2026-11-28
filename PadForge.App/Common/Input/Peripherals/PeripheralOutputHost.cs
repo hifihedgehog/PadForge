@@ -22,6 +22,8 @@ namespace PadForge.Common.Input.Peripherals
     /// </summary>
     internal sealed class PeripheralOutputHost : IDisposable
     {
+        /// <summary>The wait between link passes while anything is lit or
+        /// owed (<see cref="NextWaitMs"/>).</summary>
         internal const int LinkMs = 500;
         internal const int PresenceMs = 5000;
 
@@ -81,6 +83,65 @@ namespace PadForge.Common.Input.Peripherals
         private readonly int _linkMs;
         private readonly Dictionary<string, Guid> _containers = new(StringComparer.OrdinalIgnoreCase);
         private readonly AutoResetEvent _wake = new(false);
+
+        /// <summary>Whether the main window is shown, where the Lighting and
+        /// Force Feedback groups draw what a pass publishes.</summary>
+        private readonly Func<bool> _windowShown;
+
+        /// <summary>A test's notice signals, and whether they stand for a
+        /// complete watch, or null.</summary>
+        private readonly WaitHandle[] _installSignals;
+        private readonly Func<bool> _installWatchComplete;
+
+        /// <summary>Whether this host watches what the presence read looks
+        /// at itself (<see cref="VendorStateNotice"/>): one with no scripted
+        /// presence read.</summary>
+        private readonly bool _watchInstalls;
+        private VendorStateNotice _vendorNotice;
+        private WaitHandle[] _waitOn;
+
+        /// <summary>The window's show or hide, a wake.</summary>
+        private EventHandler _onWindowChanged;
+
+        /// <summary>When a failed container lookup is asked again, and how
+        /// many times it has failed, by path. Link thread only.</summary>
+        private readonly Dictionary<string, (long At, int Fails)> _containerRetry = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>1 when a device came or went since the last pass, so a
+        /// failed lookup is asked again at once.</summary>
+        private int _containerRetryReset;
+
+        /// <summary>The last pass found an assigned row it reaches, or an
+        /// assigned vendor row, which a presence read or a walk can give a
+        /// path. Link thread only.</summary>
+        private bool _owed;
+
+        /// <summary>The last pass held a row whose last unit left a moment
+        /// ago. Link thread only.</summary>
+        private bool _held;
+
+        /// <summary>The identities of the vendor rows, whose assignment a
+        /// presence read can bring to life before the row exists.</summary>
+        private static readonly HashSet<Guid> s_vendorRows = VendorRowIdentities();
+
+        private static HashSet<Guid> VendorRowIdentities()
+        {
+            var set = new HashSet<Guid>();
+            foreach (PeripheralRowKind kind in Enum.GetValues(typeof(PeripheralRowKind)))
+                set.Add(PeripheralOutputRow.IdentityFor(kind));
+            return set;
+        }
+
+        /// <summary>The longest wait between two lookups of a container that
+        /// fails, the slow rescan's interval.</summary>
+        internal const int ContainerRetryMaxMs = RescanMs;
+
+        /// <summary>The wait before a path's next lookup after
+        /// <paramref name="fails"/> failed ones: one link pass after the
+        /// first, as every pass asked before, doubling to
+        /// <see cref="ContainerRetryMaxMs"/>.</summary>
+        internal static long ContainerRetryMs(int fails)
+            => Math.Min(ContainerRetryMaxMs, (long)LinkMs << Math.Clamp(fails - 1, 0, 16));
 
         /// <summary>When each lit unit no row reaches was first seen
         /// that way (<see cref="PeripheralLinker.HeldOrphans"/>). Link
@@ -154,8 +215,13 @@ namespace PadForge.Common.Input.Peripherals
             IReadOnlyList<IDirectUnitBackend> direct = null,
             Func<IReadOnlyList<HidCollectionInfo>> enumerate = null,
             Func<PeripheralPresence, PeripheralPresence> readRunning = null,
-            Func<long> ticks = null)
+            Func<long> ticks = null, Func<bool> windowShown = null, WaitHandle[] installSignals = null,
+            Func<bool> installWatchComplete = null)
         {
+            _installSignals = installSignals;
+            _installWatchComplete = installWatchComplete;
+            _watchInstalls = installSignals == null && readPresence == null;
+            _windowShown = windowShown ?? (() => !PadForge.Common.AmbientMotionProbe.Instance.IsWindowHidden);
             _hidpp = hidpp;
             _gameSense = gameSense;
             _sensaFactory = sensa;
@@ -220,6 +286,35 @@ namespace PadForge.Common.Input.Peripherals
             // Identify on the Razer Sensa row starts its worker at once, not
             // at the next pass.
             PeripheralOutputs.IdentifyChanged += Nudge;
+            // The pass sleeps while nothing is lit or owed (NextWaitMs), so
+            // each change that can make something lit or owed wakes it.
+            PeripheralOutputs.ClaimsChanged += Nudge;
+            PeripheralOutputs.ChromaMacroChanged += Nudge;
+            PadForge.Engine.Data.UserSetting.AssignmentNotice += Nudge;
+            _onWindowChanged = (_, _) => Nudge();
+            PadForge.Common.AmbientMotionProbe.Instance.WindowHiddenChanged += _onWindowChanged;
+            _containerRetry.Clear();
+            _owed = _held = false;
+            // The vendor rows open and retire with the software the presence
+            // read finds installed, the links follow the programs it finds
+            // running, and every reader of the Devices list (the window, the
+            // assistant, programs, plugins, Remote Link, a recording) sees
+            // them through the rows and the records. The pass hears each
+            // change to what the read looks at and reads the presence at
+            // once (VendorStateNotice).
+            if (_watchInstalls)
+            {
+                try { _vendorNotice = VendorStateNotice.Start(); }
+                catch { _vendorNotice = null; }
+            }
+            var signals = _installSignals ?? _vendorNotice?.Handles;
+            if (signals == null) _waitOn = null;
+            else
+            {
+                _waitOn = new WaitHandle[1 + signals.Length];
+                _waitOn[0] = _wake;
+                Array.Copy(signals, 0, _waitOn, 1, signals.Length);
+            }
             _hidpp.SnapshotChanged += Nudge;
             _hidpp.Start();
             _gameSense.Start();
@@ -271,6 +366,7 @@ namespace PadForge.Common.Input.Peripherals
         /// rescan.</summary>
         public void DevicesChanged()
         {
+            Interlocked.Exchange(ref _containerRetryReset, 1);
             Interlocked.Exchange(ref _rescanAsked, 1);
             Nudge();
         }
@@ -308,6 +404,15 @@ namespace PadForge.Common.Input.Peripherals
                 _run = null;
             }
             PeripheralOutputs.IdentifyChanged -= Nudge;
+            PeripheralOutputs.ClaimsChanged -= Nudge;
+            PeripheralOutputs.ChromaMacroChanged -= Nudge;
+            PadForge.Engine.Data.UserSetting.AssignmentNotice -= Nudge;
+            if (_onWindowChanged != null)
+                PadForge.Common.AmbientMotionProbe.Instance.WindowHiddenChanged -= _onWindowChanged;
+            _onWindowChanged = null;
+            _waitOn = null;
+            try { _vendorNotice?.Dispose(); } catch { }
+            _vendorNotice = null;
             StopSensa();
             // Last started, first stopped. Each hands its devices back
             // before it closes them.
@@ -377,9 +482,83 @@ namespace PadForge.Common.Input.Peripherals
                 // A pass held up past Stop's join, a Sensa worker slow to
                 // stop, can come back after Dispose released the handle.
                 PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.Link);
-                try { _wake.WaitOne(_linkMs); }
+                int wait;
+                try { wait = NextWaitMs(_ticks(), nextRescan, nextAsked, nextPresence); }
+                catch { wait = _linkMs; }
+                Volatile.Write(ref _waitMs, wait);
+                try
+                {
+                    var waitOn = _waitOn;
+                    if (waitOn == null) _wake.WaitOne(wait);
+                    else
+                    {
+                        int woke = WaitHandle.WaitAny(waitOn, wait);
+                        if (woke >= 1 && woke < waitOn.Length)
+                        {
+                            // Something the presence read looks at changed:
+                            // its watch is set again, and the presence is read
+                            // on this pass.
+                            _vendorNotice?.Fired(woke - 1);
+                            nextPresence = long.MinValue;
+                        }
+                    }
+                }
                 catch (ObjectDisposedException) { return; }
             }
+        }
+
+        private int _waitMs;
+
+        /// <summary>The wait the link thread last chose, for the tests.</summary>
+        internal int WaitMs => Volatile.Read(ref _waitMs);
+
+        /// <summary>How long the link thread waits after a pass. While anything
+        /// is lit or owed it waits <see cref="LinkMs"/>, as every pass did: a
+        /// claim, an Identify train, a vendor program to watch
+        /// (<see cref="PeripheralOutputs.WatchesVendorPrograms"/>), the Sensa
+        /// worker or its restart, the window shown, an assigned row the pass
+        /// reaches or an assigned vendor row, a lit unit no row reaches, a row
+        /// held after its unit left, or a walk that failed or is still to be
+        /// made. Otherwise it waits for the earliest due time it still has, an
+        /// asked walk's floor or a failed container lookup's retry, and with
+        /// none it waits for a notice: a claim, an assignment, a device
+        /// change, a backend's new snapshot, Identify, a Chroma macro, the
+        /// window's show or a change to what the presence read looks at
+        /// (<see cref="VendorStateNotice"/>), which reads the presence at
+        /// once. Where that notice could not watch every source, the presence
+        /// read stays due every <see cref="PresenceMs"/>. The presence read and the 30 s walk are due by then
+        /// when their time has passed, so the pass the notice wakes makes them
+        /// first.</summary>
+        internal int NextWaitMs(long now, long nextRescan, long nextAsked, long nextPresence = long.MaxValue)
+        {
+            bool cadence = _owed || _held || _orphanSince.Count > 0
+                || (_direct.Count > 0 && nextRescan == long.MinValue)
+                || PeripheralOutputs.HasClaims || PeripheralOutputs.AnyIdentify
+                || PeripheralOutputs.WatchesVendorPrograms(now)
+                || Volatile.Read(ref _sensa) != null || _sensaRestartAt != 0;
+            if (!cadence)
+            {
+                try { cadence = _windowShown(); }
+                catch { cadence = true; }
+            }
+            if (cadence) return _linkMs;
+            long due = long.MaxValue;
+            if (_direct.Count > 0 && Volatile.Read(ref _rescanAsked) != 0) due = Math.Min(due, nextAsked);
+            if (!PresenceWatched()) due = Math.Min(due, nextPresence);
+            foreach (var retry in _containerRetry.Values) due = Math.Min(due, retry.At);
+            if (due == long.MaxValue) return Timeout.Infinite;
+            return (int)Math.Clamp(due - now, 1, int.MaxValue);
+        }
+
+        /// <summary>Whether every change the presence read can see is heard,
+        /// so the read needs no timer while nothing is lit or owed. A host
+        /// with a scripted presence and no test signals reads nothing real.</summary>
+        private bool PresenceWatched()
+        {
+            if (_installSignals != null) return _installWatchComplete?.Invoke() ?? true;
+            if (!_watchInstalls) return true;
+            var notice = _vendorNotice;
+            return notice != null && notice.Complete;
         }
 
         /// <summary>Publishes what a pass read of the vendor software,
@@ -448,9 +627,9 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>A row path's container ID, from the cache or from
         /// <paramref name="lookup"/>, a configuration manager round trip that
         /// answers Guid.Empty when it fails. A failed lookup is not kept, so
-        /// the next pass asks again: kept, it would leave the row unmatched to
-        /// its vendor channel for the rest of the engine run, a device that
-        /// comes back on the same path included.</summary>
+        /// it is asked again: kept, it would leave the row unmatched to its
+        /// vendor channel for the rest of the engine run, a device that comes
+        /// back on the same path included.</summary>
         internal static Guid ResolveContainer(Dictionary<string, Guid> cache, string path, Func<string, Guid> lookup)
         {
             if (cache.TryGetValue(path, out var container)) return container;
@@ -458,6 +637,34 @@ namespace PadForge.Common.Input.Peripherals
             catch { container = Guid.Empty; }
             if (container != Guid.Empty) cache[path] = container;
             return container;
+        }
+
+        /// <summary>The lookup above with a retry time for a failed one: the
+        /// path is asked again one link pass after its first failure, then at
+        /// a doubling wait to <see cref="ContainerRetryMaxMs"/>
+        /// (<see cref="ContainerRetryMs"/>), and at once after a device change
+        /// (<see cref="DevicesChanged"/> clears the retries). Before its retry
+        /// time a failed path reads as Guid.Empty with no call.</summary>
+        internal static Guid ResolveContainer(Dictionary<string, Guid> cache, Dictionary<string, (long At, int Fails)> retry,
+            string path, Func<string, Guid> lookup, long now)
+        {
+            if (cache.TryGetValue(path, out var known)) return known;
+            retry.TryGetValue(path, out var last);
+            if (last.Fails > 0 && now < last.At) return Guid.Empty;
+            var container = ResolveContainer(cache, path, lookup);
+            if (container != Guid.Empty) retry.Remove(path);
+            else retry[path] = (now + ContainerRetryMs(last.Fails + 1), last.Fails + 1);
+            return container;
+        }
+
+        /// <summary>Forgets the retry of every path no row used this pass.</summary>
+        internal static void ForgetRetries(Dictionary<string, (long At, int Fails)> retry, ISet<string> used)
+        {
+            List<string> gone = null;
+            foreach (var path in retry.Keys)
+                if (!used.Contains(path)) (gone ??= new List<string>()).Add(path);
+            if (gone == null) return;
+            foreach (var path in gone) retry.Remove(path);
         }
 
         /// <summary>Forgets the container of every path no row used this
@@ -589,15 +796,18 @@ namespace PadForge.Common.Input.Peripherals
             // Container IDs outside the device lock: a configuration manager
             // call is a kernel round trip, once per path that answers it.
             var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (Interlocked.Exchange(ref _containerRetryReset, 0) != 0) _containerRetry.Clear();
+            long lookedAt = _ticks();
             for (int i = 0; i < rows.Count; i++)
             {
                 if (rows[i].VendorRow != null) continue;
                 string path = paths[i];
                 if (string.IsNullOrEmpty(path)) continue;
                 used.Add(path);
-                rows[i] = rows[i] with { Container = ResolveContainer(_containers, path, _containerOf) };
+                rows[i] = rows[i] with { Container = ResolveContainer(_containers, _containerRetry, path, _containerOf, lookedAt) };
             }
             ForgetContainers(_containers, used);
+            ForgetRetries(_containerRetry, used);
 
             var inputs = new LinkInputs(hidpp, presence)
             {
@@ -616,11 +826,17 @@ namespace PadForge.Common.Input.Peripherals
             if (settings != null)
             {
                 var assigned = new HashSet<(Guid Device, int Slot)>();
+                var reached = new HashSet<Guid>();
+                foreach (var row in rows) reached.Add(row.Device);
+                bool owed = false;
                 lock (settings.SyncRoot)
                 {
                     foreach (var us in settings.Items)
                         if (us != null && us.MapTo >= 0 && us.InstanceGuid != Guid.Empty)
+                        {
                             assigned.Add((us.InstanceGuid, us.MapTo));
+                            owed |= reached.Contains(us.InstanceGuid) || s_vendorRows.Contains(us.InstanceGuid);
+                        }
                     // Pruned under the lock the snapshot was read under, so an
                     // assignment lands either before the snapshot, which keeps
                     // its claim, or after the prune, before which no
@@ -632,7 +848,9 @@ namespace PadForge.Common.Input.Peripherals
                     // set a wake or queue a group refresh.
                     PeripheralOutputs.PruneClaims(assigned, PeripheralOutputs.SlotLive);
                 }
+                _owed = owed;
             }
+            else _owed = false;
 
             // A slot that starts or stops lighting anything changes what the
             // groups say even where no claim was pruned: a rumble row, or a
@@ -662,6 +880,7 @@ namespace PadForge.Common.Input.Peripherals
                 // an offline row is not read here. So a row held until that
                 // scan has come keeps its record whichever came first.
                 var held = PeripheralLinker.HeldRows(_unitLastSeen, rows, units, now);
+                _held = held.Count > 0;
 
                 // The records first, so a group that refreshes on the new table
                 // reads the record that goes with it.

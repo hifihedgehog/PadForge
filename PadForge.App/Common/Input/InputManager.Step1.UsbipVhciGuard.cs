@@ -60,7 +60,7 @@ namespace PadForge.Common.Input
         // node, or one of the four nodes above it, has the token
         // (IsHidMaestroInterface in OpenXInput's src/OpenXinput.cpp, lines
         // 18 to 109, maxDepth 5 at line 75, asked of every XUSB interface
-        // it lists at line 1149). A pad xusb22 serves carries its XUSB
+        // it lists at line 1155). A pad xusb22 serves carries its XUSB
         // interface on its USB device, two nodes below the host
         // controller. A pad xboxgip serves, an Xbox One or Series pad,
         // carries it on its HID node, four nodes below. Neither gets a
@@ -132,7 +132,8 @@ namespace PadForge.Common.Input
         //
         // Scope of the ancestry test alone, for a device under the emulated
         // host controller with no persona serial: it holds for the vendor
-        // and product id of a composite persona this process has live, is
+        // and product id, the USB device's or the one its HID device
+        // reports, of a composite persona this process has live, is
         // creating, or retired within PersonaRetireGraceMs
         // (ChecksUsbipAncestry). HIDMaestro's USB/IP device emulator runs
         // inside PadForge's process, and a session's persona lives while its
@@ -174,8 +175,8 @@ namespace PadForge.Common.Input
         // unless a composite persona of its ids was in scope, and opened
         // again once that persona's grace had run.
 
-        // The composite personas this process makes, by vendor and product
-        // id. HMaestroVirtualController records one before it asks HIDMaestro
+        // The composite personas this process makes, by vendor id and both
+        // product ids. HMaestroVirtualController records one before it asks HIDMaestro
         // for the persona and retires it once the persona is disposed, so
         // Step 1 knows the persona from its first enumeration to its last.
         private static readonly object s_personaGate = new();
@@ -186,6 +187,11 @@ namespace PadForge.Common.Input
             public object Owner;
             public ushort VendorId;
             public ushort ProductId;
+            /// <summary>The product id its HID device reports, where Windows'
+            /// own driver makes one with another id (HMProfile.HidProductId,
+            /// 02FF beside xbox-one-s-full's USB 02EA). The USB id where it
+            /// is the same.</summary>
+            public ushort HidProductId;
             /// <summary>TickCount64 ms when the persona was disposed, 0 while
             /// it lives.</summary>
             public long RetiredAtMs;
@@ -202,9 +208,15 @@ namespace PadForge.Common.Input
         internal const long PersonaRetireGraceMs = 10_000;
 
         /// <summary>Records the composite persona <paramref name="owner"/>
-        /// is about to make. Called before HIDMaestro creates the device, so
-        /// the persona is known from its first enumeration.</summary>
+        /// is about to make, whose HID device reports the USB product id.</summary>
         internal static void NotePersonaLive(object owner, ushort vendorId, ushort productId)
+            => NotePersonaLive(owner, vendorId, productId, productId);
+
+        /// <summary>Records the composite persona <paramref name="owner"/>
+        /// is about to make, by its USB device's ids and the product id its
+        /// HID device reports. Called before HIDMaestro creates the device,
+        /// so the persona is known from its first enumeration.</summary>
+        internal static void NotePersonaLive(object owner, ushort vendorId, ushort productId, ushort hidProductId)
         {
             if (owner == null) return;
             lock (s_personaGate)
@@ -215,10 +227,11 @@ namespace PadForge.Common.Input
                     if (!ReferenceEquals(p.Owner, owner)) continue;
                     p.VendorId = vendorId;
                     p.ProductId = productId;
+                    p.HidProductId = hidProductId;
                     p.RetiredAtMs = 0;
                     return;
                 }
-                s_personas.Add(new LivePersona { Owner = owner, VendorId = vendorId, ProductId = productId });
+                s_personas.Add(new LivePersona { Owner = owner, VendorId = vendorId, ProductId = productId, HidProductId = hidProductId });
             }
         }
 
@@ -243,7 +256,8 @@ namespace PadForge.Common.Input
 
         /// <summary>True when its place under the emulated host controller
         /// alone marks a device with these ids as PadForge's own: a composite
-        /// persona of this vendor and product id is live, being created, or
+        /// persona of this vendor and product id, the USB device's or the one
+        /// its HID device reports, is live, being created, or
         /// was disposed less than <see cref="PersonaRetireGraceMs"/> ago, or a
         /// composite profile has them while the launch sweep runs
         /// (<see cref="LaunchSweepPending"/>). Any other device there is
@@ -273,7 +287,7 @@ namespace PadForge.Common.Input
             {
                 PrunePersonas(nowMs);
                 foreach (var p in s_personas)
-                    if (p.VendorId == vendorId && p.ProductId == productId) return true;
+                    if (p.VendorId == vendorId && (p.ProductId == productId || p.HidProductId == productId)) return true;
             }
             return LaunchSweepPending() && IsCompositeProfileIds(vendorId, productId);
         }
@@ -284,12 +298,14 @@ namespace PadForge.Common.Input
         internal static Func<bool> LaunchSweepPending = () => App.OrphanSweepTask is { IsCompleted: false };
 
         /// <summary>True when a composite profile the catalog offers
-        /// (HMProfile.RequiresUsbipBackend) carries these ids, a persona a
-        /// session of PadForge could have made.</summary>
+        /// (HMProfile.RequiresUsbipBackend) carries these ids, its USB
+        /// device's or its HID device's, a persona a session of PadForge
+        /// could have made.</summary>
         private static bool IsCompositeProfileIds(ushort vendorId, ushort productId)
         {
             foreach (var p in HMaestroProfileCatalog.AllProfiles)
-                if (p.RequiresUsbipBackend && p.VendorId == vendorId && p.ProductId == productId) return true;
+                if (p.RequiresUsbipBackend && p.VendorId == vendorId
+                    && (p.ProductId == productId || p.HidProductId == productId)) return true;
             return false;
         }
 

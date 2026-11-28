@@ -490,7 +490,7 @@ namespace PadForge.Common.Input
 
         /// <summary>
         /// Evaluates all macros for a single pad slot.
-        /// Instance method to allow raw button lookups via FindOnlineDeviceByInstanceGuid.
+        /// Instance method to allow raw button lookups via FindFirstDeviceByInstanceGuid.
         /// Internal for the PadForge.Tests dispatch pins.
         /// </summary>
         // #237 yield gate baseline (audit 2026-07-18): the "physical
@@ -1484,7 +1484,7 @@ namespace PadForge.Common.Input
         /// <summary>Allocation-free membership test for a '|'-separated
         /// mask list (round four, R27). Equivalent to splitting on '|' with
         /// RemoveEmptyEntries and comparing Ordinal, without the per-call
-        /// array and token allocations the 1 kHz poll path cannot afford.</summary>
+        /// array and token allocations the poll path cannot afford.</summary>
         internal static bool PipeListContains(string list, string mask)
         {
             if (string.IsNullOrEmpty(list) || string.IsNullOrEmpty(mask)) return false;
@@ -2207,7 +2207,7 @@ namespace PadForge.Common.Input
         internal bool DeviceConnected(Guid device)
         {
             if (device == Guid.Empty) return false;
-            var ud = FindOnlineDeviceByInstanceGuid(device);
+            var ud = FindFirstDeviceByInstanceGuid(device);
             return ud != null && ud.IsOnline;
         }
 
@@ -2463,7 +2463,7 @@ namespace PadForge.Common.Input
         {
             if (instanceGuid == Guid.Empty) return null;
             if (SettingsManager.FindSettingByInstanceGuidAndSlot(instanceGuid, slotIndex) == null) return null;
-            return FindOnlineDeviceByInstanceGuid(instanceGuid);
+            return FindFirstDeviceByInstanceGuid(instanceGuid);
         }
 
         // ── Device-free trigger entries (#9 B-9) ──
@@ -2480,7 +2480,7 @@ namespace PadForge.Common.Input
         // The slot's devices are resolved once per evaluator call into
         // scratch arrays (poll thread only, no steady-state allocation).
         // The guid snapshot happens under the UserSettings lock and the
-        // device resolution OUTSIDE it: FindOnlineDeviceByInstanceGuid
+        // device resolution OUTSIDE it: FindFirstDeviceByInstanceGuid
         // takes UserDevices.SyncRoot, and the lock order is UserDevices
         // before UserSettings, never nested the other way.
 
@@ -2523,7 +2523,7 @@ namespace PadForge.Common.Input
 
             for (int i = 0; i < guidCount; i++)
             {
-                var ud = FindOnlineDeviceByInstanceGuid(_slotTriggerGuidScratch[i]);
+                var ud = FindFirstDeviceByInstanceGuid(_slotTriggerGuidScratch[i]);
                 if (ud == null || !ud.IsOnline || ud.InputState == null) continue;
                 // (#431) Device-free entries mean whichever controller is on
                 // the slot. Rows that never answer that wildcard stay out of
@@ -2632,7 +2632,7 @@ namespace PadForge.Common.Input
 
         /// <summary>Device-free gesture entry test: the entry fires when
         /// the gesture is asserted for ANY online device on the slot. Uses
-        /// the devices' cached guid strings so the 1 kHz path stays
+        /// the devices' cached guid strings so the poll path stays
         /// allocation-free like the concrete-guid path.</summary>
         private bool AnySlotDeviceGestureFired(int slotIndex, MacroItem.TriggerInputEntry e)
         {
@@ -2659,7 +2659,7 @@ namespace PadForge.Common.Input
 
         /// <summary>Resolves a "Mouse Gesture {buttonIndex} {Name}"
         /// descriptor to the recognizer's precomposed fired-set key, so
-        /// the 1 kHz path never composes strings. Extracted from the
+        /// the poll path never composes strings. Extracted from the
         /// gesture checker's inline parse so the device-free loop shares
         /// it.</summary>
         private static bool TryResolveMouseGestureKey(string desc, out string mgKey)
@@ -2926,14 +2926,14 @@ namespace PadForge.Common.Input
                     if (mouseProvider == null) return false;
                     // "Mouse Gesture {buttonIndex} {Name}". The fired key is
                     // looked up from the recognizer's precomposed table so
-                    // this 1 kHz path never composes strings.
+                    // this poll path never composes strings.
                     if (!TryResolveMouseGestureKey(e.GestureDescriptor, out string mgKey)) return false;
                     if (!mouseProvider(macro.PadIndex, e.DeviceGuidString, mgKey))
                         return false;
                     continue;
                 }
                 // Parts are parsed once and cached on the entry: this
-                // runs per macro per 1 kHz polling tick, and the button /
+                // runs per macro per polling tick, and the button /
                 // POV siblings are allocation-free on this path.
                 if (!e.TryGetGestureParts(out int padIdx, out string gestureName))
                     return false;
@@ -3323,7 +3323,7 @@ namespace PadForge.Common.Input
         {
             if (!action.PressureScaledRate) return 0f;
             if (action.SourceDeviceGuid == Guid.Empty || action.SourceDeviceAxisIndex < 0) return 0f;
-            var device = FindOnlineDeviceByInstanceGuid(action.SourceDeviceGuid);
+            var device = FindFirstDeviceByInstanceGuid(action.SourceDeviceGuid);
             if (device == null || device.InputState == null || device.InputState.Axis == null
                 || action.SourceDeviceAxisIndex >= device.InputState.Axis.Length)
                 return 0f;
@@ -3405,7 +3405,7 @@ namespace PadForge.Common.Input
         /// button should be written this frame. 50 % duty cycle with period
         /// <see cref="MacroAction.IntervalMs"/>, so a game polling at any
         /// sane rate sees a full press AND a full release inside each
-        /// interval (a 1-frame pulse at ~1 kHz would be invisible to a 60 Hz
+        /// interval (a one-pass pulse, 1 ms at the default rate, would be invisible to a 60 Hz
         /// poll, which is why this is a phase, not a RepeatKey-style one-shot).
         /// Timing state lives on the action like <see cref="MacroAction.RepeatKeyLastFireUtc"/>;
         /// the MinValue default flips the phase ON on the first held frame.
@@ -4528,7 +4528,7 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Launches the action's external program (user request). Runs on the
-        /// thread pool, NOT the ~1000 Hz macro/poll thread: ShellExecute can block for
+        /// thread pool, NOT the macro/poll thread: ShellExecute can block for
         /// milliseconds and would collapse the poll rate. Fire and forget. The macro
         /// does not wait for exit. A bad path is swallowed so a mistyped command never
         /// tears down the input engine.</summary>
@@ -7451,7 +7451,7 @@ namespace PadForge.Common.Input
             available = false;
             if (action.SourceDeviceGuid == Guid.Empty || action.SourceDeviceAxisIndex < 0)
                 return 0f;
-            var device = FindOnlineDeviceByInstanceGuid(action.SourceDeviceGuid);
+            var device = FindFirstDeviceByInstanceGuid(action.SourceDeviceGuid);
             if (device == null || device.InputState == null || device.InputState.Axis == null
                 || action.SourceDeviceAxisIndex >= device.InputState.Axis.Length)
                 return 0f;
@@ -7494,9 +7494,9 @@ namespace PadForge.Common.Input
 
         // Accumulated mouse-move delta (macro actions + the KBM virtual
         // controller's continuous lanes). Written by the poll thread
-        // (~1000 Hz), drained by the dedicated mouse-injector
+        // every pass, drained by the dedicated mouse-injector
         // thread (FlushPendingInput). Keeping SendInput OFF the poll thread is
-        // what stops a mouse-move macro from collapsing the 1000 Hz input loop:
+        // what stops a mouse-move macro from collapsing the input loop:
         // injected mouse movement is processed synchronously (it traverses every
         // process's low-level mouse hook chain plus the cursor/DWM update), so a
         // per-poll SendInput can cost milliseconds and drag the loop to ~200 Hz.
@@ -7523,7 +7523,7 @@ namespace PadForge.Common.Input
         // On-Screen Keyboard) goes in here, never to SendInput on the thread
         // that made it. SendInput waits on every program's low-level hook
         // for each event it injects, measured at 31 ms a key against a 30 ms
-        // hook, so a key sent on the poll thread held the 1000 Hz loop for
+        // hook, so a key sent on the poll thread held the poll loop for
         // as long as the slowest hook ran. The injector thread sends the
         // queue in order (FlushPendingInput). A ring of INPUTs, grown only
         // when a burst outgrows it, so the steady state allocates nothing.
@@ -7597,7 +7597,7 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Wakes the parked injector on the FIRST delta after an
-        /// idle period. The armed flag keeps the steady 1 kHz accumulate
+        /// idle period. The armed flag keeps the steady per-pass accumulate
         /// path syscall-free: while the injector is actively batching, the
         /// flag stays 1 and no kernel Set fires.</summary>
         internal static int MouseWorkArmed;
@@ -8014,7 +8014,7 @@ namespace PadForge.Common.Input
         /// true when the whole text has been emitted and the sequence can advance.
         /// Delay 0 queues the entire string as one batch on the first tick, and
         /// a per-character delay queues at most a few characters per tick. Never
-        /// a blocking loop: macro execution runs on the ~1 kHz poll thread, and
+        /// a blocking loop: macro execution runs on the poll thread, and
         /// the injector thread makes the SendInput calls (see the output
         /// queue's block comment in this file).</summary>
         private static bool ExecuteTextBlockAction(MacroAction action, double actionElapsed)

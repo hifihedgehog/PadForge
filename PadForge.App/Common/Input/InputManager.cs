@@ -16,7 +16,7 @@ namespace PadForge.Common.Input
     /// <summary>
     /// Central input manager that runs the device polling pipeline on a background thread.
     /// 
-    /// Pipeline (runs at ~1000Hz on a background thread):
+    /// Pipeline (runs PollingRateHz passes a second, 1000 by default, on a background thread):
     ///   Step 1: Enumerate SDL devices, open new ones, close disconnected ones
     ///   Step 2: Read input states from SDL
     ///   Step 3: Map CustomInputState → OutputState via PadSetting rules
@@ -80,7 +80,7 @@ namespace PadForge.Common.Input
         /// itself (PsMoveDirectService / the DS3 service's navigation
         /// profile) and feeds SDL VIRTUAL joysticks, which are exempt: the
         /// virtual backend never calls SDL_ShouldIgnoreJoystick
-        /// (SDL_joystick.c:4798). On Windows its callers are the DirectInput,
+        /// (SDL_joystick.c:4785). On Windows its callers are the DirectInput,
         /// XInput, GameInput and HIDAPI backends and the fork's Bluetooth
         /// LE, RFCOMM, serial, DJI network and iCade drivers
         /// (hifihedgehog/SDL#33).
@@ -416,6 +416,39 @@ namespace PadForge.Common.Input
         /// Link is off or the engine is wired without it.</summary>
         public System.Action RemoteLinkPollTick { get; set; }
 
+        /// <summary>Called with a device at its confirmed disconnect
+        /// (MarkDeviceOffline), wired by InputService, whose sensor low-pass
+        /// drops the device's state so its return seeds from its first
+        /// sample.</summary>
+        internal System.Action<Guid> SensorDeviceGone { get; set; }
+
+        /// <summary>Called at the start of every pass of the poll loop, idle
+        /// and focus-suspended ones too, before the pass reads its devices.
+        /// Wired by InputService, whose sensor low-pass steps here while its
+        /// UI timer is parked.</summary>
+        internal System.Action SensorFilterStep { get; set; }
+
+        private void StepSensorFilters()
+        {
+            var step = SensorFilterStep;
+            if (step == null) return;
+            try { step(); }
+            catch (Exception ex) { RaiseEngineError("Sensor low-pass", ex); }
+        }
+
+        /// <summary>Remote Link's tick, after Step 2: a configuration change
+        /// or a share reported since Step 2 reads the paused devices first
+        /// (InputManager.ReadGate.cs), so a device shared then ships its
+        /// state in this tick. <paramref name="timed"/>: the bench meter
+        /// times the tick as its Remote part (PADFORGE_DIAG).</summary>
+        internal void TickRemoteLink(bool timed)
+        {
+            CheckReadGateLate();
+            if (timed && QuietPassCount.Armed) _quietCount?.From();
+            RemoteLinkPollTick?.Invoke();
+            if (timed && QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Remote);
+        }
+
         // ─── Recording-mode hook (gesture recorder dialog) ───
         //
         // The recorder dialog sets RecordingTargetDeviceGuid +
@@ -736,7 +769,7 @@ namespace PadForge.Common.Input
         // Low-cadence config snapshot for the trigger-route settle (#102), mirroring
         // _mirrorEngageCfg / UpdateHapticMirrorEngageStates (#185). Walking settings.Items
         // under SyncRoot for every created slot every tick put a lock + O(Items) scan on
-        // the ~1 kHz loop; the route CONFIG changes only on user edit, so snapshot it at
+        // the poll loop; the route CONFIG changes only on user edit, so snapshot it at
         // 250 ms and keep only the live per-tick work (the activator's ButtonHeldProvider
         // read + edge/Toggle settle) hot. null slot = no active route.
         /// <summary>One device's route on one slot (issue #102). The twelve
@@ -1053,7 +1086,7 @@ namespace PadForge.Common.Input
                 // and DS4Windows carries zero 146B entries. PID-scoped:
                 // other Nacon PIDs stay untouched until a report proves
                 // they share the wedge. The fork's xusb gates
-                // (4d8d780457 + 921dc47c7e) are defense in depth beside
+                // (2dd8053a13 + a4cc633ef7) are defense in depth beside
                 // this seatbelt; both stay.
                 SDL_SetHint(SDL_HINT_HIDAPI_IGNORE_DEVICES, HidapiIgnoreDevices);
 
@@ -1095,7 +1128,7 @@ namespace PadForge.Common.Input
                 // contract.
 
                 // Enable the SDL3 fork's Joy-Con 2 optical mouse axes (issue
-                // #154, hifihedgehog/SDL#8, fork commit 14148059ce). With the
+                // #154, hifihedgehog/SDL#8, fork commit e3f6c08f64). With the
                 // hint on, the BLE driver enables the sensor via the feature
                 // init+enable frames at connect and posts the absolute 16-bit
                 // counters on joystick axes 6/7 (raw axis count 8 signals
@@ -1104,7 +1137,7 @@ namespace PadForge.Common.Input
                 SDL_SetHint(SDL_HINT_JOYSTICK_BLE_SWITCH2_MOUSE, "1");
 
                 // Enable the fork's frequency-shaped Switch rumble (#271
-                // item 4, hifihedgehog/SDL#25, fork commit a0e83bbb33).
+                // item 4, hifihedgehog/SDL#25, fork commit b3202619ce).
                 // Upstream SDL drives the Switch LRAs at two fixed carrier
                 // frequencies with amplitude-only tables; with the hint on,
                 // each motor's intensity also sweeps its frequency band
@@ -1535,57 +1568,38 @@ namespace PadForge.Common.Input
         //  Start / Stop
         // ─────────────────────────────────────────────
 
-        private long _lastUiJoystickUpdateTicks;
-
         /// <summary>
-        /// Pumps SDL's event queue. MUST be called on the thread that ran
-        /// SDL_Init (the UI thread here), because SDL's hidapi creates its
-        /// device-change message window there and Windows posts WM_DEVICECHANGE
-        /// only to that thread. SDL's hidapi only re-scans for connected/removed
-        /// controllers when those messages are dispatched (SDL_hidapi.c relies on
-        /// the SDL_PumpEvents loop on the video thread). Without this, a device
-        /// that drops on a read hiccup never comes back and a freshly-plugged one
-        /// never appears until an app restart re-enumerates from scratch.
+        /// Pumps SDL's event queue on the thread that ran SDL_Init (the UI
+        /// thread here). Each SDL_PumpEvents runs SDL_UpdateJoysticks
+        /// (SDL_PumpEventMaintenance in SDL_events.c), since PadForge sets
+        /// neither SDL_HINT_AUTO_UPDATE_JOYSTICKS nor SDL_HINT_JOYSTICK_ASYNC,
+        /// and that update is where SDL finds a device that arrived and drops
+        /// one that left. SDL's hidapi hears of each device interface arrival
+        /// and removal from a configuration manager notification that Windows
+        /// calls on a thread of its own (WIN_RegisterDeviceInterfaceNotification,
+        /// SDL_hidapi.c), which only counts the change. The next update reads
+        /// the count and enumerates again. Without this pump, a device that
+        /// drops on a read hiccup never comes back and a freshly plugged one
+        /// never appears until an app restart (#116).
         /// </summary>
         public void PumpSdlEvents()
         {
             if (!_sdlInitialized)
                 return;
 
-            // Dispatch SDL's hidapi device-change messages (their hidden window
-            // lives on this, the SDL_Init thread), then run the joystick update
-            // HERE so the resulting hidapi re-scan / new-device enumeration runs
-            // on the thread that owns the joystick subsystem. The polling thread
-            // reads device STATE fine, but enumerating a newly-connected
-            // controller only produces joysticks on the init thread (a re-scan on
-            // the polling thread yields zero). This is what makes a hot-plugged
-            // controller (e.g. a DualSense) appear in-process without a restart.
+            // The enumeration runs here, on the init thread. PadForge once
+            // found that a rescan made on the polling thread produced no
+            // joystick, before SDL's hidapi moved to the notification above,
+            // and has not tested that since. The polling thread reads the
+            // devices' state on every pass.
             // Stall watchdog (#210 follow-up): this UI-thread call enters the
             // same hidapi UpdateDevice paths as the poll loop, so a driver
             // stall here freezes the UI and must be attributable too.
             long tsPump = Stopwatch.GetTimestamp();
             SDL_PumpEvents();
-            long tsUpd = Stopwatch.GetTimestamp();
-            // The joystick update here exists ONLY for enumeration (new
-            // devices materialize on the init thread; state reads happen
-            // on the poll thread every tick). It shares SDL's joystick
-            // lock with that 1 kHz caller, and the diag harvest showed
-            // the two convoying (paired ~100 ms "STALL poll sdl=" /
-            // "STALL uipump" lines). 500 ms keeps hot-plug appearance
-            // sub-second while cutting the convoy exposure 5x. The pump
-            // above stays at the timer's 100 ms so WM_DEVICECHANGE
-            // dispatch stays prompt.
-            long updMs = 0;
-            long nowTicks = Stopwatch.GetTimestamp();
-            if (nowTicks - _lastUiJoystickUpdateTicks >= Stopwatch.Frequency / 2)
-            {
-                _lastUiJoystickUpdateTicks = nowTicks;
-                SDL_UpdateJoysticks();
-                updMs = (Stopwatch.GetTimestamp() - tsUpd) * 1000 / Stopwatch.Frequency;
-            }
-            long pumpMs = (tsUpd - tsPump) * 1000 / Stopwatch.Frequency;
-            if (pumpMs >= 25 || updMs >= 25)
-                Engine.SdlDiagLog.WriteLine($"STALL uipump pump={pumpMs}ms upd={updMs}ms");
+            long pumpMs = (Stopwatch.GetTimestamp() - tsPump) * 1000 / Stopwatch.Frequency;
+            if (pumpMs >= 25)
+                Engine.SdlDiagLog.WriteLine($"STALL uipump pump={pumpMs}ms");
         }
 
         /// <summary>
@@ -1817,14 +1831,17 @@ namespace PadForge.Common.Input
         /// and an on with no update between them close nothing. The two used to
         /// go out 200 ms apart from a worker, which the poll loop's own updates
         /// covered, but not a stopped or background-suspended engine's: there
-        /// only the interface's joystick update runs, every 500 ms, and the
-        /// board kept its old layout. Here this thread's own update always runs
+        /// only the interface's joystick update runs, inside its SDL_PumpEvents
+        /// every 100 ms, and the board kept its old layout. Here this thread's own update always runs
         /// between the two writes: SDL takes HIDAPI's update gate only under
         /// its joystick lock (SDL_UpdateJoysticks), so that update is never
         /// skipped for another thread's. A request made in between runs another
-        /// cycle. One made while the engine is stopped or suspended finishes
-        /// when the loop runs again, and the board stays closed meanwhile,
-        /// which nothing reads then. SDL's own initialization clears it
+        /// cycle. One made while the engine is stopped finishes when the loop
+        /// runs again, and one made in a focus suspension at the suspension's
+        /// reads for the programs (<see cref="RestSuspended"/>) or when the
+        /// loop runs again. A cycle that stops partway leaves the board closed
+        /// until its next step, and nothing reads the board meanwhile. SDL's
+        /// own initialization clears it
         /// (<see cref="InitializeSdl"/>): the layout goes in before the board
         /// first opens.
         ///
@@ -2036,7 +2053,7 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Sends what the poll thread queued (keys, buttons, Text Blocks) in
         /// order, and the mouse-move and wheel deltas it accumulated, so the
-        /// SendInput syscall never runs on the 1000 Hz poll thread
+        /// SendInput syscall never runs on the poll thread
         /// (FlushPendingInput). SendInput is processed synchronously: it
         /// traverses every process's low-level hook chain, so a 30 ms hook
         /// held one key's SendInput for 31 ms, and per-poll SendInput could
@@ -2044,6 +2061,14 @@ namespace PadForge.Common.Input
         /// a 2 ms wait (timeBeginPeriod(1) from the poll loop keeps it near
         /// 2 ms), and accumulated delta is never lost, only batched. A queued
         /// key or button ends the wait at once (MouseWorkSignal).
+        ///
+        /// <para>At rest it waits with no timeout. Every way in sets the
+        /// signal: the first move or wheel delta after the park
+        /// (SignalMouseWork), the first event queued after an empty queue
+        /// (QueueInputs), and Stop. The signal is static, so a loop of a
+        /// retired run that outlived its join can take a set meant for the
+        /// next run's loop. It sets the signal again on its way out, and the
+        /// loop it took it from wakes and looks again.</para>
         ///
         /// <para>The poll loop's exit release (ReleaseLatchesOnExit) queues
         /// its ups after this loop may already have seen the stop, so the last
@@ -2070,15 +2095,28 @@ namespace PadForge.Common.Input
                 }
                 // Idle: park until the first accumulated delta or queued
                 // event signals. Disarm-then-recheck prevents the
-                // lost-wakeup race. The timeout is a safety net only.
+                // lost-wakeup race.
                 System.Threading.Interlocked.Exchange(ref MouseWorkArmed, 0);
                 if (HasPendingInput())
                     continue;
-                MouseWorkSignal.WaitOne(500);
+                System.Threading.Interlocked.Increment(ref _injectorParks);
+                MouseWorkSignal.WaitOne(InjectorParkMs);
             }
+            // A set this loop took after its run retired belongs to the
+            // next run's loop.
+            MouseWorkSignal.Set();
             pollThread?.Join();
             FlushPendingInput(); // everything queued before the stop
         }
+
+        /// <summary>The parked injector's wait: none, since every way in sets
+        /// its signal.</summary>
+        internal const int InjectorParkMs = System.Threading.Timeout.Infinite;
+
+        private int _injectorParks;
+
+        /// <summary>Test seam: the times the mouse injector parked.</summary>
+        internal int InjectorParksForTest => System.Threading.Volatile.Read(ref _injectorParks);
 
         /// <summary>The bounded waits Stop makes besides the lifecycle wait
         /// (<see cref="LifecycleWaitBound"/>): the poll thread's join, the mouse
@@ -2094,6 +2132,12 @@ namespace PadForge.Common.Input
         /// </summary>
         public void Stop()
         {
+            // A reader waiting for a paused device's next read, or for the
+            // read it asked the focus suspension for, waits no more, and no
+            // plan holds the configuration's writers.
+            ReleasePausedReads();
+            ReleaseSuspendedRead();
+            ForgetPlanNames();
             if (!_running)
                 return;
 
@@ -2311,6 +2355,11 @@ namespace PadForge.Common.Input
                 // check instead of running on (MouseInjectorLoop's rule).
                 while (_running && System.Threading.Volatile.Read(ref _runGeneration) == generation)
                 {
+                    // The interface's sensor low-pass while its timer is
+                    // parked, on the state the pass before left, ahead of
+                    // every branch below.
+                    StepSensorFilters();
+
                     // ── Idle mode: skip expensive pipeline, sleep at ~20Hz ──
                     if (BeginIdlePoll())
                     {
@@ -2363,7 +2412,7 @@ namespace PadForge.Common.Input
                                 // Remote Link accumulation runs in idle mode too:
                                 // shared devices keep streaming while no slot is
                                 // active on this end.
-                                RemoteLinkPollTick?.Invoke();
+                                TickRemoteLink(timed: false);
 
                                 // Evaluate global macros (profile shortcuts) even in idle
                                 // so the user can switch away from an empty profile.
@@ -2394,7 +2443,6 @@ namespace PadForge.Common.Input
                                 // eat no layer-gated input.
                                 PublishLayerGatedHookKeys(evaluating: false);
                             }
-                            NoteAssignments();
                         }
                         catch (Exception ex)
                         {
@@ -2418,19 +2466,17 @@ namespace PadForge.Common.Input
                         continue;
                     }
 
-                    if (ApplyFocusSuspension())
+                    if (BeginSuspendedPass())
                     {
                         try { PublishLayerGatedHookKeys(evaluating: false); }
                         catch (Exception ex) { RaiseEngineError("Focus-suspend hook release", ex); }
-                        try { NoteAssignments(); }
-                        catch (Exception ex) { RaiseEngineError("Focus-suspend assignments", ex); }
                         HoldFineClock(ref fineClock, false);
                         CurrentFrequency = 0;
                         _rateMeter.Reset();
                         FrequencyUpdated?.Invoke(this, EventArgs.Empty);
                         RecordRestingPass(2);
                         WritePollHeartbeat(0);
-                        Thread.Sleep(100);
+                        RestSuspended(100, generation, usioOwner);
                         firstCycle = true;
                         schedule.Restart(Stopwatch.GetTimestamp());
                         lastPassStart = 0;
@@ -2508,13 +2554,8 @@ namespace PadForge.Common.Input
                             // never reads the wrappers (destructive mouse / JC2
                             // baseline reads split motion between two callers).
                             // The bench meter times the parts (PADFORGE_DIAG).
-                            if (QuietPassCount.Armed) _quietCount?.From();
-                            RemoteLinkPollTick?.Invoke();
-                            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Remote);
+                            TickRemoteLink(timed: true);
                             _pollLoad.Mark(PollStep.Read);
-                            // A configuration change since Step 2 reads the
-                            // paused devices now (InputManager.ReadGate.cs).
-                            CheckReadGateLate();
                             UpdateGyroEngageStates();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.GyroEngage);
                             UpdateTriggerRouteEngageStates();
@@ -2568,10 +2609,6 @@ namespace PadForge.Common.Input
                         // tick publishes zeros the same tick.
                         UpdateRumbleAudioLane();
                         if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Audio);
-                        // Whether a slot's devices, their online states or the
-                        // live controllers changed (AssignmentsChanged).
-                        NoteAssignments();
-                        if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Assignments);
                         _pollLoad.Mark(PollStep.Output);
                         _pollLoad.EndPass();
                         RatePickPass(passGap);
@@ -2800,7 +2837,7 @@ namespace PadForge.Common.Input
                             // An Xbox One+ pad's motors take the raw report
                             // (XboxImpulseHidWriter), never SDL's rumble, so SDL
                             // holds no level for it and skips the stop below as
-                            // a repeat (SDL_joystick.c:3204-3207). The pad would
+                            // a repeat (SDL_joystick.c:3191-3194). The pad would
                             // keep the last level for the long pulse the report
                             // asks for, the 0xFF, 0x00, 0xEB tail that xpadneo's
                             // rumble.c also sends. Like Step 2's final zero for an
@@ -2874,7 +2911,7 @@ namespace PadForge.Common.Input
         /// <summary>Per-slot gyro-engage config snapshot, refreshed at 250 ms
         /// like its two engage-family siblings (_triggerRouteCfg,
         /// _mirrorEngageCfg): the SyncRoot lock + Items scan + GetPadSetting
-        /// string reads run at 4 Hz, not the ~1 kHz poll rate, while the
+        /// string reads run at 4 Hz, not the poll rate, while the
         /// ENGAGE STATE itself still settles per tick for edge fidelity. A
         /// config or device-list edit lands within a quarter second, which is
         /// imperceptible and matches the siblings' contract.</summary>
@@ -3123,7 +3160,7 @@ namespace PadForge.Common.Input
         // must settle per poll for edge fidelity, but the CONFIG (mode / button
         // / delay) changing within a quarter second of a UI edit is
         // imperceptible, and re-walking the ViewModel dictionaries through the
-        // provider at 1000 Hz x 16 slots would put LINQ on the hot loop
+        // provider every pass for 16 slots would put LINQ on the hot loop
         // (code-audit lens 1n). Each entry carries its device's EngageCell,
         // resolved at refresh time, so the per-poll loop touches no dictionary.
         private readonly (int Mode, string EngageDeviceGuid, string Button, int ReleaseMs, HapticToneService.EngageCell Cell)[][]
@@ -3242,7 +3279,7 @@ namespace PadForge.Common.Input
             long now = Environment.TickCount64;
             // Low-cadence config refresh (see _triggerRouteCfg). Mirrors
             // UpdateHapticMirrorEngageStates' 250 ms snapshot: the SyncRoot lock +
-            // Items scan + GetPadSetting run at 4 Hz, not the ~1 kHz poll rate.
+            // Items scan + GetPadSetting run at 4 Hz, not the poll rate.
             if (now - _triggerRouteCfgRefreshTick >= 250)
             {
                 _triggerRouteCfgRefreshTick = now;
@@ -3831,15 +3868,6 @@ namespace PadForge.Common.Input
         /// <summary>Unit conversion: SDL accel m/s² → DSU g-force.</summary>
         private const float MsToG = 1f / 9.80665f;
 
-        /// <summary>
-        /// Reconciles each slot's motion sources using its mapping rows'
-        /// combine modes. Gyro and acceleration are independent channels.
-        /// Called on the polling thread after Step 2 (UpdateInputStates).
-        ///
-        /// <para>Explicit motion rows select the sources for HID and DSU.
-        /// Without either row, DSU uses the default axis combine over all
-        /// enabled, assigned sensor devices. No separate source ranking.</para>
-        /// </summary>
         // F5g gate state (poll thread only).
         private readonly object[] _motionRowsSetRef = new object[MaxPads];
         private readonly int[] _motionRowsCount = new int[MaxPads];
@@ -3888,6 +3916,15 @@ namespace PadForge.Common.Input
         internal static bool SlotWantsDualSenseStatusBytes(VirtualControllerType type)
             => type == VirtualControllerType.PlayStation;
 
+        /// <summary>
+        /// Reconciles each slot's motion sources using its mapping rows'
+        /// combine modes. Gyro and acceleration are independent channels.
+        /// Called on the polling thread after Step 2 (UpdateInputStates).
+        ///
+        /// <para>Explicit motion rows select the sources for HID and DSU.
+        /// Without either row, DSU uses the default axis combine over all
+        /// enabled, assigned sensor devices. No separate source ranking.</para>
+        /// </summary>
         private void UpdateMotionSnapshots()
         {
             _motionAssignedDevices.Clear();
@@ -3950,7 +3987,7 @@ namespace PadForge.Common.Input
                 {
                     var us = _padIndexBuffer[i];
                     if (us == null) continue;
-                    var ud = FindOnlineDeviceByInstanceGuid(us.InstanceGuid);
+                    var ud = FindFirstDeviceByInstanceGuid(us.InstanceGuid);
                     if (ud == null || !ud.IsOnline || ud.Device == null) continue;
                     var state = ud.InputState;
                     if (state == null) continue;
@@ -4350,6 +4387,148 @@ namespace PadForge.Common.Input
             return true;
         }
 
+        /// <summary>A pass of the focus suspension: the focus policy, then the
+        /// paused devices read once when a reader of every device has come
+        /// (InputManager.ReadGate.cs). False when the engine is not suspended.
+        /// Optional callbacks replace controller submission and key release in
+        /// tests.</summary>
+        internal bool BeginSuspendedPass(Action submitControllers = null, Action releaseKeys = null)
+        {
+            if (!ApplyFocusSuspension(submitControllers, releaseKeys)) return false;
+            try { ResumeReadsWhileSuspended(); }
+            catch (Exception ex) { RaiseEngineError("Focus-suspend reads", ex); }
+            return true;
+        }
+
+        /// <summary>Whether something follows the devices while the focus
+        /// suspension runs no Step 2: a program that follows devices or a
+        /// problem recording. Either hears every read, so the suspension reads
+        /// the devices at the polling rate while one is live.</summary>
+        private static bool FollowedWhileSuspended()
+            => AutomationPass != null
+               || Recording.RecordingCapture.Active != null;
+
+        // A session's ask for a read in the focus suspension: the task its
+        // read waits on, completed once the devices have been read after the
+        // ask. Null while none is owed. Under _suspendedReadGate, which the
+        // rest waits on.
+        private System.Threading.Tasks.TaskCompletionSource _suspendedReadAsked;
+        private readonly object _suspendedReadGate = new();
+
+        /// <summary>Whether the focus suspension reads the devices only when a
+        /// session asks: suspended, with nothing that follows the devices.
+        /// Any thread.</summary>
+        private bool SuspendedReadsOnAsk()
+            => Volatile.Read(ref _focusSuspended) && !FollowedWhileSuspended();
+
+        /// <summary>A session's read in the focus suspension: the rest wakes and
+        /// reads every online device, and the task completes once it has.
+        /// Asks made before the rest takes them share that read. Any
+        /// thread.</summary>
+        private System.Threading.Tasks.Task AskSuspendedRead()
+        {
+            lock (_suspendedReadGate)
+            {
+                _suspendedReadAsked ??= new System.Threading.Tasks.TaskCompletionSource(System.Threading.Tasks.TaskCreationOptions.RunContinuationsAsynchronously);
+                Monitor.Pulse(_suspendedReadGate);
+                return _suspendedReadAsked.Task;
+            }
+        }
+
+        /// <summary>An asked read the rest did not take is made: Step 2 has
+        /// read every device, as it does while a session is live, or the
+        /// engine stopped. One null test while none is owed. Any
+        /// thread.</summary>
+        private void ReleaseSuspendedRead()
+        {
+            if (Volatile.Read(ref _suspendedReadAsked) == null) return;
+            System.Threading.Tasks.TaskCompletionSource asked;
+            lock (_suspendedReadGate)
+            {
+                asked = _suspendedReadAsked;
+                _suspendedReadAsked = null;
+            }
+            asked?.TrySetResult();
+        }
+
+        /// <summary>The focus suspension's rest between its passes, of
+        /// <paramref name="ms"/>. While something follows the devices
+        /// (<see cref="FollowedWhileSuspended"/>), every online device is
+        /// read through the rest at the polling rate. Otherwise the thread
+        /// waits, and wakes to read every online device once for each read a
+        /// session asks for (<see cref="PausedReadDone"/>), so a program reads
+        /// each device's state as it was when it asked, and a session that
+        /// reads nothing costs nothing. <paramref name="generation"/> and
+        /// <paramref name="usioOwner"/> are the loop run's, for the USIO
+        /// reopen's step before each read.</summary>
+        internal void RestSuspended(int ms, int generation, long usioOwner)
+        {
+            long end = Stopwatch.GetTimestamp() + ms * Stopwatch.Frequency / 1000;
+            while (true)
+            {
+                long left = (end - Stopwatch.GetTimestamp()) * 1000 / Stopwatch.Frequency;
+                if (left <= 0) return;
+                bool follow = FollowedWhileSuspended();
+                System.Threading.Tasks.TaskCompletionSource asked;
+                lock (_suspendedReadGate)
+                {
+                    asked = _suspendedReadAsked;
+                    _suspendedReadAsked = null;
+                    if (!follow && asked == null)
+                    {
+                        Monitor.Wait(_suspendedReadGate, (int)left);
+                        continue;
+                    }
+                }
+                try { ReadForProgramsWhileSuspended(generation, usioOwner); }
+                catch (Exception ex) { RaiseEngineError("Focus-suspend program reads", ex); }
+                finally { asked?.TrySetResult(); }
+                if (!follow) continue;
+                left = (end - Stopwatch.GetTimestamp()) * 1000 / Stopwatch.Frequency;
+                if (left <= 0) return;
+                Thread.Sleep((int)Math.Min(left, Math.Max(1, 1000 / Math.Max(1, PassRateHz()))));
+            }
+        }
+
+        /// <summary>One read of every online device for the programs while
+        /// the focus suspension runs no Step 2: SDL's update first, with the
+        /// USIO reopen's step ahead of it, as the other two branches make them
+        /// before their reads, so an SDL device's state is the device's now.
+        /// Then each device's state as a read publishes it, the problem
+        /// recording's input, and the programs that follow devices hear what
+        /// changed. Paused devices are resumed first, so no paused device
+        /// publishes a state.</summary>
+        private void ReadForProgramsWhileSuspended(int generation, long usioOwner)
+        {
+            var devices = SettingsManager.UserDevices?.Items;
+            if (devices == null) return;
+            if (Volatile.Read(ref _runGeneration) == generation) AdvanceUsioReopen(usioOwner);
+            SDL_UpdateJoysticks();
+            ResumeReadsWhileSuspended();
+            using var publication = EnterMenuPublication();
+            int count = 0;
+            lock (SettingsManager.UserDevices.SyncRoot)
+            {
+                if (_deviceSnapshotBuffer.Length < devices.Count)
+                    _deviceSnapshotBuffer = new UserDevice[devices.Count];
+                for (int i = 0; i < devices.Count; i++)
+                    if (devices[i].IsOnline) _deviceSnapshotBuffer[count++] = devices[i];
+            }
+            for (int i = 0; i < count; i++)
+            {
+                var ud = _deviceSnapshotBuffer[i];
+                long seq = ud.InputStateSeq;
+                ReadLate(ud);
+                if (ud.InputStateSeq != seq) RecordInput(ud, ud.ReadInputState);
+            }
+            var watcher = AutomationPass;
+            if (watcher != null)
+            {
+                try { watcher(_deviceSnapshotBuffer, count, new AutomationPassRun(_automationRunToken, t_runStamp)); }
+                catch (Exception ex) { RaiseEngineError("Automation events", ex); }
+            }
+        }
+
         /// <summary>Applies the focus policy before input evaluation. Optional callbacks
         /// replace controller submission and key release in tests.</summary>
         internal bool ApplyFocusSuspension(Action submitControllers = null, Action releaseKeys = null)
@@ -4509,7 +4688,7 @@ namespace PadForge.Common.Input
                             sample = ReconcileAssignedMotion(src, requireGyro, slotIndex, timestampUs);
                         else if (TryParseGuidCached(src.DeviceGuid, out var guid))
                         {
-                            var device = FindOnlineDeviceByInstanceGuid(guid);
+                            var device = FindFirstDeviceByInstanceGuid(guid);
                             if (device?.IsOnline == true)
                                 sample = ReadMotionChannel(device, src, requireGyro, slotIndex, timestampUs);
                         }
@@ -4695,12 +4874,12 @@ namespace PadForge.Common.Input
 
             Stop();
             // The devices programs added outlive this manager (#600): the
-            // next start's takes them, and this one's handler leaves them.
+            // next start's manager takes them, and this one's handler leaves them.
             ReleaseProgramDevices();
             // Tear down NFC here, after Stop() has halted the poll loop (so the
             // suppression latch + a stopped sweep prevent a re-Start) but BEFORE
             // ShutdownSdl() tears down the device list that ShutdownNfcReaders'
-            // FindOnlineDeviceByInstanceGuid walks. Calling it from
+            // FindFirstDeviceByInstanceGuid walks. Calling it from
             // InputService.Dispose after this object was already disposed risked
             // a use-after-dispose whose swallowed throw would skip the actual
             // NfcReaderService teardown (#150, round-4 finding).

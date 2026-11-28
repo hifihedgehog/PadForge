@@ -168,6 +168,62 @@ namespace PadForge.Tests
             Assert.True(InputManager.QuickChargeStep(unplugged, true, 2100));
         }
 
+        /// <summary>A pad's first battery read comes on the pass
+        /// that opens it, before SDL has posted any power state, so it reads
+        /// as no level and not charging. That read is no observation: it
+        /// neither seeds the edge memory nor re-arms it. A Bluetooth pad
+        /// already on its charger then seeds from its first known read,
+        /// CHARGING, and keeps its link. The record here takes the wired
+        /// branch with a zero address, whose only effect is its log line,
+        /// so the test reaches no radio.</summary>
+        [Fact]
+        public void UnknownFirstRead_IsNoObservation()
+        {
+            const string serial = "00-00-00-00-00-00";
+            const string edgeLine = "QUICKCHARGE 1B37:0037 edge on wired path but no parseable address, serial=" + serial;
+            var ud = new UserDevice
+            {
+                QuickChargeEnabled = true,
+                VendorId = 0x1B37,
+                ProdId = 0x0037,
+                DevicePath = @"\?\hid#vid_1b37&pid_0037#7&37&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}",
+                SerialNumber = serial,
+            };
+            ud.IdleTrackedConnection = ud.Device;
+            var unknown = new PadForge.Engine.CustomInputState();
+            Assert.Equal(-1, unknown.BatteryPercent);
+            Assert.False(unknown.BatteryCharging);
+
+            InputManager.UpdateIdleDisconnect(ud, unknown);
+            Assert.Equal(0, ud.LastQuickChargeCheckTick);
+
+            // The first known read, CHARGING, seeds and is no edge.
+            var charging = new PadForge.Engine.CustomInputState { BatteryPercent = 70, BatteryCharging = true };
+            InputManager.UpdateIdleDisconnect(ud, charging);
+            Assert.NotEqual(0, ud.LastQuickChargeCheckTick);
+            Assert.True(ud.QuickChargePrevCharging);
+            ud.LastQuickChargeCheckTick -= 2000;
+            InputManager.UpdateIdleDisconnect(ud, charging);
+            Assert.DoesNotContain(edgeLine, PadForge.Engine.SdlDiagLog.Snapshot());
+
+            // A flap through an unknown read on a pad that is charging does
+            // not re-arm the edge.
+            ud.LastQuickChargeCheckTick -= 2000;
+            InputManager.UpdateIdleDisconnect(ud, unknown);
+            Assert.True(ud.QuickChargePrevCharging);
+            ud.LastQuickChargeCheckTick -= 2000;
+            InputManager.UpdateIdleDisconnect(ud, charging);
+            Assert.DoesNotContain(edgeLine, PadForge.Engine.SdlDiagLog.Snapshot());
+
+            // A known unplug re-arms, and the next plug is the edge.
+            ud.LastQuickChargeCheckTick -= 2000;
+            InputManager.UpdateIdleDisconnect(ud, new PadForge.Engine.CustomInputState { BatteryPercent = 70 });
+            Assert.False(ud.QuickChargePrevCharging);
+            ud.LastQuickChargeCheckTick -= 2000;
+            InputManager.UpdateIdleDisconnect(ud, charging);
+            Assert.Contains(edgeLine, PadForge.Engine.SdlDiagLog.Snapshot());
+        }
+
         /// <summary>The persistence sibling set: the row fill and the row
         /// flush both carry the flag, like the idle-disconnect legs they sit
         /// beside, and the Devices page checkbox uses Click (never Checked,
@@ -196,6 +252,31 @@ namespace PadForge.Tests
             int quickGate = page.IndexOf("Binding SelectedDevice.ShowQuickCharge, Converter", StringComparison.Ordinal);
             int checkbox = page.IndexOf("Click=\"QuickCharge_Click\"", StringComparison.Ordinal);
             Assert.True(quickGate > 0 && quickGate < checkbox);
+        }
+
+        /// <summary>An XInput pad that is not on Bluetooth has no
+        /// Quick Charge card: XInput reads a pad as charging only when it
+        /// reports itself wired, a pad on the 360 receiver never does, an
+        /// XInput pad has no serial for the radio drop, and no public source
+        /// turns off a pad on the Xbox Wireless Adapter from a program that
+        /// is not SYSTEM. A Bluetooth Xbox pad on a cable reports itself
+        /// wired and keeps the card.</summary>
+        [Fact]
+        public void ShowQuickCharge_XInputPadOffBluetooth_HasNoCard()
+        {
+            // An Xbox 360 wireless pad on its receiver (SDL names it 045E:02A1)
+            Assert.False(PadForge.ViewModels.DeviceRowViewModel.ComputeShowQuickCharge("XInput#0", 0x045E, 0x02A1, ""));
+            // An Xbox One S pad on USB or on the Xbox Wireless Adapter
+            Assert.False(PadForge.ViewModels.DeviceRowViewModel.ComputeShowQuickCharge("XInput#1", 0x045E, 0x02EA, ""));
+            // An Xbox Series pad on USB or on the Xbox Wireless Adapter
+            Assert.False(PadForge.ViewModels.DeviceRowViewModel.ComputeShowQuickCharge("XInput#2", 0x045E, 0x0B12, null));
+            // A wired third-party XInput pad
+            Assert.False(PadForge.ViewModels.DeviceRowViewModel.ComputeShowQuickCharge("XInput#3", 0x046D, 0xC21D, ""));
+
+            // The Bluetooth Xbox pads keep it, and so does the idle countdown's gate
+            Assert.True(PadForge.ViewModels.DeviceRowViewModel.ComputeShowQuickCharge("XInput#0", 0x045E, 0x0B13, ""));
+            Assert.True(PadForge.ViewModels.DeviceRowViewModel.ComputeShowQuickCharge("XInput#1", 0x045E, 0x02E0, ""));
+            Assert.True(BluetoothLinkHelper.IsDisconnectTarget("XInput#0", 0x045E, 0x02A1, ""));
         }
 
         /// <summary>THE F23 BUG. The checkbox lived behind ShowIdleDisconnect,

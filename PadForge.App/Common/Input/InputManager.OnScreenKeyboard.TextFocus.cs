@@ -29,8 +29,7 @@ namespace PadForge.Common.Input
         private readonly AutoResetEvent _oskTextFocusWantChanged = new(false);
 
         /// <summary>Signaled each time <see cref="OnScreenKeyboardWantsTextFocus"/>
-        /// changes, for the watcher's thread to wait on instead of reading the
-        /// ask on a timer.</summary>
+        /// changes. The watcher's thread waits on it.</summary>
         internal WaitHandle OnScreenKeyboardTextFocusWantChanged => _oskTextFocusWantChanged;
 
         /// <summary>Records whether a keyboard menu asks for text focus, and
@@ -94,7 +93,7 @@ namespace PadForge.Common.Input
         private void StartTextFocusWatcher()
         {
             if (_oskFocusWatcher != null || PadForge.Engine.Common.InputHookManager.DesktopInputOffLimits) return;
-            _oskFocusWatcher = new OskTextFocusWatcher(() => _oskWantsTextFocus, NoteTextFocus);
+            _oskFocusWatcher = new OskTextFocusWatcher(() => _oskWantsTextFocus, NoteTextFocus, _oskTextFocusWantChanged);
         }
 
         private void StopTextFocusWatcher()

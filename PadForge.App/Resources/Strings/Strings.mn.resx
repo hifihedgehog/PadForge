@@ -6224,8 +6224,8 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Өөрийн уншилтын давтамж, герцээр</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Энэ компьютерт сонгосон</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Анх ажиллуулахад энэ компьютерт сонгосон.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Анх ажиллуулахад энэ компьютерт сонгосон: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Энэ компьютерт автоматаар сонгосон.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Энэ компьютерт автоматаар сонгосон: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Энэ компьютерт дахин сонгосон.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Энэ компьютерт дахин сонгосон: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Энэ компьютерт түвшин сонгоогүй байна.</value></data>
@@ -6235,9 +6235,10 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Хэрхэн сонгосныг нуух</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Дахин сонгох</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Энэ компьютерт сонгох</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge энэ компьютер дээр өөрийн {1} давталтыг хэмжсэн: {0} логик процессор дээр давталт бүр сэрэлтийг оролцуулан {2} микросекунд зарцуулсан. PadForge {3} түвшин хүртэлх түвшнүүдээс өөрийн ачааллыг бүх процессорын {4} буюу түүнээс доош байлгах хамгийн хурданг нь сонгодог бөгөөд энэ нь Task Manager-т харагдах үзүүлэлт юм.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge энэ компьютер дээр өөрийн {1} давталтыг хэмжсэн: {0} логик процессор дээр давталт бүр сэрэлтийг оролцуулан {2} микросекунд зарцуулсан. PadForge {3} түвшин хүртэлх түвшнүүдээс өөрийн ачааллыг бүх процессорын {4} буюу түүнээс доош байлгах хамгийн хурданг нь сонгодог бөгөөд энэ нь Task Manager-т харагдах үзүүлэлт юм.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge энэ компьютер дээр өөрийн {1} давталтыг хэмжсэн: {0} логик процессор дээр давталт бүр сэрэлтийг оролцуулан {2} микросекунд зарцуулсан. PadForge {3} түвшин хүртэлх түвшнүүдээс эдгээр давталт бүх процессорын {4} буюу түүнээс багыг эзлэх хамгийн хурданг нь сонгодог.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge энэ компьютер дээр өөрийн {1} давталтыг хэмжсэн: {0} логик процессор дээр давталт бүр сэрэлтийг оролцуулан {2} микросекунд зарцуулсан. PadForge {3} түвшин хүртэлх түвшнүүдээс эдгээр давталт бүх процессорын {4} буюу түүнээс багыг эзлэх хамгийн хурданг нь сонгодог.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Давтамж</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Хөдөлгүүр эхлэхэд энэ компьютерийг хэмжинэ.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Энэ компьютер дээр хамгийн удаан түвшин ч үүнээс илүүг эзэлдэг тул PadForge хамгийн удааныг нь сонгодог.</value></data>
 </root>

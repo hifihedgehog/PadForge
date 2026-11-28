@@ -1,7 +1,9 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
+using System.Threading;
 using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
 
 namespace PadForge.Common.Input.Peripherals
 {
@@ -234,5 +236,166 @@ namespace PadForge.Common.Input.Peripherals
 
         [DllImport("kernel32.dll", SetLastError = true)]
         private static extern bool CloseHandle(IntPtr handle);
+    }
+
+    /// <summary>Says when Windows' lighting switches may have changed
+    /// (<see cref="WindowsLightingWatch"/>). Called on the LampArray
+    /// worker's thread only.</summary>
+    internal interface ILightingWatch : IDisposable
+    {
+        /// <summary>Whether a watch stands, so a change is heard. False
+        /// while nothing can be watched, when the caller reads the switches
+        /// on its own clock.</summary>
+        bool Watching { get; }
+
+        /// <summary>True when the switches are to be read now: a change was
+        /// heard since the last call, or, with <paramref name="retry"/> and
+        /// no watch standing, a watch was tried. The watch is set again
+        /// before this returns, so a change made during the read is heard
+        /// too.</summary>
+        bool TakeChange(bool retry);
+    }
+
+    /// <summary>
+    /// A watch on the lighting key of the user whose desktop this is
+    /// (<see cref="WindowsLightingState.ShellUserSid"/>), with
+    /// RegNotifyChangeKeyValue over the key and every key under it, for a
+    /// key added or deleted and a value set, as
+    /// <see cref="PadForge.Common.UninstallRegistry"/> watches its keys. A
+    /// change wakes the worker through the action it was given. Where the
+    /// lighting key is not there, its parent is watched for a key added
+    /// right under it, and the lighting key is opened once one is. With no
+    /// shell window, or with neither key open, nothing is watched. The
+    /// keys are opened for reading and nothing is written.
+    /// </summary>
+    internal sealed class WindowsLightingWatch : ILightingWatch
+    {
+        internal const string ParentKey = @"Software\Microsoft";
+
+        // winreg.h (Windows SDK 10.0.26100.0).
+        private const int REG_NOTIFY_CHANGE_NAME = 0x1;
+        private const int REG_NOTIFY_CHANGE_LAST_SET = 0x4;
+        private const int REG_NOTIFY_THREAD_AGNOSTIC = 0x10000000;
+
+        [DllImport("advapi32.dll")]
+        private static extern int RegNotifyChangeKeyValue(SafeRegistryHandle key, bool watchSubtree,
+            int notifyFilter, SafeWaitHandle changed, bool asynchronous);
+
+        private readonly Action _changed;
+        private readonly Func<string, RegistryKey> _open;
+        private readonly AutoResetEvent _signal = new(false);
+        private RegisteredWaitHandle _wait;
+        private RegistryKey _key;
+        private bool _onParent;
+        private int _heard;
+
+        public WindowsLightingWatch(Action changed)
+            : this(changed, null) { }
+
+        /// <summary>Test seam: the opener of a key under the user's hive by
+        /// its path, null for a key that is not there.</summary>
+        internal WindowsLightingWatch(Action changed, Func<string, RegistryKey> open)
+        {
+            _changed = changed;
+            _open = open ?? OpenShellUser;
+        }
+
+        public bool Watching => _key != null;
+
+        /// <summary>Whether the watch stands on the parent key, waiting for
+        /// the lighting key to appear.</summary>
+        internal bool OnParent => _onParent;
+
+        public bool TakeChange(bool retry)
+        {
+            if (_key == null)
+            {
+                if (!retry) return false;
+                Open();
+                return true;
+            }
+            if (Interlocked.Exchange(ref _heard, 0) == 0) return false;
+            if (_onParent)
+            {
+                // A key came or went under the parent: the lighting key may
+                // be there now.
+                Close();
+                Open();
+            }
+            else if (!Arm())
+            {
+                // The lighting key was deleted. The switches are read on the
+                // clock until a watch stands again.
+                Close();
+            }
+            return true;
+        }
+
+        private void Open()
+        {
+            Interlocked.Exchange(ref _heard, 0);
+            try
+            {
+                _key = _open(WindowsLightingState.LightingKey);
+                if (_key == null)
+                {
+                    _key = _open(ParentKey);
+                    _onParent = _key != null;
+                }
+                if (_key == null) return;
+                _wait ??= ThreadPool.RegisterWaitForSingleObject(_signal, (_, _) => Heard(), null, Timeout.Infinite, executeOnlyOnce: false);
+                if (!Arm()) Close();
+            }
+            catch
+            {
+                Close();
+            }
+        }
+
+        private void Heard()
+        {
+            Interlocked.Exchange(ref _heard, 1);
+            try { _changed?.Invoke(); } catch { }
+        }
+
+        private bool Arm()
+        {
+            try
+            {
+                int filter = _onParent
+                    ? REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_THREAD_AGNOSTIC
+                    : REG_NOTIFY_CHANGE_NAME | REG_NOTIFY_CHANGE_LAST_SET | REG_NOTIFY_THREAD_AGNOSTIC;
+                return RegNotifyChangeKeyValue(_key.Handle, !_onParent, filter, _signal.SafeWaitHandle, true) == 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void Close()
+        {
+            try { _key?.Dispose(); } catch { }
+            _key = null;
+            _onParent = false;
+        }
+
+        public void Dispose()
+        {
+            try { _wait?.Unregister(null); } catch { }
+            _wait = null;
+            Close();
+            _signal.Dispose();
+        }
+
+        /// <summary>A key under the hive of the user whose desktop this is,
+        /// opened for reading. Null with no shell window, or when the key or
+        /// that user's hive is not there.</summary>
+        private static RegistryKey OpenShellUser(string path)
+        {
+            string sid = WindowsLightingState.ShellUserSid();
+            if (sid == null) return null;
+            return Registry.Users.OpenSubKey(sid + @"\" + path);
+        }
     }
 }

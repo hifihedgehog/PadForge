@@ -6235,8 +6235,8 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Galdeketa-maiztasun pertsonalizatua hertzetan</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>PC honetarako hautatua</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>PC honetarako hautatua lehen abioan.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>PC honetarako hautatua lehen abioan: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>PC honetarako automatikoki hautatua.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>PC honetarako automatikoki hautatua: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>PC honetarako berriro hautatua.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>PC honetarako berriro hautatua: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>PC honetarako ez da mailarik hautatu.</value></data>
@@ -6246,9 +6246,10 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ezkutatu nola hautatu zen</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Hautatu berriro</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Hautatu PC honetarako</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-k PC honetan bere {1} pasaldi neurtu ditu: {2} mikrosegundo bakoitza, esnatzea barne. Prozesadore logikoak: {0}. {3} izeneko mailara arte, PadForge prozesadore osoaren {4} edo gutxiagoan mantentzen duen mailarik azkarrena hautatzen du, Ataza-kudeatzailean ikusten den zifra.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-k PC honetan bere {1} pasaldi neurtu ditu: {2} mikrosegundo bakoitza, esnatzea barne. Prozesadore logikoa: {0}. {3} izeneko mailara arte, PadForge prozesadore osoaren {4} edo gutxiagoan mantentzen duen mailarik azkarrena hautatzen du, Ataza-kudeatzailean ikusten den zifra.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-k PC honetan bere {1} pasaldi neurtu ditu: {2} mikrosegundo bakoitza, esnatzea barne. Prozesadore logikoak: {0}. {3} izeneko mailara arte, pasaldi horiek prozesadore osoaren {4} edo gutxiago hartzen duten mailarik azkarrena hautatzen du.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-k PC honetan bere {1} pasaldi neurtu ditu: {2} mikrosegundo bakoitza, esnatzea barne. Prozesadore logikoa: {0}. {3} izeneko mailara arte, pasaldi horiek prozesadore osoaren {4} edo gutxiago hartzen duten mailarik azkarrena hautatzen du.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Maiztasuna</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozesadorea</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC hau motorra abiatzean neurtzen da.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Maila motelenak ere gehiago hartzen du PC honetan, beraz motelena hautatzen du.</value></data>
 </root>

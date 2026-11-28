@@ -6233,8 +6233,8 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>હર્ટ્ઝમાં કસ્ટમ પોલિંગ રેટ</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>આ PC માટે પસંદ કરેલ</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>પહેલી વાર ચલાવતી વખતે આ PC માટે પસંદ કર્યું.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>પહેલી વાર ચલાવતી વખતે આ PC માટે પસંદ કર્યું: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>આ PC માટે આપમેળે પસંદ કર્યું.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>આ PC માટે આપમેળે પસંદ કર્યું: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>આ PC માટે ફરીથી પસંદ કર્યું.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>આ PC માટે ફરીથી પસંદ કર્યું: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>આ PC માટે કોઈ સ્તર પસંદ કરાયું નથી.</value></data>
@@ -6244,9 +6244,10 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>તે કેવી રીતે પસંદ થયું તે છુપાવો</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ફરીથી પસંદ કરો</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>આ PC માટે પસંદ કરો</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge એ આ PC પર તેના પોતાના {1} પાસનો સમય માપ્યો: {0} લોજિકલ પ્રોસેસર પર દરેક પાસ દીઠ {2} માઇક્રોસેકન્ડ, જગાડવાનો સમય સહિત. તે {3} સુધીના સ્તરોમાંથી સૌથી ઝડપી સ્તર પસંદ કરે છે જે PadForge ને આખા પ્રોસેસરના {4} કે તેથી ઓછા પર રાખે, જે આંકડો ટાસ્ક મેનેજર બતાવે છે.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge એ આ PC પર તેના પોતાના {1} પાસનો સમય માપ્યો: {0} લોજિકલ પ્રોસેસર પર દરેક પાસ દીઠ {2} માઇક્રોસેકન્ડ, જગાડવાનો સમય સહિત. તે {3} સુધીના સ્તરોમાંથી સૌથી ઝડપી સ્તર પસંદ કરે છે જે PadForge ને આખા પ્રોસેસરના {4} કે તેથી ઓછા પર રાખે, જે આંકડો ટાસ્ક મેનેજર બતાવે છે.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge એ આ PC પર તેના પોતાના {1} પાસનો સમય માપ્યો: {0} લોજિકલ પ્રોસેસર પર દરેક પાસ દીઠ {2} માઇક્રોસેકન્ડ, જગાડવાનો સમય સહિત. તે {3} સુધીના સ્તરોમાંથી સૌથી ઝડપી સ્તર પસંદ કરે છે, જેમાં આ પાસ આખા પ્રોસેસરના વધુમાં વધુ {4} લે.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge એ આ PC પર તેના પોતાના {1} પાસનો સમય માપ્યો: {0} લોજિકલ પ્રોસેસર પર દરેક પાસ દીઠ {2} માઇક્રોસેકન્ડ, જગાડવાનો સમય સહિત. તે {3} સુધીના સ્તરોમાંથી સૌથી ઝડપી સ્તર પસંદ કરે છે, જેમાં આ પાસ આખા પ્રોસેસરના વધુમાં વધુ {4} લે.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>રેટ</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>પ્રોસેસર</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>એન્જિન શરૂ થાય ત્યારે આ PC નો સમય માપવામાં આવે છે.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>સૌથી ધીમું સ્તર પણ આ PC પર વધુ લે છે, તેથી તે સૌથી ધીમું સ્તર પસંદ કરે છે.</value></data>
 </root>

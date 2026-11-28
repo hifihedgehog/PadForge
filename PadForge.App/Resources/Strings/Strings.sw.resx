@@ -6173,8 +6173,8 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Kasi maalum ya kusoma kwa hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii wakati wa uzinduzi wa kwanza.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii wakati wa uzinduzi wa kwanza: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii kiotomatiki.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Imechaguliwa kwa kompyuta hii kiotomatiki: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Imechaguliwa tena kwa kompyuta hii.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Imechaguliwa tena kwa kompyuta hii: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Hakuna kiwango kilichochaguliwa kwa kompyuta hii.</value></data>
@@ -6184,9 +6184,10 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ficha jinsi ilivyochaguliwa</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Chagua tena</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Chagua kwa kompyuta hii</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ilipima mizunguko {1} yake yenyewe kwenye kompyuta hii: mikrosekunde {2} kila mmoja, ikijumuisha kuamsha, kwenye vichakataji mantiki {0}. Huchagua kiwango cha haraka zaidi hadi kiwango cha {3} kinachoweka PadForge kwa au chini ya {4} ya kichakataji chote, kielelezo ambacho Task Manager huonyesha.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ilipima mizunguko {1} yake yenyewe kwenye kompyuta hii: mikrosekunde {2} kila mmoja, ikijumuisha kuamsha, kwenye kichakataji mantiki {0}. Huchagua kiwango cha haraka zaidi hadi kiwango cha {3} kinachoweka PadForge kwa au chini ya {4} ya kichakataji chote, kielelezo ambacho Task Manager huonyesha.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ilipima mizunguko {1} yake yenyewe kwenye kompyuta hii: mikrosekunde {2} kila mmoja, ikijumuisha kuamsha, kwenye vichakataji mantiki {0}. Huchagua kiwango cha haraka zaidi hadi kiwango cha {3} ambacho mizunguko hii huchukua {4} au chini ya kichakataji chote.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ilipima mizunguko {1} yake yenyewe kwenye kompyuta hii: mikrosekunde {2} kila mmoja, ikijumuisha kuamsha, kwenye kichakataji mantiki {0}. Huchagua kiwango cha haraka zaidi hadi kiwango cha {3} ambacho mizunguko hii huchukua {4} au chini ya kichakataji chote.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Kasi</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Kichakataji</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Kompyuta hii itapimwa injini itakapoanza.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Hata kiwango cha polepole zaidi huchukua zaidi kwenye kompyuta hii, kwa hiyo PadForge huchagua cha polepole zaidi.</value></data>
 </root>

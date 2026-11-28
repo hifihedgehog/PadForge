@@ -735,7 +735,7 @@ namespace PadForge.Common.Input
 
         /// <summary>Creates the Move's persisted Devices-list row directly
         /// (#277). The earlier approach attached the virtual pad and hoped the
-        /// 1000 Hz device walk would ingest it before detach; that raced the
+        /// device walk would ingest it before detach; that raced the
         /// walk's startup and lost (bench log 2026-08-18: "mint DID NOT
         /// SURVIVE ingestion"). Now the attach exists only to ask SDL for the
         /// pad's stable virtual GUID (derived from bus/vid/pid/name, identical

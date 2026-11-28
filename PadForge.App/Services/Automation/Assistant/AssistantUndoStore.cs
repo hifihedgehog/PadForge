@@ -118,6 +118,12 @@ namespace PadForge.Services.Automation
             // programs, the web grants and the answer devices out of the
             // copy's reach for the same reason.
             KeepTheUsersOwn(app, settings.BuildAppSettings());
+            // A pick the engine made on its own while the program ran, because
+            // the copy owed one, is no change of the program's: it stays, with
+            // its level as the rate. A pick the program asked for with Pick
+            // Again goes back with the rest.
+            if (app.PollingRateHz <= 0 && app.PollingRatePickHz <= 0 && vm.Settings.PollingRatePick is { Automatic: true } made)
+                SettingsService.TakeThePick(app, made);
             SettingsManager.Profiles.Clear();
             foreach (var p in (List<ProfileData>)state.Profiles) SettingsManager.Profiles.Add(PadForge.Common.ProfileTransfer.Clone(p));
             SettingsManager.PendingDefaultSnapshot = PadForge.Common.ProfileTransfer.Clone((ProfileData)state.DefaultSnapshot);

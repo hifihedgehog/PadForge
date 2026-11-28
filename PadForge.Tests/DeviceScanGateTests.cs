@@ -175,9 +175,9 @@ namespace PadForge.Tests
         }
 
         /// <summary>A renamed MIDI endpoint, or one the MIDI service adds with
-        /// no device node, raises no device change, and PadForge watches no
-        /// MIDI endpoint events. While any endpoint is listed, every 2 s pass
-        /// queries.</summary>
+        /// no device node, raises no device change. With no endpoint watch
+        /// reporting (MidiEndpointWatchTests), every 2 s pass queries while
+        /// any endpoint is listed.</summary>
         [Fact]
         public void TheMidiQueryRunsEveryPassWhileAnEndpointIsListed()
         {

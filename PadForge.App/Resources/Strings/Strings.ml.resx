@@ -6208,8 +6208,8 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ഹെർട്സിൽ ഇഷ്ടാനുസൃത പോളിംഗ് നിരക്ക്</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ഈ PC-യ്ക്കായി തിരഞ്ഞെടുത്തത്</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ആദ്യ ലോഞ്ചിൽ ഈ PC-യ്ക്കായി തിരഞ്ഞെടുത്തത്.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ആദ്യ ലോഞ്ചിൽ ഈ PC-യ്ക്കായി തിരഞ്ഞെടുത്തത്: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>ഈ PC-യ്ക്കായി സ്വയമേവ തിരഞ്ഞെടുത്തത്.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>ഈ PC-യ്ക്കായി സ്വയമേവ തിരഞ്ഞെടുത്തത്: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ഈ PC-യ്ക്കായി വീണ്ടും തിരഞ്ഞെടുത്തത്.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ഈ PC-യ്ക്കായി വീണ്ടും തിരഞ്ഞെടുത്തത്: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ഈ PC-യ്ക്കായി ഒരു ലെവലും തിരഞ്ഞെടുത്തിട്ടില്ല.</value></data>
@@ -6219,9 +6219,10 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>എങ്ങനെ തിരഞ്ഞെടുത്തു എന്നത് മറയ്ക്കുക</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>വീണ്ടും തിരഞ്ഞെടുക്കുക</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ഈ PC-യ്ക്കായി തിരഞ്ഞെടുക്കുക</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>ഈ PC-യിൽ PadForge സ്വന്തം {1} പാസുകളുടെ സമയം അളന്നു: ഉണർത്തൽ ഉൾപ്പെടെ ഓരോന്നിനും {2} മൈക്രോസെക്കൻഡ്, {0} ലോജിക്കൽ പ്രോസസ്സറുകളിൽ. മുഴുവൻ പ്രോസസ്സറിന്റെ {4} അല്ലെങ്കിൽ അതിൽ കുറവ് മാത്രം PadForge ഉപയോഗിക്കുന്ന, {3} വരെയുള്ള ഏറ്റവും വേഗമേറിയ ലെവൽ അത് തിരഞ്ഞെടുക്കുന്നു. ടാസ്ക് മാനേജർ കാണിക്കുന്ന കണക്കാണിത്.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>ഈ PC-യിൽ PadForge സ്വന്തം {1} പാസുകളുടെ സമയം അളന്നു: ഉണർത്തൽ ഉൾപ്പെടെ ഓരോന്നിനും {2} മൈക്രോസെക്കൻഡ്, {0} ലോജിക്കൽ പ്രോസസ്സറിൽ. മുഴുവൻ പ്രോസസ്സറിന്റെ {4} അല്ലെങ്കിൽ അതിൽ കുറവ് മാത്രം PadForge ഉപയോഗിക്കുന്ന, {3} വരെയുള്ള ഏറ്റവും വേഗമേറിയ ലെവൽ അത് തിരഞ്ഞെടുക്കുന്നു. ടാസ്ക് മാനേജർ കാണിക്കുന്ന കണക്കാണിത്.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>ഈ PC-യിൽ PadForge സ്വന്തം {1} പാസുകളുടെ സമയം അളന്നു: ഉണർത്തൽ ഉൾപ്പെടെ ഓരോന്നിനും {2} മൈക്രോസെക്കൻഡ്, {0} ലോജിക്കൽ പ്രോസസ്സറുകളിൽ. {3} വരെയുള്ള, ഈ പാസുകൾ മുഴുവൻ പ്രോസസ്സറിന്റെ {4} അല്ലെങ്കിൽ അതിൽ കുറവ് മാത്രം എടുക്കുന്ന ഏറ്റവും വേഗമേറിയ ലെവൽ അത് തിരഞ്ഞെടുക്കുന്നു.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>ഈ PC-യിൽ PadForge സ്വന്തം {1} പാസുകളുടെ സമയം അളന്നു: ഉണർത്തൽ ഉൾപ്പെടെ ഓരോന്നിനും {2} മൈക്രോസെക്കൻഡ്, {0} ലോജിക്കൽ പ്രോസസ്സറിൽ. {3} വരെയുള്ള, ഈ പാസുകൾ മുഴുവൻ പ്രോസസ്സറിന്റെ {4} അല്ലെങ്കിൽ അതിൽ കുറവ് മാത്രം എടുക്കുന്ന ഏറ്റവും വേഗമേറിയ ലെവൽ അത് തിരഞ്ഞെടുക്കുന്നു.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>നിരക്ക്</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>പ്രോസസ്സർ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>എഞ്ചിൻ ആരംഭിക്കുമ്പോൾ ഈ PC-യുടെ സമയം അളക്കും.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ഏറ്റവും വേഗം കുറഞ്ഞ ലെവൽ പോലും ഈ PC-യിൽ കൂടുതൽ എടുക്കുന്നതിനാൽ ഏറ്റവും വേഗം കുറഞ്ഞതിനെ അത് തിരഞ്ഞെടുക്കുന്നു.</value></data>
 </root>

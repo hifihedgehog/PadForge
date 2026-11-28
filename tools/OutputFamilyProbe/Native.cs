@@ -69,6 +69,9 @@ namespace PadForge.Tools.OutputFamilyProbe
         [DllImport("hid.dll", SetLastError = true)]
         internal static extern bool HidD_GetPreparsedData(SafeFileHandle device, out IntPtr preparsed);
 
+        [DllImport("hid.dll", SetLastError = true)]
+        internal static extern bool HidD_GetProductString(SafeFileHandle device, byte[] buffer, int bufferLength);
+
         [DllImport("hid.dll")]
         internal static extern bool HidD_FreePreparsedData(IntPtr preparsed);
 

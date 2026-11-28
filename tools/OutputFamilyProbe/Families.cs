@@ -62,6 +62,13 @@ namespace PadForge.Tools.OutputFamilyProbe
         public bool BuildsItsOwnReports;
         public string NotReadWhy;
 
+        /// <summary>An Xbox family whose HID device reports another product
+        /// id than its USB device (HMProfile.HidProductId): after the XInput
+        /// read, the HID interface under the virtual device is read for the
+        /// attributes and the product string HIDMaestro gives it
+        /// (<see cref="Expect.HidIdentity"/>).</summary>
+        public bool ChecksHidIdentity;
+
         /// <summary>The extended report the HID read compares against when
         /// the report id matches: the profile's own, or a twin's where the
         /// profile shares a twin's frame.</summary>
@@ -84,7 +91,8 @@ namespace PadForge.Tools.OutputFamilyProbe
 
         public string ReadHow => Read switch
         {
-            ReadKind.XInput => "XInputGetState on the user index the controller took",
+            ReadKind.XInput => "XInputGetState on the user index the controller took"
+                + (ChecksHidIdentity ? ", then HidD_GetAttributes and HidD_GetProductString on its HID interface" : ""),
             ReadKind.RawKeyboard => "Raw Input on a message-only window, F24 down and up from the virtual keyboard's handle",
             ReadKind.RawMouse => "Raw Input on a message-only window, one count right and one back from the virtual mouse's handle",
             ReadKind.Hid => HidHow(),
@@ -210,8 +218,16 @@ namespace PadForge.Tools.OutputFamilyProbe
             return f;
         }
 
+        /// <summary>The wired Xbox One and Series presets run beside the Xbox
+        /// default, for HIDMaestro 2.4.1's HID identity
+        /// (HMProfile.HidProductId 02FF): two on the UMDF2 driver behind
+        /// xinputhid, and the USB/IP persona.</summary>
+        internal static readonly string[] XboxHidIdentityProfiles = { "xbox-one-s", "xbox-series-xs", "xbox-one-s-full" };
+
         /// <summary>Every family, read from PadForge's own lists: each slot
-        /// type's default profile (InputManager.GetDefaultProfileId), every
+        /// type's default profile (InputManager.GetDefaultProfileId), the
+        /// wired Xbox One and Series presets of
+        /// <see cref="XboxHidIdentityProfiles"/>, every
         /// PlayStation profile the catalog holds (HMaestroProfileCatalog.
         /// PlayStationProfiles, which splits into the Sony packer table and
         /// the extended state lane), every Valve and SInput profile with a
@@ -229,6 +245,14 @@ namespace PadForge.Tools.OutputFamilyProbe
 
             var xbox = Find(InputManager.GetDefaultProfileId(VirtualControllerType.Xbox));
             if (xbox != null) list.Add(Make("xbox", VirtualControllerType.Xbox, xbox));
+            foreach (string id in XboxHidIdentityProfiles)
+            {
+                var p = Find(id);
+                if (p == null) continue;
+                var f = Make("xbox:" + id, VirtualControllerType.Xbox, p);
+                f.ChecksHidIdentity = p.HidProductId != p.ProductId;
+                list.Add(f);
+            }
 
             foreach (var p in HMaestroProfileCatalog.PlayStationProfiles)
                 list.Add(Make("playstation:" + p.Id, VirtualControllerType.PlayStation, p));

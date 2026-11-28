@@ -9,16 +9,24 @@ namespace PadForge.Common.Input
     /// <summary>
     /// Thin cache over CoreAudio's per-endpoint mute state, used by the
     /// DualSense mic-LED FollowDeviceMute mode. The synthesizer reads
-    /// <see cref="GetMuteState"/> at 30 Hz; this service keeps a 4 Hz
-    /// background poll on every device id that's been queried recently
-    /// so the synthesizer never blocks on a COM call.
+    /// <see cref="GetMuteState"/> in each effects pass, and this service
+    /// keeps a 4 Hz background poll on every device id that's been queried
+    /// so the synthesizer never blocks on a COM call. A polled state that
+    /// differs from the cached one raises <see cref="MuteChanged"/>, which
+    /// has the effects dispatchers that follow the endpoint run a pass.
     ///
     /// <para>Design: subscription is implicit. Calling
     /// <see cref="GetMuteState"/> registers the device id as "active";
     /// the poll timer refreshes any active id every 250 ms. After 30 s
-    /// without a query the id is dropped from the active set so an
+    /// without a query the id is dropped from the active set, unless
+    /// <see cref="StillFollowed"/> says a config still follows it, so an
     /// unplugged device or an unused config doesn't keep an MMDevice
-    /// reference alive forever.</para>
+    /// reference alive forever. A pass runs only when something changes,
+    /// so a followed endpoint can go unread for far longer.</para>
+    ///
+    /// <para>The test host reads no endpoint's mute
+    /// (<see cref="AudioEndpointAccess"/>): a test hands the service its
+    /// own reader (<see cref="ReadSeam"/>).</para>
     /// </summary>
     public static class AudioMuteService
     {
@@ -33,6 +41,24 @@ namespace PadForge.Common.Input
         private static readonly Dictionary<string, long> _lastTouchTicks = new();
         private static MMDeviceEnumerator _enumerator;
         private static Timer _pollTimer;
+
+        /// <summary>Called with an endpoint id after a poll found its mute
+        /// state changed, on the poll's thread and outside the lock.</summary>
+        internal static Action<string> MuteChanged;
+
+        /// <summary>Whether a config still follows an endpoint that nothing
+        /// has read for 30 s. Called on the poll's thread, outside the
+        /// lock.</summary>
+        internal static Func<string, bool> StillFollowed;
+
+        /// <summary>Test seam: reads an endpoint's mute state in place of
+        /// CoreAudio, with no poll timer. Null in production.</summary>
+        internal static Func<string, bool?> ReadSeam;
+
+        /// <summary>Test seam: the time in milliseconds. Null in production.</summary>
+        internal static Func<long> ClockSeam;
+
+        private static long Now => ClockSeam?.Invoke() ?? Environment.TickCount64;
 
         /// <summary>Enumerate every active input + output endpoint.
         /// Re-enumerates on every call — populating a settings-page combo
@@ -205,13 +231,21 @@ namespace PadForge.Common.Input
             if (string.IsNullOrEmpty(deviceId)) return null;
 
             EnsurePollTimer();
-            long now = Environment.TickCount64;
+            long now = Now;
             lock (_gate)
             {
                 _lastTouchTicks[deviceId] = now;
                 if (_muteCache.TryGetValue(deviceId, out var cached)) return cached;
             }
 
+            var seam = ReadSeam;
+            if (seam != null)
+            {
+                bool? read = seam(deviceId);
+                if (read.HasValue) lock (_gate) _muteCache[deviceId] = read.Value;
+                return read;
+            }
+            if (AudioEndpointAccess.Refuses) return null;
             try
             {
                 var dev = ResolveDevice(deviceId);
@@ -237,7 +271,7 @@ namespace PadForge.Common.Input
                 var dev = GetEnumerator().GetDevice(deviceId);
                 lock (_gate)
                 {
-                    // The GetMuteState (30 Hz) and Poll (4 Hz) threads can both miss
+                    // The GetMuteState (each pass) and Poll (4 Hz) threads can both miss
                     // the cache and resolve the same id concurrently. Keep whichever
                     // landed first and dispose our loser, so the extra MMDevice (a COM
                     // reference) doesn't leak until process exit.
@@ -265,7 +299,7 @@ namespace PadForge.Common.Input
 
         private static void EnsurePollTimer()
         {
-            if (_pollTimer != null) return;
+            if (_pollTimer != null || ReadSeam != null) return;
             lock (_gate)
             {
                 _pollTimer ??= new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.AudioMute); Poll(); }, null, PollIntervalMs, PollIntervalMs);
@@ -275,18 +309,43 @@ namespace PadForge.Common.Input
         private static void Poll()
         {
             string[] active;
-            long now = Environment.TickCount64;
+            long now = Now;
+            List<string> stale = null;
             lock (_gate)
             {
-                // Drop subscriptions that haven't been touched in 30 s so
-                // an MMDevice reference doesn't outlive the consumer.
-                List<string> stale = null;
                 foreach (var kv in _lastTouchTicks)
                     if ((now - kv.Value) >= StaleSubscriptionMs)
                         (stale ??= new List<string>()).Add(kv.Key);
+            }
+            // An endpoint a config still follows stays, read or not, and counts
+            // as read now, so the question comes again in 30 s. It walks the
+            // dispatchers' configs, so it is asked outside the lock.
+            List<string> followedIds = null;
+            if (stale != null)
+            {
+                var followed = StillFollowed;
+                if (followed != null)
+                    stale.RemoveAll(id =>
+                    {
+                        bool keep;
+                        try { keep = followed(id); }
+                        catch { keep = false; }
+                        if (keep) (followedIds ??= new List<string>()).Add(id);
+                        return keep;
+                    });
+            }
+            lock (_gate)
+            {
+                if (followedIds != null)
+                    foreach (var id in followedIds)
+                        if (_lastTouchTicks.ContainsKey(id)) _lastTouchTicks[id] = now;
+                // Drop subscriptions that haven't been touched in 30 s and that
+                // nothing follows, so an MMDevice reference doesn't outlive the
+                // consumer. A read since the look above keeps it.
                 if (stale != null)
                     foreach (var id in stale)
                     {
+                        if (!_lastTouchTicks.TryGetValue(id, out long touched) || now - touched < StaleSubscriptionMs) continue;
                         _lastTouchTicks.Remove(id);
                         _muteCache.Remove(id);
                         if (_devices.Remove(id, out var staleDev)) staleDev?.Dispose();
@@ -306,23 +365,68 @@ namespace PadForge.Common.Input
                 _lastTouchTicks.Keys.CopyTo(active, 0);
             }
 
+            // A change is any change in what GetMuteState answers: muted,
+            // unmuted, or no answer for an endpoint gone or unreadable.
+            List<string> changed = null;
+            var seam = ReadSeam;
             foreach (var id in active)
             {
-                try
+                bool? read = null;
+                bool failed = false;
+                if (seam != null) read = seam(id);
+                else
                 {
-                    var dev = ResolveDevice(id);
-                    if (dev == null) continue;
-                    bool muted = dev.AudioEndpointVolume.Mute;
-                    lock (_gate) _muteCache[id] = muted;
-                }
-                catch
-                {
-                    lock (_gate)
+                    if (AudioEndpointAccess.Refuses) continue;
+                    try
                     {
-                        _muteCache.Remove(id);
-                        if (_devices.Remove(id, out var badDev)) badDev?.Dispose();
+                        var dev = ResolveDevice(id);
+                        if (dev != null) read = dev.AudioEndpointVolume.Mute;
+                    }
+                    catch
+                    {
+                        failed = true;
                     }
                 }
+                lock (_gate)
+                {
+                    bool had = _muteCache.TryGetValue(id, out bool was);
+                    if (read.HasValue)
+                    {
+                        if (!had || was != read.Value) (changed ??= new List<string>()).Add(id);
+                        _muteCache[id] = read.Value;
+                    }
+                    else
+                    {
+                        if (had) (changed ??= new List<string>()).Add(id);
+                        _muteCache.Remove(id);
+                        if (failed && _devices.Remove(id, out var badDev)) badDev?.Dispose();
+                    }
+                }
+            }
+            if (changed == null) return;
+            var notify = MuteChanged;
+            if (notify == null) return;
+            foreach (var id in changed)
+            {
+                try { notify(id); }
+                catch (Exception e) { PadForge.Engine.SdlDiagLog.WriteLine("MUTE change handler failed: " + e.GetType().Name); }
+            }
+        }
+
+        /// <summary>Test seam: one poll, as the timer runs it.</summary>
+        internal static void PollForTest() => Poll();
+
+        /// <summary>Test seam: forgets every endpoint and stops the poll.</summary>
+        internal static void ResetForTest()
+        {
+            lock (_gate)
+            {
+                _lastTouchTicks.Clear();
+                _muteCache.Clear();
+                foreach (var dev in _devices.Values) dev?.Dispose();
+                _devices.Clear();
+                _pollTimer?.Dispose();
+                _pollTimer = null;
             }
         }
     }

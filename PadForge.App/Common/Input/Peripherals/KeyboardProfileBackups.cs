@@ -288,7 +288,10 @@ namespace PadForge.Common.Input.Peripherals
         /// state, not settings, each the only copy of a profile PadForge
         /// wrote over, so a reset to defaults, which loads a fresh
         /// AppSettingsData, keeps them, as it keeps a Bliss-Box adapter's own
-        /// pictures (SettingsService.ResetToDefaults).</summary>
+        /// pictures (SettingsService.ResetToDefaults). A load that changes
+        /// what is held raises <see cref="PeripheralOutputs.StatusChanged"/>,
+        /// which wakes the HID lighting worker, asleep while no session is
+        /// open, to repair a unit the backups now say is owed.</summary>
         public static void LoadRegistry(IEnumerable<(string Product, int Profile, string Contents)> saved)
         {
             if (saved == null) return;
@@ -304,12 +307,27 @@ namespace PadForge.Common.Input.Peripherals
                 if (contents.Length < 3 || contents.Length > MaxContents) continue;
                 entries[product.Trim()] = new Entry((byte)profile, contents, 0);
             }
+            bool changed;
             lock (s_lock)
             {
+                changed = s_failures.Count > 0 || !SameEntries(s_entries, entries);
                 s_entries = entries;
                 s_failures.Clear();
                 Interlocked.Increment(ref s_version);
             }
+            if (changed) PeripheralOutputs.NotifyStatusChanged();
+        }
+
+        /// <summary>Whether two sets of backups hold the same profile and
+        /// contents for the same keys.</summary>
+        private static bool SameEntries(Dictionary<string, Entry> a, Dictionary<string, Entry> b)
+        {
+            if (a.Count != b.Count) return false;
+            foreach (var (key, entry) in a)
+                if (!b.TryGetValue(key, out var other) || other.Profile != entry.Profile
+                    || !entry.Contents.AsSpan().SequenceEqual(other.Contents))
+                    return false;
+            return true;
         }
 
         private static void Raise()

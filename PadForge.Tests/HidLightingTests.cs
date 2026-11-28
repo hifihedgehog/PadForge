@@ -780,6 +780,48 @@ namespace PadForge.Tests
             Assert.True(SpinWait.SpinUntil(() => backend.WaitMs != Timeout.Infinite, 30000), "the worker ticks while it holds the keyboard");
         }
 
+        /// <summary>With no session open and something due seconds away, a
+        /// container lookup here, the worker sleeps to that due, where it
+        /// woke every tick.</summary>
+        [Fact]
+        public void WithNoSessionOpen_TheWorkerSleepsToTheSoonestDue()
+        {
+            using var backend = new HidLightingBackend(null, Open, _ => Guid.Empty, Tick,
+                (path, frame, timeoutMs) => true, (_, _, _) => false, Wait, idleTickMs: 5);
+            backend.Start();
+            backend.Rescan(new[] { Spectrum });
+            Passes(backend);
+            Assert.True(SpinWait.SpinUntil(() => backend.WaitMs == HidLightingBackend.ContainerRetryMs, 30000),
+                $"the worker sleeps to the container lookup, its wait {backend.WaitMs} ms");
+            Advance(HidLightingBackend.ContainerRetryMs / 2);
+            Passes(backend);
+            Assert.Equal(HidLightingBackend.ContainerRetryMs / 2, backend.WaitMs);
+            Assert.Equal(0, Opens);
+        }
+
+        /// <summary>Backups loaded from the settings file change what a unit
+        /// is owed, so a load that changes them wakes the sleeping worker,
+        /// and a load that changes nothing leaves it asleep.</summary>
+        [Fact]
+        public void LoadedBackups_WakeTheSleepingWorker_WhenTheyChange()
+        {
+            using var backend = Started(Spectrum);
+            Assert.True(SpinWait.SpinUntil(() => backend.WaitMs == Timeout.Infinite, 30000), "the worker slept");
+            var saved = new[] { ("bench-keyboard", 5, "0102030405") };
+            int passes = backend.PassCount;
+            KeyboardProfileBackups.LoadRegistry(saved);
+            Assert.True(SpinWait.SpinUntil(() => backend.PassCount > passes, 30000), "the load woke the worker");
+            Assert.True(SpinWait.SpinUntil(() => backend.WaitMs == Timeout.Infinite, 30000), "the worker slept again");
+
+            passes = backend.PassCount;
+            KeyboardProfileBackups.LoadRegistry(saved);
+            Thread.Sleep(50);
+            Assert.Equal(passes, backend.PassCount);
+
+            KeyboardProfileBackups.LoadRegistry(new[] { ("bench-keyboard", 5, "0102030406") });
+            Assert.True(SpinWait.SpinUntil(() => backend.PassCount > passes, 30000), "the changed load woke the worker");
+        }
+
         [Fact]
         public void TheScan_ListsTheUnitAndPublishesItsLights_AndOpensNothing()
         {

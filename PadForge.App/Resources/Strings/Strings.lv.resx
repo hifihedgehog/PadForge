@@ -7010,8 +7010,8 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Pielāgots aptaujas biežums hercos</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Izvēlēts šim datoram</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Šim datoram izvēlēts pirmajā palaišanas reizē.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Šim datoram izvēlēts pirmajā palaišanas reizē: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Šim datoram izvēlēts automātiski.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Šim datoram izvēlēts automātiski: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Šim datoram izvēlēts atkārtoti.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Šim datoram izvēlēts atkārtoti: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Šim datoram nav izvēlēts neviens līmenis.</value></data>
@@ -7021,11 +7021,12 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Slēpt, kā tas tika izvēlēts</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Izvēlēties vēlreiz</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Izvēlēties šim datoram</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge šajā datorā izmērīja {1} savu ciklu. Mikrosekundes vienā ciklā, pamodināšanu ieskaitot: {2}. Loģisko procesoru skaits: {0}. Tiek izvēlēts ātrākais līmenis, kas nepārsniedz līmeni {3} un kurā PadForge aizņem ne vairāk kā {4} no visa procesora, kā to rāda uzdevumu pārvaldnieks.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge šajā datorā izmērīja {1} savu ciklu. Mikrosekundes vienā ciklā, pamodināšanu ieskaitot: {2}. Loģisko procesoru skaits: {0}. Tiek izvēlēts ātrākais līmenis, kas nepārsniedz līmeni {3} un kurā PadForge aizņem ne vairāk kā {4} no visa procesora, kā to rāda uzdevumu pārvaldnieks.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge šajā datorā izmērīja {1} savu ciklu. Mikrosekundes vienā ciklā, pamodināšanu ieskaitot: {2}. Loģisko procesoru skaits: {0}. Tiek izvēlēts ātrākais līmenis, kas nepārsniedz līmeni {3} un kurā šie cikli aizņem ne vairāk kā {4} no visa procesora.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge šajā datorā izmērīja {1} savu ciklu. Mikrosekundes vienā ciklā, pamodināšanu ieskaitot: {2}. Loģisko procesoru skaits: {0}. Tiek izvēlēts ātrākais līmenis, kas nepārsniedz līmeni {3} un kurā šie cikli aizņem ne vairāk kā {4} no visa procesora.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Biežums</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesors</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Šī datora laiks tiks mērīts, kad dzinējs startēs.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Pat lēnākais līmenis šajā datorā prasa vairāk, tāpēc PadForge izvēlas lēnāko.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Krāsas tiek sūtītas tieši uz {0}. Mainīgas krāsas, piemēram, krāsu cikls vai skaņai sekojošas krāsas, tai nenonāk. Nemainīga krāsa nonāk.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Visi faili (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profils (*{0})|*{0}</value></data>

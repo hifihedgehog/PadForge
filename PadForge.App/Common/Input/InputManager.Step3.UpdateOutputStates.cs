@@ -65,6 +65,8 @@ namespace PadForge.Common.Input
 
             // Clear the per-slot raw touchpad-click flags; they're re-OR'd per device below.
             System.Array.Clear(SlotRawTouchpadClick, 0, SlotRawTouchpadClick.Length);
+            // The steering resistance each slot's devices feed below.
+            BeginSteeringResistancePass();
 
             // Snapshot settings into pre-allocated buffer (no LINQ allocation).
             int snapshotCount;
@@ -95,13 +97,17 @@ namespace PadForge.Common.Input
                 if ((uint)us.MapTo < MaxPads && _slotSkip[us.MapTo])
                 {
                     if (!StillSkips(us)) _slotSkip[us.MapTo] = false;
-                    else if (!SlotShadow) continue;
+                    else if (!SlotShadow)
+                    {
+                        KeepSteeringResistance(us.MapTo);
+                        continue;
+                    }
                     else KeepForShadow(us);
                 }
                 try
                 {
                     // Find the device for this setting.
-                    UserDevice ud = FindOnlineDeviceByInstanceGuid(us.InstanceGuid);
+                    UserDevice ud = FindFirstDeviceByInstanceGuid(us.InstanceGuid);
                     if (ud == null)
                     {
                         NeutralizeOutputStates(us);
@@ -110,8 +116,14 @@ namespace PadForge.Common.Input
                     // Device exists but input temporarily unavailable — keep
                     // last valid OutputState to prevent transient zero glitches
                     // (e.g. output controller reading during state refresh).
+                    // An online device with no input yet keeps the slot's
+                    // steering resistance as it keeps its output states. An
+                    // offline one feeds the slot nothing, as a removed one.
                     if (!ud.IsOnline || ud.InputState == null)
+                    {
+                        if (ud.IsOnline) KeepSteeringResistance(us.MapTo);
                         continue;
+                    }
 
                     // Get the PadSetting with mapping rules.
                     PadSetting ps = us.GetPadSetting();
@@ -261,11 +273,14 @@ namespace PadForge.Common.Input
                 {
                     // Don't zero OutputState. Keep last valid state to prevent
                     // transient glitches from propagating through the pipeline.
+                    // The steering resistance keeps its value the same way.
+                    KeepSteeringResistance(us.MapTo);
                     RaiseDeviceError($"Error mapping device {us.InstanceGuid}", ex);
                 }
             }
 
             FinishSlotSkips(snapshotCount);
+            PublishSteeringResistance();
 
             // Disarm the memo so nothing that runs on this thread after the
             // pass (Step 4 macros, SOCD, tests driving eval helpers directly)
@@ -918,10 +933,10 @@ namespace PadForge.Common.Input
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid, int slotIndex)
         {
             float gx = 0f, gy = 0f;
-            // dt is the poll's own measured delta. ComputeAndAdvanceDelta is
+            // dt is the poll's own measured delta. CurrentFrameDelta is
             // a pure read of the once-per-poll cache, so calling it for both
             // axes is safe and gives them the same frame time.
-            float dt = (float)ComputeAndAdvanceDelta(slotIndex);
+            float dt = (float)CurrentFrameDelta(slotIndex);
             if (dt <= 0f) return (0f, 0f);
 
             for (int axis = 0; axis < 2; axis++)
@@ -977,7 +992,7 @@ namespace PadForge.Common.Input
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid, int slotIndex)
         {
             float tx = 0f, ty = 0f;
-            float dt = (float)ComputeAndAdvanceDelta(slotIndex);
+            float dt = (float)CurrentFrameDelta(slotIndex);
             if (dt <= 0f) return (0f, 0f);
             long now = System.Diagnostics.Stopwatch.GetTimestamp();
             long freq = System.Diagnostics.Stopwatch.Frequency;
@@ -1066,7 +1081,7 @@ namespace PadForge.Common.Input
             var runtime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
             if (runtime == null) return 0;
-            double dt = ComputeAndAdvanceDelta(slotIndex);
+            double dt = CurrentFrameDelta(slotIndex);
 
             int counts = 0;
             for (int i = 0; i < sources.Count; i++)
@@ -1184,14 +1199,40 @@ namespace PadForge.Common.Input
                 && TryGetEngineOwnedSource(legacyDesc, out string legacyClean, out bool legacyInv, out bool legacyHalf)
                 && legacyClean.StartsWith("IR Pointer ", StringComparison.Ordinal)
                 && !IsSourceSuppressedPostpone(slotIndex, thisDeviceGuid, legacyClean))
-                return new PadForge.Engine.Data.MappingSource
-                {
-                    Descriptor = legacyClean,
-                    Invert = legacyInv,
-                    HalfAxis = legacyHalf,
-                    DeviceGuid = thisDeviceGuid,
-                };
+                return LegacyIrPointerSource(legacyClean, legacyInv, legacyHalf, thisDeviceGuid);
             return null;
+        }
+
+        // The sources built from legacy "IR Pointer" entries, per thread.
+        // What the evaluator keeps on a source is drawn from that source's
+        // own fields, and the aim's state is kept by device, slot and axis,
+        // so a source handed out again reads as a new one would.
+        [ThreadStatic] private static System.Collections.Generic.List<PadForge.Engine.Data.MappingSource> _legacyIrPointerSources;
+
+        /// <summary>The source a legacy "IR Pointer" entry reads through,
+        /// built once per descriptor, invert, half axis and device and handed
+        /// out again after that.</summary>
+        private static PadForge.Engine.Data.MappingSource LegacyIrPointerSource(string descriptor, bool invert, bool half, string device)
+        {
+            var kept = _legacyIrPointerSources ??= new System.Collections.Generic.List<PadForge.Engine.Data.MappingSource>(4);
+            for (int i = 0; i < kept.Count; i++)
+            {
+                var s = kept[i];
+                if (s.Invert == invert && s.HalfAxis == half && string.Equals(s.Descriptor, descriptor, StringComparison.Ordinal)
+                    && string.Equals(s.DeviceGuid, device, StringComparison.Ordinal))
+                    return s;
+            }
+            // Devices come and go over a long run, so the oldest gives way.
+            if (kept.Count == 32) kept.RemoveAt(0);
+            var made = new PadForge.Engine.Data.MappingSource
+            {
+                Descriptor = descriptor,
+                Invert = invert,
+                HalfAxis = half,
+                DeviceGuid = device,
+            };
+            kept.Add(made);
+            return made;
         }
 
         /// <summary>Finds an ENGAGED "Touchpad N Pointer ..." source feeding
@@ -1472,7 +1513,7 @@ namespace PadForge.Common.Input
             // 18000=Down, 22500=DownLeft, 27000=Left, 31500=UpLeft.
             // Cardinals use ±67.5° tolerance; diagonals use ±22.5° (exact sector).
             // OrdinalIgnoreCase compares: ToLowerInvariant allocated a
-            // string per call on the 1 kHz path (4x per combined-DPad
+            // string per call on the poll path (4x per combined-DPad
             // config per device per tick).
             const System.StringComparison IC = System.StringComparison.OrdinalIgnoreCase;
             if (direction.Equals("up", IC)) return povValue >= 29250 || povValue <= 6750;
@@ -2184,7 +2225,7 @@ namespace PadForge.Common.Input
             if (string.IsNullOrEmpty(value)) return DeadZoneShape.ScaledRadial;
             // Range check instead of non-generic Enum.IsDefined, which
             // boxes the int per call on the tuning path (per device per
-            // 1 kHz tick).
+            // poll tick).
             if (int.TryParse(value, out int v)
                 && v >= 0 && v <= s_maxDeadZoneShape)
                 return (DeadZoneShape)v;
@@ -3037,7 +3078,7 @@ namespace PadForge.Common.Input
                 TickGyroMouseSources(state, mappingSet, thisDeviceGuid, slotIndex);
 
             // Touchpad: the same rate lane, for the same reason plus one. A
-            // pad reports near 250 Hz against a 1 kHz poll, so recomputing
+            // pad reports near 250 Hz against the default 1000 Hz poll, so recomputing
             // the delta per poll read zero three times in four and burst on
             // the fourth. This turns each report into a velocity and spends
             // it every poll until the next one arrives.
@@ -3217,7 +3258,7 @@ namespace PadForge.Common.Input
                 var (ccx, ccy) = PadForge.Engine.Common.Mapping.SourceCoercion.TickStickCoast(
                     slotIndex, thisDeviceGuid,
                     raw.MouseDeltaX / 32767f, raw.MouseDeltaY / 32767f,
-                    (float)ComputeAndAdvanceDelta(slotIndex),
+                    (float)CurrentFrameDelta(slotIndex),
                     System.Diagnostics.Stopwatch.GetTimestamp(),
                     System.Diagnostics.Stopwatch.Frequency,
                     coastOn, coastGlide);

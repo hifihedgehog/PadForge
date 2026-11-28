@@ -62,7 +62,9 @@ namespace PadForge.Services
             ["PollingRatePickPassMicroseconds"] = m => m.Settings.PollingRatePick?.PassMicroseconds ?? 0,
             ["PollingRatePickProcessors"] = m => m.Settings.PollingRatePick?.Processors ?? 0,
             ["PollingRatePickDate"] = m => m.Settings.PollingRatePick?.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-            ["PollingRatePickAtFirstLaunch"] = m => m.Settings.PollingRatePick?.AtFirstLaunch ?? false,
+            ["PollingRatePickAutomatic"] = m => m.Settings.PollingRatePick?.Automatic ?? false,
+            ["PollingRatePickProcessor"] = m => m.Settings.PollingRatePick?.Processor,
+            ["PollingRateChosen"] = m => m.Settings.PollingRateChosen,
         };
 
         /// <summary>Test seam: the web controller's layouts as their store
@@ -210,16 +212,50 @@ namespace PadForge.Services
         /// <summary>The lines of the system part beyond the first build's:
         /// Windows, the time zone, the drivers, the XInput library, the
         /// readers and the virtual controllers' switch.</summary>
+        /// <summary>Whether the window's driver cards are older than the
+        /// status timer's last pass, which reads no driver while the window
+        /// is hidden (DriverStatusLane). Set by the window. Null reads as
+        /// current.</summary>
+        internal static Func<bool> DriverCardsOwed;
+
+        /// <summary>The cards' own reads of HIDMaestro and HidHide, for a
+        /// recording made while the cards are owed. Any thread. Tests replace
+        /// them.</summary>
+        internal static Func<(bool Installed, string Version)> ReadHIDMaestroNow = () =>
+        {
+            bool installed = HIDMaestroRemoval.IsDriverInstalled(out string version);
+            return (installed, version);
+        };
+
+        internal static Func<(bool Installed, string Version)> ReadHidHideNow = () =>
+        {
+            try
+            {
+                bool installed = PadForge.Common.DriverInstaller.TryGetHidHideStatus(out string version);
+                return (installed, version ?? string.Empty);
+            }
+            catch { return (false, string.Empty); }
+        };
+
         public virtual void FactLines(List<string> into)
         {
             into.Add(WindowsLine());
             into.Add(TimeZoneLine());
             var settings = Main?.Settings;
+            bool maestro = settings?.IsHIDMaestroInstalled == true, hidHide = settings?.IsHidHideInstalled == true;
+            string maestroVersion = settings?.HIDMaestroVersion, hidHideVersion = settings?.HidHideVersion;
+            // A hidden window's cards are not read on the status timer, so a
+            // recording made then reads the two drivers itself.
+            if (settings != null && DriverCardsOwed?.Invoke() == true)
+            {
+                (maestro, maestroVersion) = ReadHIDMaestroNow();
+                (hidHide, hidHideVersion) = ReadHidHideNow();
+            }
             into.Add("Virtual controller driver: " + (settings == null ? "not known"
-                : settings.IsHIDMaestroInstalled ? "HIDMaestro " + (string.IsNullOrEmpty(settings.HIDMaestroVersion) ? "of no known version" : settings.HIDMaestroVersion)
+                : maestro ? "HIDMaestro " + (string.IsNullOrEmpty(maestroVersion) ? "of no known version" : maestroVersion)
                 : "HIDMaestro not installed"));
             into.Add("HidHide: " + (settings == null ? "not known"
-                : settings.IsHidHideInstalled ? (string.IsNullOrEmpty(settings.HidHideVersion) ? "of no known version" : settings.HidHideVersion) : "not installed"));
+                : hidHide ? (string.IsNullOrEmpty(hidHideVersion) ? "of no known version" : hidHideVersion) : "not installed"));
             into.Add(XInputReadBack.LibraryLine());
             into.Add("Readers: SDL, and Raw Input " + RawInputListener.Status);
             var engine = Engine;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Runtime.InteropServices;
 using PadForge.Engine;
 using static SDL3.SDL;
@@ -170,7 +171,39 @@ public sealed class GamepadSnapshotReadTests
             Assert.Equal(oldState.Buttons, newState.Buttons);
             Assert.Equal(oldState.Povs, newState.Povs);
             Assert.Equal(oldState.Sliders, newState.Sliders);
+
+            // The primary touchpad click, as the touchpad block picked it.
+            bool mappedClick = r.Next(2) == 0;
+            bool pressureClick = r.Next(2) == 0;
+            bool oldClick = mappedClick ? pad.GetGamepadButton(SDL_GAMEPAD_BUTTON_TOUCHPAD) : pressureClick;
+            Assert.Equal(oldClick, SdlDeviceWrapper.PrimaryTouchpadClick(in snapshot, mappedClick, pressureClick));
         }
+    }
+
+    /// <summary>A gamepad whose snapshot fails or says it is detached reads
+    /// as null, before a pooled state is touched, as SDL_JoystickConnected
+    /// returning false did. The test host runs no SDL, so the check is read
+    /// from the source.</summary>
+    [Fact]
+    public void ADetachedGamepad_ReadsAsNull()
+    {
+        var d = new DirectoryInfo(AppContext.BaseDirectory);
+        while (d != null && !File.Exists(Path.Combine(d.FullName, "PadForge.sln")))
+            d = d.Parent;
+        Assert.NotNull(d);
+        string source = File.ReadAllText(Path.Combine(d.FullName, "PadForge.Engine", "Common", "SdlDeviceWrapper.cs"))
+            .Replace("\r\n", "\n");
+        int read = source.IndexOf("public CustomInputState GetCurrentState(bool forceRaw = false)", StringComparison.Ordinal);
+        int end = source.IndexOf("\n        }\n", read, StringComparison.Ordinal);
+        Assert.True(read >= 0 && end > read);
+        string body = source.Substring(read, end - read);
+        const string refusal =
+            "                if (!SDL_GetGamepadSnapshot(GameController, out snapshot) || snapshot.connected == 0)\n"
+            + "                    return null;\n";
+        int check = body.IndexOf(refusal, StringComparison.Ordinal);
+        Assert.True(check >= 0, "the gamepad read does not refuse a failed or detached snapshot");
+        int pooled = body.IndexOf("GetGamepadState(in snapshot)", StringComparison.Ordinal);
+        Assert.True(pooled > check, "the refusal must come before the pooled read");
     }
 
     /// <summary>The touchpad block takes the click from the snapshot's

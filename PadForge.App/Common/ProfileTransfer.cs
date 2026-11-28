@@ -242,6 +242,9 @@ namespace PadForge.Common
             // Logitech LIGHTSYNC and Razer Sensa switches, each of which
             // becomes an assignment of its row.
             PeripheralSwitchMigration.MigrateImported(profile);
+            // One exported before HIDMaestro 2.4.1 holds its plain DualShock
+            // 3 (SIXAXIS) slots with the ten pressure fields empty.
+            DualShock3PressureFill.FillProfile(profile);
             profile.Id = Guid.NewGuid().ToString("N");
 
             // alias -> bundled file, written by Export. Absent on older

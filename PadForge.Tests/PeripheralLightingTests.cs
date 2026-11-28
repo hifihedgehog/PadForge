@@ -888,6 +888,40 @@ namespace PadForge.Tests
             Assert.Null(last);
         }
 
+        /// <summary>The phase the watcher last reported is written under the
+        /// lock ArmWatch reads it under, and the refreshes it asks for go out
+        /// after that lock is let go, so no other thread arms the watcher
+        /// from a half-made pass and the dispatcher is never called under
+        /// it.</summary>
+        [Fact]
+        public void TheWatcherWritesTheReportedPhase_UnderTheLockArmWatchReadsItUnder()
+        {
+            string source = AuditDelta20261002Tests.RepoText("PadForge.App", "Common", "Input", "Peripherals", "GameLightbarCapture.cs");
+            int start = source.IndexOf("private static void Watch()", StringComparison.Ordinal);
+            Assert.True(start >= 0, "Watch is in the file");
+            int end = source.IndexOf("internal static void ResetForTest()", start, StringComparison.Ordinal);
+            string watch = source.Substring(start, end - start);
+            int lockAt = watch.IndexOf("lock (s_watchLock)", StringComparison.Ordinal);
+            Assert.True(lockAt >= 0, "Watch takes s_watchLock");
+            int open = watch.IndexOf('{', lockAt);
+            int depth = 0, close = -1;
+            for (int i = open; i < watch.Length; i++)
+            {
+                if (watch[i] == '{') depth++;
+                else if (watch[i] == '}' && --depth == 0)
+                {
+                    close = i;
+                    break;
+                }
+            }
+            Assert.True(close > open, "the lock's block ends");
+            int write = watch.IndexOf("source.ReportedPhase = phase;", StringComparison.Ordinal);
+            Assert.InRange(write, open, close);
+            Assert.Equal(1, watch.Split("ReportedPhase =").Length - 1);
+            int refresh = watch.IndexOf("UserEffectsDispatcher.RequestPeripheralRefresh(", StringComparison.Ordinal);
+            Assert.True(refresh > close, "the refresh goes out after the lock is let go");
+        }
+
         /// <summary>The watcher looks when a phase is due to change: the end
         /// of the grace window, the lapse, and at once while a phase differs
         /// from the one it last reported. A controller with no game color

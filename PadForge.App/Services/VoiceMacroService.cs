@@ -43,7 +43,17 @@ namespace PadForge.Services
         public static event Action<string, string, float, bool> PhraseHeard;
 
         // ── Settings (persisted via SettingsService) ──
-        public static volatile bool Enabled;
+        /// <summary>Whether voice macros listen. A change wakes the worker.</summary>
+        public static bool Enabled
+        {
+            get => _enabled;
+            set
+            {
+                _enabled = value;
+                Active?.Wake();
+            }
+        }
+        private static volatile bool _enabled;
         public static float MinConfidence = 0.80f;
         /// <summary>0 = always listening, 1 = push-to-talk via the
         /// VoiceListenWhileHeld macro action.</summary>
@@ -150,20 +160,100 @@ namespace PadForge.Services
         private int _grammarGen;
         private int _lastGenSeen = -1;
         // Worker-thread only: unbuildable sources escalate their retry
-        // delay instead of paying a full engine construction every 1.5 s.
+        // delay instead of paying a full engine construction on every turn.
         private readonly Dictionary<string, (long Until, int Fails)> _buildBackoff = new();
         private long _nextBridgeRetry;
         private bool _lastVoskReady;
         private volatile bool _disposed;
         private Thread _worker;
 
+        /// <summary>Ends the worker's wait: something its reconcile reads
+        /// changed.</summary>
+        private readonly AutoResetEvent _wake = new(false);
+        private readonly Action _wakeAction;
+
         private VoiceMacroService()
         {
+            _wakeAction = Wake;
             VoicePhraseRegistry.RegistryChanged += OnRegistryChanged;
+            VoskModelStore.Changed += _wakeAction;
+            MicrophoneInputDevice.OpenChanged += _wakeAction;
+            AudioPassthroughService.BtMicLaneChanged += _wakeAction;
+            PadForge.Engine.Data.UserDevice.OnlineNotice += _wakeAction;
+        }
+
+        /// <summary>Brings the worker's next reconcile forward. Any thread,
+        /// never blocks.</summary>
+        internal void Wake()
+        {
+            try { _wake.Set(); } catch (ObjectDisposedException) { }
         }
 
         private void OnRegistryChanged(object s, EventArgs e)
-            => Interlocked.Increment(ref _grammarGen);
+        {
+            Interlocked.Increment(ref _grammarGen);
+            Wake();
+        }
+
+        /// <summary>Reconcile turns the worker has made, for the test of its
+        /// wait.</summary>
+        internal int TurnCount => Volatile.Read(ref _turns);
+        private int _turns;
+
+        /// <summary>The wait the worker last chose, for the tests.</summary>
+        internal int WaitMs => Volatile.Read(ref _waitMs);
+        private int _waitMs;
+
+        /// <summary>The keys the last reconcile wanted, for the backoff's due
+        /// time. Worker thread only.</summary>
+        private readonly HashSet<string> _lastDesired = new(StringComparer.Ordinal);
+
+        /// <summary>The worker's wait after a turn. Its inputs each wake it:
+        /// the phrase registry, Enabled, the Vosk store's state, the open
+        /// microphones, a pad's Bluetooth microphone lane and any row's
+        /// online state. Its due times: a source waiting out its build
+        /// backoff, an endpoint session not yet bridged to its pad (the 10 s
+        /// retry), a failed Vosk unpack's retry, and the capture-endpoint
+        /// answers a reconcile used, cached for 5 s
+        /// (<see cref="PadMicSurfacesAsEndpoint"/>). With none, no
+        /// timeout.</summary>
+        internal static int NextWaitMs(long now, IEnumerable<long> dues)
+        {
+            long due = long.MaxValue;
+            foreach (long at in dues)
+                if (at > 0 && at < due) due = at;
+            if (due == long.MaxValue) return Timeout.Infinite;
+            return (int)Math.Clamp(due - now, 1, int.MaxValue);
+        }
+
+        private IEnumerable<long> DueTimes()
+        {
+            foreach (var key in _lastDesired)
+                if (_buildBackoff.TryGetValue(key, out var bo)) yield return bo.Until;
+            bool unbridged = false;
+            lock (_sessionsLock)
+                foreach (var s2 in _sessions.Values)
+                    if (s2.EndpointId != null && s2.BridgePadGuid == Guid.Empty) { unbridged = true; break; }
+            if (unbridged) yield return _nextBridgeRetry;
+            if (Enabled && VoicePhraseRegistry.Count > 0) yield return VoskModelStore.RetryAtTicks;
+            long surface = Interlocked.Read(ref s_surfaceDueAt);
+            if (surface != long.MaxValue) yield return surface;
+        }
+
+        /// <summary>The soonest expiry of the capture-endpoint answers the
+        /// last reconcile read, or long.MaxValue for none.</summary>
+        private static long s_surfaceDueAt = long.MaxValue;
+
+        private static void NoteSurfaceDue(long until)
+        {
+            long seen = Interlocked.Read(ref s_surfaceDueAt);
+            while (until < seen)
+            {
+                long was = Interlocked.CompareExchange(ref s_surfaceDueAt, until, seen);
+                if (was == seen) return;
+                seen = was;
+            }
+        }
 
         /// <summary>Reconciles sessions against the microphones that should
         /// be listening. Grammar or registry changes bump the generation and
@@ -186,9 +276,13 @@ namespace PadForge.Services
                     }
                     int gen = _grammarGen;
                     if (gen != _lastGenSeen) { _lastGenSeen = gen; _buildBackoff.Clear(); }
+                    Interlocked.Increment(ref _turns);
+                    Interlocked.Exchange(ref s_surfaceDueAt, long.MaxValue);
                     var desired = Enabled && VoicePhraseRegistry.Count > 0
                         ? ComputeDesiredSources()
                         : new List<(string Key, string Name, Guid Pad, string Endpoint)>();
+                    _lastDesired.Clear();
+                    foreach (var d in desired) _lastDesired.Add(d.Key);
 
                     // Tear down sessions whose source vanished or whose
                     // grammar is stale. Mutation under the lock, the work
@@ -260,7 +354,12 @@ namespace PadForge.Services
                     }
                 }
                 catch { }
-                Thread.Sleep(1500);
+                int wait;
+                try { wait = NextWaitMs(Environment.TickCount64, DueTimes()); }
+                catch { wait = 1500; }
+                Volatile.Write(ref _waitMs, wait);
+                try { _wake.WaitOne(wait); }
+                catch (ObjectDisposedException) { break; }
             }
             lock (_sessionsLock)
             {
@@ -341,7 +440,10 @@ namespace PadForge.Services
             // enough for a plug event and invisible to the poll thread.
             long now = Environment.TickCount64;
             if (_surfaceCache.TryGetValue(ud.InstanceGuid, out var hit) && now < hit.Until)
+            {
+                NoteSurfaceDue(hit.Until);
                 return hit.Value;
+            }
             bool value = false;
             try
             {
@@ -356,6 +458,7 @@ namespace PadForge.Services
             }
             catch { }
             _surfaceCache[ud.InstanceGuid] = (now + 5000, value);
+            NoteSurfaceDue(now + 5000);
             return value;
         }
 
@@ -872,6 +975,11 @@ namespace PadForge.Services
         {
             _disposed = true;
             VoicePhraseRegistry.RegistryChanged -= OnRegistryChanged;
+            VoskModelStore.Changed -= _wakeAction;
+            MicrophoneInputDevice.OpenChanged -= _wakeAction;
+            AudioPassthroughService.BtMicLaneChanged -= _wakeAction;
+            PadForge.Engine.Data.UserDevice.OnlineNotice -= _wakeAction;
+            Wake();
             try { _worker?.Join(2000); } catch { }
         }
 

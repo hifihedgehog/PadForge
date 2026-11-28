@@ -55,9 +55,11 @@ namespace PadForge.Common.Input
         /// False when it is not.</summary>
         bool Start();
 
-        /// <summary>Drops what <see cref="Start"/> created: the App SDK
-        /// runtime's initializer, and nothing for the other APIs. Dropping it
-        /// does not unload the runtime's DLLs. Microsoft's projection has the
+        /// <summary>Drops what <see cref="Start"/> created and what the
+        /// backend made since: the App SDK runtime's initializer, and the
+        /// endpoint watch of either Windows MIDI Services API
+        /// (<see cref="WatchEndpoints"/>). Dropping the initializer does not
+        /// unload the runtime's DLLs. Microsoft's projection has the
         /// native Shutdown commented out of ShutdownSdkRuntime (rc-3 and rc-4
         /// MidiDesktopAppSdkInitializer.cs), so Dispose makes no native call.
         /// <paramref name="skipDispose"/> drops the initializer without its
@@ -81,6 +83,26 @@ namespace PadForge.Common.Input
         /// <summary>The endpoints a client can connect to: normal message
         /// endpoints only, with their names.</summary>
         List<(string Id, string Name)> EnumerateNormalEndpoints();
+
+        /// <summary>Starts a watch of the endpoints unless one reports, and
+        /// says whether one does (<see cref="MidiEndpointWatch"/>).
+        /// <paramref name="changed"/> hears each endpoint added, removed or
+        /// changed, and the watch's end. The two Windows MIDI Services APIs
+        /// watch, the legacy API does not. Never from the polling
+        /// thread.</summary>
+        bool WatchEndpoints(Action changed) => false;
+
+        /// <summary>Whether a watch of the endpoints reports now: a flag, and
+        /// the watcher's status, which the SDK reads from its Windows device
+        /// watcher with no lock and no call to the service
+        /// (MidiEndpointDeviceWatcher.cpp Status). Safe from the polling
+        /// thread.</summary>
+        bool EndpointsWatched => false;
+
+        /// <summary>The ids of the normal message endpoints the reporting
+        /// endpoint watch lists, or null with none reporting. Never from the
+        /// polling thread.</summary>
+        List<string> WatchedNormalEndpointIds() => null;
     }
 
     /// <summary>An open virtual device, or under the legacy API an open

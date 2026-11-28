@@ -294,6 +294,12 @@ namespace PadForge.Engine
             /// <summary>Human-readable name extracted from the device interface path.</summary>
             public string Name;
 
+            /// <summary>Whether <see cref="Name"/> is the generic one
+            /// <see cref="ExtractFriendlyName(string, uint, out bool)"/> falls
+            /// back to, since neither a product string nor a registry name
+            /// read.</summary>
+            public bool NameIsFallback;
+
             /// <summary>Device interface path (e.g. \\?\HID#VID_1234&amp;PID_5678#...).</summary>
             public string DevicePath;
 
@@ -720,13 +726,14 @@ namespace PadForge.Engine
                     continue;
 
                 string devicePath = GetDeviceName(hDevice);
-                string friendlyName = ExtractFriendlyName(devicePath, RIM_TYPEHID);
+                string friendlyName = ExtractFriendlyName(devicePath, RIM_TYPEHID, out bool nameFallback);
                 GetDeviceVidPid(hDevice, devicePath, out ushort vid, out ushort pid);
 
                 matches.Add(new DeviceInfo
                 {
                     Handle = hDevice,
                     Name = friendlyName,
+                    NameIsFallback = nameFallback,
                     DevicePath = devicePath ?? string.Empty,
                     Type = RIM_TYPEHID,
                     VendorId = vid,
@@ -784,7 +791,7 @@ namespace PadForge.Engine
                     continue;
 
                 string devicePath = GetDeviceName(hDevice);
-                string friendlyName = ExtractFriendlyName(devicePath, targetType);
+                string friendlyName = ExtractFriendlyName(devicePath, targetType, out bool nameFallback);
 
                 GetDeviceVidPid(hDevice, devicePath, out ushort vid, out ushort pid);
 
@@ -792,6 +799,7 @@ namespace PadForge.Engine
                 {
                     Handle = hDevice,
                     Name = friendlyName,
+                    NameIsFallback = nameFallback,
                     DevicePath = devicePath ?? string.Empty,
                     Type = targetType,
                     VendorId = vid,
@@ -924,11 +932,18 @@ namespace PadForge.Engine
         ///   5. Generic "Keyboard" / "Mouse"
         /// </summary>
         public static string ExtractFriendlyName(string devicePath, uint type)
+            => ExtractFriendlyName(devicePath, type, out _);
+
+        /// <summary>The name, and in <paramref name="fallback"/> whether it is
+        /// the VID:PID label or the generic one, since neither a product
+        /// string nor a registry name read.</summary>
+        public static string ExtractFriendlyName(string devicePath, uint type, out bool fallback)
         {
-            string fallback = type == RIM_TYPEKEYBOARD ? "Keyboard"
+            fallback = false;
+            string generic = type == RIM_TYPEKEYBOARD ? "Keyboard"
                 : type == RIM_TYPEHID ? "Consumer Control"
                 : "Mouse";
-            if (string.IsNullOrEmpty(devicePath)) return fallback;
+            if (string.IsNullOrEmpty(devicePath)) { fallback = true; return generic; }
 
             // 1. HID product string (works for some USB HID devices).
             string hidName = TryGetHidProductString(devicePath);
@@ -959,10 +974,11 @@ namespace PadForge.Engine
             if (pidIdx >= 0 && pidIdx + 8 <= upper.Length)
                 pid = upper.Substring(pidIdx + 4, 4);
 
+            fallback = true;
             if (vid != null && pid != null)
-                return $"{fallback} ({vid}:{pid})";
+                return $"{generic} ({vid}:{pid})";
 
-            return fallback;
+            return generic;
         }
 
         /// <summary>

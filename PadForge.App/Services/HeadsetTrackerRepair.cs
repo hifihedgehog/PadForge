@@ -332,25 +332,49 @@ namespace PadForge.Services
             }
         }
 
-        /// <summary>Whether a present Bluetooth-enumerated node has a child at
-        /// CM_PROB_FAILED_START: 1 yes, 0 no, -1 when Windows did not answer.
-        /// Every node <see cref="FindFailedStartNode"/> counts is such a child
-        /// (present, failed start, a BTHENUM parent), so 0 means that walk
-        /// would count none. Reads the BTHENUM device ids and the children of
-        /// the present ones, not every node of every class.</summary>
-        internal static int FailedBluetoothChild()
+        /// <summary>What a look for failed head-tracker nodes found: how many
+        /// (-1 when Windows did not answer), and the instance id and first
+        /// hardware id of the last one.</summary>
+        internal readonly record struct FailedTrackers(int Matches, string Instance, string HardwareId)
+        {
+            internal static readonly FailedTrackers NoAnswer = new(-1, null, null);
+        }
+
+        /// <summary>Whether a node's hardware ids carry the head-tracker
+        /// collection, UP:0020_U:00E1.</summary>
+        internal static bool IsHeadTracker(string[] hardwareIds)
+        {
+            if (hardwareIds == null) return false;
+            foreach (var hw in hardwareIds)
+                if (hw.IndexOf("UP:0020_U:00E1", StringComparison.OrdinalIgnoreCase) >= 0)
+                    return true;
+            return false;
+        }
+
+        /// <summary>The head-tracker nodes that failed their start, found from
+        /// the Bluetooth side: the children of present Bluetooth-enumerated
+        /// nodes at CM_PROB_FAILED_START, which are the nodes
+        /// <see cref="FindFailedStartNode"/> tests (present, failed start, a
+        /// BTHENUM parent), matched on their hardware ids as that walk matches
+        /// them. Reads the BTHENUM device ids, the children of the present
+        /// ones and the ids of a failed child, not every node of every class.
+        /// <see cref="FailedTrackers.NoAnswer"/> when Windows did not answer
+        /// or a failed child's ids did not read, which the walk then
+        /// settles.</summary>
+        internal static FailedTrackers FailedTrackerChildren()
         {
             try
             {
                 for (int attempt = 0; attempt < 3; attempt++)
                 {
                     if (CM_Get_Device_ID_List_Size(out uint length, "BTHENUM", CM_GETIDLIST_FILTER_ENUMERATOR) != CR_SUCCESS)
-                        return -1;
-                    if (length <= 1) return 0;
+                        return FailedTrackers.NoAnswer;
+                    if (length <= 1) return new FailedTrackers(0, null, null);
                     var buffer = new char[length];
                     uint cr = CM_Get_Device_ID_List("BTHENUM", buffer, length, CM_GETIDLIST_FILTER_ENUMERATOR);
                     if (cr == CR_BUFFER_SMALL) continue;
-                    if (cr != CR_SUCCESS) return -1;
+                    if (cr != CR_SUCCESS) return FailedTrackers.NoAnswer;
+                    System.Collections.Generic.List<(string Instance, string[] HardwareIds)> failed = null;
                     int start = 0;
                     for (int i = 0; i < buffer.Length; i++)
                     {
@@ -363,20 +387,108 @@ namespace PadForge.Services
                         if (CM_Get_Child(out uint child, parent, 0) != CR_SUCCESS) continue;
                         do
                         {
-                            if (CM_Get_DevNode_Status(out _, out uint problem, child, 0) == CR_SUCCESS
-                                && problem == CM_PROB_FAILED_START)
-                                return 1;
+                            if (CM_Get_DevNode_Status(out _, out uint problem, child, 0) != CR_SUCCESS
+                                || problem != CM_PROB_FAILED_START)
+                                continue;
+                            var childId = new StringBuilder(MAX_DEVICE_ID_LEN);
+                            (failed ??= new()).Add((
+                                CM_Get_Device_ID(child, childId, childId.Capacity, 0) == CR_SUCCESS ? childId.ToString() : null,
+                                DevNodeHardwareIds(child)));
                         }
                         while (CM_Get_Sibling(out child, child, 0) == CR_SUCCESS);
                     }
-                    return 0;
+                    return TallyFailedChildren(failed);
                 }
-                return -1;
+                return FailedTrackers.NoAnswer;
             }
             catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
             {
-                return -1;
+                return FailedTrackers.NoAnswer;
             }
+        }
+
+        /// <summary>The answer for the failed Bluetooth children read: each
+        /// one's device id and hardware ids, null where they did not read.
+        /// A child with either unread gives no answer. Otherwise the head
+        /// trackers among them are counted, and the last one's instance and
+        /// first hardware id kept, as <see cref="FindFailedStartNode"/> keeps
+        /// them.</summary>
+        internal static FailedTrackers TallyFailedChildren(
+            System.Collections.Generic.IReadOnlyList<(string Instance, string[] HardwareIds)> failed)
+        {
+            int matches = 0;
+            string instance = null, hardware = null;
+            if (failed != null)
+                foreach (var child in failed)
+                {
+                    if (child.Instance == null || child.HardwareIds == null || child.HardwareIds.Length == 0)
+                        return FailedTrackers.NoAnswer;
+                    if (!IsHeadTracker(child.HardwareIds)) continue;
+                    matches++;
+                    instance = child.Instance;
+                    hardware = child.HardwareIds[0];
+                }
+            return new FailedTrackers(matches, instance, hardware);
+        }
+
+        /// <summary>Test seam, read only: for every present node, whether
+        /// <see cref="DevNodeHardwareIds"/> reads what
+        /// <see cref="GetMultiSzProperty"/> reads, and what the read answers
+        /// to no buffer and a zero length on the first node.</summary>
+        internal static (int Compared, System.Collections.Generic.List<string> Differ, uint NoBufferAnswer) CompareHardwareIdReadsForTest()
+        {
+            var differ = new System.Collections.Generic.List<string>();
+            int compared = 0;
+            uint noBuffer = uint.MaxValue;
+            IntPtr set = SetupDiGetClassDevs(IntPtr.Zero, null, IntPtr.Zero, DIGCF_ALLCLASSES | DIGCF_PRESENT);
+            if (set == IntPtr.Zero || set == new IntPtr(-1)) return (0, differ, noBuffer);
+            try
+            {
+                var dev = new SP_DEVINFO_DATA { cbSize = Marshal.SizeOf<SP_DEVINFO_DATA>() };
+                for (uint index = 0; SetupDiEnumDeviceInfo(set, index, ref dev); index++)
+                {
+                    if (index == 0)
+                    {
+                        uint zero = 0;
+                        noBuffer = CM_Get_DevNode_Registry_Property(dev.DevInst, CM_DRP_HARDWAREID, out _, null, ref zero, 0);
+                    }
+                    string[] setupDi = GetMultiSzProperty(set, ref dev, SPDRP_HARDWAREID);
+                    string[] cm = DevNodeHardwareIds(dev.DevInst);
+                    compared++;
+                    if ((setupDi == null || setupDi.Length == 0) && cm == null) continue;
+                    if (setupDi == null || cm == null || !System.Linq.Enumerable.SequenceEqual(setupDi, cm))
+                    {
+                        var id = new StringBuilder(MAX_DEVICE_ID_LEN);
+                        SetupDiGetDeviceInstanceId(set, ref dev, id, id.Capacity, out _);
+                        differ.Add(id.ToString());
+                    }
+                }
+            }
+            finally
+            {
+                SetupDiDestroyDeviceInfoList(set);
+            }
+            return (compared, differ, noBuffer);
+        }
+
+        /// <summary>A node's hardware ids (CM_DRP_HARDWAREID), the value
+        /// <see cref="GetMultiSzProperty"/> reads through SetupDi, or null
+        /// when they do not read. A buffer is always passed on the first
+        /// read, and one too small is read again at the length Windows asked
+        /// for.</summary>
+        private static string[] DevNodeHardwareIds(uint devInst)
+        {
+            var buffer = new byte[512];
+            uint length = (uint)buffer.Length;
+            uint cr = CM_Get_DevNode_Registry_Property(devInst, CM_DRP_HARDWAREID, out _, buffer, ref length, 0);
+            if (cr == CR_BUFFER_SMALL && length > buffer.Length && length <= 65536)
+            {
+                buffer = new byte[length];
+                cr = CM_Get_DevNode_Registry_Property(devInst, CM_DRP_HARDWAREID, out _, buffer, ref length, 0);
+            }
+            if (cr != CR_SUCCESS || length == 0) return null;
+            return Encoding.Unicode.GetString(buffer, 0, (int)Math.Min(length, (uint)buffer.Length))
+                .Split('\0', StringSplitOptions.RemoveEmptyEntries);
         }
 
         private static readonly Guid HidInterfaceClass = new("4D1E55B2-F16F-11CF-88CB-001111000030");
@@ -420,10 +532,10 @@ namespace PadForge.Services
         /// <summary>
         /// Detection half of the reference's useGenericHidDriver: scan for
         /// present nodes at CM_PROB_FAILED_START under a BTHENUM parent
-        /// whose hardware ID carries UP:0020_U:00E1. Cheap enough to run
-        /// every sweep (one SetupDi pass), so a node that appears right
-        /// after a Bluetooth connect is caught within one sweep interval
-        /// instead of waiting out a blanket cooldown. Returns the match
+        /// whose hardware ID carries UP:0020_U:00E1, walking every present
+        /// node of every class. The sweep reads the same nodes from the
+        /// Bluetooth side (<see cref="FailedTrackerChildren"/>) and walks
+        /// here only when that read got no answer. Returns the match
         /// count; instance and hardware ID are those of the last match.
         /// </summary>
         internal static int FindFailedStartNode(out string instanceId, out string hardwareId)
@@ -450,11 +562,7 @@ namespace PadForge.Services
 
                     string[] hardwareIds = GetMultiSzProperty(set, ref dev, SPDRP_HARDWAREID);
                     if (hardwareIds == null || hardwareIds.Length == 0) continue;
-                    bool headTracker = false;
-                    foreach (var hw in hardwareIds)
-                        if (hw.IndexOf("UP:0020_U:00E1", StringComparison.OrdinalIgnoreCase) >= 0)
-                        { headTracker = true; break; }
-                    if (!headTracker) continue;
+                    if (!IsHeadTracker(hardwareIds)) continue;
 
                     var id = new StringBuilder(MAX_DEVICE_ID_LEN);
                     if (!SetupDiGetDeviceInstanceId(set, ref dev, id, id.Capacity, out _)) continue;
@@ -554,6 +662,7 @@ namespace PadForge.Services
         private const uint DIGCF_PRESENT = 0x02;
         private const uint DIGCF_ALLCLASSES = 0x04;
         private const uint SPDRP_HARDWAREID = 0x01;
+        private const uint CM_DRP_HARDWAREID = 0x02;
         private const uint CM_PROB_FAILED_START = 10;
         private const uint CR_SUCCESS = 0;
         // cfgmgr32.h's value. It was 4, CM_LOCATE_DEVNODE_NOVALIDATION,
@@ -694,6 +803,10 @@ namespace PadForge.Services
 
         [DllImport("cfgmgr32.dll")]
         private static extern uint CM_Get_DevNode_Status(out uint status, out uint problem, uint devInst, uint flags);
+
+        [DllImport("cfgmgr32.dll", EntryPoint = "CM_Get_DevNode_Registry_PropertyW")]
+        private static extern uint CM_Get_DevNode_Registry_Property(uint devInst, uint property, out uint regType,
+            [Out] byte[] buffer, ref uint length, uint flags);
 
         [DllImport("cfgmgr32.dll")]
         private static extern uint CM_Get_Child(out uint child, uint devInst, uint flags);

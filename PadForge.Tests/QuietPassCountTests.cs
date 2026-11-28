@@ -108,7 +108,7 @@ namespace PadForge.Tests
 
                 string word = count.Word(out string detail);
                 Assert.Equal(" same=4/5/9,top=054C:0CE6=3/3", word);
-                Assert.Matches(@"^QUIET passes=9 cost=[0-9.]+us reads=[0-9.]+us parts pre=[0-9.]+ gather=[0-9.]+ holds=[0-9.]+ derived=[0-9.]+ post=[0-9.]+ remote=[0-9.]+ gyro=[0-9.]+ route=[0-9.]+ mirror=[0-9.]+ motion=[0-9.]+ rowsetup=[0-9.]+ gamepad=[0-9.]+ lanes=[0-9.]+ rows=[0-9.]+ combine=[0-9.]+ causes=[0-9.]+ macros=[0-9.]+ osk=[0-9.]+ hooks=[0-9.]+ subs travel=[0-9.]+ bass=[0-9.]+ vib=[0-9.]+ gatekey=[0-9.]+ list=[0-9.]+ drain=[0-9.]+ publish=[0-9.]+ tilt=[0-9.]+ idle=[0-9.]+ gestures=[0-9.]+ menus=[0-9.]+ pulls=[0-9.]+ feedback=[0-9.]+ late=[0-9.]+ memo=[0-9.]+ consumed=[0-9.]+ frame=[0-9.]+ skips=[0-9.]+ players=[0-9.]+ audio=[0-9.]+ assign=[0-9.]+ \| ", detail);
+                Assert.Matches(@"^QUIET passes=9 cost=[0-9.]+us reads=[0-9.]+us parts pre=[0-9.]+ gather=[0-9.]+ holds=[0-9.]+ derived=[0-9.]+ post=[0-9.]+ remote=[0-9.]+ gyro=[0-9.]+ route=[0-9.]+ mirror=[0-9.]+ motion=[0-9.]+ rowsetup=[0-9.]+ gamepad=[0-9.]+ lanes=[0-9.]+ rows=[0-9.]+ combine=[0-9.]+ causes=[0-9.]+ macros=[0-9.]+ osk=[0-9.]+ hooks=[0-9.]+ subs travel=[0-9.]+ bass=[0-9.]+ vib=[0-9.]+ gatekey=[0-9.]+ list=[0-9.]+ drain=[0-9.]+ publish=[0-9.]+ tilt=[0-9.]+ idle=[0-9.]+ gestures=[0-9.]+ menus=[0-9.]+ pulls=[0-9.]+ feedback=[0-9.]+ late=[0-9.]+ memo=[0-9.]+ consumed=[0-9.]+ frame=[0-9.]+ skips=[0-9.]+ players=[0-9.]+ audio=[0-9.]+ \| ", detail);
                 Assert.Contains("| 054C:0CE6 \"Quiet probe\" slots=0+2 changed=3/3 | 045E:0B13 \"Quiet probe\" slots=- changed=2/1", detail);
 
                 // The next window starts from nothing.

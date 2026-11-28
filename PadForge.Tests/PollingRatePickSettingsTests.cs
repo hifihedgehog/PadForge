@@ -78,7 +78,17 @@ namespace PadForge.Tests
         private static XElement App(string path)
             => XDocument.Load(path).Root.Elements().Single(e => e.Name.LocalName == "AppSettings");
 
-        private static readonly PollingRatePick Example = new(500, 31.25, 4, new DateTime(2026, 11, 27), AtFirstLaunch: true);
+        private static readonly PollingRatePick Example = new(500, 31.25, 4, new DateTime(2026, 11, 27), Automatic: true);
+
+        /// <summary><see cref="Example"/> made on this PC.</summary>
+        private static PollingRatePick Here => Example with { Processors = Environment.ProcessorCount, Processor = PollingRateLevels.ThisProcessor };
+
+        /// <summary>A pick's fields as a file holds them.</summary>
+        private static string PickXml(int processors, string processor)
+            => "<PollingRatePickHz>500</PollingRatePickHz><PollingRatePickPassMicroseconds>31.25</PollingRatePickPassMicroseconds>"
+                + "<PollingRatePickProcessors>" + processors + "</PollingRatePickProcessors><PollingRatePickDate>2026-11-27</PollingRatePickDate>"
+                + "<PollingRatePickAutomatic>true</PollingRatePickAutomatic>"
+                + (processor == null ? "" : "<PollingRatePickProcessor>" + System.Security.SecurityElement.Escape(processor) + "</PollingRatePickProcessor>");
 
         /// <summary>The bench switch PADFORGE_SETTINGS_FILE runs a copy of
         /// the settings file in place of the one beside the exe.</summary>
@@ -165,7 +175,7 @@ namespace PadForge.Tests
         {
             var (vm, settings) = Arrange();
             settings.LoadFromFile(OldFile(""));
-            vm.Settings.TakePollingRatePick(Example, keepRate: false);
+            vm.Settings.TakePollingRatePick(Here, keepRate: false);
             Assert.False(vm.Settings.PollingRatePickOwed);
             Assert.Equal(500, vm.Settings.PollingRateHz);
             string path = TempFile();
@@ -174,13 +184,16 @@ namespace PadForge.Tests
             Assert.Equal("500", (string)app.Element("PollingRateHz"));
             Assert.Equal("500", (string)app.Element("PollingRatePickHz"));
             Assert.Equal("31.25", (string)app.Element("PollingRatePickPassMicroseconds"));
-            Assert.Equal("4", (string)app.Element("PollingRatePickProcessors"));
+            Assert.Equal(Environment.ProcessorCount.ToString(System.Globalization.CultureInfo.InvariantCulture), (string)app.Element("PollingRatePickProcessors"));
             Assert.Equal("2026-11-27", (string)app.Element("PollingRatePickDate"));
-            Assert.Equal("true", (string)app.Element("PollingRatePickAtFirstLaunch"));
+            Assert.Equal("true", (string)app.Element("PollingRatePickAutomatic"));
+            Assert.Equal(PollingRateLevels.ThisProcessor, (string)app.Element("PollingRatePickProcessor") ?? string.Empty);
+            // A pick's rate is no rate the user chose.
+            Assert.Null(app.Element("PollingRateChosen"));
 
             var (vm2, settings2) = Arrange();
             settings2.LoadFromFile(path);
-            Assert.Equal(Example, vm2.Settings.PollingRatePick);
+            Assert.Equal(Here, vm2.Settings.PollingRatePick);
             Assert.Equal(500, vm2.Settings.PollingRateHz);
             Assert.False(vm2.Settings.PollingRatePickOwed);
         }
@@ -227,9 +240,163 @@ namespace PadForge.Tests
         [InlineData(500, 31.25, 4, "27/11/2026", false)]
         public void APickIsReadOnlyWhenEveryFieldHoldsOne(int hz, double us, int cpus, string date, bool read)
         {
-            var pick = PollingRateLevels.ReadPick(hz, us, cpus, date, atFirstLaunch: true);
+            var pick = PollingRateLevels.ReadPick(hz, us, cpus, date, automatic: true, processor: null);
             Assert.Equal(read, pick != null);
             if (read) Assert.Equal(Example, pick);
+        }
+
+        /// <summary>A pick is this PC's when it was made on as many logical
+        /// processors of the same model. The model is the processor's name,
+        /// never a user's or the machine's.</summary>
+        [Fact]
+        public void APickIsThisPcsOnlyOnItsProcessorsAndModel()
+        {
+            Assert.True(PollingRateLevels.MadeOn(Example with { Processor = "Model A" }, 4, "Model A"));
+            Assert.False(PollingRateLevels.MadeOn(Example with { Processor = "Model A" }, 8, "Model A"));
+            Assert.False(PollingRateLevels.MadeOn(Example with { Processor = "Model A" }, 4, "Model B"));
+            // A pick that names none is another PC's where this one has a name.
+            Assert.False(PollingRateLevels.MadeOn(Example, 4, "Model A"));
+            Assert.True(PollingRateLevels.MadeOn(Example, 4, ""));
+            Assert.True(PollingRateLevels.MadeHere(Here));
+            string model = PollingRateLevels.ThisProcessor;
+            if (model.Length > 0)
+            {
+                Assert.DoesNotContain(Environment.MachineName, model, StringComparison.OrdinalIgnoreCase);
+                Assert.DoesNotContain(Environment.UserName, model, StringComparison.OrdinalIgnoreCase);
+            }
+        }
+
+        /// <summary>A settings file copied with the PadForge folder from
+        /// another PC: the pick made there shows as none on this one. While
+        /// the rate is still that pick's and the user never chose one, this
+        /// PC owes its own pick, as a file with no rate does. A rate the user
+        /// chose, the pick's level among them, stays, and so does any other
+        /// rate.</summary>
+        [Theory]
+        [InlineData(false, 500, true)]
+        [InlineData(true, 500, false)]
+        [InlineData(false, 250, false)]
+        public void ACopyFromAnotherPc_ShowsNoPick_AndOwesOneOnlyForARateNeverChosen(bool chosen, int rate, bool owed)
+        {
+            foreach (var (processors, processor) in new[]
+            {
+                (Environment.ProcessorCount + 1, PollingRateLevels.ThisProcessor),
+                (Environment.ProcessorCount, PollingRateLevels.ThisProcessor + " (another model)"),
+            })
+            {
+                var (vm, settings) = Arrange();
+                settings.LoadFromFile(OldFile("<PollingRateHz>" + rate + "</PollingRateHz>" + PickXml(processors, processor)
+                    + (chosen ? "<PollingRateChosen>true</PollingRateChosen>" : "")));
+                Assert.Null(vm.Settings.PollingRatePick);
+                Assert.Equal("No level has been picked for this PC. Higher rates answer sooner and use more processor time.",
+                    vm.Settings.PollingPickLead);
+                Assert.Equal(owed, vm.Settings.PollingRatePickOwed);
+                Assert.Equal(owed ? InputManager.DefaultPollingRateHz : rate, vm.Settings.PollingRateHz);
+                Assert.Equal(chosen, vm.Settings.PollingRateChosen);
+            }
+            // The same file on the PC that made the pick shows it, and owes none.
+            var (here, hereSettings) = Arrange();
+            hereSettings.LoadFromFile(OldFile("<PollingRateHz>" + rate + "</PollingRateHz>" + PickXml(Environment.ProcessorCount, PollingRateLevels.ThisProcessor)));
+            Assert.NotNull(here.Settings.PollingRatePick);
+            Assert.False(here.Settings.PollingRatePickOwed);
+            Assert.Equal(rate, here.Settings.PollingRateHz);
+        }
+
+        /// <summary>A rate chosen in the list or the custom box is saved as
+        /// chosen. A pick that sets the rate, and the reset, end that.</summary>
+        [Fact]
+        public void AChosenRateIsSavedAsChosen_UntilAPickOrTheResetSetsIt()
+        {
+            var vm = new SettingsViewModel();
+            vm.SelectedPollingRateChoice = vm.PollingRateChoices.Single(c => !c.IsCustom && !c.IsSeparator && c.Hz == 250);
+            Assert.True(vm.PollingRateChosen);
+            vm.TakePollingRatePick(Here, keepRate: true);
+            Assert.True(vm.PollingRateChosen);
+            vm.TakePollingRatePick(Here, keepRate: false);
+            Assert.False(vm.PollingRateChosen);
+            vm.PollingRateCustomHz = 1500;
+            Assert.True(vm.PollingRateChosen);
+            vm.ResetSettingCommand.Execute(nameof(SettingsViewModel.PollingRateHz));
+            Assert.False(vm.PollingRateChosen);
+            // A rate set by a load or a program's undo is no choice.
+            vm.PollingRateHz = 4000;
+            Assert.False(vm.PollingRateChosen);
+
+            string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
+            int list = window.IndexOf("or nameof(SettingsViewModel.PollingRateHz)", StringComparison.Ordinal);
+            Assert.Contains("or nameof(SettingsViewModel.PollingRateChosen)", window.Substring(list, 400));
+        }
+
+        /// <summary>Reset All Settings returns the rate to the level picked
+        /// for this PC and keeps the pick, as the Engine card's own reset
+        /// does. With no pick both owe one, which the next engine start
+        /// makes.</summary>
+        [Fact]
+        public void ResetAllAndTheCardsResetAgree()
+        {
+            var pick = Here;
+            var (vm, settings) = Arrange();
+            settings.LoadFromFile(OldFile("<PollingRateHz>4000</PollingRateHz>"));
+            vm.Settings.PollingRatePick = pick;
+            settings.ResetToDefaults();
+            Assert.Equal(pick, vm.Settings.PollingRatePick);
+            Assert.Equal(500, vm.Settings.PollingRateHz);
+            Assert.False(vm.Settings.PollingRatePickOwed);
+            // Custom Rate chosen on the level the reset returns to leaves it,
+            // as the card's reset leaves it.
+            vm.Settings.SelectedPollingRateChoice = vm.Settings.PollingRateChoices.Single(c => c.IsCustom);
+            Assert.True(vm.Settings.PollingRateIsCustom);
+            settings.ResetToDefaults();
+            Assert.False(vm.Settings.PollingRateIsCustom);
+            Assert.Equal(500, vm.Settings.SelectedPollingRateChoice.Hz);
+            var card = new SettingsViewModel { PollingRateHz = 4000, PollingRatePick = pick };
+            card.ResetSettingCommand.Execute(nameof(SettingsViewModel.PollingRateHz));
+            Assert.Equal(500, card.PollingRateHz);
+            Assert.False(card.PollingRatePickOwed);
+
+            var (vm2, settings2) = Arrange();
+            settings2.LoadFromFile(OldFile("<PollingRateHz>4000</PollingRateHz>"));
+            settings2.ResetToDefaults();
+            Assert.Null(vm2.Settings.PollingRatePick);
+            Assert.Equal(1000, vm2.Settings.PollingRateHz);
+            Assert.True(vm2.Settings.PollingRatePickOwed);
+            vm2.Settings.SelectedPollingRateChoice = vm2.Settings.PollingRateChoices.Single(c => c.IsCustom);
+            settings2.ResetToDefaults();
+            Assert.False(vm2.Settings.PollingRateIsCustom);
+            var none = new SettingsViewModel { PollingRateHz = 4000 };
+            none.ResetSettingCommand.Execute(nameof(SettingsViewModel.PollingRateHz));
+            Assert.Equal(1000, none.PollingRateHz);
+            Assert.True(none.PollingRatePickOwed);
+        }
+
+        /// <summary>An undo of a program's run puts the app settings back,
+        /// an owed pick among them. A pick the engine made on its own during
+        /// the run, because the copy owed one, is not the program's change
+        /// and stays. One made by Pick Again goes back with the rest.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AnUndoKeepsAPickTheEngineMadeOnItsOwnDuringTheRun(bool automatic)
+        {
+            var (vm, settings) = Arrange();
+            using var input = new InputService(vm) { SettingsService = settings };
+            settings.LoadFromFile(OldFile(""));
+            Assert.True(vm.Settings.PollingRatePickOwed);
+            var state = PadForge.Services.Automation.AssistantUndoStore.Take(input, settings);
+            vm.Settings.TakePollingRatePick(Here with { Automatic = automatic }, keepRate: false);
+            PadForge.Services.Automation.AssistantUndoStore.Restore(state, input, settings, vm, null);
+            if (automatic)
+            {
+                Assert.Equal(Here, vm.Settings.PollingRatePick);
+                Assert.Equal(500, vm.Settings.PollingRateHz);
+                Assert.False(vm.Settings.PollingRatePickOwed);
+            }
+            else
+            {
+                Assert.Null(vm.Settings.PollingRatePick);
+                Assert.Equal(InputManager.DefaultPollingRateHz, vm.Settings.PollingRateHz);
+                Assert.True(vm.Settings.PollingRatePickOwed);
+            }
         }
 
         [Theory]

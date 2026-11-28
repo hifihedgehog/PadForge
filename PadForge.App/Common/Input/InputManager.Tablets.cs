@@ -60,7 +60,7 @@ public partial class InputManager
         foreach (var pair in _tabletDevices.ToArray())
         {
             if (present.Contains(pair.Key)) continue;
-            var ud = FindOnlineDeviceByInstanceGuid(pair.Key);
+            var ud = FindFirstDeviceByInstanceGuid(pair.Key);
             if (ud != null && ReferenceEquals(ud.Device, pair.Value))
             {
                 ud.IsOnline = false;

@@ -17,19 +17,19 @@ namespace PadForge.Tests
         [Fact]
         public void WithNothingInFlight_TheSweepWaitsForADeviceChange()
         {
-            Assert.False(InputManager.HeadsetSweepDue(running: false, now: 10_000, nextAt: 0, keepSweeping: false, changed: () => false));
-            Assert.True(InputManager.HeadsetSweepDue(running: false, now: 10_000, nextAt: 0, keepSweeping: false, changed: () => true));
+            Assert.Equal(InputManager.HeadsetLook.None, InputManager.HeadsetSweepKind(running: false, now: 10_000, nextAt: 0, keepSweeping: false, changed: () => false, timed: () => false));
+            Assert.Equal(InputManager.HeadsetLook.Sweep, InputManager.HeadsetSweepKind(running: false, now: 10_000, nextAt: 0, keepSweeping: false, changed: () => true, timed: () => false));
         }
 
         [Fact]
         public void WorkInFlight_KeepsTheInterval_AndAsksNoGate()
         {
             bool asked = false;
-            Assert.True(InputManager.HeadsetSweepDue(running: false, now: 10_000, nextAt: 10_000, keepSweeping: true,
-                changed: () => { asked = true; return false; }));
+            Assert.Equal(InputManager.HeadsetLook.Sweep, InputManager.HeadsetSweepKind(running: false, now: 10_000, nextAt: 10_000, keepSweeping: true,
+                changed: () => { asked = true; return false; }, timed: () => { asked = true; return false; }));
             Assert.False(asked);
-            Assert.False(InputManager.HeadsetSweepDue(running: false, now: 9_999, nextAt: 10_000, keepSweeping: true, changed: () => true));
-            Assert.False(InputManager.HeadsetSweepDue(running: true, now: 10_000, nextAt: 0, keepSweeping: true, changed: () => true));
+            Assert.Equal(InputManager.HeadsetLook.None, InputManager.HeadsetSweepKind(running: false, now: 9_999, nextAt: 10_000, keepSweeping: true, changed: () => true, timed: () => true));
+            Assert.Equal(InputManager.HeadsetLook.None, InputManager.HeadsetSweepKind(running: true, now: 10_000, nextAt: 0, keepSweeping: true, changed: () => true, timed: () => true));
         }
 
         private static DeviceScanGate EngineGate(string name)
@@ -48,7 +48,7 @@ namespace PadForge.Tests
             Assert.Equal(15000, EngineGate("_headsetTimed").RescanMs);
         }
 
-        private readonly record struct WorldState(string[] Paths, int FailedChild);
+        private readonly record struct WorldState(string[] Paths, int FailedTrackers);
 
         /// <summary>One run of device passes with nothing in flight. The old
         /// procedure sweeps whenever its 15 s gate says. The new one sweeps
@@ -72,13 +72,12 @@ namespace PadForge.Tests
                     kind = InputManager.HeadsetSweepKind(false, now, nextAt, false,
                         () => changeGate.Due(now, changesBy(now)), () => timedGate.Due(now, changesBy(now)));
                 else
-                    kind = InputManager.HeadsetSweepDue(false, now, nextAt, false, () => oldGate.Due(now, changesBy(now)))
-                        ? InputManager.HeadsetLook.Sweep : InputManager.HeadsetLook.None;
+                    kind = InputManager.HeadsetSweepKind(false, now, nextAt, false, () => oldGate.Due(now, changesBy(now)), () => false);
                 if (kind == InputManager.HeadsetLook.None) continue;
                 nextAt = now + 3000;
                 var state = world(now);
                 bool sweep = kind == InputManager.HeadsetLook.Sweep
-                    || InputManager.HeadsetLookFindsWork(false, seen.Paths, state.Paths, state.FailedChild);
+                    || InputManager.HeadsetLookFindsWork(false, seen.Paths, state.Paths, state.FailedTrackers);
                 if (sweep) seen = state;
                 starts.Add((now, sweep, seen));
             }
@@ -99,12 +98,12 @@ namespace PadForge.Tests
         }
 
         /// <summary>The old and the new procedure side by side over an hour
-        /// at 2 s and 5 s passes, with HID interfaces and failed Bluetooth
-        /// children that come and go at random times, most with a device
-        /// change, some with none and some settling long after theirs. A
-        /// failed child here is another device's (a failed tracker is work
-        /// in flight, which sweeps on the interval under both): it makes a
-        /// look sweep, and the sweep finds no tracker in it. Both start on
+        /// at 2 s and 5 s passes, with HID interfaces and spans where Windows
+        /// does not answer the failed tracker check, that come and go at
+        /// random times, most with a device change, some with none and some
+        /// settling long after theirs. A check with no answer makes a look
+        /// sweep (a failed tracker is work in flight, which sweeps on the
+        /// interval under both). Both start on
         /// the same passes, so the first sweep after every change comes when
         /// it came before, and on every one of those passes the new procedure
         /// holds the interfaces the old one's sweep read.</summary>
@@ -116,7 +115,7 @@ namespace PadForge.Tests
             for (int seed = 1; seed <= 20; seed++)
             {
                 var random = new Random(seed);
-                var spans = new List<(long At, long Until, string Path, bool Failed)>();
+                var spans = new List<(long At, long Until, string Path, bool NoAnswer)>();
                 var changes = new List<long>();
                 for (int n = 0; n < 40; n++)
                 {
@@ -141,7 +140,7 @@ namespace PadForge.Tests
                     foreach (var s in spans)
                         if (s.At <= now && now < s.Until)
                         {
-                            if (s.Failed) failed = 1;
+                            if (s.NoAnswer) failed = -1;
                             else paths.Add(s.Path);
                         }
                     paths.Sort(StringComparer.OrdinalIgnoreCase);
@@ -171,6 +170,54 @@ namespace PadForge.Tests
             Assert.True(InputManager.HeadsetLookFindsWork(false, null, a, 0));
             Assert.True(InputManager.HeadsetLookFindsWork(false, a, a, 1));
             Assert.True(InputManager.HeadsetLookFindsWork(false, a, a, -1));
+        }
+
+        /// <summary>A known tracker that an opened tracker carries is not
+        /// absent, so it leaves the sweep to the gates. One that no opened
+        /// tracker carries keeps the 3 s interval, and so does a tracker the
+        /// poll thread retired, until the sweep that opens it again.</summary>
+        [Fact]
+        public void AnOpenKnownTracker_LeavesTheSweepToTheGates()
+        {
+            const System.Reflection.BindingFlags Private = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            using var im = new InputManager();
+            var known = (HashSet<ulong>)typeof(InputManager).GetField("_headsetKnownAddresses", Private).GetValue(im);
+            var opened = (Dictionary<string, SonyHeadsetMotionDevice>)typeof(InputManager).GetField("_openedHeadsets", Private).GetValue(im);
+            var mustRepeat = typeof(InputManager).GetMethod("HeadsetSweepMustRepeat", Private);
+            SonyHeadsetMotionDevice Open(ulong address)
+            {
+                var dev = new SonyHeadsetMotionDevice(new SonyHeadsetMotionRuntime.Candidate
+                {
+                    Path = @"\\?\hid#test&" + address.ToString("X12"),
+                    Name = "Tracker",
+                    BluetoothAddress = address,
+                });
+                opened[dev.DevicePath] = dev;
+                return dev;
+            }
+            var devices = new List<SonyHeadsetMotionDevice>();
+            try
+            {
+                foreach (ulong persisted in SonyHeadsetMotionRuntime.GetPersistedAddresses()) devices.Add(Open(persisted));
+                const ulong A = 0x0000A1B2C3D4E5F6, B = 0x0000B1B2C3D4E5F6;
+                known.Add(A);
+                Assert.True((bool)mustRepeat.Invoke(im, null));
+                devices.Add(Open(A));
+                Assert.False((bool)mustRepeat.Invoke(im, null));
+                known.Add(B);
+                Assert.True((bool)mustRepeat.Invoke(im, null));
+            }
+            finally
+            {
+                opened.Clear();
+                foreach (var dev in devices) dev.Dispose();
+            }
+
+            var d = new System.IO.DirectoryInfo(System.AppContext.BaseDirectory);
+            while (d != null && !System.IO.File.Exists(System.IO.Path.Combine(d.FullName, "PadForge.sln"))) d = d.Parent;
+            Assert.NotNull(d);
+            string source = System.IO.File.ReadAllText(System.IO.Path.Combine(d.FullName, "PadForge.App", "Common", "Input", "InputManager.Step1.UpdateDevices.cs"));
+            Assert.Contains("_headsetKeepSweeping || _headsetRetired,", source);
         }
 
         [Fact]

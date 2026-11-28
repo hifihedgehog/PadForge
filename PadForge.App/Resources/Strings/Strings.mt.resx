@@ -6172,8 +6172,8 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Rata tal-polling personalizzata f'hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Magħżul għal dan il-PC</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Magħżul għal dan il-PC fl-ewwel tnedija.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Magħżul għal dan il-PC fl-ewwel tnedija: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Magħżul għal dan il-PC awtomatikament.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Magħżul għal dan il-PC awtomatikament: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Magħżul mill-ġdid għal dan il-PC.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Magħżul mill-ġdid għal dan il-PC: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>L-ebda livell ma ġie magħżul għal dan il-PC.</value></data>
@@ -6183,9 +6183,10 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Aħbi kif intgħażel</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Agħżel mill-ġdid</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Agħżel għal dan il-PC</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge kejjel {1} mill-passi tiegħu stess fuq dan il-PC: {2} mikrosekondi kull wieħed, inkluż il-qawmien. Proċessuri loġiċi: {0}. Jagħżel l-aktar livell mgħaġġel sal-livell {3} li jżomm lil PadForge f'{4} jew inqas tal-proċessur kollu, il-figura li juri t-Task Manager.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge kejjel {1} mill-passi tiegħu stess fuq dan il-PC: {2} mikrosekondi kull wieħed, inkluż il-qawmien. Proċessur loġiku: {0}. Jagħżel l-aktar livell mgħaġġel sal-livell {3} li jżomm lil PadForge f'{4} jew inqas tal-proċessur kollu, il-figura li juri t-Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge kejjel {1} mill-passi tiegħu stess fuq dan il-PC: {2} mikrosekondi kull wieħed, inkluż il-qawmien. Proċessuri loġiċi: {0}. Jagħżel l-aktar livell mgħaġġel sal-livell {3} li fih dawn il-passi jieħdu mhux aktar minn {4} tal-proċessur kollu.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge kejjel {1} mill-passi tiegħu stess fuq dan il-PC: {2} mikrosekondi kull wieħed, inkluż il-qawmien. Proċessur loġiku: {0}. Jagħżel l-aktar livell mgħaġġel sal-livell {3} li fih dawn il-passi jieħdu mhux aktar minn {4} tal-proċessur kollu.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rata</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Proċessur</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dan il-PC jitkejjel meta jibda l-engine.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Anki l-iktar livell bil-mod jieħu aktar fuq dan il-PC, għalhekk jagħżel l-iktar bil-mod.</value></data>
 </root>

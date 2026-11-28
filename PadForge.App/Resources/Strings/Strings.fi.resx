@@ -7010,8 +7010,8 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Mukautettu kyselytaajuus hertseinä</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Valittu tälle tietokoneelle</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Valittu tälle tietokoneelle ensimmäisellä käynnistyksellä.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Valittu tälle tietokoneelle ensimmäisellä käynnistyksellä: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Valittu tälle tietokoneelle automaattisesti.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Valittu tälle tietokoneelle automaattisesti: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Valittu tälle tietokoneelle uudelleen.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Valittu tälle tietokoneelle uudelleen: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Tälle tietokoneelle ei ole valittu tasoa.</value></data>
@@ -7021,11 +7021,12 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Piilota, miten valinta tehtiin</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Valitse uudelleen</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Valitse tälle tietokoneelle</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ajoitti {1} omaa kierrostaan tällä tietokoneella: {2} mikrosekuntia kutakin, herätys mukaan lukien. Loogisia suorittimia: {0}. Se valitsee nopeimman tason ({3} tai hitaampi), jolla PadForge pysyy enintään {4} osuudessa koko suorittimesta, Tehtävienhallinnan näyttämässä luvussa.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ajoitti {1} omaa kierrostaan tällä tietokoneella: {2} mikrosekuntia kutakin, herätys mukaan lukien. Looginen suoritin: {0}. Se valitsee nopeimman tason ({3} tai hitaampi), jolla PadForge pysyy enintään {4} osuudessa koko suorittimesta, Tehtävienhallinnan näyttämässä luvussa.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ajoitti {1} omaa kierrostaan tällä tietokoneella: {2} mikrosekuntia kutakin, herätys mukaan lukien. Loogisia suorittimia: {0}. Se valitsee nopeimman tason ({3} tai hitaampi), jolla nämä kierrokset vievät enintään {4} koko suorittimesta.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ajoitti {1} omaa kierrostaan tällä tietokoneella: {2} mikrosekuntia kutakin, herätys mukaan lukien. Looginen suoritin: {0}. Se valitsee nopeimman tason ({3} tai hitaampi), jolla nämä kierrokset vievät enintään {4} koko suorittimesta.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Taajuus</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Suoritin</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Tämä tietokone ajoitetaan, kun moottori käynnistyy.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Hitainkin taso vie tällä tietokoneella enemmän, joten PadForge valitsee hitaimman tason.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Värit lähetetään suoraan laitteeseen {0}. Muuttuvat värit, kuten värikierto tai ääntä seuraavat värit, eivät pääse perille. Muuttumaton väri pääsee.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Kaikki tiedostot (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profiili (*{0})|*{0}</value></data>

@@ -130,6 +130,68 @@ namespace PadForge.Tests
             Assert.Empty(native.Calls);
         }
 
+        /// <summary>With nothing claimed the worker sleeps until a claim, a
+        /// probe or a new link table wakes it. A claim standing before its
+        /// path is linked is painted once the link table names the path.</summary>
+        [Fact]
+        public void NothingClaimed_TheWorkerSleepsUntilAClaimOrALinkWakesIt()
+        {
+            var native = new FakeNative();
+            using var backend = Backend(native);
+            backend.Start();
+            Assert.True(WaitFor(() => backend.PassCount > 0
+                && PeripheralOutputs.StateOf(OutputFamily.LedSdkType) == BackendState.Idle), "the worker ran");
+            Thread.Sleep(50);
+            int passes = backend.PassCount;
+            Thread.Sleep(300);
+            Assert.InRange(backend.PassCount - passes, 0, 1);
+
+            PeripheralOutputs.SetLighting(Mouse, slot: 0, player: 1, 0xFF, 0x80, 0x00);
+            Thread.Sleep(50);
+            Assert.Empty(native.Calls);
+            Link(new DeviceLinks { Device = Mouse, Lighting = new[] { Type("mouse") } });
+            Assert.True(WaitFor(() => native.Count("zone:3:2:100,50,0") == 1), "the link woke the worker");
+        }
+
+        /// <summary>A claim that waits out Logitech's software being absent,
+        /// or an engine that cannot paint the claimed type, sleeps to the
+        /// retry time and wakes on a change: the claim's release, or a type
+        /// the engine can paint. It polled the claims every 100 ms.</summary>
+        [Fact]
+        public void AClaimWaitingForTheSoftwareOrAPaintableType_SleepsUntilAChange()
+        {
+            var native = new FakeNative { Present = false };
+            Link(new DeviceLinks { Device = Mouse, Lighting = new[] { Type("mouse") } },
+                 new DeviceLinks { Device = Keyboard, Lighting = new[] { Type("keyboard") } });
+            using var backend = new LedSdkBackend(native, retryMs: 600_000, pollMs: 10, settleMs: 1, presenceSettleMs: 1,
+                livenessMs: 60000, stopWaitMs: 2000, orphanWaitMs: 500);
+            backend.Start();
+            PeripheralOutputs.SetLighting(Mouse, slot: 0, player: 1, 0xFF, 0x80, 0x00);
+            Assert.True(WaitFor(() => PeripheralOutputs.StateOf(OutputFamily.LedSdkType) == BackendState.Waiting), "waits for the software");
+            Thread.Sleep(50);
+            int waits = backend.WaitCount;
+            Thread.Sleep(300);
+            Assert.InRange(backend.WaitCount - waits, 0, 1);
+            PeripheralOutputs.ReleaseLighting(Mouse, 0);
+            Assert.True(WaitFor(() => PeripheralOutputs.StateOf(OutputFamily.LedSdkType) == BackendState.Idle, 2000), "the release ended the wait");
+
+            // The software runs, and its engine paints no zone and no target.
+            native.Present = true;
+            native.ZoneOk = false;
+            native.TargetOk = false;
+            PeripheralOutputs.SetLighting(Mouse, slot: 0, player: 1, 0xFF, 0x80, 0x00);
+            Assert.True(WaitFor(() => native.Count("load") >= 1
+                && PeripheralOutputs.StateOf(OutputFamily.LedSdkType) == BackendState.Waiting), "the engine cannot paint the mouse");
+            Thread.Sleep(50);
+            waits = backend.WaitCount;
+            Thread.Sleep(300);
+            Assert.InRange(backend.WaitCount - waits, 0, 1);
+            int loads = native.Count("load");
+            native.TargetOk = true;
+            PeripheralOutputs.SetLighting(Keyboard, slot: 1, player: 2, 0x00, 0x00, 0xFF);
+            Assert.True(WaitFor(() => native.Count("load") > loads, 2000), "a new claimed type loaded the engine again");
+        }
+
         /// <summary>A claimed mouse type opens a session (load, init, every
         /// type targeted, the user's lighting saved) and paints its three
         /// zones in percent. A keyboard adds the per-key call on its own

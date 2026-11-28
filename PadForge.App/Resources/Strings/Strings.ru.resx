@@ -7010,8 +7010,8 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Пользовательская частота опроса в герцах</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Выбрано для этого ПК</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Выбрано для этого ПК при первом запуске.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Для этого ПК при первом запуске выбрано: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Выбрано для этого ПК автоматически.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Для этого ПК автоматически выбрано: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Выбрано для этого ПК заново.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Для этого ПК заново выбрано: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Для этого ПК уровень не выбран.</value></data>
@@ -7021,11 +7021,12 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Скрыть, как это было выбрано</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Выбрать заново</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Выбрать для этого ПК</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge замерил {1} собственных проходов на этом ПК: по {2} мкс каждый, включая пробуждение, при числе логических процессоров {0}. Он выбирает самый быстрый уровень вплоть до уровня «{3}», при котором PadForge занимает не более {4} всего процессора по данным диспетчера задач.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge замерил {1} собственных проходов на этом ПК: по {2} мкс каждый, включая пробуждение, при числе логических процессоров {0}. Он выбирает самый быстрый уровень вплоть до уровня «{3}», при котором PadForge занимает не более {4} всего процессора по данным диспетчера задач.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge замерил {1} собственных проходов на этом ПК: по {2} мкс каждый, включая пробуждение, при числе логических процессоров {0}. Он выбирает самый быстрый уровень вплоть до уровня «{3}», при котором эти проходы занимают не более {4} всего процессора.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge замерил {1} собственных проходов на этом ПК: по {2} мкс каждый, включая пробуждение, при числе логических процессоров {0}. Он выбирает самый быстрый уровень вплоть до уровня «{3}», при котором эти проходы занимают не более {4} всего процессора.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Частота</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Замер этого ПК выполнится при запуске движка.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Даже самый медленный уровень на этом ПК занимает больше, поэтому PadForge выбирает самый медленный.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Цвета идут напрямую на {0}. Меняющиеся цвета, например смена цветов по кругу или цвета, следующие за звуком, до него не доходят. Неизменный цвет доходит.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Все файлы (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профиль PadForge (*{0})|*{0}</value></data>

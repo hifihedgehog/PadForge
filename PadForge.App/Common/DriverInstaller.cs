@@ -1899,8 +1899,8 @@ namespace PadForge.Common
         /// reports a device change (<see cref="Input.DeviceChanges"/>) or
         /// PadForge installs or removes HidHide. The read walks every present
         /// System-class device, and the status timer asks every five seconds
-        /// on the UI thread. The two registry reads come first, so a PC
-        /// without HidHide walks no devices.</para>
+        /// on the UI thread while the window is shown. The two registry reads
+        /// come first, so a PC without HidHide walks no devices.</para>
         /// </summary>
         public static bool TryGetHidHideStatus(out string version)
             => TryGetHidHideStatus(s_hidHideReads, out version);

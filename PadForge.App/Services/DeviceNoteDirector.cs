@@ -542,8 +542,6 @@ namespace PadForge.Services
             return default;
         }
 
-        /// <summary>What the note on screen says of a device, or that its
-        /// count of drops waits behind it.</summary>
         /// <summary>Whether another walk with the same readings, the same
         /// switches and the same flyout changes nothing and says nothing: no
         /// settle, burst or line waits, and every device's state already
@@ -574,6 +572,8 @@ namespace PadForge.Services
             return true;
         }
 
+        /// <summary>What the note on screen says of a device, or that its
+        /// count of drops waits behind it.</summary>
         private DeviceNoteScreen ScreenOf(Guid device)
         {
             if (_screen.Count == 0 || !_screen.Contains(device))

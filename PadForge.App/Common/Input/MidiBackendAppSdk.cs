@@ -33,6 +33,61 @@ namespace PadForge.Common.Input
         /// PC sees. False in production, where nothing sets it.</summary>
         internal static bool OffLimitsForTest;
 
+        private readonly MidiEndpointWatch _endpointWatch = new();
+
+        public bool EndpointsWatched => _endpointWatch.Watching;
+
+        public List<string> WatchedNormalEndpointIds() => OffLimitsForTest ? null : _endpointWatch.WatchedNormalIds();
+
+        public bool WatchEndpoints(Action changed)
+        {
+            if (OffLimitsForTest) return false;
+            return _endpointWatch.Ensure(run =>
+            {
+                var watcher = MidiEndpointDeviceWatcher.Create(MidiEndpointWatch.EveryAppSdkEndpoint);
+                if (watcher == null) return null;
+                global::Windows.Foundation.TypedEventHandler<MidiEndpointDeviceWatcher, MidiEndpointDeviceInformationAddedEventArgs> added = (_, _) => run.Changed();
+                global::Windows.Foundation.TypedEventHandler<MidiEndpointDeviceWatcher, MidiEndpointDeviceInformationRemovedEventArgs> removed = (_, _) => run.Changed();
+                global::Windows.Foundation.TypedEventHandler<MidiEndpointDeviceWatcher, MidiEndpointDeviceInformationUpdatedEventArgs> updated = (_, _) => run.Changed();
+                global::Windows.Foundation.TypedEventHandler<MidiEndpointDeviceWatcher, object> stopped = (_, _) => run.End();
+                void Unhook()
+                {
+                    try { watcher.Added -= added; } catch { }
+                    try { watcher.Removed -= removed; } catch { }
+                    try { watcher.Updated -= updated; } catch { }
+                    try { watcher.Stopped -= stopped; } catch { }
+                }
+                watcher.Added += added;
+                watcher.Removed += removed;
+                watcher.Updated += updated;
+                watcher.Stopped += stopped;
+                watcher.Start();
+                if (!MidiEndpointWatch.Reporting(watcher.Status))
+                {
+                    Unhook();
+                    try { watcher.Stop(); } catch { }
+                    return null;
+                }
+                run.Reporting = () => MidiEndpointWatch.Reporting(watcher.Status);
+                run.NormalIds = () =>
+                {
+                    var ids = new List<string>();
+                    foreach (var pair in watcher.EnumeratedEndpointDevices)
+                    {
+                        var ep = pair.Value;
+                        if (ep == null || ep.EndpointPurpose != MidiEndpointDevicePurpose.NormalMessageEndpoint) continue;
+                        if (!string.IsNullOrEmpty(ep.EndpointDeviceId)) ids.Add(ep.EndpointDeviceId);
+                    }
+                    return ids;
+                };
+                return () =>
+                {
+                    Unhook();
+                    try { watcher.Stop(); } catch { }
+                };
+            }, changed);
+        }
+
         public bool Start()
         {
             if (OffLimitsForTest) return false;
@@ -63,6 +118,7 @@ namespace PadForge.Common.Input
         /// </summary>
         public void Stop(bool skipDispose)
         {
+            _endpointWatch.Close();
             if (_initializer != null)
             {
                 if (!skipDispose)

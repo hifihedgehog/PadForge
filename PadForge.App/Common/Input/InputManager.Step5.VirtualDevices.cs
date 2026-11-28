@@ -366,7 +366,7 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Configured virtual controller category per slot (Xbox / PlayStation /
         /// Extended / MIDI / KBM). The UI writes this via InputService at 30Hz;
-        /// Step 5 reads it at ~1000Hz to detect type changes and recreate
+        /// Step 5 reads it every pass to detect type changes and recreate
         /// controllers accordingly.
         /// </summary>
         public VirtualControllerType[] SlotControllerTypes { get; } = new VirtualControllerType[MaxPads];
@@ -1743,7 +1743,7 @@ namespace PadForge.Common.Input
                     // Saturate rather than wrap. Only the zero/non-zero
                     // distinction is read (Pass 2's eligibility test), and an
                     // unbounded increment passes back through 0 after 2^32
-                    // ticks, roughly 49.7 days at 1 kHz on a tool people
+                    // ticks, about 49.7 days at 1000 Hz and 5 at 10,000 Hz, on a tool people
                     // leave running. Elapsed time comes from
                     // _slotInactiveSinceMs, so clamping loses nothing.
                     if (_slotInactiveCounter[padIndex] < int.MaxValue)
@@ -2099,7 +2099,7 @@ namespace PadForge.Common.Input
                             // profiles, and running it on the polling thread
                             // freezes input submission for every other live VC
                             // for the duration.  The async path lets polling
-                            // continue at 1 kHz; only the slot whose connect is
+                            // continue at its rate; only the slot whose connect is
                             // in flight is skipped (vc.SubmitGamepadState early-
                             // returns when _controller is null, which is the
                             // case until Connect inside the task completes).
@@ -2628,10 +2628,10 @@ namespace PadForge.Common.Input
                                 // arm. Publishing both was two seqlock
                                 // writes + two kernel SetEvents per tick.
                                 // SubmitRawReport ticks FFB itself now.
-                                // The DualShock 3 (SIXAXIS): Full rides this leg
-                                // (no packer), and the button pressure rides
-                                // with it (discussion #476). gpOut decides
-                                // which buttons may send theirs.
+                                // Both DualShock 3 (SIXAXIS) presets ride this
+                                // leg (no packer), and the button pressure
+                                // rides with it (discussion #476). gpOut
+                                // decides which buttons may send theirs.
                                 if (SonyReportPackers.ForProfile(hmExtState.ProfileId) == null)
                                     hmExtState.SubmitGamepadState(
                                         gpOut,
@@ -2922,7 +2922,7 @@ namespace PadForge.Common.Input
             {
                 var us = buffer[i];
                 if (us == null) continue;
-                var ud = FindOnlineDeviceByInstanceGuid(us.InstanceGuid);
+                var ud = FindFirstDeviceByInstanceGuid(us.InstanceGuid);
                 if (ud != null && ud.IsOnline)
                     return true;
             }
@@ -4281,7 +4281,7 @@ namespace PadForge.Common.Input
 
             // MIDI always goes async, whatever the caller asked for. The
             // teardown talks to Windows MIDI Services over WinRT, and an
-            // inline MIDI service call on the 1 kHz polling thread wedged
+            // inline MIDI service call on the polling thread wedged
             // both the engine and the close path (owner repro 2026-07-23);
             // the 250 ms beat below is also what keeps the same-process
             // service wedge from firing. Every deliberate MIDI call site

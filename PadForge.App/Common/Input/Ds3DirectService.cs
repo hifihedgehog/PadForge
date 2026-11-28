@@ -27,7 +27,7 @@ namespace PadForge.Common.Input
     ///    file objects do not serialize against each other), rate-limited to one
     ///    output packet per 150 ms with newest-wins coalescing, mirroring DsHidMini's
     ///    BT output rate control (Configuration.c:1000-1001). SDL's Rumble callback
-    ///    runs under SDL's global joystick lock on the 1000 Hz polling thread, so it
+    ///    runs under SDL's global joystick lock on the polling thread, so it
     ///    must NEVER touch the device - it only stores state and signals the writer.
     /// </summary>
     public sealed class Ds3DirectService
@@ -1378,7 +1378,7 @@ namespace PadForge.Common.Input
 
             // One lock acquisition for the whole frame: the per-call locks nest
             // (recursive), the frame publishes atomically, and contention with the
-            // 1000 Hz polling thread costs one wait instead of 23.
+            // polling thread costs one wait instead of 23.
             string gyroRestLine = null, gyroTraceLine = null;
             SDL.SDL_LockJoysticks();
             try
@@ -1515,7 +1515,7 @@ namespace PadForge.Common.Input
             finally { SDL.SDL_UnlockJoysticks(); }
             // Emitted OUTSIDE the joystick lock: the log ring takes its own
             // lock and can append to a file on bench runs, neither of which
-            // belongs inside a lock the 1000 Hz poll thread contends on.
+            // belongs inside a lock the poll thread contends on.
             if (gyroRestLine != null) _log(gyroRestLine);
             if (gyroTraceLine != null) _log(gyroTraceLine);
         }

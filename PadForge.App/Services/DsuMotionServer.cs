@@ -70,9 +70,9 @@ namespace PadForge.Services
         /// </summary>
         // Lock-free mirror of _subscriptions.Count + _allSlotSubscriptions.Count,
         // maintained under lock (_subscriptions) via RecountSubscribers. Exists
-        // so BroadcastMotion, which the 1 kHz poll thread calls once per DSU
+        // so BroadcastMotion, which the poll thread calls once per DSU
         // slot, can early-out on "no clients" without allocating a List + a
-        // HashSet and taking the subscription lock 4,000 times a second to
+        // HashSet and taking the subscription lock four times a pass to
         // discover there is nobody to send to.
         private volatile int _subCount;
 

@@ -36,6 +36,10 @@ public sealed class SharedSonyPadTests : IDisposable
 
     public SharedSonyPadTests()
     {
+        // A sweep an earlier test, of this class or another, armed on the
+        // dispatcher's retry timers would go off inside this one and put its
+        // pads back on their headsets.
+        UserEffectsDispatcher.StopRetryTimersForTest();
         AudioPassthroughService.Shutdown();
         foreach (string name in new[] { "_workerThread", "_btThread" })
             if (Audio.GetField(name, Static)!.GetValue(null) is Thread prior && prior.IsAlive)
@@ -65,6 +69,7 @@ public sealed class SharedSonyPadTests : IDisposable
         Thread[] readers;
         lock (jackGate) readers = watches.Values.Cast<object>().Select(w => (Thread)w.GetType().GetField("Thread")!.GetValue(w)!).ToArray();
         AudioPassthroughService.Shutdown();
+        UserEffectsDispatcher.StopRetryTimersForTest();
         foreach (var reader in readers) if (reader.IsAlive) Assert.True(reader.Join(2000));
         Audio.GetField("_workerThread", Static)!.SetValue(null, priorWorker);
         SettingsManager.UserDevices = devices;
@@ -1229,6 +1234,64 @@ public sealed class SharedSonyPadTests : IDisposable
             InstanceGuid = id, VendorId = 0x054C, ProdId = 0x09CC, IsOnline = true, IsEnabled = true, DevicePath = file,
         });
         return id;
+    }
+
+    /// <summary>A sweep the lease retry timer was armed to run goes nowhere
+    /// once the timer is stopped, as each test here stops it before and after
+    /// it runs. Armed, it would have put this orphaned pad back on its
+    /// headset a moment later.</summary>
+    [Fact]
+    public void AnArmedSweep_IsStoppedBeforeItReachesAnotherTest()
+    {
+        var id = OwnersUsbDs4(out string file);
+        var reports = new List<byte[]>();
+        PlayStationEffectWriter.RouteReportSeam = (_, report) => { lock (reports) reports.Add(report); return true; };
+        var timer = (System.Threading.Timer)typeof(UserEffectsDispatcher).GetField("s_leaseRetry", Static)!.GetValue(null)!;
+        try
+        {
+            Routed[id] = (file, null, false);
+            // The positive control: armed, it puts the pad back.
+            timer.Change(20, Timeout.Infinite);
+            Assert.True(SpinWait.SpinUntil(() => { lock (reports) return reports.Count > 0; }, 5000), "the armed sweep never ran");
+            lock (reports) Assert.Equal(new byte[] { 0xE0, 0x00, 0x00 }, reports[0]);
+
+            lock (reports) reports.Clear();
+            Routed[id] = (file, null, false);
+            timer.Change(20, Timeout.Infinite);
+            UserEffectsDispatcher.StopRetryTimersForTest();
+            Thread.Sleep(300);
+            lock (reports) Assert.Empty(reports);
+        }
+        finally
+        {
+            UserEffectsDispatcher.StopRetryTimersForTest();
+            PlayStationEffectWriter.RouteReportSeam = null;
+            Routed.Clear();
+        }
+    }
+
+    /// <summary>The constructor and Dispose stop the retry timers, which is
+    /// what keeps one test's armed sweep out of the next.</summary>
+    [Fact]
+    public void EachTest_StopsTheRetryTimers_BeforeAndAfter()
+    {
+        var ctor = typeof(SharedSonyPadTests).GetConstructor(Type.EmptyTypes)!;
+        var dispose = typeof(SharedSonyPadTests).GetMethod(nameof(Dispose))!;
+        var stop = typeof(UserEffectsDispatcher).GetMethod("StopRetryTimersForTest", Static)!;
+        foreach (var body in new System.Reflection.MethodBase[] { ctor, dispose })
+            Assert.Contains(stop, Called(body));
+    }
+
+    static IEnumerable<System.Reflection.MethodBase> Called(System.Reflection.MethodBase method)
+    {
+        var il = method.GetMethodBody()!.GetILAsByteArray()!;
+        for (int i = 0; i + 4 < il.Length; i++)
+            if (il[i] == 0x28) // call
+            {
+                System.Reflection.MethodBase target = null;
+                try { target = method.Module.ResolveMethod(BitConverter.ToInt32(il, i + 1)); } catch { }
+                if (target != null) yield return target;
+            }
     }
 
     /// <summary>A peer plays to a DualShock 4 on the owner's cable, on no slot

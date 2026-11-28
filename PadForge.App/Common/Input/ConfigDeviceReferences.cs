@@ -12,7 +12,7 @@ namespace PadForge.Common.Input
     /// Every device a piece of the configuration names: each Guid it holds
     /// and each guid written in one of its strings (a device guid field, a
     /// descriptor, a JSON blob), found by walking the object and the data
-    /// objects it holds. The walk reads the members <see cref="Members"/>
+    /// objects it holds. The walk reads the members <see cref="CollectedMembers"/>
     /// names, of the configuration's own data types (<see cref="Walks"/>),
     /// and every element of a collection it meets. It names more than the engine reads, never
     /// less: a guid that is not a device's costs a read, nothing else.
@@ -48,12 +48,7 @@ namespace PadForge.Common.Input
             if (type == null || type.IsPrimitive || type.IsEnum || typeof(Delegate).IsAssignableFrom(type)) return false;
             string ns = type.Namespace ?? string.Empty;
             if (ns == "PadForge.Engine" || ns.StartsWith("PadForge.Engine.", StringComparison.Ordinal)) return true;
-            if (ns == "PadForge.ViewModels")
-            {
-                for (var t = type; t != null; t = t.DeclaringType)
-                    if (t.Name.StartsWith("Macro", StringComparison.Ordinal)) return true;
-                return false;
-            }
+            if (ns == "PadForge.ViewModels") return IsMacroViewModel(type);
             return type == typeof(PadForge.Services.GlobalMacroData)
                 || type.DeclaringType == typeof(PadForge.Services.GlobalMacroData);
         }
@@ -73,6 +68,34 @@ namespace PadForge.Common.Input
                 if (p.GetIndexParameters().Length != 0 || p.GetGetMethod() == null) continue;
                 if (p.GetSetMethod() != null || HasBackingField(p)) yield return p;
             }
+        }
+
+        /// <summary>The members <see cref="Collect"/> reads on
+        /// <paramref name="type"/>: <see cref="Members"/>, except on a macro
+        /// view model, which is read by every instance field of it and of
+        /// each macro type it derives from, public or not, but an event's.
+        /// That is what the macro holds, read with no getter run: the walk
+        /// runs off the window's thread, and a macro's getters build state on
+        /// first read (its trigger inputs migrate the legacy trigger fields
+        /// into a list), which the window's thread does too.</summary>
+        internal static IEnumerable<MemberInfo> CollectedMembers(Type type)
+        {
+            if (!IsMacroViewModel(type)) return Members(type);
+            var fields = new List<MemberInfo>();
+            for (var t = type; t != null && IsMacroViewModel(t); t = t.BaseType)
+                foreach (var f in t.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+                    if (!typeof(Delegate).IsAssignableFrom(f.FieldType)) fields.Add(f);
+            return fields;
+        }
+
+        /// <summary>A macro view model: a type of the view models whose name,
+        /// or whose declaring type's, starts with Macro.</summary>
+        private static bool IsMacroViewModel(Type type)
+        {
+            if (type == null || type.Namespace != "PadForge.ViewModels") return false;
+            for (var t = type; t != null; t = t.DeclaringType)
+                if (t.Name.StartsWith("Macro", StringComparison.Ordinal)) return true;
+            return false;
         }
 
         private static bool HasBackingField(PropertyInfo p)
@@ -128,7 +151,7 @@ namespace PadForge.Common.Input
         private static Func<object, object>[] Build(Type type)
         {
             var list = new List<Func<object, object>>();
-            foreach (var member in Members(type))
+            foreach (var member in CollectedMembers(type))
             {
                 var o = Expression.Parameter(typeof(object), "o");
                 var typed = Expression.Convert(o, type);

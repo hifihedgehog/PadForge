@@ -114,7 +114,7 @@ namespace PadForge.Common.Input
         // lock could interleave, so a local write and a remote write landed
         // as a blend of one throttle and the other's brake. Per-thread keeps
         // the allocation-free property the shared buffer existed for, with
-        // no lock on the 1 kHz path. The sibling wheel writers were never
+        // no lock on the poll path. The sibling wheel writers were never
         // exposed: BuildWheelReport allocates a fresh report per call.
         [ThreadStatic] private static byte[] t_pedalScratch;
 

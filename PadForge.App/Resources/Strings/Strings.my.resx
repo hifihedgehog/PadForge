@@ -6232,8 +6232,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ဟတ်ဇ်ဖြင့် စိတ်ကြိုက် စစ်ဆေးနှုန်း</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ဤ PC အတွက် ရွေးထားသည်</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}၊ {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ပထမဆုံး ဖွင့်ချိန်တွင် ဤ PC အတွက် ရွေးထားသည်။</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ပထမဆုံး ဖွင့်ချိန်တွင် ဤ PC အတွက် ရွေးထားသည်: {0}။</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>ဤ PC အတွက် အလိုအလျောက် ရွေးထားသည်။</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>ဤ PC အတွက် အလိုအလျောက် ရွေးထားသည်: {0}။</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ဤ PC အတွက် ထပ်မံ ရွေးထားသည်။</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ဤ PC အတွက် ထပ်မံ ရွေးထားသည်: {0}။</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ဤ PC အတွက် အဆင့် မရွေးရသေးပါ။</value></data>
@@ -6243,9 +6243,10 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ရွေးချယ်ခဲ့ပုံကို ဖျောက်ရန်</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ထပ်မံ ရွေးရန်</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ဤ PC အတွက် ရွေးရန်</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ၎င်း၏ ကိုယ်ပိုင် လုပ်ဆောင်မှု အကြိမ်ပတ် {1} ကို အချိန်တိုင်းခဲ့သည်: လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0} ခုပေါ်တွင် နိုးထချိန် အပါအဝင် တစ်ကြိမ်လျှင် {2} မိုက်ခရိုစက္ကန့်။ PadForge ကို Task Manager ပြသော ပရိုဆက်ဆာ တစ်ခုလုံး၏ {4} သို့မဟုတ် ထို့အောက်တွင် ထားနိုင်သည့် {3} အဆင့်အထိ အမြန်ဆုံး အဆင့်ကို ရွေးသည်။</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ၎င်း၏ ကိုယ်ပိုင် လုပ်ဆောင်မှု အကြိမ်ပတ် {1} ကို အချိန်တိုင်းခဲ့သည်: လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0} ခုပေါ်တွင် နိုးထချိန် အပါအဝင် တစ်ကြိမ်လျှင် {2} မိုက်ခရိုစက္ကန့်။ PadForge ကို Task Manager ပြသော ပရိုဆက်ဆာ တစ်ခုလုံး၏ {4} သို့မဟုတ် ထို့အောက်တွင် ထားနိုင်သည့် {3} အဆင့်အထိ အမြန်ဆုံး အဆင့်ကို ရွေးသည်။</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ၎င်း၏ ကိုယ်ပိုင် လုပ်ဆောင်မှု အကြိမ်ပတ် {1} ကို အချိန်တိုင်းခဲ့သည်: လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0} ခုပေါ်တွင် နိုးထချိန် အပါအဝင် တစ်ကြိမ်လျှင် {2} မိုက်ခရိုစက္ကန့်။ {3} အဆင့်အထိ အဆင့်များထဲမှ ဤ အကြိမ်ပတ်များက ပရိုဆက်ဆာ တစ်ခုလုံး၏ အများဆုံး {4} သာ ယူသည့် အမြန်ဆုံး အဆင့်ကို ရွေးသည်။</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ၎င်း၏ ကိုယ်ပိုင် လုပ်ဆောင်မှု အကြိမ်ပတ် {1} ကို အချိန်တိုင်းခဲ့သည်: လော့ဂျစ်ကယ် ပရိုဆက်ဆာ {0} ခုပေါ်တွင် နိုးထချိန် အပါအဝင် တစ်ကြိမ်လျှင် {2} မိုက်ခရိုစက္ကန့်။ {3} အဆင့်အထိ အဆင့်များထဲမှ ဤ အကြိမ်ပတ်များက ပရိုဆက်ဆာ တစ်ခုလုံး၏ အများဆုံး {4} သာ ယူသည့် အမြန်ဆုံး အဆင့်ကို ရွေးသည်။</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>နှုန်း</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ပရိုဆက်ဆာ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>အင်ဂျင် စတင်သည့်အခါ ဤ PC ကို အချိန်တိုင်းသည်။</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>အနှေးဆုံး အဆင့်ပင်လျှင် ဤ PC ပေါ်တွင် ထိုပမာဏထက် ပို၍ ယူသဖြင့် အနှေးဆုံး အဆင့်ကို ရွေးသည်။</value></data>
 </root>

@@ -22,8 +22,8 @@ namespace PadForge.Common.Input
         // slot's settings as that pass left them, which is what running the
         // rows again would write. Step 4 and everything after it run as
         // always. A slot is pure (DecideSlotPurity) when it is an Xbox slot
-        // with no raw surface, motion rows or touchpad, no activators and only
-        // Base rows, and every source of a device that is online reads a plain
+        // with no raw surface or motion rows, no activators and only Base
+        // rows, and every source of a device that is online reads a plain
         // axis, button, slider or hat directly, with no gate, no steering and
         // no state of its own, through a stateless combine. A source of a
         // device that is offline reads nothing. A row on a target the gamepad
@@ -92,6 +92,22 @@ namespace PadForge.Common.Input
             // only while that device is offline.
             public readonly List<string> Reads = new(8);
             public readonly HashSet<string> Impure = new(StringComparer.OrdinalIgnoreCase);
+            // Each device Reads and then Impure name, parsed once when the
+            // purity is decided, and the row found for it (FindRows). The
+            // rows are kept while the device list, its count of changes and
+            // the configuration generation stand. A guid no row or one row
+            // has gives that answer whatever the rows' online states. A guid
+            // two rows share (the empty guid, whose records the load keeps
+            // every one of) is asked of the list on each pass (Shared), since
+            // the first online one is the one read.
+            public string[] RowGuids = Array.Empty<string>();
+            public Guid[] RowIds = Array.Empty<Guid>();
+            public bool[] RowParsed = Array.Empty<bool>();
+            public UserDevice[] Rows = Array.Empty<UserDevice>();
+            public bool[] Shared = Array.Empty<bool>();
+            public DeviceList RowsList;
+            public int RowsVersion, RowsGeneration;
+            public bool RowsFound;
             // What the rows last ran on, one per Reads entry: the device row,
             // whether it was online, and a copy of the state it published.
             public UserDevice[] Seen = Array.Empty<UserDevice>();
@@ -254,10 +270,9 @@ namespace PadForge.Common.Input
             q.Impure.Clear();
             q.Pads.Clear();
             q.Valid = false;
+            q.RowsFound = false;
             if (ms?.Rows == null || ms.Rows.Count == 0) return;
-            if (SlotControllerTypes[slot] != VirtualControllerType.Xbox || SlotRawHidSurface[slot]
-                || _motionRowsActive[slot] || SlotCarriesTouchpad(slot)) return;
-            if (ms.ShiftActivators is { Count: > 0 }) return;
+            if (RuledOutByType(slot, ms)) return;
             // A macro that holds its trigger back changes what the rows read.
             // One with no raw or descriptor trigger holds nothing back
             // (RebuildConsumedTriggerSources passes it by).
@@ -316,7 +331,78 @@ namespace PadForge.Common.Input
                 }
             }
             q.RowsPure = true;
+            int n = q.Reads.Count + q.Impure.Count;
+            q.RowGuids = new string[n];
+            q.RowIds = new Guid[n];
+            q.RowParsed = new bool[n];
+            q.Rows = new UserDevice[n];
+            q.Shared = new bool[n];
+            q.Reads.CopyTo(q.RowGuids);
+            q.Impure.CopyTo(q.RowGuids, q.Reads.Count);
+            for (int i = 0; i < n; i++) q.RowParsed[i] = Guid.TryParse(q.RowGuids[i], out q.RowIds[i]);
         }
+
+        // How many times a slot's rows were looked up in the device list.
+        private int _slotRowLookups;
+
+        /// <summary>The rows the slot's devices name, looked up again only
+        /// when the device list, its count of changes or the configuration
+        /// generation moved since they were found. The count moves as a
+        /// change to the list starts, so a count equal to the one kept means
+        /// no change started since. Each row is the one LookupUserDevice
+        /// gives for a guid no row or one row has.</summary>
+        private void FindRows(SlotQuietState q)
+        {
+            var devices = SettingsManager.UserDevices;
+            var list = devices?.Items;
+            int generation = ConfigurationGeneration;
+            if (q.RowsFound && ReferenceEquals(list, q.RowsList) && (list == null || list.Version == q.RowsVersion)
+                && generation == q.RowsGeneration)
+                return;
+            _slotRowLookups++;
+            Array.Clear(q.Rows);
+            Array.Clear(q.Shared);
+            q.RowsList = list;
+            q.RowsGeneration = generation;
+            q.RowsFound = list == null;
+            if (list == null) return;
+            lock (devices.SyncRoot)
+            {
+                int version = list.Version;
+                for (int i = 0; i < q.RowGuids.Length; i++)
+                {
+                    if (!q.RowParsed[i]) continue;
+                    UserDevice found = null;
+                    int matches = 0;
+                    for (int k = 0; k < list.Count; k++)
+                    {
+                        var d = list[k];
+                        if (d == null || d.InstanceGuid != q.RowIds[i]) continue;
+                        if (matches++ == 0) found = d;
+                    }
+                    q.Rows[i] = found;
+                    q.Shared[i] = matches > 1;
+                }
+                // A count read while a change is under way (odd) is not
+                // kept, and the next pass looks the rows up again.
+                q.RowsVersion = version;
+                q.RowsFound = (version & 1) == 0 && list.Version == version;
+            }
+        }
+
+        /// <summary>The row the slot's device <paramref name="i"/> reads: the
+        /// one FindRows kept, or for a guid two rows share, the list's answer
+        /// on this pass.</summary>
+        private static UserDevice RowOf(SlotQuietState q, int i)
+            => q.Shared[i] ? LookupUserDevice(q.RowGuids[i]) : q.Rows[i];
+
+        /// <summary>Whether the slot is impure whatever its rows: not an
+        /// Xbox slot, a raw surface or motion rows, or an activator in its
+        /// set. An Xbox slot carries no touchpad (SlotCarriesTouchpad is true
+        /// only for a PlayStation or an Extended slot).</summary>
+        private bool RuledOutByType(int slot, MappingSet ms)
+            => SlotControllerTypes[slot] != VirtualControllerType.Xbox || SlotRawHidSurface[slot]
+               || _motionRowsActive[slot] || ms?.ShiftActivators is { Count: > 0 };
 
         private void FillSlotKey(int slot, List<object> refs, List<long> numbers, MappingSet ms, int count)
         {
@@ -328,7 +414,7 @@ namespace PadForge.Common.Input
             refs.Add(ms?.ShiftActivators);
             numbers.Add(ms?.ShiftActivators?.Count ?? -1);
             numbers.Add((long)SlotControllerTypes[slot]);
-            numbers.Add((SlotRawHidSurface[slot] ? 1 : 0) | (_motionRowsActive[slot] ? 2 : 0) | (SlotCarriesTouchpad(slot) ? 4 : 0));
+            numbers.Add((SlotRawHidSurface[slot] ? 1 : 0) | (_motionRowsActive[slot] ? 2 : 0));
             // Where a device's inputs sit in the gamepad layout: the user's
             // controller database rows and the Bliss-Box ports.
             refs.Add(ControllerDatabaseMine.Current);
@@ -337,6 +423,10 @@ namespace PadForge.Common.Input
             // changes a row in place, and the window edits only while it is
             // shown, when no slot is reused.
             numbers.Add(System.Threading.Volatile.Read(ref _readGateStamp));
+            // A change made in place while the window is hidden: a device
+            // and its settings taken under a new instance guid, and the
+            // sources that name it moved to that guid.
+            numbers.Add(ConfigurationGeneration);
             var macros = slot < MacroSnapshots.Length ? MacroSnapshots[slot] : null;
             numbers.Add(macros?.Length ?? -1);
             if (macros != null) foreach (var m in macros) refs.Add(m);
@@ -348,6 +438,19 @@ namespace PadForge.Common.Input
                 refs.Add(us.GetPadSetting());
             }
         }
+
+        private static int s_configurationGeneration;
+
+        /// <summary>How many in-place changes to what the rows read were
+        /// reported: a device and its settings re-keyed to a new instance
+        /// guid, and the sources moved to it. Any thread.</summary>
+        internal static int ConfigurationGeneration => System.Threading.Volatile.Read(ref s_configurationGeneration);
+
+        /// <summary>Reports an in-place change to a device's identity, a
+        /// setting, a pad setting or a mapping set, made after the change
+        /// landed, so a slot decided on before it is decided again. Any
+        /// thread.</summary>
+        internal static void NoteConfigurationEdited() => System.Threading.Interlocked.Increment(ref s_configurationGeneration);
 
         private readonly List<object> _slotKeyRefs = new(16);
         private readonly List<long> _slotKeyNumbers = new(8);
@@ -369,6 +472,18 @@ namespace PadForge.Common.Input
                 var q = _slotQuiet[slot] ??= new SlotQuietState();
                 var ms = SettingsManager.SlotMappingSets != null && slot < SettingsManager.SlotMappingSets.Length
                     ? SettingsManager.SlotMappingSets[slot] : null;
+                // A slot its type, lanes or activators rule out builds no
+                // key. The key it kept is dropped, so a slot that is ruled
+                // in again is decided on again and waits out the settle
+                // wait, as when its key changed.
+                if (RuledOutByType(slot, ms))
+                {
+                    q.KeyRefs.Clear();
+                    q.KeyNumbers.Clear();
+                    q.RowsPure = false;
+                    q.Valid = false;
+                    continue;
+                }
                 FillSlotKey(slot, _slotKeyRefs, _slotKeyNumbers, ms, settingsCount);
                 if (!SameKey(q, _slotKeyRefs, _slotKeyNumbers))
                 {
@@ -379,9 +494,10 @@ namespace PadForge.Common.Input
                     q.Settled = false;
                 }
                 if (!q.RowsPure) continue;
+                FindRows(q);
                 bool pure = true;
-                foreach (var device in q.Impure)
-                    if (LookupUserDevice(device) is { IsOnline: true }) { pure = false; break; }
+                for (int i = q.Reads.Count; i < q.RowGuids.Length; i++)
+                    if (RowOf(q, i) is { IsOnline: true }) { pure = false; break; }
                 if (!pure) { q.Valid = false; continue; }
                 _slotPureNow[slot] = true;
                 _slotPassesPure++;
@@ -413,7 +529,7 @@ namespace PadForge.Common.Input
             if (q.Seen.Length != q.Reads.Count) return false;
             for (int i = 0; i < q.Reads.Count; i++)
             {
-                var ud = LookupUserDevice(q.Reads[i]);
+                var ud = RowOf(q, i);
                 if (!ReferenceEquals(ud, q.Seen[i])) return false;
                 if (ud == null) continue;
                 if (ud.IsOnline != q.SeenOnline[i]) return false;
@@ -474,7 +590,7 @@ namespace PadForge.Common.Input
             }
             for (int i = 0; i < n; i++)
             {
-                var ud = LookupUserDevice(q.Reads[i]);
+                var ud = RowOf(q, i);
                 q.Seen[i] = ud;
                 q.SeenOnline[i] = ud?.IsOnline ?? false;
                 q.SeenObjects[i] = ud?.DeviceObjects;

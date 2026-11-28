@@ -6250,8 +6250,8 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Freqüència de sondeig personalitzada en hertzs</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Triat per a aquest PC</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Triat per a aquest PC en la primera execució.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Triat per a aquest PC en la primera execució: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Triat per a aquest PC automàticament.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Triat per a aquest PC automàticament: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Triat de nou per a aquest PC.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Triat de nou per a aquest PC: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>No s'ha triat cap nivell per a aquest PC.</value></data>
@@ -6261,9 +6261,10 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Amaga com s'ha triat</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Torna a triar</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Tria per a aquest PC</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ha cronometrat {1} de les seves passades en aquest PC: {2} microsegons cadascuna, inclòs el despertar, en {0} processadors lògics. Tria el nivell més ràpid fins al nivell {3} que mantingui PadForge en {4} o menys de tot el processador, la xifra que mostra l'Administrador de tasques.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ha cronometrat {1} de les seves passades en aquest PC: {2} microsegons cadascuna, inclòs el despertar, en {0} processador lògic. Tria el nivell més ràpid fins al nivell {3} que mantingui PadForge en {4} o menys de tot el processador, la xifra que mostra l'Administrador de tasques.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ha cronometrat {1} de les seves passades en aquest PC: {2} microsegons cadascuna, inclòs el despertar, en {0} processadors lògics. Tria el nivell més ràpid fins al nivell {3} en què aquestes passades ocupen {4} o menys de tot el processador.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ha cronometrat {1} de les seves passades en aquest PC: {2} microsegons cadascuna, inclòs el despertar, en {0} processador lògic. Tria el nivell més ràpid fins al nivell {3} en què aquestes passades ocupen {4} o menys de tot el processador.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Freqüència</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Aquest PC es cronometra quan s'inicia el motor.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Fins i tot el nivell més lent consumeix més en aquest PC, així que tria el més lent.</value></data>
 </root>

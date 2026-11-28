@@ -226,6 +226,7 @@ namespace PadForge.Tests
         private const string WebDocuments = Services + "Automation/Web/WebClientDocuments.cs";
         private const string RecorderReadersFile = "PadForge.App/Common/Recording/RecorderReaders.cs";
         private const string DialogWindowFile = "PadForge.App/Views/DialogWindow.cs";
+        private const string TouchpadReaderFile = "PadForge.Engine/Common/PrecisionTouchpadReader.cs";
 
         private const string RefusesHost = "if (PadForge.Engine.Common.OutboundNetworkGate.RefusesHost(host))";
         private const string VendorRefuses = "if (PadForge.Engine.Common.VendorProgramGate.Refuses";
@@ -280,6 +281,7 @@ namespace PadForge.Tests
             (WebTunnelsFile, "WebTunnels"),
             (RecorderReadersFile, "RecorderReaders"),
             (DialogWindowFile, "DialogWindow"),
+            (TouchpadReaderFile, "PrecisionTouchpadReader"),
         };
 
         private const string Flag = "OffLimitsForTest";
@@ -343,6 +345,7 @@ namespace PadForge.Tests
             Assert.True(PadForge.Services.Automation.Web.WebTunnels.OffLimitsForTest);
             Assert.True(PadForge.Common.Recording.RecorderReaders.OffLimitsForTest);
             Assert.True(PadForge.Views.DialogWindow.OffLimitsForTest);
+            Assert.True(PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest);
         }
 
         /// <summary>Each flag is a plain field that starts false, and no
@@ -532,6 +535,10 @@ namespace PadForge.Tests
             new object[] { Mutex, "private static AnalogKeyboardNamedMutex Create(string name)", "if (OffLimitsForTest && IsShared(name)) return null;" },
             new object[] { Tablet, "internal static Stream OpenCapture(string path, int reportLength)", "if (OffLimitsForTest) throw new IOException(" },
             new object[] { Tablet, "internal static void RestartCollection(string instance, CancellationToken stop)", "if (OffLimitsForTest) throw new InvalidOperationException(" },
+            // The precision touchpad reader's Raw Input registration and its
+            // walk of the device list.
+            new object[] { TouchpadReaderFile, "private static int RegisterTouchPad(uint flags, IntPtr window)", "if (OffLimitsForTest) return RefusedInTestHost;" },
+            new object[] { TouchpadReaderFile, "private static IntPtr[] HidHandles()", "if (OffLimitsForTest) return Array.Empty<IntPtr>();" },
 
             // Sound, and the PC's sound settings.
             new object[] { RumbleAudio, "private static EndpointPlayer BuildPlayer(string endpointId, string name,", "if (AudioEndpointAccess.Refuses) return null;" },
@@ -674,6 +681,9 @@ namespace PadForge.Tests
             // Sound.
             new object[] { SoundMacro, "private static SlotOutput EnsureDefaultOutput_NoLock(int slot)", "if (AudioEndpointAccess.Refuses) return o;", "new WasapiOut(" },
             new object[] { Passthrough, "private static void BuildTransportOnWorker(Sink s, Thread worker)", "if (AudioEndpointAccess.Refuses) return;", "new WasapiOut(" },
+            // An endpoint's mute, which a mic light follows.
+            new object[] { Input + "AudioMuteService.cs", "public static bool? GetMuteState(string deviceId)", "if (AudioEndpointAccess.Refuses) return null;", "ResolveDevice(deviceId)" },
+            new object[] { Input + "AudioMuteService.cs", "private static void Poll()", "if (AudioEndpointAccess.Refuses) continue;", "ResolveDevice(id)" },
 
             // The programs other vendors run on the PC.
             new object[] { GKeys, "public bool Start()", VendorRefuses + ")", "NativeLibrary.TryLoad(" },

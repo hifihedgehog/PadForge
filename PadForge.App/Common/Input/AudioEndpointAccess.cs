@@ -14,7 +14,8 @@ namespace PadForge.Common.Input
     /// test, or a build of the code with one of its checks removed, that
     /// reaches a real endpoint plays nothing and changes nothing, so the
     /// bench stays as quiet and as loud as its owner left it. Captures only
-    /// listen and are not asked about.</para>
+    /// listen and are not asked about. An endpoint's mute, which a mic light
+    /// can follow, is not read either (AudioMuteService).</para>
     /// </summary>
     internal static class AudioEndpointAccess
     {

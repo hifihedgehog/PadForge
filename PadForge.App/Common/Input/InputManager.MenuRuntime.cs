@@ -37,7 +37,7 @@ namespace PadForge.Common.Input
         ///
         /// <para>The two fired-provider loops used to foreach the
         /// ConcurrentDictionary directly, which allocates a class-based
-        /// enumerator on every call, once per direct-bound item per 1 kHz
+        /// enumerator on every call, once per direct-bound item per poll
         /// tick. The IsEmpty early-out those loops carried did not save it:
         /// UpdateMenuContexts re-stamps a context for every enabled menu on
         /// every assigned slot on every tick, so a single authored menu keeps
@@ -79,7 +79,7 @@ namespace PadForge.Common.Input
 
         /// <summary>A menu's tick state plus its cached host reads. The
         /// MappingSource wrappers are rebuilt only when the definition's
-        /// host changes, so the 1 kHz tick never allocates.</summary>
+        /// host changes, so the poll tick never allocates.</summary>
         internal sealed class MenuTickContext
         {
             public readonly MenuRuntimeState State = new();
@@ -87,7 +87,7 @@ namespace PadForge.Common.Input
             // Last host signature the wrappers were built for. The four
             // descriptor fields are stored raw and compared individually
             // so the per-tick rebuild check allocates nothing on the
-            // 1 kHz path.
+            // poll path.
             public string HostSigHost;
             public string HostSigCustomX;
             public string HostSigCustomY;
@@ -1005,7 +1005,7 @@ namespace PadForge.Common.Input
 
             // No live contexts (no menus open anywhere): skip the
             // enumerator allocation. This runs per direct-bound item
-            // per 1 kHz tick.
+            // per poll tick.
             var snap = MenuContextsSnapshot();
             if (snap.Length == 0) return false;
 

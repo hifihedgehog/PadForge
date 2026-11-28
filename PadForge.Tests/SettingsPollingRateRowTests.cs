@@ -18,7 +18,7 @@ namespace PadForge.Tests
     /// the row that says which level was picked for this PC and how.</summary>
     public class SettingsPollingRateRowTests
     {
-        private static readonly PollingRatePick Example = new(500, 31, 4, new DateTime(2026, 11, 27), AtFirstLaunch: true);
+        private static readonly PollingRatePick Example = new(500, 31, 4, new DateTime(2026, 11, 27), Automatic: true);
 
         private static PollingRateChoice Level(SettingsViewModel vm, int hz)
             => vm.PollingRateChoices.Single(c => !c.IsCustom && !c.IsSeparator && c.Hz == hz);
@@ -110,7 +110,7 @@ namespace PadForge.Tests
                 Assert.Equal(500, Shown().Hz);
                 Assert.Equal(Strings.Instance.Settings_PollingPickedTag, Shown().Tag);
 
-                vm.TakePollingRatePick(Example with { AtFirstLaunch = false, PassMicroseconds = 30 }, keepRate: false);
+                vm.TakePollingRatePick(Example with { Automatic = false, PassMicroseconds = 30 }, keepRate: false);
                 Assert.Equal(500, Shown().Hz);
 
                 vm.PollingRateHz = 1000;
@@ -129,6 +129,9 @@ namespace PadForge.Tests
                 vm.PollingRateHz = 250;
                 vm.PollingRatePick = Example with { Hz = 250 };
                 Assert.Equal(250, Shown().Hz);
+                // None of it was a choice of the user's: the box wrote
+                // nothing back.
+                Assert.Equal(0, vm.PollingRateChoicesMade);
             });
         }
 
@@ -212,17 +215,21 @@ namespace PadForge.Tests
             Assert.False(vm.PollingPickHowOpen);
         }
 
+        /// <summary>A pick PadForge made on its own, because no rate was
+        /// chosen for this PC (a first launch, a later launch that paid an
+        /// owed pick, a reset of all settings, a copy moved to this PC), says
+        /// so in words true of all of them.</summary>
         [Fact]
-        public void OnThePickedLevel_TheNoteSaysItWasPickedAtFirstLaunch()
+        public void OnThePickedLevel_TheNoteSaysItWasPickedAutomatically()
         {
             var vm = new SettingsViewModel { PollingRateHz = 500, PollingRatePick = Example };
-            Assert.Equal("Picked for this PC at first launch.", vm.PollingPickBold);
+            Assert.Equal("Picked for this PC automatically.", vm.PollingPickBold);
             Assert.Equal(string.Empty, vm.PollingPickLead);
             Assert.Equal(" Higher rates answer sooner and use more processor time.", vm.PollingPickTrail);
             Assert.Equal("Pick again", vm.PollingPickAgainLink);
             Assert.Equal("How it was picked", vm.PollingPickHowLink);
 
-            vm.PollingRatePick = Example with { AtFirstLaunch = false };
+            vm.PollingRatePick = Example with { Automatic = false };
             Assert.Equal("Picked again for this PC.", vm.PollingPickBold);
         }
 
@@ -230,7 +237,7 @@ namespace PadForge.Tests
         public void OnAnotherRate_TheNoteNamesThePickedLevel()
         {
             var vm = new SettingsViewModel { PollingRateHz = 2000, PollingRatePick = Example };
-            Assert.Equal("Picked for this PC at first launch: ", vm.PollingPickLead);
+            Assert.Equal("Picked for this PC automatically: ", vm.PollingPickLead);
             Assert.Equal("Balanced, 500 Hz (2 ms)", vm.PollingPickBold);
             Assert.Equal(". Higher rates answer sooner and use more processor time.", vm.PollingPickTrail);
 
@@ -239,7 +246,7 @@ namespace PadForge.Tests
             vm.SelectedPollingRateChoice = Custom(vm);
             Assert.Equal("Balanced, 500 Hz (2 ms)", vm.PollingPickBold);
 
-            vm.PollingRatePick = Example with { AtFirstLaunch = false };
+            vm.PollingRatePick = Example with { Automatic = false };
             Assert.Equal("Picked again for this PC: ", vm.PollingPickLead);
         }
 
@@ -315,7 +322,7 @@ namespace PadForge.Tests
         {
             var en = CultureInfo.GetCultureInfo("en-US");
             Assert.Equal("PadForge timed 2,000 of its own passes on this PC: 31 microseconds each, the wake included, on 4 logical processors. "
-                + "It picks the fastest level up to Responsive that keeps PadForge at or under 0.5% of the whole processor, the figure Task Manager shows.",
+                + "It picks the fastest level up to Responsive at which these passes take at most 0.5% of the whole processor.",
                 PollingRateLevels.HowText(Example, en));
             Assert.Contains("31.3 microseconds", PollingRateLevels.HowText(Example with { PassMicroseconds = 31.25 }, en));
             Assert.Contains("on 1 logical processor. ", PollingRateLevels.HowText(Example with { Processors = 1 }, en));
@@ -329,6 +336,44 @@ namespace PadForge.Tests
             var vm = new SettingsViewModel { PollingRatePick = Example };
             Assert.Equal(PollingRateLevels.HowText(Example, CultureInfo.CurrentCulture), vm.PollingPickHowText);
             Assert.Equal(6, vm.PollingPickRows.Count);
+        }
+
+        /// <summary>Where even the slowest level costs more than the budget,
+        /// Pick gives the slowest and the how says so. On the budget exactly
+        /// it fits, by the same comparison Pick makes.</summary>
+        [Theory]
+        [InlineData(100, 2, true)]   // 125 Hz at 100 us on 2 processors: 0.63%
+        [InlineData(80, 2, false)]   // 0.5% exactly
+        [InlineData(31, 4, false)]
+        public void WithNoLevelWithinTheBudget_HowItWasPickedSaysSo(double us, int cpus, bool none)
+        {
+            var en = CultureInfo.GetCultureInfo("en-US");
+            int hz = PollingRateLevels.Pick(us, cpus);
+            if (none) Assert.Equal(PollingRateLevels.Rates[0], hz);
+            string how = PollingRateLevels.HowText(Example with { Hz = hz, PassMicroseconds = us, Processors = cpus }, en);
+            const string sentence = " Even the slowest level takes more on this PC, so it picks the slowest.";
+            Assert.Equal(none, how.EndsWith(sentence, StringComparison.Ordinal));
+        }
+
+        /// <summary>Custom Rate chosen on the rate already set, or the rate
+        /// typed in its box, is a rate chosen: a pick owed is no longer owed,
+        /// and that change alone marks the settings to be saved.</summary>
+        [Fact]
+        public void CustomRateOnTheRateAlreadySet_EndsAPickOwed()
+        {
+            var vm = new SettingsViewModel { PollingRatePickOwed = true };
+            Assert.Equal(1000, vm.PollingRateHz);
+            vm.SelectedPollingRateChoice = Custom(vm);
+            Assert.False(vm.PollingRatePickOwed);
+
+            vm.PollingRatePickOwed = true;
+            vm.PollingRateCustomHz = 1000;
+            Assert.False(vm.PollingRatePickOwed);
+
+            string window = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
+            int list = window.IndexOf("or nameof(SettingsViewModel.PollingRateHz)", StringComparison.Ordinal);
+            Assert.True(list > 0);
+            Assert.Contains("or nameof(SettingsViewModel.PollingRatePickOwed)", window.Substring(list, 300));
         }
 
         [Theory]
@@ -372,6 +417,72 @@ namespace PadForge.Tests
             Assert.Contains("Command=\"{Binding PickPollingRateAgainCommand}\"", row);
             Assert.Contains("Command=\"{Binding TogglePollingPickHowCommand}\"", row);
             Assert.DoesNotContain("Value=\"{Binding PollingRateHz", page);
+        }
+    }
+
+    /// <summary>A switch of the interface language words the Settings list
+    /// again in place (SettingsViewModel.OnCultureChanged): the same list and
+    /// the same entries in the new language, and the bound box keeps the
+    /// entry it shows and draws it. A list made anew left the box showing
+    /// nothing (93439e18e).</summary>
+    [Collection("CultureSwitching")]
+    public class SettingsPollingRateLanguageTests
+    {
+        [Fact]
+        public void ALanguageSwitchRewordsTheListInPlace_AndTheBoxKeepsItsEntry()
+        {
+            Exception failure = null;
+            var thread = new System.Threading.Thread(() =>
+            {
+                var before = CultureInfo.CurrentUICulture;
+                try
+                {
+                    Strings.ChangeCulture(CultureInfo.GetCultureInfo("en"));
+                    var vm = new SettingsViewModel { PollingRateHz = 500 };
+                    var box = new ComboBox { DataContext = vm };
+                    box.SetBinding(ItemsControl.ItemsSourceProperty, new Binding(nameof(SettingsViewModel.PollingRateChoices)));
+                    box.SetBinding(Selector.SelectedItemProperty,
+                        new Binding(nameof(SettingsViewModel.SelectedPollingRateChoice)) { Mode = BindingMode.TwoWay });
+                    var host = new System.Windows.Controls.Grid { Width = 400, Height = 60 };
+                    host.Children.Add(box);
+                    void Settle()
+                    {
+                        host.Measure(new System.Windows.Size(400, 60));
+                        host.Arrange(new System.Windows.Rect(0, 0, 400, 60));
+                        host.UpdateLayout();
+                        var frame = new System.Windows.Threading.DispatcherFrame();
+                        System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
+                            System.Windows.Threading.DispatcherPriority.ContextIdle, new Action(() => frame.Continue = false));
+                        System.Windows.Threading.Dispatcher.PushFrame(frame);
+                    }
+                    Settle();
+                    var list = vm.PollingRateChoices;
+                    var entries = list.ToArray();
+                    var shown = Assert.IsType<PollingRateChoice>(box.SelectedItem);
+                    Assert.Equal("Balanced", shown.Name);
+
+                    Strings.ChangeCulture(CultureInfo.GetCultureInfo("de"));
+                    Settle();
+                    Assert.Same(list, vm.PollingRateChoices);
+                    Assert.Equal(entries, vm.PollingRateChoices.ToArray());
+                    Assert.Same(shown, box.SelectedItem);
+                    Assert.Same(shown, box.SelectionBoxItem);
+                    Assert.NotEqual("Balanced", shown.Name);
+                    Assert.Equal(Strings.Instance.Settings_PollingLevel_Balanced, shown.Name);
+                    Assert.Equal(Strings.Instance.Settings_PollingRateCustom, list[^1].Name);
+                    Assert.False(Validation.GetHasError(box));
+                }
+                catch (Exception error) { failure = error; }
+                finally
+                {
+                    Strings.ChangeCulture(before);
+                    System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown();
+                }
+            }) { IsBackground = true };
+            thread.SetApartmentState(System.Threading.ApartmentState.STA);
+            thread.Start();
+            Assert.True(thread.Join(30000), "The STA test timed out.");
+            if (failure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
         }
     }
 }

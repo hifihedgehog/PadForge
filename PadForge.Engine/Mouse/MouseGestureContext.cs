@@ -38,7 +38,7 @@ namespace PadForge.Engine.Mouse
 
         /// <summary>Per-button end of the current fired pulse. 0 = none.
         /// While now is before this timestamp that button's fired keys stay
-        /// asserted so the 1 kHz mapping read and the 30 Hz recorder both
+        /// asserted so the per-pass mapping read and the 30 Hz recorder both
         /// catch them.</summary>
         public readonly long[] CooldownUntilTimestampMs = new long[ButtonCount];
 

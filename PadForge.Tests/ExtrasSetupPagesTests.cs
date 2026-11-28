@@ -357,6 +357,31 @@ namespace PadForge.Tests
             Assert.Equal(KeyboardScreenData.DefaultMode, KeyboardScreenService.OverlayMode(settings, 2));
         }
 
+        /// <summary>A change that leaves a screen's choices as they were, as a
+        /// Keyboard Screen Mode macro fired again on the mode the screen shows
+        /// does, marks nothing to save. A change of a choice, and one that
+        /// puts the screen back at every default and drops its entry, each
+        /// mark once.</summary>
+        [Fact]
+        public void AnUpdateThatChangesNoChoice_MarksNothingToSave()
+        {
+            int marks = 0;
+            var service = new KeyboardScreenService(new SettingsViewModel(), () => marks++);
+            Guid row = KeyboardScreenInfo.OverlayRow(3);
+            service.Update(row, d => d.Mode = KeyboardScreenData.DefaultMode);
+            Assert.Equal(0, marks);
+            Assert.Null(service.Get(row));
+            service.Update(row, d => d.Mode = KeyboardScreenMode.Clock);
+            Assert.Equal(1, marks);
+            service.Update(row, d => d.Mode = KeyboardScreenMode.Clock);
+            Assert.Equal(1, marks);
+            service.Update(row, d => d.PanX = 4);
+            Assert.Equal(2, marks);
+            service.Update(row, d => { d.Mode = KeyboardScreenData.DefaultMode; d.PanX = 0; });
+            Assert.Equal(3, marks);
+            Assert.Null(service.Get(row));
+        }
+
         /// <summary>An overlay's Reset All puts it back: off, at the default
         /// opacity, and it asks for its place and what it shows to go back
         /// too, each once.</summary>

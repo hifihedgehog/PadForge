@@ -7010,8 +7010,8 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Tần số thăm dò tùy chỉnh tính bằng héc</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Đã chọn cho PC này</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Đã chọn cho PC này ở lần khởi chạy đầu tiên.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Đã chọn cho PC này ở lần khởi chạy đầu tiên: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Đã tự động chọn cho PC này.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Đã tự động chọn cho PC này: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Đã chọn lại cho PC này.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Đã chọn lại cho PC này: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Chưa có mức nào được chọn cho PC này.</value></data>
@@ -7021,11 +7021,12 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ẩn cách đã chọn</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Chọn lại</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Chọn cho PC này</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge đã đo {1} lượt chạy của chính nó trên PC này: mỗi lượt {2} micro giây, tính cả lần đánh thức, trên {0} bộ xử lý logic. PadForge chọn mức nhanh nhất cho đến mức {3} mà vẫn giữ PadForge ở mức không quá {4} toàn bộ bộ xử lý, con số Trình quản lý Tác vụ hiển thị.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge đã đo {1} lượt chạy của chính nó trên PC này: mỗi lượt {2} micro giây, tính cả lần đánh thức, trên {0} bộ xử lý logic. PadForge chọn mức nhanh nhất cho đến mức {3} mà vẫn giữ PadForge ở mức không quá {4} toàn bộ bộ xử lý, con số Trình quản lý Tác vụ hiển thị.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge đã đo {1} lượt chạy của chính nó trên PC này: mỗi lượt {2} micro giây, tính cả lần đánh thức, trên {0} bộ xử lý logic. PadForge chọn mức nhanh nhất cho đến mức {3} mà tại đó các lượt chạy này chiếm không quá {4} toàn bộ bộ xử lý.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge đã đo {1} lượt chạy của chính nó trên PC này: mỗi lượt {2} micro giây, tính cả lần đánh thức, trên {0} bộ xử lý logic. PadForge chọn mức nhanh nhất cho đến mức {3} mà tại đó các lượt chạy này chiếm không quá {4} toàn bộ bộ xử lý.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Tần số</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Bộ xử lý</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC này sẽ được đo khi bộ máy khởi động.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ngay cả mức chậm nhất cũng tốn nhiều hơn trên PC này, nên PadForge chọn mức chậm nhất.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Màu được gửi thẳng đến {0}. Các màu thay đổi, như màu chuyển vòng hoặc màu theo âm thanh, sẽ không đến được thiết bị. Màu giữ nguyên thì vẫn đến.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tất cả tệp (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Hồ sơ PadForge (*{0})|*{0}</value></data>

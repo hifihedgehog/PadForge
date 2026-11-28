@@ -1447,6 +1447,7 @@ namespace PadForge.Tests
         {
             int wanted = 1, calls = 0;
             var reports = new List<bool>();
+            using var changed = new AutoResetEvent(false);
             using var w = new OskTextFocusWatcher(
                 () => Volatile.Read(ref wanted) == 1,
                 r => { lock (reports) reports.Add(r); },
@@ -1455,11 +1456,13 @@ namespace PadForge.Tests
                     if (Interlocked.Increment(ref calls) == 1) throw new TimeoutException("UIA_E_TIMEOUT");
                     return (null, true);
                 },
-                _ => { }, _ => { });
+                _ => { }, _ => { }, changed);
             Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref calls) >= 1, 5000));
             Volatile.Write(ref wanted, 0);
+            changed.Set();
             Thread.Sleep(1200);
             Volatile.Write(ref wanted, 1);
+            changed.Set();
             Assert.True(SpinWait.SpinUntil(() => { lock (reports) return reports.Contains(true); }, 5000),
                 "the watcher stopped after the timeout");
         }
@@ -1472,8 +1475,9 @@ namespace PadForge.Tests
         public void TheWatcher_ReportsFocusThatStaysInOneElementOnce()
         {
             var reports = new List<bool>();
+            using var changed = new AutoResetEvent(false);
             using var w = new OskTextFocusWatcher(() => false, r => { lock (reports) reports.Add(r); },
-                () => (null, false), _ => { }, _ => { });
+                () => (null, false), _ => { }, _ => { }, changed);
             w.Report(new[] { 42, 7 }, true);
             w.Report(new[] { 42, 7 }, true);
             w.Report(new[] { 42, 8 }, true);

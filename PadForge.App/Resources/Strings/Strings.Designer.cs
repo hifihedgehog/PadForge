@@ -6841,8 +6841,8 @@ public class Strings : INotifyPropertyChanged
     public string Settings_PollingRateCustomBox => Get("Settings_PollingRateCustomBox");
     public string Settings_PollingPickedTag => Get("Settings_PollingPickedTag");
     public string Settings_PollingLevelLabel_Format => Get("Settings_PollingLevelLabel_Format");
-    public string Settings_PollingPickedFirst => Get("Settings_PollingPickedFirst");
-    public string Settings_PollingPickedFirstOther_Format => Get("Settings_PollingPickedFirstOther_Format");
+    public string Settings_PollingPickedAuto => Get("Settings_PollingPickedAuto");
+    public string Settings_PollingPickedAutoOther_Format => Get("Settings_PollingPickedAutoOther_Format");
     public string Settings_PollingPickedAgain => Get("Settings_PollingPickedAgain");
     public string Settings_PollingPickedAgainOther_Format => Get("Settings_PollingPickedAgainOther_Format");
     public string Settings_PollingNoPick => Get("Settings_PollingNoPick");
@@ -6857,4 +6857,5 @@ public class Strings : INotifyPropertyChanged
     public string Settings_PollingPickRate => Get("Settings_PollingPickRate");
     public string Settings_PollingPickProcessor => Get("Settings_PollingPickProcessor");
     public string Settings_PollingPickAtStart => Get("Settings_PollingPickAtStart");
+    public string Settings_PollingPickNoneFits => Get("Settings_PollingPickNoneFits");
 }

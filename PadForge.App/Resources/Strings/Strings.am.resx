@@ -6213,8 +6213,8 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ብጁ የንባብ ድግግሞሽ በኸርትዝ</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ለዚህ ኮምፒውተር የተመረጠ</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}፣ {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>በመጀመሪያ ሲጀመር ለዚህ ኮምፒውተር ተመርጧል።</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>በመጀመሪያ ሲጀመር ለዚህ ኮምፒውተር ተመርጧል፦ {0}።</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>በራስ-ሰር ለዚህ ኮምፒውተር ተመርጧል።</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>በራስ-ሰር ለዚህ ኮምፒውተር ተመርጧል፦ {0}።</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ለዚህ ኮምፒውተር እንደገና ተመርጧል።</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ለዚህ ኮምፒውተር እንደገና ተመርጧል፦ {0}።</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ለዚህ ኮምፒውተር ምንም ደረጃ አልተመረጠም።</value></data>
@@ -6224,9 +6224,10 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>እንዴት እንደተመረጠ ደብቅ</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>እንደገና ምረጥ</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ለዚህ ኮምፒውተር ምረጥ</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge በዚህ ኮምፒውተር ላይ የራሱን {1} ዙሮች ለክቷል፦ እያንዳንዱ {2} ማይክሮሰከንድ፣ መቀስቀሱን ጨምሮ፣ በ{0} ሎጂካዊ ፕሮሰሰሮች ላይ። እስከ ደረጃ {3} ድረስ፣ PadForge ከጠቅላላው ፕሮሰሰር ከ{4} በላይ እንዳይጠቀም የሚያደርገውን ፈጣኑን ደረጃ ይመርጣል። ይህ ተግባር አስተዳዳሪ የሚያሳየው አኃዝ ነው።</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge በዚህ ኮምፒውተር ላይ የራሱን {1} ዙሮች ለክቷል፦ እያንዳንዱ {2} ማይክሮሰከንድ፣ መቀስቀሱን ጨምሮ፣ በ{0} ሎጂካዊ ፕሮሰሰር ላይ። እስከ ደረጃ {3} ድረስ፣ PadForge ከጠቅላላው ፕሮሰሰር ከ{4} በላይ እንዳይጠቀም የሚያደርገውን ፈጣኑን ደረጃ ይመርጣል። ይህ ተግባር አስተዳዳሪ የሚያሳየው አኃዝ ነው።</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge በዚህ ኮምፒውተር ላይ የራሱን {1} ዙሮች ለክቷል፦ እያንዳንዱ {2} ማይክሮሰከንድ፣ መቀስቀሱን ጨምሮ፣ በ{0} ሎጂካዊ ፕሮሰሰሮች ላይ። እስከ ደረጃ {3} ድረስ፣ እነዚህ ዙሮች ከጠቅላላው ፕሮሰሰር ቢበዛ {4} የሚወስዱበትን ፈጣኑን ደረጃ ይመርጣል።</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge በዚህ ኮምፒውተር ላይ የራሱን {1} ዙሮች ለክቷል፦ እያንዳንዱ {2} ማይክሮሰከንድ፣ መቀስቀሱን ጨምሮ፣ በ{0} ሎጂካዊ ፕሮሰሰር ላይ። እስከ ደረጃ {3} ድረስ፣ እነዚህ ዙሮች ከጠቅላላው ፕሮሰሰር ቢበዛ {4} የሚወስዱበትን ፈጣኑን ደረጃ ይመርጣል።</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>ድግግሞሽ</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ፕሮሰሰር</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ሞተሩ ሲጀምር ይህ ኮምፒውተር ይለካል።</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>በዚህ ኮምፒውተር ላይ በጣም ቀርፋፋው ደረጃ እንኳ ከዚያ በላይ ይወስዳል፣ ስለዚህ በጣም ቀርፋፋውን ይመርጣል።</value></data>
 </root>

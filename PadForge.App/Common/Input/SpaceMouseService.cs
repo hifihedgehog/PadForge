@@ -637,7 +637,7 @@ namespace PadForge.Common.Input
             /// <summary>Publish the assembled 6DoF frame. One lock acquisition
             /// for the whole frame (Ds3DirectService.PushState:832-835): the
             /// per-call locks nest, the frame publishes atomically, and
-            /// contention with the 1000 Hz polling thread costs one wait.</summary>
+            /// contention with the polling thread costs one wait.</summary>
             private void PushState()
             {
                 IntPtr j = _joystick;

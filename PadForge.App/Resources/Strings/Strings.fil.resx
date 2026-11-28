@@ -6049,8 +6049,8 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Custom na polling rate sa hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Pinili para sa PC na ito</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Pinili para sa PC na ito noong unang paglulunsad.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Pinili para sa PC na ito noong unang paglulunsad: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Awtomatikong pinili para sa PC na ito.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Awtomatikong pinili para sa PC na ito: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Muling pinili para sa PC na ito.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Muling pinili para sa PC na ito: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Wala pang level na napili para sa PC na ito.</value></data>
@@ -6060,9 +6060,10 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Itago kung paano ito napili</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Pumili muli</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Pumili para sa PC na ito</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Sinukat ng PadForge ang {1} sa sarili nitong mga pass sa PC na ito: {2} microsecond bawat isa, kasama ang paggising, sa {0} logical processor. Pinipili nito ang pinakamabilis na level hanggang sa {3} na nagpapanatili sa PadForge sa o mas mababa sa {4} ng buong processor, ang figure na ipinapakita ng Task Manager.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Sinukat ng PadForge ang {1} sa sarili nitong mga pass sa PC na ito: {2} microsecond bawat isa, kasama ang paggising, sa {0} logical processor. Pinipili nito ang pinakamabilis na level hanggang sa {3} na nagpapanatili sa PadForge sa o mas mababa sa {4} ng buong processor, ang figure na ipinapakita ng Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Sinukat ng PadForge ang {1} sa sarili nitong mga pass sa PC na ito: {2} microsecond bawat isa, kasama ang paggising, sa {0} logical processor. Pinipili nito ang pinakamabilis na level hanggang sa {3} kung saan ang mga pass na ito ay kumukuha ng hindi hihigit sa {4} ng buong processor.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Sinukat ng PadForge ang {1} sa sarili nitong mga pass sa PC na ito: {2} microsecond bawat isa, kasama ang paggising, sa {0} logical processor. Pinipili nito ang pinakamabilis na level hanggang sa {3} kung saan ang mga pass na ito ay kumukuha ng hindi hihigit sa {4} ng buong processor.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rate</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Susukatin ang PC na ito kapag nagsimula ang engine.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Kahit ang pinakamabagal na level ay mas marami ang kinukuha sa PC na ito, kaya pinipili nito ang pinakamabagal.</value></data>
 </root>

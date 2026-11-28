@@ -29,7 +29,8 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>The tick of the last trusted frame of any kind.</summary>
         private long _frameTick;
 
-        /// <summary>The phase the watcher last reported. Watcher thread only.</summary>
+        /// <summary>The phase the watcher last reported. Written by the
+        /// watcher and read by ArmWatch, each under s_watchLock.</summary>
         internal GameLightbarPhase ReportedPhase;
 
         /// <summary>A trusted frame carrying a lightbar write. True when
@@ -274,21 +275,30 @@ namespace PadForge.Common.Input.Peripherals
             try
             {
                 long now = Environment.TickCount64;
-                for (int pad = 0; pad < s_bySlot.Length; pad++)
+                // The phases are written under the lock ArmWatch reads them
+                // under, and the refreshes go out after it is let go. A bit
+                // per slot, InputManager.MaxPads of them.
+                int refresh = 0;
+                lock (s_watchLock)
                 {
-                    var source = Volatile.Read(ref s_bySlot[pad]);
-                    if (source == null) continue;
-                    var phase = source.Phase(now);
-                    if (phase == source.ReportedPhase) continue;
-                    // A lapsed record is left to the reader thread. NoteFrame
-                    // clears it before a later frame could revive it, and
-                    // Phase and Read already treat it as gone. A clear from
-                    // here could erase a color the game wrote between this
-                    // read and the clear.
-                    source.ReportedPhase = phase;
-                    // Fresh is reported by the capture itself.
-                    if (phase != GameLightbarPhase.Fresh) UserEffectsDispatcher.RequestPeripheralRefresh(pad);
+                    for (int pad = 0; pad < s_bySlot.Length; pad++)
+                    {
+                        var source = Volatile.Read(ref s_bySlot[pad]);
+                        if (source == null) continue;
+                        var phase = source.Phase(now);
+                        if (phase == source.ReportedPhase) continue;
+                        // A lapsed record is left to the reader thread.
+                        // NoteFrame clears it before a later frame could
+                        // revive it, and Phase and Read already treat it as
+                        // gone. A clear from here could erase a color the
+                        // game wrote between this read and the clear.
+                        source.ReportedPhase = phase;
+                        // Fresh is reported by the capture itself.
+                        if (phase != GameLightbarPhase.Fresh) refresh |= 1 << pad;
+                    }
                 }
+                for (int pad = 0; pad < s_bySlot.Length; pad++)
+                    if ((refresh & (1 << pad)) != 0) UserEffectsDispatcher.RequestPeripheralRefresh(pad);
             }
             catch
             {

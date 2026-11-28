@@ -6241,8 +6241,8 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Kohandatud küsitlussagedus hertsides</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Valitud selle arvuti jaoks</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Valitud selle arvuti jaoks esimesel käivitusel.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Valitud selle arvuti jaoks esimesel käivitusel: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Valitud selle arvuti jaoks automaatselt.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Valitud selle arvuti jaoks automaatselt: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Valitud selle arvuti jaoks uuesti.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Valitud selle arvuti jaoks uuesti: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Selle arvuti jaoks pole taset valitud.</value></data>
@@ -6252,9 +6252,10 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Peida, kuidas valiti</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Vali uuesti</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Vali selle arvuti jaoks</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mõõtis selles arvutis {1} oma läbimist: {2} mikrosekundit igaüks, äratamine kaasa arvatud, loogilisi protsessoreid: {0}. Ta valib kiireima taseme kuni {3}, mille korral PadForge kasutab kogu protsessorist kuni {4}, nagu näitab tegumihaldur.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mõõtis selles arvutis {1} oma läbimist: {2} mikrosekundit igaüks, äratamine kaasa arvatud, loogilisel protsessoril: {0}. Ta valib kiireima taseme kuni {3}, mille korral PadForge kasutab kogu protsessorist kuni {4}, nagu näitab tegumihaldur.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mõõtis selles arvutis {1} oma läbimist: {2} mikrosekundit igaüks, äratamine kaasa arvatud, loogilisi protsessoreid: {0}. Ta valib kiireima taseme kuni {3}, mille korral need läbimised võtavad kogu protsessorist kuni {4}.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mõõtis selles arvutis {1} oma läbimist: {2} mikrosekundit igaüks, äratamine kaasa arvatud, loogilisel protsessoril: {0}. Ta valib kiireima taseme kuni {3}, mille korral need läbimised võtavad kogu protsessorist kuni {4}.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Sagedus</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Protsessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Selle arvuti ajastatakse mootori käivitamisel.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Isegi aeglaseim tase võtab selles arvutis rohkem, nii et ta valib aeglaseima.</value></data>
 </root>

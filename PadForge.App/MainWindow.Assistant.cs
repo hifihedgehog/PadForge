@@ -190,6 +190,9 @@ namespace PadForge
 
             public AssistantSystemResult ReadSystem()
             {
+                // A hidden window's status timer reads no driver, so the
+                // reads it owes come first.
+                _w.EnsureDriverStatusCurrent();
                 var s = Vm.Settings;
                 var result = new AssistantSystemResult
                 {
@@ -654,6 +657,7 @@ namespace PadForge
 
             private void CheckTypeAvailable(VirtualControllerType type)
             {
+                _w.EnsureDriverStatusCurrent();
                 if (type == VirtualControllerType.Midi && !Vm.Settings.IsMidiAvailable)
                     throw new AssistantRefusal("not-available", "MIDI controllers need Windows MIDI Services, which this PC does not have. status says so at Read.");
                 if (type == VirtualControllerType.Vr && !HMaestroVRController.IsAvailable())

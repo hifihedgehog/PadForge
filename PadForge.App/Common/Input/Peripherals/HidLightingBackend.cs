@@ -657,11 +657,18 @@ namespace PadForge.Common.Input.Peripherals
 
                     // With no unit, only a walk of the collections can make one,
                     // an own look included, and it wakes the worker. With no
-                    // session open and nothing due, only a claim, a link table,
-                    // a presence, learned names, a walk or a resume can give a
-                    // unit work, and each wakes the worker. It woke every tick.
-                    int wait = units.Count == 0 || (due == long.MaxValue && !Holding(units)) ? Timeout.Infinite
-                        : due == long.MaxValue ? _idleTickMs : (int)Math.Clamp(due - _ticks(), 1, _idleTickMs);
+                    // session open, only a claim, a link table, a presence,
+                    // backups loaded from the settings file, learned names, a
+                    // walk or a resume can give a unit work, and each wakes
+                    // the worker, so the wait runs to the soonest due: a
+                    // container lookup, an asleep unit's retry or a repair
+                    // grace, and with nothing due until a wake. It woke every
+                    // tick. The tick bounds the wait while a session is open,
+                    // for its keep-alive and its picture.
+                    bool holding = Holding(units);
+                    int wait = units.Count == 0 || (due == long.MaxValue && !holding) ? Timeout.Infinite
+                        : due == long.MaxValue ? _idleTickMs
+                        : (int)Math.Clamp(due - _ticks(), 1, holding ? _idleTickMs : int.MaxValue);
                     Volatile.Write(ref _waitMs, wait);
                     Interlocked.Increment(ref _passes);
                     PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.HidLighting);

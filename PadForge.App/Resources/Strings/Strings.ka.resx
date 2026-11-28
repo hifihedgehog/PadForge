@@ -6224,8 +6224,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>გამოკითხვის საკუთარი სიხშირე ჰერცებში</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>არჩეულია ამ კომპიუტერისთვის</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>არჩეულია ამ კომპიუტერისთვის პირველი გაშვებისას.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>არჩეულია ამ კომპიუტერისთვის პირველი გაშვებისას: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>არჩეულია ამ კომპიუტერისთვის ავტომატურად.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>არჩეულია ამ კომპიუტერისთვის ავტომატურად: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ხელახლა არჩეულია ამ კომპიუტერისთვის.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ხელახლა არჩეულია ამ კომპიუტერისთვის: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ამ კომპიუტერისთვის დონე არჩეული არ არის.</value></data>
@@ -6235,9 +6235,10 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>არჩევის წესის დამალვა</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ხელახლა არჩევა</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ამ კომპიუტერისთვის არჩევა</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-მა ამ კომპიუტერზე საკუთარი {1} გავლა გაზომა: თითოეული {2} მიკროწამს გრძელდება, გაღვიძების ჩათვლით, {0} ლოგიკურ პროცესორზე. ის ირჩევს ყველაზე სწრაფ დონეს, არა უმეტეს ამ დონისა: {3}, რომლის დროსაც PadForge-ის მიერ მთელი პროცესორის დატვირთვა, Task Manager-ის მონაცემით, არ აღემატება ამ მაჩვენებელს: {4}.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-მა ამ კომპიუტერზე საკუთარი {1} გავლა გაზომა: თითოეული {2} მიკროწამს გრძელდება, გაღვიძების ჩათვლით, {0} ლოგიკურ პროცესორზე. ის ირჩევს ყველაზე სწრაფ დონეს, არა უმეტეს ამ დონისა: {3}, რომლის დროსაც PadForge-ის მიერ მთელი პროცესორის დატვირთვა, Task Manager-ის მონაცემით, არ აღემატება ამ მაჩვენებელს: {4}.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-მა ამ კომპიუტერზე საკუთარი {1} გავლა გაზომა: თითოეული {2} მიკროწამს გრძელდება, გაღვიძების ჩათვლით, {0} ლოგიკურ პროცესორზე. ის ირჩევს ყველაზე სწრაფ დონეს, არა უმეტეს ამ დონისა: {3}, რომლის დროსაც ეს გავლები მთელი პროცესორის არაუმეტეს ამ მაჩვენებელს იკავებს: {4}.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-მა ამ კომპიუტერზე საკუთარი {1} გავლა გაზომა: თითოეული {2} მიკროწამს გრძელდება, გაღვიძების ჩათვლით, {0} ლოგიკურ პროცესორზე. ის ირჩევს ყველაზე სწრაფ დონეს, არა უმეტეს ამ დონისა: {3}, რომლის დროსაც ეს გავლები მთელი პროცესორის არაუმეტეს ამ მაჩვენებელს იკავებს: {4}.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>სიხშირე</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>პროცესორი</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ამ კომპიუტერის გაზომვა ძრავის გაშვებისას მოხდება.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ყველაზე ნელი დონეც ამ კომპიუტერზე მეტს იკავებს, ამიტომ PadForge ირჩევს ყველაზე ნელს.</value></data>
 </root>

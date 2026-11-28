@@ -70,25 +70,31 @@ namespace PadForge.Common.Input
         /// <summary>The share of the whole processor, in percent, that a
         /// rate costs when one pass with its wake costs
         /// <paramref name="passMicroseconds"/> on a PC of
-        /// <paramref name="processors"/> logical processors: the figure
-        /// Task Manager shows for the thread.</summary>
+        /// <paramref name="processors"/> logical processors: the share of all
+        /// logical processors together that passes of that cost take at that
+        /// rate.</summary>
         internal static double SharePercent(int hz, double passMicroseconds, int processors)
             => hz * passMicroseconds / 1e6 / Math.Max(1, processors) * 100;
 
+        /// <summary>Whether a rate's share stays at or under
+        /// <paramref name="budgetPercent"/>. The comparison is done on whole
+        /// products, so a share that lands on the budget exactly counts as
+        /// within it.</summary>
+        internal static bool Fits(int hz, double passMicroseconds, int processors, double budgetPercent = PickBudgetPercent)
+            // hz * us / 1e6 / cpus * 100 <= budget, without the divisions.
+            => hz * passMicroseconds * 100 <= budgetPercent * Math.Max(1, processors) * 1e6;
+
         /// <summary>The level picked for a PC: the fastest at or under
         /// <paramref name="capHz"/> whose share stays at or under
-        /// <paramref name="budgetPercent"/>, and the slowest level when none
-        /// does. The comparison is done on whole products, so a share that
-        /// lands on the budget exactly counts as within it.</summary>
+        /// <paramref name="budgetPercent"/> (<see cref="Fits"/>), and the
+        /// slowest level when none does.</summary>
         internal static int Pick(double passMicroseconds, int processors,
             double budgetPercent = PickBudgetPercent, int capHz = PickCapHz)
         {
-            int cpus = Math.Max(1, processors);
             int best = Rates[0];
             foreach (int hz in Rates)
             {
-                // hz * us / 1e6 / cpus * 100 <= budget, without the divisions.
-                if (hz <= capHz && hz * passMicroseconds * 100 <= budgetPercent * cpus * 1e6)
+                if (hz <= capHz && Fits(hz, passMicroseconds, processors, budgetPercent))
                     best = hz;
             }
             return best;
@@ -96,14 +102,49 @@ namespace PadForge.Common.Input
 
         /// <summary>The pick a settings file holds, or null for a file with
         /// none (one saved before picks, or a field out of its range): a
-        /// level's rate, a cost above 0, at least one processor and a day.</summary>
-        internal static PollingRatePick ReadPick(int hz, double passMicroseconds, int processors, string date, bool atFirstLaunch)
+        /// level's rate, a cost above 0, at least one processor and a day.
+        /// The processor's name may be missing.</summary>
+        internal static PollingRatePick ReadPick(int hz, double passMicroseconds, int processors, string date, bool automatic, string processor)
         {
             if (!IsLevel(hz) || !(passMicroseconds > 0) || double.IsInfinity(passMicroseconds) || processors <= 0
                 || !DateTime.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime day))
                 return null;
-            return new PollingRatePick(hz, passMicroseconds, processors, day, atFirstLaunch);
+            return new PollingRatePick(hz, passMicroseconds, processors, day, automatic, processor);
         }
+
+        /// <summary>This PC's processor as Windows names it (processor 0's
+        /// ProcessorNameString, "AMD Ryzen 9 7950X 16-Core Processor"), or
+        /// empty where it does not say. It names the processor's model, never
+        /// a user or the machine. Read once.</summary>
+        internal static string ThisProcessor => s_thisProcessor ??= ReadProcessor();
+
+        private static string s_thisProcessor;
+
+        private static string ReadProcessor()
+        {
+            try
+            {
+                using var key = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\CentralProcessor\0");
+                return (key?.GetValue("ProcessorNameString") as string)?.Trim() ?? string.Empty;
+            }
+            catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or System.IO.IOException)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>Whether a pick was made on a PC of
+        /// <paramref name="processors"/> logical processors of the model
+        /// <paramref name="processor"/>: a settings file copied with the
+        /// PadForge folder to another PC holds the first PC's pick. A pick
+        /// that names no processor is another PC's wherever Windows names
+        /// this one's.</summary>
+        internal static bool MadeOn(PollingRatePick pick, int processors, string processor)
+            => pick.Processors == processors
+                && string.Equals(pick.Processor ?? string.Empty, processor ?? string.Empty, StringComparison.Ordinal);
+
+        /// <summary>Whether a pick was made on this PC (<see cref="MadeOn"/>).</summary>
+        internal static bool MadeHere(PollingRatePick pick) => MadeOn(pick, Environment.ProcessorCount, ThisProcessor);
 
         /// <summary>A level as the note names it: "Balanced, 500 Hz (2 ms)".</summary>
         internal static string LevelLabel(int hz, CultureInfo culture)
@@ -140,6 +181,17 @@ namespace PadForge.Common.Input
             return list.ToArray();
         }
 
+        /// <summary>The entry a closed list steps to from
+        /// <paramref name="from"/> (-1 for none) in
+        /// <paramref name="direction"/> (+1 or -1), over the lines between
+        /// groups, or -1 where none is left that way.</summary>
+        internal static int Step(IReadOnlyList<PollingRateChoice> entries, int from, int direction)
+        {
+            for (int i = from + direction; i >= 0 && i < entries.Count; i += direction)
+                if (!entries[i].IsSeparator) return i;
+            return -1;
+        }
+
         /// <summary>Words a list's entries again in place, for a new pick
         /// or a new interface language: the entries stay the same objects,
         /// so a box bound to one of them keeps showing it. A list made by
@@ -155,18 +207,25 @@ namespace PadForge.Common.Input
         internal const int HowRowsUpToHz = 4000;
 
         /// <summary>How a pick was made, in words: the passes timed, what
-        /// one cost, the processors, and the rule.</summary>
+        /// one cost, the processors, and the rule. Where even the slowest
+        /// level does not fit, which Pick then gives, one more sentence says
+        /// so.</summary>
         internal static string HowText(PollingRatePick pick, CultureInfo culture)
-            => string.Format(culture, Strings.CountFormat(nameof(Strings.Settings_PollingPickHow_Format), pick.Processors),
+        {
+            string how = string.Format(culture, Strings.CountFormat(nameof(Strings.Settings_PollingPickHow_Format), pick.Processors),
                 pick.Processors,
                 InputManager.RatePickPasses.ToString("N0", culture),
                 pick.PassMicroseconds.ToString("0.#", culture),
                 Name(PickCapHz),
                 (PickBudgetPercent / 100).ToString("P1", culture));
+            return pick.Hz == Rates[0] && !Fits(Rates[0], pick.PassMicroseconds, pick.Processors)
+                ? how + " " + Strings.Instance.Settings_PollingPickNoneFits
+                : how;
+        }
 
         /// <summary>How It Was Picked's table: each level up to
-        /// <see cref="HowRowsUpToHz"/>, its rate, and PadForge's share of the
-        /// whole processor at it on the PC the pick measured.</summary>
+        /// <see cref="HowRowsUpToHz"/>, its rate, and the share of all logical
+        /// processors together that the measured passes take at it.</summary>
         internal static PollingPickRow[] HowRows(PollingRatePick pick, CultureInfo culture)
         {
             var rows = new List<PollingPickRow>();
@@ -193,9 +252,12 @@ namespace PadForge.Common.Input
     }
 
     /// <summary>A pick saved beside the rate: the rate picked, what one
-    /// pass with its wake cost, the PC's logical processors, the day, and
-    /// whether the first launch made it or Pick Again did.</summary>
-    internal sealed record PollingRatePick(int Hz, double PassMicroseconds, int Processors, DateTime Date, bool AtFirstLaunch);
+    /// pass with its wake cost, the PC's logical processors, the day,
+    /// whether PadForge made it on its own for a PC that owed one or Pick
+    /// Again did, and the
+    /// processor's model (<see cref="PollingRateLevels.ThisProcessor"/>),
+    /// which with the processors tells the PC it was made on.</summary>
+    internal sealed record PollingRatePick(int Hz, double PassMicroseconds, int Processors, DateTime Date, bool Automatic, string Processor = null);
 
     /// <summary>One entry of a Polling Rate list (PollingRateLevels.Choices):
     /// a level with its rate and interval, a line between groups, Custom
@@ -246,7 +308,8 @@ namespace PadForge.Common.Input
     {
         public string Name { get; init; }
         public string HzText { get; init; }
-        /// <summary>PadForge's share of the whole processor: "0.78%".</summary>
+        /// <summary>The share of all logical processors together that the
+        /// measured passes take at the row's rate: "0.78%".</summary>
         public string ShareText { get; init; }
         public bool IsPicked { get; init; }
     }

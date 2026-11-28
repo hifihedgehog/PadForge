@@ -1414,6 +1414,49 @@ namespace PadForge.Tests
             Assert.NotNull(Lit(out _).Keys.Picture);
         }
 
+        /// <summary>A button press shows only on a device whose input-reactive
+        /// overlay is on. With it off the picture stays, whatever another
+        /// device on the slot shows of the press, and with it on the press
+        /// covers the picture for its hold.</summary>
+        [Fact]
+        public void AButtonPress_CoversThePicture_OnlyWhereTheOverlayIsOn()
+        {
+            uint buttons = 0;
+            var drain = typeof(UserEffectsDispatcher).GetMethod("DrainInputPulses", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!;
+            void Press()
+            {
+                buttons = 0;
+                drain.Invoke(_dispatcher, null);
+                buttons = 1;
+                drain.Invoke(_dispatcher, null);
+            }
+            var buttonsWas = UserEffectsDispatcher.SlotButtonsProvider;
+            UserEffectsDispatcher.SlotButtonsProvider = _ => buttons;
+            try
+            {
+                _cfg.LightbarInputHoldMs = 5000;
+                var pad = new DeviceSlotConfig { LightbarMode = LightbarMode.Static, InputReactiveMode = InputReactiveMode.Fixed };
+                ((Dictionary<Guid, DeviceSlotConfig>)UserEffectsDispatcher.SlotPerDeviceConfigsProvider(15))[Guid.NewGuid()] = pad;
+                Lit(out _);
+                Show(0x100000, 0x300000);
+                Assert.NotNull(Lit(out _).Keys.Picture);
+
+                Press();
+                var claim = Lit(out int rgb);
+                Assert.NotNull(claim.Keys?.Picture);
+                Assert.Equal(0x200000, rgb);
+                Assert.True(claim.KeepsChanging);
+
+                _cfg.InputReactiveMode = InputReactiveMode.Fixed;
+                Press();
+                Assert.True(Lit(out _).Keys?.Picture == null, "the press did not cover the picture with the overlay on");
+            }
+            finally
+            {
+                UserEffectsDispatcher.SlotButtonsProvider = buttonsWas;
+            }
+        }
+
         [Fact]
         public void KeyColorsStayOverThePicture_InTheSameFrame()
         {
@@ -1423,6 +1466,60 @@ namespace PadForge.Tests
             var claim = Lit(out _);
             Assert.Equal(0x00FF00, claim.Keys.Keys[0x04]);
             Assert.NotNull(claim.Keys.Picture);
+        }
+
+        /// <summary>A slot whose only lit device is a mouse in Screen Color
+        /// sleeps once its spread has settled. While it sleeps the mouse keeps
+        /// the claim a tick would have filed, equal to the one a slot that runs
+        /// every tick holds, and the backends see no change. A new picture
+        /// wakes it and its next tick files the new claim.</summary>
+        [Fact]
+        public void ASettledSpread_KeepsItsClaimWhileTheTimerSleeps_AndANewPictureReachesIt()
+        {
+            const System.Reflection.BindingFlags Inst = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var tick = typeof(UserEffectsDispatcher).GetMethod("OnAnimTickCore", Inst)!;
+            var parked = typeof(UserEffectsDispatcher).GetField("_parked", Inst)!;
+            bool wakeArms = UserEffectsDispatcher.WakeArmsNoTimerForTest;
+            UserEffectsDispatcher.WakeArmsNoTimerForTest = true;
+            try
+            {
+                Lit(out _);
+                Show(0x100000, 0x300000);
+                for (int t = 0; t < 10 && !(bool)parked.GetValue(_dispatcher)!; t++) tick.Invoke(_dispatcher, new object[] { null });
+                Assert.True((bool)parked.GetValue(_dispatcher)!, "the slot never slept");
+
+                Assert.True(PeripheralOutputs.TryResolveColor(_path, out int rgb, out var claim));
+                int version = PeripheralOutputs.LightingVersion;
+                Assert.Equal(0x200000, rgb);
+                Assert.Equal(0x300000, claim.Keys.Picture.At(0.9f, 0f));
+                Assert.True(claim.KeepsChanging);
+                // What a tick that runs its pass files now is the claim the
+                // sleeping slot holds, and filing it changes nothing.
+                UserEffectsDispatcher.SettledSkipOffForTest = true;
+                try { tick.Invoke(_dispatcher, new object[] { null }); }
+                finally { UserEffectsDispatcher.SettledSkipOffForTest = false; }
+                Assert.True(PeripheralOutputs.TryResolveColor(_path, out int again, out var same));
+                Assert.Equal(rgb, again);
+                Assert.Equal(claim.Keys, same.Keys);
+                Assert.Equal(version, PeripheralOutputs.LightingVersion);
+                // That pass woke the slot. It sleeps again.
+                for (int t = 0; t < 10 && !(bool)parked.GetValue(_dispatcher)!; t++) tick.Invoke(_dispatcher, new object[] { null });
+                Assert.True((bool)parked.GetValue(_dispatcher)!, "the slot did not sleep again");
+                Assert.Equal(version, PeripheralOutputs.LightingVersion);
+
+                Show(0x100000, 0x500000);
+                Assert.False((bool)parked.GetValue(_dispatcher)!, "the new picture did not wake the slot");
+                tick.Invoke(_dispatcher, new object[] { null });
+                Assert.True(PeripheralOutputs.TryResolveColor(_path, out int moved, out var next));
+                Assert.Equal(0x300000, moved);
+                Assert.Equal(0x500000, next.Keys.Picture.At(0.9f, 0f));
+                Assert.True(PeripheralOutputs.LightingVersion > version);
+            }
+            finally
+            {
+                UserEffectsDispatcher.WakeArmsNoTimerForTest = wakeArms;
+                UserEffectsDispatcher.SettledSkipOffForTest = false;
+            }
         }
 
         [Fact]

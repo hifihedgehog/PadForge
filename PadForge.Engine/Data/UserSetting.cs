@@ -27,14 +27,38 @@ namespace PadForge.Engine.Data
         public Guid InstanceGuid
         {
             get => _instanceGuid;
-            set { _instanceGuid = value; _instanceGuidString = null; }
+            set
+            {
+                bool changed = value != _instanceGuid;
+                _instanceGuid = value;
+                _instanceGuidString = null;
+                if (changed) RaiseAssignmentNotice();
+            }
+        }
+
+        /// <summary>Raised on the writer's thread when a record's device or
+        /// slot changes, and by the settings list when a record joins or
+        /// leaves it, so a worker that follows the assignments can sleep
+        /// between changes. Handlers must not block.</summary>
+        public static event Action AssignmentNotice;
+
+        /// <summary>Raises <see cref="AssignmentNotice"/>, each handler in its
+        /// own try, so one that throws keeps no later one from running.</summary>
+        public static void RaiseAssignmentNotice()
+        {
+            var handlers = AssignmentNotice;
+            if (handlers == null) return;
+            foreach (Action handler in Delegate.EnumerateInvocationList(handlers))
+            {
+                try { handler(); } catch { }
+            }
         }
         private Guid _instanceGuid;
         private string _instanceGuidString;
 
         /// <summary>
         /// Cached <see cref="Guid.ToString()"/> form of <see cref="InstanceGuid"/>.
-        /// The ~1000Hz mapping loop (Step 3) passes the guid as a string to the
+        /// The per-pass mapping loop (Step 3) passes the guid as a string to the
         /// per-target descriptor reads, and stringifying it per device per tick
         /// is pure GC pressure on the rate-holding thread. Invalidated when
         /// <see cref="InstanceGuid"/> is assigned.
@@ -82,6 +106,7 @@ namespace PadForge.Engine.Data
                 {
                     _mapTo = value;
                     OnPropertyChanged(nameof(MapTo));
+                    RaiseAssignmentNotice();
                 }
             }
         }
@@ -134,6 +159,19 @@ namespace PadForge.Engine.Data
         [XmlArray]
         [XmlArrayItem("Target")]
         public string[] BlissBoxKeptTargets { get; set; }
+
+        /// <summary>
+        /// True when the first settings load after HIDMaestro 2.4.1 could not
+        /// fill this plain DualShock 3 (SIXAXIS) slot's pressure rows from the
+        /// pad's saved record (DualShock3PressureFill): a record with no SDL
+        /// GUID, or no record of the pad on this PC. The rows are filled once
+        /// the pad connects, or at a change to a DualShock 3 preset with the
+        /// pad there, as a change to the Full preset filled them before.
+        /// False writes nothing.
+        /// </summary>
+        [XmlElement]
+        [DefaultValue(false)]
+        public bool DualShock3PressureOwed { get; set; }
 
         // ─────────────────────────────────────────────
         //  Metadata

@@ -611,6 +611,8 @@ namespace PadForge
                      or nameof(SettingsViewModel.EnablePollingOnFocusLoss)
                      or nameof(SettingsViewModel.PollingRateHz)
                      or nameof(SettingsViewModel.PollingRatePick)
+                     or nameof(SettingsViewModel.PollingRatePickOwed)
+                     or nameof(SettingsViewModel.PollingRateChosen)
                      or nameof(SettingsViewModel.HmInactivityDestroyTimeoutSeconds)
                      or nameof(SettingsViewModel.EnableInputHiding)
                      or nameof(SettingsViewModel.HandheldButtonsEnabled)
@@ -980,12 +982,11 @@ namespace PadForge
             };
 
             // Pump SDL's event queue on the UI thread (the SDL_Init thread).
-            // SDL's hidapi posts its device-change messages to a hidden window
-            // on this thread; dispatching them is what makes SDL re-scan for
-            // connected/removed controllers. Without this, a device that drops on
-            // a read hiccup never returns and a freshly-paired one never appears
-            // until an app restart (#116). 100 ms is well under SDL's own
-            // detection cadence and negligible cost.
+            // Each pump runs SDL's joystick update, where SDL enumerates again
+            // after Windows has told its hidapi of a device interface that
+            // arrived or left (InputManager.PumpSdlEvents). Without this, a
+            // device that drops on a read hiccup never returns and a
+            // freshly paired one never appears until an app restart (#116).
             _sdlPumpTimer = new System.Windows.Threading.DispatcherTimer
             {
                 Interval = System.TimeSpan.FromMilliseconds(100)
@@ -3309,43 +3310,89 @@ namespace PadForge
         //  Lifecycle
         // ─────────────────────────────────────────────
 
+        /// <summary>The driver status timer's pass (DriverStatusLane): the
+        /// driver reads while the window is shown, the duties always.</summary>
+        private Services.DriverStatusLane _driverStatus;
+
         private void StartDriverStatusTimer()
         {
             if (_driverStatusTimer != null) return;
+            _driverStatus = new Services.DriverStatusLane(
+                () => PadForge.Common.AmbientMotionProbe.Instance.IsWindowHidden,
+                ReadDriverCards,
+                () =>
+                {
+                    // The MIDI read carries the switch an install PadForge
+                    // started owes, and a hidden window owes it too. With no
+                    // install pending it reads nothing.
+                    if (!Common.Input.MidiRuntimeSwitch.InstallPending) return;
+                    try { TakePendingMidiSwitch(DriverInstaller.IsMidiRuntimeInstalled()); }
+                    catch { }
+                },
+                () =>
+                {
+                    // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
+                    ulong lap = Services.UiThreadMeter.Mark();
+                    // A touchpad or tablet a refused HidHide write kept from
+                    // Windows, or a hide a release could not take off.
+                    _inputService?.RetryOwedGiveBacks();
+                    Services.UiThreadMeter.Lap(ref lap, "status.givebacks");
+                    // Status decay (#175 item 7) rides this always-on 5 s lane
+                    // (started in the constructor, never stopped) instead of a
+                    // timer of its own. The engine's 30 Hz UI timer would be
+                    // the wrong host: it dies with the engine, and "Engine
+                    // stopped." would burn in exactly like the bug being fixed.
+                    SweepStatusMessage();
+                    Services.UiThreadMeter.Lap(ref lap, "status.sweep");
+                });
+            // A recording made while the window is hidden reads its two
+            // drivers itself (RecorderHost.FactLines).
+            Services.RecorderHost.DriverCardsOwed = () => _driverStatus.Owed;
+            PadForge.Common.AmbientMotionProbe.Instance.WindowHiddenChanged += (_, _) =>
+            {
+                if (!PadForge.Common.AmbientMotionProbe.Instance.IsWindowHidden) EnsureDriverStatusCurrent();
+            };
             _driverStatusTimer = new System.Windows.Threading.DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(5)
             };
-            _driverStatusTimer.Tick += (s, ev) =>
-            {
-                // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
-                ulong lap = Services.UiThreadMeter.Mark();
-                RefreshHidHideStatus();
-                Services.UiThreadMeter.Lap(ref lap, "status.hidhide");
-                // The engine installs HIDMaestro with its first virtual
-                // controller, so the card follows it here.
-                RefreshHIDMaestroStatus();
-                Services.UiThreadMeter.Lap(ref lap, "status.hidmaestro");
-                // A touchpad or tablet a refused HidHide write kept from
-                // Windows, or a hide a release could not take off.
-                _inputService?.RetryOwedGiveBacks();
-                Services.UiThreadMeter.Lap(ref lap, "status.givebacks");
-                // A pairing installs BthPS3. Two service reads, and the
-                // driver database only after a device change or PadForge's
-                // own BthPS3 install or removal.
-                RefreshBthPS3Status();
-                Services.UiThreadMeter.Lap(ref lap, "status.bthps3");
-                RefreshMidiServicesStatus();
-                Services.UiThreadMeter.Lap(ref lap, "status.midi+steamvr");
-                // Status decay (#175 item 7) rides this always-on 5 s lane
-                // (started in the constructor, never stopped) instead of a
-                // timer of its own. The engine's 30 Hz UI timer would be
-                // the wrong host: it dies with the engine, and "Engine
-                // stopped." would burn in exactly like the bug being fixed.
-                SweepStatusMessage();
-                Services.UiThreadMeter.Lap(ref lap, "status.sweep");
-            };
+            _driverStatusTimer.Tick += (s, ev) => _driverStatus.Tick();
             _driverStatusTimer.Start();
+        }
+
+        /// <summary>Every driver the Settings page's Drivers card shows.</summary>
+        private void ReadDriverCards()
+        {
+            // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
+            ulong lap = Services.UiThreadMeter.Mark();
+            RefreshHidHideStatus();
+            Services.UiThreadMeter.Lap(ref lap, "status.hidhide");
+            // The engine installs HIDMaestro with its first virtual
+            // controller, so the card follows it here.
+            RefreshHIDMaestroStatus();
+            Services.UiThreadMeter.Lap(ref lap, "status.hidmaestro");
+            // A pairing installs BthPS3. Two service reads, and the
+            // driver database only after a device change or PadForge's
+            // own BthPS3 install or removal.
+            RefreshBthPS3Status();
+            Services.UiThreadMeter.Lap(ref lap, "status.bthps3");
+            RefreshMidiServicesStatus();
+            Services.UiThreadMeter.Lap(ref lap, "status.midi+steamvr");
+        }
+
+        /// <summary>Makes the driver reads a hidden window's status timer
+        /// owes, at the window's show and before a reader that runs while the
+        /// window is hidden. Nothing when none is owed. The Devices rows copy
+        /// HidHide's presence when they are filled, so a change these reads
+        /// find is copied to them here.</summary>
+        private void EnsureDriverStatusCurrent()
+        {
+            bool hidHide = _viewModel.Settings.IsHidHideInstalled;
+            if (_driverStatus?.EnsureCurrent() != true) return;
+            bool now = _viewModel.Settings.IsHidHideInstalled;
+            if (now == hidHide) return;
+            foreach (var row in _viewModel.Devices.Devices)
+                row.IsHidHideAvailable = now;
         }
 
         /// <summary>
@@ -4793,6 +4840,9 @@ namespace PadForge
             var pad = _viewModel.Pads[padIndex];
             if (pad.OutputType == type) return;
             // MIDI needs its service and VR needs SteamVR, as the tiles did.
+            // A hidden window's status timer reads no driver, so the reads
+            // it owes come first.
+            EnsureDriverStatusCurrent();
             if (type == VirtualControllerType.Midi && !_viewModel.Settings.IsMidiAvailable) return;
             if (type == VirtualControllerType.Vr && !PadForge.Common.Input.HMaestroVRController.IsAvailable()) return;
             // Per-type capacity belongs to the operation, not to each control
@@ -5606,8 +5656,10 @@ namespace PadForge
         {
             var current = _viewModel.Pads[padIndex].OutputType;
             // The cached MIDI status the tiles read. RefreshMidiServicesStatus()
-            // keeps it current on a 5 s timer, where the live probe walks the
-            // HKLM uninstall key under both registry views.
+            // keeps it current on a 5 s timer while the window is shown, where
+            // the live probe walks the HKLM uninstall key under both registry
+            // views. The reads a hidden window owes come first.
+            EnsureDriverStatusCurrent();
             bool hasMidi = _viewModel.Settings.IsMidiAvailable;
             bool hasSteamVr = PadForge.Common.Input.HMaestroVRController.IsAvailable();
             bool vrRoom = SettingsManager.CanSlotTakeType(VirtualControllerType.Vr,
@@ -6416,10 +6468,10 @@ namespace PadForge
         // advance, and the only thing that matters is how fast we react once
         // it appears.
         //
-        // Until now the cloak was applied from the SDL device-change handler,
-        // and SDL_UpdateJoysticks (the call that surfaces a new device) is
-        // deliberately throttled to 500 ms to cut stall convoying. That left a
-        // window on every reconnect in which Windows and any running game can
+        // The cloak was once applied from the SDL device-change handler,
+        // which runs only after SDL_UpdateJoysticks (the call that surfaces a
+        // new device) has run on the UI pump's tick. That left a window on
+        // every reconnect in which Windows and any running game can
         // enumerate the pad before it is hidden, which is the intermittent
         // "sees it briefly through the cloak" reported 2026-08-15.
         //
@@ -9295,6 +9347,21 @@ namespace PadForge
                 pad.IsLegacyMidi = legacy;
         }
 
+        /// <summary>An install PadForge stopped following moves MIDI onto the
+        /// runtime once it is in place, as an install that finished in time
+        /// does. Off the UI thread, since the reset waits behind a probe that
+        /// hangs on a dead service. Not while an uninstall holds anything:
+        /// the status timer keeps running through it, the registry still
+        /// lists the runtime, and the engine reads no API, or the legacy one,
+        /// only because the runtime is held.</summary>
+        private void TakePendingMidiSwitch(bool runtimeInstalled)
+        {
+            if (Common.Input.MidiRuntimeSwitch.TakePendingSwitch(runtimeInstalled,
+                    Common.Input.MidiVirtualController.ActiveApi,
+                    Common.Input.MidiVirtualController.IsHeldForUninstall))
+                System.Threading.Tasks.Task.Run(() => _inputService?.SwitchMidiApi());
+        }
+
         private void RefreshMidiServicesStatus()
         {
             try
@@ -9303,18 +9370,7 @@ namespace PadForge
                 // runtime is installed feeds the API prediction, the card's
                 // version line and its Uninstall button.
                 bool runtimeInstalled = DriverInstaller.IsMidiRuntimeInstalled();
-                // An install PadForge stopped following moves MIDI onto the
-                // runtime once it is in place, as an install that finished
-                // in time does. Off the UI thread, since the reset waits
-                // behind a probe that hangs on a dead service. Not while an
-                // uninstall holds anything: this refresh keeps running
-                // through it, the registry still lists the runtime, and the
-                // engine reads no API, or the legacy one, only because the
-                // runtime is held.
-                if (Common.Input.MidiRuntimeSwitch.TakePendingSwitch(runtimeInstalled,
-                        Common.Input.MidiVirtualController.ActiveApi,
-                        Common.Input.MidiVirtualController.IsHeldForUninstall))
-                    System.Threading.Tasks.Task.Run(() => _inputService?.SwitchMidiApi());
+                TakePendingMidiSwitch(runtimeInstalled);
                 // The registry's answer until the engine's probe has run,
                 // then the probe's. Where neither Windows MIDI Services API
                 // starts, the engine takes the legacy API. A probe that found

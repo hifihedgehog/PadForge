@@ -710,7 +710,7 @@ namespace PadForge.Services.Automation
         [Description("The input, as get_device's inputs name it: Button 3, Axis 1, Slider 0, POV 0 Up. Empty clears the row.")]
         public string Source { get; set; }
 
-        [Description("The short ID of the device the input belongs to. Leave it out for any device on the controller.")]
+        [Description("The short ID of the device the input belongs to, a device on the controller. Leave it out for any device on the controller.")]
         public string Device { get; set; }
 
         [Description("The input that drives the other direction of an axis row.")]
@@ -901,7 +901,7 @@ namespace PadForge.Services.Automation
                 AutomationLevel.Read, true, false, true, (inv, a, _) => Task.FromResult(ListDevices(inv, a))),
             Tool<DeviceArgs, DeviceDetail>("get_device", "A Device's Controls",
                 "Reads one device: each button, axis, slider and hat by index and name with the input set_mappings takes for it, its features and feedback, and on request its state now.",
-                AutomationLevel.Read, true, false, true, (inv, a, _) => Task.FromResult(GetDevice(inv, a))),
+                AutomationLevel.Read, true, false, true, (inv, a, _) => GetDevice(inv, a)),
             Tool<WaitForInputArgs, InputResult>("wait_for_input", "Wait for the User's Input",
                 "Waits for the next button, hat or axis the user moves on any device, or on one, and says what it was. With timeline it records every change for the whole time instead. Ask the user to press the control they mean, then call this.",
                 AutomationLevel.Read, true, false, false, WaitForInput),
@@ -1317,10 +1317,27 @@ namespace PadForge.Services.Automation
             throw new AssistantRefusal("unknown-device", "No device has the ID " + id + ". list_devices gives them.");
         }
 
-        private static DeviceDetail GetDevice(AssistantInvocation inv, DeviceArgs a)
+        private static async Task<DeviceDetail> GetDevice(AssistantInvocation inv, DeviceArgs a)
         {
             inv.Detail = a.Device;
             var ud = DeviceBy(inv, a.Device);
+            // In a focus suspension the device is read on this ask.
+            await AutomationDevices.UntilRead(ud, inv.Host?.Sessions.PausedReadSource).ConfigureAwait(false);
+            bool none = ud.InputState == null && ud.ReadInputState == null;
+            var detail = DetailOf(ud, a);
+            // A device whose read the gate paused is read on the next pass,
+            // since the assistant's session reads every device, and the
+            // detail is taken again then.
+            if (ud.IsOnline && (none || (ud.InputState == null && ud.ReadInputState == null)))
+            {
+                await AutomationDevices.UntilRead(ud, inv.Host?.Sessions.PausedReadSource).ConfigureAwait(false);
+                detail = DetailOf(ud, a);
+            }
+            return detail;
+        }
+
+        private static DeviceDetail DetailOf(UserDevice ud, DeviceArgs a)
+        {
             var detail = new DeviceDetail
             {
                 Id = AutomationDevices.IdOf(ud.InstanceGuid),
@@ -2295,6 +2312,21 @@ namespace PadForge.Services.Automation
                 Target = r.Target, Source = r.Source, Device = r.Device, NegativeSource = r.NegativeSource,
                 Inverted = r.Inverted, HalfAxis = r.HalfAxis, DeadZone = r.DeadZone,
             }).ToList();
+            // A row reads the devices on its controller. The gamepad pass
+            // reads a source pinned to a device on that device's own pass,
+            // which a device with no assignment there never has, and the
+            // grid's picker offers the controller's devices alone.
+            foreach (var r in rows)
+            {
+                if (string.IsNullOrWhiteSpace(r.Device) || (string.IsNullOrWhiteSpace(r.Source) && string.IsNullOrWhiteSpace(r.NegativeSource)))
+                    continue;
+                var (ud, entry) = inv.Host.Sessions.FindDevice(r.Device.Trim());
+                Guid device = ud?.InstanceGuid ?? entry?.Guid ?? Guid.Empty;
+                if (device != Guid.Empty && !ControllersOf(device).Contains(a.Controller))
+                    throw new AssistantRefusal("bad-argument", "Device " + r.Device.Trim() + " is not on controller "
+                        + a.Controller.ToString(CultureInfo.InvariantCulture)
+                        + ", and a row reads only its controller's devices. assign_device puts it there first.");
+            }
             AssistantAsk ask = null;
             // A source and a negative source each press a key on a keyboard
             // and mouse controller, and the card names the key as the

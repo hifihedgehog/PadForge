@@ -407,7 +407,7 @@ namespace PadForge.Common.Input
         }
 
         // Pooled per-tick snapshot (poll thread is the sole caller): the
-        // old shape deep-cloned TWICE per 1 kHz read (base clone + return
+        // old shape deep-cloned TWICE per poll read (base clone + return
         // clone). The base republish was redundant: every read rewrites
         // ALL CcUp/CcDown stamps from the pulse machine's own state, so
         // event writers never depended on the stamped base.

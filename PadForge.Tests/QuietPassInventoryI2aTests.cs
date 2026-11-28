@@ -213,7 +213,13 @@ namespace PadForge.Tests
             + @"|GetKeyboardState|GetCursorPos|GetForegroundWindow|GetSystemMetrics|MonitorFromPoint"
             + @"|MonitorFromWindow|GetMonitorInfo|GetWindowRect|GetLastInputInfo|GetMessageTime"
             + @"|QueryPerformanceCounter|QueryPerformanceFrequency|GetTickCount\w*|timeGetTime|MenuClock|NowMs"
-            + @"|TryGetPrimarySize|ComputeAndAdvanceDelta|StampFrameDelta)\b",
+            + @"|TryGetPrimarySize|CurrentFrameDelta|StampFrameDelta)\b",
+            RegexOptions.Compiled);
+
+        // A count of passes: a ...Seq field or member stepped or set. A quiet
+        // pass skips the work that steps one, so each is listed.
+        private static readonly Regex Counter = new(
+            @"((?:\+\+|--)\s*(?:[\w\.]+\.)?\w*Seq\w*\b|\b(?:[\w\.]+\.)?\w*Seq\w*\s*(?:\+\+|--|[-+]?=(?![=>])))",
             RegexOptions.Compiled);
 
         // A member declaration at the partial class's member indent.
@@ -228,10 +234,18 @@ namespace PadForge.Tests
         private static readonly Read[] Listed =
         {
             new(Mse, "BeginFrameMultiSourceTracking", "StampFrameDelta", "StampFrameDelta();", 1),
+            // The counts of passes: StickTrim's frame stamp
+            // and the source-kind runtimes' copy of it, stepped at the top of
+            // every Step 3 outside the quiet slots' skip. Only StickTrim and
+            // the stateful kinds read them, and either makes a slot impure.
+            new(Mse, "BeginFrameMultiSourceTracking", "pass counter", "_stickTrimFrameSeq++;", 1),
+            new(Mse, "BeginFrameMultiSourceTracking", "pass counter", "rt.FrameSeq = _stickTrimFrameSeq;", 1),
+            new(Mse, "StickTrimState", "pass counter", "public long LastSeq = -1;", 1),
+            new(Mse, "EvaluateStickTrim", "pass counter", "st.LastSeq = seq;", 1),
             new(Mse, "StampFrameDelta", "StampFrameDelta", "private static void StampFrameDelta()", 1),
             new(Mse, "StampFrameDelta", "Stopwatch", "Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency", 2),
             new(Mse, "StampFrameDelta", "GetTimestamp", "Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency", 1),
-            new(Mse, "ComputeAndAdvanceDelta", "ComputeAndAdvanceDelta", "private static double ComputeAndAdvanceDelta(int slot)", 1),
+            new(Mse, "CurrentFrameDelta", "CurrentFrameDelta", "private static double CurrentFrameDelta(int slot)", 1),
             new(Mse, "UpdateActivatorState", "DateTime.UtcNow", "long dpNow = ActivatorClockForTest?.Invoke() ?? System.DateTime.UtcNow.Ticks;", 1),
             new(Mse, "UpdateActivatorState", "DateTime.UtcNow", "long nowTicks = ActivatorClockForTest?.Invoke() ?? System.DateTime.UtcNow.Ticks;", 1),
             new(Mse, "UpdateActivatorState", "MenuClock", "MenuClock.NowMs);", 1),
@@ -239,7 +253,7 @@ namespace PadForge.Tests
             new(Mse, "LayerExitCommitOpensActivator", "MenuClock", "long nowMs = MenuClock.NowMs;", 1),
             new(Mse, "LayerExitCommitOpensActivator", "NowMs", "long nowMs = MenuClock.NowMs;", 1),
             new(Mse, "StampLayerActivity", "DateTime.UtcNow", "rt.LayerOutputTicks[layer] = ActivatorClockForTest?.Invoke() ?? System.DateTime.UtcNow.Ticks;", 1),
-            new(Mse, "ApplyMappingSetToGamepad", "ComputeAndAdvanceDelta", "? ComputeAndAdvanceDelta(slotIndex)", 1),
+            new(Mse, "ApplyMappingSetToGamepad", "CurrentFrameDelta", "? CurrentFrameDelta(slotIndex)", 1),
             new(Mse, "FindBaseRowForTarget", "Environment.TickCount64", "long nowMs = System.Environment.TickCount64;", 1),
             new(Mse, "ApplyLayerExitCommitRows", "MenuClock", "long nowMs = MenuClock.NowMs;", 1),
             new(Mse, "ApplyLayerExitCommitRows", "NowMs", "long nowMs = MenuClock.NowMs;", 1),
@@ -251,18 +265,18 @@ namespace PadForge.Tests
             new(Mse, "TryLayerExitCommitTrigger", "NowMs", "long nowMs = MenuClock.NowMs;", 1),
             new(Mse, "TryLayerExitCommitTouchpadAxis", "MenuClock", "long nowMs = MenuClock.NowMs;", 1),
             new(Mse, "TryLayerExitCommitTouchpadAxis", "NowMs", "long nowMs = MenuClock.NowMs;", 1),
-            new(Mse, "EvaluateButtonRow", "ComputeAndAdvanceDelta", "? ComputeAndAdvanceDelta(slotIndex) : 0;", 1),
-            new(Mse, "EvaluateBipolarAxisRow", "ComputeAndAdvanceDelta", "? ComputeAndAdvanceDelta(slotIndex) : 0;", 1),
-            new(Mse, "EvaluateTouchpadAxisRow", "ComputeAndAdvanceDelta", "? ComputeAndAdvanceDelta(slotIndex) : 0;", 1),
-            new(Mse, "EvaluateRawTriggerRow", "ComputeAndAdvanceDelta", "? ComputeAndAdvanceDelta(slotIndex) : 0;", 1),
+            new(Mse, "EvaluateButtonRow", "CurrentFrameDelta", "? CurrentFrameDelta(slotIndex) : 0;", 1),
+            new(Mse, "EvaluateBipolarAxisRow", "CurrentFrameDelta", "? CurrentFrameDelta(slotIndex) : 0;", 1),
+            new(Mse, "EvaluateTouchpadAxisRow", "CurrentFrameDelta", "? CurrentFrameDelta(slotIndex) : 0;", 1),
+            new(Mse, "EvaluateRawTriggerRow", "CurrentFrameDelta", "? CurrentFrameDelta(slotIndex) : 0;", 1),
             new(Uos, "ApplyPointerMode", "TryGetPrimarySize", "CursorControlService.TryGetPrimarySize(out int scrW, out int scrH)", 1),
-            new(Uos, "TickGyroMouseSources", "ComputeAndAdvanceDelta", "float dt = (float)ComputeAndAdvanceDelta(slotIndex);", 1),
-            new(Uos, "TickTouchpadMouseSources", "ComputeAndAdvanceDelta", "float dt = (float)ComputeAndAdvanceDelta(slotIndex);", 1),
+            new(Uos, "TickGyroMouseSources", "CurrentFrameDelta", "float dt = (float)CurrentFrameDelta(slotIndex);", 1),
+            new(Uos, "TickTouchpadMouseSources", "CurrentFrameDelta", "float dt = (float)CurrentFrameDelta(slotIndex);", 1),
             new(Uos, "TickTouchpadMouseSources", "Stopwatch", "long now = System.Diagnostics.Stopwatch.GetTimestamp();", 1),
             new(Uos, "TickTouchpadMouseSources", "GetTimestamp", "long now = System.Diagnostics.Stopwatch.GetTimestamp();", 1),
             new(Uos, "TickTouchpadMouseSources", "Stopwatch", "long freq = System.Diagnostics.Stopwatch.Frequency;", 1),
-            new(Uos, "TickFlickStickSources", "ComputeAndAdvanceDelta", "double dt = ComputeAndAdvanceDelta(slotIndex);", 1),
-            new(Uos, "MapInputToKbmRaw", "ComputeAndAdvanceDelta", "(float)ComputeAndAdvanceDelta(slotIndex),", 1),
+            new(Uos, "TickFlickStickSources", "CurrentFrameDelta", "double dt = CurrentFrameDelta(slotIndex);", 1),
+            new(Uos, "MapInputToKbmRaw", "CurrentFrameDelta", "(float)CurrentFrameDelta(slotIndex),", 1),
             new(Uos, "MapInputToKbmRaw", "Stopwatch", "System.Diagnostics.Stopwatch.GetTimestamp(),", 1),
             new(Uos, "MapInputToKbmRaw", "GetTimestamp", "System.Diagnostics.Stopwatch.GetTimestamp(),", 1),
             new(Uos, "MapInputToKbmRaw", "Stopwatch", "System.Diagnostics.Stopwatch.Frequency,", 1),
@@ -289,6 +303,8 @@ namespace PadForge.Tests
                 if (decl.Success) member = decl.Groups[1].Value;
                 foreach (Match m in Token.Matches(code))
                     hits.Add(new Hit(file, i + 1, member, m.Groups[1].Value, code.Trim()));
+                foreach (Match m in Counter.Matches(code))
+                    hits.Add(new Hit(file, i + 1, member, "pass counter", code.Trim()));
             }
             return hits;
         }
@@ -328,6 +344,22 @@ namespace PadForge.Tests
 
         /// <summary>The scanner itself: a read in a member is found and
         /// named, a read in a comment is not.</summary>
+        [Fact]
+        public void ANewPassCounterFails()
+        {
+            const string text =
+                "    public partial class InputManager\n"
+                + "    {\n"
+                + "        private static void Probe(int slot)\n"
+                + "        {\n"
+                + "            _probeFrameSeq++;\n"
+                + "            rt.ProbeSeq = 4;\n"
+                + "        }\n"
+                + "    }\n";
+            var problems = Unaccounted(Scan("Probe.cs", text), Listed);
+            Assert.Equal(2, problems.Count(p => p.Contains("Probe: pass counter")));
+        }
+
         [Fact]
         public void TheScannerNamesAReadAndIgnoresComments()
         {

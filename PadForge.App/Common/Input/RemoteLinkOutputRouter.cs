@@ -329,12 +329,12 @@ namespace PadForge.Common.Input
         private static readonly ConcurrentDictionary<string, long> _outputLease = new(StringComparer.OrdinalIgnoreCase);
         private const long OutputLeaseMs = 3000;
 
-        /// <summary>Owner: a relayed output frame arrived for this LOCAL shared device —
-        /// a remote game is driving it. Refreshes the sole-writer lease.</summary>
         /// <summary>Called with a local path when a peer's lease on it starts,
         /// after the lease is recorded. Any thread.</summary>
         internal static Action<string> Claimed;
 
+        /// <summary>Owner: a relayed output frame arrived for this LOCAL shared device,
+        /// so a remote game is driving it. Refreshes the sole-writer lease.</summary>
         public static bool ClaimOutput(string localDevicePath, string peerFingerprint = null)
         {
             if (string.IsNullOrEmpty(localDevicePath)) return false;

@@ -6195,8 +6195,8 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Անհատական հարցման յաճախականութիւն հերցով</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ընտրուած այս համակարգիչին համար</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ընտրուած է այս համակարգիչին համար առաջին գործարկումի ատեն։</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ընտրուած է այս համակարգիչին համար առաջին գործարկումի ատեն՝ {0}։</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Ինքնաշխատօրէն ընտրուած է այս համակարգիչին համար։</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Ինքնաշխատօրէն ընտրուած է այս համակարգիչին համար՝ {0}։</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Կրկին ընտրուած է այս համակարգիչին համար։</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Կրկին ընտրուած է այս համակարգիչին համար՝ {0}։</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Այս համակարգիչին համար որեւէ մակարդակ ընտրուած չէ։</value></data>
@@ -6206,9 +6206,10 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Թաքցնել, թէ ինչպէս ընտրուեցաւ</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Կրկին ընտրել</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Ընտրել այս համակարգիչին համար</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-ը այս համակարգիչին վրայ չափեց իր սեփական {1} անցում՝ իւրաքանչիւրը {2} միկրոերկվայրկեան, արթնցումը ներառեալ, {0} տրամաբանական մշակիչի վրայ։ Ան կ՚ընտրէ ամենաարագ մակարդակը մինչեւ {3} մակարդակը, որ PadForge-ի բաժինը ամբողջ մշակիչէն կը պահէ {4} կամ աւելի քիչ՝ ըստ Task Manager-ի ցուցադրած թիւին։</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-ը այս համակարգիչին վրայ չափեց իր սեփական {1} անցում՝ իւրաքանչիւրը {2} միկրոերկվայրկեան, արթնցումը ներառեալ, {0} տրամաբանական մշակիչի վրայ։ Ան կ՚ընտրէ ամենաարագ մակարդակը մինչեւ {3} մակարդակը, որ PadForge-ի բաժինը ամբողջ մշակիչէն կը պահէ {4} կամ աւելի քիչ՝ ըստ Task Manager-ի ցուցադրած թիւին։</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-ը այս համակարգիչին վրայ չափեց իր սեփական {1} անցում՝ իւրաքանչիւրը {2} միկրոերկվայրկեան, արթնցումը ներառեալ, {0} տրամաբանական մշակիչի վրայ։ Ան կ՚ընտրէ ամենաարագ մակարդակը մինչեւ {3} մակարդակը, որուն պարագային այս անցումները ամբողջ մշակիչէն առաւելագոյնը {4} կը գործածեն։</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-ը այս համակարգիչին վրայ չափեց իր սեփական {1} անցում՝ իւրաքանչիւրը {2} միկրոերկվայրկեան, արթնցումը ներառեալ, {0} տրամաբանական մշակիչի վրայ։ Ան կ՚ընտրէ ամենաարագ մակարդակը մինչեւ {3} մակարդակը, որուն պարագային այս անցումները ամբողջ մշակիչէն առաւելագոյնը {4} կը գործածեն։</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Յաճախականութիւն</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Մշակիչ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Այս համակարգիչը կը չափուի, երբ շարժիչը գործարկուի։</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Այս համակարգիչին վրայ նոյնիսկ ամենադանդաղ մակարդակը աւելի շատ կը գործածէ, ուստի ան ամենադանդաղը կ՚ընտրէ։</value></data>
 </root>

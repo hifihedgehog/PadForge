@@ -120,9 +120,10 @@ namespace PadForge.Tests
             Assert.Contains(step1.Split('\n'), l => l.Trim().StartsWith("MarkChanged(ref changed, \"flydigi\", "));
             Assert.Contains(step1.Split('\n'), l => l.Trim().StartsWith("RecordFlydigiArrival(wrapper.VendorId, wrapper.ProductId, instanceId,"));
             Assert.Contains(step1.Split('\n'), l => l.Trim().StartsWith("Engine.SdlDiagLog.WriteLine(FlydigiServiceWatch.DescribeArrival("));
-            // The scan walks every process, 230 to 290 ms on a PC with about
-            // 480 processes, so neither the sweep nor an arrival may call it
-            // on the polling thread. Only the worker's seam names it.
+            // The scan reads every running process, 7 ms on a PC with about
+            // 400 processes and once 230 to 290 ms on one with about 480, so
+            // neither the sweep nor an arrival may call it on the polling
+            // thread. Only the worker's seam names it.
             Assert.DoesNotContain(step1.Split('\n'), l => l.Trim() == "if (FlydigiServiceWatch.Refresh())");
             Assert.DoesNotContain(step1.Split('\n'), l => l.Trim() == "FlydigiServiceWatch.Refresh();");
             Assert.Single(step1.Split('\n'), l => l.Contains("FlydigiServiceWatch.Refresh()"));

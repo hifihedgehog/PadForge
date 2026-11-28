@@ -349,7 +349,7 @@ namespace PadForge.Engine.Common.Mapping
         public void Clear()
         {
             // SWAP, never Clear-in-place. These dictionaries are mutated by
-            // the 1 kHz polling thread while this runs on the UI thread
+            // the polling thread while this runs on the UI thread
             // (profile switch), and clearing a plain Dictionary
             // under a concurrent writer can corrupt its buckets and hang a
             // subsequent lookup in an infinite loop -- the exact failure the
@@ -359,7 +359,7 @@ namespace PadForge.Engine.Common.Mapping
             // into an orphan that is about to be collected, which is
             // precisely the state this method wanted dropped. Costs one
             // field read on the hot path, versus ConcurrentDictionary's
-            // per-access overhead on a 1 kHz loop (round 34).
+            // per-access overhead on the poll loop (round 34).
             _incrementalAccum = new();
             _rampedAccum = new();
             _windingState = new();
@@ -446,7 +446,7 @@ namespace PadForge.Engine.Common.Mapping
 
         /// <summary>Returns a COPY with the matching entries dropped, for the
         /// caller to publish. Swap, never remove-in-place: this runs on the UI
-        /// thread (paste, row replacement) while the 1 kHz poll thread mutates
+        /// thread (paste, row replacement) while the poll thread mutates
         /// the same dictionaries, and mutating a plain Dictionary under a
         /// concurrent writer can corrupt its buckets and hang a later lookup in
         /// an infinite loop. Clear() states this rule verbatim and these two

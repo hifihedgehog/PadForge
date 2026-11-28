@@ -404,5 +404,44 @@ namespace PadForge.Tests
                 SourceCoercion.IrPointerModeProvider = prev;
             }
         }
+
+        /// <summary>A Set Pointer Mode macro fired on the mode in force writes
+        /// nothing and marks nothing to save. One that changes the mode writes
+        /// it to the IR device's pad setting and marks the settings.</summary>
+        [Fact]
+        public void APointerModeMacro_OnTheModeInForce_MarksNothingToSave()
+        {
+            var devices = SettingsManager.UserDevices;
+            var settings = SettingsManager.UserSettings;
+            try
+            {
+                var remote = new System.Guid("5e000000-0000-4000-8000-0000000000e5");
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserDevices.Items.Add(new UserDevice
+                {
+                    InstanceGuid = remote, VendorId = WiiRemoteIdentity.NintendoVid, ProductName = "Nintendo Wii Remote",
+                });
+                var us = new UserSetting { InstanceGuid = remote, MapTo = 0 };
+                var ps = new PadSetting { PointerMode = "Mouse43" };
+                us.SetPadSetting(ps);
+                SettingsManager.UserSettings.Items.Add(us);
+                var vm = new MainViewModel();
+                var ss = new PadForge.Services.SettingsService(vm);
+                var input = new PadForge.Services.InputService(vm) { SettingsService = ss };
+                Assert.False(ss.IsDirty);
+                input.ApplyPointerMode(0, "Mouse43");
+                Assert.Equal("Mouse43", ps.PointerMode);
+                Assert.False(ss.IsDirty);
+                input.ApplyPointerMode(0, "FpsMouse");
+                Assert.Equal("FpsMouse", ps.PointerMode);
+                Assert.True(ss.IsDirty);
+            }
+            finally
+            {
+                SettingsManager.UserDevices = devices;
+                SettingsManager.UserSettings = settings;
+            }
+        }
     }
 }

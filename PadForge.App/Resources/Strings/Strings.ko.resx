@@ -6965,8 +6965,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>헤르츠 단위의 사용자 정의 폴링 속도</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>이 PC에 맞게 선택됨</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>처음 실행할 때 이 PC에 맞게 선택되었습니다.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>처음 실행할 때 이 PC에 맞게 선택된 수준: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>이 PC에 맞게 자동으로 선택되었습니다.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>이 PC에 맞게 자동으로 선택된 수준: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>이 PC에 맞게 다시 선택되었습니다.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>이 PC에 맞게 다시 선택된 수준: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>이 PC에 맞게 선택된 수준이 없습니다.</value></data>
@@ -6976,11 +6976,12 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>선택 방법 숨기기</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>다시 선택</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>이 PC에 맞게 선택</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge가 이 PC에서 자체 패스 {1}번을 측정했습니다. 깨우는 시간을 포함해 패스당 {2}마이크로초이고, 논리 프로세서는 {0}개입니다. PadForge가 작업 관리자에 표시되는 전체 프로세서의 {4} 이하로 유지되는 수준 중 {3}까지에서 가장 빠른 수준을 선택합니다.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge가 이 PC에서 자체 패스 {1}번을 측정했습니다. 깨우는 시간을 포함해 패스당 {2}마이크로초이고, 논리 프로세서는 {0}개입니다. PadForge가 작업 관리자에 표시되는 전체 프로세서의 {4} 이하로 유지되는 수준 중 {3}까지에서 가장 빠른 수준을 선택합니다.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge가 이 PC에서 자체 패스 {1}번을 측정했습니다. 깨우는 시간을 포함해 패스당 {2}마이크로초이고, 논리 프로세서는 {0}개입니다. PadForge는 이 패스들이 전체 프로세서의 {4} 이하를 사용하는 수준 중 {3}까지에서 가장 빠른 수준을 선택합니다.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge가 이 PC에서 자체 패스 {1}번을 측정했습니다. 깨우는 시간을 포함해 패스당 {2}마이크로초이고, 논리 프로세서는 {0}개입니다. PadForge는 이 패스들이 전체 프로세서의 {4} 이하를 사용하는 수준 중 {3}까지에서 가장 빠른 수준을 선택합니다.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>속도</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>프로세서</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>엔진이 시작될 때 이 PC를 측정합니다.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>가장 느린 수준도 이 PC에서는 더 많이 사용하므로 가장 느린 수준을 선택합니다.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>색상이 {0}에 직접 전달됩니다. 색상 순환이나 소리를 따라가는 색상처럼 변하는 색상은 전달되지 않습니다. 변하지 않는 색상은 전달됩니다.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>모든 파일 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 프로필 (*{0})|*{0}</value></data>

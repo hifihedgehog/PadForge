@@ -69,7 +69,7 @@ namespace PadForge.Common.Input
                     foreach (var (id, dev) in _keyboardScreenRows)
                     {
                         bool present = Array.IndexOf(screens, dev.Screen) >= 0;
-                        bool removedByUser = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid) == null;
+                        bool removedByUser = FindFirstDeviceByInstanceGuid(dev.InstanceGuid) == null;
                         if (!present || removedByUser || reconfigured)
                             (gone ??= new List<string>()).Add(id);
                     }
@@ -119,7 +119,7 @@ namespace PadForge.Common.Input
         // Caller holds _keyboardScreenLock.
         private void RetireKeyboardScreenRow(KeyboardScreenDevice dev)
         {
-            var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
             if (ud != null)
             {
                 ud.IsOnline = false;

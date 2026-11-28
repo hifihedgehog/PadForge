@@ -6987,8 +6987,8 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Frequenza di polling personalizzata in hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Scelto per questo PC</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Scelto per questo PC al primo avvio.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Scelto per questo PC al primo avvio: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Scelto per questo PC automaticamente.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Scelto per questo PC automaticamente: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Scelto di nuovo per questo PC.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Scelto di nuovo per questo PC: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Nessun livello è stato scelto per questo PC.</value></data>
@@ -6998,11 +6998,12 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Nascondi come è stato scelto</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Scegli di nuovo</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Scegli per questo PC</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ha misurato {1} dei propri passaggi su questo PC: {2} microsecondi ciascuno, riattivazione compresa, su {0} processori logici. Sceglie il livello più veloce fino al livello {3} che mantiene PadForge entro {4} dell'intero processore, il valore mostrato da Task Manager.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ha misurato {1} dei propri passaggi su questo PC: {2} microsecondi ciascuno, riattivazione compresa, su {0} processore logico. Sceglie il livello più veloce fino al livello {3} che mantiene PadForge entro {4} dell'intero processore, il valore mostrato da Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ha misurato {1} dei propri passaggi su questo PC: {2} microsecondi ciascuno, riattivazione compresa, su {0} processori logici. Sceglie il livello più veloce fino al livello {3} al quale questi passaggi richiedono al massimo {4} dell'intero processore.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ha misurato {1} dei propri passaggi su questo PC: {2} microsecondi ciascuno, riattivazione compresa, su {0} processore logico. Sceglie il livello più veloce fino al livello {3} al quale questi passaggi richiedono al massimo {4} dell'intero processore.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frequenza</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processore</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Questo PC viene misurato all'avvio del motore.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Anche il livello più lento richiede di più su questo PC, quindi PadForge sceglie il più lento.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>I colori arrivano direttamente a {0}. I colori che cambiano, come un ciclo di colori o colori che seguono il suono, non lo raggiungono. Un colore fisso sì.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tutti i file (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profilo PadForge (*{0})|*{0}</value></data>

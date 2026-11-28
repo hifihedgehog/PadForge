@@ -7010,8 +7010,8 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Brugerdefineret aflæsningsfrekvens i hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Valgt til denne pc</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Valgt til denne pc ved første start.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Valgt til denne pc ved første start: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Valgt til denne pc automatisk.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Valgt til denne pc automatisk: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Valgt igen til denne pc.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Valgt igen til denne pc: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Der er ikke valgt noget niveau til denne pc.</value></data>
@@ -7021,11 +7021,12 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Skjul, hvordan det blev valgt</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Vælg igen</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Vælg til denne pc</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge målte {1} af sine egne gennemløb på denne pc: {2} mikrosekunder hver, opvågningen medregnet, på {0} logiske processorer. Den vælger det hurtigste niveau op til niveauet {3}, der holder PadForge på højst {4} af hele processoren, det tal Jobliste viser.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge målte {1} af sine egne gennemløb på denne pc: {2} mikrosekunder hver, opvågningen medregnet, på {0} logisk processor. Den vælger det hurtigste niveau op til niveauet {3}, der holder PadForge på højst {4} af hele processoren, det tal Jobliste viser.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge målte {1} af sine egne gennemløb på denne pc: {2} mikrosekunder hver, opvågningen medregnet, på {0} logiske processorer. Den vælger det hurtigste niveau op til niveauet {3}, hvor disse gennemløb højst tager {4} af hele processoren.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge målte {1} af sine egne gennemløb på denne pc: {2} mikrosekunder hver, opvågningen medregnet, på {0} logisk processor. Den vælger det hurtigste niveau op til niveauet {3}, hvor disse gennemløb højst tager {4} af hele processoren.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekvens</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Denne pc måles, når motoren starter.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selv det langsomste niveau kræver mere på denne pc, så PadForge vælger det langsomste.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Farverne sendes direkte til {0}. Skiftende farver, for eksempel et farveskift eller farver, der følger lyd, når den ikke. En farve, der forbliver den samme, gør.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle filer (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

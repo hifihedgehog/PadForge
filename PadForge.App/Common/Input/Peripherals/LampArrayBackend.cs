@@ -566,8 +566,10 @@ namespace PadForge.Common.Input.Peripherals
     /// repaints it, and a hand-back would switch Windows' own effect off,
     /// since a device in autonomous mode may ignore every update (HID Usage
     /// Tables 1.6, 26.10.1). A unit that turns Windows-lit while claimed is
-    /// let go without a frame. The state is read again every
-    /// <see cref="LitReadMs"/>, and once more right before each hand-back.
+    /// let go without a frame. The state is read again when Windows
+    /// changes the user's lighting key (<see cref="WindowsLightingWatch"/>),
+    /// every <see cref="LitReadMs"/> while that key cannot be watched, and
+    /// once more right before each hand-back.
     /// A collection the scan cannot describe is not listed, so the rule
     /// that closes a device's own protocol while Windows lights it
     /// (<see cref="PeripheralLinker.ChooseLighting"/>) does not see it.
@@ -625,7 +627,8 @@ namespace PadForge.Common.Input.Peripherals
         internal const int ReassertMs = 4000;
 
         /// <summary>How often Windows' lighting switches are read again
-        /// while a unit is present.</summary>
+        /// while a unit is present and no watch on the user's lighting key
+        /// stands.</summary>
         internal const int LitReadMs = 1000;
 
         /// <summary>A read that fails is tried eight times in all, with a
@@ -652,9 +655,10 @@ namespace PadForge.Common.Input.Peripherals
         internal const int MaxRetryMs = 15000;
 
         /// <summary>The worker's wait with nothing due sooner while a
-        /// collection is held, read, owed a hand-back or described. With
-        /// none of that it waits for the next read of Windows' switches, and
-        /// with none listed for a walk. A color change and a link table wake
+        /// collection is held, read, owed a hand-back or has a probe handle
+        /// open. With none of that it waits for a change of Windows'
+        /// switches, or for their next read while their key is not watched,
+        /// and with none listed for a walk. A color change and a link table wake
         /// it at once (<see cref="PeripheralOutputs.LightingChanged"/>,
         /// <see cref="PeripheralOutputs.LinksChanged"/>).</summary>
         internal const int IdleTickMs = 100;
@@ -692,6 +696,10 @@ namespace PadForge.Common.Input.Peripherals
             public Func<string, IHidReportChannel> OpenClaim { get; init; }
             public Func<string, Guid> ContainerOf { get; init; }
             public Func<string, bool> WindowsLit { get; init; }
+
+            /// <summary>The watch that says when Windows' switches changed,
+            /// given the action that wakes the worker.</summary>
+            public Func<Action, ILightingWatch> WatchLit { get; init; }
             public Func<long> Ticks { get; init; }
             public Func<string, byte[], int, bool> SetFeatureOnce { get; init; }
             public Action<int> Pause { get; init; }
@@ -806,20 +814,20 @@ namespace PadForge.Common.Input.Peripherals
             public string Label => !string.IsNullOrWhiteSpace(Unit?.Name) ? "'" + Unit.Name + "'" : $"{VendorId:X4}:{ProductId:X4}";
         }
 
-        /// <summary>What one pass changed, gathered so the snapshot, the
-        /// crash record and the ask for a walk each go out once.</summary>
         /// <summary>Whether a collection has work on the worker's tick: a
-        /// channel open, a phase past idle, a hand-back owed or a
-        /// description under way.</summary>
+        /// channel open, a phase past idle, a hand-back owed or a probe
+        /// handle open. A collection waiting out a describe backoff has no
+        /// work on the tick: Describe sets the due of its next try.</summary>
         private static bool AnyBusy(Dictionary<string, Lamp> lamps)
         {
             foreach (var lamp in lamps.Values)
-                if (lamp.Phase != Phase.Idle || lamp.Owed || lamp.Io != null || lamp.ProbeIo != null
-                    || (lamp.Unit == null && !lamp.Rejected && !lamp.Asleep))
+                if (lamp.Phase != Phase.Idle || lamp.Owed || lamp.Io != null || lamp.ProbeIo != null)
                     return true;
             return false;
         }
 
+        /// <summary>What one pass changed, gathered so the snapshot, the
+        /// crash record and the ask for a walk each go out once.</summary>
         private struct Pass
         {
             public long Now;
@@ -847,6 +855,7 @@ namespace PadForge.Common.Input.Peripherals
         private readonly Func<string, IHidReportChannel> _openClaim;
         private readonly Func<string, Guid> _containerOf;
         private readonly Func<string, bool> _windowsLit;
+        private readonly Func<Action, ILightingWatch> _watchLit;
         private readonly Func<long> _ticks;
         private readonly Func<long> _deadlineTicks;
         private readonly Func<string, byte[], int, bool> _setFeatureOnce;
@@ -886,6 +895,7 @@ namespace PadForge.Common.Input.Peripherals
             _openClaim = seams.OpenClaim ?? HidReportChannel.Open;
             _containerOf = seams.ContainerOf ?? LampArrayContainers.For;
             _windowsLit = seams.WindowsLit ?? new WindowsLightingState().Lights;
+            _watchLit = seams.WatchLit ?? (changed => new WindowsLightingWatch(changed));
             // The wait after a claim and the update interval are promises
             // to the device, some of them a few milliseconds long, and
             // Environment.TickCount64 steps by the system timer's period,
@@ -1045,8 +1055,12 @@ namespace PadForge.Common.Input.Peripherals
             s_workers.Enter(run, _predecessorJoinMs, "LampArray");
 
             var lamps = new Dictionary<string, Lamp>(StringComparer.OrdinalIgnoreCase);
+            // Set before any collection is described, so a switch changed
+            // after a unit's first read is heard.
+            var watch = _watchLit(() => run.Wake.Set());
             try
             {
+                watch.TakeChange(retry: true);
                 int seenWalk = walksAtStart;
                 int seenLearned = LearnedKeyMaps.Version;
                 bool walked = false, scanned = false;
@@ -1076,12 +1090,19 @@ namespace PadForge.Common.Input.Peripherals
                         Relearn(lamps);
                     }
 
-                    if (pass.Now >= nextLitRead && AnyUnit(lamps))
+                    // Windows' switches are read when their key changed, and
+                    // on the clock while it is not watched, when each read
+                    // also tries the watch again.
+                    if (AnyUnit(lamps))
                     {
-                        ReadWindowsLit(lamps, ref pass);
-                        nextLitRead = pass.Now + LitReadMs;
+                        bool timed = !watch.Watching && pass.Now >= nextLitRead;
+                        if (watch.TakeChange(timed) || timed)
+                        {
+                            ReadWindowsLit(lamps, ref pass);
+                            nextLitRead = pass.Now + LitReadMs;
+                        }
+                        if (!watch.Watching) pass.DueAt(nextLitRead);
                     }
-                    if (AnyUnit(lamps)) pass.DueAt(nextLitRead);
 
                     var links = PeripheralOutputs.Links;
                     foreach (var lamp in lamps.Values)
@@ -1121,12 +1142,15 @@ namespace PadForge.Common.Input.Peripherals
 
                     Interlocked.Increment(ref _passes);
                     // The tick bounds the wait while a unit is held, read, owed
-                    // a hand-back or still being described. With none of that,
-                    // only a claim, a link table, learned names or a walk can
-                    // give a unit work, and each wakes the worker, so the wait
-                    // runs to the next read of Windows' switches. With no
-                    // collection listed, only a walk can list one, and it wakes
-                    // the worker. It woke every tick with a unit listed.
+                    // a hand-back or has a probe handle open. A collection in
+                    // its describe backoff is woken at the due Describe set.
+                    // With none of that, only a claim, a link table, learned
+                    // names or a walk can give a unit work, and each wakes the
+                    // worker, as a change of Windows' switches does, so the
+                    // wait runs to their next read only while their key is not
+                    // watched. With no collection listed, only a walk can list
+                    // one, and it wakes the worker. It woke every tick with a
+                    // unit listed.
                     if (AnyBusy(lamps)) pass.DueAt(pass.Now + _idleTickMs);
                     int wait = lamps.Count == 0 || pass.Due == long.MaxValue ? Timeout.Infinite
                         : (int)Math.Clamp(pass.Due - pass.Now, 1, int.MaxValue);
@@ -1143,6 +1167,7 @@ namespace PadForge.Common.Input.Peripherals
             }
             finally
             {
+                try { watch.Dispose(); } catch { }
                 foreach (var lamp in lamps.Values)
                 {
                     // Each device goes back to its own effect before its

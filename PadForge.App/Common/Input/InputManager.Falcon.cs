@@ -90,7 +90,7 @@ namespace PadForge.Common.Input
                 List<int> gone = null;
                 foreach (var kvp in _falconOpen)
                 {
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(kvp.Value.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(kvp.Value.InstanceGuid) == null;
                     if (!enabled || !kvp.Value.IsAttached || removedByUser)
                         (gone ??= new List<int>()).Add(kvp.Key);
                 }
@@ -116,7 +116,7 @@ namespace PadForge.Common.Input
         // Caller holds _falconLock.
         private void RetireFalconRow(FalconDevice dev)
         {
-            var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
             if (ud == null) return;
             ud.IsOnline = false;
             ud.Device = null;

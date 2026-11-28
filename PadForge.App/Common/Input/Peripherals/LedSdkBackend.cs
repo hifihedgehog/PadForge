@@ -200,6 +200,16 @@ namespace PadForge.Common.Input.Peripherals
         private CancellationTokenSource _cts;
         private Task _loop;
         private int _disposed;
+        private int _passes;
+        private int _waits;
+
+        /// <summary>Waits the worker has begun, for the test of its waits
+        /// while a claim stands.</summary>
+        internal int WaitCount => Volatile.Read(ref _waits);
+
+        /// <summary>Turns the worker has started, for the test of its idle
+        /// wait.</summary>
+        internal int PassCount => Volatile.Read(ref _passes);
 
         public LedSdkBackend() : this(null) { }
 
@@ -234,6 +244,7 @@ namespace PadForge.Common.Input.Peripherals
             var ct = _cts.Token;
             int generation = Interlocked.Increment(ref s_generation);
             PeripheralOutputs.LightingChanged += Wake;
+            PeripheralOutputs.LinksChanged += Wake;
             foreach (var pair in LogiLedKeys.Maps)
                 PeripheralLightMaps.Publish(new OutputPath(OutputFamily.LedSdkType, pair.Key), pair.Value);
             _loop = Task.Run(() => LoopAsync(ct, generation));
@@ -243,6 +254,7 @@ namespace PadForge.Common.Input.Peripherals
         {
             if (_cts == null) return;
             PeripheralOutputs.LightingChanged -= Wake;
+            PeripheralOutputs.LinksChanged -= Wake;
             foreach (var pair in LogiLedKeys.Maps)
                 PeripheralLightMaps.Remove(new OutputPath(OutputFamily.LedSdkType, pair.Key));
             _cts.Cancel();
@@ -314,6 +326,7 @@ namespace PadForge.Common.Input.Peripherals
 
         private async Task WaitAsync(int ms, CancellationToken ct)
         {
+            Interlocked.Increment(ref _waits);
             try { await _wake.WaitAsync(ms, ct).ConfigureAwait(false); }
             catch (ObjectDisposedException)
             {
@@ -372,15 +385,17 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>Waits until the claimed types differ from
-        /// <paramref name="types"/> or <paramref name="ms"/> passes, polled at
-        /// the poll interval.</summary>
+        /// <paramref name="types"/> or <paramref name="ms"/> passes. The
+        /// claimed types follow the claims, the probes and the link table,
+        /// each of which wakes the worker, so it sleeps to the deadline
+        /// between them.</summary>
         private async Task WaitForTypesChangeAsync(string types, int ms, CancellationToken ct)
         {
             long until = Environment.TickCount64 + ms;
             while (TypesOf(Wanted()) == types && Environment.TickCount64 < until)
             {
                 ct.ThrowIfCancellationRequested();
-                await WaitAsync(Math.Min(_pollMs, (int)Math.Max(1, until - Environment.TickCount64)), ct).ConfigureAwait(false);
+                await WaitAsync((int)Math.Max(1, until - Environment.TickCount64), ct).ConfigureAwait(false);
             }
         }
 
@@ -415,8 +430,9 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>Waits <paramref name="ms"/> unless the claims all go,
-        /// polled at the poll interval. True when something is still
-        /// claimed at the end.</summary>
+        /// sleeping to the deadline between the wakes a claim, a probe or a
+        /// link table makes. True when something is still claimed at the
+        /// end.</summary>
         private async Task<bool> WaitWhileWantedAsync(int ms, CancellationToken ct)
         {
             long until = Environment.TickCount64 + ms;
@@ -424,7 +440,7 @@ namespace PadForge.Common.Input.Peripherals
             {
                 ct.ThrowIfCancellationRequested();
                 if (Wanted().Count == 0) return false;
-                await WaitAsync(Math.Min(_pollMs, (int)Math.Max(1, until - Environment.TickCount64)), ct).ConfigureAwait(false);
+                await WaitAsync((int)Math.Max(1, until - Environment.TickCount64), ct).ConfigureAwait(false);
             }
             return Wanted().Count > 0;
         }
@@ -542,12 +558,17 @@ namespace PadForge.Common.Input.Peripherals
 
                 while (!ct.IsCancellationRequested)
                 {
+                    Interlocked.Increment(ref _passes);
                     if (Wanted().Count == 0)
                     {
                         loadFailureLogged = unpaintableLogged = null;
                         ForgetPaintable(generation);
                         Report(BackendState.Idle, generation);
-                        await WaitAsync(_pollMs, ct).ConfigureAwait(false);
+                        // What is wanted follows the claims, the Map Key
+                        // Lights probes and the link table, and each of
+                        // them wakes the worker, so it sleeps until one
+                        // moves.
+                        await WaitAsync(Timeout.Infinite, ct).ConfigureAwait(false);
                         continue;
                     }
 

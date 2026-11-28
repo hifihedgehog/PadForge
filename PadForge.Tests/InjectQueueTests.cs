@@ -183,6 +183,43 @@ namespace PadForge.Tests
                 e => { Assert.Equal(F23, e.Vk); Assert.Equal(KeyUp, e.Flags & KeyUp); });
         }
 
+        private static readonly FieldInfo RunningField = typeof(InputManager)
+            .GetField("_running", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        /// <summary>The parked injector waits with no timeout, a move after
+        /// the park goes out at once, and Stop's set ends the loop, which
+        /// hands the signal on to the next run's loop as it leaves. The wait
+        /// is read from the loop's constant: the signal is static, and a test
+        /// in another collection that queues input may set it during this
+        /// one, so a count of parks over time would not be this loop's
+        /// alone.</summary>
+        [Fact]
+        public void TheParkedInjector_WaitsForASignalAlone_AndStopEndsIt()
+        {
+            var im = new InputManager();
+            RunningField.SetValue(im, true);
+            im.RunGenerationForTest = 7;
+            var loop = typeof(InputManager).GetMethod("MouseInjectorLoop", BindingFlags.NonPublic | BindingFlags.Instance);
+            var thread = new Thread(() => loop.Invoke(im, new object[] { 7, null })) { IsBackground = true };
+            thread.Start();
+            try
+            {
+                Assert.Equal(Timeout.Infinite, InputManager.InjectorParkMs);
+                Assert.True(SpinWait.SpinUntil(() => im.InjectorParksForTest > 0, 5000), "the injector parked");
+
+                InputManager.AccumulateMouseMoveInput(MarkA, 0, OutputCause.Own);
+                Assert.True(SpinWait.SpinUntil(() => Mine().Any(e => !e.Keyboard && e.Dx == MarkA), 1000), "the move went out");
+            }
+            finally
+            {
+                RunningField.SetValue(im, false);
+                im.RunGenerationForTest = 8;
+                InputManager.MouseWorkSignal.Set();
+                Assert.True(thread.Join(2000), "Stop's set ended the loop");
+            }
+            Assert.True(InputManager.MouseWorkSignal.WaitOne(0), "the leaving loop set the signal again");
+        }
+
         /// <summary>Each producer's batch goes out as its own SendInput call,
         /// as each key event did before the queue. A tap's down and up queued
         /// while the injector sat inside a slow hook would otherwise leave in

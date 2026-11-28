@@ -85,13 +85,14 @@ namespace PadForge.Common
                 // the XInput driver sets joystick->connection_state to
                 // UNKNOWN when it opens a pad (SDL_xinputjoystick.c:449-450),
                 // so SDL_GetJoystickConnectionState always answers UNKNOWN
-                // there. XINPUT_CAPS_WIRELESS cannot answer either: pads in
-                // Bluetooth mode speak XUSB 1.1, whose capability reply
-                // carries no Flags field (GamepadCapabilities0101,
-                // OpenXinput.cpp:1028-1056), so on that protocol the flag is
-                // set only for the 360 2.4GHz wireless receiver
-                // (OpenXinput.cpp:1043-1053). The Bluetooth answer for these
-                // pads is the VID/PID check above. An XInput pad reaching
+                // there. XINPUT_CAPS_WIRELESS cannot answer either: xinputhid,
+                // the driver of these pads, answers XUSB 1.3, so OpenXInput
+                // takes the 1.2 capability reply (OpenXinput.cpp:2700-2709,
+                // its Flags read at 1058-1091), and xinputhid leaves those
+                // Flags at 0 unless the pad's device object has no device
+                // node, which a Plug and Play HID device always has. The
+                // Bluetooth answer for these pads is the VID/PID check
+                // above. An XInput pad reaching
                 // this line is a Microsoft pad in its non-Bluetooth identity
                 // (USB, Xbox Wireless Adapter, or the 360 receiver) or a
                 // third-party pad, and makes no claim.

@@ -1430,48 +1430,65 @@ namespace PadForge.Tests
                     """);
                 using var loop = new PassLoop(rig, 1000, pad);
                 using var run = Start(dir, script, rig.PipeName);
-                run.Expect("ready");
-
-                // 40 presses and 40 releases: the passes from the pass that
-                // reads A's change to the pass whose mappings read B's.
-                var answers = new List<long>();
-                var done = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-                long changedAt = 0, waitUntil = loop.Passes + 50;
-                int phase = 0, changes = 0;
-                loop.Hook = pass =>
+                // The count is of passes, which keep wall time, so a script
+                // or a pipe thread waiting for a processor adds passes. With
+                // every core busy at normal priority the median rose from 1
+                // pass to as many as 6. The interpreter and this process run
+                // above normal priority for the measurement, so that load
+                // cannot move it.
+                run.RunAboveNormal();
+                using var me = System.Diagnostics.Process.GetCurrentProcess();
+                var priority = me.PriorityClass;
+                me.PriorityClass = System.Diagnostics.ProcessPriorityClass.AboveNormal;
+                try
                 {
-                    if (pass < waitUntil || done.Task.IsCompleted) return;
-                    bool b = pad.InputState.Buttons[1];
-                    if (phase == 0)
+                    run.Expect("ready");
+
+                    // 40 presses and 40 releases: the passes from the pass that
+                    // reads A's change to the pass whose mappings read B's.
+                    var answers = new List<long>();
+                    var done = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    long changedAt = 0, waitUntil = loop.Passes + 50;
+                    int phase = 0, changes = 0;
+                    loop.Hook = pass =>
                     {
-                        loop.Raw[0].Buttons[0] = true;
-                        changedAt = pass;
-                        phase = 1;
-                    }
-                    else if (phase == 1 && b)
-                    {
-                        answers.Add(pass - 1 - changedAt);
-                        loop.Raw[0].Buttons[0] = false;
-                        changedAt = pass;
-                        phase = 2;
-                    }
-                    else if (phase == 2 && !b)
-                    {
-                        answers.Add(pass - 1 - changedAt);
-                        phase = 0;
-                        waitUntil = pass + 20;
-                        if (++changes == 40) done.TrySetResult(true);
-                    }
-                    if (pass - changedAt > 2000) done.TrySetException(new TimeoutException("no answer after 2000 passes, phase " + phase));
-                };
-                await done.Task.WaitAsync(TimeSpan.FromSeconds(60));
-                Assert.Equal(80, answers.Count);
-                answers.Sort();
-                double median = (answers[39] + answers[40]) / 2.0;
-                _output.WriteLine("median " + median + " passes, " + string.Join(",", answers));
-                Assert.True(median <= 3, "median " + median + " passes: " + string.Join(",", answers));
-                // The claim held: the game never read A pressed.
-                Assert.DoesNotContain("error", run.Seen);
+                        if (pass < waitUntil || done.Task.IsCompleted) return;
+                        bool b = pad.InputState.Buttons[1];
+                        if (phase == 0)
+                        {
+                            loop.Raw[0].Buttons[0] = true;
+                            changedAt = pass;
+                            phase = 1;
+                        }
+                        else if (phase == 1 && b)
+                        {
+                            answers.Add(pass - 1 - changedAt);
+                            loop.Raw[0].Buttons[0] = false;
+                            changedAt = pass;
+                            phase = 2;
+                        }
+                        else if (phase == 2 && !b)
+                        {
+                            answers.Add(pass - 1 - changedAt);
+                            phase = 0;
+                            waitUntil = pass + 20;
+                            if (++changes == 40) done.TrySetResult(true);
+                        }
+                        if (pass - changedAt > 2000) done.TrySetException(new TimeoutException("no answer after 2000 passes, phase " + phase));
+                    };
+                    await done.Task.WaitAsync(TimeSpan.FromSeconds(60));
+                    Assert.Equal(80, answers.Count);
+                    answers.Sort();
+                    double median = (answers[39] + answers[40]) / 2.0;
+                    _output.WriteLine("median " + median + " passes, " + string.Join(",", answers));
+                    Assert.True(median <= 3, "median " + median + " passes: " + string.Join(",", answers));
+                    // The claim held: the game never read A pressed.
+                    Assert.DoesNotContain("error", run.Seen);
+                }
+                finally
+                {
+                    me.PriorityClass = priority;
+                }
             }
             finally
             {

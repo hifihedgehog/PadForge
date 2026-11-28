@@ -87,7 +87,7 @@ public partial class InputManager
             reading.Add(capture.DevicePath);
             if (_touchpadMice.TryGetValue(capture.DevicePath, out var fed))
             {
-                var current = FindOnlineDeviceByInstanceGuid(fed.InstanceGuid);
+                var current = FindFirstDeviceByInstanceGuid(fed.InstanceGuid);
                 if (current != null && ReferenceEquals(current.Device, fed) && fed.IsAttached) continue;
                 _touchpadMice.Remove(capture.DevicePath);
                 fed.Dispose();

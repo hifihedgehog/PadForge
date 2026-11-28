@@ -33,11 +33,68 @@ namespace PadForge.Common.Input
         /// production, where nothing sets it.</summary>
         internal static bool OffLimitsForTest;
 
+        private readonly MidiEndpointWatch _endpointWatch = new();
+
+        public bool EndpointsWatched => _endpointWatch.Watching;
+
+        public List<string> WatchedNormalEndpointIds() => OffLimitsForTest ? null : _endpointWatch.WatchedNormalIds();
+
+        public bool WatchEndpoints(Action changed)
+        {
+            if (OffLimitsForTest) return false;
+            return _endpointWatch.Ensure(run =>
+            {
+                var watcher = Midi2Enum.MidiEndpointDeviceWatcher.Create(MidiEndpointWatch.EveryInBoxEndpoint);
+                if (watcher == null) return null;
+                global::Windows.Foundation.TypedEventHandler<Midi2Enum.MidiEndpointDeviceWatcher, Midi2Enum.MidiEndpointDeviceInformationAddedEventArgs> added = (_, _) => run.Changed();
+                global::Windows.Foundation.TypedEventHandler<Midi2Enum.MidiEndpointDeviceWatcher, Midi2Enum.MidiEndpointDeviceInformationRemovedEventArgs> removed = (_, _) => run.Changed();
+                global::Windows.Foundation.TypedEventHandler<Midi2Enum.MidiEndpointDeviceWatcher, Midi2Enum.MidiEndpointDeviceInformationUpdatedEventArgs> updated = (_, _) => run.Changed();
+                global::Windows.Foundation.TypedEventHandler<Midi2Enum.MidiEndpointDeviceWatcher, object> stopped = (_, _) => run.End();
+                void Unhook()
+                {
+                    try { watcher.Added -= added; } catch { }
+                    try { watcher.Removed -= removed; } catch { }
+                    try { watcher.Updated -= updated; } catch { }
+                    try { watcher.Stopped -= stopped; } catch { }
+                }
+                watcher.Added += added;
+                watcher.Removed += removed;
+                watcher.Updated += updated;
+                watcher.Stopped += stopped;
+                watcher.Start();
+                if (!MidiEndpointWatch.Reporting(watcher.Status))
+                {
+                    Unhook();
+                    try { watcher.Stop(); } catch { }
+                    return null;
+                }
+                run.Reporting = () => MidiEndpointWatch.Reporting(watcher.Status);
+                run.NormalIds = () =>
+                {
+                    var ids = new List<string>();
+                    foreach (var pair in watcher.EnumeratedEndpointDevices)
+                    {
+                        var ep = pair.Value;
+                        if (ep == null || ep.EndpointPurpose != Midi2Enum.MidiEndpointDevicePurpose.NormalMessageEndpoint) continue;
+                        if (!string.IsNullOrEmpty(ep.EndpointDeviceId)) ids.Add(ep.EndpointDeviceId);
+                    }
+                    return ids;
+                };
+                return () =>
+                {
+                    Unhook();
+                    try { watcher.Stop(); } catch { }
+                };
+            }, changed);
+        }
+
         public bool Start() => !OffLimitsForTest && Midi2.MidiApi.EnsureServiceAvailable();
 
+        /// <summary>Stops the endpoint watch. The API is part of Windows, so
+        /// nothing else is released.</summary>
         public void Stop(bool skipDispose)
         {
-            // Nothing to release: no initializer, the API is part of Windows.
+            _endpointWatch.Close();
         }
 
         public IMidiVirtualEndpoint CreateVirtualEndpoint(string deviceName, string uniqueId, int padIndex)

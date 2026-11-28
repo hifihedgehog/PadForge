@@ -709,6 +709,60 @@ namespace PadForge.Tests
                 Assert.DoesNotContain(secret, all, StringComparison.OrdinalIgnoreCase);
         }
 
+        /// <summary>get_device on a device the read gate paused answers its
+        /// state from the pass that reads it again, as the pipe's read does:
+        /// the assistant's session reads every device.</summary>
+        [Fact]
+        public async Task GetDevice_OfAPausedDevice_AnswersItsStateOnceItIsRead()
+        {
+            var globals = SettingsManager.GlobalMacros;
+            var sets = SettingsManager.SlotMappingSets;
+            try
+            {
+                using var rig = new AssistantRig(AutomationLevel.Read);
+                SettingsManager.GlobalMacros = null;
+                SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+                InputManager.ReadPauseFamilyForTest = _ => 1;
+                InputManager.MergedRowForTest = _ => false;
+                var guid = new Guid("a1000000-0000-4000-8000-0000000000a1");
+                var pad = new WebControllerDevice(guid.ToString(), "Gate probe") { HasRumble = false };
+                pad.SetConnected(true);
+                var ud = new UserDevice { InstanceGuid = guid, Device = pad, IsOnline = true };
+                ud.LoadCapabilities(0, 16, 0, InputDeviceType.Keyboard);
+                lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(ud);
+                var im = new InputManager { ReadGateScanInline = true, QuietCountForTest = null };
+                im.ReportWindowShown(false);
+                im.ReportRemoteLinkShared(Array.Empty<Guid>());
+                im.ReportProgramReaders(0);
+                var pass = (Action)Delegate.CreateDelegate(typeof(Action), im,
+                    typeof(InputManager).GetMethod("UpdateInputStates", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance));
+                for (int i = 0; i < 3; i++) pass();
+                Assert.Null(ud.InputState);
+
+                var asked = new ManualResetEventSlim();
+                rig.Host.Sessions.PausedReadSource = d => { var t = im.PausedReadDone(d); if (t != null) asked.Set(); return t; };
+                var client = await rig.ConnectAsync();
+                im.ReportProgramReaders(1);
+                pad.UpdateButton(2, true);
+                var call = client.CallToolAsync("get_device", AssistantRig.Args(("device", AutomationDevices.IdOf(guid)), ("live", true))).AsTask();
+                Assert.True(await Task.Run(() => asked.Wait(5000)), "get_device did not wait for the paused device");
+                pass();
+                var r = await call.WaitAsync(TimeSpan.FromSeconds(5));
+                Assert.NotEqual(true, r.IsError);
+                Assert.True(r.StructuredContent.HasValue);
+                string raw = r.StructuredContent.Value.GetRawText();
+                Assert.Matches(new System.Text.RegularExpressions.Regex(@"""buttons_?down""\s*:\s*\[\s*2\s*\]", System.Text.RegularExpressions.RegexOptions.IgnoreCase), raw);
+                InputManager.ForgetPlanNames();
+            }
+            finally
+            {
+                SettingsManager.GlobalMacros = globals;
+                SettingsManager.SlotMappingSets = sets;
+                InputManager.ReadPauseFamilyForTest = null;
+                InputManager.MergedRowForTest = null;
+            }
+        }
+
         [Fact]
         public async Task CallsAreRateLimited_PerConnection()
         {

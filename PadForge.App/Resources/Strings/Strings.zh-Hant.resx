@@ -7010,8 +7010,8 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>自訂輪詢率（赫茲）</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>已為這部電腦挑選</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}，{1} {2}（{3} {4}）</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>首次啟動時已為這部電腦挑選。</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>首次啟動時已為這部電腦挑選：{0}。</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>已自動為這部電腦挑選。</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>已自動為這部電腦挑選：{0}。</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>已重新為這部電腦挑選。</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>已重新為這部電腦挑選：{0}。</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>尚未為這部電腦挑選層級。</value></data>
@@ -7021,11 +7021,12 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>隱藏挑選方式</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>重新挑選</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>為這部電腦挑選</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge 在這部電腦上測量了 {1} 次自身的處理，每次 {2} 微秒（含喚醒），共 {0} 個邏輯處理器。它會挑選不超過 {3} 的最快層級，使 PadForge 的用量不超過整個處理器的 {4}，即工作管理員顯示的數字。</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge 在這部電腦上測量了 {1} 次自身的處理，每次 {2} 微秒（含喚醒），共 {0} 個邏輯處理器。它會挑選不超過 {3} 的最快層級，使 PadForge 的用量不超過整個處理器的 {4}，即工作管理員顯示的數字。</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge 在這部電腦上測量了 {1} 次自身的處理，每次 {2} 微秒（含喚醒），共 {0} 個邏輯處理器。它會挑選不超過 {3} 的最快層級，在該層級下這些處理最多佔整個處理器的 {4}。</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge 在這部電腦上測量了 {1} 次自身的處理，每次 {2} 微秒（含喚醒），共 {0} 個邏輯處理器。它會挑選不超過 {3} 的最快層級，在該層級下這些處理最多佔整個處理器的 {4}。</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>輪詢率</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>處理器</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>引擎啟動時會測量這部電腦。</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>即使是最慢的層級，在這部電腦上佔用的也更多，因此 PadForge 挑選最慢的層級。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>顏色會直接傳送到 {0}。會變化的顏色，例如色彩循環或隨聲音變化的顏色，不會傳到它。固定不變的顏色則可以。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>所有檔案 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 設定檔 (*{0})|*{0}</value></data>

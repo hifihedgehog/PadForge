@@ -6239,8 +6239,8 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Kadar pengundian tersuai dalam hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Dipilih untuk PC ini</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Dipilih untuk PC ini pada pelancaran pertama.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Dipilih untuk PC ini pada pelancaran pertama: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Dipilih untuk PC ini secara automatik.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Dipilih untuk PC ini secara automatik: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Dipilih semula untuk PC ini.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Dipilih semula untuk PC ini: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Tiada tahap telah dipilih untuk PC ini.</value></data>
@@ -6250,9 +6250,10 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Sembunyikan bagaimana ia dipilih</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Pilih semula</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Pilih untuk PC ini</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mengukur masa {1} laluannya sendiri pada PC ini: {2} mikrosaat setiap satu, termasuk pembangunan enjin, pada {0} pemproses logik. Ia memilih tahap terpantas sehingga {3} yang mengekalkan PadForge pada atau di bawah {4} daripada keseluruhan pemproses, angka yang ditunjukkan oleh Task Manager.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mengukur masa {1} laluannya sendiri pada PC ini: {2} mikrosaat setiap satu, termasuk pembangunan enjin, pada {0} pemproses logik. Ia memilih tahap terpantas sehingga {3} yang mengekalkan PadForge pada atau di bawah {4} daripada keseluruhan pemproses, angka yang ditunjukkan oleh Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mengukur masa {1} laluannya sendiri pada PC ini: {2} mikrosaat setiap satu, termasuk pembangunan enjin, pada {0} pemproses logik. Ia memilih tahap terpantas sehingga {3} yang laluan ini mengambil paling banyak {4} daripada keseluruhan pemproses.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mengukur masa {1} laluannya sendiri pada PC ini: {2} mikrosaat setiap satu, termasuk pembangunan enjin, pada {0} pemproses logik. Ia memilih tahap terpantas sehingga {3} yang laluan ini mengambil paling banyak {4} daripada keseluruhan pemproses.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Kadar</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Pemproses</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ini diukur masa apabila enjin bermula.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Tahap paling perlahan pun memerlukan lebih pada PC ini, jadi ia memilih yang paling perlahan.</value></data>
 </root>

@@ -7010,8 +7010,8 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Vlastní frekvence dotazování v hertzích</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Zvoleno pro tento počítač</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Zvoleno pro tento počítač při prvním spuštění.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Zvoleno pro tento počítač při prvním spuštění: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Zvoleno pro tento počítač automaticky.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Zvoleno pro tento počítač automaticky: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Znovu zvoleno pro tento počítač.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Znovu zvoleno pro tento počítač: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Pro tento počítač nebyla zvolena žádná úroveň.</value></data>
@@ -7021,11 +7021,12 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Skrýt, jak byla zvolena</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Zvolit znovu</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Zvolit pro tento počítač</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge na tomto počítači změřil {1} vlastních průchodů: {2} mikrosekund na průchod, včetně probuzení, na {0} logických procesorech. Zvolí nejrychlejší úroveň až po úroveň {3}, při které PadForge zůstane na {4} celého procesoru nebo pod ním, jak ukazuje Správce úloh.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge na tomto počítači změřil {1} vlastních průchodů: {2} mikrosekund na průchod, včetně probuzení, na {0} logickém procesoru. Zvolí nejrychlejší úroveň až po úroveň {3}, při které PadForge zůstane na {4} celého procesoru nebo pod ním, jak ukazuje Správce úloh.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge na tomto počítači změřil {1} vlastních průchodů: {2} mikrosekund na průchod, včetně probuzení, na {0} logických procesorech. Zvolí nejrychlejší úroveň až po úroveň {3}, při které tyto průchody zaberou nejvýše {4} celého procesoru.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge na tomto počítači změřil {1} vlastních průchodů: {2} mikrosekund na průchod, včetně probuzení, na {0} logickém procesoru. Zvolí nejrychlejší úroveň až po úroveň {3}, při které tyto průchody zaberou nejvýše {4} celého procesoru.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekvence</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Tento počítač se změří při spuštění jádra.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>I nejpomalejší úroveň zabere na tomto počítači víc, proto PadForge zvolí tu nejpomalejší.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Barvy jdou přímo do zařízení {0}. Měnící se barvy, například cyklus barev nebo barvy reagující na zvuk, se k němu nedostanou. Barva, která se nemění, ano.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Všechny soubory (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

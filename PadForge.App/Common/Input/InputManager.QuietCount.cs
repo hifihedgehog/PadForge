@@ -154,15 +154,12 @@ namespace PadForge.Common.Input
                 Players,
                 /// <summary>Output: the rumble audio lane.</summary>
                 Audio,
-                /// <summary>Output: the assignments compared.</summary>
-                Assignments,
             }
 
             private static readonly string[] s_subNames =
             {
                 "travel", "bass", "vib", "gatekey", "list", "drain", "publish", "tilt", "idle", "gestures",
                 "menus", "pulls", "feedback", "late", "memo", "consumed", "frame", "skips", "players", "audio",
-                "assign",
             };
             private readonly long[] _subTicks = new long[s_subNames.Length];
             private long _subFrom;

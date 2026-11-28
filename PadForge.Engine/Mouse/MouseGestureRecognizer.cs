@@ -47,7 +47,7 @@ namespace PadForge.Engine.Mouse
             { GestureLeft, GestureRight, GestureUp, GestureDown, GestureClick };
 
         /// <summary>Precomposed fired-set keys, [buttonIndex][gestureIndex]
-        /// = "{buttonIndex} {Gesture}". Interned once so the 1 kHz paths
+        /// = "{buttonIndex} {Gesture}". Interned once so the per-pass paths
         /// never compose strings.</summary>
         public static readonly string[][] Keys = BuildKeys();
 

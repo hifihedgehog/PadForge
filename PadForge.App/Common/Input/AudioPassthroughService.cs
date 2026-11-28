@@ -2033,6 +2033,7 @@ namespace PadForge.Common.Input
                 _personaFeeds.TryGetValue(slot, out var previous);
                 _personaFeeds[slot] = feed;
                 if (previous != null) RetirePersonaFeedNoLock(previous);
+                NoteBtMicLaneChanged();
                 lock (feed.CallbackGate) feed.Published = true;
             }
             return feed;
@@ -2505,6 +2506,7 @@ namespace PadForge.Common.Input
                 feed.BtMicRetryPad = pad;
                 feed.BtMicRetryAfterTick = Environment.TickCount64 + JackWatchRetryMs;
                 feed.BtMicPadGuid = Guid.Empty;
+                NoteBtMicLaneChanged();
             }
             if (first) Engine.SdlDiagLog.WriteLine("PERSONA " + what + " bt-reader open FAILED, retrying every "
                                                    + JackWatchRetryMs / 1000 + " s");
@@ -2520,6 +2522,7 @@ namespace PadForge.Common.Input
             {
                 if (feed.Retired || feed.RouteGeneration != generation || feed.BtMicGen != gen) return;
                 feed.BtMicPadGuid = Guid.Empty;
+                NoteBtMicLaneChanged();
             }
             Engine.SdlDiagLog.WriteLine("PERSONA " + what + " bt-reader read ended error=" + error + ", reopening at the next pass");
         }
@@ -2565,6 +2568,7 @@ namespace PadForge.Common.Input
             feed.BtMicStop = false;
             feed.BtMicRxFrames = 0;
             feed.BtMicPadGuid = padGuid;
+            NoteBtMicLaneChanged();
             feed.BtMicIsDs4 = isDs4;
             int gen = System.Threading.Interlocked.Increment(ref feed.BtMicGenBox);
             feed.BtMicGen = gen;
@@ -2751,6 +2755,7 @@ namespace PadForge.Common.Input
             CancelPersonaReader(reader);
             feed.BtMicThread = null;
             feed.BtMicPadGuid = Guid.Empty;
+            NoteBtMicLaneChanged();
           }
         }
 
@@ -3052,7 +3057,7 @@ namespace PadForge.Common.Input
         /// interleave 0x31 reports whose payload is a 71-byte Opus packet
         /// in place of controller state (header bit0 = HasHID, bit1 =
         /// HasMic). The SDL fork skips HasMic reports in state parsing
-        /// (hifihedgehog/SDL#20, fork f3cec1a454), so the mic session does
+        /// (hifihedgehog/SDL#20, fork 3b05bea261), so the mic session does
         /// not corrupt input. The full-scale noise seen on 2026-07-31 came
         /// from decoding the stream as stereo, not from HIDMaestro's ISO IN
         /// reply: 0f01755f went back to the mono decode (see BtMicChannels)
@@ -3123,6 +3128,17 @@ namespace PadForge.Common.Input
         /// <summary>True while a pad's Bluetooth mic decode lane is up
         /// (issue #317). A pad recognition session exists only while its
         /// embedded microphone is actually reachable through this lane.</summary>
+        /// <summary>Raised when a pad's Bluetooth microphone lane starts or
+        /// stops, or a persona feed that carries one is published or
+        /// retired, which is what <see cref="IsBtMicLaneActive"/> reads. Any
+        /// thread, under the feed's locks. Handlers must not block.</summary>
+        internal static event Action BtMicLaneChanged;
+
+        private static void NoteBtMicLaneChanged()
+        {
+            try { BtMicLaneChanged?.Invoke(); } catch { }
+        }
+
         internal static bool IsBtMicLaneActive(Guid padGuid)
         {
             if (padGuid == Guid.Empty) return false;

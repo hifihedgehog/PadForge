@@ -30,12 +30,12 @@ namespace PadForge.Common.Input
         internal const int RatePickWindowPasses = RatePickPasses / RatePickWindows;
 
         /// <summary>What a measurement found: one pass's cost (the median
-        /// window's), each window's, and how busy the whole processor was
-        /// across the timed span, in percent. A cost of 0 is a measurement
-        /// given up, or a PC that does not say its processor's speed.</summary>
-        internal readonly record struct RatePickMeasure(double PassMicroseconds, double[] WindowMicroseconds, double BusyPercent)
+        /// window's) and how busy the whole processor was across the timed
+        /// span, in percent. A cost of 0 is a measurement given up, or a PC
+        /// that does not say its processor's speed.</summary>
+        internal readonly record struct RatePickMeasure(double PassMicroseconds, double BusyPercent)
         {
-            internal static readonly RatePickMeasure None = new(0, Array.Empty<double>(), 0);
+            internal static readonly RatePickMeasure None = new(0, 0);
         }
 
         /// <summary>One measurement of the pass. Its counts are the poll
@@ -60,6 +60,10 @@ namespace PadForge.Common.Input
 
         private volatile RatePickRun _ratePick;
 
+        /// <summary>The processor's rated cycles a second a measurement
+        /// counts at: the heartbeat's (<see cref="PollLoad"/>), or a test's.</summary>
+        internal Func<double> RatedCyclesPerSecond = static () => PollLoad.CyclesPerSecond;
+
         /// <summary>Whether a measurement of the pass runs: while it does the
         /// loop runs at <see cref="RatePickHz"/> whatever the rate is set to,
         /// and the engine is held awake (InputService.UpdateIdleState), as
@@ -79,9 +83,13 @@ namespace PadForge.Common.Input
         /// cycles (as the heartbeat's thread share reads them,
         /// <see cref="PollLoad"/>) over its passes, and the median window's
         /// for the pass. With it, how busy the whole processor was. A second
-        /// call while one runs answers with the same measurement.</summary>
+        /// call while one runs answers with the same measurement. On a PC
+        /// that does not say its processor's speed no pass has a cost, so it
+        /// answers 0 at once and neither holds the rate nor keeps the engine
+        /// awake.</summary>
         internal Task<RatePickMeasure> MeasurePass()
         {
+            if (!(RatedCyclesPerSecond() > 0)) return Task.FromResult(RatePickMeasure.None);
             var run = new RatePickRun();
             var running = Interlocked.CompareExchange(ref _ratePick, run, null);
             PadForge.Services.UiWake.Request();
@@ -121,12 +129,11 @@ namespace PadForge.Common.Input
             // A window ended: its cost, and the next window starts here.
             QueryThreadCycleTime(GetCurrentThread(), out ulong cycles);
             run.Windows[run.Counted / RatePickWindowPasses - 1] =
-                PassMicroseconds(cycles - run.StartCycles, PollLoad.CyclesPerSecond, RatePickWindowPasses);
+                PassMicroseconds(cycles - run.StartCycles, RatedCyclesPerSecond(), RatePickWindowPasses);
             run.StartCycles = cycles;
             if (run.Counted < RatePickPasses) return;
             SystemTimes(out long idle, out long total);
-            var measure = new RatePickMeasure(Median(run.Windows), (double[])run.Windows.Clone(),
-                BusyPercent(idle - run.StartIdle, total - run.StartTotal));
+            var measure = new RatePickMeasure(Median(run.Windows), BusyPercent(idle - run.StartIdle, total - run.StartTotal));
             if (Interlocked.CompareExchange(ref _ratePick, null, run) == run)
             {
                 PadForge.Services.UiWake.Request();

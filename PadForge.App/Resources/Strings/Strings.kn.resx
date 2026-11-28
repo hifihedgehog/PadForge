@@ -6206,8 +6206,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>ಹರ್ಟ್ಜ್‌ನಲ್ಲಿ ಕಸ್ಟಮ್ ಪೋಲಿಂಗ್ ದರ</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಆಯ್ಕೆಮಾಡಿದ್ದು</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>ಮೊದಲ ಬಾರಿ ಪ್ರಾರಂಭಿಸಿದಾಗ ಈ PC ಗಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>ಮೊದಲ ಬಾರಿ ಪ್ರಾರಂಭಿಸಿದಾಗ ಈ PC ಗಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಯಾವುದೇ ಮಟ್ಟವನ್ನು ಆಯ್ಕೆಮಾಡಿಲ್ಲ.</value></data>
@@ -6217,9 +6217,10 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ಹೇಗೆ ಆಯ್ಕೆಮಾಡಲಾಯಿತು ಎಂಬುದನ್ನು ಮರೆಮಾಡಿ</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ಈ PC ಗಾಗಿ ಆಯ್ಕೆಮಾಡಿ</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ಈ PC ಯಲ್ಲಿ ತನ್ನದೇ {1} ಪಾಸ್‌ಗಳ ಸಮಯವನ್ನು ಅಳೆಯಿತು: {0} ಲಾಜಿಕಲ್ ಪ್ರೊಸೆಸರ್‌ಗಳಲ್ಲಿ, ಎಚ್ಚರಿಸುವ ಸಮಯ ಸೇರಿ ಪ್ರತಿಯೊಂದಕ್ಕೆ {2} ಮೈಕ್ರೋಸೆಕೆಂಡ್. ಒಟ್ಟು ಪ್ರೊಸೆಸರ್‌ನ {4} ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆಯಲ್ಲಿ PadForge ಅನ್ನು ಇರಿಸುವ, ಟಾಸ್ಕ್ ಮ್ಯಾನೇಜರ್ ತೋರಿಸುವ ಅಂಕಿಯ ಪ್ರಕಾರ, ಮಟ್ಟ {3} ವರೆಗಿನ ಅತ್ಯಂತ ವೇಗದ ಮಟ್ಟವನ್ನು ಅದು ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ಈ PC ಯಲ್ಲಿ ತನ್ನದೇ {1} ಪಾಸ್‌ಗಳ ಸಮಯವನ್ನು ಅಳೆಯಿತು: {0} ಲಾಜಿಕಲ್ ಪ್ರೊಸೆಸರ್‌ನಲ್ಲಿ, ಎಚ್ಚರಿಸುವ ಸಮಯ ಸೇರಿ ಪ್ರತಿಯೊಂದಕ್ಕೆ {2} ಮೈಕ್ರೋಸೆಕೆಂಡ್. ಒಟ್ಟು ಪ್ರೊಸೆಸರ್‌ನ {4} ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆಯಲ್ಲಿ PadForge ಅನ್ನು ಇರಿಸುವ, ಟಾಸ್ಕ್ ಮ್ಯಾನೇಜರ್ ತೋರಿಸುವ ಅಂಕಿಯ ಪ್ರಕಾರ, ಮಟ್ಟ {3} ವರೆಗಿನ ಅತ್ಯಂತ ವೇಗದ ಮಟ್ಟವನ್ನು ಅದು ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ಈ PC ಯಲ್ಲಿ ತನ್ನದೇ {1} ಪಾಸ್‌ಗಳ ಸಮಯವನ್ನು ಅಳೆಯಿತು: {0} ಲಾಜಿಕಲ್ ಪ್ರೊಸೆಸರ್‌ಗಳಲ್ಲಿ, ಎಚ್ಚರಿಸುವ ಸಮಯ ಸೇರಿ ಪ್ರತಿಯೊಂದಕ್ಕೆ {2} ಮೈಕ್ರೋಸೆಕೆಂಡ್. ಈ ಪಾಸ್‌ಗಳು ಒಟ್ಟು ಪ್ರೊಸೆಸರ್‌ನ ಹೆಚ್ಚೆಂದರೆ {4} ತೆಗೆದುಕೊಳ್ಳುವ, ಮಟ್ಟ {3} ವರೆಗಿನ ಅತ್ಯಂತ ವೇಗದ ಮಟ್ಟವನ್ನು ಅದು ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ಈ PC ಯಲ್ಲಿ ತನ್ನದೇ {1} ಪಾಸ್‌ಗಳ ಸಮಯವನ್ನು ಅಳೆಯಿತು: {0} ಲಾಜಿಕಲ್ ಪ್ರೊಸೆಸರ್‌ನಲ್ಲಿ, ಎಚ್ಚರಿಸುವ ಸಮಯ ಸೇರಿ ಪ್ರತಿಯೊಂದಕ್ಕೆ {2} ಮೈಕ್ರೋಸೆಕೆಂಡ್. ಈ ಪಾಸ್‌ಗಳು ಒಟ್ಟು ಪ್ರೊಸೆಸರ್‌ನ ಹೆಚ್ಚೆಂದರೆ {4} ತೆಗೆದುಕೊಳ್ಳುವ, ಮಟ್ಟ {3} ವರೆಗಿನ ಅತ್ಯಂತ ವೇಗದ ಮಟ್ಟವನ್ನು ಅದು ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>ದರ</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ಪ್ರೊಸೆಸರ್</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ಎಂಜಿನ್ ಪ್ರಾರಂಭವಾದಾಗ ಈ PC ಯ ಸಮಯ ಅಳೆಯಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ಅತ್ಯಂತ ನಿಧಾನವಾದ ಮಟ್ಟವೂ ಈ PC ಯಲ್ಲಿ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ PadForge ಅತ್ಯಂತ ನಿಧಾನವಾದದ್ದನ್ನೇ ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
 </root>

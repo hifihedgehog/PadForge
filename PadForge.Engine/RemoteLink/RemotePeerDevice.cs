@@ -454,7 +454,7 @@ namespace PadForge.Engine.RemoteLink
                 if (_everReceived && (_nowTicks() - _lastFrameTicks) > _staleTicks)
                     return null;
                 // Copy into the caller-facing pooled pair instead of a
-                // fresh Clone per 1 kHz poll. Under _stateLock because the
+                // fresh Clone per poll. Under _stateLock because the
                 // receive thread swaps _currentState/_back mid-copy
                 // otherwise. The null-on-stale contract above is unchanged.
                 var dst = _statePool.Next();

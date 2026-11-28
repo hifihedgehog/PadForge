@@ -6203,8 +6203,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Հարցման հաճախականությունը հերցերով</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար առաջին գործարկման ժամանակ։</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար առաջին գործարկման ժամանակ՝ {0}։</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար ինքնաշխատ։</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Ընտրված է այս համակարգչի համար ինքնաշխատ՝ {0}։</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Նորից ընտրված է այս համակարգչի համար։</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Նորից ընտրված է այս համակարգչի համար՝ {0}։</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Այս համակարգչի համար մակարդակ ընտրված չէ։</value></data>
@@ -6214,9 +6214,10 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Թաքցնել, թե ինչպես է ընտրվել</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Ընտրել նորից</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Ընտրել այս համակարգչի համար</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-ը չափեց իր {1} անցումը այս համակարգչում՝ յուրաքանչյուրը {2} միկրովայրկյան, արթնացումը ներառյալ, {0} տրամաբանական պրոցեսորի վրա։ Այն ընտրում է ամենաարագ մակարդակը մինչև {3}, որի դեպքում PadForge-ը մնում է ամբողջ պրոցեսորի {4}-ի սահմաններում, ինչպես ցույց է տալիս Task Manager-ը։</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-ը չափեց իր {1} անցումը այս համակարգչում՝ յուրաքանչյուրը {2} միկրովայրկյան, արթնացումը ներառյալ, {0} տրամաբանական պրոցեսորի վրա։ Այն ընտրում է ամենաարագ մակարդակը մինչև {3}, որի դեպքում PadForge-ը մնում է ամբողջ պրոցեսորի {4}-ի սահմաններում, ինչպես ցույց է տալիս Task Manager-ը։</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge-ը չափեց իր {1} անցումը այս համակարգչում՝ յուրաքանչյուրը {2} միկրովայրկյան, արթնացումը ներառյալ, {0} տրամաբանական պրոցեսորի վրա։ Այն ընտրում է ամենաարագ մակարդակը մինչև {3}, որի դեպքում այս անցումները զբաղեցնում են ամբողջ պրոցեսորի առավելագույնը {4}-ը։</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge-ը չափեց իր {1} անցումը այս համակարգչում՝ յուրաքանչյուրը {2} միկրովայրկյան, արթնացումը ներառյալ, {0} տրամաբանական պրոցեսորի վրա։ Այն ընտրում է ամենաարագ մակարդակը մինչև {3}, որի դեպքում այս անցումները զբաղեցնում են ամբողջ պրոցեսորի առավելագույնը {4}-ը։</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Հաճախականություն</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Պրոցեսոր</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Այս համակարգչի արագությունը կչափվի մեխանիզմի գործարկման ժամանակ։</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Նույնիսկ ամենադանդաղ մակարդակն այս համակարգչում ավելի շատ է պահանջում, ուստի PadForge-ն ընտրում է ամենադանդաղը։</value></data>
 </root>

@@ -232,7 +232,7 @@ namespace PadForge.Common.Input
         // impulse-trigger branch). A plain Dictionary mutated from two
         // threads with no lock can corrupt its buckets, and a corrupt
         // Dictionary sends TryGetValue into an INFINITE LOOP, which on the
-        // 1 kHz poll thread is a hung input pipeline rather than a wrong
+        // poll thread is a hung input pipeline rather than a wrong
         // value. Concurrent now.
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, CachedTarget> s_targets =
             new(StringComparer.OrdinalIgnoreCase);

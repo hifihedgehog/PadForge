@@ -130,7 +130,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 var submitter = new Submitter(f, vc, _path.Engine);
                 switch (f.Read)
                 {
-                    case ReadKind.XInput: ReadXInput(f, vc, submitter, beforeX, r); break;
+                    case ReadKind.XInput: ReadXInput(f, vc, submitter, beforeX, beforeHid, r); break;
                     case ReadKind.Hid: ReadHid(f, vc, submitter, beforeHid, r); break;
                     case ReadKind.RawKeyboard: ReadKeyboard(f, submitter, beforeHid, r); break;
                     case ReadKind.RawMouse: ReadMouse(f, submitter, beforeHid, r); break;
@@ -162,7 +162,8 @@ namespace PadForge.Tools.OutputFamilyProbe
             return r;
         }
 
-        private void ReadXInput(Family f, IVirtualController vc, Submitter s, HashSet<uint> before, FamilyResult r)
+        private void ReadXInput(Family f, IVirtualController vc, Submitter s, HashSet<uint> before,
+            List<HidInterface> beforeHid, FamilyResult r)
         {
             using var loop = new Loop(s);
             // The user index the controller took: the first one that
@@ -200,6 +201,43 @@ namespace PadForge.Tools.OutputFamilyProbe
             var g = last.Gamepad;
             r.Delivered = $"XInput user {slot}: wButtons {g.wButtons:X4} LT {g.bLeftTrigger} RT {g.bRightTrigger} LX {g.sThumbLX} LY {g.sThumbLY} RX {g.sThumbRX} RY {g.sThumbRY}";
             if (loop.Error != null) r.Submitted += $" (submit threw {loop.Error})";
+            if (f.ChecksHidIdentity) CheckHidIdentity(f, vc, beforeHid, r);
+        }
+
+        /// <summary>The HID interface under the virtual device, found by the
+        /// vendor id and the product id its HID device reports, against the
+        /// identity HIDMaestro gives it. Its verdict joins the XInput one: the
+        /// family passes only when both do.</summary>
+        private void CheckHidIdentity(Family f, IVirtualController vc, List<HidInterface> before, FamilyResult r)
+        {
+            var effective = vc is HMaestroVirtualController hm ? PadForgePath.EffectiveProfile(hm) : f.Profile;
+            var open = OpenOwnInterfaces(effective.VendorId, effective.HidProductId, before, out string notes);
+            Verdict v;
+            try
+            {
+                if (open.Count == 0)
+                {
+                    v = new Verdict { Failure = $"no HID interface of the virtual device ({effective.VendorId:X4}:{effective.HidProductId:X4}) opened within 20 s{(notes.Length > 0 ? ", " + notes : "")}", Compared = "HID identity" };
+                    r.Delivered += " | HID: none";
+                }
+                else
+                {
+                    var h = open[0];
+                    string product = h.ProductString();
+                    v = Expect.HidIdentity(effective, f.Usbip, h.VendorId, h.ProductId, h.VersionNumber, product);
+                    r.Delivered += $" | HID {h.VendorId:X4}:{h.ProductId:X4} version {h.VersionNumber:X4} \"{product}\"";
+                }
+            }
+            finally
+            {
+                foreach (var h in open) h.Dispose();
+            }
+            r.Verdict = new Verdict
+            {
+                Pass = r.Verdict.Pass && v.Pass,
+                Compared = $"{r.Verdict.Compared}; {v.Compared}",
+                Failure = !r.Verdict.Pass ? r.Verdict.Failure : v.Failure,
+            };
         }
 
         /// <summary>The virtual device's own HID interfaces: present now and
@@ -250,17 +288,27 @@ namespace PadForge.Tools.OutputFamilyProbe
             var effective = hm != null ? PadForgePath.EffectiveProfile(hm) : f.Profile;
             HMButton expected = ExpectedButtons(f, effective);
             using var loop = new Loop(s);
-            var open = OpenOwnInterfaces(effective.VendorId, effective.ProductId, before, out string notes);
+            // The HID device's product id, which differs from the USB one on
+            // the profiles whose HID device Windows' own driver makes
+            // (HMProfile.HidProductId).
+            var open = OpenOwnInterfaces(effective.VendorId, effective.HidProductId, before, out string notes);
             BulkStart bulk = null;
             try
             {
                 if (open.Count == 0)
                 {
                     r.Submitted = "neutral";
-                    r.Verdict = new Verdict { Failure = $"no HID interface of the virtual device ({effective.VendorId:X4}:{effective.ProductId:X4}) opened within 20 s{(notes.Length > 0 ? ", " + notes : "")}", Compared = "nothing" };
+                    r.Verdict = new Verdict { Failure = $"no HID interface of the virtual device ({effective.VendorId:X4}:{effective.HidProductId:X4}) opened within 20 s{(notes.Length > 0 ? ", " + notes : "")}", Compared = "nothing" };
                     return;
                 }
                 string armed = Arm(f, open) ?? StartOverBulk(f, open, out bulk);
+                // The extended state lane's report at rest, before the known
+                // state: what a slot pressing nothing sends. Only for an
+                // always-armed spec, whose report goes out from the first
+                // frame. One that waits on a host's read sends the
+                // descriptor's report until then.
+                (byte[] Report, Verdict Verdict)? neutral = f.Route == Route.PlayStationState && f.Spec is { AlwaysArmed: true }
+                    ? ReadNeutral(f, open) : null;
                 loop.Known = true;
                 r.Submitted = KnownStateText(f) + (armed != null ? $"; {armed}" : "");
                 // The newest report and its verdict, per interface. Reports
@@ -299,6 +347,16 @@ namespace PadForge.Tools.OutputFamilyProbe
                     ?? last.Keys.First();
                 r.Delivered = $"{from.UsagePage:X2}:{from.Usage:X2} len {from.InputReportLength}: {Expect.Hex(last[from].Report)}";
                 r.Verdict = last[from].Verdict;
+                if (neutral is { } rest)
+                {
+                    r.Delivered += $" | at rest: {(rest.Report == null ? "no report " + f.Spec.ReportId : Expect.Hex(rest.Report))}";
+                    r.Verdict = new Verdict
+                    {
+                        Pass = r.Verdict.Pass && rest.Verdict.Pass,
+                        Compared = $"{r.Verdict.Compared}; at rest: {rest.Verdict.Compared}",
+                        Failure = !r.Verdict.Pass ? r.Verdict.Failure : "at rest: " + rest.Verdict.Failure,
+                    };
+                }
                 if (loop.Error != null) r.Submitted += $" (submit threw {loop.Error})";
             }
             finally
@@ -307,6 +365,54 @@ namespace PadForge.Tools.OutputFamilyProbe
                 foreach (var h in open) h.Dispose();
             }
         }
+
+        /// <summary>The newest report the neutral passes send within 2 s with
+        /// the id the family's wire carries (<see cref="RestReportId"/>),
+        /// judged as a slot pressing nothing (<see cref="JudgeRest"/>).</summary>
+        private static (byte[] Report, Verdict Verdict) ReadNeutral(Family f, List<OpenHid> open)
+        {
+            byte id = RestReportId(f);
+            byte[] newest = null;
+            var wait = Stopwatch.StartNew();
+            while (wait.ElapsedMilliseconds < 2000)
+            {
+                bool any = false;
+                foreach (var h in open)
+                {
+                    var report = h.Read(10);
+                    if (report == null) continue;
+                    any = true;
+                    if (report.Length > 0 && report[0] == id) newest = report;
+                }
+                // Once a report has come and the queue is empty, the newest
+                // is the rest frame.
+                if (!any && newest != null) break;
+                if (!any) Thread.Sleep(1);
+            }
+            if (newest == null)
+                return (null, new Verdict { Failure = $"no report 0x{id:X2} in 2 s", Compared = "nothing" });
+            return (newest, JudgeRest(f, newest));
+        }
+
+        /// <summary>The report id the family's input reports carry. The
+        /// dualshock-3-full profile builds its own reports
+        /// (HMProfile.BuildsItsOwnReports, its inputReports "sixaxis"), so
+        /// what reaches a reader is the id-less 12-byte joystick report, which
+        /// Windows heads with a zero id. Its extendedReport 0x01 is the state
+        /// block the program reads from and never reaches the wire. Every
+        /// other family's is its spec's id.</summary>
+        internal static byte RestReportId(Family f)
+            => string.Equals(f.ProfileId, Expect.SixaxisProfileId, StringComparison.OrdinalIgnoreCase)
+                ? (byte)0x00 : f.Spec.ReportIdByte;
+
+        /// <summary>Judges a report the neutral passes sent as a slot
+        /// pressing nothing, by the table the known state's report is judged
+        /// by (<see cref="Evaluate"/>): the joystick report's for
+        /// dualshock-3-full, the spec's for the rest.</summary>
+        internal static Verdict JudgeRest(Family f, byte[] report)
+            => string.Equals(f.ProfileId, Expect.SixaxisProfileId, StringComparison.OrdinalIgnoreCase)
+                ? Expect.SixaxisJoystick(report, HMButton.None, atRest: true)
+                : Expect.BySpec(f.Spec, report, HMButton.None, 0, atRest: true);
 
         /// <summary>A pad that reports only once a host starts it over its
         /// bulk pair (<see cref="BulkStart"/>) gets that start, after a

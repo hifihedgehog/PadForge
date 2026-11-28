@@ -6187,8 +6187,8 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Frekuenca e personalizuar e leximit në herc</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Zgjedhur për këtë kompjuter</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Zgjedhur për këtë kompjuter në nisjen e parë.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Zgjedhur për këtë kompjuter në nisjen e parë: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Zgjedhur për këtë kompjuter automatikisht.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Zgjedhur për këtë kompjuter automatikisht: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Zgjedhur përsëri për këtë kompjuter.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Zgjedhur përsëri për këtë kompjuter: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Për këtë kompjuter nuk është zgjedhur asnjë nivel.</value></data>
@@ -6198,9 +6198,10 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Fshih si u zgjodh</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Zgjidh përsëri</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Zgjidh për këtë kompjuter</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mati {1} nga kalimet e veta në këtë kompjuter: {2} mikrosekonda secili, zgjimi i përfshirë, në {0} procesorë logjikë. Zgjedh nivelin më të shpejtë deri te niveli {3} që e mban PadForge në ose nën {4} të të gjithë procesorit, shifra që shfaq Task Manager.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mati {1} nga kalimet e veta në këtë kompjuter: {2} mikrosekonda secili, zgjimi i përfshirë, në {0} procesor logjik. Zgjedh nivelin më të shpejtë deri te niveli {3} që e mban PadForge në ose nën {4} të të gjithë procesorit, shifra që shfaq Task Manager.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge mati {1} nga kalimet e veta në këtë kompjuter: {2} mikrosekonda secili, zgjimi i përfshirë, në {0} procesorë logjikë. Zgjedh nivelin më të shpejtë deri te niveli {3} me të cilin këto kalime marrin më së shumti {4} të të gjithë procesorit.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge mati {1} nga kalimet e veta në këtë kompjuter: {2} mikrosekonda secili, zgjimi i përfshirë, në {0} procesor logjik. Zgjedh nivelin më të shpejtë deri te niveli {3} me të cilin këto kalime marrin më së shumti {4} të të gjithë procesorit.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekuenca</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesori</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ky kompjuter matet kur nis motori.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Edhe niveli më i ngadaltë merr më shumë në këtë kompjuter, ndaj zgjedh më të ngadaltin.</value></data>
 </root>

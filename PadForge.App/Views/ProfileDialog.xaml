@@ -89,6 +89,7 @@
                 <TextBlock Style="{StaticResource DialogLabel}"
                            Text="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
                 <ComboBox x:Name="PollingRateBox" Style="{StaticResource DialogSelect}" MinWidth="262" SelectedIndex="0"
+                          controls:PollingRateListKeys.StepsOverLines="True"
                           ItemTemplate="{StaticResource PollingRateChoiceTemplate}"
                           ItemContainerStyle="{StaticResource PollingRateChoiceItem}"
                           TextSearch.TextPath="Name" SelectionChanged="PollingRateBox_SelectionChanged"

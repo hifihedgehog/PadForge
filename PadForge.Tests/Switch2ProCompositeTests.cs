@@ -770,6 +770,51 @@ namespace PadForge.Tests
             finally { Forget(vc); }
         }
 
+        /// <summary>A persona whose HID device reports another product id
+        /// than its USB device (HMProfile.HidProductId, xbox-one-s-full's
+        /// 02FF under Windows' GIP driver beside its USB 02EA) has both in
+        /// scope while it lives, and both while the launch sweep runs. With
+        /// the USB id alone, a node of its HID device under the emulated host
+        /// controller read as a stranger's pad.</summary>
+        [Fact]
+        public void APersonasScopeHoldsItsHidDevicesProductIdToo()
+        {
+            var differing = HMaestroProfileCatalog.AllProfiles.Where(p => p.HidProductId != p.ProductId).ToList();
+            Assert.Contains(differing, p => p.Id == "xbox-one-s-full");
+            foreach (var profile in differing)
+            {
+                var shell = (HMContext)System.Runtime.CompilerServices.RuntimeHelpers
+                    .GetUninitializedObject(typeof(HMContext));
+                var vc = new HMaestroVirtualController(shell, profile, VirtualControllerType.Xbox);
+                bool? hidInScope = null, usbInScope = null;
+                vc.CreateControllerSeam = (p, identityKey) =>
+                {
+                    hidInScope = InputManager.ChecksUsbipAncestry(profile.VendorId, profile.HidProductId, Far);
+                    usbInScope = InputManager.ChecksUsbipAncestry(profile.VendorId, profile.ProductId, Far);
+                    return null;
+                };
+                try
+                {
+                    Assert.False(InputManager.ChecksUsbipAncestry(profile.VendorId, profile.HidProductId, Far));
+                    vc.Connect();
+                    // Only a persona on the USB/IP backend is noted at all.
+                    Assert.Equal(profile.RequiresUsbipBackend, hidInScope);
+                    Assert.Equal(profile.RequiresUsbipBackend, usbInScope);
+                }
+                finally { Forget(vc); }
+                Assert.False(InputManager.ChecksUsbipAncestry(profile.VendorId, profile.HidProductId, Far));
+            }
+
+            var saved = InputManager.LaunchSweepPending;
+            try
+            {
+                InputManager.LaunchSweepPending = () => true;
+                foreach (var profile in differing.Where(p => p.RequiresUsbipBackend))
+                    Assert.True(InputManager.ChecksUsbipAncestry(profile.VendorId, profile.HidProductId, Far));
+            }
+            finally { InputManager.LaunchSweepPending = saved; }
+        }
+
         /// <summary>A persona HIDMaestro fails to make is retired on the
         /// way out. Left live, its ids stayed in scope for the life of the
         /// process, and a real pad of its model over USB/IP was never

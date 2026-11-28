@@ -29,6 +29,7 @@ public sealed class ScreenColorSettleTests : IDisposable
     readonly Func<int, IReadOnlyDictionary<Guid, DeviceSlotConfig>> configs = UserEffectsDispatcher.SlotPerDeviceConfigsProvider;
     readonly Func<int, Guid, (byte right, byte left)> rumble = UserEffectsDispatcher.SlotRumbleForDeviceProvider;
     readonly Func<float> peak = UserEffectsDispatcher.AudioPeakProvider;
+    readonly Func<int, float> steering = UserEffectsDispatcher.SteeringAtResistanceProvider;
     readonly string dir = Path.Combine(Path.GetTempPath(), "PadForge-Settle-" + Guid.NewGuid().ToString("N"));
 
     public ScreenColorSettleTests()
@@ -47,6 +48,11 @@ public sealed class ScreenColorSettleTests : IDisposable
         UserEffectsDispatcher.SlotPerDeviceConfigsProvider = configs;
         UserEffectsDispatcher.SlotRumbleForDeviceProvider = rumble;
         UserEffectsDispatcher.AudioPeakProvider = peak;
+        UserEffectsDispatcher.SteeringAtResistanceProvider = steering;
+        UserEffectsDispatcher.QueueInlineForTest = false;
+        AudioMuteService.ReadSeam = null;
+        AudioMuteService.ClockSeam = null;
+        AudioMuteService.ResetForTest();
         SettingsManager.UserDevices = devices;
         SettingsManager.UserSettings = settings;
         SettingsManager.SlotCreated = created;
@@ -66,6 +72,25 @@ public sealed class ScreenColorSettleTests : IDisposable
         lock (gate) state.GetType().GetMethod("Clear")!.Invoke(state, null);
     }
 
+    /// <summary>A pad the poll thread reads at rest.</summary>
+    public class ReadStub : DispatchProxy
+    {
+        protected override object Invoke(MethodInfo method, object[] args)
+        {
+            if (method.Name == "GetCurrentState") return new CustomInputState();
+            if (method.ReturnType == typeof(void)) return null;
+            return method.ReturnType.IsValueType ? Activator.CreateInstance(method.ReturnType) : null;
+        }
+    }
+
+    /// <summary>The poll thread's pass runs before every tick, on a pad it
+    /// reads.</summary>
+    static void Polls(Run run)
+    {
+        run.Manager = new InputManager();
+        run.Device.Device = DispatchProxy.Create<ISdlInputDevice, ReadStub>();
+    }
+
     static ScreenFrame Solid(int rgb) => new(4, 4, Enumerable.Repeat(rgb, 16).ToArray());
 
     /// <summary>What a scenario can do before a tick.</summary>
@@ -78,11 +103,24 @@ public sealed class ScreenColorSettleTests : IDisposable
         public DeviceSlotConfig Config;
         public UserEffectsDispatcher Dispatcher;
         public byte Right, Left;
+        /// <summary>The poll thread's pass, run before every tick when set,
+        /// with its steering lock feedback.</summary>
+        public InputManager Manager;
+        /// <summary>The pad is on Bluetooth, set by a setup.</summary>
+        public bool Bluetooth;
+        /// <summary>Whether the followed microphone is muted, and whether it
+        /// is gone, which no read answers.</summary>
+        public bool Muted, Gone;
+        public float Steer
+        {
+            set => Manager.SteeringAtResistance[Slot] = value;
+        }
         public void Show(int rgb)
         {
             Grabber.Say(ScreenGrabResult.Frame, Solid(rgb));
             Worker.Step();
         }
+        public void Poll() => typeof(InputManager).GetMethod("UpdateInputStates", Instance)!.Invoke(Manager, null);
     }
 
     /// <summary>Runs <paramref name="ticks"/> ticks 33 ms apart and returns the
@@ -92,7 +130,8 @@ public sealed class ScreenColorSettleTests : IDisposable
     /// <summary>With <paramref name="sleeps"/>, a tick runs only while the
     /// writer's timer is awake, as the timer would run it, and
     /// <paramref name="ran"/> counts the ticks that ran.</summary>
-    List<byte[]> Play(bool asBefore, bool sleeps, int ticks, Action<int, Run> before, out int ran)
+    List<byte[]> Play(bool asBefore, bool sleeps, int ticks, Action<int, Run> before, out int ran,
+        Action<Run> setup = null)
     {
         ClearExternal();
         ScreenColorSource.ResetForTest();
@@ -106,6 +145,7 @@ public sealed class ScreenColorSettleTests : IDisposable
         ran = 0;
         UserEffectsDispatcher.AudioPeakProvider = () => 0f;
         UserEffectsDispatcher.SlotRumbleForDeviceProvider = (_, _) => (run.Right, run.Left);
+        UserEffectsDispatcher.SteeringAtResistanceProvider = slot => run.Manager?.SteeringAtResistance[slot] ?? 0f;
 
         string file = Path.Combine(dir, "USB-" + Guid.NewGuid().ToString("N") + ".bin");
         File.WriteAllBytes(file, []);
@@ -127,11 +167,18 @@ public sealed class ScreenColorSettleTests : IDisposable
             ScreenColorMethod = ScreenColorMethod.Average,
             ScreenColorSmoothing = 30,
         };
+        setup?.Invoke(run);
+        if (run.Bluetooth)
+        {
+            file = Path.Combine(dir, "BTHENUM-" + Guid.NewGuid().ToString("N") + ".bin");
+            File.WriteAllBytes(file, []);
+            run.Device.DevicePath = file;
+        }
         var perDevice = new Dictionary<Guid, DeviceSlotConfig> { [Pad] = run.Config };
         UserEffectsDispatcher.SlotPerDeviceConfigsProvider = _ => perDevice;
         // The anchor is the slot's selected config, a different object, so a
         // change to the pad's own config reaches no config handler.
-        var anchor = new DeviceSlotConfig { LightbarMode = LightbarMode.ScreenColor, ScreenColorDisplay = Display };
+        var anchor = new DeviceSlotConfig { LightbarMode = run.Config.LightbarMode, ScreenColorDisplay = Display };
         var tick = typeof(UserEffectsDispatcher).GetMethod("OnAnimTickCore", Instance)!;
         var written = new List<byte[]>();
         using (run.Dispatcher = new UserEffectsDispatcher(Slot, anchor, startTimer: false))
@@ -139,7 +186,8 @@ public sealed class ScreenColorSettleTests : IDisposable
             for (int t = 0; t < ticks; t++)
             {
                 run.Now = 5000 + 33L * t;
-                if (run.Worker != null) before(t, run);
+                before(t, run);
+                if (run.Manager != null) run.Poll();
                 // A demand starts the real timer. The test runs the ticks.
                 (typeof(UserEffectsDispatcher).GetField("_animTimer", Instance)!.GetValue(run.Dispatcher) as Timer)
                     ?.Change(Timeout.Infinite, Timeout.Infinite);
@@ -284,6 +332,401 @@ public sealed class ScreenColorSettleTests : IDisposable
         {
             UserEffectsDispatcher.BeforeParkForTest = null;
         }
+    }
+
+    /// <summary>Whether <paramref name="report"/> holds <paramref name="block"/>
+    /// anywhere.</summary>
+    static bool Holds(byte[] report, byte[] block)
+    {
+        for (int i = 0; i + block.Length <= report.Length; i++)
+            if (report.AsSpan(i, block.Length).SequenceEqual(block)) return true;
+        return false;
+    }
+
+    void SteeringScenario(int t, Run run)
+    {
+        switch (t)
+        {
+            case 3: run.Show(0x204060); break;
+            case 120: run.Steer = 0.5f; break;
+            case 130: run.Steer = 0.8f; break;
+            case 160: run.Steer = 0f; break;
+        }
+    }
+
+    /// <summary>The steering lock's trigger resistance reaches a DualSense
+    /// whose Screen Color has settled and whose timer sleeps, at the tick every
+    /// tick before would have written it, and so does its release.</summary>
+    [Fact]
+    public void ASteeringResistance_ReachesASettledScreenColor_AtTheTickItWouldHave()
+    {
+        var before = Play(asBefore: true, false, 260, SteeringScenario, out _, Polls);
+        var now = Play(asBefore: false, sleeps: true, 260, SteeringScenario, out int ran, Polls);
+        int repeats = Compare(before, now);
+        Assert.True(repeats > 40, $"only {repeats} ticks were left out");
+        Assert.True(Holds(before[120], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(127)), "the old path wrote no resistance");
+        foreach (int change in new[] { 120, 130, 160 })
+            Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
+        Assert.False(Holds(now[160], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(127)), "the release kept the resistance");
+        Assert.True(ran < 260 - 60, $"{ran} of 260 ticks ran");
+    }
+
+    /// <summary>On a slot whose lighting keeps no timer, the resistance reaches
+    /// the triggers at the next tick, its release follows, and once the force
+    /// holds still the timer stops again.</summary>
+    [Fact]
+    public void ASteeringResistance_ReachesAPadWithNoOtherTimer_AndTheTimerStopsWhenItHoldsStill()
+    {
+        var block = Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(127);
+        var active = typeof(UserEffectsDispatcher).GetField("_animTickActive", Instance)!;
+        bool runsWhileMoving = false, stopped = false;
+        UserEffectsDispatcher.QueueInlineForTest = true;
+        var now = Play(asBefore: false, sleeps: true, 40, (t, run) =>
+        {
+            // The pad's first pass, as a device's arrival runs it.
+            if (t == 1) UserEffectsDispatcher.TryApplyOnce(Slot);
+            if (t == 10) run.Steer = 0.5f;
+            if (t == 20) run.Steer = 0f;
+            if (t == 21) runsWhileMoving = (bool)active.GetValue(run.Dispatcher)!;
+            if (t == 30)
+            {
+                Thread.Sleep(InputManager.SteeringResistanceHoldMs + 50);
+                run.Poll();
+                stopped = !(bool)active.GetValue(run.Dispatcher)!;
+            }
+        }, out _, run =>
+        {
+            run.Config.LightbarMode = LightbarMode.PlayerNumber;
+            Polls(run);
+        });
+        Assert.True(now[1].Length > 0, "the first pass wrote nothing");
+        Assert.False(Holds(now[1], block), "the first pass held a resistance");
+        Assert.True(Holds(now[10], block), "tick 10 wrote no resistance");
+        Assert.True(now[20].Length > 0 && !Holds(now[20], block), "tick 20 did not release the resistance");
+        Assert.True(runsWhileMoving, "the timer was not running while the force moved");
+        Assert.True(stopped, "the timer kept running with the force still");
+        Assert.True(now[35].Length == 0, "a tick wrote with nothing owed");
+    }
+
+    /// <summary>A pad two slots share follows the lower slot. When that slot
+    /// is turned off, the Screen Color slot, asleep while the other wrote the
+    /// pad, wakes and writes it at its next tick.</summary>
+    [Fact]
+    public void ASharedPadsOwnerTurnedOff_WakesTheSleepingScreenColorSlot_ToTakeThePad()
+    {
+        const int Owner = Slot - 1;
+        ScreenColorSource.ResetForTest();
+        var grabber = new ScriptedGrabber();
+        ScreenColorSource.GrabberSeam = _ => grabber;
+        ScreenColorSource.StartSeam = _ => { };
+        UserEffectsDispatcher.WakeArmsNoTimerForTest = true;
+        UserEffectsDispatcher.AudioPeakProvider = () => 0f;
+        UserEffectsDispatcher.SlotRumbleForDeviceProvider = (_, _) => ((byte)0, (byte)0);
+        string file = Path.Combine(dir, "USB-" + Guid.NewGuid().ToString("N") + ".bin");
+        File.WriteAllBytes(file, []);
+        SettingsManager.UserDevices = new DeviceCollection();
+        SettingsManager.UserSettings = new SettingsCollection();
+        SettingsManager.SlotCreated = new bool[16];
+        SettingsManager.SlotEnabled = new bool[16];
+        SettingsManager.SlotCreated[Slot] = SettingsManager.SlotEnabled[Slot] = true;
+        SettingsManager.SlotCreated[Owner] = SettingsManager.SlotEnabled[Owner] = true;
+        SettingsManager.UserDevices.Items.Add(new UserDevice
+        {
+            InstanceGuid = Pad, VendorId = 0x054C, ProdId = 0x0CE6, IsOnline = true, IsEnabled = true, DevicePath = file,
+        });
+        SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = Pad, MapTo = Owner });
+        SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = Pad, MapTo = Slot });
+        var ownerCfg = new DeviceSlotConfig { LightbarMode = LightbarMode.Static, LightbarRed = 200 };
+        var screenCfg = new DeviceSlotConfig { LightbarMode = LightbarMode.ScreenColor, ScreenColorDisplay = Display };
+        var ownerSet = new Dictionary<Guid, DeviceSlotConfig> { [Pad] = ownerCfg };
+        var screenSet = new Dictionary<Guid, DeviceSlotConfig> { [Pad] = screenCfg };
+        UserEffectsDispatcher.SlotPerDeviceConfigsProvider = slot => slot == Owner ? ownerSet : screenSet;
+        byte[] Take()
+        {
+            using var stream = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+            var bytes = new byte[stream.Length];
+            stream.ReadExactly(bytes);
+            stream.SetLength(0);
+            return bytes;
+        }
+        var tick = typeof(UserEffectsDispatcher).GetMethod("OnAnimTickCore", Instance)!;
+        var parked = typeof(UserEffectsDispatcher).GetField("_parked", Instance)!;
+        var owner = new UserEffectsDispatcher(Owner, ownerCfg, startTimer: false);
+        using var screen = new UserEffectsDispatcher(Slot, screenCfg, startTimer: false);
+        try
+        {
+            owner.ApplyOnce();
+            Assert.NotEmpty(Take());
+            for (int t = 0; t < 10 && !(bool)parked.GetValue(screen)!; t++) tick.Invoke(screen, [null]);
+            Assert.True((bool)parked.GetValue(screen)!, "the Screen Color slot never slept");
+            Assert.Empty(Take());
+
+            owner.Dispose();
+            Assert.False((bool)parked.GetValue(screen)!, "the Screen Color slot slept on");
+            tick.Invoke(screen, [null]);
+            Assert.NotEmpty(Take());
+        }
+        finally
+        {
+            owner.Dispose();
+        }
+    }
+
+    /// <summary>A pad two slots share follows the lower slot. When that slot
+    /// is turned off, a sharing slot whose lighting keeps no timer writes the
+    /// pad at once, where it used to keep the other slot's last color.</summary>
+    [Theory]
+    [InlineData(LightbarMode.Static)]
+    [InlineData(LightbarMode.PlayerNumber)]
+    public void ASharedPadsOwnerTurnedOff_HandsThePadToASlotWithNoTimer(LightbarMode mode)
+    {
+        const int Owner = Slot - 1;
+        UserEffectsDispatcher.QueueInlineForTest = true;
+        UserEffectsDispatcher.AudioPeakProvider = () => 0f;
+        UserEffectsDispatcher.SlotRumbleForDeviceProvider = (_, _) => ((byte)0, (byte)0);
+        string file = Path.Combine(dir, "USB-" + Guid.NewGuid().ToString("N") + ".bin");
+        File.WriteAllBytes(file, []);
+        SettingsManager.UserDevices = new DeviceCollection();
+        SettingsManager.UserSettings = new SettingsCollection();
+        SettingsManager.SlotCreated = new bool[16];
+        SettingsManager.SlotEnabled = new bool[16];
+        SettingsManager.SlotCreated[Slot] = SettingsManager.SlotEnabled[Slot] = true;
+        SettingsManager.SlotCreated[Owner] = SettingsManager.SlotEnabled[Owner] = true;
+        SettingsManager.UserDevices.Items.Add(new UserDevice
+        {
+            InstanceGuid = Pad, VendorId = 0x054C, ProdId = 0x0CE6, IsOnline = true, IsEnabled = true, DevicePath = file,
+        });
+        SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = Pad, MapTo = Owner });
+        SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = Pad, MapTo = Slot });
+        var ownerCfg = new DeviceSlotConfig { LightbarMode = LightbarMode.Static, LightbarRed = 200 };
+        var otherCfg = new DeviceSlotConfig { LightbarMode = mode, LightbarBlue = 200 };
+        var ownerSet = new Dictionary<Guid, DeviceSlotConfig> { [Pad] = ownerCfg };
+        var otherSet = new Dictionary<Guid, DeviceSlotConfig> { [Pad] = otherCfg };
+        UserEffectsDispatcher.SlotPerDeviceConfigsProvider = slot => slot == Owner ? ownerSet : otherSet;
+        byte[] Take()
+        {
+            using var stream = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+            var bytes = new byte[stream.Length];
+            stream.ReadExactly(bytes);
+            stream.SetLength(0);
+            return bytes;
+        }
+        var owner = new UserEffectsDispatcher(Owner, ownerCfg, startTimer: false);
+        using var other = new UserEffectsDispatcher(Slot, otherCfg, startTimer: false);
+        try
+        {
+            owner.ApplyOnce();
+            byte[] owned = Take();
+            Assert.NotEmpty(owned);
+            other.ApplyOnce();
+            Assert.Empty(Take());
+
+            owner.Dispose();
+            byte[] taken = Take();
+            Assert.NotEmpty(taken);
+            Assert.False(taken.SequenceEqual(owned), "the pad kept the turned-off slot's report");
+        }
+        finally
+        {
+            owner.Dispose();
+        }
+    }
+
+    /// <summary>A slot with no Screen Color keeps no record of a settled pass,
+    /// since only a Screen Color tick repeats one, and a Screen Color slot
+    /// does.</summary>
+    [Theory]
+    [InlineData(LightbarMode.Static, false)]
+    [InlineData(LightbarMode.Rainbow, false)]
+    [InlineData(LightbarMode.ScreenColor, true)]
+    public void OnlyAScreenColorSlot_KeepsASettledRecord(LightbarMode mode, bool kept)
+    {
+        var settled = typeof(UserEffectsDispatcher).GetField("_settled", Instance)!;
+        object record = "unread";
+        // Past the claimed pad's 60-frame audio burst, whose passes settle
+        // nothing.
+        Play(asBefore: false, false, 80, (t, run) =>
+        {
+            if (t > 0 && t < 79) UserEffectsDispatcher.TryApplyOnce(Slot);
+            if (t == 79) record = settled.GetValue(run.Dispatcher);
+        }, out _, run => run.Config.LightbarMode = mode);
+        Assert.Equal(kept, record != null);
+    }
+
+    /// <summary>A tick whose color moves runs its pass and no more: the new
+    /// picture's color is picked once, and the pad's battery, which the
+    /// repeat's pad checks read, is read once, by the pass. So is a tick of
+    /// the fade that follows.</summary>
+    [Fact]
+    public void AMovingColor_PicksItOnce_AndReadsThePadOnce_PerTick()
+    {
+        int batteryReads = 0;
+        long picksAt = 0, picks = -1, fadePicks = -1;
+        int readsAt = 0, reads = -1, fadeReads = -1;
+        var battery = UserEffectsDispatcher.SlotBatteryPercentProvider;
+        UserEffectsDispatcher.SlotBatteryPercentProvider = (_, _) => { Interlocked.Increment(ref batteryReads); return 100; };
+        try
+        {
+            var now = Play(asBefore: false, false, 104, (t, run) =>
+            {
+                if (t == 3) run.Show(0x204060);
+                if (t == 100)
+                {
+                    run.Show(0xC08020);
+                    picksAt = ScreenColorSource.PicksForTest;
+                    readsAt = batteryReads;
+                }
+                if (t == 101)
+                {
+                    picks = ScreenColorSource.PicksForTest - picksAt;
+                    reads = batteryReads - readsAt;
+                    picksAt = ScreenColorSource.PicksForTest;
+                    readsAt = batteryReads;
+                }
+                if (t == 102)
+                {
+                    fadePicks = ScreenColorSource.PicksForTest - picksAt;
+                    fadeReads = batteryReads - readsAt;
+                }
+            }, out _);
+            Assert.True(now[99].Length == 0, "the color had not settled before the change");
+            Assert.True(now[100].Length > 0 && now[101].Length > 0, "the change wrote nothing");
+            Assert.Equal(1, picks);
+            Assert.Equal(1, reads);
+            Assert.Equal(0, fadePicks);
+            Assert.Equal(1, fadeReads);
+        }
+        finally
+        {
+            UserEffectsDispatcher.SlotBatteryPercentProvider = battery;
+        }
+    }
+
+    /// <summary>A Bluetooth DualSense's passes stay unsettled for 15 s after
+    /// its connect, so a lightbar color SDL writes late in that time lasts one
+    /// tick, as before the repeat, and the repeat starts after it.</summary>
+    [Fact]
+    public void ABluetoothDualSense_RepeatsNothing_UntilSdlsLateWriteIsPast()
+    {
+        var settled = typeof(UserEffectsDispatcher).GetField("_settled", Instance)!;
+        object record = "unread";
+        Action<int, Run> show = (t, run) =>
+        {
+            if (t == 3) run.Show(0x204060);
+            // No pass inside the time keeps a record a tick could repeat.
+            if (t == 200) record = settled.GetValue(run.Dispatcher);
+        };
+        Action<Run> bluetooth = run => run.Bluetooth = true;
+        // A Bluetooth report counts its writes, so the two paths' reports
+        // differ in that byte, and only the ticks are compared.
+        var now = Play(asBefore: false, false, 520, show, out _, bluetooth);
+        // The last of InputService's re-apply passes after a device arrives.
+        int window = 15000 / 33;
+        for (int t = 0; t < window; t++)
+            Assert.True(now[t].Length > 0, $"tick {t} wrote nothing inside the late write's time");
+        Assert.Null(record);
+        int repeats = now.Skip(window).Count(b => b.Length == 0);
+        Assert.True(repeats > 40, $"only {repeats} ticks were left out after it");
+    }
+
+    /// <summary>On a slot whose only pad is a DualShock 4, whose triggers
+    /// take no resistance, a moving steering force starts no timer and writes
+    /// nothing.</summary>
+    [Fact]
+    public void ASteeringResistance_NoPadOnTheSlotShows_StartsNoTimer()
+    {
+        var active = typeof(UserEffectsDispatcher).GetField("_animTickActive", Instance)!;
+        bool ranWhileMoving = false;
+        var now = Play(asBefore: false, sleeps: true, 30, (t, run) =>
+        {
+            if (t == 1) UserEffectsDispatcher.TryApplyOnce(Slot);
+            if (t >= 10 && t < 20) run.Steer = 0.05f * (t - 9);
+            if (t == 20) run.Steer = 0f;
+            if (t > 10 && t <= 21) ranWhileMoving |= (bool)active.GetValue(run.Dispatcher)!;
+        }, out _, run =>
+        {
+            run.Config.LightbarMode = LightbarMode.PlayerNumber;
+            run.Device.ProdId = 0x09CC;
+            Polls(run);
+        });
+        Assert.True(now[1].Length > 0, "the first pass wrote nothing");
+        Assert.False(ranWhileMoving, "the timer ran for a force no pad shows");
+        for (int t = 2; t < 30; t++) Assert.True(now[t].Length == 0, $"tick {t} wrote with nothing owed");
+    }
+
+    const string Mic = "pf-test-mic";
+
+    /// <summary>The pad's mic light follows a microphone the test mutes, read
+    /// through the service's seam on the scenario's clock.</summary>
+    static void FollowsMute(Run run)
+    {
+        run.Config.MicLedMode = MicLedMode.FollowDeviceMute;
+        run.Config.MicLedFollowDeviceId = Mic;
+        AudioMuteService.ResetForTest();
+        AudioMuteService.ReadSeam = _ => run.Gone ? null : run.Muted;
+        AudioMuteService.ClockSeam = () => run.Now;
+    }
+
+    /// <summary>The mute, the microphone gone while muted and back unmuted,
+    /// more than 30 s, 909 ticks, after a settled Screen Color's last pass
+    /// read the mute, past the time an unread endpoint stayed polled.</summary>
+    const int MuteAt = 1150, GoneAt = 1165, UnmuteAt = 1180, MuteTicks = 1200;
+
+    /// <summary>The service's 4 Hz poll, and the mute, the loss and the
+    /// return unmuted.</summary>
+    static void MuteScenario(int t, Run run)
+    {
+        if (t == 3 && run.Config.LightbarMode == LightbarMode.ScreenColor) run.Show(0x204060);
+        if (t == 1 && run.Config.LightbarMode != LightbarMode.ScreenColor) UserEffectsDispatcher.TryApplyOnce(Slot);
+        if (t == MuteAt) run.Muted = true;
+        if (t == GoneAt) run.Gone = true;
+        if (t == UnmuteAt) run.Gone = run.Muted = false;
+        if (t % 8 == 0 || t == MuteAt || t == GoneAt || t == UnmuteAt) AudioMuteService.PollForTest();
+    }
+
+    /// <summary>Each window's last report, or none. A window can hold two:
+    /// a pass the mute change ran, then the tick's.</summary>
+    static List<byte[]> Last(List<byte[]> windows, int length)
+        => windows.Select(w => w.Length == 0 ? w : w[^length..]).ToList();
+
+    /// <summary>A mute or unmute of the followed microphone reaches the mic
+    /// light of a pad whose Screen Color settled and whose timer sleeps, at
+    /// the tick every tick before would have written it, long after the last
+    /// read of the mute.</summary>
+    [Fact]
+    public void AMuteChange_ReachesASettledScreenColor_AtTheTickItWouldHave()
+    {
+        UserEffectsDispatcher.QueueInlineForTest = true;
+        var before = Play(asBefore: true, false, MuteTicks, MuteScenario, out _, FollowsMute);
+        var now = Play(asBefore: false, sleeps: true, MuteTicks, MuteScenario, out int ran, FollowsMute);
+        int length = before.Where(b => b.Length > 0).Min(b => b.Length);
+        var was = Last(before, length);
+        int repeats = Compare(was, Last(now, length));
+        Assert.False(was[MuteAt - 1].SequenceEqual(was[MuteAt]), "the old path's report did not change with the mute");
+        Assert.False(was[GoneAt - 1].SequenceEqual(was[GoneAt]), "the old path's report did not change with the loss");
+        foreach (int change in new[] { MuteAt, GoneAt, UnmuteAt })
+            Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
+        Assert.True(repeats > 1000, $"only {repeats} ticks were left out");
+        Assert.True(ran < 300, $"{ran} of {MuteTicks} ticks ran");
+    }
+
+    /// <summary>On a slot whose lighting keeps no timer, a mute and an unmute
+    /// each write the pad once, and nothing else does.</summary>
+    [Fact]
+    public void AMuteChange_ReachesAPadWithNoTimer_AndNothingElseWrites()
+    {
+        UserEffectsDispatcher.QueueInlineForTest = true;
+        var now = Play(asBefore: false, sleeps: true, MuteTicks, MuteScenario, out _, run =>
+        {
+            FollowsMute(run);
+            run.Config.LightbarMode = LightbarMode.PlayerNumber;
+        });
+        Assert.True(now[1].Length > 0, "the first pass wrote nothing");
+        Assert.True(now[MuteAt].Length > 0 && !now[MuteAt].SequenceEqual(now[1]), "the mute did not reach the pad");
+        Assert.True(now[GoneAt].Length > 0 && !now[GoneAt].SequenceEqual(now[MuteAt]), "the loss did not reach the pad");
+        Assert.True(now[UnmuteAt].Length > 0, "the return did not reach the pad");
+        for (int t = 2; t < MuteTicks; t++)
+            if (t != MuteAt && t != GoneAt && t != UnmuteAt) Assert.True(now[t].Length == 0, $"tick {t} wrote with nothing owed");
     }
 
     /// <summary>With no tick left out the comparison would prove nothing, so

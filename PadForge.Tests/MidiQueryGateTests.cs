@@ -5,10 +5,10 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The MIDI endpoint query asked the MIDI service for every endpoint on
-    /// every 2 s device pass. It runs after a device change, a new backend or
-    /// a failed query, and on every pass while an endpoint is listed. The
-    /// gate is not asked when one of those already
-    /// asks for it.
+    /// every 2 s device pass. It runs after a device change, a new backend, a
+    /// failed query or an event of the endpoint watch, and on every pass
+    /// while an endpoint is listed and no watch reports. The gate is not
+    /// asked when one of those already asks for it.
     /// </summary>
     public class MidiQueryGateTests
     {
@@ -39,6 +39,9 @@ namespace PadForge.Tests
             Assert.NotNull(d);
             string source = System.IO.File.ReadAllText(System.IO.Path.Combine(d.FullName, "PadForge.App", "Common", "Input", "InputManager.Step1.UpdateDevices.cs"));
             Assert.Contains("MidiQueryDue(_midiEnumAgain, _cachedMidiEndpoints, _midiGateAsk ??= () => _midiScan.Due(Environment.TickCount64))", source);
+            Assert.Contains("MidiQueryDue(_midiEnumAgain, _cachedMidiEndpoints, _midiWatchedGateAsk ??= () => _midiScanWatched.Due(Environment.TickCount64), watched: true)", source);
+            // While the watch reports, the gate has no rescan.
+            Assert.Contains("private readonly DeviceScanGate _midiScanWatched = new(DeviceScanGate.NoRescan);", source);
             Assert.DoesNotContain("() => _midiScan.Due(midiEnumNow)", source);
         }
     }

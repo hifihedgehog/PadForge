@@ -388,10 +388,10 @@ namespace PadForge.Common.Input
             }
         }
 
-        // Reads the frame dt captured by BeginFrameMultiSourceTracking.
-        // Idempotent — does NOT advance _lastEvalTime, so every evaluator
-        // in the same cycle reads the same value regardless of call order.
-        private static double ComputeAndAdvanceDelta(int slot)
+        // Reads the frame dt captured by BeginFrameMultiSourceTracking. It
+        // advances nothing, so every evaluator in the same cycle reads the
+        // same value whatever the call order.
+        private static double CurrentFrameDelta(int slot)
         {
             if (slot < 0 || slot >= _currentFrameDelta.Length) return 0;
             return _currentFrameDelta[slot];
@@ -859,7 +859,7 @@ namespace PadForge.Common.Input
         // turn the first two into a silently blank readout. So each rebuild
         // fills the scratch and publishes only when the CONTENT changed,
         // which is a press or release edge, never every tick. That keeps the
-        // 1 kHz path allocation-free on the common unchanged tick.
+        // poll path allocation-free on the common unchanged tick.
         private static System.Collections.Generic.HashSet<(string Guid, string Desc)>[] _suppressedScratchBySlot
             = new System.Collections.Generic.HashSet<(string Guid, string Desc)>[MaxPads];
         private static System.Collections.Generic.HashSet<(string Guid, string Desc)>[] _consumedScratchBySlot
@@ -891,7 +891,7 @@ namespace PadForge.Common.Input
             if (set != null && set.Count != 0)
             {
                 // Key shape mirrors the population loop below.
-                // Tuple key: no per-call string concat on the 1 kHz path
+                // Tuple key: no per-call string concat on the poll path
                 // (this runs per source per row per tick while an activator
                 // is held). Both member strings already exist.
                 canon = CanonicalPostponeDescriptor(descriptor);
@@ -1372,7 +1372,7 @@ namespace PadForge.Common.Input
 
         /// <summary>Immutable memo of one resolved mask. The KBM/Extended
         /// path resolves the mask once per TARGET (~110 lock round-trips
-        /// per device pass at 1 kHz); the engaged state changes at human
+        /// per device pass); the engaged state changes at human
         /// cadence. Validity = same MappingSet identity + same runtime
         /// <see cref="ShiftRuntime.Version"/>, and (for stack outcomes)
         /// the winning activator object and its LayerMask string are
@@ -2380,7 +2380,7 @@ namespace PadForge.Common.Input
         /// compiler.</para></summary>
 
         /// <summary>Per-thread synthetic source for the two readers below.
-        /// They ran on the 1 kHz Step 3 path and allocated a MappingSource on
+        /// They ran on the per-pass Step 3 path and allocated a MappingSource on
         /// every call, six call sites per slot per tick.
         ///
         /// <para>Reuse is safe, checked rather than assumed. The evaluator
@@ -2565,7 +2565,7 @@ namespace PadForge.Common.Input
                 ? _slotSourceKindRuntime[slotIndex]
                 : null;
             double dt = (slotIndex >= 0 && slotIndex < _lastEvalTime.Length)
-                ? ComputeAndAdvanceDelta(slotIndex)
+                ? CurrentFrameDelta(slotIndex)
                 : 0;
 
             // Reusable per-row buffers. Step 3 runs in a single thread
@@ -3164,7 +3164,7 @@ namespace PadForge.Common.Input
                         if (us == null || us.MapTo != slotIndex) continue;
                         // Cached string (UserSetting memoizes it): the previous
                         // Guid.ToString() here allocated once per any-device row
-                        // per assigned device per 1 kHz tick.
+                        // per assigned device per poll tick.
                         guids.Add(us.InstanceGuidString);
                     }
                 }
@@ -3492,7 +3492,7 @@ namespace PadForge.Common.Input
 
         // Step-3-pass-scoped memo for LookupDeviceState. Multi-source rows
         // resolve the same device GUIDs once per source per tick, and at the
-        // ~1 kHz poll rate that meant hundreds of UserDevices.SyncRoot
+        // default 1000 Hz poll rate that meant hundreds of UserDevices.SyncRoot
         // acquisitions per second CONTENDING with the 33 ms UI publisher's
         // long dashboard critical section (profiled: Monitor.Enter_Slowpath
         // inside this function on the poll thread).
@@ -5124,7 +5124,7 @@ namespace PadForge.Common.Input
             var slotRuntime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
             double dt = (slotIndex >= 0 && slotIndex < _lastEvalTime.Length)
-                ? ComputeAndAdvanceDelta(slotIndex) : 0;
+                ? CurrentFrameDelta(slotIndex) : 0;
 
             int contribCount = CountContributingSources(row);
             if (contribCount == 0) return false;
@@ -5256,7 +5256,7 @@ namespace PadForge.Common.Input
             var slotRuntime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
             double dt = (slotIndex >= 0 && slotIndex < _lastEvalTime.Length)
-                ? ComputeAndAdvanceDelta(slotIndex) : 0;
+                ? CurrentFrameDelta(slotIndex) : 0;
 
             int contribCount = CountContributingSources(row);
             if (contribCount == 0) return false;
@@ -5428,7 +5428,7 @@ namespace PadForge.Common.Input
             var slotRuntime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
             double dt = (slotIndex >= 0 && slotIndex < _lastEvalTime.Length)
-                ? ComputeAndAdvanceDelta(slotIndex) : 0;
+                ? CurrentFrameDelta(slotIndex) : 0;
 
             var sources = SnapshotSources(row, out int sourcesCount);
             var values = _contribFloatBuf ??= new List<float>(8);
@@ -5608,7 +5608,7 @@ namespace PadForge.Common.Input
             var slotRuntime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
             double dt = (slotIndex >= 0 && slotIndex < _lastEvalTime.Length)
-                ? ComputeAndAdvanceDelta(slotIndex) : 0;
+                ? CurrentFrameDelta(slotIndex) : 0;
 
             int contribCount = CountContributingSources(row);
             if (contribCount == 0) return false;
@@ -5801,7 +5801,7 @@ namespace PadForge.Common.Input
 
         /// <summary>Per-source memo of the four synthetic POV-direction
         /// sources. The Split + interpolated descriptor + MappingSource
-        /// allocations otherwise run 4x per combined-DPad source per 1 kHz
+        /// allocations otherwise run 4x per combined-DPad source per poll
         /// tick. Keyed on the source instance; revalidates the fields the
         /// synths were built from so an in-place edit rebuilds them.</summary>
         private sealed class PovSynthCache

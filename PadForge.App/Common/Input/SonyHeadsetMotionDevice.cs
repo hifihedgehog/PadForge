@@ -23,7 +23,7 @@ namespace PadForge.Common.Input
     /// input parsing via HidP with zero hard-coded byte offsets.
     ///
     /// Like <see cref="MidiInputDevice"/>, the device owns its reader
-    /// thread and publishes state under a lock; the 1 kHz poll reads a
+    /// thread and publishes state under a lock; the poll reads a
     /// pooled clone. Packets arrive at the device-advertised rate (~25/s on
     /// the WH-1000XM5), so <see cref="GetCurrentState"/> holds the last
     /// sample and only reports offline (null) past a stale window measured

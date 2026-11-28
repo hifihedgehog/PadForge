@@ -19,6 +19,7 @@ namespace PadForge.Common.Input.OnScreenKeyboard
     internal sealed class OskTextFocusWatcher : IDisposable
     {
         private readonly Func<bool> _wanted;
+        private readonly WaitHandle _wantChanged;
         private readonly Action<bool> _report;
         private readonly Func<(int[] Id, bool Editable)> _focusNow;
         private readonly object _lastGate = new();
@@ -32,13 +33,21 @@ namespace PadForge.Common.Input.OnScreenKeyboard
         private AutomationFocusChangedEventHandler _handler;
         private bool _disposed;
 
+        /// <summary>How long the thread waits before it tries a subscribe
+        /// that failed again.</summary>
+        private const int SubscribeRetryMs = 500;
+
         /// <param name="wanted">True while a keyboard menu asks for text
-        /// focus. Read twice a second.</param>
+        /// focus. Read once at the start, each time
+        /// <paramref name="wantChanged"/> is set, and every half second while
+        /// a subscribe it owes has failed.</param>
         /// <param name="report">Called on UI Automation's thread with whether
         /// focus is in a text box.</param>
-        public OskTextFocusWatcher(Func<bool> wanted, Action<bool> report)
+        /// <param name="wantChanged">Set each time the ask changes.</param>
+        public OskTextFocusWatcher(Func<bool> wanted, Action<bool> report, WaitHandle wantChanged)
             : this(wanted, report, FocusedNow,
-                Automation.AddAutomationFocusChangedEventHandler, Automation.RemoveAutomationFocusChangedEventHandler)
+                Automation.AddAutomationFocusChangedEventHandler, Automation.RemoveAutomationFocusChangedEventHandler,
+                wantChanged)
         {
         }
 
@@ -48,9 +57,11 @@ namespace PadForge.Common.Input.OnScreenKeyboard
         /// <paramref name="remove"/> stand in for UI Automation's focus
         /// subscription.</summary>
         internal OskTextFocusWatcher(Func<bool> wanted, Action<bool> report, Func<(int[] Id, bool Editable)> focusNow,
-            Action<AutomationFocusChangedEventHandler> add, Action<AutomationFocusChangedEventHandler> remove)
+            Action<AutomationFocusChangedEventHandler> add, Action<AutomationFocusChangedEventHandler> remove,
+            WaitHandle wantChanged)
         {
             _wanted = wanted;
+            _wantChanged = wantChanged;
             _report = report;
             _focusNow = focusNow;
             _add = add;
@@ -60,27 +71,35 @@ namespace PadForge.Common.Input.OnScreenKeyboard
             _thread.Start();
         }
 
-        /// <summary>Each pass is its own try: a failure in one (UI
-        /// Automation answering a hung window with UIA_E_TIMEOUT, which .NET
-        /// throws as a TimeoutException) is logged and the next pass runs, so
-        /// the watcher never stops for the engine's life.</summary>
+        /// <summary>A pass reads the ask and subscribes or unsubscribes to
+        /// match it. The thread then sleeps until the ask changes or the
+        /// watcher stops, or for half a second when a subscribe the ask owes
+        /// failed or the pass threw. Each pass is its own try: a failure in
+        /// one (UI Automation answering a hung window with UIA_E_TIMEOUT,
+        /// which .NET throws as a TimeoutException) is logged and the next
+        /// pass runs, so the watcher never stops for the engine's life.</summary>
         private void Run()
         {
             try
             {
-                while (!_stop.Wait(500))
+                var wake = new[] { _stop.WaitHandle, _wantChanged };
+                while (true)
                 {
+                    int timeout = Timeout.Infinite;
                     try
                     {
                         PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.TextFocus);
                         bool want = _wanted();
                         if (want && _handler == null) Subscribe();
                         else if (!want && _handler != null) Unsubscribe();
+                        if (want && _handler == null) timeout = SubscribeRetryMs;
                     }
                     catch (Exception ex) when (!IsCritical(ex))
                     {
+                        timeout = SubscribeRetryMs;
                         PadForge.Engine.SdlDiagLog.WriteLine($"OSK text focus watcher pass failed: {ex.GetType().Name} {ex.Message}");
                     }
+                    if (WaitHandle.WaitAny(wake, timeout) == 0) break;
                 }
             }
             catch (ObjectDisposedException)

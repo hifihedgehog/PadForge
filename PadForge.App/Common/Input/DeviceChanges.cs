@@ -11,14 +11,15 @@ namespace PadForge.Common.Input
     /// listens (<see cref="Listen"/>) can sleep with no timeout until it does.
     ///
     /// <para>The backstop: while a thread listens, the present devices'
-    /// fingerprints are compared at the periods the listeners' timers had
-    /// (<see cref="QuickCheckMs"/> for the HID interfaces, the SpaceMouse
-    /// sweep's; <see cref="FullCheckMs"/> for the USB nodes with their
-    /// drivers and the WinUSB, xusb22, DS3 and BthPS3 interfaces, the gated
-    /// walks' rescan). A fingerprint that moved counts as a change Windows
-    /// reported, so a device that arrives, leaves, starts late or changes
-    /// driver with no notice is found no later than the timers found it,
-    /// and the walks run only when something moved.</para>
+    /// fingerprints are compared no further apart than the listeners'
+    /// timers ran (every <see cref="QuickCheckMs"/> for the HID interfaces,
+    /// the SpaceMouse sweep's period, and within <see cref="FullCheckMs"/>
+    /// of the last read for the USB nodes with their drivers and the WinUSB,
+    /// xusb22, DS3 and BthPS3 interfaces, the gated walks' rescan). A
+    /// fingerprint that moved counts as a change Windows reported, so a
+    /// device that arrives, leaves, starts late or changes driver with no
+    /// notice is found no later than the timers found it, and the walks run
+    /// only when something moved.</para>
     /// </summary>
     internal static class DeviceChanges
     {
@@ -29,7 +30,10 @@ namespace PadForge.Common.Input
         /// <summary>How often the HID interfaces' fingerprint is compared.</summary>
         internal const int QuickCheckMs = 2000;
 
-        /// <summary>How often every fingerprint is compared.</summary>
+        /// <summary>The longest time between two comparisons of every
+        /// fingerprint. The timer ticks every <see cref="QuickCheckMs"/>, so
+        /// the full one is read on the last tick within this of the
+        /// previous read, every 14 s.</summary>
         internal const int FullCheckMs = 15000;
 
         /// <summary>The interface classes the full check reads besides HID:
@@ -66,8 +70,9 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>One comparison: the quick fingerprint every call, the full
-        /// one when <see cref="FullCheckMs"/> has passed since the last. True
-        /// when one moved, which it reports as a change. A fingerprint Windows
+        /// one when the next call, <see cref="QuickCheckMs"/> on, would come
+        /// more than <see cref="FullCheckMs"/> after its last read. True when
+        /// one moved, which it reports as a change. A fingerprint Windows
         /// could not give is left as it was for the next call. Timer thread,
         /// or a test.</summary>
         internal static bool Check(long nowMs)
@@ -83,7 +88,7 @@ namespace PadForge.Common.Input
                     if (s_quick != null && quick != s_quick) moved = true;
                     s_quick = quick;
                 }
-                if (nowMs - s_fullAt >= FullCheckMs || s_full == null)
+                if (nowMs - s_fullAt + QuickCheckMs > FullCheckMs || s_full == null)
                 {
                     long? full = FullSignature();
                     if (full != null)
@@ -140,7 +145,9 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Stops setting <paramref name="wake"/>. Any thread.</summary>
+        /// <summary>Stops setting <paramref name="wake"/>. The last listener's
+        /// leaving stops the backstop and waits for a check in flight, so no
+        /// check runs after it. Any thread but the timer's.</summary>
         internal static void Unlisten(EventWaitHandle wake)
         {
             lock (s_listenGate)
@@ -151,9 +158,10 @@ namespace PadForge.Common.Input
                 Array.Copy(s_listeners, 0, next, 0, at);
                 Array.Copy(s_listeners, at + 1, next, at, next.Length - at);
                 Volatile.Write(ref s_listeners, next);
-                if (next.Length == 0)
+                if (next.Length == 0 && s_check != null)
                 {
-                    s_check?.Dispose();
+                    using var done = new ManualResetEvent(false);
+                    if (s_check.Dispose(done)) done.WaitOne();
                     s_check = null;
                 }
             }

@@ -56,6 +56,21 @@ namespace PadForge.Services
         private static long _retryAtTicks;
 
         public static bool IsReady => Volatile.Read(ref _state) == 2;
+
+        /// <summary>Raised when the store's state moves to ready, failed or
+        /// unusable, so the voice worker, which reads <see cref="IsReady"/>,
+        /// and a failure's retry time, needs no timer for it. Any thread.
+        /// Handlers must not block.</summary>
+        internal static event Action Changed;
+
+        private static void RaiseChanged()
+        {
+            try { Changed?.Invoke(); } catch { }
+        }
+
+        /// <summary>When the next <see cref="EnsureStarted"/> retries a failed
+        /// unpack, on the tick clock, or 0 when no failure waits.</summary>
+        internal static long RetryAtTicks => Volatile.Read(ref _state) == 3 ? Interlocked.Read(ref _retryAtTicks) : 0;
         /// <summary>True while the embedded model is being unpacked. Kept
         /// under the old name so callers reading "the model is not ready
         /// yet, stay on SAPI" need no change; nothing is downloaded.</summary>
@@ -186,6 +201,7 @@ namespace PadForge.Services
         private static void LatchUnusable(string why)
         {
             Volatile.Write(ref _state, 4);
+            RaiseChanged();
             Engine.SdlDiagLog.WriteLine("VOICE vosk cannot be used in this process: " + why
                 + ". Voice macros stay on SAPI and the model cache is left alone");
         }
@@ -279,6 +295,7 @@ namespace PadForge.Services
                 case ModelLoad.Loaded:
                     _model = unpacked;
                     Volatile.Write(ref _state, 2);
+                    RaiseChanged();
                     Engine.SdlDiagLog.WriteLine("VOICE vosk model READY, sessions will rebuild onto it");
                     break;
                 case ModelLoad.Unusable:
@@ -387,6 +404,7 @@ namespace PadForge.Services
                 // the delay tries again.
                 Interlocked.Exchange(ref _retryAtTicks, Environment.TickCount64 + 5 * 60_000);
                 Volatile.Write(ref _state, 3);
+                RaiseChanged();
                 Engine.SdlDiagLog.WriteLine("VOICE vosk model unpack FAILED: " + ex.Message
                     + " (SAPI fallback stays; retry in 5 min)");
             }

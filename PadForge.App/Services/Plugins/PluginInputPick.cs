@@ -38,6 +38,13 @@ namespace PadForge.Services.Plugins
 
         private static DispatcherTimer _timer;
         private static Action<string, string> _done;
+        private static volatile bool s_listening;
+
+        /// <summary>Whether a pick listens now. The engine reads every device
+        /// meanwhile (InputManager.ReadGate.cs): a pick goes on with the
+        /// window in the tray, and a plugin's input setting outlives its
+        /// session, which ends without the plugin's run. Any thread.</summary>
+        internal static bool Listening => s_listening;
 
         /// <summary>Starts a pick. <paramref name="done"/> gets the device's
         /// short ID and the control's name, or two nulls when nothing was
@@ -71,6 +78,7 @@ namespace PadForge.Services.Plugins
                 if (Environment.TickCount64 - started >= TimeoutMs) Stop(null, null);
             };
             _timer.Start();
+            s_listening = true;
         }
 
         /// <summary>The first control that moved from the baseline, or
@@ -92,6 +100,7 @@ namespace PadForge.Services.Plugins
         {
             _timer?.Stop();
             _timer = null;
+            s_listening = false;
             var done = _done;
             _done = null;
             done?.Invoke(device, control);

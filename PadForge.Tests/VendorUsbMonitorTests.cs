@@ -8,11 +8,16 @@ namespace PadForge.Tests
 {
     /// <summary>The vendor USB binder sweeps at its start, after a device
     /// change and while a bind waits, and sleeps with no timeout otherwise.
-    /// The sweep here is a stand-in, so no test walks the real USB nodes.</summary>
+    /// The sweep and the backstop's fingerprints here are stand-ins, so no
+    /// test walks the real USB nodes.</summary>
     [Collection("DeviceChanges")]
-    public class VendorUsbMonitorTests
+    public class VendorUsbMonitorTests : IDisposable
     {
         private const int IntervalMs = 50;
+
+        private readonly DeviceChangesStandIns _fingerprints = new DeviceChangesStandIns();
+
+        public void Dispose() => _fingerprints.Dispose();
 
         private static bool WaitFor(Func<bool> done, int ms = 2000)
         {

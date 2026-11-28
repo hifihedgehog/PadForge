@@ -515,6 +515,10 @@ namespace PadForge.Common.Input.Peripherals
             PeripheralOutputs.LightingChanged += Wake;
             PeripheralOutputs.LinksChanged += Wake;
             PeripheralOutputs.ChromaMacroChanged += Wake;
+            // Razer Synapse starting or stopping, and names learned with Map
+            // Key Lights, reach a worker that sleeps.
+            PeripheralOutputs.StatusChanged += Wake;
+            LearnedKeyMaps.Changed += OnLearned;
             if (_powerEvents) SystemEvents.PowerModeChanged += OnPowerMode;
             _thread.Start();
         }
@@ -524,6 +528,8 @@ namespace PadForge.Common.Input.Peripherals
             PeripheralOutputs.LightingChanged -= Wake;
             PeripheralOutputs.LinksChanged -= Wake;
             PeripheralOutputs.ChromaMacroChanged -= Wake;
+            PeripheralOutputs.StatusChanged -= Wake;
+            LearnedKeyMaps.Changed -= OnLearned;
             if (_powerEvents) SystemEvents.PowerModeChanged -= OnPowerMode;
             if (_thread == null) return;
             _run.Stop = true;
@@ -569,6 +575,18 @@ namespace PadForge.Common.Input.Peripherals
             _run?.Wake.Set();
         }
 
+        private void OnLearned(object sender, EventArgs e) => Wake();
+
+        /// <summary>Whether a unit holds a channel, a conversation, a claim
+        /// or a hand-back it is owed, whose clocks the worker's tick
+        /// serves.</summary>
+        private static bool Holding(Work work)
+        {
+            foreach (var unit in work.Units.Values)
+                if (unit.Io != null || unit.Script != null || unit.Claimed || unit.Owed.Length > 0) return true;
+            return false;
+        }
+
         // ─────────────────────────────────────────────
         //  The worker
         // ─────────────────────────────────────────────
@@ -587,9 +605,13 @@ namespace PadForge.Common.Input.Peripherals
                 {
                     Interlocked.Increment(ref _passes);
                     Pass(work);
-                    // With no unit listed and nothing due, only a walk can list
-                    // one, and the walk wakes the worker. It woke every tick.
-                    int wait = work.Units.Count == 0 && work.Next == long.MaxValue ? Timeout.Infinite
+                    // With nothing due and no unit holding a channel, a
+                    // conversation, a claim or a hand-back, only a walk, a
+                    // claim, a link table, a Chroma macro, Razer Synapse
+                    // starting or stopping, learned names or a resume can give
+                    // a unit work, and each wakes the worker. It woke every
+                    // tick with a unit listed.
+                    int wait = work.Next == long.MaxValue && !Holding(work) ? Timeout.Infinite
                         : (int)Math.Clamp(work.Next - work.Now, 1, _idleTickMs);
                     Volatile.Write(ref _waitMs, wait);
                     // Stop sets this run's own wake, so a worker a Stop gave
@@ -905,6 +927,9 @@ namespace PadForge.Common.Input.Peripherals
                         Collection = receiver.Collection,
                     };
                     work.Dirty = work.MapsDirty = true;
+                    // A row may want the new unit lit already, and its claim
+                    // starts on the next pass, which comes at the tick.
+                    Due(work, work.Now + _idleTickMs);
                     PadForge.Engine.SdlDiagLog.WriteLine(
                         $"PERIPHERAL Razer found '{row.Name}' pid={pid:X4} family={row.Family} paired to '{receiver.Row.Name}'");
                 }

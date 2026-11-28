@@ -10,13 +10,14 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The Flydigi service scan walks every process on the PC, and on a PC
-    /// with about 480 processes and 10,000 threads that took 230 to 290 ms.
-    /// The device sweep ran it on the polling thread every 10 s, so the
-    /// 1000 Hz loop stopped for that long each time: the polling rate read
-    /// 700 to 750 Hz and the virtual controller hung for the length of the
-    /// scan. These pin that the sweep only starts the scan, on a worker, one
-    /// at a time, and that what the scan finds still reaches the rows.
+    /// The Flydigi service scan once took the kernel's whole process query,
+    /// and on a PC with about 480 processes and 10,000 threads that took 230
+    /// to 290 ms. The device sweep ran it on the polling thread every 10 s,
+    /// so the 1000 Hz loop stopped for that long each time: the polling rate
+    /// read 700 to 750 Hz and the virtual controller hung for the length of
+    /// the scan. These pin that the sweep only starts the scan, on a worker,
+    /// one at a time, only while a Flydigi device is listed, and that what
+    /// the scan finds still reaches the rows.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public class FlydigiWatchLaneTests
@@ -32,7 +33,7 @@ namespace PadForge.Tests
         {
             using var gate = new ManualResetEventSlim(false);
             int scans = 0;
-            var im = new InputManager { FlydigiWatchIntervalMs = 0 };
+            var im = new InputManager { FlydigiWatchIntervalMs = 0, FlydigiListed = () => true };
             im.FlydigiWatchScan = () => { Interlocked.Increment(ref scans); gate.Wait(10_000); };
             try
             {
@@ -50,7 +51,7 @@ namespace PadForge.Tests
         {
             using var gate = new ManualResetEventSlim(false);
             int scans = 0;
-            var im = new InputManager { FlydigiWatchIntervalMs = 0 };
+            var im = new InputManager { FlydigiWatchIntervalMs = 0, FlydigiListed = () => true };
             im.FlydigiWatchScan = () => { Interlocked.Increment(ref scans); gate.Wait(10_000); };
             try
             {
@@ -79,7 +80,7 @@ namespace PadForge.Tests
         public void ScansAreTenSecondsApart()
         {
             int scans = 0;
-            var im = new InputManager();
+            var im = new InputManager { FlydigiListed = () => true };
             Assert.Equal(10_000, im.FlydigiWatchIntervalMs);
             im.FlydigiWatchScan = () => Interlocked.Increment(ref scans);
 
@@ -92,10 +93,49 @@ namespace PadForge.Tests
             Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref scans) == 2 && !Running(im), 5_000));
         }
 
+        /// <summary>With no Flydigi device listed nothing reads the answer,
+        /// so no scan runs. A Flydigi device listed again is scanned for at
+        /// once, inside the interval, and an arrival's own scan in the same
+        /// pass counts as that scan.</summary>
+        [Fact]
+        public void NoScanRunsWithNoFlydigiDeviceListed_AndOneListedAgainIsScannedAtOnce()
+        {
+            int scans = 0;
+            bool listed = true;
+            var im = new InputManager { FlydigiListed = () => Volatile.Read(ref listed) };
+            im.FlydigiWatchScan = () => Interlocked.Increment(ref scans);
+
+            im.FlydigiWatchTick(100_000, out _);
+            Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref scans) == 1 && !Running(im), 5_000));
+            Volatile.Write(ref listed, false);
+            im.FlydigiWatchTick(102_000, out _);
+            Thread.Sleep(100);
+            Assert.Equal(1, Volatile.Read(ref scans));
+
+            // Listed again inside the interval.
+            Volatile.Write(ref listed, true);
+            im.FlydigiWatchTick(105_000, out _);
+            Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref scans) == 2 && !Running(im), 5_000), "the device listed again was scanned for");
+
+            Volatile.Write(ref listed, false);
+            im.FlydigiWatchTick(106_000, out _);
+            im.FlydigiWatchTick(120_000, out _);
+            im.FlydigiWatchTick(140_000, out _);
+            Thread.Sleep(100);
+            Assert.Equal(2, Volatile.Read(ref scans));
+
+            Volatile.Write(ref listed, true);
+            im.RecordFlydigiArrival(0x37D7, 0x2401, 9, "hidapi", "flydigi-lane-relist", "hidhide=test");
+            Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref scans) == 3, 5_000));
+            im.FlydigiWatchTick(Environment.TickCount64, out _);
+            Thread.Sleep(100);
+            Assert.Equal(3, Volatile.Read(ref scans));
+        }
+
         [Fact]
         public void ARunningSetTheRowsHaveNotHadIsReportedOnce()
         {
-            var im = new InputManager();
+            var im = new InputManager { FlydigiListed = () => true };
             im.FlydigiWatchScan = () => { };
             SetSeen(im, "a set no scan reports");
 
@@ -109,7 +149,7 @@ namespace PadForge.Tests
         public void TheArrivalRecordWaitsForItsScanOnAWorker()
         {
             using var gate = new ManualResetEventSlim(false);
-            var im = new InputManager();
+            var im = new InputManager { FlydigiListed = () => true };
             im.FlydigiWatchScan = () => gate.Wait(10_000);
             string path = "flydigi-lane-" + Guid.NewGuid().ToString("N");
             try
@@ -165,13 +205,13 @@ namespace PadForge.Tests
         {
             string loop = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "Common", "Input", "InputManager.cs")).Replace("\r\n", "\n");
             int idle = loop.IndexOf("if (BeginIdlePoll())", StringComparison.Ordinal);
-            int focus = loop.IndexOf("if (ApplyFocusSuspension())", Math.Max(idle, 0), StringComparison.Ordinal);
+            int focus = loop.IndexOf("if (BeginSuspendedPass())", Math.Max(idle, 0), StringComparison.Ordinal);
             int active = loop.IndexOf("cycleTimer.Restart();", Math.Max(focus, 0), StringComparison.Ordinal);
             int end = loop.IndexOf("// The rate the passes run at, over the schedule's", Math.Max(active, 0), StringComparison.Ordinal);
             Assert.True(idle > 0 && focus > idle && active > focus && end > active, "the poll loop moved");
             Assert.Contains("WritePollHeartbeat((Stopwatch.GetTimestamp() - tsIdleCycle) * 1000 / Stopwatch.Frequency);\n                        Thread.Sleep(50);",
                 loop.Substring(idle, focus - idle));
-            Assert.Contains("WritePollHeartbeat(0);\n                        Thread.Sleep(100);", loop.Substring(focus, active - focus));
+            Assert.Contains("WritePollHeartbeat(0);\n                        RestSuspended(100, generation, usioOwner);", loop.Substring(focus, active - focus));
             Assert.Contains("WritePollHeartbeat(cycleMs);", loop.Substring(active, end - active));
         }
     }

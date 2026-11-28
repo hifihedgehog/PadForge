@@ -172,6 +172,37 @@ namespace PadForge.Tests
             Assert.Contains("(bad-argument)", AssistantRig.Text(none));
         }
 
+        /// <summary>A mapping row reads the devices on its controller: the
+        /// gamepad pass reads a source pinned to a device on that device's
+        /// own pass, and a device with no assignment there has none. A row
+        /// pinned to a device off the controller is refused before anything
+        /// is written, and one pinned to a device on it is written.</summary>
+        [Fact]
+        public async Task SetMappings_PinnedToADeviceOffTheController_IsRefused()
+        {
+            using var rig = new AssistantRig(AutomationLevel.ChangeSettings);
+            var on = new PadForge.Engine.Data.UserDevice { InstanceGuid = new Guid("8a000000-0000-4000-8000-0000000000a1"), IsOnline = true };
+            var off = new PadForge.Engine.Data.UserDevice { InstanceGuid = new Guid("8a000000-0000-4000-8000-0000000000c1"), IsOnline = true };
+            lock (SettingsManager.UserDevices.SyncRoot)
+            {
+                SettingsManager.UserDevices.Items.Add(on);
+                SettingsManager.UserDevices.Items.Add(off);
+            }
+            lock (SettingsManager.UserSettings.SyncRoot)
+                SettingsManager.UserSettings.Items.Add(new PadForge.Engine.Data.UserSetting { InstanceGuid = on.InstanceGuid, MapTo = 0 });
+            var client = await rig.ConnectAsync();
+            Dictionary<string, object> Row(PadForge.Engine.Data.UserDevice ud) => new()
+            {
+                ["target"] = "ButtonA", ["source"] = "Button 0", ["device"] = AutomationDevices.IdOf(ud.InstanceGuid),
+            };
+            var refused = await client.CallToolAsync("set_mappings", AssistantRig.Args(("controller", 1), ("rows", new object[] { Row(off) })));
+            Assert.Contains("(bad-argument)", AssistantRig.Text(refused));
+            Assert.DoesNotContain(rig.App.Calls, c => c.StartsWith("map 1", StringComparison.Ordinal));
+            var written = await client.CallToolAsync("set_mappings", AssistantRig.Args(("controller", 1), ("rows", new object[] { Row(on) })));
+            Assert.False(written.IsError == true, AssistantRig.Text(written));
+            Assert.Contains("map 1 ButtonA=Button 0", rig.App.Calls);
+        }
+
         [Fact]
         public async Task ARefusedArgument_NamesWhatTheToolTakes()
         {

@@ -833,6 +833,10 @@ namespace PadForge.Common.Input.Peripherals
         internal static bool IsIdentifying(Guid device, long now)
             => s_identify.TryGetValue(device, out long until) && now < until;
 
+        /// <summary>Whether any row has an Identify train on record, lapsed
+        /// or not, for the link pass's wait.</summary>
+        internal static bool AnyIdentify => !s_identify.IsEmpty;
+
         private static void RaiseIdentifyChanged()
         {
             RaiseEach(IdentifyChanged, nameof(IdentifyChanged), ref s_threwIdentify);
@@ -991,6 +995,10 @@ namespace PadForge.Common.Input.Peripherals
             BumpLighting();
             RaiseClaimsChanged();
         }
+
+        /// <summary>Whether any slot claims any row, for the link pass's
+        /// wait.</summary>
+        internal static bool HasClaims => !s_claims.IsEmpty;
 
         public static bool IsLit(Guid device)
         {

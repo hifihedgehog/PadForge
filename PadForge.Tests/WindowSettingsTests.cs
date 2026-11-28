@@ -93,8 +93,9 @@ public class WindowSettingsTests
         Assert.Contains("vm.CloseToTray = appSettings.CloseToTray;", Between(settings,
             "internal void LoadAppSettings(", "internal AppSettingsData BuildAppSettings("));
         Assert.Contains("CloseToTray = vm.CloseToTray,", settings[(settings.IndexOf("internal AppSettingsData BuildAppSettings(", StringComparison.Ordinal))..]);
-        Assert.Contains("LoadAppSettings(new AppSettingsData", Between(settings,
-            "public void ResetToDefaults()", "public void Reload()"));
+        string reset = Between(settings, "public void ResetToDefaults()", "public void Reload()");
+        Assert.Contains("var fresh = new AppSettingsData", reset);
+        Assert.Contains("LoadAppSettings(fresh);", reset);
         Assert.Contains("nameof(SettingsViewModel.CloseToTray)", Between(window,
             "_viewModel.Settings.PropertyChanged +=", "_viewModel.Dashboard.PropertyChanged +="));
         Assert.Contains("IsChecked=\"{Binding CloseToTray}\"", view);

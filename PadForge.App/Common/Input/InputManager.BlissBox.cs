@@ -149,7 +149,7 @@ namespace PadForge.Common.Input
             List<Guid> done = null;
             foreach (var guid in pending)
             {
-                var ud = FindOnlineDeviceByInstanceGuid(guid);
+                var ud = FindFirstDeviceByInstanceGuid(guid);
                 if (ud == null || (handOff ? HandMotorsToBlissBox(ud) : ResetBlissBoxRumbleCache(ud)))
                     (done ??= new List<Guid>()).Add(guid);
             }
@@ -261,7 +261,7 @@ namespace PadForge.Common.Input
             // writes, so none of its pulses lands after the stop. SDL's gate
             // would refuse the train's own stop for it, and SDL would run it
             // until the switch went off, the engine stopped or its 65.5 s
-            // expiration (SDL_joystick.c:3226-3227). A stop SDL refused
+            // expiration (SDL_joystick.c:3213-3214). A stop SDL refused
             // leaves its effect running beside the adapter's commands, so the
             // hand-off waits for a later pass. The port's resend follows it in
             // its first step with report 17 read.
@@ -290,7 +290,7 @@ namespace PadForge.Common.Input
         /// pending, another writer holds the output gate, or SDL refused the
         /// stop or the level, so the row is tried again until SDL takes both.
         /// Nothing short of that shows the motors run the level: SDL skips a
-        /// write that repeats its record (SDL_joystick.c:3204-3207), and a
+        /// write that repeats its record (SDL_joystick.c:3191-3194), and a
         /// refused stop leaves that record at a level the final stop ended, so
         /// a later frame's write of the same level reports success with
         /// nothing sent.</summary>

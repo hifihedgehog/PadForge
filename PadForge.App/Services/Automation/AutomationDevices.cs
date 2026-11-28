@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Tasks;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -294,6 +295,28 @@ namespace PadForge.Services.Automation
             }
             sb.Append(" bat=").Append(s.BatteryPercent).Append(',').Append(s.BatteryCharging ? 1 : 0);
             return sb.ToString();
+        }
+
+        /// <summary>The longest a reader waits for the engine to read a device
+        /// whose read was paused: past the longest rest between two passes
+        /// (the focus suspension's 100 ms) and a pass of its own.</summary>
+        internal const int PausedReadWaitMs = 1000;
+
+        /// <summary>Waits until the engine has read <paramref name="ud"/>
+        /// again where it reads it only then: a device online with no state
+        /// because the read gate paused it (InputManager.ReadGate.cs), since
+        /// a program session reads every device and a read that lands before
+        /// the pass that resumes them has nothing to copy, and every device in
+        /// a focus suspension, which reads the devices on a session's ask.
+        /// Returns at once for every other device. The engine asked is the
+        /// running one unless the caller names its own
+        /// (<paramref name="pausedRead"/>, InputManager.PausedReadDone).</summary>
+        internal static async Task UntilRead(UserDevice ud, Func<UserDevice, Task> pausedRead = null)
+        {
+            if (ud == null || !ud.IsOnline || ud.Device is ProgramDevice) return;
+            var read = pausedRead != null ? pausedRead(ud) : PadForge.Services.RecorderHost.Engine?.PausedReadDone(ud);
+            if (read == null) return;
+            await Task.WhenAny(read, Task.Delay(PausedReadWaitMs)).ConfigureAwait(false);
         }
 
         /// <summary>Copies a device's own state off the poll thread: the

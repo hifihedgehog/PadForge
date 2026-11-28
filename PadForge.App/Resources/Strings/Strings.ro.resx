@@ -7010,8 +7010,8 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Rată de interogare personalizată în herți</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Ales pentru acest PC</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Ales pentru acest PC la prima lansare.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Ales pentru acest PC la prima lansare: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Ales automat pentru acest PC.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Ales automat pentru acest PC: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Ales din nou pentru acest PC.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Ales din nou pentru acest PC: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Pentru acest PC nu a fost ales niciun nivel.</value></data>
@@ -7021,11 +7021,12 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ascundere mod de alegere</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Alege din nou</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Alege pentru acest PC</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge a măsurat {1} dintre propriile cicluri pe acest PC: {2} microsecunde fiecare, trezirea inclusă, pe {0} procesoare logice. Alege cel mai rapid nivel până la nivelul {3} care ține PadForge la cel mult {4} din întregul procesor, valoarea afișată de Managerul de activități.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge a măsurat {1} dintre propriile cicluri pe acest PC: {2} microsecunde fiecare, trezirea inclusă, pe {0} procesor logic. Alege cel mai rapid nivel până la nivelul {3} care ține PadForge la cel mult {4} din întregul procesor, valoarea afișată de Managerul de activități.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge a măsurat {1} dintre propriile cicluri pe acest PC: {2} microsecunde fiecare, trezirea inclusă, pe {0} procesoare logice. Alege cel mai rapid nivel până la nivelul {3} la care aceste cicluri iau cel mult {4} din întregul procesor.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge a măsurat {1} dintre propriile cicluri pe acest PC: {2} microsecunde fiecare, trezirea inclusă, pe {0} procesor logic. Alege cel mai rapid nivel până la nivelul {3} la care aceste cicluri iau cel mult {4} din întregul procesor.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rată</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Acest PC este măsurat când pornește motorul.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Chiar și cel mai lent nivel cere mai mult pe acest PC, așa că se alege cel mai lent nivel.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Culorile ajung direct la {0}. Culorile care se schimbă, cum ar fi un ciclu de culori sau culorile care urmează sunetul, nu ajung la el. O culoare fixă ajunge.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Toate fișierele (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

@@ -118,6 +118,42 @@ namespace PadForge.Tools.OutputFamilyProbe
             Line("playstation:dualshock-3-full the triggers written uninverted", !Expect.SixaxisJoystick(sixaxisUninverted, KnownState.GamepadButtons).Pass,
                 Expect.SixaxisJoystick(sixaxisUninverted, KnownState.GamepadButtons).ToString());
 
+            // The same report at rest, as the profile's inputReports program
+            // builds it from a resting state block (dualshock-3-full.json
+            // "sixaxis": no button, the hat 8, the sticks 0x80, and circle,
+            // cross, L2 and R2 each 0xFF less a pressure of 0), judged the way
+            // the run judges the report the neutral passes send.
+            byte[] sixaxisRest = { 0x00, 0x00, 0x00, 0x00, 0x08, 0x80, 0x80, 0x80, 0x80, 0xFF, 0xFF, 0xFF, 0xFF };
+            var fullFamily = Families.All().FirstOrDefault(f => f.ProfileId == Expect.SixaxisProfileId);
+            if (fullFamily == null) Line("playstation:dualshock-3-full at rest", false, "no such family");
+            else
+            {
+                var rest = DeviceRun.JudgeRest(fullFamily, sixaxisRest);
+                Line("playstation:dualshock-3-full joystick report at rest as DsHidMini lays it out", rest.Pass, $"{rest} | {Expect.Hex(sixaxisRest)}");
+                // The run reads the rest report by the id the wire carries:
+                // Windows' zero id ahead of the id-less joystick report.
+                byte restId = DeviceRun.RestReportId(fullFamily);
+                Line("playstation:dualshock-3-full the rest read waits for the joystick report's id", restId == sixaxisRest[0],
+                    $"report 0x{restId:X2}, the wire's 0x{sixaxisRest[0]:X2}");
+                var pressedAtRest = DeviceRun.JudgeRest(fullFamily, sixaxis);
+                Line("playstation:dualshock-3-full the pressed joystick report judged at rest", !pressedAtRest.Pass, pressedAtRest.ToString());
+            }
+
+            // The HID identity of the wired Xbox One and Series presets, as
+            // their profiles give it at HIDMaestro 2.4.1
+            // (profiles/microsoft/*.json: hidPid 0x02FF, hidVersionNumber 0,
+            // hidProductString "Controller (Xbox One For Windows)"), and the
+            // USB product id in its place.
+            foreach (string id in Families.XboxHidIdentityProfiles)
+            {
+                var p = HMaestroProfileCatalog.GetProfileById(id);
+                if (p == null) { Line($"xbox:{id} HID identity", false, "not in the catalog"); continue; }
+                var own = Expect.HidIdentity(p, p.RequiresUsbipBackend, 0x045E, 0x02FF, 0, "Controller (Xbox One For Windows)");
+                Line($"xbox:{id} HID identity as the profile gives it", own.Pass, own.ToString());
+                var usb = Expect.HidIdentity(p, p.RequiresUsbipBackend, p.VendorId, p.ProductId, 0, "Controller (Xbox One For Windows)");
+                Line($"xbox:{id} HID identity with the USB product id", !usb.Pass, usb.ToString());
+            }
+
             foreach (var f in Families.All())
             {
                 try
@@ -183,6 +219,35 @@ namespace PadForge.Tools.OutputFamilyProbe
             object counters = Activator.CreateInstance(s_encoderState, true);
             s_encode.Invoke(null, new object[] { spec, s, v[0], v[1], v[2], v[3], v[4], v[5], buffer, counters });
             return buffer;
+        }
+
+        /// <summary>The run's judgment of the extended state lane at rest
+        /// (DeviceRun.ReadNeutral): HIDMaestro's encode of the neutral pass
+        /// passes it, and the known state's report fails it.</summary>
+        private static void CheckAtRest(Family f, HMProfile effective, byte[] known, Action<string, bool, string> line)
+        {
+            var rec = new Recorder();
+            var vc = Seamed(f, effective, rec);
+            try
+            {
+                new Submitter(f, vc, new InputManager()).Pass(true, default);
+                HMGamepadState? state = null;
+                for (int i = 0; i < 200 && state == null; i++)
+                {
+                    lock (rec.Lock) state = rec.State;
+                    if (state == null) Thread.Sleep(5);
+                }
+                if (state == null) { line(f.Name + " at rest", false, "no state reached the recorder"); return; }
+                var report = Encode(f.Spec, effective, state.Value);
+                var rest = Expect.BySpec(f.Spec, report, HMButton.None, 0, atRest: true);
+                line(f.Name + $" HIDMaestro's encode of report {f.Spec.ReportId} at rest", rest.Pass, rest + " | " + Expect.Hex(report, 49));
+                var pressed = Expect.BySpec(f.Spec, known, HMButton.None, 0, atRest: true);
+                line(f.Name + " the known state's report judged at rest", !pressed.Pass, pressed.ToString());
+            }
+            finally
+            {
+                try { vc.Dispose(); } catch { }
+            }
         }
 
         private static HMaestroVirtualController Seamed(Family f, HMProfile profile, Recorder rec)
@@ -350,6 +415,11 @@ namespace PadForge.Tools.OutputFamilyProbe
                         line(f.Name + $" HIDMaestro's encode of report {f.Spec.ReportId}", verdict.Pass, verdict + " | " + Expect.Hex(report, 24));
                         var neg = DeviceRun.Evaluate(f, effective, null, Shifted(report), expected);
                         line(f.Name + " the same report one byte late", !neg.Pass, neg.ToString());
+                        // dualshock-3-full's wire is its joystick report, checked
+                        // at rest by hand above, not this encode of its spec.
+                        if (f.Route == Route.PlayStationState && f.Spec.AlwaysArmed
+                            && !string.Equals(f.ProfileId, Expect.SixaxisProfileId, StringComparison.OrdinalIgnoreCase))
+                            CheckAtRest(f, effective, report, line);
                     }
                     else if (f.Type == VirtualControllerType.Extended && f.Customize)
                     {

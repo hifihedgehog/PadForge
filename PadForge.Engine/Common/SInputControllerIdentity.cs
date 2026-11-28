@@ -2,9 +2,9 @@ namespace PadForge.Engine
 {
     /// <summary>
     /// Whether a USB VID and PID belong to an SInput pad (#584): the list
-    /// SDL_IsJoystickSInputController keeps (SDL fork 68f6b71aef,
-    /// src/joystick/SDL_joystick.c:4495-4511, with the IDs at usb_ids.h:30,
-    /// 94 and 313-323). SDL opens these through its HIDAPI SInput driver,
+    /// SDL_IsJoystickSInputController keeps (SDL fork 85535d5409,
+    /// src/joystick/SDL_joystick.c:4483-4499, with the IDs at usb_ids.h:30,
+    /// 95 and 320-330). SDL opens these through its HIDAPI SInput driver,
     /// SDL_hidapi_sinput.c, which lights the pad's player LED from the
     /// joystick's player index (:691-709) and sends rumble as the protocol's
     /// type 2 haptics command (:766-788).
@@ -12,7 +12,7 @@ namespace PadForge.Engine
     public static class SInputControllerIdentity
     {
         /// <summary>Raspberry Pi's VID, under which Hand Held Legend and
-        /// others register their SInput pads (usb_ids.h:94).</summary>
+        /// others register their SInput pads (usb_ids.h:95).</summary>
         public const ushort RaspberryPiVid = 0x2E8A;
 
         /// <summary>The generic SInput PID, the one SINPUT-LIB-HID and

@@ -792,8 +792,8 @@ namespace PadForge.Common.Input
                 KeyboardControlAction.Pointer1Touch, KeyboardControlAction.Pointer1Click);
             var p2 = PointerOf(r, src, KeyboardControlAction.Pointer2X, KeyboardControlAction.Pointer2Y,
                 KeyboardControlAction.Pointer2Touch, KeyboardControlAction.Pointer2Click);
-            // Two arrays kept for the poll, filled in place: the poll runs at
-            // 1000 Hz and a pointer reads every poll while the keyboard is
+            // Two arrays kept for the poll, filled in place: a pointer reads
+            // every poll, up to 10,000 a second, while the keyboard is
             // open. The engine reads them in the same tick, and the state that
             // holds them is rebuilt here before the next.
             if (p1 is { } a && p2 is { } b)

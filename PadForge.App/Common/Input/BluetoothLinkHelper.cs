@@ -636,7 +636,7 @@ namespace PadForge.Common.Input
                 {
                     if (XInputGetCapabilitiesEx(1, slot, 0, out XINPUT_CAPABILITIES_EX caps) != 0)
                         continue;
-                    if (caps.VendorId != vendorId || caps.ProductId != productId)
+                    if (!CapsMatch(caps, vendorId, productId))
                         continue;
                     if (XInputPowerOff(slot) == 0)
                         any = true;
@@ -646,6 +646,28 @@ namespace PadForge.Common.Input
             }
             return any;
         }
+
+        /// <summary>Whether a slot's XInputGetCapabilitiesEx reply names the
+        /// record's VID and PID. An Xbox 360 wireless pad on its receiver
+        /// answers with PID 0 and the wireless flag (OpenXInput's XUSB 1.1
+        /// translate, OpenXinput.cpp:1043-1053, gives VID and PID 0 for the
+        /// receiver 045E:0719), and SDL names that pad 045E:02A1
+        /// (SDL_xinputjoystick.c:116-120), so the slot is read the way SDL
+        /// reads it.</summary>
+        internal static bool CapsMatch(in XINPUT_CAPABILITIES_EX caps, ushort vendorId, ushort productId)
+        {
+            ushort vid = caps.VendorId, pid = caps.ProductId;
+            if (pid == 0 && (caps.Flags & XInputCapsWireless) != 0)
+            {
+                vid = MicrosoftVid;
+                pid = Xbox360XusbPid;
+            }
+            return vid == vendorId && pid == productId;
+        }
+
+        /// <summary>XINPUT_CAPS_WIRELESS, and the PID SDL gives an Xbox 360
+        /// wireless pad (USB_PRODUCT_XBOX360_XUSB_CONTROLLER).</summary>
+        private const ushort XInputCapsWireless = 0x0002, Xbox360XusbPid = 0x02A1;
 
         /// <summary>Parses a HID serial string ("aa:bb:cc:dd:ee:ff",
         /// "aa-bb-cc-dd-ee-ff", or bare "aabbccddeeff") into the 8-byte

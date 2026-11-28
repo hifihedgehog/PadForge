@@ -1086,6 +1086,12 @@ namespace PadForge.Services.Automation
         /// ask for any device's state at any time. Test seam.</summary>
         internal Action<int> ProgramReadersSink { get; set; } = static live => RecorderHost.Engine?.ReportProgramReaders(live);
 
+        /// <summary>Where a read of a device with no state asks whether the
+        /// gate paused it: the running engine's read gate
+        /// (InputManager.PausedReadDone), whose next pass reads it, since a
+        /// session reads every device. Test seam.</summary>
+        internal Func<UserDevice, Task> PausedReadSource { get; set; } = static ud => RecorderHost.Engine?.PausedReadDone(ud);
+
         /// <summary>The count the sink heard last, -1 before the first and
         /// after an engine attached. Under _sync.</summary>
         private int _readersReported = -1;
@@ -1122,8 +1128,8 @@ namespace PadForge.Services.Automation
                     return;
 
                 case "devices": ListDevices(session, r); return;
-                case "caps": Caps(session, r); return;
-                case "read": Read(session, r); return;
+                case "caps": await Caps(session, r).ConfigureAwait(false); return;
+                case "read": await Read(session, r).ConfigureAwait(false); return;
                 case "outputs": Outputs(session, r); return;
                 case "sub": Subscribe(session, r); return;
                 case "unsub": Unsubscribe(session, r); return;
@@ -1323,7 +1329,7 @@ namespace PadForge.Services.Automation
             return ud;
         }
 
-        private void Caps(AutomationSession session, AutomationRequest r)
+        private async Task Caps(AutomationSession session, AutomationRequest r)
         {
             string id = FirstBare(r);
             if (!Allows(session, AutomationLevel.Read)) { Refuse(session, r, AutomationAskKind.Caps, id); return; }
@@ -1333,7 +1339,18 @@ namespace PadForge.Services.Automation
             List<string> rows;
             if (ud != null)
             {
+                // In a focus suspension the battery is read on this ask.
+                await AutomationDevices.UntilRead(ud, PausedReadSource).ConfigureAwait(false);
+                bool none = ud.InputState == null;
                 lock (SettingsManager.UserDevices.SyncRoot) rows = AutomationDevices.Caps(ud, ScriptNames.Of(ud));
+                // A device whose read the gate paused has its battery read
+                // on the next pass, since this session reads every device,
+                // and the rows are taken again then.
+                if (ud.IsOnline && (none || ud.InputState == null))
+                {
+                    await AutomationDevices.UntilRead(ud, PausedReadSource).ConfigureAwait(false);
+                    lock (SettingsManager.UserDevices.SyncRoot) rows = AutomationDevices.Caps(ud, ScriptNames.Of(ud));
+                }
             }
             else
             {
@@ -1344,7 +1361,7 @@ namespace PadForge.Services.Automation
             Done(session, r, AutomationAskKind.Caps, id);
         }
 
-        private void Read(AutomationSession session, AutomationRequest r)
+        private async Task Read(AutomationSession session, AutomationRequest r)
         {
             string id = FirstBare(r);
             if (!Allows(session, AutomationLevel.Read)) { Refuse(session, r, AutomationAskKind.Read, id); return; }
@@ -1359,7 +1376,17 @@ namespace PadForge.Services.Automation
             else if (ud != null)
             {
                 if (!ud.IsOnline) { Fail(session, r, AutomationAskKind.Read, id, "offline"); return; }
+                // In a focus suspension the device is read on this ask.
+                await AutomationDevices.UntilRead(ud, PausedReadSource).ConfigureAwait(false);
                 state = AutomationDevices.CopyState(ud);
+                // A device whose read the gate paused is read on the next
+                // pass, since this session reads every device, and copied
+                // then.
+                if (state == null)
+                {
+                    await AutomationDevices.UntilRead(ud, PausedReadSource).ConfigureAwait(false);
+                    state = AutomationDevices.CopyState(ud);
+                }
                 buttons = Math.Max(ud.CapButtonCount, ud.CapButtonIndices is { Length: > 0 } b ? b[^1] + 1 : 0);
             }
             if (ud == null && entry == null) { Fail(session, r, AutomationAskKind.Read, id, "unknown-device"); return; }

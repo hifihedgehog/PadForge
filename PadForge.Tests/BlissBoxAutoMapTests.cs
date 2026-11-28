@@ -1052,9 +1052,12 @@ namespace PadForge.Tests
             {
                 Assert.Contains("BlissBoxOwed = us.BlissBoxOwed,", builder);
                 Assert.Contains("BlissBoxKeptTargets = us.BlissBoxKeptTargets,", builder);
+                Assert.Contains("DualShock3PressureOwed = us.DualShock3PressureOwed,", builder);
             }
             string apply = Body(input, "public void ApplyProfile(ProfileData profile)");
-            Assert.Contains("assignments[us] = (entry.MapTo, template.CloneDeep(), entry.BlissBoxOwed, entry.BlissBoxKeptTargets);", apply);
+            Assert.Contains("assignments[us] = (entry.MapTo, template.CloneDeep(), entry.BlissBoxOwed, entry.BlissBoxKeptTargets,", apply);
+            Assert.Contains("entry.DualShock3PressureOwed);", apply);
+            Assert.Contains("us.DualShock3PressureOwed = assign.Ds3PressureOwed;", apply);
             Assert.Contains("us.BlissBoxOwed = assign.Owed;", apply);
             Assert.Contains("us.BlissBoxKeptTargets = assign.Kept;", apply);
         }

@@ -6238,8 +6238,8 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>អត្រាអានទិន្នន័យផ្ទាល់ខ្លួន គិតជាហឺត</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះ</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះ នៅពេលបើកដំណើរការលើកដំបូង។</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះ នៅពេលបើកដំណើរការលើកដំបូង៖ {0}។</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះដោយស្វ័យប្រវត្តិ។</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>បានជ្រើសសម្រាប់កុំព្យូទ័រនេះដោយស្វ័យប្រវត្តិ៖ {0}។</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>បានជ្រើសម្ដងទៀតសម្រាប់កុំព្យូទ័រនេះ។</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>បានជ្រើសម្ដងទៀតសម្រាប់កុំព្យូទ័រនេះ៖ {0}។</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>មិនទាន់មានកម្រិតណាមួយត្រូវបានជ្រើសសម្រាប់កុំព្យូទ័រនេះទេ។</value></data>
@@ -6249,9 +6249,10 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>លាក់របៀបដែលវាត្រូវបានជ្រើស</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>ជ្រើសម្ដងទៀត</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ជ្រើសសម្រាប់កុំព្យូទ័រនេះ</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge បានវាស់ពេល {1} ជុំនៃដំណើរការផ្ទាល់ខ្លួនរបស់វា នៅលើកុំព្យូទ័រនេះ៖ {2} មីក្រូវិនាទីក្នុងមួយជុំ រួមទាំងការដាស់ផង នៅលើប្រូសេស្ស័រឡូជីខល {0}។ វាជ្រើសកម្រិតលឿនបំផុតរហូតដល់កម្រិត {3} ដែលរក្សា PadForge ឲ្យនៅត្រឹម ឬក្រោម {4} នៃប្រូសេស្ស័រទាំងមូល ដែលជាតួលេខដែល Task Manager បង្ហាញ។</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge បានវាស់ពេល {1} ជុំនៃដំណើរការផ្ទាល់ខ្លួនរបស់វា នៅលើកុំព្យូទ័រនេះ៖ {2} មីក្រូវិនាទីក្នុងមួយជុំ រួមទាំងការដាស់ផង នៅលើប្រូសេស្ស័រឡូជីខល {0}។ វាជ្រើសកម្រិតលឿនបំផុតរហូតដល់កម្រិត {3} ដែលរក្សា PadForge ឲ្យនៅត្រឹម ឬក្រោម {4} នៃប្រូសេស្ស័រទាំងមូល ដែលជាតួលេខដែល Task Manager បង្ហាញ។</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge បានវាស់ពេល {1} ជុំនៃដំណើរការផ្ទាល់ខ្លួនរបស់វា នៅលើកុំព្យូទ័រនេះ៖ {2} មីក្រូវិនាទីក្នុងមួយជុំ រួមទាំងការដាស់ផង នៅលើប្រូសេស្ស័រឡូជីខល {0}។ វាជ្រើសកម្រិតលឿនបំផុតរហូតដល់កម្រិត {3} ដែលនៅកម្រិតនោះ ជុំទាំងនេះប្រើមិនលើសពី {4} នៃប្រូសេស្ស័រទាំងមូល។</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge បានវាស់ពេល {1} ជុំនៃដំណើរការផ្ទាល់ខ្លួនរបស់វា នៅលើកុំព្យូទ័រនេះ៖ {2} មីក្រូវិនាទីក្នុងមួយជុំ រួមទាំងការដាស់ផង នៅលើប្រូសេស្ស័រឡូជីខល {0}។ វាជ្រើសកម្រិតលឿនបំផុតរហូតដល់កម្រិត {3} ដែលនៅកម្រិតនោះ ជុំទាំងនេះប្រើមិនលើសពី {4} នៃប្រូសេស្ស័រទាំងមូល។</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>អត្រា</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ប្រូសេស្ស័រ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>កុំព្យូទ័រនេះត្រូវបានវាស់ពេល នៅពេលម៉ាស៊ីនចាប់ផ្ដើម។</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>សូម្បីតែកម្រិតយឺតបំផុត ក៏ប្រើច្រើនជាងនេះនៅលើកុំព្យូទ័រនេះដែរ ដូច្នេះវាជ្រើសកម្រិតយឺតបំផុត។</value></data>
 </root>

@@ -81,6 +81,9 @@ namespace PadForge.Tests
 
             public void Dispose()
             {
+                // The plan the writers are held against is static: no other
+                // test inherits it.
+                InputManager.ForgetPlanNames();
                 SettingsManager.UserDevices = _devices;
                 SettingsManager.UserSettings = _settings;
                 SettingsManager.SlotCreated = _created;

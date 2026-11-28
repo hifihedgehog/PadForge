@@ -3419,6 +3419,104 @@ namespace PadForge.Tests
             bench.Verify();
         }
 
+        /// <summary>With a Razer device listed and nothing claimed the worker
+        /// sleeps, where it woke every tick, and Razer Synapse starting or
+        /// stopping, names learned with Map Key Lights and a claim each wake
+        /// it.</summary>
+        [Fact]
+        public void AUnitNothingClaims_LetsTheWorkerSleep_UntilSomethingWakesIt()
+        {
+            using var bench = new Bench();
+            var mouse = bench.Add(DeathAdderV2);
+            bench.StartAndWalk();
+            Assert.True(SpinWait.SpinUntil(() => bench.Unit(mouse) != null, 30000), "the walk listed the mouse");
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs == Timeout.Infinite, 30000), "the worker slept");
+            int passes = bench.Backend.PassCount;
+            Thread.Sleep(50);
+            Assert.Equal(passes, bench.Backend.PassCount);
+
+            PeripheralOutputs.Presence = SynapseRuns();
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.PassCount > passes, 30000), "Synapse starting woke the worker");
+            PeripheralOutputs.Presence = PeripheralPresence.None;
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs == Timeout.Infinite, 30000), "the worker slept again");
+
+            passes = bench.Backend.PassCount;
+            try
+            {
+                LearnedKeyMaps.Set("bench-razer-" + Guid.NewGuid().ToString("N"), 1, 0x04);
+                Assert.True(SpinWait.SpinUntil(() => bench.Backend.PassCount > passes, 30000), "learned names woke the worker");
+            }
+            finally
+            {
+                LearnedKeyMaps.ResetForTest();
+            }
+
+            bench.Link(mouse);
+            bench.Light(mouse, 0x112233);
+            Assert.True(SpinWait.SpinUntil(() => mouse.Open, 30000), "the claim opened the mouse");
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs != Timeout.Infinite, 30000), "the worker ticks while it holds the mouse");
+            bench.Verify();
+        }
+
+        /// <summary>A mouse a dock lists while the dock holds nothing, the
+        /// dock asleep and asked again after a walk, is claimed on the next
+        /// pass, at the worker's tick: the row already lights the mouse, and
+        /// no event wakes the worker for a unit the pass itself found.</summary>
+        [Fact]
+        public void AMouseADockListsWhileTheDockHoldsNothing_IsClaimedAtTheTick()
+        {
+            using var bench = new Bench();
+            var dock = bench.Add(MouseDockPro);
+            dock.Answer = request => Is(request, 0x00, 0xBF)
+                ? Reply(request, P.StatusSuccess, 2, 0x01, 0x00, 0xAB, 0x01, 0x00, 0xA4)
+                : Answers(request);
+            // The dock's handle fails at its first claim, so it is listed asleep.
+            dock.OpenFails = true;
+            bench.StartAndWalk();
+            bench.Link(dock);
+            bench.Light(dock, Red);
+            bench.Passes();
+            Assert.Equal(0, dock.Opens);
+
+            // The row now lights the mouse behind the dock and not the dock.
+            string pairedKey = RazerDirectBackend.PairedKey(dock.Key, BasiliskV3ProWireless);
+            var pairedPath = new OutputPath(OutputFamily.RazerUnit, pairedKey);
+            PeripheralOutputs.PublishLinks(new LinkTable(new[]
+            {
+                new DeviceLinks { Device = dock.Row, Lighting = new[] { pairedPath }, HasVendorProgram = true },
+            }));
+            bench.Passes();
+            dock.OpenFails = false;
+            long mark = bench.Mark;
+            bench.Advance(RazerDirectBackend.RetryMs);
+            // The walk is the last wake: the dock answers it with its list,
+            // and nothing after it wakes the worker.
+            bench.Walk();
+            Assert.True(SpinWait.SpinUntil(() => dock.Sent(mark, r => r[P.TransactionAt] == 0x1F).Length > 0, 30000),
+                "the mouse's claim started at the tick after the pass that found it");
+            Assert.Contains(bench.Backend.Snapshot.Units, u => u.Key == pairedKey);
+        }
+
+        /// <summary>A claim the lock keeps out is tried again after
+        /// <see cref="RazerDirectBackend.RetryMs"/>, and the worker, which
+        /// holds nothing then, sleeps to that try and no longer. The
+        /// worker's own tick here is ten minutes, and nothing wakes it
+        /// while the test reads its wait.</summary>
+        [Fact]
+        public void AClaimTheLockKeptOut_SleepsTheWorkerToItsRetry()
+        {
+            using var bench = new Bench(idleTickMs: 600_000, reassertMs: int.MaxValue);
+            var mouse = bench.Add(DeathAdderV2);
+            bench.Guard.Busy = true;
+            bench.Backend.Start();
+            bench.Walk();
+            bench.Link(mouse);
+            bench.Light(mouse, Red);
+            Assert.True(SpinWait.SpinUntil(() => bench.Guard.Journal.Any(e => e.What == "busy"), 30000), "the claim asked for the lock");
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs is > 0 and <= RazerDirectBackend.RetryMs, 30000),
+                $"the worker sleeps to the retry, its wait {bench.Backend.WaitMs} ms");
+        }
+
         /// <summary>With no Razer device listed and nothing due the worker
         /// sleeps until a walk lists one, where it woke every tick, and the
         /// walk that lists a device wakes it.</summary>
@@ -3435,7 +3533,6 @@ namespace PadForge.Tests
             var mouse = bench.Add(DeathAdderV2);
             bench.Walk();
             Assert.True(SpinWait.SpinUntil(() => bench.Unit(mouse) != null, 30000), "the walk listed the mouse");
-            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs != Timeout.Infinite, 30000), "the worker ticks while a unit is listed");
             bench.Verify();
         }
 
@@ -3452,7 +3549,7 @@ namespace PadForge.Tests
             bench.Backend.Start();
             bench.Walk();
             bench.Link(mouse);
-            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs == 600_000, 30000), "the worker went idle");
+            Assert.True(SpinWait.SpinUntil(() => bench.Backend.WaitMs == Timeout.Infinite, 30000), "the worker went idle");
 
             PeripheralOutputs.AssertChromaMacro(0, 1, 2, 3, bench.Now);
             Assert.True(SpinWait.SpinUntil(() => mouse.Sent(0, r => Is(r, 0x0F, 0x02)).Length == 2, 30000), "the macro color was painted");

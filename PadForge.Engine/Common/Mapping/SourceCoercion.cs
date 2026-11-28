@@ -847,7 +847,7 @@ namespace PadForge.Engine.Common.Mapping
         // aim, 2 = passthrough roll. It exists so callers stop composing a
         // string key to separate those lanes. The passthrough caller used to
         // build (deviceGuid + "pt") and then (that + "roll") on every call,
-        // which is two string allocations per tick per device on the 1 kHz
+        // which is two string allocations per tick per device on the poll
         // path: exactly the shape the comment on _gyroSmoothingState says
         // earlier rounds banned, in the same file.
         private static readonly Dictionary<(string, int, bool, int), GyroRing> _gyroRings = new();
@@ -1039,7 +1039,7 @@ namespace PadForge.Engine.Common.Mapping
             public readonly ulong[] Seq = new ulong[9];
         }
         // Tuple key, NOT a composed string: the lookup below runs per axis
-        // per gyro row per poll (up to 1 kHz), and building
+        // per gyro row per poll (up to 10,000 a second), and building
         // "guid|slot" there allocated a string every single call. Same
         // per-tick-allocation pattern earlier rounds banned elsewhere
         // (round 34). The tuple also makes the slot prune below an equality
@@ -5528,7 +5528,7 @@ namespace PadForge.Engine.Common.Mapping
         /// bridged across the gap between device reports.</para>
         /// <para>The deflection lane recomputed its delta ONCE PER POLL from
         /// a position that only changes when a report arrives. A DualSense
-        /// pad reports near 250 Hz against a 1 kHz poll, so three polls in
+        /// pad reports near 250 Hz against the default 1000 Hz poll, so three polls in
         /// four saw no change and produced zero while the fourth carried the
         /// whole movement. That burst was then clamped to +/-1 (any delta
         /// past 1/128 of the pad saturated) and spent at the KBM
@@ -7201,7 +7201,7 @@ namespace PadForge.Engine.Common.Mapping
         // ─── Descriptor helpers ────────────────────────────────────────
 
         // Parse results memoized by the descriptor STRING. Descriptors are
-        // parsed on every source evaluation, and at the ~1 kHz poll rate the
+        // parsed on every source evaluation, and at the default 1000 Hz poll rate the
         // Split + ToLowerInvariant + token strings amounted to well over a
         // hundred thousand allocations per second sustained (profiled cost
         // model, 2026-07-16). Keys are immutable strings, so no invalidation
@@ -7379,7 +7379,7 @@ namespace PadForge.Engine.Common.Mapping
                 return true;
             // Case-insensitive compares instead of ToLowerInvariant: this runs
             // per POV source per tick and the lowercase copy was a per-call
-            // allocation on the 1 kHz path.
+            // allocation on the poll path.
             if (string.Equals(direction, "up", StringComparison.OrdinalIgnoreCase))
                 return v >= 31500 || v <= 4500;        // 315°..360°/0°..45°
             if (string.Equals(direction, "right", StringComparison.OrdinalIgnoreCase))
@@ -8283,7 +8283,7 @@ namespace PadForge.Engine.Common.Mapping
             // source on a KbM mouse row (FindEngagedTouchpadPointerSource), and
             // the common gyro / stick -> mouse sources are not "Touchpad ..."
             // at all. Splitting them just to fail the parts[0] check below
-            // allocated a string[] on the 1 kHz path for every such config.
+            // allocated a string[] on the poll path for every such config.
             if (!descriptor.StartsWith("Touchpad ", StringComparison.Ordinal)) return false;
             string[] parts = SplitTokensCached(descriptor);
             if (parts.Length != 4 && parts.Length != 5) return false;

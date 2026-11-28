@@ -3149,7 +3149,8 @@ namespace PadForge.Tests
             Assert.Contains("nextScan = Math.Min(nextScan, _ticks() + FirstScanMs);", backend);
 
             string host = Text("PadForge.App", "Common", "Input", "Peripherals", "PeripheralOutputHost.cs");
-            Assert.Contains("try { _wake.WaitOne(_linkMs); }", host);
+            Assert.Contains("if (waitOn == null) _wake.WaitOne(wait);", host);
+            Assert.Contains("int woke = WaitHandle.WaitAny(waitOn, wait);", host);
             Assert.Contains("catch (ObjectDisposedException) { return; }", host);
 
             string service = Text("PadForge.App", "Services", "InputService.cs");
@@ -3280,10 +3281,11 @@ namespace PadForge.Tests
             int prune = link.IndexOf("PeripheralOutputs.PruneClaims(assigned, PeripheralOutputs.SlotLive);", StringComparison.Ordinal);
             Assert.True(prune > open && prune < close, $"{open} {prune} {close}");
 
-            // The pass keeps no failed container lookup, and forgets the
-            // paths no row used.
-            Assert.Contains("rows[i] = rows[i] with { Container = ResolveContainer(_containers, path, _containerOf) };", link);
+            // The pass keeps no failed container lookup, asks a failed one
+            // again at its retry time, and forgets the paths no row used.
+            Assert.Contains("rows[i] = rows[i] with { Container = ResolveContainer(_containers, _containerRetry, path, _containerOf, lookedAt) };", link);
             Assert.Contains("ForgetContainers(_containers, used);", link);
+            Assert.Contains("ForgetRetries(_containerRetry, used);", link);
         }
 
         /// <summary>The facade keeps no release no production code makes, and

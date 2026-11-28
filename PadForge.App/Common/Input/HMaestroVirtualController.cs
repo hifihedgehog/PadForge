@@ -109,7 +109,7 @@ namespace PadForge.Common.Input
         public HIDMaestro.HMUsbAudio UsbAudio => _controller?.UsbAudio;
 
         // Cached HMAxis keys for the active profile's first two sticks +
-        // first two triggers, resolved once at construction so the 1 kHz
+        // first two triggers, resolved once at construction so the per-pass
         // SubmitGamepadState hot path doesn't repeatedly walk
         // _profile.Sticks / _profile.Triggers (each property access
         // allocates a fresh List). HMAxis.None means "this slot doesn't
@@ -138,7 +138,7 @@ namespace PadForge.Common.Input
 
         // Per-call axes scratch dict, allocated once and reused across
         // every SubmitGamepadState / SubmitRawHidState frame to
-        // keep the 1 kHz hot path allocation-free. HMGamepadState.Axes
+        // keep the per-pass hot path allocation-free. HMGamepadState.Axes
         // is a Dictionary<HMAxis, float>; the encoder consumes the dict
         // by key lookup and is fine with reused references.
         private readonly Dictionary<HMAxis, float> _axesScratch = new();
@@ -152,9 +152,9 @@ namespace PadForge.Common.Input
         // in July 2026 against HIDMaestro before v1.3.19, whose XUSB
         // companion zeroed the XInput state after 500 reads of an unchanged
         // SeqNo, and whose driver recycled its handles after every 500 ms
-        // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and the
-        // bundled 2.4.0 keeps that: the companion remaps after 500 such
-        // reads and keeps the last frame's state (companion.c
+        // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and
+        // 2.4.0 and the bundled 2.4.1 keep that: the companion remaps after
+        // 500 such reads and keeps the last frame's state (companion.c
         // ReadGipDataLocked), and the driver recycles after 8 idle 500 ms
         // waits and keeps the frame it read last (driver.c
         // SharedInputWorkerProc). What the resend still does: each one
@@ -180,10 +180,14 @@ namespace PadForge.Common.Input
         internal static bool KeepaliveFromEnvironment(string value) => value != "0";
 
         /// <summary>True when the plain path skips this frame: one has gone
-        /// out before, this one is the same, and the resend is off or not due
-        /// (<paramref name="sinceLastMs"/> under the keepalive).</summary>
-        internal static bool SkipsUnchangedFrame(bool hasSubmitted, bool same, long sinceLastMs, bool keepalive)
-            => hasSubmitted && same && (!keepalive || sinceLastMs < SubmitKeepaliveMs);
+        /// out before, the resend is off or not due
+        /// (<paramref name="sinceLastMs"/> under the keepalive), and
+        /// <paramref name="gp"/> says what <paramref name="last"/> said. The
+        /// frame compare runs last, so a first frame and a resend that is due
+        /// skip it.</summary>
+        internal static bool SkipsUnchangedFrame(bool hasSubmitted, long sinceLastMs, bool keepalive,
+            in Gamepad gp, in Gamepad last)
+            => hasSubmitted && (!keepalive || sinceLastMs < SubmitKeepaliveMs) && FrameContent.Same(in gp, in last);
 
         /// <summary>True for a profile whose inbound feedback is decoded here
         /// rather than read off a PID block in its descriptor. A gate that
@@ -379,7 +383,7 @@ namespace PadForge.Common.Input
             // computed properties that allocate a fresh List plus record
             // instances per ACCESS (the SDK caches them internally for the
             // same reason, HMController.cs "audit 1n"), and the raw submit
-            // path read both per 1 kHz tick (~115 KB/s in the allocation
+            // path read both per poll tick (~115 KB/s at 1000 Hz in the allocation
             // trace). Layout is immutable per profile.
             // A Sony packer's frame is the 63 data bytes of report 0x01, the
             // form HIDMaestro's SubmitRawReport documents, so it never
@@ -518,13 +522,15 @@ namespace PadForge.Common.Input
         {
             if (IsConnected) return;
             // A composite persona rides the real USB stack under its model's
-            // own ids. Step 1 knows one by HIDMaestro's serial on its USB
-            // device, and one with a captured serial from its ids alone,
-            // only while this process makes one
+            // own ids: its USB device's, and the product id its HID device
+            // reports where Windows' own driver makes that device under
+            // another (HidProductId). Step 1 knows one by HIDMaestro's serial
+            // on its USB device, and one with a captured serial from its ids
+            // alone, only while this process makes one
             // (InputManager.ChecksUsbipAncestry). Recorded before the device
             // exists, and retired if it never does.
             bool persona = _profile.RequiresUsbipBackend;
-            if (persona) InputManager.NotePersonaLive(this, _profile.VendorId, _profile.ProductId);
+            if (persona) InputManager.NotePersonaLive(this, _profile.VendorId, _profile.ProductId, _profile.HidProductId);
             // The key makes the pad's paths durable across lives (HM#60);
             // a null key falls back to HIDMaestro's controller index.
             try
@@ -1003,8 +1009,8 @@ namespace PadForge.Common.Input
             // what that resend does at HIDMaestro 2.4.0), so Raw Input
             // readers see idle reports at about 62 Hz.
             long nowTick = Environment.TickCount64;
-            if (SkipsUnchangedFrame(_hasSubmitted, FrameContent.Same(in gp, in _lastSubmittedGp),
-                    nowTick - _lastSubmitTick, s_xboxKeepalive))
+            if (SkipsUnchangedFrame(_hasSubmitted, nowTick - _lastSubmitTick, s_xboxKeepalive,
+                    in gp, in _lastSubmittedGp))
             {
                 return;
             }

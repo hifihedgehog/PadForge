@@ -6243,8 +6243,8 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Taxa de sondagem personalizada em hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Escolhido para este PC</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Escolhido para este PC no primeiro arranque.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Escolhido para este PC no primeiro arranque: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Escolhido para este PC automaticamente.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Escolhido para este PC automaticamente: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Escolhido novamente para este PC.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Escolhido novamente para este PC: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Nenhum nível foi escolhido para este PC.</value></data>
@@ -6254,9 +6254,10 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ocultar como foi escolhido</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Escolher novamente</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Escolher para este PC</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>O PadForge mediu {1} passagens próprias neste PC: {2} microssegundos cada, incluindo a ativação, com {0} processadores lógicos. Escolhe o nível mais rápido até ao nível {3} que mantém o PadForge a {4} ou menos do processador total, o valor que o Gestor de Tarefas mostra.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>O PadForge mediu {1} passagens próprias neste PC: {2} microssegundos cada, incluindo a ativação, com {0} processador lógico. Escolhe o nível mais rápido até ao nível {3} que mantém o PadForge a {4} ou menos do processador total, o valor que o Gestor de Tarefas mostra.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>O PadForge mediu {1} passagens próprias neste PC: {2} microssegundos cada, incluindo a ativação, com {0} processadores lógicos. Escolhe o nível mais rápido até ao nível {3} em que estas passagens ocupam no máximo {4} do processador total.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>O PadForge mediu {1} passagens próprias neste PC: {2} microssegundos cada, incluindo a ativação, com {0} processador lógico. Escolhe o nível mais rápido até ao nível {3} em que estas passagens ocupam no máximo {4} do processador total.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Taxa</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Este PC é medido quando o motor arranca.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Até o nível mais lento exige mais neste PC, por isso o PadForge escolhe o mais lento.</value></data>
 </root>

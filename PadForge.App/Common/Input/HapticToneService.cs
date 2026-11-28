@@ -34,7 +34,7 @@ namespace PadForge.Common.Input
     /// Why raw HID (SDL is amplitude-only): the bundled SDL fork's Switch and
     /// Steam drivers hard-code the rumble carrier and vary only amplitude
     /// (SDL_hidapi_switch.c ActuallyRumble; SDL_hidapi_steam.c RumbleJoystick
-    /// since fork 1e4312eb35 synthesizes fixed-carrier 0x8F pulse trains for
+    /// since fork dd5b61525a synthesizes fixed-carrier 0x8F pulse trains for
     /// #267 rumble emulation, intensity as duty cycle, still not tone
     /// playback). Tone playback needs the raw-HID writer pattern
     /// PadForge already built for the Wii speaker and the Sony speaker.

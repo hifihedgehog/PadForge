@@ -97,6 +97,9 @@ namespace PadForge.Tests
 
             public void Dispose()
             {
+                // The plan the writers are held against is static: no other
+                // test inherits it.
+                InputManager.ForgetPlanNames();
                 SettingsManager.UserDevices = _devices;
                 SettingsManager.UserSettings = _settings;
                 SettingsManager.SlotCreated = _created;
@@ -284,6 +287,446 @@ namespace PadForge.Tests
             ReadAsBefore(before[B], now[B], why);
         }
 
+        /// <summary>A plugin's input pick listens to every device, and goes
+        /// on with the window in the tray: while it listens every device is
+        /// read, and its end lets the gate pause again.</summary>
+        [Fact]
+        public void WhileAPluginsInputPickListens_EveryDeviceIsRead()
+        {
+            var source = PadForge.Services.Plugins.PluginInputPick.Source;
+            try
+            {
+                using var rig = new Rig(reported: true, A);
+                var row = rig.Pads[A].Row;
+                for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+                Assert.Null(row.InputState);
+                PadForge.Services.Plugins.PluginInputPick.Source = () => new List<(Guid, CustomInputState)> { (A, new CustomInputState()) };
+                PadForge.Services.Plugins.PluginInputPick.Start(null, (_, _) => { });
+                Assert.True(PadForge.Services.Plugins.PluginInputPick.Listening);
+                long seq = row.InputStateSeq;
+                rig.Pass(3);
+                Assert.NotEqual(seq, row.InputStateSeq);
+                Assert.NotNull(row.InputState);
+                // A new pick with nothing to listen to ends the one before.
+                PadForge.Services.Plugins.PluginInputPick.Source = () => new List<(Guid, CustomInputState)>();
+                PadForge.Services.Plugins.PluginInputPick.Start(null, (_, _) => { });
+                Assert.False(PadForge.Services.Plugins.PluginInputPick.Listening);
+                rig.Pass(4);
+                rig.Pass(5);
+                Assert.Null(row.InputState);
+            }
+            finally { PadForge.Services.Plugins.PluginInputPick.Source = source; }
+        }
+
+        /// <summary>With the window hidden, a writer that rewrites a row's
+        /// sources in place (the push of the window's last edits, which lands
+        /// after the hide) and names a paused device has it read: from the
+        /// next pass when it lands between two, and in that pass at the late
+        /// check when it lands after Step 2. A write that names only devices
+        /// the plan was decided from moves nothing, and while every device is
+        /// read the writers cost nothing.</summary>
+        [Fact]
+        public void AnInPlaceWriteWithTheWindowHidden_ThatNamesAPausedDevice_HasItRead()
+        {
+            using var rig = new Rig(reported: true, A, B);
+            var row = new MappingRow { Target = "ButtonA", Sources = { new MappingSource { DeviceGuid = B.ToString() } } };
+            rig.Set(1).Rows.Add(row);
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            var a = rig.Pads[A].Row;
+            Assert.Null(a.InputState);
+            Assert.Equal(1, rig.Im.ReadsPausedCount);
+
+            int moved = InputManager.NamesWrittenForTest;
+            row.Sources = new List<MappingSource> { new() { DeviceGuid = B.ToString() } };
+            InputManager.NamesWritten();
+            Assert.Equal(moved, InputManager.NamesWrittenForTest);
+            rig.Pass(3);
+            Assert.Null(a.InputState);
+
+            // Between two passes: the next pass's key reads A.
+            row.Sources = new List<MappingSource> { new() { DeviceGuid = A.ToString() } };
+            InputManager.NamesWritten();
+            for (int pass = 4; pass < 7; pass++)
+            {
+                long seq = a.InputStateSeq;
+                rig.Pass(pass);
+                Assert.NotEqual(seq, a.InputStateSeq);
+            }
+            var b = rig.Pads[B].Row;
+            Assert.Null(b.InputState);
+
+            // After Step 2: the late check reads B in that pass.
+            rig.ReadOnly();
+            row.Sources = new List<MappingSource> { new() { DeviceGuid = A.ToString() }, new() { DeviceGuid = B.ToString() } };
+            InputManager.NamesWritten();
+            Call(rig.Im, "CheckReadGateLate");
+            Assert.NotNull(b.InputState);
+
+            // The window shown: no walk, no move.
+            rig.Im.ReportWindowShown(true);
+            rig.Pass(7);
+            int walks = InputManager.NamesWalksForTest;
+            moved = InputManager.NamesWrittenForTest;
+            row.Sources = new List<MappingSource>();
+            InputManager.NamesWritten();
+            Assert.Equal(walks, InputManager.NamesWalksForTest);
+            Assert.Equal(moved, InputManager.NamesWrittenForTest);
+        }
+
+        /// <summary>A write that lands while a scan is owed, before its plan
+        /// is taken, keeps that plan from being taken: the scan may have read
+        /// the configuration before the write.</summary>
+        [Fact]
+        public async System.Threading.Tasks.Task AWriteWhileAScanIsOwed_KeepsItsPlanFromBeingTaken()
+        {
+            using var rig = new Rig(reported: true, A, B);
+            rig.Im.ReadGateScanInline = false;
+            var scanField = typeof(InputManager).GetField("_gateScan", BindingFlags.NonPublic | BindingFlags.Instance);
+            async System.Threading.Tasks.Task Pass(int pass)
+            {
+                rig.Pass(pass);
+                if (scanField.GetValue(rig.Im) is System.Threading.Tasks.Task scan) await scan;
+            }
+            var row = new MappingRow { Target = "ButtonA", Sources = { new MappingSource { DeviceGuid = B.ToString() } } };
+            rig.Set(1).Rows.Add(row);
+            // The window shown: every device is read, and no plan holds the
+            // writers.
+            rig.Im.ReportWindowShown(true);
+            for (int pass = 0; pass < 3; pass++) await Pass(pass);
+            var a = rig.Pads[A].Row;
+            Assert.NotNull(a.InputState);
+
+            // The hide owes a scan, which reads the row naming B.
+            rig.Im.ReportWindowShown(false);
+            await Pass(3);
+            // The write names A before the scan's plan is taken.
+            row.Sources = new List<MappingSource> { new() { DeviceGuid = A.ToString() } };
+            InputManager.NamesWritten();
+            for (int pass = 4; pass < 8; pass++)
+            {
+                long seq = a.InputStateSeq;
+                await Pass(pass);
+                Assert.NotEqual(seq, a.InputStateSeq);
+            }
+        }
+
+        /// <summary>The window's in-place writers ask the gate after they
+        /// write: the grid push, the pad settings push, a device's settings
+        /// save, and the merge of the pad settings' legacy fields into the
+        /// rows.</summary>
+        [Fact]
+        public void TheInPlaceWriters_AskTheGateAfterTheyWrite()
+        {
+            using var rig = new Rig(reported: true, A);
+            SettingsManager.SlotCreated[0] = true;
+            var vm = new MainViewModel();
+            var ss = new PadForge.Services.SettingsService(vm);
+
+            int asked = InputManager.NamesChecksForTest;
+            ss.PushUiExtraSourcesIntoSlotMappingSets();
+            Assert.Equal(asked + 1, InputManager.NamesChecksForTest);
+
+            // The pad settings push runs the grid push inside it too.
+            asked = InputManager.NamesChecksForTest;
+            ss.UpdatePadSettingsFromViewModels();
+            Assert.Equal(asked + 2, InputManager.NamesChecksForTest);
+
+            var us = new UserSetting { InstanceGuid = A, MapTo = 0 };
+            us.SetPadSetting(new PadSetting());
+            SettingsManager.UserSettings.Items.Add(us);
+            var input = new PadForge.Services.InputService(vm);
+            asked = InputManager.NamesChecksForTest;
+            typeof(PadForge.Services.InputService).GetMethod("SaveViewModelToPadSetting", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(input, new object[] { vm.Pads[0], A, false });
+            Assert.Equal(asked + 1, InputManager.NamesChecksForTest);
+
+            asked = InputManager.NamesChecksForTest;
+            PadForge.Services.SettingsService.RefreshMappingSetsFromLegacy();
+            Assert.Equal(asked + 1, InputManager.NamesChecksForTest);
+        }
+
+        /// <summary>With the window hidden, an autosave tick (the pad settings
+        /// push and the grid push, which move the configuration generation on
+        /// every call) that names no device the plan pauses leaves the pause
+        /// in place: the next pass does not read the paused device and keeps
+        /// the plan, and the late check after Step 2 does not read it
+        /// either.</summary>
+        [Fact]
+        public async System.Threading.Tasks.Task AHiddenAutosaveTick_ThatNamesNoPausedDevice_LeavesThePause()
+        {
+            using var rig = new Rig(reported: true, A, B);
+            rig.Im.ReadGateScanInline = false;
+            var scanField = typeof(InputManager).GetField("_gateScan", BindingFlags.NonPublic | BindingFlags.Instance);
+            var epochField = typeof(InputManager).GetField("_gateEpoch", BindingFlags.NonPublic | BindingFlags.Instance);
+            async System.Threading.Tasks.Task Pass(int pass)
+            {
+                rig.Pass(pass);
+                if (scanField.GetValue(rig.Im) is System.Threading.Tasks.Task scan) await scan;
+            }
+            rig.Set(1).Rows.Add(new MappingRow { Target = "ButtonA", Sources = { new MappingSource { DeviceGuid = B.ToString() } } });
+            SettingsManager.SlotCreated[0] = true;
+            var ss = new PadForge.Services.SettingsService(new MainViewModel());
+            void Tick()
+            {
+                ss.UpdatePadSettingsFromViewModels();
+                ss.PushUiExtraSourcesIntoSlotMappingSets();
+            }
+            for (int pass = 0; pass < 4; pass++) await Pass(pass);
+            var a = rig.Pads[A].Row;
+            Assert.Equal(1, rig.Im.ReadsPausedCount);
+            Assert.Null(a.InputState);
+            int epoch = (int)epochField.GetValue(rig.Im);
+
+            // Between two passes.
+            Tick();
+            long seq = a.InputStateSeq;
+            await Pass(4);
+            Assert.Equal(seq, a.InputStateSeq);
+            Assert.Equal(epoch, (int)epochField.GetValue(rig.Im));
+            Assert.Equal(1, rig.Im.ReadsPausedCount);
+
+            // After Step 2.
+            rig.ReadOnly();
+            Tick();
+            seq = a.InputStateSeq;
+            Call(rig.Im, "CheckReadGateLate");
+            Assert.Equal(seq, a.InputStateSeq);
+            Assert.Null(a.InputState);
+            Assert.Equal(1, rig.Im.ReadsPausedCount);
+        }
+
+        /// <summary>A recorder the window started, and a touchpad gesture
+        /// recording, listen to every device and go on with the window in the
+        /// tray: while one listens every device is read, and its end lets the
+        /// gate pause again.</summary>
+        [Theory]
+        [InlineData("window recorder")]
+        [InlineData("gesture recorder")]
+        public void WhileARecorderListens_EveryDeviceIsRead(string recorder)
+        {
+            using var rig = new Rig(reported: true, A);
+            var row = rig.Pads[A].Row;
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Null(row.InputState);
+            bool listens = true;
+            if (recorder == "window recorder") rig.Im.WindowRecorderListens = () => listens;
+            else rig.Im.SetRecordingTarget(B, 0, null);
+            long seq = row.InputStateSeq;
+            rig.Pass(3);
+            Assert.NotEqual(seq, row.InputStateSeq);
+            listens = false;
+            if (recorder == "gesture recorder") rig.Im.ClearRecordingTarget();
+            rig.Pass(4);
+            rig.Pass(5);
+            Assert.Null(row.InputState);
+        }
+
+        /// <summary>A pass of the focus suspension with a reader of every
+        /// device come reads the paused devices, which the suspension's
+        /// missing Step 2 would leave with no state.</summary>
+        [Fact]
+        public void ASuspendedPass_ReadsThePausedDevices_ForAReaderOfEveryDevice()
+        {
+            using var rig = new Rig(reported: true, A);
+            var row = rig.Pads[A].Row;
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Null(row.InputState);
+            rig.Im.SuspendWhenBackground = true;
+            rig.Im.HostIsForeground = false;
+            rig.Im.ReportProgramReaders(1);
+            Assert.True(rig.Im.BeginSuspendedPass(() => { }, () => { }));
+            Assert.NotNull(row.InputState);
+            Assert.Equal(0, rig.Im.ReadsPausedCount);
+        }
+
+        /// <summary>The engine's stop lets a reader that waits for a paused
+        /// device's next read go, whether or not the engine ran.</summary>
+        [Fact]
+        public async System.Threading.Tasks.Task TheEnginesStop_LetsAWaitingReaderGo()
+        {
+            using var rig = new Rig(reported: true, A);
+            var row = rig.Pads[A].Row;
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Null(row.InputState);
+            rig.Im.ReportProgramReaders(1);
+            var waiting = PadForge.Services.Automation.AutomationDevices.UntilRead(row, rig.Im.PausedReadDone);
+            Assert.False(waiting.IsCompleted);
+            rig.Im.Stop();
+            await waiting.WaitAsync(TimeSpan.FromMilliseconds(500));
+        }
+
+        /// <summary>In a focus suspension, a connected session that asks for
+        /// nothing leaves the rest asleep, a session's read asks and is read on
+        /// the rest's next turn, and a program that follows the devices has
+        /// them read at the polling rate.</summary>
+        [Fact]
+        public void InAFocusSuspension_ASessionsReadIsReadOnItsAsk()
+        {
+            using var rig = new Rig(reported: true, A);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = A, MapTo = 0 });
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            var (row, pad) = rig.Pads[A];
+            rig.Im.SuspendWhenBackground = true;
+            rig.Im.HostIsForeground = false;
+            Assert.True(rig.Im.BeginSuspendedPass(() => { }, () => { }));
+            pad.UpdateButton(5, true);
+            rig.Im.ReportProgramReaders(1);
+            long seq = row.InputStateSeq;
+            rig.Im.RestSuspended(20, rig.Im.RunGenerationForTest, 0);
+            Assert.Equal(seq, row.InputStateSeq);
+            Assert.False(row.ReadInputState.Buttons[5]);
+
+            var asked = rig.Im.PausedReadDone(row);
+            Assert.NotNull(asked);
+            Assert.False(asked.IsCompleted);
+            rig.Im.RestSuspended(5, rig.Im.RunGenerationForTest, 0);
+            Assert.True(asked.IsCompleted);
+            Assert.True(row.ReadInputState.Buttons[5]);
+
+            int heard = 0;
+            InputManager.AutomationPass = (_, _, _) => heard++;
+            Assert.Null(rig.Im.PausedReadDone(row));
+            pad.UpdateButton(5, false);
+            rig.Im.RestSuspended(5, rig.Im.RunGenerationForTest, 0);
+            Assert.False(row.ReadInputState.Buttons[5]);
+            Assert.True(heard > 0);
+        }
+
+        /// <summary>The focus suspension's read for the programs makes SDL's
+        /// update first, with the USIO reopen's step ahead of it under the
+        /// loop run's token, as the other two branches do before their reads.
+        /// A loop whose run the engine's stop retired takes no step.</summary>
+        [Fact]
+        public void TheSuspensionsReadForPrograms_UpdatesSdlFirst_AfterTheUsioStep()
+        {
+            long saved = InputManager.UsioReopenStateForTest;
+            try
+            {
+                using var rig = new Rig(reported: true, A);
+                var read = typeof(InputManager).GetMethod("ReadForProgramsWhileSuspended", BindingFlags.NonPublic | BindingFlags.Instance);
+                long run = InputManager.NewUsioOwner();
+                long other = InputManager.NewUsioOwner();
+                // Another loop's off: the step takes the cycle over and writes
+                // no hint.
+                InputManager.UsioReopenStateForTest = InputManager.UsioOffBy(other);
+                read.Invoke(rig.Im, new object[] { rig.Im.RunGenerationForTest + 1, run });
+                Assert.Equal(InputManager.UsioOffBy(other), InputManager.UsioReopenStateForTest);
+                read.Invoke(rig.Im, new object[] { rig.Im.RunGenerationForTest, run });
+                Assert.Equal(InputManager.UsioOffBy(run), InputManager.UsioReopenStateForTest);
+
+                string manager = System.IO.File.ReadAllText(System.IO.Path.Combine(RepoRoot(), "PadForge.App", "Common", "Input", "InputManager.cs")).Replace("\r\n", "\n");
+                int head = manager.IndexOf("private void ReadForProgramsWhileSuspended(int generation, long usioOwner)", StringComparison.Ordinal);
+                int step = manager.IndexOf("if (Volatile.Read(ref _runGeneration) == generation) AdvanceUsioReopen(usioOwner);\n            SDL_UpdateJoysticks();\n            ResumeReadsWhileSuspended();", Math.Max(head, 0), StringComparison.Ordinal);
+                int first = manager.IndexOf("ReadLate(ud);", Math.Max(head, 0), StringComparison.Ordinal);
+                Assert.True(head > 0 && step > head && first > step, "the update must come before the reads");
+                Assert.Contains("RestSuspended(100, generation, usioOwner);", manager);
+            }
+            finally
+            {
+                InputManager.UsioReopenStateForTest = saved;
+            }
+        }
+
+        private static string RepoRoot()
+        {
+            var d = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+            while (d != null && !System.IO.File.Exists(System.IO.Path.Combine(d.FullName, "PadForge.sln")))
+                d = d.Parent;
+            Assert.NotNull(d);
+            return d.FullName;
+        }
+
+        /// <summary>A read outside Step 2 publishes a Bliss-Box port's state as
+        /// Step 2 does, merged with its port: a searching 3.0 adapter's latch
+        /// sends all four arrows, which the merge puts at rest.</summary>
+        [Fact]
+        public void AReadOutsideStep2_MergesABlissBoxPortAsStep2Does()
+        {
+            const string path = "hid#vid_16d0&pid_0d04#padforge-test-read-outside-step2";
+            var portsField = typeof(BlissBoxRuntime).GetField("_ports", BindingFlags.NonPublic | BindingFlags.Static);
+            var saved = portsField.GetValue(null);
+            // Never started, so no worker runs. Its report 17 is a searching
+            // 3.0 adapter's.
+            var port = new BlissBoxPort(path, PadForge.Engine.Common.BlissBox.BlissBoxProtocol.PlayerOneProductId, Guid.NewGuid(), 1);
+            try
+            {
+                typeof(PadForge.Engine.Common.BlissBox.BlissBoxSession)
+                    .GetField("_info", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .SetValue(port.Session, new PadForge.Engine.Common.BlissBox.BlissBoxInfo(0,
+                        PadForge.Engine.Common.BlissBox.BlissBoxProtocol.FlagSearching, 3, 0, 1));
+                portsField.SetValue(null, new[] { port });
+                // A copy of the port read raw, which the merge takes as the
+                // port's own row.
+                var peer = new PadForge.Engine.RemoteLink.RemotePeerDevice(new PadForge.Engine.RemoteLink.RemotePeerDeviceInfo
+                {
+                    PeerFingerprintHex = "0123456789abcdef0123456789abcdef", PeerLocalDeviceId = "port", Name = "Port",
+                    NumAxes = 8, NumButtons = 16, InputDeviceType = InputDeviceType.Joystick,
+                    VendorId = PadForge.Engine.Common.BlissBox.BlissBoxProtocol.VendorId,
+                    ProductId = PadForge.Engine.Common.BlissBox.BlissBoxProtocol.PlayerOneProductId,
+                });
+                var sent = new CustomInputState();
+                for (int i = 10; i < 14; i++) sent.Buttons[i] = true;
+                Assert.True(peer.ApplyFramePayload(PadForge.Engine.RemoteLink.CustomInputStateCodec.Encode(sent,
+                    new PadForge.Engine.RemoteLink.CustomInputStateCodec.Caps(false, false))));
+                var row = new UserDevice
+                {
+                    InstanceGuid = Guid.NewGuid(), Device = peer, IsOnline = true, DevicePath = path,
+                    VendorId = PadForge.Engine.Common.BlissBox.BlissBoxProtocol.VendorId,
+                    ProdId = PadForge.Engine.Common.BlissBox.BlissBoxProtocol.PlayerOneProductId,
+                };
+                var im = new InputManager { ReadGateScanInline = true, QuietCountForTest = null };
+                typeof(InputManager).GetMethod("ReadLate", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(im, new object[] { row });
+                Assert.NotNull(row.ReadInputState);
+                for (int i = 10; i < 14; i++) Assert.False(row.ReadInputState.Buttons[i], "arrow button " + i);
+                Assert.Same(row.ReadInputState, row.InputState);
+            }
+            finally
+            {
+                portsField.SetValue(null, saved);
+                port.Dispose();
+            }
+        }
+
+        /// <summary>A poll loop that outlived its engine's stop, finishing a
+        /// pass beside the next engine, takes its plan from the configuration
+        /// it read and leaves what a write in place is held against to the
+        /// running engine: a device the running engine pauses is read once a
+        /// write names it, though the retired loop's plan named it.</summary>
+        [Fact]
+        public void ARetiredLoopsPlan_LeavesTheWritesHeldAgainstTheRunningEngine()
+        {
+            using var rig = new Rig(reported: true, A, B);
+            var source = new MappingSource { DeviceGuid = C.ToString(), Descriptor = "Button 0" };
+            rig.Set(0).Rows.Add(new MappingRow { Target = "ButtonA", Sources = { source } });
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Equal(2, rig.Im.ReadsPausedCount);
+
+            // The configuration comes to name A in place, and the retired
+            // loop's pass takes a plan from it before the writer's call after
+            // its write. Its engine's stop moved the stamp past the loop's own.
+            source.DeviceGuid = A.ToString();
+            var retired = new InputManager { ReadGateScanInline = true, QuietCountForTest = null, RunGenerationForTest = 2 };
+            retired.ReportWindowShown(false);
+            retired.ReportRemoteLinkShared(Array.Empty<Guid>());
+            retired.ReportProgramReaders(0);
+            var step2 = typeof(InputManager).GetMethod("UpdateInputStates", BindingFlags.NonPublic | BindingFlags.Instance);
+            var stamp = typeof(InputManager).GetField("t_runStamp", BindingFlags.NonPublic | BindingFlags.Static);
+            var loop = new System.Threading.Thread(() =>
+            {
+                stamp.SetValue(null, 1);
+                step2.Invoke(retired, null);
+            });
+            loop.Start();
+            Assert.True(loop.Join(5000));
+
+            int moved = InputManager.NamesWrittenForTest;
+            InputManager.NamesWritten();
+            Assert.NotEqual(moved, InputManager.NamesWrittenForTest);
+            long seq = rig.Pads[A].Row.InputStateSeq;
+            rig.Pass(3);
+            Assert.NotEqual(seq, rig.Pads[A].Row.InputStateSeq);
+        }
+
         [Fact]
         public void APausedDevice_PublishesNoState()
         {
@@ -397,6 +840,188 @@ namespace PadForge.Tests
             rig.Pass(0);
             Assert.NotEqual(seqA, a.InputStateSeq);
             Assert.NotEqual(seqB, b.InputStateSeq);
+        }
+
+        private static void Call(InputManager im, string method)
+            => typeof(InputManager).GetMethod(method, BindingFlags.NonPublic | BindingFlags.Instance).Invoke(im, null);
+
+        /// <summary>With every device read by the plan (A, a keyboard, on slot
+        /// 0, and no touchpad), the late checks of a pass take no reading of
+        /// the configuration: there is nothing a change could resume.</summary>
+        [Fact]
+        public void WithNothingPaused_TheLateCheckReadsNothing()
+        {
+            using var rig = new Rig(reported: true, A);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = A, MapTo = 0 });
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Equal(0, rig.Im.ReadsPausedCount);
+            Assert.True(rig.Im.TouchpadsListenForTest);
+            int before = rig.Im.LateReadingsForTest;
+            rig.Pass(3);
+            Call(rig.Im, "CheckReadGateLate");
+            Call(rig.Im, "CheckReadGateLate");
+            Call(rig.Im, "CheckReadGateLate");
+            Assert.Equal(before, rig.Im.LateReadingsForTest);
+        }
+
+        /// <summary>A plan that pauses nothing keeps the touchpad reader
+        /// listening, as with every device read: no touchpad row is online
+        /// then, and one that comes is listed by its first report. A plan
+        /// that pauses a device and reads no touchpad stops it.</summary>
+        [Fact]
+        public void APlanThatPausesNothing_KeepsTheTouchpadReaderListening()
+        {
+            using var rig = new Rig(reported: true, A, B);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = A, MapTo = 0 });
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Equal(1, rig.Im.ReadsPausedCount);
+            Assert.False(rig.Im.TouchpadsListenForTest);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = B, MapTo = 1 });
+            for (int pass = 3; pass < 6; pass++) rig.Pass(pass);
+            Assert.Equal(0, rig.Im.ReadsPausedCount);
+            Assert.True(rig.Im.TouchpadsListenForTest);
+        }
+
+        public static IEnumerable<object[]> LateChanges() => new[]
+        {
+            new object[] { "rows swapped" }, new object[] { "row added" },
+            new object[] { "activators swapped" }, new object[] { "activator added" },
+            new object[] { "menus swapped" }, new object[] { "menu added" },
+            new object[] { "mirror engage device" },
+        };
+
+        /// <summary>Each member of a slot's set the key holds, and a haptic
+        /// mirror's engage device, changed after Step 2 on the same set: the
+        /// late check reads the paused device the change names on that
+        /// pass. A list swapped holds as many entries as the one before, so
+        /// its reference alone tells the change.</summary>
+        [Theory]
+        [MemberData(nameof(LateChanges))]
+        public void AChangeTheKeyHolds_AfterStep2_ReadsThePausedDevice(string change)
+        {
+            using var rig = new Rig(reported: true, A, B);
+            string a = A.ToString(), c = C.ToString();
+            var set = rig.Set(1);
+            set.Rows.Add(new MappingRow { Target = "ButtonB", Sources = { new MappingSource { DeviceGuid = c } } });
+            set.ShiftActivators.Add(new ShiftActivator { DeviceGuid = c });
+            set.Menus.Add(new MenuDefinitionEntry { DeviceGuid = c });
+            SettingsManager.SlotCreated[0] = true;
+            string engage = C.ToString();
+            rig.Im.HapticMirrorEngageConfigProvider = slot => slot == 0
+                ? new List<(Guid, int, string, string, int)> { (C, 1, engage, "Button 0", 0) }
+                : null;
+            Call(rig.Im, "UpdateHapticMirrorEngageStates");
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Equal(2, rig.Im.ReadsPausedCount);
+            rig.ReadOnly();
+            var row = rig.Pads[A].Row;
+            long seq = row.InputStateSeq;
+            var namesA = new MappingRow { Target = "ButtonA", Sources = { new MappingSource { DeviceGuid = a } } };
+            switch (change)
+            {
+                case "rows swapped": set.Rows = new List<MappingRow> { namesA }; break;
+                case "row added": set.Rows.Add(namesA); break;
+                case "activators swapped": set.ShiftActivators = new List<ShiftActivator> { new() { DeviceGuid = a } }; break;
+                case "activator added": set.ShiftActivators.Add(new ShiftActivator { DeviceGuid = a }); break;
+                case "menus swapped": set.Menus = new List<MenuDefinitionEntry> { new() { DeviceGuid = a } }; break;
+                case "menu added": set.Menus.Add(new MenuDefinitionEntry { DeviceGuid = a }); break;
+                case "mirror engage device":
+                    engage = a;
+                    typeof(InputManager).GetField("_mirrorEngageCfgRefreshTick", BindingFlags.NonPublic | BindingFlags.Instance)
+                        .SetValue(rig.Im, 0L);
+                    Call(rig.Im, "UpdateHapticMirrorEngageStates");
+                    break;
+            }
+            Call(rig.Im, "CheckReadGateLate");
+            Assert.NotEqual(seq, row.InputStateSeq);
+            Assert.NotNull(row.InputState);
+        }
+
+        /// <summary>A device Remote Link starts sharing after Step 2 ships its
+        /// state in that pass's tick.</summary>
+        [Fact]
+        public void ADeviceSharedAfterStep2_ShipsInThatPassesTick()
+        {
+            using var rig = new Rig(reported: true, A);
+            for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+            Assert.Equal(1, rig.Im.ReadsPausedCount);
+            rig.ReadOnly();
+            var row = rig.Pads[A].Row;
+            bool shipped = false;
+            rig.Im.RemoteLinkPollTick = () => shipped = row.InputState != null;
+            rig.Im.ReportRemoteLinkShared(new[] { A });
+            rig.Im.TickRemoteLink(timed: false);
+            Assert.True(shipped);
+        }
+
+        private static UserDevice RowOf(ISdlInputDevice device, int type = InputDeviceType.Keyboard, Guid? guid = null)
+            => new() { InstanceGuid = guid ?? Guid.NewGuid(), Device = device, IsOnline = true, CapType = type };
+
+        private static RawInputListener.DeviceInfo Info(IntPtr handle)
+            => new() { Handle = handle, Name = "probe", DevicePath = @"\\?\HID#PROBE" + handle.ToInt64() };
+
+        private static T Opened<T>(T wrapper, IntPtr handle) where T : class
+        {
+            switch (wrapper)
+            {
+                case SdlKeyboardWrapper k: k.Open(Info(handle)); break;
+                case ConsumerControlWrapper c: c.Open(Info(handle)); break;
+                case SdlMouseWrapper m: m.Open(Info(handle)); break;
+            }
+            return wrapper;
+        }
+
+        private static readonly Guid PtpMerged = (Guid)typeof(InputManager)
+            .GetField("PtpMergedGuid", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null);
+
+        /// <summary>The kinds whose reads may pause, read from the real
+        /// rule with no seam: a keyboard, a consumer control, a precision
+        /// touchpad, a microphone, a mouse and a touchpad read as a mouse
+        /// each have their own family, and a controller has none.</summary>
+        [Fact]
+        public void EachPausedKind_HasItsFamily_AndAControllerHasNone()
+        {
+            var one = new IntPtr(0x0A0D3001);
+            Assert.Equal(1, InputManager.ReadPauseFamilyOf(RowOf(Opened(new SdlKeyboardWrapper(), one))));
+            Assert.Equal(2, InputManager.ReadPauseFamilyOf(RowOf(Opened(new ConsumerControlWrapper(), one))));
+            Assert.Equal(3, InputManager.ReadPauseFamilyOf(RowOf(null, InputDeviceType.Touchpad)));
+            Assert.Equal(4, InputManager.ReadPauseFamilyOf(RowOf(new MicrophoneInputDevice("gate-probe", "Gate probe"))));
+            Assert.Equal(5, InputManager.ReadPauseFamilyOf(RowOf(Opened(new SdlMouseWrapper(), one), InputDeviceType.Mouse)));
+            var g = Guid.NewGuid();
+            var touchpadMouse = new PadForge.Common.Input.Touchpads.TouchpadMouseDevice("tp-path", "mouse-path", g, "Touchpad", 0, 0, null,
+                consume: () => (false, 0, 0, 0, 0));
+            Assert.Equal(6, InputManager.ReadPauseFamilyOf(RowOf(touchpadMouse, InputDeviceType.Mouse, g)));
+
+            Assert.Equal(0, InputManager.ReadPauseFamilyOf(RowOf(new SdlDeviceWrapper(), InputDeviceType.Gamepad)));
+            Assert.Equal(0, InputManager.ReadPauseFamilyOf(RowOf(new WebControllerDevice("gate-probe", "Gate probe"), InputDeviceType.Gamepad)));
+            Assert.Equal(0, InputManager.ReadPauseFamilyOf(RowOf(null, InputDeviceType.Gamepad)));
+        }
+
+        /// <summary>The merged rows, read from the real rule with no seam:
+        /// the merged keyboard, consumer control and mouse by their
+        /// aggregate handles, and the merged precision touchpad by its row.
+        /// A device of the same kind on its own handle or row is not
+        /// merged, and neither is a kind with no merged row.</summary>
+        [Fact]
+        public void TheMergedRows_AreTheAggregateHandlesAndTheMergedTouchpad()
+        {
+            var own = new IntPtr(0x0A0D3002);
+            Assert.True(InputManager.IsMergedRowOf(RowOf(Opened(new SdlKeyboardWrapper(), RawInputListener.AggregateKeyboardHandle))));
+            Assert.True(InputManager.IsMergedRowOf(RowOf(Opened(new ConsumerControlWrapper(), RawInputListener.AggregateConsumerHandle))));
+            Assert.True(InputManager.IsMergedRowOf(RowOf(Opened(new SdlMouseWrapper(), RawInputListener.AggregateMouseHandle), InputDeviceType.Mouse)));
+            Assert.True(InputManager.IsMergedRowOf(RowOf(null, InputDeviceType.Touchpad, PtpMerged)));
+
+            Assert.False(InputManager.IsMergedRowOf(RowOf(Opened(new SdlKeyboardWrapper(), own))));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(Opened(new ConsumerControlWrapper(), own))));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(Opened(new SdlMouseWrapper(), own), InputDeviceType.Mouse)));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(null, InputDeviceType.Touchpad)));
+            // Each aggregate handle is its own kind's: another kind on it is
+            // not merged.
+            Assert.False(InputManager.IsMergedRowOf(RowOf(Opened(new SdlKeyboardWrapper(), RawInputListener.AggregateMouseHandle))));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(Opened(new SdlMouseWrapper(), RawInputListener.AggregateKeyboardHandle), InputDeviceType.Mouse)));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(Opened(new ConsumerControlWrapper(), RawInputListener.AggregateKeyboardHandle))));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(new MicrophoneInputDevice("gate-probe", "Gate probe"))));
+            Assert.False(InputManager.IsMergedRowOf(RowOf(new SdlDeviceWrapper(), InputDeviceType.Gamepad, PtpMerged)));
         }
     }
 }

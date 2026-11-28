@@ -197,6 +197,7 @@ namespace PadForge.Services
             if (_profilesCompactedOnLoad) { _profilesCompactedOnLoad = false; MarkDirty(); }
             if (_accessCodeUnsavedOnLoad) { _accessCodeUnsavedOnLoad = false; MarkDirty(); }
             if (_peripheralSwitchesMigratedOnLoad) { _peripheralSwitchesMigratedOnLoad = false; MarkDirty(); }
+            if (_ds3PressureFilledOnLoad) { _ds3PressureFilledOnLoad = false; MarkDirty(); }
             if (_controllerDatabaseChangedOnLoad) { _controllerDatabaseChangedOnLoad = false; MarkDirty(); }
         }
 
@@ -378,8 +379,17 @@ namespace PadForge.Services
                 // through a record, so a reload skipped the wheel, LED and
                 // feedback re-arm a real disconnect performs, and a browser or
                 // peer pad had no way back at all, because only a fresh connect
-                // registers one. Carry the live runtime state onto the loaded
-                // twin, and keep a live record the file does not describe.
+                // registers one. So a live record's runtime state is carried
+                // onto the loaded record of its guid. A live record the file
+                // does not hold (a device that connected less than the
+                // autosave's quiet time before the click, or while a save
+                // failed) stays in the list after the file's records, unless
+                // the file holds a record of its product that no live device
+                // took. That record is the one the device was adopted from, or
+                // the one it adopts by connection order, so the live record is
+                // left out, and the file's record is adopted again with its
+                // assignments: on the next pass for a pad on SDL, at the next
+                // connect for a web, peer or program device.
                 lock (SettingsManager.UserDevices.SyncRoot)
                 {
                     var liveRecords = new Dictionary<Guid, UserDevice>();
@@ -414,6 +424,15 @@ namespace PadForge.Services
                         if (voicePurged > 0)
                             PadForge.Engine.SdlDiagLog.WriteLine(
                                 $"CFG dropped {voicePurged} withdrawn voice:// pseudo-device record(s) at load");
+                    }
+                    foreach (var live in liveRecords.Values)
+                    {
+                        bool fileHoldsItsProduct = false;
+                        if (live.ProductGuid != Guid.Empty)
+                            foreach (var ud in SettingsManager.UserDevices.Items)
+                                if (ud != null && ud.Device == null && ud.ProductGuid == live.ProductGuid)
+                                { fileHoldsItsProduct = true; break; }
+                        if (!fileHoldsItsProduct) SettingsManager.UserDevices.Items.Add(live);
                     }
                 }
 
@@ -584,10 +603,24 @@ namespace PadForge.Services
 
                 // Backfill motion-passthrough rows for every Sony-class
                 // slot. Runs after LoadAppSettings has populated slot
-                // types so we know which slots are eligible. Idempotent
-                // — a device already represented in the slot's motion
-                // row is not re-added.
+                // types so we know which slots are eligible. Idempotent: a
+                // device already represented in the slot's motion row is
+                // not re-added. A slot it gives a source has its
+                // grid rebuilt from the set: the grid LoadAppSettings built
+                // holds the rows from before, and the next save writes the
+                // grid's rows into the set, which left the backfilled row
+                // empty in the file, the user's off switch for it.
+                var motionBefore = MotionSourceCounts();
                 EnsureMotionRowsForAllSlots();
+                RebuildGridsWhereMotionChanged(motionBefore);
+
+                // A file or profile from before HIDMaestro 2.4.1 holds its
+                // plain DualShock 3 (SIXAXIS) slots with the ten pressure
+                // fields empty. Filled once, after LoadProfiles for the reason
+                // the ghost guard gives: the live slots are the active
+                // profile's only from there on.
+                if (FillDualShock3Pressure(data))
+                    _ds3PressureFilledOnLoad = true;
 
                 // #494: the shipped global switches become vendor-row
                 // assignments. After LoadProfiles, for the reason the ghost
@@ -626,6 +659,33 @@ namespace PadForge.Services
 
                 _mainVm.SetStatus(string.Format(Strings.Instance.Status_ErrorLoadingSettings_Format, ex.Message), persist: true);
             }
+        }
+
+        /// <summary>The plain DualShock 3 slots' pressure fill
+        /// (<see cref="DualShock3PressureFill"/>): the live slots of a file
+        /// read without its mark, and every profile read without its own,
+        /// the Default profile's snapshot among them while a named profile is
+        /// active. A live slot it fills has its grid rebuilt from the set, as
+        /// a preset change rebuilds it, since the grid the load built holds
+        /// the rows from before and the next save writes the grid's rows into
+        /// the set. True when anything changed.</summary>
+        private bool FillDualShock3Pressure(SettingsFileData data)
+        {
+            bool changed = false;
+            if (data.DualShock3PressureOwed
+                && DualShock3PressureFill.FillLive(slot => slot < _mainVm.Pads.Count
+                    ? (_mainVm.Pads[slot].OutputType, _mainVm.Pads[slot].ProfileId)
+                    : (VirtualControllerType.Xbox, null)) is { } slots)
+            {
+                foreach (int slot in slots)
+                    if (slot < _mainVm.Pads.Count) _mainVm.Pads[slot].RebuildMappings();
+                changed = true;
+            }
+            if (SettingsManager.Profiles != null)
+                foreach (var profile in SettingsManager.Profiles)
+                    changed |= DualShock3PressureFill.FillProfile(profile);
+            changed |= DualShock3PressureFill.FillProfile(SettingsManager.PendingDefaultSnapshot);
+            return changed;
         }
 
         /// <summary>The live slot a migrated row goes to
@@ -737,6 +797,35 @@ namespace PadForge.Services
                     }
                 }
             }
+        }
+
+        /// <summary>The number of Base motion-row sources in each slot's
+        /// set.</summary>
+        private static int[] MotionSourceCounts()
+        {
+            var sets = SettingsManager.SlotMappingSets;
+            var counts = new int[sets?.Length ?? 0];
+            for (int slot = 0; slot < counts.Length; slot++)
+            {
+                var rows = sets[slot]?.Rows;
+                if (rows == null) continue;
+                foreach (var row in rows)
+                    if (row != null && MappingSetMigrator.IsMotionTarget(row.Target)
+                        && string.Equals(row.LayerMask ?? "Base", "Base", StringComparison.Ordinal))
+                        counts[slot] += row.Sources?.Count ?? 0;
+            }
+            return counts;
+        }
+
+        /// <summary>Rebuilds the grid of each slot whose motion rows the load
+        /// changed since <paramref name="before"/>
+        /// (<see cref="MotionSourceCounts"/>), as a preset change rebuilds
+        /// it after its fill.</summary>
+        private void RebuildGridsWhereMotionChanged(int[] before)
+        {
+            var after = MotionSourceCounts();
+            for (int slot = 0; slot < after.Length && slot < before.Length && slot < _mainVm.Pads.Count; slot++)
+                if (after[slot] != before[slot]) _mainVm.Pads[slot].RebuildMappings();
         }
 
         /// <summary>Test seam for the startup load path.</summary>
@@ -948,6 +1037,18 @@ namespace PadForge.Services
             return dropped;
         }
 
+        /// <summary>True for a device whose PadSetting may give sources to
+        /// the gamepad-class rows of a set built from the legacy fields
+        /// (<see cref="BuildOneSlotFromLegacy"/>): a gamepad, joystick, wheel,
+        /// flight stick, first-person or supplemental device.</summary>
+        internal static bool IsControllerClassDevice(UserDevice ud)
+            => ud.CapType == InputDeviceType.Gamepad
+            || ud.CapType == InputDeviceType.Joystick
+            || ud.CapType == InputDeviceType.Driving
+            || ud.CapType == InputDeviceType.Flight
+            || ud.CapType == InputDeviceType.FirstPerson
+            || ud.CapType == InputDeviceType.Supplemental;
+
         private static MappingSet BuildOneSlotFromLegacy(int slot)
         {
             UserSetting[] snapshot;
@@ -981,14 +1082,7 @@ namespace PadForge.Services
                 foreach (var ud in devSnapshot)
                 {
                     if (ud != null && ud.InstanceGuid == g)
-                    {
-                        return ud.CapType == InputDeviceType.Gamepad
-                            || ud.CapType == InputDeviceType.Joystick
-                            || ud.CapType == InputDeviceType.Driving
-                            || ud.CapType == InputDeviceType.Flight
-                            || ud.CapType == InputDeviceType.FirstPerson
-                            || ud.CapType == InputDeviceType.Supplemental;
-                    }
+                        return IsControllerClassDevice(ud);
                 }
                 // Unknown device — be conservative and assume non-controller
                 // so we don't pollute. The user can always re-record on
@@ -1020,9 +1114,23 @@ namespace PadForge.Services
         /// push. Also exposed to the recording pipeline so a freshly-recorded
         /// mapping lands in the in-memory MappingSet immediately, keeping the
         /// per-VC mapping list consistent without waiting for the next
-        /// debounced save / device-dropdown toggle.
+        /// debounced save / device-dropdown toggle. The push rewrites rows in
+        /// place, so the read gate hears of it (InputManager.NamesWritten).
         /// </summary>
         internal void PushUiExtraSourcesIntoSlotMappingSets()
+        {
+            // The rows are written in place, which a quiet slot's key and the
+            // read pause's named devices do not see, so the push is reported
+            // to both once it is done.
+            try { PushUiExtraSourcesIntoSlotMappingSetsCore(); }
+            finally
+            {
+                InputManager.NamesWritten();
+                InputManager.NoteConfigurationEdited();
+            }
+        }
+
+        private void PushUiExtraSourcesIntoSlotMappingSetsCore()
         {
             // THE VIEWMODELS ARE NOT A SOURCE OF TRUTH MID-SWAP.
             // ApplyProfile installs the incoming profile's MappingSets and
@@ -1973,8 +2081,15 @@ namespace PadForge.Services
         /// per-VC view without waiting for the next save / reload.</summary>
         public static void RefreshMappingSetsFromLegacy()
         {
-            MergeMappingSetsFromLegacy();
-            AfterMappingSetsRefreshed?.Invoke();
+            // The merge adds sources to live rows in place, and the hook's
+            // motion rows land in them too. The read pause asks after both.
+            try
+            {
+                try { MergeMappingSetsFromLegacy(); }
+                finally { InputManager.NoteConfigurationEdited(); }
+                AfterMappingSetsRefreshed?.Invoke();
+            }
+            finally { InputManager.NamesWritten(); }
         }
 
         /// <summary>Removes every source bound to the given device from
@@ -2515,15 +2630,24 @@ namespace PadForge.Services
             Common.DiagnosticsLogControl.Apply(appSettings.DiagnosticsLoggingEnabled);
             vm.StartAtLogin = appSettings.StartAtLogin;
             vm.EnablePollingOnFocusLoss = appSettings.EnablePollingOnFocusLoss;
-            vm.PollingRateHz = appSettings.PollingRateHz > 0
-                ? appSettings.PollingRateHz
-                : PadForge.Common.Input.InputManager.DefaultPollingRateHz;
-            // The pick beside it, and a file with no saved rate owes one:
-            // the engine measures this PC at its next start.
-            vm.PollingRatePick = PollingRateLevels.ReadPick(appSettings.PollingRatePickHz,
+            // The pick beside the rate. A pick made on another PC (the
+            // PadForge folder copied here) is not this PC's, so none shows.
+            // While the rate is still that pick's and the user never chose
+            // one, it reads as a file with no saved rate. A file with no
+            // saved rate owes a pick: the engine measures this PC at its
+            // next start.
+            var pick = PollingRateLevels.ReadPick(appSettings.PollingRatePickHz,
                 appSettings.PollingRatePickPassMicroseconds, appSettings.PollingRatePickProcessors,
-                appSettings.PollingRatePickDate, appSettings.PollingRatePickAtFirstLaunch);
-            vm.PollingRatePickOwed = appSettings.PollingRateHz <= 0;
+                appSettings.PollingRatePickDate, appSettings.PollingRatePickAutomatic, appSettings.PollingRatePickProcessor);
+            bool elsewhere = pick != null && !PollingRateLevels.MadeHere(pick);
+            bool rateUnset = appSettings.PollingRateHz <= 0
+                || (elsewhere && !appSettings.PollingRateChosen && appSettings.PollingRateHz == pick.Hz);
+            vm.PollingRateHz = rateUnset
+                ? PadForge.Common.Input.InputManager.DefaultPollingRateHz
+                : appSettings.PollingRateHz;
+            vm.PollingRateChosen = appSettings.PollingRateChosen;
+            vm.PollingRatePick = elsewhere ? null : pick;
+            vm.PollingRatePickOwed = rateUnset;
             vm.HmInactivityDestroyTimeoutSeconds = appSettings.HmInactivityDestroyTimeoutSeconds;
             // The theme files were read again above. The same pick puts no
             // look on through SetTheme, so it goes on here: a picked file
@@ -2668,6 +2792,8 @@ namespace PadForge.Services
                 Array.Copy(appSettings.SlotEnabled, SettingsManager.SlotEnabled, count);
             }
             // else: defaults are all true, which is correct for migration.
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
 
             // Load per-slot virtual controller types (after SlotCreated/SlotEnabled).
             if (appSettings.SlotControllerTypes != null)
@@ -3899,6 +4025,8 @@ namespace PadForge.Services
                     }
                 }
             }
+            // A parked UI timer runs the engine's idle rule at once.
+            UiWake.Request();
         }
 
         /// <summary>
@@ -4558,6 +4686,8 @@ namespace PadForge.Services
                     int count = Math.Min(active.SlotEnabled.Length, SettingsManager.SlotEnabled.Length);
                     Array.Copy(active.SlotEnabled, SettingsManager.SlotEnabled, count);
                 }
+                // A parked UI timer runs the engine's idle rule at once.
+                UiWake.Request();
 
                 if (active.SlotControllerTypes != null)
                 {
@@ -4763,6 +4893,7 @@ namespace PadForge.Services
                         PadSettingChecksum = ps.PadSettingChecksum,
                         BlissBoxOwed = us.BlissBoxOwed,
                         BlissBoxKeptTargets = us.BlissBoxKeptTargets,
+                        DualShock3PressureOwed = us.DualShock3PressureOwed,
                     });
 
                     if (seen.Add(ps.PadSettingChecksum))
@@ -4877,6 +5008,11 @@ namespace PadForge.Services
         /// assignments (#494), re-armed after the same post-load clear so the
         /// migration reaches disk once instead of running at every launch.</summary>
         private bool _peripheralSwitchesMigratedOnLoad;
+
+        /// <summary>Set when the load filled the pressure rows of plain
+        /// DualShock 3 slots (<see cref="DualShock3PressureFill"/>), re-armed
+        /// after the same post-load clear so the fill reaches disk.</summary>
+        private bool _ds3PressureFilledOnLoad;
 
         /// <summary>Set when the loaded file had no usable web access code,
         /// so the one in use is not on disk. Re-armed after the same post-load
@@ -5342,7 +5478,9 @@ namespace PadForge.Services
                 PollingRatePickPassMicroseconds = vm.PollingRatePick?.PassMicroseconds ?? 0,
                 PollingRatePickProcessors = vm.PollingRatePick?.Processors ?? 0,
                 PollingRatePickDate = vm.PollingRatePick?.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
-                PollingRatePickAtFirstLaunch = vm.PollingRatePick?.AtFirstLaunch ?? false,
+                PollingRatePickAutomatic = vm.PollingRatePick?.Automatic ?? false,
+                PollingRatePickProcessor = vm.PollingRatePick?.Processor,
+                PollingRateChosen = vm.PollingRateChosen,
                 HmInactivityDestroyTimeoutSeconds = vm.HmInactivityDestroyTimeoutSeconds,
                 ThemeIndex = vm.SelectedThemeIndex,
                 ThemeId = string.IsNullOrEmpty(vm.SelectedThemeId) ? null : vm.SelectedThemeId,
@@ -6005,7 +6143,8 @@ namespace PadForge.Services
         internal void FlushPendingDeviceEdits()
         {
             if (InputService.VmMappingsStale || InputService.SuppressMappingEditPush) return;
-            UpdatePadSettingsFromViewModelsCore(hydratedOnly: true);
+            try { UpdatePadSettingsFromViewModelsCore(hydratedOnly: true); }
+            finally { InputManager.NoteConfigurationEdited(); }
         }
 
         /// <summary>
@@ -6017,9 +6156,22 @@ namespace PadForge.Services
         // survives THIS, and asserting on the in-memory PadSetting alone
         // is what let two rounds ship a fix the next save undid.
         internal void UpdatePadSettingsFromViewModels()
-            => UpdatePadSettingsFromViewModelsCore(hydratedOnly: false);
+        {
+            // The pad settings are written in place, which a quiet slot's key
+            // does not see, so the push is reported once it is done.
+            try { UpdatePadSettingsFromViewModelsCore(hydratedOnly: false); }
+            finally { InputManager.NoteConfigurationEdited(); }
+        }
 
+        /// <summary>The push writes the pad settings' fields in place, so the
+        /// read gate hears of it (InputManager.NamesWritten).</summary>
         private void UpdatePadSettingsFromViewModelsCore(bool hydratedOnly)
+        {
+            try { WritePadSettingsFromViewModels(hydratedOnly); }
+            finally { InputManager.NamesWritten(); }
+        }
+
+        private void WritePadSettingsFromViewModels(bool hydratedOnly)
         {
             // Same self-guard as PushUiExtraSourcesIntoSlotMappingSets, for
             // the same reason: mid-profile-swap the ViewModels still hold the
@@ -6396,7 +6548,7 @@ namespace PadForge.Services
             //    start-at-login scheduled task and the live DSU / web
             //    server toggles apply themselves).
             _mainVm.Settings.ProfileShortcuts.Clear();
-            LoadAppSettings(new AppSettingsData
+            var fresh = new AppSettingsData
             {
                 SlotModel3DAppearances = SlotAppearancePersistence.Empty(),
                 // The Bliss-Box adapters' own Dreamcast pictures (#469) are
@@ -6424,7 +6576,16 @@ namespace PadForge.Services
                 FlydigiScreenBindings = _mainVm.Settings.FlydigiScreenBindings.Count > 0
                     ? _mainVm.Settings.FlydigiScreenBindings.ToArray()
                     : null,
-            });
+            };
+            // The level picked for this PC is the PC's, not a setting, so it
+            // stays and the rate returns to it, as the Engine card's own reset
+            // returns to it. With no pick the fresh settings owe one, which
+            // the next engine start makes.
+            if (_mainVm.Settings.PollingRatePick is { } thisPcsPick) TakeThePick(fresh, thisPcsPick);
+            LoadAppSettings(fresh);
+            // The rate shows as its level even where the reset left it the
+            // same, as the card's own reset leaves Custom Rate.
+            _mainVm.Settings.LeavePollingRateCustom();
             // LoadAppSettings can't reset the language: a fresh
             // AppSettingsData carries Language = "" and
             // SetLanguageFromCode no-ops on the empty code. Fresh-install
@@ -6510,6 +6671,7 @@ namespace PadForge.Services
             if (_profilesCompactedOnLoad) { _profilesCompactedOnLoad = false; MarkDirty(); }
             if (_accessCodeUnsavedOnLoad) { _accessCodeUnsavedOnLoad = false; MarkDirty(); }
             if (_peripheralSwitchesMigratedOnLoad) { _peripheralSwitchesMigratedOnLoad = false; MarkDirty(); }
+            if (_ds3PressureFilledOnLoad) { _ds3PressureFilledOnLoad = false; MarkDirty(); }
             if (_controllerDatabaseChangedOnLoad) { _controllerDatabaseChangedOnLoad = false; MarkDirty(); }
         }
 
@@ -6817,6 +6979,22 @@ namespace PadForge.Services
         /// autosave dead for the whole session (audit F8). The dirty flags
         /// are set immediately; the timer work marshals to the UI dispatcher.
         /// </summary>
+        /// <summary>Puts a pick made for this PC into a copy of the app
+        /// settings with its level as the rate, a rate no one chose: Reset All
+        /// Settings keeps the pick, and a program's undo keeps one the engine
+        /// made on its own while the program ran.</summary>
+        internal static void TakeThePick(AppSettingsData app, PollingRatePick pick)
+        {
+            app.PollingRateHz = pick.Hz;
+            app.PollingRateChosen = false;
+            app.PollingRatePickHz = pick.Hz;
+            app.PollingRatePickPassMicroseconds = pick.PassMicroseconds;
+            app.PollingRatePickProcessors = pick.Processors;
+            app.PollingRatePickDate = pick.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+            app.PollingRatePickAutomatic = pick.Automatic;
+            app.PollingRatePickProcessor = pick.Processor;
+        }
+
         public void MarkDirty() => MarkDirtyCore(viewState: false);
 
         /// <summary>True while everything waiting to be saved is interface
@@ -7399,6 +7577,23 @@ namespace PadForge.Services
         [XmlElement("ControllerDatabase")]
         public ControllerDatabaseData ControllerDatabase { get; set; }
 
+        /// <summary>Written true by every save. A file from before HIDMaestro
+        /// 2.4.1 has none, and its first load fills the empty pressure rows
+        /// of its plain DualShock 3 (SIXAXIS) slots
+        /// (<see cref="DualShock3PressureFill"/>).</summary>
+        [XmlElement]
+        public bool DualShock3PressureFilled { get; set; } = true;
+
+        /// <summary>Read by XmlSerializer: set when the file holds the mark
+        /// above. Always written.</summary>
+        [XmlIgnore]
+        public bool DualShock3PressureFilledSpecified { get => true; set => _ds3PressureRead = value; }
+        private bool _ds3PressureRead;
+
+        /// <summary>True for a file read without the mark, whose plain
+        /// DualShock 3 slots are owed the fill.</summary>
+        internal bool DualShock3PressureOwed => !_ds3PressureRead;
+
         /// <summary>Migrates pre-v4.x element spellings forward after
         /// deserialization: the per-(slot, device) config arrays were
         /// written as PlayStationConfigs / ProfilePlayStationConfigs before
@@ -7795,11 +7990,28 @@ namespace PadForge.Services
         public string PollingRatePickDate { get; set; }
         public bool ShouldSerializePollingRatePickDate() => PollingRatePickHz > 0;
 
-        /// <summary>Whether the first launch made the pick, where Pick
-        /// Again did not.</summary>
+        /// <summary>Whether PadForge made the pick on its own because the PC
+        /// owed one (a first launch, a later start that paid the debt, Reset
+        /// All Settings with no pick, a copy moved from another PC), where
+        /// Pick Again did not.</summary>
         [XmlElement]
-        public bool PollingRatePickAtFirstLaunch { get; set; }
-        public bool ShouldSerializePollingRatePickAtFirstLaunch() => PollingRatePickHz > 0;
+        public bool PollingRatePickAutomatic { get; set; }
+        public bool ShouldSerializePollingRatePickAutomatic() => PollingRatePickHz > 0;
+
+        /// <summary>The processor's model the pick was made on, as Windows
+        /// names it (PollingRateLevels.ThisProcessor).</summary>
+        [XmlElement]
+        public string PollingRatePickProcessor { get; set; }
+        public bool ShouldSerializePollingRatePickProcessor() => PollingRatePickHz > 0;
+
+        /// <summary>Whether the user chose the rate, in the Settings page's
+        /// list or its custom box, since PadForge last picked or reset it.
+        /// A copy of the file moved to another PC keeps a chosen rate, and
+        /// owes that PC its own pick only while the rate was never chosen.
+        /// Written only when true.</summary>
+        [XmlElement]
+        public bool PollingRateChosen { get; set; }
+        public bool ShouldSerializePollingRateChosen() => PollingRateChosen;
 
         /// <summary>The interval between two passes in milliseconds, 1 to
         /// 16, which a file saved before PadForge 6 holds in place of the
@@ -9125,6 +9337,29 @@ namespace PadForge.Services
         [XmlArrayItem("MappingSet")]
         public MappingSet[] SlotMappingSets { get; set; }
 
+        /// <summary>Written true with every profile. A profile stored or
+        /// exported before HIDMaestro 2.4.1 has none, and its plain DualShock
+        /// 3 (SIXAXIS) slots' empty pressure rows are filled once, at the
+        /// load or the import that reads it
+        /// (<see cref="DualShock3PressureFill"/>).</summary>
+        [XmlElement]
+        public bool DualShock3PressureFilled { get; set; } = true;
+
+        /// <summary>Read by XmlSerializer: set when the profile holds the
+        /// mark above. Always written.</summary>
+        [XmlIgnore]
+        public bool DualShock3PressureFilledSpecified { get => true; set => _ds3PressureRead = value; }
+        private bool _ds3PressureRead;
+
+        /// <summary>True for a profile read without the mark, until the fill
+        /// has run on it.</summary>
+        [XmlIgnore]
+        internal bool DualShock3PressureOwed
+        {
+            get => !_ds3PressureRead;
+            set => _ds3PressureRead = !value;
+        }
+
         [XmlArray("ProfileMacros")]
         [XmlArrayItem("Macro")]
         public MacroData[] Macros { get; set; }
@@ -9495,6 +9730,12 @@ namespace PadForge.Services
         [XmlArray]
         [XmlArrayItem("Target")]
         public string[] BlissBoxKeptTargets { get; set; }
+
+        /// <summary>This assignment's plain DualShock 3 pressure fill is owed
+        /// (<see cref="UserSetting.DualShock3PressureOwed"/>).</summary>
+        [XmlElement]
+        [System.ComponentModel.DefaultValue(false)]
+        public bool DualShock3PressureOwed { get; set; }
     }
 
     /// <summary>

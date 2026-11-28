@@ -10,7 +10,7 @@ namespace PadForge.Engine.Common
     /// Why this exists (#331): these lanes used to publish the PER-POLL delta
     /// as the axis value. A mouse reports at its own rate (an office mouse at
     /// 125 Hz, a gaming mouse at 1000 Hz) while the engine polls at another
-    /// (1 ms default, settable to 16 ms), so with a 125 Hz mouse at 1 kHz
+    /// (1000 Hz by default, settable from 60 to 10,000 Hz), so with a 125 Hz mouse at 1000 Hz
     /// polling, seven of every eight polls read ZERO and the mapped stick
     /// became a center/spike comb at the mouse's report rate. That comb is
     /// the "stuttering and skipping frames" a game sees when the virtual

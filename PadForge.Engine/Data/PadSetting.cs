@@ -128,9 +128,9 @@ namespace PadForge.Engine.Data
         // ─────────────────────────────────────────────
 
         /// <summary>How hard cross, circle, square, triangle, L1, R1 and the
-        /// four D-pad directions are pressed (discussion #476). Only the
-        /// DualShock 3 (SIXAXIS): Full preset carries them, and they read
-        /// like the trigger fields above. L2 and R2 pressure is the trigger
+        /// four D-pad directions are pressed (discussion #476). The two
+        /// DualShock 3 (SIXAXIS) presets carry them, the plain one from
+        /// HIDMaestro 2.4.1, and they read like the trigger fields above. L2 and R2 pressure is the trigger
         /// pull itself.</summary>
         [XmlElement] public string PressureButtonA { get; set; } = "";
         [XmlElement] public string PressureButtonB { get; set; } = "";
@@ -1140,7 +1140,7 @@ namespace PadForge.Engine.Data
         // while the UI thread edits mappings, which is the identical shape
         // the raw twin locks on every access (_rawDictLock). Unlocked, a
         // concurrent write can corrupt the buckets and hang a later
-        // TryGetValue on the 1 kHz thread (round 34).
+        // TryGetValue on the poll thread (round 34).
         public string GetMidiMapping(string key)
         {
             lock (_midiDictLock)

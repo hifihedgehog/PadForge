@@ -100,8 +100,9 @@ namespace PadForge.Common.Input
                 feed.Targets = Array.Empty<Guid>();
                 feed.RoutingPending = false;
             }
-            if (_personaFeeds.TryGetValue(feed.Slot, out var current) && ReferenceEquals(current, feed))
-                _personaFeeds.TryRemove(feed.Slot, out _);
+            if (_personaFeeds.TryGetValue(feed.Slot, out var current) && ReferenceEquals(current, feed)
+                && _personaFeeds.TryRemove(feed.Slot, out _))
+                NoteBtMicLaneChanged();
             // SDK events are field-like. Unsubscribe outside the callback gate
             // so retirement does not depend on an event accessor taking no lock.
             try { feed.Audio.Output.FramesReceived -= feed.FramesHandler; } catch { }
@@ -213,6 +214,7 @@ namespace PadForge.Common.Input
                         }
                         _personaFeeds[slot] = feed;
                     }
+                    if (moving.Length > 0) NoteBtMicLaneChanged();
                 }
                 finally { _personaRouteBatchDepth--; }
                 // Do not prune until all moved feeds have resolved membership.

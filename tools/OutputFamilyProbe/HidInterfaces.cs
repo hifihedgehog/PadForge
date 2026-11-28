@@ -64,6 +64,7 @@ namespace PadForge.Tools.OutputFamilyProbe
         public HidInterface Interface { get; }
         public ushort VendorId { get; }
         public ushort ProductId { get; }
+        public ushort VersionNumber { get; }
         public ushort UsagePage { get; }
         public ushort Usage { get; }
         public int InputReportLength { get; }
@@ -82,6 +83,7 @@ namespace PadForge.Tools.OutputFamilyProbe
             _file = file;
             VendorId = attr.VendorID;
             ProductId = attr.ProductID;
+            VersionNumber = attr.VersionNumber;
             Preparsed = preparsed;
             UsagePage = caps.UsagePage;
             Usage = caps.Usage;
@@ -135,6 +137,20 @@ namespace PadForge.Tools.OutputFamilyProbe
                 return null;
             }
             return new OpenHid(itf, file, attr, pp, caps);
+        }
+
+        /// <summary>The product string the device reports
+        /// (HidD_GetProductString, UTF-16 up to the first null), or null
+        /// when it reports none.</summary>
+        internal string ProductString()
+        {
+            // 126 characters and the null, the most a USB string descriptor
+            // holds.
+            var buf = new byte[254];
+            if (!Native.HidD_GetProductString(_file, buf, buf.Length)) return null;
+            string s = System.Text.Encoding.Unicode.GetString(buf);
+            int end = s.IndexOf('\0');
+            return end >= 0 ? s.Substring(0, end) : s;
         }
 
         /// <summary>Reads one feature report, as a host reads one when it

@@ -55,13 +55,13 @@ namespace PadForge.Tests
             var same = new List<(long, uint, bool)> { (1, 1, false), (2, 0, false) };
             var moved = new List<(long, uint, bool)> { (1, 1, false), (3, 0, false) };
             var claimed = new List<(long, uint, bool)> { (1, 1, true), (2, 0, false) };
-            Assert.False(InputManager.RawInputListMoved(true, true, same, a, pathUnread: false));
-            Assert.True(InputManager.RawInputListMoved(true, true, moved, a, pathUnread: false));
-            Assert.True(InputManager.RawInputListMoved(true, true, claimed, a, pathUnread: false));
-            Assert.True(InputManager.RawInputListMoved(true, true, new List<(long, uint, bool)> { (1, 1, false) }, a, pathUnread: false));
-            Assert.True(InputManager.RawInputListMoved(false, true, same, a, pathUnread: false));
-            Assert.True(InputManager.RawInputListMoved(true, false, same, a, pathUnread: false));
-            Assert.True(InputManager.RawInputListMoved(true, true, same, a, pathUnread: true));
+            Assert.False(InputManager.RawInputListMoved(true, true, same, a, entryUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, moved, a, entryUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, claimed, a, entryUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, new List<(long, uint, bool)> { (1, 1, false) }, a, entryUnread: false));
+            Assert.True(InputManager.RawInputListMoved(false, true, same, a, entryUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, false, same, a, entryUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, same, a, entryUnread: true));
         }
 
         /// <summary>A world of Raw Input entries that come and go at random
@@ -120,7 +120,7 @@ namespace PadForge.Tests
                         var handles = World(now);
                         if (look == InputManager.RawInputLook.Handles) handleReads++;
                         if (look == InputManager.RawInputLook.List
-                            || InputManager.RawInputListMoved(true, knownRead, handles, known, pathUnread: false))
+                            || InputManager.RawInputListMoved(true, knownRead, handles, known, entryUnread: false))
                         {
                             newLists = World(now);
                             newReads++;
@@ -189,6 +189,46 @@ namespace PadForge.Tests
                 new[] { Keyboard(-98, "aggregate://mice") });
             im.LookAtRawInput(timed: true);
             Assert.Equal(3, reads);
+        }
+
+        /// <summary>A listed device whose name fell back to the generic one
+        /// (no product string or registry name read) is read again on the
+        /// old 15 s timer, as the full read the timer made before did, until
+        /// its name reads.</summary>
+        [Fact]
+        public void ATimedLook_ReadsTheListsWhileANameFellBack()
+        {
+            using var im = new InputManager();
+            var handles = new List<(long, uint, bool)> { (0x10, 1, false) };
+            im.RawInputHandlesSeam = into => { into.Clear(); into.AddRange(handles); return true; };
+            int reads = 0;
+            im.RawInputListSeam = () => { reads++; return true; };
+            var generic = Keyboard(0x10, @"\\?\HID#VID_1&PID_2#1");
+            generic.Name = "Keyboard (0001:0002)";
+            generic.NameIsFallback = true;
+            im.SetRawInputListsForTest(new[] { Keyboard(-99, "aggregate://keyboards"), generic },
+                new[] { Keyboard(-98, "aggregate://mice") });
+
+            im.LookAtRawInput(timed: false);
+            Assert.Equal(1, reads);
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(2, reads);
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(3, reads);
+
+            im.SetRawInputListsForTest(new[] { Keyboard(-99, "aggregate://keyboards"), Keyboard(0x10, @"\\?\HID#VID_1&PID_2#1") },
+                new[] { Keyboard(-98, "aggregate://mice") });
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(3, reads);
+        }
+
+        [Fact]
+        public void ANameWithNoPathToReadIsTheFallback()
+        {
+            Assert.Equal("Keyboard", RawInputListener.ExtractFriendlyName("", 1, out bool keyboard));
+            Assert.True(keyboard);
+            Assert.Equal("Mouse", RawInputListener.ExtractFriendlyName(null, 0, out bool mouse));
+            Assert.True(mouse);
         }
 
         /// <summary>The handle read on this PC: it lists every keyboard and

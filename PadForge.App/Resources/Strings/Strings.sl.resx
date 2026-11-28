@@ -7010,8 +7010,8 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Hitrost poizvedovanja po meri v hercih</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Izbrano za ta računalnik</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Izbrano za ta računalnik ob prvem zagonu.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Izbrano za ta računalnik ob prvem zagonu: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Samodejno izbrano za ta računalnik.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Samodejno izbrano za ta računalnik: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Znova izbrano za ta računalnik.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Znova izbrano za ta računalnik: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Za ta računalnik ni bila izbrana nobena raven.</value></data>
@@ -7021,11 +7021,12 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Skrij, kako je bilo izbrano</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Izberi znova</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Izberi za ta računalnik</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge je na tem računalniku izmeril {1} svojih prehodov: {2} mikrosekunde na prehod, vključno z zbuditvijo, na logičnih procesorjih: {0}. Izbere najhitrejšo raven do ravni {3}, pri kateri PadForge ne preseže {4} celotnega procesorja, kot ga prikazuje upravitelj opravil.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge je na tem računalniku izmeril {1} svojih prehodov: {2} mikrosekunde na prehod, vključno z zbuditvijo, na logičnem procesorju: {0}. Izbere najhitrejšo raven do ravni {3}, pri kateri PadForge ne preseže {4} celotnega procesorja, kot ga prikazuje upravitelj opravil.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge je na tem računalniku izmeril {1} svojih prehodov: {2} mikrosekunde na prehod, vključno z zbuditvijo, na logičnih procesorjih: {0}. Izbere najhitrejšo raven do ravni {3}, pri kateri ti prehodi zavzamejo največ {4} celotnega procesorja.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge je na tem računalniku izmeril {1} svojih prehodov: {2} mikrosekunde na prehod, vključno z zbuditvijo, na logičnem procesorju: {0}. Izbere najhitrejšo raven do ravni {3}, pri kateri ti prehodi zavzamejo največ {4} celotnega procesorja.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Hitrost</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ta računalnik se izmeri ob zagonu mehanizma.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Že najpočasnejša raven na tem računalniku zahteva več, zato izbere najpočasnejšo.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Barve gredo neposredno na {0}. Spreminjajoče se barve, na primer kroženje barv ali barve, ki sledijo zvoku, ne dosežejo naprave. Barva, ki ostane enaka, jo doseže.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Vse datoteke (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

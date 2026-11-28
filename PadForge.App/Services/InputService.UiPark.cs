@@ -164,12 +164,10 @@ namespace PadForge.Services
             // virtual controller waiting for its teardown, a Remote Link
             // server that may share devices.
             if (_mcuPadOnline || _idleTeardownPending || (_linkServer?.IsRunning ?? false)) return true;
-            // Player and World Space gyro, shake, lean, tilt and the compass
-            // read the gravity low-pass, which steps once a tick with a fixed
-            // alpha, so its cutoff is the tick rate. With a device it steps
-            // online and a reader in the configuration it keeps that rate.
-            // Last, since the configuration's scan is the dearest term.
-            if (_gravityDevicesOnline && GravityReadConfigured()) return true;
+            // The gravity low-pass that Player and World Space gyro, shake,
+            // lean, tilt and the compass read is no term: while the timer is
+            // parked the poll thread steps it on the timer's cadence
+            // (StepSensorFiltersWhileParked).
             return false;
         }
 
@@ -182,23 +180,35 @@ namespace PadForge.Services
 
         // ── Foreground changes ──
 
-        private IntPtr _foregroundHook;
+        private IntPtr _foregroundHook, _restoreHook;
         private WinEventDelegate _foregroundHookProc;
+
+        /// <summary>Hooks one WinEvent for <see cref="_foregroundHookProc"/>,
+        /// out of context. Null hooks it with Windows. A test seam.</summary>
+        internal Func<uint, IntPtr> HookWinEvent;
 
         /// <summary>The window in front changed: auto profile switching, the
         /// foreground fact the engine's focus rule reads, and the On-Screen
         /// Keyboard's layout follow it, so a parked timer takes a pass.
-        /// Out of context, so Windows calls back on this thread.</summary>
+        /// Windows raises no foreground event for a window restored from the
+        /// taskbar, only the end of its minimize, so that event is hooked too.
+        /// Two hooks, since a range from one to the other would take every
+        /// event between them. Out of context, so Windows calls back on this
+        /// thread.</summary>
         private void HookForegroundChanges()
         {
             if (_foregroundHook != IntPtr.Zero) return;
             _foregroundHookProc = (hook, evt, hwnd, idObject, idChild, thread, time) => RequestUiPass();
-            _foregroundHook = SetWinEventHook(EventSystemForeground, EventSystemForeground, IntPtr.Zero,
-                _foregroundHookProc, 0, 0, WinEventOutOfContext);
+            Func<uint, IntPtr> hookOne = HookWinEvent ?? (evt => SetWinEventHook(evt, evt, IntPtr.Zero,
+                _foregroundHookProc, 0, 0, WinEventOutOfContext));
+            _foregroundHook = hookOne(EventSystemForeground);
+            _restoreHook = hookOne(EventSystemMinimizeEnd);
         }
 
         private void UnhookForegroundChanges()
         {
+            if (_restoreHook != IntPtr.Zero) UnhookWinEvent(_restoreHook);
+            _restoreHook = IntPtr.Zero;
             if (_foregroundHook == IntPtr.Zero) return;
             UnhookWinEvent(_foregroundHook);
             _foregroundHook = IntPtr.Zero;
@@ -206,6 +216,7 @@ namespace PadForge.Services
         }
 
         private const uint EventSystemForeground = 0x0003;
+        private const uint EventSystemMinimizeEnd = 0x0017;
         private const uint WinEventOutOfContext = 0x0000;
 
         private delegate void WinEventDelegate(IntPtr hook, uint evt, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
@@ -224,7 +235,7 @@ namespace PadForge.Services
             UiWake.Attach(_uiWakeTarget);
             // A row going online or offline, from any writer: the idle state
             // and the device notes read it.
-            PadForge.Engine.Data.UserDevice.OnlineChanged = _uiWakeTarget;
+            PadForge.Engine.Data.UserDevice.OnlineNotice += _uiWakeTarget;
             HookForegroundChanges();
             // The engine reads every device until each reader outside it has
             // reported, so this engine hears both at its start.
@@ -237,8 +248,7 @@ namespace PadForge.Services
         private void DetachUiWakes()
         {
             if (_uiWakeTarget != null) UiWake.Detach(_uiWakeTarget);
-            if (ReferenceEquals(PadForge.Engine.Data.UserDevice.OnlineChanged, _uiWakeTarget))
-                PadForge.Engine.Data.UserDevice.OnlineChanged = null;
+            if (_uiWakeTarget != null) PadForge.Engine.Data.UserDevice.OnlineNotice -= _uiWakeTarget;
             UnhookForegroundChanges();
             PadForge.Common.AmbientMotionProbe.Instance.WindowHiddenChanged -= OnWindowHiddenChanged;
             Volatile.Write(ref _uiTimerParked, false);

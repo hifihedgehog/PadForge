@@ -827,6 +827,7 @@
                                     <controls:SettingRow MinHeight="44">
                                         <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
                                         <ComboBox x:Name="PollingRateList" ItemsSource="{Binding PollingRateChoices}"
+                                                  controls:PollingRateListKeys.StepsOverLines="True"
                                                   SelectedItem="{Binding SelectedPollingRateChoice, Mode=TwoWay}"
                                                   ItemTemplate="{StaticResource PollingRateChoiceTemplate}"
                                                   ItemContainerStyle="{StaticResource PollingRateChoiceItem}"

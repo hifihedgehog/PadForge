@@ -25,7 +25,7 @@ namespace PadForge.Services
     ///   - Forwards engine events (DevicesUpdated, FrequencyUpdated) to the UI thread
     /// 
     /// Thread model:
-    ///   InputManager runs on a background thread at ~1000Hz.
+    ///   InputManager runs on a background thread at its polling rate, 1000 Hz by default.
     ///   This service's timer runs on the WPF dispatcher at ~30Hz.
     ///   All ViewModel property sets happen on the UI thread (safe for data binding).
     /// </summary>
@@ -845,6 +845,67 @@ namespace PadForge.Services
         internal int ResolveDeviceHeadphoneVolume(int slot, Guid deviceGuid)
             => ResolveDeviceAudioConfig(slot, deviceGuid)?.HeadphoneVolume ?? 100;
 
+        /// <summary>A pointer mode macro's write (#203), on the dispatcher:
+        /// the mode goes to the pad setting of every IR camera device on the
+        /// slot, and to the slot's page when its selected device is one of
+        /// them. The settings are marked to save only when a value changed,
+        /// so a Set Pointer Mode macro fired on the mode in force saves
+        /// nothing.</summary>
+        internal void ApplyPointerMode(int slotIdx, string targetMode)
+        {
+            if (slotIdx < 0 || slotIdx >= _mainVm.Pads.Count) return;
+            if (string.IsNullOrEmpty(targetMode)) return;
+
+            var pmDevices = SettingsManager.UserDevices;
+            var pmSettings2 = SettingsManager.UserSettings;
+            if (pmDevices == null || pmSettings2 == null) return;
+
+            var irGuids = new System.Collections.Generic.HashSet<Guid>();
+            lock (pmDevices.SyncRoot)
+            {
+                for (int i = 0; i < pmDevices.Items.Count; i++)
+                {
+                    var ud = pmDevices.Items[i];
+                    if (ud != null && ud.HasIrCamera) irGuids.Add(ud.InstanceGuid);
+                }
+            }
+            if (irGuids.Count == 0) return;
+
+            bool wrote = false, changed = false;
+            lock (pmSettings2.SyncRoot)
+            {
+                for (int i = 0; i < pmSettings2.Items.Count; i++)
+                {
+                    var us = pmSettings2.Items[i];
+                    if (us == null || us.MapTo != slotIdx) continue;
+                    if (!irGuids.Contains(us.InstanceGuid)) continue;
+                    var ps = us.GetPadSetting();
+                    if (ps == null) continue;
+                    if (!string.Equals(ps.PointerMode, targetMode, StringComparison.Ordinal))
+                    {
+                        ps.PointerMode = targetMode;
+                        changed = true;
+                    }
+                    wrote = true;
+                }
+            }
+            if (!wrote) return;
+
+            // Targeted VM update (never a full reload: the user
+            // may be mid-edit elsewhere in the IR Pointer
+            // group), only when the slot's selected device is one of the IR
+            // devices just written.
+            var padVm = _mainVm.Pads[slotIdx];
+            if (_previousSelectedDevice.TryGetValue(slotIdx, out var selGuid)
+                && irGuids.Contains(selGuid)
+                && !string.Equals(padVm.PointerMode, targetMode, StringComparison.Ordinal))
+            {
+                padVm.PointerMode = targetMode;
+                changed = true;
+            }
+            if (changed) _settingsService?.MarkDirty();
+        }
+
         /// <summary>
         /// Creates the InputManager, subscribes to events, starts the engine
         /// and the UI update timer.
@@ -932,6 +993,7 @@ namespace PadForge.Services
             RecorderHost.Engine = _inputManager;
             RecorderHost.Input = this;
             _inputManager.RemoteMidiInputDemand = HasFreshRemoteMidiDemand;
+            _inputManager.WindowRecorderListens = WindowRecorderListens;
             _inputManagerStatic = _inputManager;
             ApplyEffectivePollingRate();
             _inputManager.HmInactivityTimeoutSeconds = _mainVm.Settings.HmInactivityDestroyTimeoutSeconds;
@@ -1702,7 +1764,7 @@ namespace PadForge.Services
             // route / haptic mirror settles plus the mouse-gesture custom activation
             // composer inside the Step 2 walk, #216, all sequential on that one
             // thread), non-reentrant. Allocating a
-            // MappingSource per activator per poll at ~1 kHz was pure GC churn. Kind is
+            // MappingSource per activator per poll was pure GC churn. Kind is
             // fixed; only Guid/Descriptor change per call. Default DeadZone(50) matches
             // the threshold arg, Invert(false) matches the old literal.
             var buttonHeldSynth = new PadForge.Engine.Data.MappingSource { Kind = "Direct" };
@@ -1861,52 +1923,8 @@ namespace PadForge.Services
             {
                 try
                 {
-                    System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
-                    {
-                        if (slotIdx < 0 || slotIdx >= _mainVm.Pads.Count) return;
-                        if (string.IsNullOrEmpty(targetMode)) return;
-
-                        var pmDevices = SettingsManager.UserDevices;
-                        var pmSettings2 = SettingsManager.UserSettings;
-                        if (pmDevices == null || pmSettings2 == null) return;
-
-                        var irGuids = new System.Collections.Generic.HashSet<Guid>();
-                        lock (pmDevices.SyncRoot)
-                        {
-                            for (int i = 0; i < pmDevices.Items.Count; i++)
-                            {
-                                var ud = pmDevices.Items[i];
-                                if (ud != null && ud.HasIrCamera) irGuids.Add(ud.InstanceGuid);
-                            }
-                        }
-                        if (irGuids.Count == 0) return;
-
-                        bool wrote = false;
-                        lock (pmSettings2.SyncRoot)
-                        {
-                            for (int i = 0; i < pmSettings2.Items.Count; i++)
-                            {
-                                var us = pmSettings2.Items[i];
-                                if (us == null || us.MapTo != slotIdx) continue;
-                                if (!irGuids.Contains(us.InstanceGuid)) continue;
-                                var ps = us.GetPadSetting();
-                                if (ps == null) continue;
-                                ps.PointerMode = targetMode;
-                                wrote = true;
-                            }
-                        }
-                        if (!wrote) return;
-
-                        // Targeted VM update (never a full reload: the user
-                        // may be mid-edit elsewhere in the IR Pointer
-                        // group), only when the slot's selected device is one of the IR
-                        // devices just written.
-                        var padVm = _mainVm.Pads[slotIdx];
-                        if (_previousSelectedDevice.TryGetValue(slotIdx, out var selGuid)
-                            && irGuids.Contains(selGuid))
-                            padVm.PointerMode = targetMode;
-                        _settingsService?.MarkDirty();
-                    }));
+                    System.Windows.Application.Current?.Dispatcher?.BeginInvoke(
+                        new Action(() => ApplyPointerMode(slotIdx, targetMode)));
                 }
                 catch { /* engine shutting down mid-fire */ }
             };
@@ -2049,7 +2067,7 @@ namespace PadForge.Services
 
                 // Composed-key cache (round 33, C14): this provider runs per
                 // gesture-bound row per polling tick, and the interpolation
-                // allocated a string every read on the 1 kHz thread. The key
+                // allocated a string every read on the poll thread. The key
                 // space is bounded (pads x descriptor names).
                 string firedKey = s_gestureFiredKeyCache.GetOrAdd(
                     (padIdx, gestureName),
@@ -2404,6 +2422,7 @@ namespace PadForge.Services
             // wrappers' destructive GetCurrentState from its timer thread.
             // Cheap no-op while nothing is exposed. Dies with the instance.
             _inputManager.RemoteLinkPollTick = RemoteLinkPollAccumulate;
+            AttachSensorFilters(_inputManager);
 
             // Per-(slot, device) lightbar configs — drives the
             // dispatcher's per-device synthesis loop and per-device
@@ -2889,8 +2908,7 @@ namespace PadForge.Services
                 // #107: stop sampling the cursor and unhook MouseCursorProvider.
                 _cursorControlService?.Dispose();
                 _cursorControlService = null;
-                lock (_gravityStateLock)
-                { _gravityState.Clear(); _gravityStateAux.Clear(); _shakeState.Clear(); _shakeStateAux.Clear(); }
+                ForgetAllSensorFilters();
             }
 
             // Final UI-thread VM updates: marshal back to the dispatcher
@@ -3398,330 +3416,336 @@ namespace PadForge.Services
                 return;
 
             NoteUiPassStart(sender);
-
-            // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
-            ulong lap = UiThreadMeter.Mark();
-
-            // ── Feed touchpad overlay state into the virtual device ──
-            // Multi-finger path: pull the full TouchpadInputState snapshot
-            // from the overlay (slots 0..OverlayMaxFingers-1, each keyed by
-            // WPF TouchDevice.Id, with a contact id the overlay assigns when
-            // each finger lands) and forward to the engine device via
-            // UpdateStateMulti.
-            if (_touchpadOverlay?.IsVisible == true && _touchpadOverlayDevice != null)
+            try
             {
-                var snap = _touchpadOverlay.GetMultiFingerState(out bool click);
-                _touchpadOverlayDevice.UpdateStateMulti(snap, click);
-            }
+                // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
+                ulong lap = UiThreadMeter.Mark();
 
-            // ── Handle macro-requested touchpad overlay toggle ──
-            if (_inputManager.ToggleTouchpadOverlayRequested)
-            {
-                _inputManager.ToggleTouchpadOverlayRequested = false;
-                ToggleTouchpadOverlay();
-            }
-
-            // ── Handle macro-requested Screen Overlay toggles ──
-            if (Volatile.Read(ref _inputManager.ToggleScreenOverlayMask) != 0)
-                ToggleScreenOverlays(Interlocked.Exchange(ref _inputManager.ToggleScreenOverlayMask, 0));
-
-            // ── Crosshairs and the magnifier (#585): their macros, the
-            //    magnifier's hold, and staying above a game ──
-            TickCrosshairs();
-
-            // ── Bliss-Box Dreamcast screens (#469): ungated, like the
-            //    macro requests above ──
-            TickBlissBox();
-
-            // ── Keyboard screens (#519): ungated too ──
-            TickKeyboardScreens();
-
-            // ── Web Menus phones (#471): ungated too, since the phone is the
-            //    point while a game holds the focus ──
-            if (_webServer != null)
-            {
-                try { _webMenus.Tick(_inputManager, _mainVm.Settings.ProfileItems); }
-                catch { /* a failed pass is rebuilt on the next tick */ }
-            }
-
-            UiThreadMeter.Lap(ref lap, "overlays");
-
-            // ── Handle macro-requested profile switch ──
-            string pendingSwitch = _inputManager.PendingProfileSwitchId;
-            if (pendingSwitch != "\0")
-            {
-                bool isManual = _inputManager.PendingProfileSwitchIsManual;
-                _inputManager.PendingProfileSwitchId = "\0";
-                _inputManager.PendingProfileSwitchIsManual = false;
-
-                // One funnel for every manual switch (the shortcut here, the
-                // status-bar switcher, and the Profiles page Load and Revert
-                // buttons). It records the override AND releases an external
-                // hold, which this site used to skip: a controller shortcut
-                // switched the profile while the script's pin stayed set, so
-                // the foreground monitor remained suppressed and the tooltip's
-                // promise that switching profiles yourself releases the hold
-                // was false on two of its three paths.
-                if (isManual)
-                    NoteManualProfileSwitch();
-
-                OnProfileSwitchRequired(pendingSwitch);
-                // Display only. The switch above has already happened, so
-                // suppressing this changes nothing but the announcement.
-                if (_mainVm.Dashboard.EnableProfileOverlay)
-                    ShowProfileSwitchOverlay(pendingSwitch);
-                _settingsService?.MarkDirty();
-            }
-
-            // ── Handle macro-requested window toggle ──
-            if (_inputManager.PendingToggleWindow)
-            {
-                _inputManager.PendingToggleWindow = false;
-                ToggleMainWindow?.Invoke();
-            }
-
-            // ── Handle macro-requested bulk VC disable/enable toggle (#91) ──
-            // Action wired by MainWindow — fans out to DeviceService.SetSlotEnabled
-            // across every created slot and redraws both cards' flames.
-            // Overlay confirmation slides in afterward with the resulting state.
-            if (_inputManager.PendingToggleVCsDisabled)
-            {
-                _inputManager.PendingToggleVCsDisabled = false;
-
-                // Skip silently when no slots are created — combo pressed with
-                // an empty config produces no observable state, so no toast.
-                bool anyCreated = false;
-                for (int i = 0; i < InputManager.MaxPads; i++)
+                // ── Feed touchpad overlay state into the virtual device ──
+                // Multi-finger path: pull the full TouchpadInputState snapshot
+                // from the overlay (slots 0..OverlayMaxFingers-1, each keyed by
+                // WPF TouchDevice.Id, with a contact id the overlay assigns when
+                // each finger lands) and forward to the engine device via
+                // UpdateStateMulti.
+                if (_touchpadOverlay?.IsVisible == true && _touchpadOverlayDevice != null)
                 {
-                    if (SettingsManager.SlotCreated[i]) { anyCreated = true; break; }
+                    var snap = _touchpadOverlay.GetMultiFingerState(out bool click);
+                    _touchpadOverlayDevice.UpdateStateMulti(snap, click);
                 }
-                if (anyCreated)
-                {
-                    ToggleVCsDisabled?.Invoke();
 
-                    // Resulting state: any created slot still enabled after the
-                    // bulk flip ⇒ we just enabled them; otherwise we disabled them.
-                    bool anyEnabled = false;
+                // ── Handle macro-requested touchpad overlay toggle ──
+                if (_inputManager.ToggleTouchpadOverlayRequested)
+                {
+                    _inputManager.ToggleTouchpadOverlayRequested = false;
+                    ToggleTouchpadOverlay();
+                }
+
+                // ── Handle macro-requested Screen Overlay toggles ──
+                if (Volatile.Read(ref _inputManager.ToggleScreenOverlayMask) != 0)
+                    ToggleScreenOverlays(Interlocked.Exchange(ref _inputManager.ToggleScreenOverlayMask, 0));
+
+                // ── Crosshairs and the magnifier (#585): their macros, the
+                //    magnifier's hold, and staying above a game ──
+                TickCrosshairs();
+
+                // ── Bliss-Box Dreamcast screens (#469): ungated, like the
+                //    macro requests above ──
+                TickBlissBox();
+
+                // ── Keyboard screens (#519): ungated too ──
+                TickKeyboardScreens();
+
+                // ── Web Menus phones (#471): ungated too, since the phone is the
+                //    point while a game holds the focus ──
+                if (_webServer != null)
+                {
+                    try { _webMenus.Tick(_inputManager, _mainVm.Settings.ProfileItems); }
+                    catch { /* a failed pass is rebuilt on the next tick */ }
+                }
+
+                UiThreadMeter.Lap(ref lap, "overlays");
+
+                // ── Handle macro-requested profile switch ──
+                string pendingSwitch = _inputManager.PendingProfileSwitchId;
+                if (pendingSwitch != "\0")
+                {
+                    bool isManual = _inputManager.PendingProfileSwitchIsManual;
+                    _inputManager.PendingProfileSwitchId = "\0";
+                    _inputManager.PendingProfileSwitchIsManual = false;
+
+                    // One funnel for every manual switch (the shortcut here, the
+                    // status-bar switcher, and the Profiles page Load and Revert
+                    // buttons). It records the override AND releases an external
+                    // hold, which this site used to skip: a controller shortcut
+                    // switched the profile while the script's pin stayed set, so
+                    // the foreground monitor remained suppressed and the tooltip's
+                    // promise that switching profiles yourself releases the hold
+                    // was false on two of its three paths.
+                    if (isManual)
+                        NoteManualProfileSwitch();
+
+                    OnProfileSwitchRequired(pendingSwitch);
+                    // Display only. The switch above has already happened, so
+                    // suppressing this changes nothing but the announcement.
+                    if (_mainVm.Dashboard.EnableProfileOverlay)
+                        ShowProfileSwitchOverlay(pendingSwitch);
+                    _settingsService?.MarkDirty();
+                }
+
+                // ── Handle macro-requested window toggle ──
+                if (_inputManager.PendingToggleWindow)
+                {
+                    _inputManager.PendingToggleWindow = false;
+                    ToggleMainWindow?.Invoke();
+                }
+
+                // ── Handle macro-requested bulk VC disable/enable toggle (#91) ──
+                // The action MainWindow wires fans out to DeviceService.SetSlotEnabled
+                // across every created slot and redraws both cards' flames.
+                // Overlay confirmation slides in afterward with the resulting state.
+                if (_inputManager.PendingToggleVCsDisabled)
+                {
+                    _inputManager.PendingToggleVCsDisabled = false;
+
+                    // Skip silently when no slots are created. A combo pressed with
+                    // an empty config produces no observable state, so no toast.
+                    bool anyCreated = false;
                     for (int i = 0; i < InputManager.MaxPads; i++)
                     {
-                        if (SettingsManager.SlotCreated[i] && SettingsManager.SlotEnabled[i])
-                        { anyEnabled = true; break; }
+                        if (SettingsManager.SlotCreated[i]) { anyCreated = true; break; }
                     }
-                    // Display only, behind its own row under Overlays
-                    // (#600 item 42). The controllers turned either way.
-                    if (_mainVm.Dashboard.EnableControllersNote)
-                        ShowVCsToggleOverlay(anyEnabled);
+                    if (anyCreated)
+                    {
+                        ToggleVCsDisabled?.Invoke();
+
+                        // Resulting state: any created slot still enabled after the
+                        // bulk flip ⇒ we just enabled them; otherwise we disabled them.
+                        bool anyEnabled = false;
+                        for (int i = 0; i < InputManager.MaxPads; i++)
+                        {
+                            if (SettingsManager.SlotCreated[i] && SettingsManager.SlotEnabled[i])
+                            { anyEnabled = true; break; }
+                        }
+                        // Display only, behind its own row under Overlays
+                        // (#600 item 42). The controllers turned either way.
+                        if (_mainVm.Dashboard.EnableControllersNote)
+                            ShowVCsToggleOverlay(anyEnabled);
+                    }
                 }
-            }
 
-            UiThreadMeter.Lap(ref lap, "macroflags");
+                UiThreadMeter.Lap(ref lap, "macroflags");
 
-            // ── Update Pad ViewModels ──
-            // Display-mirror lane: every write in UpdatePadMirrors feeds
-            // bindings and the per-frame preview views. It stops while the
-            // window cannot render, and behind a game while the focus-loss
-            // setting is off (the gameplay overlays ride their own lanes
-            // further down). The window's return runs it once at once
-            // (OnWindowRenderabilityChanged).
-            bool skipPadVmMirrors = DisplayMirrorsSuspended();
-            if (!skipPadVmMirrors)
-                UpdatePadMirrors();
+                // ── Update Pad ViewModels ──
+                // Display-mirror lane: every write in UpdatePadMirrors feeds
+                // bindings and the per-frame preview views. It stops while the
+                // window cannot render, and behind a game while the focus-loss
+                // setting is off (the gameplay overlays ride their own lanes
+                // further down). The window's return runs it once at once
+                // (OnWindowRenderabilityChanged).
+                bool skipPadVmMirrors = DisplayMirrorsSuspended();
+                if (!skipPadVmMirrors)
+                    UpdatePadMirrors();
 
-            UiThreadMeter.Lap(ref lap, "padmirrors");
+                UiThreadMeter.Lap(ref lap, "padmirrors");
 
-            UpdateHomeHeld();
+                UpdateHomeHeld();
 
-            // ── gravity low-pass for Player/World Space gyro ──
-            UpdateGravityEstimates();
+                // ── gravity low-pass for Player/World Space gyro ──
+                UpdateGravityEstimates();
 
-            UiThreadMeter.Lap(ref lap, "home+gravity");
+                UiThreadMeter.Lap(ref lap, "home+gravity");
 
-            // ── Update Dashboard ──
-            // Display-only lane (dashboard VM, slot summaries, nav counts)
-            // that takes UserDevices.SyncRoot + UserSettings.SyncRoot every
-            // tick. Two throttle tiers, because a DEACTIVATED window is not
-            // an invisible one (it can sit fully visible beside the game or
-            // on another monitor): minimized drops to 1 Hz, merely inactive
-            // drops to 5 Hz. The first tick after reactivation refreshes at
-            // full rate. Action handlers must still read ground truth, not
-            // these VMs (power toggle, Map All). The overlay lanes below
-            // (shift-layer flyout, radial menu) stay at full rate: they
-            // render DURING gameplay with the app behind.
-            // Engine half of the background-polling setting: push the
-            // user's choice and the foreground fact to the poll thread. The
-            // suspend decision itself lives in the poll loop.
-            // Written only when they change, so the engine reads a write
-            // as news.
-            bool suspendWhenBackground = !(_mainVm?.Settings?.EnablePollingOnFocusLoss ?? true);
-            if (_inputManager.SuspendWhenBackground != suspendWhenBackground)
-                _inputManager.SuspendWhenBackground = suspendWhenBackground;
-            bool hostIsForeground = IsPadForgeForeground();
-            if (_inputManager.HostIsForeground != hostIsForeground)
-                _inputManager.HostIsForeground = hostIsForeground;
+                // ── Update Dashboard ──
+                // Display-only lane (dashboard VM, slot summaries, nav counts)
+                // that takes UserDevices.SyncRoot + UserSettings.SyncRoot every
+                // tick. Two throttle tiers, because a DEACTIVATED window is not
+                // an invisible one (it can sit fully visible beside the game or
+                // on another monitor): minimized drops to 1 Hz, merely inactive
+                // drops to 5 Hz. The first tick after reactivation refreshes at
+                // full rate. Action handlers must still read ground truth, not
+                // these VMs (power toggle, Map All). The overlay lanes below
+                // (shift-layer flyout, radial menu) stay at full rate: they
+                // render DURING gameplay with the app behind.
+                // Engine half of the background-polling setting: push the
+                // user's choice and the foreground fact to the poll thread. The
+                // suspend decision itself lives in the poll loop.
+                // Written only when they change, so the engine reads a write
+                // as news.
+                bool suspendWhenBackground = !(_mainVm?.Settings?.EnablePollingOnFocusLoss ?? true);
+                if (_inputManager.SuspendWhenBackground != suspendWhenBackground)
+                    _inputManager.SuspendWhenBackground = suspendWhenBackground;
+                bool hostIsForeground = IsPadForgeForeground();
+                if (_inputManager.HostIsForeground != hostIsForeground)
+                    _inputManager.HostIsForeground = hostIsForeground;
 
-            var ambientProbe = PadForge.Common.AmbientMotionProbe.Instance;
-            long dashGateMs = ambientProbe.DashboardGateMs;
-            // The parked timer's passes come a second apart, and the tick
-            // count moves in 15.6 ms steps, so the 1 s gate takes the pass
-            // that comes at its second.
-            if (UiTimerParked && dashGateMs > ParkedIntervalMs - 100) dashGateMs = ParkedIntervalMs - 100;
-            if (BackgroundUiSuspended())
-            {
-                // Setting off and we are behind the game: stop the mirror
-                // outright. Reset the tick so the first frame after refocus
-                // refreshes at full rate, as the tiers above promise.
-                _lastGatedDashboardTick = 0;
-            }
-            else if (dashGateMs == 0
-                || Environment.TickCount64 - _lastGatedDashboardTick >= dashGateMs)
-            {
-                _lastGatedDashboardTick = Environment.TickCount64;
-                UpdateDashboard();
-            }
-
-            if (UiThreadMeter.On)
-            {
-                UiThreadMeter.GateMirrorsOff = skipPadVmMirrors ? 1 : 0;
-                UiThreadMeter.GateDashMs = (int)dashGateMs;
-                UiThreadMeter.GateHome = IsHomePageVisible ? 1 : 0;
-                UiThreadMeter.GatePad = IsPadPageVisible ? 1 : 0;
-                UiThreadMeter.GateDevices = IsDevicesPageVisible ? 1 : 0;
-            }
-            UiThreadMeter.Lap(ref lap, "dashboard");
-
-            // ── Device notes (#600): a mapped device that disconnects or
-            //    connects, each behind its own switch. Ahead of the layer
-            //    flyout, which stands in the same place and gives a note
-            //    its two seconds.
-            UpdateDeviceNotes(_mainVm.Dashboard.EnableDeviceDisconnectedNote, _mainVm.Dashboard.EnableDeviceConnectedNote);
-
-            UiThreadMeter.Lap(ref lap, "devicenotes");
-
-            // ── Drive the v3 shift-layer flyout. Polls the engine's
-            //    engagement state for the currently-selected pad and
-            //    surfaces a Win11-style bottom-center flyout with the
-            //    layer name + color whenever the slot is on a non-Base
-            //    layer.
-            UpdateShiftLayerFlyout();
-
-            UiThreadMeter.Lap(ref lap, "layerflyout");
-
-            // ── Drive the radial / touch menu overlay (#9 B-17): pull
-            //    the poll thread's engaged-menu snapshot and render /
-            //    highlight / hide accordingly. Optional (default on);
-            //    menus keep committing blind when disabled.
-            UpdateMenuOverlayWindow();
-
-            UiThreadMeter.Lap(ref lap, "menuoverlay");
-
-            // ── Drive the On-Screen Keyboard (#566): timing and the
-            //    foreground layout to the poll thread, its snapshot to the
-            //    window, and the keyboard's own changes to its menu.
-            UpdateOnScreenKeyboard();
-
-            UiThreadMeter.Lap(ref lap, "osk");
-
-            // ── The Devices page and a Pad page's mapping rows, each while
-            //    it shows ──
-            UpdatePageLanes();
-
-            UiThreadMeter.Lap(ref lap, "pages");
-
-            // ── Battery indicators (#167): slow lane, the wrapper's own cache
-            //    only refreshes every 5 s, so ticking faster reads the same
-            //    numbers. Updates the Devices rows and the pad device roster. ──
-            long nowTick = Environment.TickCount64;
-            if (nowTick - _lastBatteryUiRefreshTick >= 5000)
-            {
-                _lastBatteryUiRefreshTick = nowTick;
-                UpdateBatteryIndicators();
-            }
-
-            UiThreadMeter.Lap(ref lap, "battery");
-
-            // ── Guide Button LED (#209): slow lane. Battery mode tracks the
-            //    charge level, and Fixed mode heals from missed writes (a pad
-            //    that had not announced yet when the config was applied). The
-            //    writers change-detect, so an unchanged brightness costs no
-            //    device I/O. ──
-            if (nowTick - _lastGuideLedApplyTick >= 30000)
-            {
-                _lastGuideLedApplyTick = nowTick;
-                ApplyGuideLeds();
-            }
-
-            UiThreadMeter.Lap(ref lap, "guideled");
-
-            // ── Macro trigger recording (accumulate buttons) ──
-            UpdateMacroTriggerRecording();
-
-            // ── Macro custom-expression per-variable recording (single input) ──
-            UpdateExpressionVariableRecording();
-
-            // ── Macro-action device-axis source recording (single axis) ──
-            UpdateMacroActionAxisRecording();
-
-            UiThreadMeter.Lap(ref lap, "recording");
-
-            // ── Push ViewModel settings to PadSetting objects (runtime sync) ──
-            SyncViewModelToPadSettings();
-
-            UiThreadMeter.Lap(ref lap, "syncvm");
-
-            // ── Sync macro snapshots to engine ──
-            SyncMacroSnapshots();
-
-            UiThreadMeter.Lap(ref lap, "syncmacros");
-
-            // ── Audio rumble level meters, drawn only, while the window can
-            //    render. The detector's on and off rides
-            //    SyncViewModelToPadSettings above ──
-            if (!PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized)
-                UpdateAudioMeters();
-
-            UiThreadMeter.Lap(ref lap, "audio");
-
-            // ── Auto-idle engine when no slots are created ──
-            UpdateIdleState();
-
-            UiThreadMeter.Lap(ref lap, "idle");
-
-            // ── Auto-profile switching (check foreground window) ──
-            _foregroundMonitor?.CheckForegroundWindow();
-
-            UiThreadMeter.Lap(ref lap, "autoswitch");
-
-            // ── Problem recorder (#600): what its macros asked for, and the
-            //    program in front ──
-            TickProblemRecorder();
-
-            UiThreadMeter.Lap(ref lap, "problemrec");
-
-            // ── Profiles-page foreground readout (#175 item 8): 1 s slow
-            //    lane riding this timer like the battery lane above. Only
-            //    fed while auto-switching is enabled, matching the page,
-            //    which hides the line then (the monitor is not tracking). ──
-            if (nowTick - _lastForegroundUiRefreshTick >= 1000)
-            {
-                _lastForegroundUiRefreshTick = nowTick;
-                if (_foregroundMonitor != null && SettingsManager.EnableAutoProfileSwitching)
+                var ambientProbe = PadForge.Common.AmbientMotionProbe.Instance;
+                long dashGateMs = ambientProbe.DashboardGateMs;
+                // The parked timer's passes come a second apart, and the tick
+                // count moves in 15.6 ms steps, so the 1 s gate takes the pass
+                // that comes at its second.
+                if (UiTimerParked && dashGateMs > ParkedIntervalMs - 100) dashGateMs = ParkedIntervalMs - 100;
+                if (BackgroundUiSuspended())
                 {
-                    // Read here and now: the monitor's own last values stand
-                    // still while an external pin holds or no profile exists.
-                    var (inFront, matchedId) = ForegroundMonitorService.ReadInFront();
-                    string exe = System.IO.Path.GetFileName(inFront);
-                    _mainVm.Settings.ForegroundExeName = string.IsNullOrEmpty(exe) ? "-" : exe;
-                    _mainVm.Settings.IsForegroundMatched = matchedId != null;
-                    // The In front now line names the profile the program
-                    // loads (#574).
-                    _mainVm.Settings.ForegroundProfileName = FindProfileById(matchedId)?.Name ?? string.Empty;
+                    // Setting off and we are behind the game: stop the mirror
+                    // outright. Reset the tick so the first frame after refocus
+                    // refreshes at full rate, as the tiers above promise.
+                    _lastGatedDashboardTick = 0;
                 }
-            }
-            UiThreadMeter.Lap(ref lap, "fgreadout");
+                else if (dashGateMs == 0
+                    || Environment.TickCount64 - _lastGatedDashboardTick >= dashGateMs)
+                {
+                    _lastGatedDashboardTick = Environment.TickCount64;
+                    UpdateDashboard();
+                }
 
-            // ── The timer's rate for what comes next: parked while the
-            //    window cannot render and no duty needs the full rate ──
-            UpdateUiTimerRate();
+                if (UiThreadMeter.On)
+                {
+                    UiThreadMeter.GateMirrorsOff = skipPadVmMirrors ? 1 : 0;
+                    UiThreadMeter.GateDashMs = (int)dashGateMs;
+                    UiThreadMeter.GateHome = IsHomePageVisible ? 1 : 0;
+                    UiThreadMeter.GatePad = IsPadPageVisible ? 1 : 0;
+                    UiThreadMeter.GateDevices = IsDevicesPageVisible ? 1 : 0;
+                }
+                UiThreadMeter.Lap(ref lap, "dashboard");
+
+                // ── Device notes (#600): a mapped device that disconnects or
+                //    connects, each behind its own switch. Ahead of the layer
+                //    flyout, which stands in the same place and gives a note
+                //    its two seconds.
+                UpdateDeviceNotes(_mainVm.Dashboard.EnableDeviceDisconnectedNote, _mainVm.Dashboard.EnableDeviceConnectedNote);
+
+                UiThreadMeter.Lap(ref lap, "devicenotes");
+
+                // ── Drive the v3 shift-layer flyout. Polls the engine's
+                //    engagement state for the currently-selected pad and
+                //    surfaces a Win11-style bottom-center flyout with the
+                //    layer name + color whenever the slot is on a non-Base
+                //    layer.
+                UpdateShiftLayerFlyout();
+
+                UiThreadMeter.Lap(ref lap, "layerflyout");
+
+                // ── Drive the radial / touch menu overlay (#9 B-17): pull
+                //    the poll thread's engaged-menu snapshot and render /
+                //    highlight / hide accordingly. Optional (default on);
+                //    menus keep committing blind when disabled.
+                UpdateMenuOverlayWindow();
+
+                UiThreadMeter.Lap(ref lap, "menuoverlay");
+
+                // ── Drive the On-Screen Keyboard (#566): timing and the
+                //    foreground layout to the poll thread, its snapshot to the
+                //    window, and the keyboard's own changes to its menu.
+                UpdateOnScreenKeyboard();
+
+                UiThreadMeter.Lap(ref lap, "osk");
+
+                // ── The Devices page and a Pad page's mapping rows, each while
+                //    it shows ──
+                UpdatePageLanes();
+
+                UiThreadMeter.Lap(ref lap, "pages");
+
+                // ── Battery indicators (#167): slow lane, the wrapper's own cache
+                //    only refreshes every 5 s, so ticking faster reads the same
+                //    numbers. Updates the Devices rows and the pad device roster. ──
+                long nowTick = Environment.TickCount64;
+                if (nowTick - _lastBatteryUiRefreshTick >= 5000)
+                {
+                    _lastBatteryUiRefreshTick = nowTick;
+                    UpdateBatteryIndicators();
+                }
+
+                UiThreadMeter.Lap(ref lap, "battery");
+
+                // ── Guide Button LED (#209): slow lane. Battery mode tracks the
+                //    charge level, and Fixed mode heals from missed writes (a pad
+                //    that had not announced yet when the config was applied). The
+                //    writers change-detect, so an unchanged brightness costs no
+                //    device I/O. ──
+                if (nowTick - _lastGuideLedApplyTick >= 30000)
+                {
+                    _lastGuideLedApplyTick = nowTick;
+                    ApplyGuideLeds();
+                }
+
+                UiThreadMeter.Lap(ref lap, "guideled");
+
+                // ── Macro trigger recording (accumulate buttons) ──
+                UpdateMacroTriggerRecording();
+
+                // ── Macro custom-expression per-variable recording (single input) ──
+                UpdateExpressionVariableRecording();
+
+                // ── Macro-action device-axis source recording (single axis) ──
+                UpdateMacroActionAxisRecording();
+
+                UiThreadMeter.Lap(ref lap, "recording");
+
+                // ── Push ViewModel settings to PadSetting objects (runtime sync) ──
+                SyncViewModelToPadSettings();
+
+                UiThreadMeter.Lap(ref lap, "syncvm");
+
+                // ── Sync macro snapshots to engine ──
+                SyncMacroSnapshots();
+
+                UiThreadMeter.Lap(ref lap, "syncmacros");
+
+                // ── Audio rumble level meters, drawn only, while the window can
+                //    render. The detector's on and off rides
+                //    SyncViewModelToPadSettings above ──
+                if (!PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized)
+                    UpdateAudioMeters();
+
+                UiThreadMeter.Lap(ref lap, "audio");
+
+                // ── Auto-idle engine when no slots are created ──
+                UpdateIdleState();
+
+                UiThreadMeter.Lap(ref lap, "idle");
+
+                // ── Auto-profile switching (check foreground window) ──
+                _foregroundMonitor?.CheckForegroundWindow();
+
+                UiThreadMeter.Lap(ref lap, "autoswitch");
+
+                // ── Problem recorder (#600): what its macros asked for, and the
+                //    program in front ──
+                TickProblemRecorder();
+
+                UiThreadMeter.Lap(ref lap, "problemrec");
+
+                // ── Profiles-page foreground readout (#175 item 8): 1 s slow
+                //    lane riding this timer like the battery lane above. Only
+                //    fed while auto-switching is enabled, matching the page,
+                //    which hides the line then (the monitor is not tracking). ──
+                if (nowTick - _lastForegroundUiRefreshTick >= 1000)
+                {
+                    _lastForegroundUiRefreshTick = nowTick;
+                    if (_foregroundMonitor != null && SettingsManager.EnableAutoProfileSwitching)
+                    {
+                        // Read here and now: the monitor's own last values stand
+                        // still while an external pin holds or no profile exists.
+                        var (inFront, matchedId) = ForegroundMonitorService.ReadInFront();
+                        string exe = System.IO.Path.GetFileName(inFront);
+                        _mainVm.Settings.ForegroundExeName = string.IsNullOrEmpty(exe) ? "-" : exe;
+                        _mainVm.Settings.IsForegroundMatched = matchedId != null;
+                        // The In front now line names the profile the program
+                        // loads (#574).
+                        _mainVm.Settings.ForegroundProfileName = FindProfileById(matchedId)?.Name ?? string.Empty;
+                    }
+                }
+                UiThreadMeter.Lap(ref lap, "fgreadout");
+            }
+            finally
+            {
+                // ── The timer's rate for what comes next, after a section
+                //    that threw too: parked while the window cannot render
+                //    and no duty needs the full rate. The pass flag clears
+                //    here, so the next request posts its pass. ──
+                UpdateUiTimerRate();
+            }
         }
 
         // ─────────────────────────────────────────────
@@ -3809,10 +3833,6 @@ namespace PadForge.Services
             RefreshSwitchNfcArming();
         }
 
-        /// <summary>Bench switch: launched with PADFORGE_POLL_AWAKE set to 1,
-        /// the engine never idles, so its passes are measured with no
-        /// controller on a slot. It goes with PADFORGE_POLL_HZ
-        /// (<see cref="s_benchPollingRateHz"/>).</summary>
         /// <summary>UpdateIdleState's last word: a live virtual controller
         /// waits for its inactivity teardown, which keeps the engine awake.</summary>
         private bool _idleTeardownPending;
@@ -3821,6 +3841,10 @@ namespace PadForge.Services
         /// online, which may carry the NFC reader or the Joy-Con camera.</summary>
         private bool _mcuPadOnline;
 
+        /// <summary>Bench switch: launched with PADFORGE_POLL_AWAKE set to 1,
+        /// the engine never idles, so its passes are measured with no
+        /// controller on a slot. It goes with PADFORGE_POLL_HZ
+        /// (<see cref="s_benchPollingRateHz"/>).</summary>
         private static readonly bool s_benchStayAwake =
             Environment.GetEnvironmentVariable("PADFORGE_POLL_AWAKE") == "1";
 
@@ -3991,7 +4015,7 @@ namespace PadForge.Services
                     // combined pair's right half, #275) whose sensors are on
                     // while the hint asks for it, and tears it down when the
                     // hint stops asking, which frees the MCU for NFC
-                    // (SDL_hidapi_switch.c UpdateIR, since SDL 82219ef2f2 in
+                    // (SDL_hidapi_switch.c UpdateIR, since SDL 9d59bdbc9b in
                     // 51f408fb). The sensor bounce that once followed a flip
                     // only turned the IMU off and on, two subcommands that
                     // wait for the pad's reply under SDL's joystick lock.
@@ -4184,7 +4208,7 @@ namespace PadForge.Services
             // Snapshot devices under lock to avoid cross-thread collection-modified
             // exceptions when the engine's UpdateDevices runs concurrently.
             // A copy-only critical section: this runs at 30 Hz on the UI thread
-            // and UserDevices.SyncRoot is the SAME monitor the ~1 kHz poll
+            // and UserDevices.SyncRoot is the SAME monitor the poll
             // thread takes for device-state lookups. An earlier shape held it
             // through LINQ counts and a nested settings lock, which profiled as
             // Monitor.Enter_Slowpath contention on the poll thread. The lock
@@ -7585,7 +7609,9 @@ namespace PadForge.Services
         /// <summary>
         /// Pushes ViewModel slider values (deadzones, force feedback, linear)
         /// directly to PadSetting objects so the engine picks them up immediately.
-        /// Called at 30Hz on the UI thread. String reference writes are atomic in .NET.
+        /// Called on each UI pass: 30 Hz while the window can render or a duty
+        /// needs that rate, else the parked tick once a second and each requested
+        /// pass. String reference writes are atomic in .NET.
         /// </summary>
         private void SyncViewModelToPadSettings()
         {
@@ -7800,9 +7826,17 @@ namespace PadForge.Services
                && a.Triggers == b.Triggers && a.TriggerClickButtonMask == b.TriggerClickButtonMask;
 
         /// <summary>
-        /// Saves the current PadViewModel state to a specific device's PadSetting.
+        /// Saves the current PadViewModel state to a specific device's
+        /// PadSetting. The save writes the fields in place, so the read gate
+        /// hears of it (InputManager.NamesWritten).
         /// </summary>
         private void SaveViewModelToPadSetting(PadViewModel padVm, Guid instanceGuid, bool syncMappings = true)
+        {
+            try { WriteViewModelToPadSetting(padVm, instanceGuid, syncMappings); }
+            finally { InputManager.NamesWritten(); }
+        }
+
+        private void WriteViewModelToPadSetting(PadViewModel padVm, Guid instanceGuid, bool syncMappings)
         {
             if (VmMappingsStale || SuppressMappingEditPush) return;
             var us = SettingsManager.FindSettingByInstanceGuidAndSlot(instanceGuid, padVm.PadIndex);
@@ -11332,11 +11366,6 @@ namespace PadForge.Services
         //  Macro snapshot sync
         // ─────────────────────────────────────────────
 
-        /// <summary>
-        /// Pushes the current macro lists from PadViewModels to the engine's
-        /// MacroSnapshots array. The engine reads these atomically each cycle.
-        /// Called at 30Hz on the UI thread.
-        /// </summary>
         // Last observed "slot has a PlaySound macro" per slot, so the
         // audio reconcile is nudged exactly on transitions (add the first
         // sound macro -> transport pre-builds; remove the last one ->
@@ -11365,6 +11394,13 @@ namespace PadForge.Services
             return true;
         }
 
+        /// <summary>
+        /// Pushes the current macro lists from PadViewModels to the engine's
+        /// MacroSnapshots array. The engine reads these atomically each cycle.
+        /// Called on each UI pass: 30 Hz while the window can render or a duty
+        /// needs that rate, else the parked tick once a second and each requested
+        /// pass.
+        /// </summary>
         private void SyncMacroSnapshots()
         {
             if (_inputManager == null)
@@ -11523,6 +11559,30 @@ namespace PadForge.Services
                 }
             }
             catch { /* the port keeps whatever it had */ }
+        }
+
+        /// <summary>Fills the pressure rows a plain DualShock 3 slot was owed
+        /// at the settings load, for each owed pad now connected
+        /// (<see cref="DualShock3PressureFill.CompleteOwed"/>), with the
+        /// grids' pending edits flushed first and the filled slots' grids
+        /// rebuilt from their sets after, as a preset change rebuilds them.
+        /// One walk of the assignments when nothing is owed.</summary>
+        private void CompleteOwedDualShock3Pressure()
+        {
+            try
+            {
+                if (!DualShock3PressureFill.AnyOwed()) return;
+                _settingsService?.FlushPendingDeviceEdits();
+                var (filled, changed) = DualShock3PressureFill.CompleteOwed(slot => slot < _mainVm.Pads.Count
+                    ? (_mainVm.Pads[slot].OutputType, _mainVm.Pads[slot].ProfileId)
+                    : (VirtualControllerType.Xbox, null));
+                if (!changed) return;
+                _settingsService?.MarkDirty();
+                if (filled != null)
+                    foreach (int slot in filled)
+                        if (slot < _mainVm.Pads.Count) _mainVm.Pads[slot].RebuildMappings();
+            }
+            catch { /* the next device walk asks again */ }
         }
 
         /// <summary>Completes what each placed port owes its slots
@@ -11771,6 +11831,9 @@ namespace PadForge.Services
                 // A Bliss-Box port read through SDL's gamepad mapping can be
                 // placed once it connects.
                 CompleteOwedBlissBoxMappings();
+                // A plain DualShock 3 slot's pressure the settings load could
+                // not read from a saved record, now that the pad is here.
+                CompleteOwedDualShock3Pressure();
 
                 // Persist only when the device registry ACTUALLY changed.
                 //
@@ -12454,8 +12517,9 @@ namespace PadForge.Services
 
         /// <summary>Starts the peripheral host with the engine. Every output
         /// follows assignment, so there is no switch: the host costs a link
-        /// pass every half second and an idle worker per backend until a
-        /// device that uses one is assigned.</summary>
+        /// pass every half second while anything is lit or owed, no pass while
+        /// nothing is (PeripheralOutputHost.NextWaitMs), and an idle worker
+        /// per backend until a device that uses one is assigned.</summary>
         private void StartPeripheralOutputs()
         {
             if (_inputManager == null || _peripheralHost != null) return;
@@ -17696,7 +17760,7 @@ namespace PadForge.Services
             // to SDL's shared-handle rumble flag (user report 2026-07-05:
             // Steam Controller and Switch 2 Pro dossiers showed no rumble
             // chip despite hardware-confirmed rumble). Since fork
-            // 1e4312eb35 (#267) the 2015 Steam Controller also reports
+            // dd5b61525a (#267) the 2015 Steam Controller also reports
             // SDL_JOYSTICK_CAP_RUMBLE itself, so for that one family this
             // override is redundant but harmless.
             bool sonyLightbarPad = ud.VendorId == 0x054C
@@ -17967,106 +18031,209 @@ namespace PadForge.Services
             }
         }
 
-        /// <summary>Player/World Space gyro — low-pass-filters every
+        /// <summary>Player/World Space gyro: low-pass-filters every
         /// online accel-capable UserDevice's <c>state.Accel[]</c> into a
-        /// gravity vector. Per-device, stored in <c>_gravityState</c>.
-        /// Alpha 0.02 at 60Hz UI tick ≈ 0.5Hz cutoff: tracks slow tilt,
-        /// rejects motion impulses. The SourceCoercion gravity provider
-        /// reads this dict under <c>_gravityStateLock</c>.</summary>
+        /// gravity vector, per device in <c>_gravityState</c>, with the
+        /// shake envelope and the compass beside it. Alpha 0.02 a UI tick:
+        /// tracks slow tilt, rejects motion impulses. The SourceCoercion
+        /// providers read these dicts under <c>_gravityStateLock</c>. While
+        /// the timer is parked its passes step nothing and the poll thread
+        /// steps the same filter on the timer's own cadence
+        /// (<see cref="StepSensorFiltersWhileParked"/>), so the filter never
+        /// rests while the engine runs, and nothing reading it needs the
+        /// timer's full rate.</summary>
         private void UpdateGravityEstimates()
         {
-            const float a = 0.02f;
-            // Real tick delta for the compass integrator (#271 item 5):
-            // the UI tick is nominally 60 Hz but not guaranteed.
-            long nowTickMs = Environment.TickCount64;
-            // A parked timer has no reader of the low-pass to serve
-            // (UiDutyLive), so a parked pass steps nothing and the low-pass
-            // rests. The first step after a rest seeds each device from its
-            // first sample, as a device that connects is seeded, and counts
-            // one tick, as does the first step after a pass with no such
-            // device online.
-            bool rest = UiTimerParked;
-            if (!rest && _gravityRested)
+            if (UiTimerParked) return;
+            var all = SettingsManager.UserDevices;
+            if (all == null) return;
+            lock (all.SyncRoot)
             {
-                _gravityRested = false;
+                ReadDueCompassCalibrations(all.Items);
                 lock (_gravityStateLock)
                 {
-                    _gravityState.Clear();
-                    _gravityStateAux.Clear();
-                    _shakeState.Clear();
-                    _shakeStateAux.Clear();
+                    if (!TakeUiStep(SensorClock(), out float dt)) return;
+                    foreach (var d in all.Items)
+                    {
+                        if (d == null || !d.IsOnline) continue;
+                        var st = d.InputState;
+                        if (st == null) continue;
+                        StepSensorDevice(d, st, dt);
+                    }
                 }
-                _lastGravityTickMs = nowTickMs - UiTimerIntervalMs;
             }
-            if (!_gravityDevicesOnline && _lastGravityTickMs != 0)
-                _lastGravityTickMs = nowTickMs - UiTimerIntervalMs;
-            float dt = _lastGravityTickMs == 0
-                ? 0.016f
-                : Math.Clamp((nowTickMs - _lastGravityTickMs) / 1000f, 0.001f, 0.25f);
-            _lastGravityTickMs = nowTickMs;
-            var devs = SettingsManager.UserDevices?.Items;
-            bool stepped = false;
-            try
+        }
+
+        /// <summary>Under <c>_gravityStateLock</c>: whether this UI tick steps
+        /// the filter, and its delta, the real time since the last step
+        /// (#271 item 5), which the compass integrator and the shake envelope
+        /// read. A tick that comes less than half a tick after the poll
+        /// thread's last step is the tick that step stood for. Two UI steps
+        /// in a row measure the tick's length, the poll thread's cadence,
+        /// as an average over about 20 ticks.</summary>
+        private bool TakeUiStep(long now, out float dt)
+        {
+            dt = 0f;
+            long since = now - _lastGravityTickMs;
+            if (_lastUiStepMs == 0 && _lastGravityTickMs != 0 && since < _uiTickMs / 2)
             {
-            if (devs == null) return;
-            lock (SettingsManager.UserDevices.SyncRoot)
+                _lastUiStepMs = now;
+                return false;
+            }
+            if (_lastUiStepMs != 0)
+            {
+                // A late or skipped tick is no measure of the tick.
+                long interval = now - _lastUiStepMs;
+                if (interval >= UiTimerIntervalMs / 2 && interval < 2 * _uiTickMs)
+                    _uiTickMs += (interval - _uiTickMs) * 0.05;
+            }
+            dt = _lastGravityTickMs == 0
+                ? 0.016f
+                : Math.Clamp(since / 1000f, 0.001f, 0.25f);
+            _lastGravityTickMs = now;
+            _lastUiStepMs = now;
+            return true;
+        }
+
+        /// <summary>The most ticks the poll thread's step catches up at once,
+        /// about 48 s: after them the gravity vector stands on the held
+        /// sample to the last bit of a float (0.98^1024 is about 1e-9). A
+        /// longer gap, a sleep of the PC, steps once.</summary>
+        private const int MaxParkedCatchUpTicks = 1024;
+
+        /// <summary>Poll thread, at the start of each pass of every branch of
+        /// its loop (idle and suspended ones too), before the pass reads its
+        /// devices. A parked UI timer's passes step nothing, so the filter
+        /// steps here instead: once for each tick the timer would have run at
+        /// its full rate, on its measured cadence, each step on the sample
+        /// that tick would have read, the state the pass before left. While
+        /// the timer runs at its rate this returns at its first test.</summary>
+        private void StepSensorFiltersWhileParked()
+        {
+            if (!Volatile.Read(ref _uiTimerParked)) return;
+            long now = SensorClock();
+            if (now - Volatile.Read(ref _lastGravityTickMs) < UiTimerIntervalMs) return;
+            var all = SettingsManager.UserDevices;
+            if (all == null) return;
+            lock (all.SyncRoot)
+            {
+                ReadDueCompassCalibrations(all.Items);
+                lock (_gravityStateLock)
+                {
+                    // The grid starts at the UI's last step and runs on.
+                    double grid = _lastUiStepMs != 0 ? _lastGravityTickMs : _parkedGridMs;
+                    long owed = (long)((now - grid) / _uiTickMs);
+                    if (owed <= 0) return;
+                    if (owed > MaxParkedCatchUpTicks)
+                    {
+                        owed = 1;
+                        grid = now - _uiTickMs;
+                    }
+                    float dt = (float)(_uiTickMs / 1000.0);
+                    var devs = all.Items;
+                    for (long tick = 0; tick < owed; tick++)
+                    {
+                        foreach (var d in devs)
+                        {
+                            if (d == null || !d.IsOnline) continue;
+                            var st = d.InputState;
+                            if (st == null) continue;
+                            StepSensorDevice(d, st, dt);
+                        }
+                    }
+                    grid += owed * _uiTickMs;
+                    _parkedGridMs = grid;
+                    Volatile.Write(ref _lastGravityTickMs, (long)grid);
+                    _lastUiStepMs = 0;
+                }
+            }
+        }
+
+        /// <summary>One device's step of the filter, under the walk's locks.</summary>
+        private void StepSensorDevice(PadForge.Engine.Data.UserDevice d, PadForge.Engine.CustomInputState st, float dt)
+        {
+            const float a = 0.02f;
+            if (d.HasAccel && st.Accel != null && st.Accel.Length >= 3)
+            {
+                if (!_gravityState.TryGetValue(d.InstanceGuid, out var prev))
+                {
+                    // Seed with the first observed accel sample so the
+                    // filter converges fast on (re)connect.
+                    _gravityState[d.InstanceGuid] = (st.Accel[0], st.Accel[1], st.Accel[2]);
+                }
+                else
+                {
+                    _gravityState[d.InstanceGuid] = (
+                        prev.gx * (1f - a) + st.Accel[0] * a,
+                        prev.gy * (1f - a) + st.Accel[1] * a,
+                        prev.gz * (1f - a) + st.Accel[2] * a);
+                }
+                UpdateShakeState(_shakeState, d.InstanceGuid,
+                    st.Accel[0], st.Accel[1], st.Accel[2], dt);
+            }
+
+            // Aux (Nunchuk / left Joy-Con) twin (#199): same filter,
+            // separate dict, independent sensor stream.
+            if (d.HasAccelAux && st.AccelAux != null && st.AccelAux.Length >= 3)
+            {
+                if (!_gravityStateAux.TryGetValue(d.InstanceGuid, out var prevAux))
+                {
+                    _gravityStateAux[d.InstanceGuid] = (st.AccelAux[0], st.AccelAux[1], st.AccelAux[2]);
+                }
+                else
+                {
+                    _gravityStateAux[d.InstanceGuid] = (
+                        prevAux.gx * (1f - a) + st.AccelAux[0] * a,
+                        prevAux.gy * (1f - a) + st.AccelAux[1] * a,
+                        prevAux.gz * (1f - a) + st.AccelAux[2] * a);
+                }
+                UpdateShakeState(_shakeStateAux, d.InstanceGuid,
+                    st.AccelAux[0], st.AccelAux[1], st.AccelAux[2], dt);
+            }
+
+            UpdateCompassEstimate(d, st, dt);
+        }
+
+        /// <summary>Hands the engine what the sensor low-pass needs of its
+        /// poll thread: the step while the UI timer is parked, and the drop
+        /// of a device's state at its confirmed disconnect.</summary>
+        private void AttachSensorFilters(InputManager engine)
+        {
+            engine.SensorFilterStep = StepSensorFiltersWhileParked;
+            engine.SensorDeviceGone = ForgetSensorFilters;
+        }
+
+        /// <summary>A device's confirmed disconnect: its gravity, shake and
+        /// compass state go, so its return seeds from its first sample as a
+        /// device that connects does. A failed read marks a row offline
+        /// without this, so a Bluetooth blip keeps the state. Any thread.</summary>
+        private void ForgetSensorFilters(Guid device)
+        {
             lock (_gravityStateLock)
             {
-                foreach (var d in devs)
-                {
-                    if (d == null || !d.IsOnline) continue;
-                    var st = d.InputState;
-                    if (st == null) continue;
-                    stepped |= d.HasAccel || d.HasAccelAux
-                        || (d.Device is PadForge.Engine.SdlDeviceWrapper mw && mw.HasSwitch2Magnetometer);
-                    if (rest) continue;
-
-                    if (d.HasAccel && st.Accel != null && st.Accel.Length >= 3)
-                    {
-                        if (!_gravityState.TryGetValue(d.InstanceGuid, out var prev))
-                        {
-                            // Seed with the first observed accel sample so the
-                            // filter converges fast on (re)connect.
-                            _gravityState[d.InstanceGuid] = (st.Accel[0], st.Accel[1], st.Accel[2]);
-                        }
-                        else
-                        {
-                            _gravityState[d.InstanceGuid] = (
-                                prev.gx * (1f - a) + st.Accel[0] * a,
-                                prev.gy * (1f - a) + st.Accel[1] * a,
-                                prev.gz * (1f - a) + st.Accel[2] * a);
-                        }
-                        UpdateShakeState(_shakeState, d.InstanceGuid,
-                            st.Accel[0], st.Accel[1], st.Accel[2], dt);
-                    }
-
-                    // Aux (Nunchuk / left Joy-Con) twin (#199): same filter,
-                    // separate dict, independent sensor stream.
-                    if (d.HasAccelAux && st.AccelAux != null && st.AccelAux.Length >= 3)
-                    {
-                        if (!_gravityStateAux.TryGetValue(d.InstanceGuid, out var prevAux))
-                        {
-                            _gravityStateAux[d.InstanceGuid] = (st.AccelAux[0], st.AccelAux[1], st.AccelAux[2]);
-                        }
-                        else
-                        {
-                            _gravityStateAux[d.InstanceGuid] = (
-                                prevAux.gx * (1f - a) + st.AccelAux[0] * a,
-                                prevAux.gy * (1f - a) + st.AccelAux[1] * a,
-                                prevAux.gz * (1f - a) + st.AccelAux[2] * a);
-                        }
-                        UpdateShakeState(_shakeStateAux, d.InstanceGuid,
-                            st.AccelAux[0], st.AccelAux[1], st.AccelAux[2], dt);
-                    }
-
-                    UpdateCompassEstimate(d, st, dt);
-                }
+                _gravityState.Remove(device);
+                _gravityStateAux.Remove(device);
+                _shakeState.Remove(device);
+                _shakeStateAux.Remove(device);
+                _compassState.Remove(device);
+                _compassCorr.Remove(device);
             }
-            }
-            finally
+        }
+
+        /// <summary>The engine's stop: every device's gravity, shake and
+        /// compass state goes, so a start seeds each from its first sample.
+        /// The stop closes its devices without the confirmed-disconnect path
+        /// (<see cref="ForgetSensorFilters"/>). Any thread.</summary>
+        private void ForgetAllSensorFilters()
+        {
+            lock (_gravityStateLock)
             {
-                _gravityDevicesOnline = stepped;
-                if (rest && stepped) _gravityRested = true;
+                _gravityState.Clear();
+                _gravityStateAux.Clear();
+                _shakeState.Clear();
+                _shakeStateAux.Clear();
+                _compassState.Clear();
+                _compassCorr.Clear();
             }
         }
 
@@ -18101,17 +18268,30 @@ namespace PadForge.Services
 
         // ── #271 item 5: compass-anchored yaw ──
         // Per-device integrated-yaw estimate + published correction rate.
-        // All under _gravityStateLock (written here on the UI tick, read
-        // by the provider from the poll thread).
+        // All under _gravityStateLock (written on the UI tick, or on the
+        // poll thread while the UI timer is parked, and read by the
+        // provider from the poll thread). _lastGravityTickMs is the time of
+        // the last step of either.
         private long _lastGravityTickMs;
 
-        /// <summary>The last pass found an online device the low-pass steps:
-        /// an accelerometer, an auxiliary one, or a Switch 2 magnetometer.
-        /// The UI timer keeps its rate while one is online (UiDutyLive).</summary>
-        private bool _gravityDevicesOnline;
+        /// <summary>When the last UI step ran, or 0 after a step of the poll
+        /// thread.</summary>
+        private long _lastUiStepMs;
 
-        /// <summary>A parked pass skipped the low-pass for a device it steps.</summary>
-        private bool _gravityRested;
+        /// <summary>The UI timer's tick as its steps measure it, the poll
+        /// thread's cadence while the timer is parked. A 33 ms
+        /// DispatcherTimer ticks on the third 15.625 ms step of the Windows
+        /// timer: 210 to 214 ticks in 10 s, measured with the window
+        /// minimized before the timer parked.</summary>
+        private double _uiTickMs = 46.875;
+
+        /// <summary>The poll thread's last step on its grid, to the fraction
+        /// of a millisecond.</summary>
+        private double _parkedGridMs;
+
+        /// <summary>The clock both steppers read. A test seam.</summary>
+        internal Func<long> SensorClock = () => Environment.TickCount64;
+
         private readonly Dictionary<Guid, (float integYaw, bool seeded)> _compassState = new();
 
         // Figure-8 magnetometer calibration capture (#271 item 5): the
@@ -18127,9 +18307,12 @@ namespace PadForge.Services
         /// <summary>Starts or finishes the magnetometer calibration for
         /// the device. Returns true when a capture is now RUNNING. On
         /// finish, writes the bias triple + field norm to every
-        /// assignment row's PadSetting for the device and marks dirty.</summary>
+        /// assignment row's PadSetting for the device and marks dirty. The
+        /// rows are written after _gravityStateLock is let go, so nothing
+        /// that holds it waits for UserSettings.SyncRoot.</summary>
         public bool ToggleMagCalibration(Guid deviceGuid)
         {
+            float bx, by, bz, norm;
             lock (_gravityStateLock)
             {
                 if (_magCalGuid != deviceGuid)
@@ -18145,9 +18328,9 @@ namespace PadForge.Services
                 if (_magCalSamples.Count < 16 || _magCalMinX > _magCalMaxX)
                     return false; // too little rotation captured; keep the old calibration
 
-                float bx = (_magCalMinX + _magCalMaxX) * 0.5f;
-                float by = (_magCalMinY + _magCalMaxY) * 0.5f;
-                float bz = (_magCalMinZ + _magCalMaxZ) * 0.5f;
+                bx = (_magCalMinX + _magCalMaxX) * 0.5f;
+                by = (_magCalMinY + _magCalMaxY) * 0.5f;
+                bz = (_magCalMinZ + _magCalMaxZ) * 0.5f;
                 var mags = new List<float>(_magCalSamples.Count);
                 foreach (var s in _magCalSamples)
                 {
@@ -18155,56 +18338,61 @@ namespace PadForge.Services
                     mags.Add((float)Math.Sqrt(dx * dx + dy * dy + dz * dz));
                 }
                 mags.Sort();
-                float norm = mags[mags.Count / 2];
+                norm = mags[mags.Count / 2];
                 _magCalSamples.Clear();
                 if (norm <= 0f) return false;
+            }
 
-                var settings = SettingsManager.UserSettings;
-                if (settings != null)
+            var settings = SettingsManager.UserSettings;
+            if (settings != null)
+            {
+                var inv = System.Globalization.CultureInfo.InvariantCulture;
+                lock (settings.SyncRoot)
                 {
-                    var inv = System.Globalization.CultureInfo.InvariantCulture;
-                    lock (settings.SyncRoot)
+                    foreach (var us in settings.Items)
                     {
-                        foreach (var us in settings.Items)
-                        {
-                            if (us == null || us.InstanceGuid != deviceGuid || us.MapTo < 0) continue;
-                            var ps = us.GetPadSetting();
-                            if (ps == null) continue;
-                            ps.MagBiasX = bx.ToString(inv);
-                            ps.MagBiasY = by.ToString(inv);
-                            ps.MagBiasZ = bz.ToString(inv);
-                            ps.MagFieldNorm = norm.ToString(inv);
-                        }
+                        if (us == null || us.InstanceGuid != deviceGuid || us.MapTo < 0) continue;
+                        var ps = us.GetPadSetting();
+                        if (ps == null) continue;
+                        ps.MagBiasX = bx.ToString(inv);
+                        ps.MagBiasY = by.ToString(inv);
+                        ps.MagBiasZ = bz.ToString(inv);
+                        ps.MagFieldNorm = norm.ToString(inv);
                     }
                 }
-                _compassCalCache.Remove(deviceGuid);
-                _compassState.Remove(deviceGuid);
-                _settingsService?.MarkDirty();
-                return false;
             }
+            lock (_gravityStateLock)
+            {
+                _compassCalCache.TryRemove(deviceGuid, out _);
+                _compassState.Remove(deviceGuid);
+            }
+            _settingsService?.MarkDirty();
+            return false;
         }
 
         private readonly Dictionary<Guid, float> _compassCorr = new();
-        private readonly Dictionary<Guid, (float bx, float by, float bz, float norm, long readMs)> _compassCalCache = new();
+        /// <summary>Each magnetometer device's calibration and when it was
+        /// read. Written before the walk takes _gravityStateLock
+        /// (<see cref="ReadDueCompassCalibrations"/>) and read under it, so
+        /// it is a concurrent map.</summary>
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, (float bx, float by, float bz, float norm, long readMs)> _compassCalCache = new();
 
-        /// <summary>One device's compass step, inside the gravity walk's
-        /// locks (UserDevices before UserSettings is the canonical order,
-        /// and the 250 ms calibration re-read below takes UserSettings).
-        /// Uncalibrated (field norm 0) or interference-rejected samples
-        /// publish NOTHING, so the evaluator's correction is null and the
-        /// yaw lane is byte-identical to pre-compass behavior.</summary>
-        private void UpdateCompassEstimate(PadForge.Engine.Data.UserDevice d, PadForge.Engine.CustomInputState st, float dt)
+        /// <summary>Reads the compass calibration, bias and field norm from
+        /// the first assignment row's PadSetting (the firstPadSetting
+        /// convention), of every online device with a magnetometer whose copy
+        /// is 250 ms old. Both walks call it under UserDevices.SyncRoot and
+        /// before they take _gravityStateLock (UserDevices before
+        /// UserSettings is the canonical order), so nothing that holds
+        /// _gravityStateLock waits for UserSettings.SyncRoot.</summary>
+        private void ReadDueCompassCalibrations(IEnumerable<PadForge.Engine.Data.UserDevice> devices)
         {
-            if (!(d.Device is PadForge.Engine.SdlDeviceWrapper w) || !w.HasSwitch2Magnetometer)
-                return;
-            var guid = d.InstanceGuid;
-            float yawRate = (st.Gyro != null && st.Gyro.Length >= 3) ? st.Gyro[1] : 0f;
-
-            // 250 ms calibration cache: bias + field norm from the FIRST
-            // assignment row's PadSetting (the firstPadSetting convention).
             long nowMs = Environment.TickCount64;
-            if (!_compassCalCache.TryGetValue(guid, out var cal) || nowMs - cal.readMs >= 250)
+            foreach (var d in devices)
             {
+                if (d == null || !d.IsOnline || d.InputState == null) continue;
+                if (!(d.Device is PadForge.Engine.SdlDeviceWrapper w) || !w.HasSwitch2Magnetometer) continue;
+                var guid = d.InstanceGuid;
+                if (_compassCalCache.TryGetValue(guid, out var cached) && nowMs - cached.readMs < 250) continue;
                 float bx = 0f, by = 0f, bz = 0f, norm = 0f;
                 var settings = SettingsManager.UserSettings;
                 if (settings != null)
@@ -18227,9 +18415,26 @@ namespace PadForge.Services
                         norm = TryParseFloatPs(ps.MagFieldNorm, 0f);
                     }
                 }
-                cal = (bx, by, bz, norm, nowMs);
-                _compassCalCache[guid] = cal;
+                _compassCalCache[guid] = (bx, by, bz, norm, nowMs);
             }
+        }
+
+        /// <summary>One device's compass step, inside the gravity walk's
+        /// locks. Its calibration is the copy the walk read before it took
+        /// _gravityStateLock (<see cref="ReadDueCompassCalibrations"/>).
+        /// Uncalibrated (field norm 0) or interference-rejected samples
+        /// publish NOTHING, so the evaluator's correction is null and the
+        /// yaw lane is byte-identical to pre-compass behavior.</summary>
+        private void UpdateCompassEstimate(PadForge.Engine.Data.UserDevice d, PadForge.Engine.CustomInputState st, float dt)
+        {
+            if (!(d.Device is PadForge.Engine.SdlDeviceWrapper w) || !w.HasSwitch2Magnetometer)
+                return;
+            var guid = d.InstanceGuid;
+            float yawRate = (st.Gyro != null && st.Gyro.Length >= 3) ? st.Gyro[1] : 0f;
+
+            // The calibration the walk read, bias + field norm. A device
+            // with none yet reads as uncalibrated (norm 0) for this step.
+            _compassCalCache.TryGetValue(guid, out var cal);
 
             // Calibration capture rides the same tick.
             if (_magCalGuid == guid && w.Switch2MagActive)
@@ -18571,6 +18776,10 @@ namespace PadForge.Services
                 foreach (var pad in _mainVm.Pads)
                     pad?.RekeyDeviceConfig(oldGuid, newGuid);
             }
+            // The sources, macros and pad settings changed in place. The
+            // read pause hears of it after the last of them is written.
+            InputManager.NoteConfigurationEdited();
+            InputManager.NoteNamesMoved();
 
             if (vmUsable && _mainVm?.Pads != null)
             {
@@ -19246,7 +19455,7 @@ namespace PadForge.Services
                 // Plain loop: FirstOrDefault allocates a closure +
                 // delegate + enumerator per call inside the lock, and
                 // this is the ButtonHeldProvider body, invoked per
-                // engage-descriptor read per 1 kHz tick.
+                // engage-descriptor read per poll tick.
                 for (int i = 0; i < devices.Count; i++)
                 {
                     var d = devices[i];
@@ -19743,6 +19952,16 @@ namespace PadForge.Services
 
         // ── Per-variable recording state for the macro custom-expression editor ──
         private MacroExpressionVariable _recordingVariable;
+
+        /// <summary>Whether a recorder the window started listens to every
+        /// device: a macro's trigger, a macro variable, a macro axis source,
+        /// or a mapping row (the pad page's recorder). Each reads the states
+        /// the engine keeps on the window's timer and goes on with the window
+        /// in the tray, so the read gate reads every device meanwhile. Read
+        /// on the poll thread.</summary>
+        private bool WindowRecorderListens()
+            => _recordingMacro != null || _recordingVariable != null || _recordingAxisSourceAction != null
+               || Views.PadPage.Recorder?.IsRecording == true;
         private int _recordingVariablePadIndex;
         private DateTime _recordingVariableStartTime;
         /// <summary>Snapshot of axis values at the start of variable recording.
@@ -20898,6 +21117,7 @@ namespace PadForge.Services
                         PadSettingChecksum = ps.PadSettingChecksum,
                         BlissBoxOwed = us.BlissBoxOwed,
                         BlissBoxKeptTargets = us.BlissBoxKeptTargets,
+                        DualShock3PressureOwed = us.DualShock3PressureOwed,
                     });
 
                     if (seen.Add(ps.PadSettingChecksum))
@@ -21537,6 +21757,8 @@ namespace PadForge.Services
                     }
                 }
             }
+            InputManager.NoteConfigurationEdited();
+            InputManager.NoteNamesMoved();
         }
 
         /// <summary>
@@ -21696,7 +21918,7 @@ namespace PadForge.Services
             lock (SettingsManager.UserSettings.SyncRoot)
             {
                 var assignments = new System.Collections.Generic.Dictionary<UserSetting,
-                    (int MapTo, PadSetting Ps, BlissBoxOwedMapping Owed, string[] Kept)>();
+                    (int MapTo, PadSetting Ps, BlissBoxOwedMapping Owed, string[] Kept, bool Ds3PressureOwed)>();
                 var consumed = new System.Collections.Generic.HashSet<UserSetting>();
 
                 if (profile.Entries != null && profile.Entries.Length > 0 &&
@@ -21777,7 +21999,8 @@ namespace PadForge.Services
                         }
 
                         consumed.Add(us);
-                        assignments[us] = (entry.MapTo, template.CloneDeep(), entry.BlissBoxOwed, entry.BlissBoxKeptTargets);
+                        assignments[us] = (entry.MapTo, template.CloneDeep(), entry.BlissBoxOwed, entry.BlissBoxKeptTargets,
+                            entry.DualShock3PressureOwed);
                     }
                 }
 
@@ -21803,6 +22026,7 @@ namespace PadForge.Services
                         // reused row never keeps the outgoing profile's.
                         us.BlissBoxOwed = assign.Owed;
                         us.BlissBoxKeptTargets = assign.Kept;
+                        us.DualShock3PressureOwed = assign.Ds3PressureOwed;
                     }
                     else if (us.MapTo >= 0)
                     {

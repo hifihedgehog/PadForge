@@ -85,6 +85,11 @@ namespace PadForge.Tests
         /// <summary>Every line seen so far.</summary>
         public string Seen => _seen.ToString();
 
+        /// <summary>Runs the interpreter above normal priority, so programs
+        /// at normal priority that fill every core cannot hold it off the
+        /// processor.</summary>
+        public void RunAboveNormal() => _process.PriorityClass = ProcessPriorityClass.AboveNormal;
+
         /// <summary>The next line that starts with
         /// <paramref name="prefix"/>. A line of an error ends the
         /// wait.</summary>

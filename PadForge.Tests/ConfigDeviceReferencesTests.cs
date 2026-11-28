@@ -158,6 +158,39 @@ namespace PadForge.Tests
             Assert.Contains(entry, found);
         }
 
+        /// <summary>A macro in the legacy form, its trigger in the single
+        /// device fields, is walked with no getter run: its trigger device
+        /// is found, and the list its trigger inputs build on first read is
+        /// still unbuilt after the walk, for the window's thread to build.</summary>
+        [Fact]
+        public void ALegacyMacrosTriggerIsFound_AndItsTriggerInputsAreLeftUnbuilt()
+        {
+            Guid trigger = Guid.NewGuid(), pov = Guid.NewGuid(), action = Guid.NewGuid(), variable = Guid.NewGuid();
+            var legacy = new MacroItem { TriggerDeviceGuid = trigger, TriggerRawButtons = new[] { 3, 4 } };
+            var hat = new MacroItem { TriggerDeviceGuid = pov, TriggerPovs = new[] { "0:9000" } };
+            legacy.Actions.Add(new MacroAction { SourceDeviceGuid = action });
+            legacy.TriggerExpressionVariables.Add(new MacroExpressionVariable { DeviceGuid = variable });
+            // A compiled trigger expression is held in a field of an engine
+            // type, which the walk enters.
+            legacy.TriggerExpression = "a + b";
+            Assert.True(legacy.TriggerExpressionCompiled.IsValid);
+            // The editor's option lists, read as the window does, leave
+            // nothing behind for the walk.
+            _ = legacy.Actions[0].DisconnectDeviceOptions;
+            _ = legacy.TriggerExpressionVariables[0].ConnectionDeviceOptions;
+            var lazy = typeof(MacroItem).GetField("_triggerInputEntries", BindingFlags.NonPublic | BindingFlags.Instance);
+            Assert.Null(lazy.GetValue(legacy));
+            var found = new HashSet<Guid>();
+            ConfigDeviceReferences.Collect(new[] { new[] { legacy, hat } }, found);
+            // Exactly what the macros name: a field the walk reads that held
+            // more (a cache of every device) would keep every read alive.
+            Assert.Equal(new HashSet<Guid> { trigger, pov, action, variable }, found);
+            Assert.Null(lazy.GetValue(legacy));
+            Assert.Null(lazy.GetValue(hat));
+            // The window's thread builds it as before, with both entries.
+            Assert.Equal(2, legacy.GetTriggerInputEntries().Count);
+        }
+
         [Fact]
         public void AGuidWrittenInAStringIsFound_InEitherForm()
         {

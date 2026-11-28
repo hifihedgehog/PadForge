@@ -135,13 +135,14 @@ namespace PadForge.Common.Input
         {
             _attached = true;
             _open[EndpointId] = this;
+            RaiseOpenChanged();
             return true;
         }
 
         public void Dispose()
         {
             _attached = false;
-            _open.TryRemove(EndpointId, out _);
+            if (_open.TryRemove(EndpointId, out _)) RaiseOpenChanged();
         }
 
         /// <summary>Recognition landed on this endpoint's session: pulse the
@@ -156,6 +157,16 @@ namespace PadForge.Common.Input
                 if (registryButton > 0 && registryButton < dev._pulseUntil.Length)
                     dev._pulseUntil[registryButton] = until;
             }
+        }
+
+        /// <summary>Raised when a microphone device opens or closes, the list
+        /// <see cref="OpenEndpoints"/> reads. Any thread. Handlers must not
+        /// block.</summary>
+        public static event Action OpenChanged;
+
+        private static void RaiseOpenChanged()
+        {
+            try { OpenChanged?.Invoke(); } catch { }
         }
 
         /// <summary>Endpoint IDs of every open microphone device, for the

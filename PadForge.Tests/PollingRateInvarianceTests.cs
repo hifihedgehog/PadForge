@@ -419,7 +419,7 @@ namespace PadForge.Tests
         {
             string loop = Read("PadForge.App/Common/Input/InputManager.cs");
             Assert.Contains("HoldFineClock(ref fineClock, false);", Between(loop, "if (BeginIdlePoll())", "Thread.Sleep(50);"));
-            Assert.Contains("HoldFineClock(ref fineClock, false);", Between(loop, "if (ApplyFocusSuspension())", "Thread.Sleep(100);"));
+            Assert.Contains("HoldFineClock(ref fineClock, false);", Between(loop, "if (BeginSuspendedPass())", "RestSuspended(100, generation, usioOwner);"));
             Assert.Contains("HoldFineClock(ref fineClock, rateHz > FineClockAboveHz);", loop);
         }
 

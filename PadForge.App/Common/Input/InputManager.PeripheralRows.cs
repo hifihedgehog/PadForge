@@ -58,7 +58,7 @@ namespace PadForge.Common.Input
                     _peripheralRows.TryGetValue(kind, out var row);
                     if (row != null)
                     {
-                        bool removedByUser = FindOnlineDeviceByInstanceGuid(row.InstanceGuid) == null;
+                        bool removedByUser = FindFirstDeviceByInstanceGuid(row.InstanceGuid) == null;
                         if (!wanted || removedByUser)
                         {
                             RetirePeripheralRow(kind);
@@ -102,7 +102,7 @@ namespace PadForge.Common.Input
                 bool listed = false;
                 foreach (var unit in wanted)
                     if (unit.Path == pair.Key) { listed = true; break; }
-                bool removedByUser = listed && FindOnlineDeviceByInstanceGuid(pair.Value.InstanceGuid) == null;
+                bool removedByUser = listed && FindFirstDeviceByInstanceGuid(pair.Value.InstanceGuid) == null;
                 if (!listed || removedByUser) (retire ??= new List<OutputPath>()).Add(pair.Key);
                 if (!listed) MarkChanged(ref changed, "peripheral", "- " + pair.Value.Name + " (unit gone)");
                 else if (removedByUser) MarkChanged(ref changed, "peripheral", "- " + pair.Value.Name + " (removed by user)");
@@ -117,7 +117,7 @@ namespace PadForge.Common.Input
                     // serial port does from its device's answer.
                     if (open.Rename(unit))
                     {
-                        FindOnlineDeviceByInstanceGuid(open.InstanceGuid)?.LoadInstance(open.InstanceGuid, open.Name, open.ProductGuid, open.Name);
+                        FindFirstDeviceByInstanceGuid(open.InstanceGuid)?.LoadInstance(open.InstanceGuid, open.Name, open.ProductGuid, open.Name);
                         MarkChanged(ref changed, "peripheral", "~ " + open.Name);
                     }
                     continue;
@@ -149,7 +149,7 @@ namespace PadForge.Common.Input
             // removed from the Devices page, so both key on the id.
             PeripheralOutputs.StopHaptics(row.InstanceGuid);
             PeripheralOutputs.ReleaseDevice(row.InstanceGuid);
-            var ud = FindOnlineDeviceByInstanceGuid(row.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(row.InstanceGuid);
             if (ud != null)
             {
                 ud.IsOnline = false;
@@ -168,7 +168,7 @@ namespace PadForge.Common.Input
             // record may already be gone, removed from the Devices page, so
             // the release keys on the id.
             PeripheralOutputs.ReleaseDevice(row.InstanceGuid);
-            var ud = FindOnlineDeviceByInstanceGuid(row.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(row.InstanceGuid);
             if (ud != null)
             {
                 ud.IsOnline = false;

@@ -198,6 +198,29 @@ namespace PadForge.Tests
             Assert.Equal(32, BluetoothLinkHelper.CapabilitiesExSize);
         }
 
+        /// <summary>The idle timeout's XInput power-off finds its slot by VID
+        /// and PID. An Xbox 360 wireless pad on its receiver answers
+        /// XInputGetCapabilitiesEx with VID 0, PID 0 and the wireless flag
+        /// (OpenXInput's XUSB 1.1 translate for 045E:0719), and SDL names it
+        /// 045E:02A1 (SDL_xinputjoystick.c:116-120), so the slot must be read
+        /// as 045E:02A1 too, or the walk never finds the pad.</summary>
+        [Fact]
+        public void XInputPowerOffWalk_Reads360WirelessPadAsSdlNamesIt()
+        {
+            var wireless360 = new BluetoothLinkHelper.XINPUT_CAPABILITIES_EX { Flags = 0x0002 };
+            Assert.True(BluetoothLinkHelper.CapsMatch(wireless360, 0x045E, 0x02A1));
+            Assert.False(BluetoothLinkHelper.CapsMatch(wireless360, 0x045E, 0x028E));
+
+            // Without the wireless flag a zero PID is no pad SDL names.
+            var zero = new BluetoothLinkHelper.XINPUT_CAPABILITIES_EX();
+            Assert.False(BluetoothLinkHelper.CapsMatch(zero, 0x045E, 0x02A1));
+
+            // A pad with its own VID and PID matches on them alone.
+            var series = new BluetoothLinkHelper.XINPUT_CAPABILITIES_EX { VendorId = 0x045E, ProductId = 0x0B13, Flags = 0x0002 };
+            Assert.True(BluetoothLinkHelper.CapsMatch(series, 0x045E, 0x0B13));
+            Assert.False(BluetoothLinkHelper.CapsMatch(series, 0x045E, 0x02A1));
+        }
+
         // ── Idle truth table (gamepad absolute test) ──
 
         private static CustomInputState NeutralGamepadState()

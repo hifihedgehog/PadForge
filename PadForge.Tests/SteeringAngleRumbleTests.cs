@@ -7,6 +7,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Serialization;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -558,6 +559,189 @@ public class SteeringAngleRumbleTests
         Assert.Equal(0, rig.Manager.ReadSteeringAngleFrame(0));
         rig.Feedback();
         Assert.Empty(rig.Output.Sent);
+    }
+
+    // ── The steering lock's trigger resistance, one value per slot per pass ──
+
+    private const int ResistanceSlot = 3;
+    private const string SteeringTarget = "LeftThumbAxisX";
+
+    private static MappingSet SteeringRows()
+    {
+        var set = new MappingSet();
+        var row = new MappingRow { Target = SteeringTarget };
+        row.Sources.Add(new MappingSource { Kind = "WindingStick", Descriptor = "Axis 0" });
+        set.Rows.Add(row);
+        return set;
+    }
+
+    /// <summary>Sets how close the slot's steering row is to lock, as its
+    /// winding stick's evaluation records it.</summary>
+    private static void Approach(double output)
+    {
+        var runtime = (SourceKindRuntime)typeof(InputManager).GetMethod("GetSlotSourceKindRuntime", BindingFlags.NonPublic | BindingFlags.Static)!
+            .Invoke(null, new object[] { ResistanceSlot })!;
+        var update = typeof(SourceKindRuntime).GetMethods(Private)
+            .Single(m => m.Name == "UpdateLock" && m.GetParameters()[0].ParameterType == typeof(ValueTuple<int, string, int>));
+        update.Invoke(runtime, new object[] { (ResistanceSlot, SteeringTarget, 0), output, null });
+    }
+
+    private static void Feedback(InputManager manager, MappingSet rows, PadSetting ps, UserDevice device)
+        => manager.GetType().GetMethod("ApplySteeringLockFeedback", Private)!.Invoke(manager, new object[] { rows, ResistanceSlot, ps, device });
+
+    /// <summary>Two devices on a slot feed the steering resistance in one
+    /// pass, in either order. The slot takes the larger, where the device read
+    /// last used to set it, so a second device with the feedback off cleared
+    /// the first's resistance.</summary>
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void TwoDevicesOnASlot_TheSlotTakesTheLargerResistance(bool steeringDeviceFirst)
+    {
+        var manager = new InputManager();
+        var rows = SteeringRows();
+        var on = new PadSetting { SteeringLockATResistanceEnabled = "1" };
+        var off = new PadSetting();
+        var steering = new UserDevice { InstanceGuid = Guid.NewGuid() };
+        var other = new UserDevice { InstanceGuid = Guid.NewGuid() };
+        Approach(0.8);
+        try
+        {
+            Invoke(manager, "BeginSteeringResistancePass");
+            if (steeringDeviceFirst) { Feedback(manager, rows, on, steering); Feedback(manager, rows, off, other); }
+            else { Feedback(manager, rows, off, other); Feedback(manager, rows, on, steering); }
+            Invoke(manager, "PublishSteeringResistance");
+            Assert.InRange(manager.SteeringAtResistance[ResistanceSlot], 0.79f, 0.81f);
+
+            // A test target on the slot feeds alone, and one absent from the
+            // slot leaves nothing to feed it.
+            manager.TestRumbleTargetGuid[ResistanceSlot] = steering.InstanceGuid;
+            Invoke(manager, "BeginSteeringResistancePass");
+            Feedback(manager, rows, on, other);
+            Feedback(manager, rows, on, steering);
+            Invoke(manager, "PublishSteeringResistance");
+            Assert.InRange(manager.SteeringAtResistance[ResistanceSlot], 0.79f, 0.81f);
+            manager.TestRumbleTargetGuid[ResistanceSlot] = Guid.NewGuid();
+            Invoke(manager, "BeginSteeringResistancePass");
+            Feedback(manager, rows, on, steering);
+            Invoke(manager, "PublishSteeringResistance");
+            Assert.Equal(0f, manager.SteeringAtResistance[ResistanceSlot]);
+        }
+        finally
+        {
+            Approach(0);
+        }
+    }
+
+    /// <summary>A slot whose device is gone ends the pass at no resistance,
+    /// where its last reading used to stay and the dispatcher kept applying
+    /// it. A device whose input is away for a moment keeps its value, as its
+    /// output states do.</summary>
+    [Fact]
+    public void ASlotNoDeviceFeeds_EndsAtNoResistance_AndAMomentaryGapKeepsIt()
+    {
+        var settings = SettingsManager.UserSettings;
+        var devices = SettingsManager.UserDevices;
+        try
+        {
+            var manager = new InputManager();
+            var id = Guid.NewGuid();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices = new DeviceCollection();
+            var row = new UserSetting { InstanceGuid = id, MapTo = ResistanceSlot };
+            row.SetPadSetting(new PadSetting { SteeringLockATResistanceEnabled = "1" });
+            SettingsManager.UserSettings.Items.Add(row);
+
+            // Online with no input yet: the value stays.
+            SettingsManager.UserDevices.Items.Add(new UserDevice { InstanceGuid = id, IsOnline = true });
+            manager.SteeringAtResistance[ResistanceSlot] = 0.6f;
+            Invoke(manager, "UpdateOutputStates");
+            Assert.Equal(0.6f, manager.SteeringAtResistance[ResistanceSlot]);
+
+            // Gone: no device feeds the slot.
+            SettingsManager.UserDevices.Items.Clear();
+            Invoke(manager, "UpdateOutputStates");
+            Assert.Equal(0f, manager.SteeringAtResistance[ResistanceSlot]);
+        }
+        finally
+        {
+            SettingsManager.UserSettings = settings;
+            SettingsManager.UserDevices = devices;
+        }
+    }
+
+    /// <summary>A second device assigned to the slot and switched off or
+    /// unplugged, or online with no input yet, leaves the steering device's
+    /// resistance to follow its stick, pass after pass, in either order of
+    /// the two rows. The steering device going offline in turn ends the slot
+    /// at no resistance beside an offline row, and keeps it beside an online
+    /// one that has no input yet. An offline row once kept the slot's value
+    /// on every pass.</summary>
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    [InlineData(false, true)]
+    public void AnOfflineSecondDevice_LeavesTheResistanceFollowingTheSteeringDevice(bool offlineRowFirst, bool onlineWithNoInput)
+    {
+        var settings = SettingsManager.UserSettings;
+        var devices = SettingsManager.UserDevices;
+        var sets = SettingsManager.SlotMappingSets;
+        try
+        {
+            var manager = new InputManager();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            var rows = new MappingSet();
+            var row = new MappingRow { Target = SteeringTarget };
+            row.Sources.Add(new MappingSource { Kind = "AngleToAxisX", Descriptor = "Axis 0", ParamYDescriptor = "Axis 1" });
+            rows.Rows.Add(row);
+            SettingsManager.SlotMappingSets[ResistanceSlot] = rows;
+
+            var steering = new UserDevice { InstanceGuid = Guid.NewGuid(), IsOnline = true, InputState = new CustomInputState() };
+            var off = new UserDevice { InstanceGuid = Guid.NewGuid(), IsOnline = onlineWithNoInput };
+            UserSetting Assign(UserDevice d)
+            {
+                var us = new UserSetting { InstanceGuid = d.InstanceGuid, MapTo = ResistanceSlot };
+                us.SetPadSetting(new PadSetting { SteeringLockATResistanceEnabled = "1" });
+                return us;
+            }
+            float Pass(int axisX)
+            {
+                steering.InputState.Axis[0] = axisX;
+                steering.InputState.Axis[1] = 32768;
+                Invoke(manager, "UpdateOutputStates");
+                return manager.SteeringAtResistance[ResistanceSlot];
+            }
+            // The positive control: the steering device alone feeds the slot.
+            SettingsManager.UserDevices.Items.Add(steering);
+            SettingsManager.UserSettings.Items.Add(Assign(steering));
+            float alone = Pass(65535);
+            Assert.True(alone > 0.9f, $"the steering device alone fed {alone} at full lock");
+            Assert.Equal(0f, Pass(32768));
+
+            SettingsManager.UserDevices.Items.Add(off);
+            if (offlineRowFirst) SettingsManager.UserSettings.Items.Insert(0, Assign(off));
+            else SettingsManager.UserSettings.Items.Add(Assign(off));
+            float full = Pass(65535);
+            Assert.True(full > 0.9f, $"the steering device fed {full} at full lock");
+            float half = Pass(32768 + 16384);
+            Assert.True(half > 0.1f && half < full, $"the resistance did not follow the stick back: {half} after {full}");
+            Assert.True(Pass(65535) > 0.9f, "the resistance did not follow the stick to lock again");
+
+            steering.IsOnline = false;
+            float last = Pass(65535);
+            if (onlineWithNoInput) Assert.True(last > 0.9f, $"the row with no input yet did not keep the value: {last}");
+            else Assert.Equal(0f, last);
+        }
+        finally
+        {
+            SettingsManager.UserSettings = settings;
+            SettingsManager.UserDevices = devices;
+            SettingsManager.SlotMappingSets = sets;
+            Approach(0);
+        }
     }
 
     private const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;

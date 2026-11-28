@@ -6206,8 +6206,8 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Cyfradd holi bersonol mewn hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn wrth lansio gyntaf.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn wrth lansio gyntaf: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn yn awtomatig.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Dewiswyd ar gyfer y PC hwn yn awtomatig: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Dewiswyd eto ar gyfer y PC hwn.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Dewiswyd eto ar gyfer y PC hwn: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Nid oes lefel wedi'i dewis ar gyfer y PC hwn.</value></data>
@@ -6217,9 +6217,10 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Cuddio sut y dewiswyd hi</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Dewis eto</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Dewis ar gyfer y PC hwn</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Amserodd PadForge {1} o'i basiau ei hun ar y PC hwn: {2} microeiliad yr un, gan gynnwys y deffroad, ar {0} prosesydd rhesymegol. Mae'n dewis y lefel gyflymaf hyd at {3} sy'n cadw PadForge ar neu islaw {4} o'r prosesydd cyfan, y ffigur a ddengys Rheolwr Tasgau.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Amserodd PadForge {1} o'i basiau ei hun ar y PC hwn: {2} microeiliad yr un, gan gynnwys y deffroad, ar {0} prosesydd rhesymegol. Mae'n dewis y lefel gyflymaf hyd at {3} sy'n cadw PadForge ar neu islaw {4} o'r prosesydd cyfan, y ffigur a ddengys Rheolwr Tasgau.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>Amserodd PadForge {1} o'i basiau ei hun ar y PC hwn: {2} microeiliad yr un, gan gynnwys y deffroad, ar {0} prosesydd rhesymegol. Mae'n dewis y lefel gyflymaf hyd at {3} lle mae'r pasiau hyn yn cymryd {4} o'r prosesydd cyfan ar y mwyaf.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Amserodd PadForge {1} o'i basiau ei hun ar y PC hwn: {2} microeiliad yr un, gan gynnwys y deffroad, ar {0} prosesydd rhesymegol. Mae'n dewis y lefel gyflymaf hyd at {3} lle mae'r pasiau hyn yn cymryd {4} o'r prosesydd cyfan ar y mwyaf.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Cyfradd</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesydd</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Amserir y PC hwn pan fydd yr injan yn cychwyn.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Mae hyd yn oed y lefel arafaf yn cymryd mwy ar y PC hwn, felly mae'n dewis yr arafaf.</value></data>
 </root>

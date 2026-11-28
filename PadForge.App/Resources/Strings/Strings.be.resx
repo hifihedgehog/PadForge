@@ -7010,8 +7010,8 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Уласная частата апытання ў герцах</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Выбрана для гэтага ПК</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Выбрана для гэтага ПК пры першым запуску.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Выбрана для гэтага ПК пры першым запуску: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Выбрана для гэтага ПК аўтаматычна.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Выбрана для гэтага ПК аўтаматычна: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Паўторна выбрана для гэтага ПК.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Паўторна выбрана для гэтага ПК: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Для гэтага ПК узровень не выбраны.</value></data>
@@ -7021,11 +7021,12 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Схаваць, як гэта было выбрана</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Выбраць зноў</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Выбраць для гэтага ПК</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge вымяраў {1} сваіх праходаў на гэтым ПК: па {2} мкс на кожны, разам з абуджэннем, лагічных працэсараў: {0}. Ён выбірае найхутчэйшы ўзровень да ўзроўню «{3}», пры якім PadForge займае не больш за {4} усяго працэсара, як паказвае дыспетчар задач.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge вымяраў {1} сваіх праходаў на гэтым ПК: па {2} мкс на кожны, разам з абуджэннем, на {0} лагічным працэсары. Ён выбірае найхутчэйшы ўзровень да ўзроўню «{3}», пры якім PadForge займае не больш за {4} усяго працэсара, як паказвае дыспетчар задач.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge вымяраў {1} сваіх праходаў на гэтым ПК: па {2} мкс на кожны, разам з абуджэннем, лагічных працэсараў: {0}. Ён выбірае найхутчэйшы ўзровень да ўзроўню «{3}», пры якім гэтыя праходы займаюць не больш за {4} усяго працэсара.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge вымяраў {1} сваіх праходаў на гэтым ПК: па {2} мкс на кожны, разам з абуджэннем, на {0} лагічным працэсары. Ён выбірае найхутчэйшы ўзровень да ўзроўню «{3}», пры якім гэтыя праходы займаюць не больш за {4} усяго працэсара.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Частата</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Працэсар</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Гэты ПК будзе вымераны пры запуску рухавіка.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Нават самы павольны ўзровень патрабуе на гэтым ПК больш, таму PadForge выбірае самы павольны.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Колеры ідуць напрамую на {0}. Зменлівыя колеры, напрыклад цыкл колераў або колеры, што залежаць ад гуку, на яго не трапляюць. Колер, які не змяняецца, трапляе.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Усе файлы (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профіль PadForge (*{0})|*{0}</value></data>

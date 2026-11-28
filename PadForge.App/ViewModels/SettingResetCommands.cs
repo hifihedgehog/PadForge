@@ -194,9 +194,12 @@ namespace PadForge.ViewModels
                 }
                 case nameof(PollingRateHz):
                 {
-                    // The level picked for this PC, or the default where no
-                    // pick was made.
+                    // The level picked for this PC. Where no pick was made,
+                    // the default, and this PC owes a pick that the next engine
+                    // start makes, as after Reset All Settings.
                     PollingRateHz = PollingRatePick?.Hz ?? PadForge.Common.Input.InputManager.DefaultPollingRateHz;
+                    PollingRateChosen = false;
+                    if (PollingRatePick == null) PollingRatePickOwed = true;
                     LeavePollingRateCustom();
                     break;
                 }

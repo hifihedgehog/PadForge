@@ -25,6 +25,18 @@ namespace PadForge.ViewModels
             }
         }
 
+        private bool _pollingRateChosen;
+
+        /// <summary>Whether the user chose the rate, in the list or the custom
+        /// box, since a pick or a reset set it. Saved: a copy of the settings
+        /// file moved to another PC owes that PC its own pick only while it
+        /// is false.</summary>
+        internal bool PollingRateChosen
+        {
+            get => _pollingRateChosen;
+            set => SetProperty(ref _pollingRateChosen, value);
+        }
+
         private bool _pollingRatePickOwed;
 
         /// <summary>Whether the settings file holds no saved rate, so the
@@ -74,13 +86,14 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Takes a pick made for this PC: saved, and its rate set
-        /// unless <paramref name="keepRate"/>, which the first launch's pick
-        /// asks when a rate was chosen while it measured.</summary>
+        /// unless <paramref name="keepRate"/>, which a pick asks when a rate
+        /// was chosen while it measured.</summary>
         internal void TakePollingRatePick(PollingRatePick pick, bool keepRate)
         {
             if (!keepRate)
             {
                 PollingRateHz = pick.Hz;
+                PollingRateChosen = false;
                 LeavePollingRateCustom();
             }
             PollingRatePickOwed = false;
@@ -103,6 +116,20 @@ namespace PadForge.ViewModels
         /// <summary>Whether the custom box is being typed in, which keeps
         /// Custom Rate chosen whatever rate it lands on.</summary>
         private bool _pollingRateTyping;
+
+        /// <summary>The rates chosen in the list or the custom box, counted:
+        /// a pick that sees one chosen while it measured keeps the rate.</summary>
+        internal int PollingRateChoicesMade { get; private set; }
+
+        /// <summary>The user chose the rate, in the list or the custom box: a
+        /// pick owed is owed no more, even where the rate stays the same, as
+        /// Custom Rate on the rate already set leaves it.</summary>
+        private void PollingRateChosenHere()
+        {
+            PollingRateChoicesMade++;
+            PollingRateChosen = true;
+            PollingRatePickOwed = false;
+        }
 
         /// <summary>Whether the rate shows as Custom Rate: chosen so, or a
         /// rate no level holds.</summary>
@@ -127,11 +154,13 @@ namespace PadForge.ViewModels
                 if (value.IsCustom)
                 {
                     _pollingRateCustomChosen = true;
+                    PollingRateChosenHere();
                     RaisePollingRateRow();
                     return;
                 }
                 _pollingRateCustomChosen = false;
                 PollingRateHz = value.Hz;
+                PollingRateChosenHere();
                 RaisePollingRateRow();
             }
         }
@@ -146,6 +175,7 @@ namespace PadForge.ViewModels
                 _pollingRateTyping = true;
                 try { PollingRateHz = value; }
                 finally { _pollingRateTyping = false; }
+                PollingRateChosenHere();
                 RaisePollingRateRow();
             }
         }
@@ -219,8 +249,8 @@ namespace PadForge.ViewModels
                 return (PollingRatePickEngineRuns ? s.Settings_PollingPicking : s.Settings_PollingPickAtStart, string.Empty, string.Empty);
             if (pick == null) return (s.Settings_PollingNoPick + " " + s.Settings_PollingPickTail, string.Empty, string.Empty);
             if (!PollingRateIsCustom && PollingRateHz == pick.Hz)
-                return (string.Empty, pick.AtFirstLaunch ? s.Settings_PollingPickedFirst : s.Settings_PollingPickedAgain, " " + s.Settings_PollingPickTail);
-            string format = pick.AtFirstLaunch ? s.Settings_PollingPickedFirstOther_Format : s.Settings_PollingPickedAgainOther_Format;
+                return (string.Empty, pick.Automatic ? s.Settings_PollingPickedAuto : s.Settings_PollingPickedAgain, " " + s.Settings_PollingPickTail);
+            string format = pick.Automatic ? s.Settings_PollingPickedAutoOther_Format : s.Settings_PollingPickedAgainOther_Format;
             int at = format.IndexOf("{0}", StringComparison.Ordinal);
             if (at < 0) return (format + " " + s.Settings_PollingPickTail, string.Empty, string.Empty);
             return (format.Substring(0, at), PollingRateLevels.LevelLabel(pick.Hz, CultureInfo.CurrentCulture),
@@ -252,7 +282,8 @@ namespace PadForge.ViewModels
             : PollingRateLevels.HowText(PollingRatePick, CultureInfo.CurrentCulture);
 
         /// <summary>The how's table: each level up to Faster, its rate and
-        /// PadForge's share of the whole processor at it on this PC.</summary>
+        /// the share of all logical processors together that the measured
+        /// passes take at it on this PC.</summary>
         public IReadOnlyList<PollingPickRow> PollingPickRows => PollingRatePick == null
             ? Array.Empty<PollingPickRow>()
             : PollingRateLevels.HowRows(PollingRatePick, CultureInfo.CurrentCulture);

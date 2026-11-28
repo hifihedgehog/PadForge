@@ -6199,8 +6199,8 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>හර්ට්ස් වලින් අභිරුචි විමසුම් අනුපාතය</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>මෙම පරිගණකය සඳහා තෝරා ඇත</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>පළමු දියත් කිරීමේදී මෙම පරිගණකය සඳහා තෝරා ගන්නා ලදී.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>පළමු දියත් කිරීමේදී මෙම පරිගණකය සඳහා තෝරා ගන්නා ලදී: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>මෙම පරිගණකය සඳහා ස්වයංක්‍රීයව තෝරා ගන්නා ලදී.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>මෙම පරිගණකය සඳහා ස්වයංක්‍රීයව තෝරා ගන්නා ලදී: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>මෙම පරිගණකය සඳහා නැවත තෝරා ගන්නා ලදී.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>මෙම පරිගණකය සඳහා නැවත තෝරා ගන්නා ලදී: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>මෙම පරිගණකය සඳහා කිසිදු මට්ටමක් තෝරා ගෙන නැත.</value></data>
@@ -6210,9 +6210,10 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>එය තෝරා ගත් ආකාරය සඟවන්න</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>නැවත තෝරන්න</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>මෙම පරිගණකය සඳහා තෝරන්න</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge මෙම පරිගණකයේ තමන්ගේම ධාවන වට {1} ක කාලය මැන්නේය: තාර්කික ප්‍රොසෙසර {0} ක් මත, අවදි කිරීමද ඇතුළුව, එක් වටයකට මයික්‍රොතත්පර {2} බැගින්. කාර්ය කළමනාකරු පෙන්වන අගය වන සමස්ත ප්‍රොසෙසරයෙන් {4} හෝ ඊට අඩුවෙන් PadForge තබා ගන්නා, {3} මට්ටම දක්වා වූ වේගවත්ම මට්ටම එය තෝරා ගනී.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge මෙම පරිගණකයේ තමන්ගේම ධාවන වට {1} ක කාලය මැන්නේය: තාර්කික ප්‍රොසෙසර {0} ක් මත, අවදි කිරීමද ඇතුළුව, එක් වටයකට මයික්‍රොතත්පර {2} බැගින්. කාර්ය කළමනාකරු පෙන්වන අගය වන සමස්ත ප්‍රොසෙසරයෙන් {4} හෝ ඊට අඩුවෙන් PadForge තබා ගන්නා, {3} මට්ටම දක්වා වූ වේගවත්ම මට්ටම එය තෝරා ගනී.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge මෙම පරිගණකයේ තමන්ගේම ධාවන වට {1} ක කාලය මැන්නේය: තාර්කික ප්‍රොසෙසර {0} ක් මත, අවදි කිරීමද ඇතුළුව, එක් වටයකට මයික්‍රොතත්පර {2} බැගින්. මෙම වට සමස්ත ප්‍රොසෙසරයෙන් උපරිම වශයෙන් {4} ක් ගන්නා, {3} මට්ටම දක්වා වූ වේගවත්ම මට්ටම එය තෝරා ගනී.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge මෙම පරිගණකයේ තමන්ගේම ධාවන වට {1} ක කාලය මැන්නේය: තාර්කික ප්‍රොසෙසර {0} ක් මත, අවදි කිරීමද ඇතුළුව, එක් වටයකට මයික්‍රොතත්පර {2} බැගින්. මෙම වට සමස්ත ප්‍රොසෙසරයෙන් උපරිම වශයෙන් {4} ක් ගන්නා, {3} මට්ටම දක්වා වූ වේගවත්ම මට්ටම එය තෝරා ගනී.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>අනුපාතය</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ප්‍රොසෙසරය</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>එන්ජිම ආරම්භ වන විට මෙම පරිගණකයේ කාලය මනිනු ලැබේ.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>මන්දගාමීම මට්ටම පවා මෙම පරිගණකයේ ඊට වඩා වැඩි කොටසක් ගන්නා බැවින්, එය මන්දගාමීම මට්ටම තෝරා ගනී.</value></data>
 </root>

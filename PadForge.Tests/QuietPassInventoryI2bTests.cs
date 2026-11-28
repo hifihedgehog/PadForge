@@ -17,9 +17,14 @@ namespace PadForge.Tests
     /// list that was checked: every enum member that classifies a source, a
     /// kind, a target or a read carries a class, every kind string the
     /// evaluator switches on carries one, and every clock read, random
-    /// source and app or OS callback read in the seven files is listed by
-    /// its member and its token with a count. A new one fails here until
-    /// it is classified, so the skip's wake rules can be checked against it.
+    /// source, app or OS callback read and write to a field in the seven
+    /// files is listed by its member and its token with a count. The app's
+    /// answers to the library's callbacks are scanned the same way: each
+    /// provider InputService wires into the library, the snapshot that
+    /// keeps their answers, and the user's controller database and the
+    /// Bliss-Box runtime the placement provider reads. A new one fails here
+    /// until it is classified, so the skip's wake rules can be checked
+    /// against it.
     /// </summary>
     public class QuietPassInventoryI2bTests
     {
@@ -221,6 +226,260 @@ namespace PadForge.Tests
             // SourceEvaluator.cs
             new("SourceEvaluator.cs", "os", "EvaluateForBipolarAxisTarget", "SourceRestsAtZeroProvider", 1, "E3 device"),
             new("SourceEvaluator.cs", "os", "MouseSteerOf", "IsMouseDeviceProvider", 1, "E2 device"),
+            // SourceCoercion.cs
+            new("SourceCoercion.cs", "state", "IrOffscreenDebounceMs", "_irLastDetectedMs =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadIrOffscreen", "_irLastDetectedMs[dev] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadIrOffscreen", "_irEmaPrev =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadIrOffscreen", "_irHeld =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "IrReadOnlyScope", "_prev =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "IrReadOnlyScope", "_irReadOnly =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "Dispose", "_irReadOnly =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollRun", "_pollRun =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollRun", "++_pollRunCount", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollRun", "Volatile.Write(ref _pollThreadId", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollFrame", "_pollFrameSeq++", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollFrame", "_shortPassSeconds =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollFrame", "Volatile.Write(ref _pollThreadId", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "BeginPollFrame", "_irForgetsPending.TryDequeue(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyDualThresholdSmoothing", "_gyroRings[key] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyDualThresholdSmoothing", "ring.FrameSeq =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroAimStateForSlot", "_gyroRings.Remove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroAimStateForSlot", "_gyroSmoothingState.Remove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyGyroSmoothing", "_gyroSmoothingState[key] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "PlacementScope", "_previous =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ParseMouseGestureName", "s_mouseGestureNameCache[descriptor] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ParseMouseGestureName", "s_mouseGestureNameCache =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "JoinedGestureName", "s_gestureNameCache[descriptor] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "JoinedGestureName", "s_gestureNameCache =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadTunedIrPointer", "_irEmaPrev.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadTunedIrPointer", "_irEmaPrev[key] =", 2, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadTunedIrPointer", "_irHeld[(dev, slotIndex, axis)] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "PostIrForget", "_irForgetsPending.Enqueue(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyIrForget", "_irHeld.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyIrForget", "_irEmaPrev.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyIrForget", "_irHeld.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ApplyIrForget", "_irEmaPrev.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "CpsY", "_jc2MouseVelocity =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadJoyCon2MouseMotion", "_jc2MouseVelocity.GetOrAdd(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadJoyCon2MouseMotion", "vel.FrameSeq =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryGetFlickStickTouchpad", "s_flickTouchpadCache[descriptor] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryGetFlickStickTouchpad", "s_flickTouchpadCache =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "NumberedAxesRead", "s_axesReadCache[descriptor] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "NumberedAxesRead", "s_axesReadCache =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryReadPair", "s_tiltPairs.GetOrAdd(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "IsPairClicked", "s_pairClicks.GetOrAdd(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryCaptureGyroTiltNeutral", "_gyroTiltNeutral.GetOrAdd(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroLeanNeutral", "_gyroLeanNeutral.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroLeanNeutral", "_gyroTiltNeutral.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroLeanNeutral", "_motionLeanNeutralStatic.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroLeanNeutral", "_gyroLeanNeutral.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroLeanNeutral", "_gyroTiltNeutral.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetGyroLeanNeutral", "_motionLeanNeutralStatic.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadMotionLeanValue", "_motionLeanNeutralStatic[gid] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "LeanNeutralKey", "s_leanNeutralKeys.GetOrAdd(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadGyroLean", "_gyroLeanNeutral[gid] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetMcuDemandLatches", "Volatile.Write(ref s_lastNfcReadRequestTick", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetMcuDemandLatches", "Volatile.Write(ref s_lastJoyConIrReadRequestTick", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetMcuDemandLatches", "Volatile.Write(ref s_lastRingConReadRequestTick", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "NoteNfcReadRequest", "Volatile.Write(ref s_lastNfcReadRequestTick", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "NoteJoyConIrReadRequest", "Volatile.Write(ref s_lastJoyConIrReadRequestTick", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "NoteRingConReadRequest", "Volatile.Write(ref s_lastRingConReadRequestTick", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "MeanVelocity", "_touchVelocity =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetTouchMomentum", "_touchVelocity.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetTouchMomentum", "_stickCoast.Clear(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetTouchMomentumForSlot", "_touchVelocity.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetTouchMomentumForSlot", "_stickCoast.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetTouchMomentumForDevice", "_touchVelocity.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ResetTouchMomentumForDevice", "_stickCoast.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TickStickCoast", "_stickCoast.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TickStickCoast", "_stickCoast.GetOrAdd(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadTouchpadMouseCounts", "_touchVelocity[key] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "ReadTouchpadMouseCounts", "ball.FrameSeq =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TouchMouseLaneScope", "_prev =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TouchMouseLaneScope", "_suppressTouchForMouseLane =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "Dispose", "_suppressTouchForMouseLane =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "GyroMouseLaneScope", "_prev =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "GyroMouseLaneScope", "_suppressGyroForMouseLane =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "Dispose", "_suppressGyroForMouseLane =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "SplitTokensCached", "s_splitCache[s] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "SplitTokensCached", "s_typeIndexCache =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryParseTypeIndex", "s_typeIndexCache[s] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryReadTouchpadAxis", "_touchpadDeltas.TryRemove(", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryReadTouchpadAxis", "_touchpadDeltas[key] =", 1, "S carried state"),
+            new("SourceCoercion.cs", "state", "TryReadTouchpadAxis", "prev.FrameSeq =", 1, "S carried state"),
+            // SourceKindRuntime.cs
+            new("SourceKindRuntime.cs", "state", "CommitScope", "_previous =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_incrementalAccum =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_rampedAccum =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_windingState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_lockState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_mouseTravelState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_mouseSteerState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_motionNeutral =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_flickState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_incrementalReplay =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_rampedReplay =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_toggleState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "Clear", "_rapidTriggerState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_windingState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_lockState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_mouseTravelState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_mouseSteerState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_flickState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_incrementalAccum =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_rampedAccum =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_incrementalReplay =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_rampedReplay =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_toggleState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForSlot", "_rapidTriggerState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_windingState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_lockState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_mouseTravelState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_mouseSteerState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_incrementalAccum =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_rampedAccum =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_incrementalReplay =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_rampedReplay =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_toggleState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetForRow", "_rapidTriggerState =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ResetMotionNeutral", "_motionNeutral.Clear(", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickIncremental", "replay.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "FrameAccumulator", "acc.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickRamped", "replay.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickToggle", "_toggleState[key] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickToggle", "st.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickRapidTrigger", "_rapidTriggerState[key] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickRapidTrigger", "st.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickWindingStick", "_windingState[key] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickMouseTravel", "st.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickMouseTravel", "_travelTires ??=", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickMouseSpeed", "st.WindowSeq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "SteerStateFor", "st.Seq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ReadTravelRoad", "_travelRoadSeq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ReadTravelRoad", "_travelSpeed =", 2, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ReadTravelRoad", "_travelGrip =", 2, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "ReadTravelRoad", "_travelSpeedLock =", 2, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickMotionLean", "s_auxLeanKeys.GetOrAdd(", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickMotionLean", "_motionNeutral.Remove(", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickMotionLean", "_motionNeutral[gid] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickFlickStick", "_flickState[key] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TickFlickStick", "st.LastSeq =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "TryGetLockEdgeTransition", "_lockState[key] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "UpdateLock", "_lockState[key] =", 1, "S carried state"),
+            new("SourceKindRuntime.cs", "state", "SteeringAxisRead", "s_steeringAxisCache[descriptor] =", 1, "S carried state"),
+            // BoundedReads.cs
+            new("BoundedReads.cs", "state", "Step", "_lastStepMs =", 2, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_fullSeen =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_active =", 4, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_timing =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_startMs =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_engaged =", 2, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_timing =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_active =", 2, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_fullSeen =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_engaged =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_style =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_threshold =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_holdBack =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_range =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_delta =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_inner =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_click =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_hairClick =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_press =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_sibling =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_exclusive =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "SteamThreshold", "_windowMs =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_t =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_pct =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_rangeNow =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_pendingMs =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_count =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_next =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_prevAvg =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_storedClick =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Reset", "_nextSampleMs =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_pendingMs =", 5, "S carried state"),
+            new("BoundedReads.cs", "state", "Step", "_nextSampleMs =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_samples[_next] =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_next =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_count++", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_rangeNow =", 3, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_t =", 4, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_pct =", 2, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_storedClick =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Hair", "_prevAvg =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "LatchFor", "s_latches.Clear(", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "LatchFor", "s_latches.GetOrAdd(", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Parse", "s_cache.Clear(", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "Parse", "s_cache[descriptor] =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "StepPulls", "s_polls.AddOrUpdate(", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "MachineFor", "s_machines[device] =", 1, "S carried state"),
+            new("BoundedReads.cs", "state", "PullFor", "s_pulls[device] =", 1, "S carried state"),
+            // MappingExpression.cs
+            new("MappingExpression.cs", "state", "Parser", "_tokens =", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "Parser", "_pos =", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "Advance", "_pos++", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "NumberNode", "_v =", 1, "S carried state"),
+            // InputService.cs
+            new("InputService.cs", "os", "wire_GyroBiasProvider", "GyroBiasProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_GyroAuxBiasProvider", "GyroAuxBiasProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_GyroTuningProvider", "GyroTuningProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_SlotStickDeflectionProvider", "SlotStickDeflectionProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_GravityProvider", "GravityProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_ShakeEnvelopeProvider", "ShakeEnvelopeProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_ShakeEnvelopeProviderAux", "ShakeEnvelopeProviderAux", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_GamepadPlacementProvider", "GamepadPlacementProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_KeyHeldProvider", "KeyHeldProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_KeyHeldBackProvider", "KeyHeldBackProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TravelPositionProvider", "TravelPositionProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_GyroTiltGravityProvider", "GyroTiltGravityProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_SourceRestsAtZeroProvider", "SourceRestsAtZeroProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_IsMouseDeviceProvider", "IsMouseDeviceProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_RelativeAxisTotalProvider", "RelativeAxisTotalProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_SimulatedGyroProvider", "SimulatedGyroProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_GravityProviderAux", "GravityProviderAux", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_HasGyroAuxProvider", "HasGyroAuxProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_CompassYawCorrectionProvider", "CompassYawCorrectionProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_ButtonHeldProvider", "ButtonHeldProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_PollHzProvider", "PollHzProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_BalanceCalibrationProvider", "BalanceCalibrationProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "state", "wire_BalanceCalibrationProvider", "_balanceCalibration[g] =", 1, "S carried state"),
+            new("InputService.cs", "os", "wire_IrTuningProvider", "IrTuningProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_IrPointerModeProvider", "IrPointerModeProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_AimEngageStateProvider", "AimEngageStateProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TouchpadGestureFiredProvider", "TouchpadGestureFiredProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TouchpadGestureFiredProvider", "TouchpadGestureSettingsProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "state", "wire_TouchpadGestureFiredProvider", "s_gestureFiredKeyCache.GetOrAdd(", 1, "S carried state"),
+            new("InputService.cs", "os", "wire_MenuItemFiredProvider", "MenuItemFiredProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_MouseGestureFiredProvider", "MouseGestureFiredProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TouchpadGestureAxisProvider", "TouchpadGestureAxisProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TouchpadGestureAxisProvider", "TouchpadGestureSettingsProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TouchpadMouseSettingsProvider", "TouchpadMouseSettingsProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_SlotRumbleProvider", "SlotRumbleProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "clock", "wire_SlotRumbleProvider", "Environment.TickCount64", 1, "A2 a clock in a provider's answer"),
+            new("InputService.cs", "os", "wire_MouseTravelRoadProvider", "MouseTravelRoadProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_MouseTravelForceProvider", "MouseTravelForceProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "os", "wire_TouchpadSyntheticPressureProvider", "TouchpadSyntheticPressureProvider", 1, "A1 the provider wired, or a provider it reads"),
+            new("InputService.cs", "state", "ProviderSnapshot", "_resolve =", 1, "S carried state"),
+            new("InputService.cs", "clock", "Get", "Environment.TickCount64", 1, "C26 the snapshot's 250 ms, the settle wait's clock"),
+            new("InputService.cs", "state", "Get", "_map[key] =", 1, "S carried state"),
+            // ControllerDatabaseMine.cs
+            new("ControllerDatabaseMine.cs", "state", "_current", "Volatile.Write(ref _current", 1, "S carried state"),
+            new("ControllerDatabaseMine.cs", "state", "Change", "Interlocked.CompareExchange(ref _current", 1, "S carried state"),
+            new("ControllerDatabaseMine.cs", "state", "ControllerDatabaseMine", "_placements ??=", 1, "S carried state"),
+            // BlissBoxRuntime.cs
+            new("BlissBoxRuntime.cs", "state", "_retiring", "Interlocked.Increment(ref _generation", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "IsRetiring", "_retiring.RemoveAll(", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "Sync", "Volatile.Write(ref _ports", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "Sync", "_retiring.RemoveAll(", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "Open", "_closed =", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "Close", "_closed =", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "Shutdown", "Volatile.Write(ref _ports", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "Shutdown", "_retiring.RemoveAll(", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "state", "StopMotorsNow", "_quiescedAll =", 1, "S carried state"),
+            new("BlissBoxRuntime.cs", "clock", "StopMotorsNow", "Environment.TickCount64", 2, "A3 the app's answer to a provider"),
+            new("BlissBoxRuntime.cs", "os", "StopMotorsNow", "Thread.Sleep", 1, "A3 the app's answer to a provider"),
         };
 
         // ── The scanner ───────────────────────────────────────────────────
@@ -240,7 +499,19 @@ namespace PadForge.Tests
                 @"\bEnvironment\.\w+|\bDllImport\b|\bLibraryImport\b|\bextern\b|\bThread\.\w+|\bProcess\.\w+"
                 + @"|\bRegistry\.\w+|\bGC\.\w+|\b[A-Z]\w*Provider\w*\b",
                 RegexOptions.CultureInvariant)),
+            // State one pass leaves for the next: a write to a field (named
+            // _x or s_x) outside its declaration, a counter stepped on a
+            // member (rt.FrameSeq++), and the atomic writes.
+            ("state", new Regex(
+                @"(?:\+\+|--)\s*\b(?:s_|_)[a-z]\w*"
+                + @"|\b(?:s_|_)[a-z]\w*(?:\[[^\]\n]*\])*\s*(?:\+\+|--|(?:[-+*/|&^%]|<<|>>|\?\?)?=(?![=>]))"
+                + @"|\b(?:s_|_)[a-z]\w*\.(?:Add|AddOrUpdate|GetOrAdd|TryAdd|TryRemove|TryUpdate|Remove\w*|Clear|Enqueue|TryDequeue|Dequeue|Push|Pop|Insert\w*|Set|Reset)\s*\("
+                + @"|\b(?:Interlocked\.\w+|Volatile\.Write)\(\s*ref\s+[\w\.\[\]]+"
+                + @"|\b\w+\.\w*Seq\w*\s*(?:\+\+|--|[-+]?=(?![=>]))",
+                RegexOptions.CultureInvariant)),
         };
+
+        private static readonly Regex StateField = new(@"(?:s_|_)[a-z]\w*", RegexOptions.CultureInvariant);
 
         private static readonly Regex TypeLine = new(
             @"^\s*(?:(?:public|private|internal|protected|static|readonly|sealed|abstract|partial)\s+)*(?:class|struct|enum|record|interface)\s+(\w+)",
@@ -274,6 +545,10 @@ namespace PadForge.Tests
                     foreach (Match m in pattern.Matches(line))
                     {
                         if (claimed.Any(c => m.Index < c.End && c.Start < m.Index + m.Length)) continue;
+                        // A field's own declaration is not a write to it.
+                        if (category == "state" && decl.Success && !type.Success
+                            && StateField.Match(m.Value).Value == member)
+                            continue;
                         claimed.Add((m.Index, m.Index + m.Length));
                         hits.Add(new Hit(fileName, category, member, m.Value));
                     }
@@ -412,8 +687,61 @@ namespace PadForge.Tests
             return Path.Combine(d.FullName, "PadForge.Engine", "Common", "Mapping");
         }
 
+        private static string RepoDir() => Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(MappingDir())));
+
+        /// <summary>The app files whose code answers the library's callbacks,
+        /// scanned whole.</summary>
+        private static readonly string[] AppFiles = { "ControllerDatabaseMine.cs", "BlissBoxRuntime.cs" };
+
         private static Dictionary<string, string> ReadFiles()
-            => Files.ToDictionary(f => f, f => File.ReadAllText(Path.Combine(MappingDir(), f)));
+        {
+            var texts = Files.ToDictionary(f => f, f => File.ReadAllText(Path.Combine(MappingDir(), f)));
+            foreach (var f in AppFiles)
+                texts[f] = File.ReadAllText(Path.Combine(RepoDir(), "PadForge.App", "Common", "Input", f));
+            texts["InputService.cs"] = ProviderBodies(File.ReadAllText(Path.Combine(RepoDir(), "PadForge.App", "Services", "InputService.cs")));
+            return texts;
+        }
+
+        private static readonly Regex ProviderWiring = new(
+            @"(?m)^[ \t]*(?:PadForge\.Engine\.Common\.Mapping\.)?(?:SourceCoercion|SourceEvaluator|SourceKindRuntime|BoundedReads)\.(\w+)\s*=(?!=)(?!\s*null\s*;)"
+            + @"|(?m)^[ \t]*var\s+(\w+)\s*=\s*new\s+ProviderSnapshot<"
+            + @"|(?m)^[ \t]*private\s+sealed\s+class\s+(ProviderSnapshot)<",
+            RegexOptions.CultureInvariant);
+
+        /// <summary>From InputService.cs, each statement that hands the
+        /// mapping library a provider, each snapshot that keeps a provider's
+        /// answers, and the snapshot's class, as members named after them.
+        /// Comments and strings are blanked first. A pure function of the
+        /// text.</summary>
+        internal static string ProviderBodies(string text)
+        {
+            string code = StripCode(text, keepStrings: false);
+            var o = new System.Text.StringBuilder();
+            foreach (Match m in ProviderWiring.Matches(code))
+            {
+                string name = m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Success ? m.Groups[2].Value : m.Groups[3].Value;
+                bool type = m.Groups[3].Success;
+                int depth = 0, i = m.Index, end = code.Length;
+                bool opened = false;
+                for (; i < code.Length; i++)
+                {
+                    char c = code[i];
+                    if (c == '(' || c == '{' || c == '[') { depth++; opened = true; }
+                    else if (c == ')' || c == '}' || c == ']')
+                    {
+                        depth--;
+                        if (type && opened && depth == 0) { end = i + 1; break; }
+                    }
+                    else if (c == ';' && depth == 0 && !type) { end = i + 1; break; }
+                }
+                // The member is named wire_ and the provider, which the
+                // provider pattern does not take for a read of it.
+                o.Append("        private static void ").Append(type || m.Groups[2].Success ? name : "wire_" + name).Append("()\n        {\n");
+                o.Append(type ? code.Substring(m.Index, end - m.Index).Replace("private sealed class", "            sealed_class") : code.Substring(m.Index, end - m.Index));
+                o.Append("\n        }\n");
+            }
+            return o.ToString();
+        }
 
         private static List<Hit> ScanAll(Dictionary<string, string> texts)
             => texts.SelectMany(kv => Scan(kv.Key, kv.Value)).ToList();
@@ -425,6 +753,39 @@ namespace PadForge.Tests
         {
             var problems = Compare(ScanAll(ReadFiles()));
             Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+        }
+
+        [Fact]
+        public void TheProviderWiringIsScanned()
+        {
+            string bodies = ReadFiles()["InputService.cs"];
+            foreach (var name in new[] { "wire_GyroTuningProvider", "wire_GamepadPlacementProvider", "wire_SourceRestsAtZeroProvider",
+                "wire_IsMouseDeviceProvider", "gyroTuningSnapshot", "ProviderSnapshot" })
+                Assert.Contains("private static void " + name + "()", bodies);
+            // The teardown that clears a provider is no answer.
+            Assert.DoesNotMatch(@"Provider\s*=\s*null\s*;", bodies);
+        }
+
+        [Fact]
+        public void AClockReadInAProviderTheWiringGainsFails()
+        {
+            const string text =
+                "class InputService\n{\n    void Wire()\n    {\n"
+                + "        PadForge.Engine.Common.Mapping.SourceCoercion.SomeNewProvider = slot =>\n"
+                + "        {\n            return Environment.TickCount64 > 0;\n        };\n    }\n}\n";
+            var problems = Compare(Scan("InputService.cs", ProviderBodies(text)));
+            Assert.Contains(problems, p => p.Contains("\"wire_SomeNewProvider\"") && p.Contains("TickCount64"));
+        }
+
+        [Fact]
+        public void ANewPassCounterFails()
+        {
+            var texts = ReadFiles();
+            const string anchor = "long now = System.Diagnostics.Stopwatch.GetTimestamp();";
+            int at = texts["BoundedReads.cs"].IndexOf(anchor, StringComparison.Ordinal) + anchor.Length;
+            texts["BoundedReads.cs"] = texts["BoundedReads.cs"].Insert(at, "\n            _probePasses++;");
+            var problems = Compare(ScanAll(texts));
+            Assert.Contains(problems, p => p.Contains("\"Engaged\"") && p.Contains("_probePasses++"));
         }
 
         [Fact]

@@ -4,8 +4,8 @@ namespace PadForge.Engine.Common
     /// How hard ten buttons are pressed, 0 (released) to 255 (fully pressed),
     /// in the order of <see cref="PadForge.Engine.Data.MappingSetMigrator.PressureTargets"/>:
     /// cross, circle, square, triangle, L1, R1, then the D-pad (discussion
-    /// #476). HIDMaestro's DualShock 3 (SIXAXIS): Full preset sends them in
-    /// its pressure fields. A value type, so the poll thread copies it
+    /// #476). HIDMaestro's two DualShock 3 (SIXAXIS) presets send them in
+    /// their pressure fields, the plain one from HIDMaestro 2.4.1. A value type, so the poll thread copies it
     /// without allocating.
     /// </summary>
     public struct ButtonPressureState

@@ -526,7 +526,7 @@ namespace PadForge.Common.Input
                 px = Math.Clamp(px, 0, absW - 1);
                 py = Math.Clamp(py, 0, absH - 1);
                 // Change-gate: SetCursorPos crosses every WH_MOUSE_LL hook in
-                // the system, so a resting finger firing it every poll (1 kHz)
+                // the system, so a resting finger firing it every poll
                 // is the same syscall-storm class as the SendInput poll-rate
                 // regression. Only write when the target pixel actually moved.
                 // A move the gate holds is not taken as made, so the cursor

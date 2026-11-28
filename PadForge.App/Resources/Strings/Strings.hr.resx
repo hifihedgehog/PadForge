@@ -6242,8 +6242,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Prilagođena učestalost prozivanja u hercima</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Odabrano za ovo računalo</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Odabrano za ovo računalo pri prvom pokretanju.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Odabrano za ovo računalo pri prvom pokretanju: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Automatski odabrano za ovo računalo.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Automatski odabrano za ovo računalo: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Ponovno odabrano za ovo računalo.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Ponovno odabrano za ovo računalo: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Za ovo računalo nije odabrana nijedna razina.</value></data>
@@ -6253,9 +6253,10 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Sakrij kako je odabrano</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Odaberi ponovno</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Odaberi za ovo računalo</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge je izmjerio {1} vlastitih prolaza na ovom računalu: {2} mikrosekundi po prolazu, uključujući buđenje, uz logičke procesore: {0}. Odabire najbržu razinu do razine {3} koja drži PadForge na {4} cijelog procesora ili manje, prema vrijednosti koju prikazuje Upravitelj zadataka.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge je izmjerio {1} vlastitih prolaza na ovom računalu: {2} mikrosekundi po prolazu, uključujući buđenje, uz {0} logički procesor. Odabire najbržu razinu do razine {3} koja drži PadForge na {4} cijelog procesora ili manje, prema vrijednosti koju prikazuje Upravitelj zadataka.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge je izmjerio {1} vlastitih prolaza na ovom računalu: {2} mikrosekundi po prolazu, uključujući buđenje, uz logičke procesore: {0}. Odabire najbržu razinu do razine {3} pri kojoj ti prolazi uzimaju najviše {4} cijelog procesora.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge je izmjerio {1} vlastitih prolaza na ovom računalu: {2} mikrosekundi po prolazu, uključujući buđenje, uz {0} logički procesor. Odabire najbržu razinu do razine {3} pri kojoj ti prolazi uzimaju najviše {4} cijelog procesora.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Učestalost</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ovo se računalo mjeri kada se mehanizam pokrene.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Čak i najsporija razina na ovom računalu troši više, pa se odabire najsporija.</value></data>
 </root>

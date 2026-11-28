@@ -42,7 +42,7 @@ namespace PadForge.Common.Input
                 var dev = _twitchChatDevice;
                 if (dev != null)
                 {
-                    bool removedByUser = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid) == null;
+                    bool removedByUser = FindFirstDeviceByInstanceGuid(dev.InstanceGuid) == null;
                     bool reconfigured = dev.ConfigVersion != TwitchChatRuntime.Version;
                     if (!enabled || removedByUser || reconfigured)
                     {
@@ -80,7 +80,7 @@ namespace PadForge.Common.Input
         {
             var dev = _twitchChatDevice;
             if (dev == null) return;
-            var ud = FindOnlineDeviceByInstanceGuid(dev.InstanceGuid);
+            var ud = FindFirstDeviceByInstanceGuid(dev.InstanceGuid);
             if (ud != null)
             {
                 ud.IsOnline = false;

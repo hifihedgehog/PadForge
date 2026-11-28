@@ -6238,8 +6238,8 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Pasirinktinis apklausos dažnis hercais</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Parinkta šiam kompiuteriui</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Parinkta šiam kompiuteriui pirmo paleidimo metu.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Parinkta šiam kompiuteriui pirmo paleidimo metu: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Šiam kompiuteriui parinkta automatiškai.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Šiam kompiuteriui automatiškai parinkta: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Šiam kompiuteriui parinkta iš naujo.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Šiam kompiuteriui iš naujo parinkta: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Šiam kompiuteriui lygis dar neparinktas.</value></data>
@@ -6249,9 +6249,10 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Slėpti, kaip buvo parinkta</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Parinkti iš naujo</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Parinkti šiam kompiuteriui</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>„PadForge“ šiame kompiuteryje išmatavo {1} savo ciklų. Vieno ciklo trukmė su pažadinimu, mikrosekundėmis: {2}. Loginių procesorių skaičius: {0}. Parenkamas sparčiausias lygis iki „{3}“, kuriam esant „PadForge“ naudoja ne daugiau kaip {4} viso procesoriaus, kaip rodo užduočių tvarkytuvė.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>„PadForge“ šiame kompiuteryje išmatavo {1} savo ciklų. Vieno ciklo trukmė su pažadinimu, mikrosekundėmis: {2}. Yra {0} loginis procesorius. Parenkamas sparčiausias lygis iki „{3}“, kuriam esant „PadForge“ naudoja ne daugiau kaip {4} viso procesoriaus, kaip rodo užduočių tvarkytuvė.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>„PadForge“ šiame kompiuteryje išmatavo {1} savo ciklų. Vieno ciklo trukmė su pažadinimu, mikrosekundėmis: {2}. Loginių procesorių skaičius: {0}. Parenkamas sparčiausias lygis iki „{3}“, kuriam esant šie ciklai užima ne daugiau kaip {4} viso procesoriaus.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>„PadForge“ šiame kompiuteryje išmatavo {1} savo ciklų. Vieno ciklo trukmė su pažadinimu, mikrosekundėmis: {2}. Yra {0} loginis procesorius. Parenkamas sparčiausias lygis iki „{3}“, kuriam esant šie ciklai užima ne daugiau kaip {4} viso procesoriaus.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Dažnis</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesorius</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Šis kompiuteris bus išmatuotas, kai variklis pasileis.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Net lėčiausias lygis šiame kompiuteryje reikalauja daugiau, todėl parenkamas lėčiausias.</value></data>
 </root>

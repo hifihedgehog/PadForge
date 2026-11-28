@@ -304,6 +304,13 @@ namespace PadForge.Services.Plugins
         /// microseconds from the start of the pass.</summary>
         internal event Action<int, long, long> Sent;
 
+        /// <summary>Test seam: the clock a pass is timed on, in
+        /// <see cref="Stopwatch"/> ticks from the pass's start (given the
+        /// tick the pass started at), and the wait it sleeps with. Null: the
+        /// stopwatch and the feeder clock.</summary>
+        internal Func<long> ClockForTest;
+        internal Action<long> SleepForTest;
+
         public void Play()
         {
             if (_thread != null) return;
@@ -358,6 +365,10 @@ namespace PadForge.Services.Plugins
         {
             using var reader = ReplayFile.OpenBounded(_file.Path);
             var watch = Stopwatch.StartNew();
+            var now = ClockForTest;
+            long start = now?.Invoke() ?? 0;
+            long Elapsed() => now != null ? now() - start : watch.ElapsedTicks;
+            var sleep = SleepForTest ?? clock.Sleep;
             long origin = _file.FirstMicros;
             // A long wait is cut into slices, so Stop is heard soon.
             long slice = Stopwatch.Frequency / 20;
@@ -371,15 +382,15 @@ namespace PadForge.Services.Plugins
                 long due = at * Stopwatch.Frequency / 1_000_000;
                 while (!_stop)
                 {
-                    long left = due - watch.ElapsedTicks;
+                    long left = due - Elapsed();
                     if (left <= 0) break;
-                    clock.Sleep(Math.Min(left, slice));
+                    sleep(Math.Min(left, slice));
                 }
                 if (_stop) return false;
                 if (reader.Device.Online) device.Publish(reader.Device.State);
                 else device.Rest();
                 Interlocked.Exchange(ref _position, at);
-                Sent?.Invoke(reader.Device.Number, at, watch.ElapsedTicks * 1_000_000 / Stopwatch.Frequency);
+                Sent?.Invoke(reader.Device.Number, at, Elapsed() * 1_000_000 / Stopwatch.Frequency);
             }
             if (!_stop) Interlocked.Exchange(ref _position, _file.LengthMicros);
             return !_stop;

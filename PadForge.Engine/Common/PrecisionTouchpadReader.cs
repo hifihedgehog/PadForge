@@ -33,6 +33,7 @@ namespace PadForge.Engine
         private const int WM_INPUT = 0x00FF;
         private const int WM_INPUT_DEVICE_CHANGE = 0x00FE;
         private const int WM_QUIT = 0x0012;
+        private const int GIDC_ARRIVAL = 1;
         private const int GIDC_REMOVAL = 2;
 
         private const ushort HID_USAGE_PAGE_DIGITIZER = 0x0D;
@@ -60,6 +61,18 @@ namespace PadForge.Engine
         private const uint RIM_TYPEHID = 2;
 
         private const uint RIDI_PREPARSEDDATA = 0x20000005;
+        private const uint RIDI_DEVICEINFO = 0x2000000b;
+
+        /// <summary>The size of RID_DEVICE_INFO, and where its HID part
+        /// keeps the collection's usage page and usage (winuser.h, Windows
+        /// SDK 10.0.26100.0).</summary>
+        private const int RidDeviceInfoSize = 32;
+        private const int RidDeviceInfoUsagePage = 20;
+        private const int RidDeviceInfoUsage = 22;
+
+        /// <summary>The error a registration the test host refuses
+        /// reports: ERROR_ACCESS_DENIED.</summary>
+        private const int RefusedInTestHost = 5;
 
         // HIDP_STATUS codes
         private const uint HIDP_STATUS_SUCCESS = 0x00110000;
@@ -217,6 +230,17 @@ namespace PadForge.Engine
         private static extern uint GetRawInputDeviceInfo(
             IntPtr hDevice, uint uiCommand, IntPtr pData, ref uint pcbSize);
 
+        [StructLayout(LayoutKind.Sequential)]
+        private struct RAWINPUTDEVICELIST
+        {
+            public IntPtr hDevice;
+            public uint dwType;
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern uint GetRawInputDeviceList(
+            [Out] RAWINPUTDEVICELIST[] pRawInputDeviceList, ref uint puiNumDevices, uint cbSize);
+
         [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         private static extern uint GetRawInputDeviceInfoW(
             IntPtr hDevice, uint uiCommand, IntPtr pData, ref uint pcbSize);
@@ -324,9 +348,38 @@ namespace PadForge.Engine
         /// test PadForge listed its own virtual touchpad as an input device,
         /// assignable back to a slot.</param>
         public PrecisionTouchpadReader(Func<string, bool> isOwnVirtualDevicePath = null)
+            : this(isOwnVirtualDevicePath, null, null, null) { }
+
+        /// <summary>Test seams: the registration of the Touch Pad usage,
+        /// handed the flags and the loop's window (RIDEV_REMOVE with no
+        /// window takes the usage away), which answers 0 when Windows took it
+        /// and else the error. The Raw Input handles of the HID collections
+        /// present. The touchpad at a handle, or null for a collection that
+        /// is no touchpad. Null leaves each to Windows.</summary>
+        internal PrecisionTouchpadReader(Func<string, bool> isOwnVirtualDevicePath, Func<uint, IntPtr, int> register,
+            Func<IntPtr[]> hidHandles, Func<IntPtr, PtpDeviceState> touchpadAt)
         {
             _isOwnVirtualDevicePath = isOwnVirtualDevicePath;
+            _register = register ?? RegisterTouchPad;
+            _hidHandles = hidHandles ?? HidHandles;
+            _touchpadAt = touchpadAt ?? TouchpadAt;
         }
+
+        /// <summary>Set in the test host: the reader registers no usage
+        /// with Windows and reads no device list, so only a test's own seams
+        /// reach it.</summary>
+        internal static bool OffLimitsForTest;
+
+        private readonly Func<uint, IntPtr, int> _register;
+        private readonly Func<IntPtr[]> _hidHandles;
+        private readonly Func<IntPtr, PtpDeviceState> _touchpadAt;
+
+        /// <summary>The flags the Touch Pad usage stands registered with, 0
+        /// for none. Loop thread only.</summary>
+        private uint _registeredFlags;
+
+        /// <summary>The loop's window, for the tests.</summary>
+        internal IntPtr WindowForTest => _hwnd;
 
         /// <summary>Takes a touchpad Windows reported into the list, or
         /// marks its handle passed over when it is HIDMaestro's own. False
@@ -475,12 +528,13 @@ namespace PadForge.Engine
         /// <summary>Whether the reader takes the touchpads' reports while
         /// PadForge is in the background. On from the start. Off, the Touch
         /// Pad usage stays registered with RIDEV_DEVNOTIFY alone: a touchpad's
-        /// removal still reaches the loop, and Windows sends reports only "as
-        /// long as it has the window focus" (RAWINPUTDEVICE, dwFlags), so a
-        /// touchpad the user moves the pointer with costs the loop nothing
-        /// while nothing reads it. A touchpad not yet listed is listed by its
-        /// first report after the reader listens again. The engine decides
-        /// when nothing reads the touchpads. Any thread.</summary>
+        /// arrival and removal still reach the loop, and Windows sends reports
+        /// only "as long as it has the window focus" (RAWINPUTDEVICE, dwFlags),
+        /// so a touchpad the user moves the pointer with costs the loop
+        /// nothing while nothing reads it. A touchpad is listed when the
+        /// usage is registered and when Windows reports its arrival, so one
+        /// that has sent no report is listed in either state. The engine
+        /// decides when nothing reads the touchpads. Any thread.</summary>
         public void SetListening(bool listening)
         {
             if (_listening == listening) return;
@@ -488,7 +542,9 @@ namespace PadForge.Engine
             if (_threadId != 0) PostThreadMessage(_threadId, WM_APP_LISTEN, IntPtr.Zero, IntPtr.Zero);
         }
 
-        /// <summary>Whether the reader takes reports in the background now.</summary>
+        /// <summary>The state <see cref="SetListening"/> asked for last. After a
+        /// change Windows refused, the flags registered before it stand and
+        /// this still reads the state asked for.</summary>
         public bool Listening => _listening;
 
         /// <summary>The registration flags for the Touch Pad usage.</summary>
@@ -496,30 +552,127 @@ namespace PadForge.Engine
             => listening ? RIDEV_INPUTSINK | RIDEV_DEVNOTIFY : RIDEV_DEVNOTIFY;
 
         /// <summary>Registers the Touch Pad usage for the window with the
-        /// flags <see cref="Listening"/> asks for. Loop thread only. A change
-        /// removes the usage first, since the documentation does not say
-        /// whether a second registration of a usage replaces its flags.</summary>
+        /// flags <see cref="Listening"/> asks for, then lists every touchpad
+        /// present. Loop thread only. A change removes the usage first, since
+        /// the documentation does not say whether a second registration of a
+        /// usage replaces its flags. A registration Windows refuses is logged
+        /// with its error, and a refused change registers the flags the usage
+        /// had again, so the loop keeps its notices and its reports.</summary>
         private bool Register(bool again)
         {
-            if (again)
+            uint flags = RegistrationFlags(_listening);
+            uint before = _registeredFlags;
+            if (again && before != 0) _register(RIDEV_REMOVE, IntPtr.Zero);
+            int error = _register(flags, _hwnd);
+            if (error == 0)
             {
-                var remove = new[] { new RAWINPUTDEVICE { usUsagePage = HID_USAGE_PAGE_DIGITIZER, usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD, dwFlags = RIDEV_REMOVE, hwndTarget = IntPtr.Zero } };
-                RegisterRawInputDevices(remove, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
+                _registeredFlags = flags;
             }
-            var devices = new RAWINPUTDEVICE[]
+            else
+            {
+                SdlDiagLog.WriteLine($"PTP registration with flags 0x{flags:X} refused: error {error}");
+                _registeredFlags = 0;
+                if (before != 0)
+                {
+                    int restored = _register(before, _hwnd);
+                    if (restored == 0) _registeredFlags = before;
+                    else SdlDiagLog.WriteLine($"PTP registration with flags 0x{before:X} refused: error {restored}");
+                }
+            }
+            if (_registeredFlags != 0) ListPresent();
+            return error == 0;
+        }
+
+        /// <summary>Registers the Touch Pad usage with Windows, or takes it
+        /// away (RIDEV_REMOVE with no window). 0 when Windows took it, else
+        /// the error. DEVNOTIFY, set in both states, has the loop receive
+        /// WM_INPUT_DEVICE_CHANGE, which lists an arriving touchpad and frees
+        /// a removed one's cached preparsed and HID buffers.</summary>
+        private static int RegisterTouchPad(uint flags, IntPtr window)
+        {
+            if (OffLimitsForTest) return RefusedInTestHost;
+            var devices = new[]
             {
                 new RAWINPUTDEVICE
                 {
                     usUsagePage = HID_USAGE_PAGE_DIGITIZER,
                     usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD,
-                    // DEVNOTIFY so the loop receives WM_INPUT_DEVICE_CHANGE and can
-                    // free a removed touchpad's cached preparsed/HID buffers instead
-                    // of holding every handle ever seen until Dispose.
-                    dwFlags = RegistrationFlags(_listening),
-                    hwndTarget = _hwnd
-                }
+                    dwFlags = flags,
+                    hwndTarget = window,
+                },
             };
-            return RegisterRawInputDevices(devices, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
+            return RegisterRawInputDevices(devices, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>()) ? 0 : Marshal.GetLastWin32Error();
+        }
+
+        /// <summary>Lists every precision touchpad present that is not
+        /// listed yet. A touchpad is listed from the moment the usage is
+        /// registered or Windows reports its arrival, whether or not it has
+        /// sent a report: with listening off, a touchpad the user moves the
+        /// pointer with sends the reader none. Loop thread only.</summary>
+        private void ListPresent()
+        {
+            IntPtr[] handles;
+            try { handles = _hidHandles(); }
+            catch { return; }
+            foreach (var handle in handles) ListTouchpad(handle);
+        }
+
+        /// <summary>Lists the touchpad at a Raw Input handle the way its
+        /// first report lists it, unless it is listed already, passed over as
+        /// HIDMaestro's own, or no touchpad. Loop thread only.</summary>
+        private void ListTouchpad(IntPtr handle)
+        {
+            if (handle == IntPtr.Zero || _ownHandles.Contains(handle)) return;
+            lock (_stateLock)
+                if (_deviceStates.ContainsKey(handle)) return;
+            PtpDeviceState ds;
+            try { ds = _touchpadAt(handle); }
+            catch { return; }
+            if (ds == null) return;
+            lock (_stateLock)
+            {
+                if (_deviceStates.ContainsKey(handle)) return;
+                AdmitDevice(handle, ds);
+            }
+        }
+
+        /// <summary>The Raw Input handles of the HID collections present.</summary>
+        private static IntPtr[] HidHandles()
+        {
+            if (OffLimitsForTest) return Array.Empty<IntPtr>();
+            uint count = 0, size = (uint)Marshal.SizeOf<RAWINPUTDEVICELIST>();
+            if (GetRawInputDeviceList(null, ref count, size) != 0 || count == 0) return Array.Empty<IntPtr>();
+            var list = new RAWINPUTDEVICELIST[count];
+            uint got = GetRawInputDeviceList(list, ref count, size);
+            if (got == unchecked((uint)-1)) return Array.Empty<IntPtr>();
+            var handles = new List<IntPtr>((int)got);
+            for (int i = 0; i < got; i++)
+                if (list[i].dwType == RIM_TYPEHID) handles.Add(list[i].hDevice);
+            return handles.ToArray();
+        }
+
+        /// <summary>The touchpad at a Raw Input handle, named as its first
+        /// report names it, or null for a collection of another usage.</summary>
+        private PtpDeviceState TouchpadAt(IntPtr handle)
+        {
+            IntPtr info = Marshal.AllocHGlobal(RidDeviceInfoSize);
+            try
+            {
+                Marshal.WriteInt32(info, 0, RidDeviceInfoSize);
+                uint size = RidDeviceInfoSize;
+                if (GetRawInputDeviceInfo(handle, RIDI_DEVICEINFO, info, ref size) == unchecked((uint)-1)) return null;
+                if ((uint)Marshal.ReadInt32(info, 4) != RIM_TYPEHID
+                    || (ushort)Marshal.ReadInt16(info, RidDeviceInfoUsagePage) != HID_USAGE_PAGE_DIGITIZER
+                    || (ushort)Marshal.ReadInt16(info, RidDeviceInfoUsage) != HID_USAGE_DIGITIZER_TOUCH_PAD)
+                    return null;
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(info);
+            }
+            var ds = new PtpDeviceState();
+            PopulateDeviceInfo(handle, ds);
+            return ds;
         }
 
         /// <summary>Stops the message loop and cleans up.</summary>
@@ -998,6 +1151,9 @@ namespace PadForge.Engine
                 // across device churn. Runs on the message-loop thread, the same
                 // thread that populates these caches in ProcessRawInput, so no
                 // extra synchronization is required.
+                // A touchpad plugged in is listed at once, before any report,
+                // since with listening off it may send the reader none.
+                if ((int)wParam == GIDC_ARRIVAL) ListTouchpad(lParam);
                 if ((int)wParam == GIDC_REMOVAL)
                 {
                     IntPtr removed = lParam;

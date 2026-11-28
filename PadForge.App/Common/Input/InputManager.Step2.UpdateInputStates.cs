@@ -294,6 +294,13 @@ namespace PadForge.Common.Input
                 }
             }
 
+            // A reader off the poll thread that waits for a device this pass
+            // resumed copies its state now (InputManager.ReadGate.cs), and so
+            // does one that asked the focus suspension for a read it ended
+            // before.
+            if (_pausedReadsOwed && !_readGateOn) ReleasePausedReads();
+            ReleaseSuspendedRead();
+
             // The bench count of quiet passes (PADFORGE_DIAG): a null check
             // while it is unarmed.
             _quietCount?.Pass(_deviceSnapshotBuffer, snapshotCount);
@@ -313,11 +320,11 @@ namespace PadForge.Common.Input
             // Per-slot Sony-rumble poke for UserEffectsDispatcher.
             // ══════════════════════════════════════════════════════════════
             // DO NOT REMOVE THIS LOOP without also reverting the Sony
-            // VID/PID skip above + the synthesizers' unconditional rumble
+            // VID/PID skip below + the synthesizers' unconditional rumble
             // writes. The three pieces form the sole-writer rumble
             // architecture for DS5/DS4:
             //
-            //   1. ApplyForceFeedback skips Sony pads (above) → SDL
+            //   1. ApplyForceFeedback skips Sony pads (below) → SDL
             //      never writes rumble for them.
             //   2. UserEffectsDispatcher writes the entire effect packet
             //      every tick (rumble + lightbar + AT + mic LED).
@@ -408,10 +415,18 @@ namespace PadForge.Common.Input
                 // below (the engage-family pattern): audio enables and
                 // constant-force values change only on user edit, and the
                 // per-tick lock + Items walk + string compares + parses ran
-                // per created slot at ~1 kHz. An edit lands within a
+                // per created slot every pass. An edit lands within a
                 // quarter second, matching the sibling snapshots' contract.
                 if (!hasGameRumble && _sonySteeringAngleEnabled[padIndex]
                     && ReadSteeringAngleFrame(padIndex) != 0)
+                    hasGameRumble = true;
+                // The steering at-lock trigger resistance (#94 ch.4) reaches the
+                // triggers only in a dispatcher pass, so a change in the force it
+                // writes keeps the timer alive a moment on a slot whose
+                // DualSense or Flydigi pad shows it, and the pass after the last
+                // change writes where it stopped. A force that holds still, or
+                // that no pad on the slot shows, keeps no timer.
+                if (SteeringResistanceMoved(padIndex, pokeNow) && SlotShowsSteeringResistance(padIndex))
                     hasGameRumble = true;
                 var poke = _sonyPokeCfg[padIndex];
                 bool hasAudioRumbleEnabled = poke.audio;
@@ -433,10 +448,6 @@ namespace PadForge.Common.Input
             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Post);
         }
 
-        // PadSetting stores ConstantForceX/Y as InvariantCulture strings
-        // (XmlElement-serialized). Parse defensively: anything we can't
-        // turn into a number reads as zero so the dispatcher-timer poke
-        // logic above never trips on a malformed setting.
         // Per-slot dispatcher-poke config snapshot (see the 250 ms refresh
         // in the caller): audio (either audio-rumble enable) and cfPoke
         // (constant force or constant trigger force enabled with nonzero
@@ -454,12 +465,48 @@ namespace PadForge.Common.Input
         private long _sonyPokeCfgRefreshTick;
         private readonly bool[] _sonySteeringAngleEnabled = new bool[MaxPads];
 
+        /// <summary>How long after the steering resistance's force last moved
+        /// the dispatcher's timer keeps running: three of its ticks.</summary>
+        internal const int SteeringResistanceHoldMs = 100;
+
+        // The force each slot's steering resistance last wrote, as the
+        // dispatcher writes it, and when it last changed. Poll thread only.
+        private readonly byte[] _steeringResistanceForce = new byte[MaxPads];
+        private readonly long[] _steeringResistanceMovedAt = new long[MaxPads];
+
+        /// <summary>The slots with a DualSense assigned, the pads whose
+        /// triggers take the steering resistance, from the 250 ms snapshot.</summary>
+        private int _dualSenseSlotMask;
+
+        /// <summary>Whether a pad on the slot takes the steering resistance on
+        /// its triggers: a DualSense, or a Flydigi pad the slot's last effects
+        /// pass drove. Poll thread.</summary>
+        private bool SlotShowsSteeringResistance(int padIndex)
+            => (_dualSenseSlotMask & (1 << padIndex)) != 0 || UserEffectsDispatcher.SlotHasFlydigi(padIndex);
+
+        /// <summary>Whether the slot's steering resistance force changed on
+        /// this poll pass or within <see cref="SteeringResistanceHoldMs"/>
+        /// before it. Poll thread.</summary>
+        private bool SteeringResistanceMoved(int padIndex, long nowMs)
+        {
+            byte force = (byte)Math.Clamp((int)(SteeringAtResistance[padIndex] * 255f), 0, 255);
+            if (force != _steeringResistanceForce[padIndex])
+            {
+                _steeringResistanceForce[padIndex] = force;
+                _steeringResistanceMovedAt[padIndex] = nowMs;
+                return true;
+            }
+            long movedAt = _steeringResistanceMovedAt[padIndex];
+            return movedAt != 0 && nowMs - movedAt < SteeringResistanceHoldMs;
+        }
+
         // The Sony guids whose effects the dispatcher writes (DualSense,
         // DualSense Edge, DualShock 4), refreshed with the masks above, and
         // the bit per slot whose persona haptics one of them takes as rumble
         // (discussion #522). The poke pass writes the bits every tick for
         // the dispatcher's change detection, InputService's raw rumble read.
         private readonly System.Collections.Generic.HashSet<Guid> _sonyEffectsGuidScratch = new();
+        private readonly System.Collections.Generic.HashSet<Guid> _dualSenseGuidScratch = new();
         private int _sonyPersonaHapticSlots;
 
         /// <summary>Whether a pad the dispatcher writes on the slot takes the
@@ -486,6 +533,7 @@ namespace PadForge.Common.Input
         {
             for (int slot = 0; slot < MaxPads; slot++) _sonyPokeCfg[slot] = default;
             Array.Clear(_sonySteeringAngleEnabled);
+            _dualSenseSlotMask = 0;
             if (settings == null) return;
 
             // Share-group prep (owner facts, 2026-07-20): a Sony pad
@@ -497,6 +545,8 @@ namespace PadForge.Common.Input
             _sonyGuidScratch.Clear();
             _sonyGuidSlotMask.Clear();
             _sonyEffectsGuidScratch.Clear();
+            _dualSenseGuidScratch.Clear();
+            int dualSenseSlots = 0;
             var devicesForMask = SettingsManager.UserDevices;
             if (devicesForMask != null)
             {
@@ -510,6 +560,8 @@ namespace PadForge.Common.Input
                         _sonyGuidScratch.Add(ud.InstanceGuid);
                         if (TouchpadPulseService.IsSonyRumblePad(ud))
                             _sonyEffectsGuidScratch.Add(ud.InstanceGuid);
+                        if (DualSenseStatusBytes.IsDualSense(ud.VendorId, ud.ProdId))
+                            _dualSenseGuidScratch.Add(ud.InstanceGuid);
                     }
                 }
             }
@@ -552,8 +604,10 @@ namespace PadForge.Common.Input
                     if (!_sonyGuidScratch.Contains(us.InstanceGuid)) continue;
                     _sonyGuidSlotMask.TryGetValue(us.InstanceGuid, out int m);
                     _sonyGuidSlotMask[us.InstanceGuid] = m | (1 << slot);
+                    if (_dualSenseGuidScratch.Contains(us.InstanceGuid)) dualSenseSlots |= 1 << slot;
                 }
             }
+            _dualSenseSlotMask = dualSenseSlots;
 
             FoldShareMasks(_sonyGuidSlotMask, _sonyPokeCfg);
         }
@@ -592,6 +646,10 @@ namespace PadForge.Common.Input
             return ((needGameMask & m) != 0, (needAudioMask & m) != 0);
         }
 
+        // PadSetting stores ConstantForceX/Y as InvariantCulture strings
+        // (XmlElement-serialized). Parse defensively: anything we can't
+        // turn into a number reads as zero so the dispatcher-timer poke
+        // logic above never trips on a malformed setting.
         private static double ParseConstantForceComponent(string s)
         {
             if (string.IsNullOrEmpty(s)) return 0.0;
@@ -636,8 +694,8 @@ namespace PadForge.Common.Input
                 // Quick Charge (#372) deliberately does NOT re-arm here:
                 // its edge memory must survive the reconnect, or a user who
                 // re-links Bluetooth while the cable stays in would be
-                // dropped again on arrival. The unplug (a charging=false
-                // read) is the only re-arm.
+                // dropped again on arrival. The unplug (a known
+                // charging=false read) is the only re-arm.
                 return;
             }
 
@@ -682,9 +740,9 @@ namespace PadForge.Common.Input
         /// trigger is this Bluetooth-connected pad's OWN charging report,
         /// the DS4Windows shape and the owner-directed design ("the same
         /// behavior as the idle timeout, with the charging state as the
-        /// trigger instead of the timer"). SDL surfaces the plug within its
-        /// ~5 s battery refresh (SDL_GetGamepadPowerInfo, CHARGING or
-        /// CHARGED) on the SAME record the checkbox lives on, so there is
+        /// trigger instead of the timer"). PadForge's 5 s battery sample
+        /// (SDL_GetGamepadPowerInfo, CHARGING or CHARGED) sees the plug on
+        /// the SAME record the checkbox lives on, so there is
         /// no twin record, no serial parsing, and no dependence on the USB
         /// side enumerating at all, and a wall charger triggers exactly
         /// like a PC port. The drop is a rising-edge one-shot through the
@@ -694,12 +752,15 @@ namespace PadForge.Common.Input
         /// deliberately re-links Bluetooth while the cable stays in reads
         /// charging with no edge and is left alone until the next unplug
         /// re-arms it, the same user-outranks-automation principle as
-        /// #366's pin. The first read after the check starts observing a
-        /// record seeds that memory instead of comparing against it (see
-        /// <see cref="QuickChargeStep"/>), so an app restart with the cable
-        /// in and the radio deliberately re-linked does not read the
-        /// default false as a plug edge and drop the link the user chose
-        /// to keep.</summary>
+        /// #366's pin. A read with no battery level and no charge says
+        /// nothing about the cable and is skipped: the wrapper's first read
+        /// of a newly opened pad comes before SDL has posted any power
+        /// state, and SDL answers the same while its state is unknown.
+        /// The first known read after the check starts observing a record
+        /// seeds that memory instead of comparing against it (see
+        /// <see cref="QuickChargeStep"/>), so an app restart or a Bluetooth
+        /// re-link with the cable in does not read a default or unknown
+        /// false as a plug edge and drop the link the user chose to keep.</summary>
         private static void CheckQuickCharge(UserDevice ud, CustomInputState state, long now)
         {
             if (!ud.QuickChargeEnabled)
@@ -711,6 +772,7 @@ namespace PadForge.Common.Input
                 if (ud.LastQuickChargeCheckTick != 0) ud.LastQuickChargeCheckTick = 0;
                 return;
             }
+            if (state.BatteryPercent < 0 && !state.BatteryCharging) return;
             if (!QuickChargeStep(ud, state.BatteryCharging, now)) return;
 
             // Two shapes reach this edge, because BuildInstanceGuid keys
@@ -787,10 +849,11 @@ namespace PadForge.Common.Input
 
         /// <summary>One observation of a record's charging read, pure for
         /// the tests: true exactly when this read is a plug edge the
-        /// caller should act on. Three gates in order. The FIRST read of
-        /// a record (LastQuickChargeCheckTick still zero) seeds the edge
-        /// memory from the live state and is never an edge: both fields
-        /// are [XmlIgnore], so after an app restart the memory is the
+        /// caller should act on. The caller passes known reads only.
+        /// Three gates in order. The FIRST read of a record
+        /// (LastQuickChargeCheckTick still zero) seeds the edge memory
+        /// from the live state and is never an edge: both fields are
+        /// [XmlIgnore], so after an app restart the memory is the
         /// default false, and comparing a plugged-in pad's first read
         /// against that default fired a drop on a link the user had
         /// deliberately re-made while the cable stayed in. The same rule
@@ -815,7 +878,7 @@ namespace PadForge.Common.Input
         /// extracted so the closure's display class allocates only when a
         /// disconnect actually fires. Inside the caller the captured
         /// locals sat in the method-body scope, so Roslyn allocated the
-        /// display class at METHOD ENTRY, per device per ~1 kHz tick,
+        /// display class at METHOD ENTRY, per device per poll tick,
         /// even though every call early-returned at the 1 Hz gate
         /// (dotnet-trace AllocationTick: ~675 KB/s, the process's single
         /// largest allocator post-pooling).</summary>
@@ -1583,7 +1646,7 @@ namespace PadForge.Common.Input
             {
                 // Memoized parse (Step 3's capped invariant cache): these
                 // strings change only on user edit but parsed per wheel
-                // per 1 kHz tick.
+                // per poll tick.
                 int overallGain = System.Math.Clamp(
                     TryParseIntStatic((directionalPadSetting ?? firstPadSetting)?.ForceOverall, 100), 0, 100);
                 if (isFanatecPedal)
@@ -2158,7 +2221,7 @@ namespace PadForge.Common.Input
                 Guid selected = SelectedDeviceGuids[padIndex];
                 // Buffer overload: the List-returning FindByPadIndex
                 // allocates per call and this loop runs per slot per
-                // 1 kHz tick while audio features are enabled.
+                // poll tick while audio features are enabled.
                 int slotCount = settings.FindByPadIndex(padIndex, _padIndexBuffer);
                 if (slotCount == 0) continue;
                 // Every mapped device on the slot is a candidate. Audio rumble
@@ -2323,7 +2386,7 @@ namespace PadForge.Common.Input
                     // can have a different axis, strength, or enabled state.
                     withMacro = ResolveUserRumble(padIndex, devicePs, rowRaw, _macroRumbleScratch,
                         devicePs?.SteeringAngleRumbleEnabled == "1"
-                        && SupportsSteeringAngleRumble(FindOnlineDeviceByInstanceGuid(us.InstanceGuid)));
+                        && SupportsSteeringAngleRumble(FindFirstDeviceByInstanceGuid(us.InstanceGuid)));
 
                     if (_constantForceScratch == null) _constantForceScratch = new Vibration();
                     var effective = ConstantForceEvaluator.Resolve(withMacro, devicePs, _constantForceScratch);

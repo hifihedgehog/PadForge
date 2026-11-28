@@ -373,6 +373,116 @@ namespace PadForge.Tests
             Assert.True(missing.Length == 0, "not declared in InputManager.cs: " + string.Join(", ", missing));
         }
 
+        /// <summary>The InputManager.cs members the scanned code calls that
+        /// the scan leaves out, each with why it is not part of a quiet pass.</summary>
+        internal static readonly (string Member, string Why)[] CalledNotScanned =
+        {
+            ("RaiseDeviceError", "the report of a pass that threw, a log line and the error event, after the pass failed"),
+            ("RaiseEngineError", "the report of a pass that threw, a log line and the error event, after the pass failed"),
+            ("RaiseSlotError", "the report of a pass that threw, a log line and the error event, after the pass failed"),
+        };
+
+        /// <summary>Each InputManager.cs method a scanned file or member
+        /// calls, by name: those the code holds calls to.</summary>
+        internal static System.Collections.Generic.HashSet<string> CalledInputManagerMembers(System.Func<string, string> read)
+        {
+            var declared = DeclaredMethods(read("InputManager"));
+            var called = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+            // A call on another object (x.Dispose()) is not a call of an
+            // InputManager.cs member, a call through this. is, and a
+            // member's own declaration is not a call of it.
+            void Calls(string code, string own)
+            {
+                foreach (Match m in CallName.Matches(code))
+                {
+                    if (m.Groups[1].Value == own) continue;
+                    int at = m.Index;
+                    if (at > 0 && code[at - 1] == '.' && !(at >= 5 && code.Substring(at - 5, 5) == "this.")) continue;
+                    if (declared.Contains(m.Groups[1].Value)) called.Add(m.Groups[1].Value);
+                }
+            }
+            foreach (var file in WholeFiles)
+                foreach (var line in read(file).Replace("\r\n", "\n").Split('\n'))
+                {
+                    string code = Code(line), trimmed = code.Trim();
+                    Calls(code, DeclStart.IsMatch(trimmed) && !trimmed.StartsWith("[", System.StringComparison.Ordinal)
+                        ? DeclaredName(trimmed) : null);
+                }
+            foreach (var (member, body) in MemberBodies(read("InputManager")))
+                if (System.Array.IndexOf(InputManagerMembers, member) >= 0) Calls(body, member);
+            return called;
+        }
+
+        /// <summary>The methods InputManager.cs declares at the class's
+        /// member indent.</summary>
+        private static System.Collections.Generic.HashSet<string> DeclaredMethods(string text)
+        {
+            var names = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
+            foreach (var line in text.Replace("\r\n", "\n").Split('\n'))
+            {
+                string body = line.Trim();
+                if (line.StartsWith("        ", System.StringComparison.Ordinal) && !line.StartsWith("         ", System.StringComparison.Ordinal)
+                    && DeclStart.IsMatch(body) && !body.StartsWith("[", System.StringComparison.Ordinal))
+                {
+                    string name = DeclaredName(body);
+                    int at = body.IndexOf(name + "(", System.StringComparison.Ordinal);
+                    if (at < 0) at = body.IndexOf(name + "<", System.StringComparison.Ordinal);
+                    if (at >= 0) names.Add(name);
+                }
+            }
+            return names;
+        }
+
+        /// <summary>Each member of InputManager.cs with its code, comments
+        /// taken out.</summary>
+        private static System.Collections.Generic.List<(string Member, string Body)> MemberBodies(string text)
+        {
+            var bodies = new System.Collections.Generic.List<(string, string)>();
+            string member = "(file)";
+            var code = new StringBuilder();
+            foreach (var line in text.Replace("\r\n", "\n").Split('\n'))
+            {
+                string body = line.Trim();
+                if (line.StartsWith("        ", System.StringComparison.Ordinal) && !line.StartsWith("         ", System.StringComparison.Ordinal)
+                    && DeclStart.IsMatch(body) && !body.StartsWith("[", System.StringComparison.Ordinal))
+                {
+                    bodies.Add((member, code.ToString()));
+                    member = DeclaredName(body);
+                    code.Clear();
+                }
+                code.AppendLine(Code(line));
+            }
+            bodies.Add((member, code.ToString()));
+            return bodies;
+        }
+
+        /// <summary>Every InputManager.cs method the scanned files and members
+        /// call is scanned too, or listed with why it is not, so a member
+        /// Step 2 or a scanned member starts to call cannot carry a clock read
+        /// past the table.</summary>
+        [Fact]
+        public void EveryInputManagerMemberTheScannedCodeCallsIsScanned()
+        {
+            var called = CalledInputManagerMembers(ReadSource);
+            var left = called.Where(m => System.Array.IndexOf(InputManagerMembers, m) < 0
+                && !CalledNotScanned.Any(c => c.Member == m)).OrderBy(m => m).ToArray();
+            Assert.True(left.Length == 0, "called from the scanned code but neither scanned nor listed: " + string.Join(", ", left));
+            var gone = CalledNotScanned.Where(c => !called.Contains(c.Member)).Select(c => c.Member).ToArray();
+            Assert.True(gone.Length == 0, "listed but no longer called: " + string.Join(", ", gone));
+        }
+
+        [Fact]
+        public void ANewCalleeOfTheScannedCodeFails()
+        {
+            string Read(string file) => file == "Step2.UpdateInputStates"
+                ? ReadSource(file) + "\n// end\nclass X { void Y() { SomeNewInputManagerMember(); } }\n"
+                : file == "InputManager"
+                    ? new Regex(@"partial class InputManager[^\n]*\n\s*\{").Replace(ReadSource(file).Replace("\r\n", "\n"),
+                        m => m.Value + "\n        private void SomeNewInputManagerMember() { }", 1)
+                    : ReadSource(file);
+            Assert.Contains("SomeNewInputManagerMember", CalledInputManagerMembers(Read));
+        }
+
         /// <summary>The scan sees what it is for: a clock read added to a
         /// scanned member of a copy of the text, and one in a member outside
         /// the InputManager.cs list, which it leaves alone.</summary>

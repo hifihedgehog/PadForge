@@ -58,9 +58,12 @@ namespace PadForge.Common.Input
                 device.CapabilitiesChanged += OnProgramDeviceCapabilitiesChanged;
             }
 
-            UserDevice ud = FindOrCreateUserDevice(device.InstanceGuid, device.ProductGuid);
+            // Taken and loaded under the list's lock, as RegisterExternalDevice
+            // does.
             lock (SettingsManager.UserDevices.SyncRoot)
             {
+                UserDevice ud = FindOrCreateUserDevice(device.InstanceGuid, device.ProductGuid);
+                RegistrationFoundForTest?.Invoke();
                 Load(ud, device);
                 ud.IsOnline = true;
             }

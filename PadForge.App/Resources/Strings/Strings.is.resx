@@ -7010,8 +7010,8 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Sérsniðin könnunartíðni í rið</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Valið fyrir þessa tölvu</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Valið fyrir þessa tölvu við fyrstu ræsingu.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Valið fyrir þessa tölvu við fyrstu ræsingu: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Valið fyrir þessa tölvu sjálfvirkt.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Valið fyrir þessa tölvu sjálfvirkt: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Valið aftur fyrir þessa tölvu.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Valið aftur fyrir þessa tölvu: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Ekkert stig hefur verið valið fyrir þessa tölvu.</value></data>
@@ -7021,11 +7021,12 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Fela hvernig þetta var valið</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Velja aftur</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Velja fyrir þessa tölvu</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge tímamældi {1} umferðir sínar á þessari tölvu: {2} míkrósekúndur hver, með vökunni, á {0} rökrænum örgjörvum. Það velur hraðasta stigið upp að stiginu {3} sem heldur PadForge við eða undir {4} af öllum örgjörvanum, tölunni sem Verkefnastjórnun sýnir.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge tímamældi {1} umferðir sínar á þessari tölvu: {2} míkrósekúndur hver, með vökunni, á {0} rökrænum örgjörva. Það velur hraðasta stigið upp að stiginu {3} sem heldur PadForge við eða undir {4} af öllum örgjörvanum, tölunni sem Verkefnastjórnun sýnir.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge tímamældi {1} umferðir sínar á þessari tölvu: {2} míkrósekúndur hver, með vökunni, á {0} rökrænum örgjörvum. Það velur hraðasta stigið upp að stiginu {3} þar sem þessar umferðir taka í mesta lagi {4} af öllum örgjörvanum.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge tímamældi {1} umferðir sínar á þessari tölvu: {2} míkrósekúndur hver, með vökunni, á {0} rökrænum örgjörva. Það velur hraðasta stigið upp að stiginu {3} þar sem þessar umferðir taka í mesta lagi {4} af öllum örgjörvanum.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Tíðni</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Örgjörvi</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Þessi tölva er tímamæld þegar vélin ræsist.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Jafnvel hægasta stigið tekur meira á þessari tölvu, svo það velur hægasta stigið.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Litir fara beint til {0}. Breytilegir litir, eins og litahringrás eða litir sem fylgja hljóði, berast ekki til þess. Litur sem helst óbreyttur gerir það.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Allar skrár (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-snið (*{0})|*{0}</value></data>

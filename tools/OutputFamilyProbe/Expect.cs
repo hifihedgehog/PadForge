@@ -45,6 +45,17 @@ namespace PadForge.Tools.OutputFamilyProbe
         private static void Axis(Builder b, string field, double got, double want)
             => b.Check(field, Math.Abs(got - want) <= KnownState.Tolerance, $"read {F(got)}, want {F(want)}");
 
+        /// <summary>The value a field carries for the known state, or at rest
+        /// (<paramref name="atRest"/>): the sticks centered and the triggers
+        /// released.</summary>
+        private static double ExpectedFor(string semantic, bool atRest)
+            => !atRest ? ExpectedFor(semantic) : semantic switch
+            {
+                "leftStickX" or "leftStickY" or "rightStickX" or "rightStickY" => 0.5,
+                "leftTrigger" or "rightTrigger" => 0.0,
+                _ => double.NaN,
+            };
+
         private static double ExpectedFor(string semantic) => semantic switch
         {
             "leftStickX" => KnownState.LeftX,
@@ -101,6 +112,58 @@ namespace PadForge.Tools.OutputFamilyProbe
             return null;
         }
 
+        /// <summary>Whether the state presses the button a pressure field
+        /// belongs to (VendorBlobCodec.Pressure's sources), or null for a
+        /// semantic it does not name. The known state presses no D-pad
+        /// direction.</summary>
+        private static bool? PressureButton(string semantic, HMButton expected) => semantic switch
+        {
+            "pressureA" => (expected & HMButton.A) != 0,
+            "pressureB" => (expected & HMButton.B) != 0,
+            "pressureX" => (expected & HMButton.X) != 0,
+            "pressureY" => (expected & HMButton.Y) != 0,
+            "pressureLeftBumper" => (expected & HMButton.LeftBumper) != 0,
+            "pressureRightBumper" => (expected & HMButton.RightBumper) != 0,
+            "pressureDpadUp" or "pressureDpadRight" or "pressureDpadDown" or "pressureDpadLeft" => false,
+            _ => null,
+        };
+
+        /// <summary>The HID interface of a wired Xbox One or Series preset
+        /// against the identity HIDMaestro gives it. On the UMDF2 driver the
+        /// driver reports the profile's hidPid, hidVersionNumber and
+        /// hidProductString, else its pid, versionNumber (0x0100 when it has
+        /// none) and productString (HIDMaestro DeviceOrchestrator's registry
+        /// write: ProductId from HidProductId, VersionNumber from
+        /// HidVersionNumber ?? VersionNumber ?? 0x0100, ProductString from
+        /// HidProductString ?? ProductString). On USB/IP Windows' own GIP
+        /// driver makes the HID device, and only its vendor and product id
+        /// are HIDMaestro's to give (GipFunction).</summary>
+        internal static Verdict HidIdentity(HMProfile profile, bool usbip, ushort vendorId, ushort productId,
+            ushort version, string productString)
+        {
+            var b = new Builder();
+            b.Check("HID vendor id", vendorId == profile.VendorId, $"read {vendorId:X4}, want {profile.VendorId:X4}");
+            b.Check("HID product id", productId == profile.HidProductId, $"read {productId:X4}, want {profile.HidProductId:X4}");
+            if (!usbip)
+            {
+                var inner = typeof(HMProfile).GetProperty("Inner", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                    ?.GetValue(profile) as ControllerProfile;
+                if (inner == null)
+                {
+                    b.Check("HID version and product string", false, "HMProfile.Inner not reached");
+                }
+                else
+                {
+                    ushort wantVersion = inner.HidVersionNumber ?? inner.VersionNumber ?? 0x0100;
+                    string wantProduct = inner.HidProductString ?? inner.ProductString;
+                    b.Check("HID version", version == wantVersion, $"read {version:X4}, want {wantVersion:X4}");
+                    b.Check("HID product string", string.Equals(productString, wantProduct, StringComparison.Ordinal),
+                        $"read \"{productString}\", want \"{wantProduct}\"");
+                }
+            }
+            return b.Done("nothing");
+        }
+
         /// <summary>A digital trigger bit: at a trigger threshold's count
         /// where the mask carries one, else above zero
         /// (VendorBlobCodec.cs ButtonMask, TriggerBit).</summary>
@@ -131,7 +194,18 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// (SDL_hidapi_switch2.c HandleSwitchProState, 1299-1370, maps Y
         /// inverted), for a persona whose report its own state block builds
         /// with Y inverted, where the spec's field does not say so.</summary>
-        internal static Verdict BySpec(ExtendedReportSpec spec, byte[] delivered, HMButton expected, double leftPull, bool stickYUp = false)
+        /// <para>The DualShock 3's fields (profiles/sony/dualshock-3*.json):
+        /// a uint8-pressure byte is 255 for a button the state presses, since
+        /// the slot submits no pressure and HIDMaestro sends a pressed
+        /// button's 0 as full (VendorBlobCodec.Pressure), and 0 for one it
+        /// does not. A uint10-be word reads its center, big-endian, since the
+        /// slot submits no motion (VendorBlobCodec U10BE). A uint8-level-map
+        /// byte is one of the values its table, its charging value and its
+        /// full value give (VendorBlobCodec U8LevelMap). <paramref name="atRest"/>
+        /// judges a slot pressing nothing: every button and pressure clear,
+        /// the sticks centered, the triggers released.</para>
+        internal static Verdict BySpec(ExtendedReportSpec spec, byte[] delivered, HMButton expected, double leftPull, bool stickYUp = false,
+            bool atRest = false)
         {
             var b = new Builder();
             byte id = spec.ReportIdByte;
@@ -146,7 +220,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 {
                     case "uint8-axis":
                     {
-                        double want = ExpectedFor(f.Semantic);
+                        double want = ExpectedFor(f.Semantic, atRest);
                         if (double.IsNaN(want) || at >= wire.Length) break;
                         int center = f.Center ?? 128;
                         int min = center == 128 ? (f.Min ?? 0) : center - 127;
@@ -156,14 +230,14 @@ namespace PadForge.Tools.OutputFamilyProbe
                     }
                     case "uint8-trigger":
                     {
-                        double want = ExpectedFor(f.Semantic);
+                        double want = ExpectedFor(f.Semantic, atRest);
                         if (double.IsNaN(want) || at >= wire.Length) break;
                         Axis(b, $"{f.Semantic}@{at}", Unlinear(wire[at], f.Min ?? 0, f.Max ?? 255, f.Invert == true), want);
                         break;
                     }
                     case "int16-axis":
                     {
-                        double want = ExpectedFor(f.Semantic);
+                        double want = ExpectedFor(f.Semantic, atRest);
                         if (double.IsNaN(want) || at + 1 >= wire.Length) break;
                         short v = (short)(wire[at] | (wire[at + 1] << 8));
                         Axis(b, $"{f.Semantic}@{at}", Unlinear(v, f.Min ?? -32767, f.Max ?? 32767, f.Invert == true), want);
@@ -171,7 +245,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                     }
                     case "uint16-trigger":
                     {
-                        double want = ExpectedFor(f.Semantic);
+                        double want = ExpectedFor(f.Semantic, atRest);
                         if (double.IsNaN(want) || at + 1 >= wire.Length) break;
                         int v = wire[at] | (wire[at + 1] << 8);
                         Axis(b, $"{f.Semantic}@{at}", Unlinear(v, f.Min ?? 0, f.Max ?? 65535, f.Invert == true), want);
@@ -185,8 +259,8 @@ namespace PadForge.Tools.OutputFamilyProbe
                         int x = wire[at] | ((wire[at + 1] & 0x0F) << 8);
                         int y = (wire[at + 1] >> 4) | (wire[at + 2] << 4);
                         int min = f.Min ?? 0, max = f.Max ?? 4095;
-                        Axis(b, $"{f.Semantic}X@{at}", Unlinear(x, min, max, false), right ? KnownState.RightX : KnownState.LeftX);
-                        Axis(b, $"{f.Semantic}Y@{at}", Unlinear(y, min, max, f.Invert == true || stickYUp), right ? KnownState.RightY : KnownState.LeftY);
+                        Axis(b, $"{f.Semantic}X@{at}", Unlinear(x, min, max, false), atRest ? 0.5 : right ? KnownState.RightX : KnownState.LeftX);
+                        Axis(b, $"{f.Semantic}Y@{at}", Unlinear(y, min, max, f.Invert == true || stickYUp), atRest ? 0.5 : right ? KnownState.RightY : KnownState.LeftY);
                         break;
                     }
                     case "hat-octant":
@@ -199,13 +273,41 @@ namespace PadForge.Tools.OutputFamilyProbe
                         b.Check($"hat@{at}", v == neutral, $"read {v}, want {neutral} (centered)");
                         break;
                     }
+                    case "uint8-pressure":
+                    {
+                        if (at >= wire.Length) break;
+                        bool? pressed = PressureButton(f.Semantic, atRest ? HMButton.None : expected);
+                        if (pressed == null) break;
+                        int want = pressed.Value ? 255 : 0;
+                        b.Check($"{f.Semantic}@{at}", wire[at] == want, $"read {wire[at]}, want {want}");
+                        break;
+                    }
+                    case "uint10-be":
+                    {
+                        if (at + 1 >= wire.Length) break;
+                        int v = (wire[at] << 8) | wire[at + 1];
+                        int center = f.Center ?? 512;
+                        b.Check($"{f.Semantic}@{at}", v == center, $"read {v}, want {center} (no motion)");
+                        break;
+                    }
+                    case "uint8-level-map":
+                    {
+                        if (at >= wire.Length || f.Levels == null) break;
+                        var allowed = new HashSet<int>(f.Levels);
+                        if (f.ChargingValue is int charging && charging >= 0) allowed.Add(charging);
+                        if (f.FullValue is int full && full >= 0) allowed.Add(full);
+                        b.Check($"{f.Semantic}@{at}", allowed.Contains(wire[at]),
+                            $"read {wire[at]}, want one of {string.Join(" ", allowed.OrderBy(x => x))}");
+                        break;
+                    }
                     case "button-mask":
                     {
                         if (f.Buttons == null) break;
                         var (lo, _) = Bits(f.Bits, f.Buttons.Count);
                         for (int i = 0; i < f.Buttons.Count; i++)
                         {
-                            bool? want = ButtonExpected(f.Buttons[i], expected, f.TriggerThreshold, leftPull);
+                            bool? want = ButtonExpected(f.Buttons[i], atRest ? HMButton.None : expected, f.TriggerThreshold,
+                                atRest ? 0 : leftPull);
                             if (want == null) continue;
                             bool got = Bit(wire, at, lo + i);
                             b.Check($"{f.Buttons[i]}@{at}.{lo + i}", got == want.Value, $"read {(got ? 1 : 0)}, want {(want.Value ? 1 : 0)}");
@@ -261,9 +363,19 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// Select, L3, R3 and PS in bits 0 to 4; the low nibble of byte 3 is
         /// the hat, 8 at rest; bytes 4 to 7 are the sticks; bytes 10 and 11
         /// are L2 and R2, inverted ("Trigger axes (inverted)", 0xFF less the
-        /// pressure).</summary>
-        internal static Verdict SixaxisJoystick(byte[] delivered, HMButton expected)
+        /// pressure).
+        ///
+        /// <para>Bytes 8 and 9 are circle's and cross's pressure, inverted
+        /// (the profile's inputReports program: 0xFF less state block bytes 23
+        /// and 24), so an unpressed one reads 0xFF and a pressed one 0x00,
+        /// since the slot submits no pressure and HIDMaestro sends a pressed
+        /// button's 0 as full. <paramref name="atRest"/> judges a slot
+        /// pressing nothing: no button, the sticks centered, the triggers
+        /// released.</para></summary>
+        internal static Verdict SixaxisJoystick(byte[] delivered, HMButton expected, bool atRest = false)
         {
+            if (atRest) expected = HMButton.None;
+            double leftPull = atRest ? 0 : KnownState.LeftTrigger;
             var b = new Builder();
             if (delivered.Length < 13 || delivered[0] != 0x00)
                 return new Verdict { Failure = $"not the 12-byte joystick report after a zero id ({delivered.Length} bytes)", Compared = "report id" };
@@ -280,7 +392,7 @@ namespace PadForge.Tools.OutputFamilyProbe
                 b.Check($"{byte0[i].Name}@0.{i}", got == want, $"read {(got ? 1 : 0)}, want {(want ? 1 : 0)}");
             }
             bool l2 = (delivered[d] & 0x10) != 0, r2 = (delivered[d] & 0x20) != 0;
-            b.Check("L2@0.4", l2 == KnownState.LeftTrigger > 0, $"read {(l2 ? 1 : 0)}");
+            b.Check("L2@0.4", l2 == leftPull > 0, $"read {(l2 ? 1 : 0)}");
             b.Check("R2@0.5", r2 == KnownState.RightTrigger > 0, $"read {(r2 ? 1 : 0)}");
             (string Name, int Byte, int Bit, HMButton Button)[] rest =
             {
@@ -295,11 +407,14 @@ namespace PadForge.Tools.OutputFamilyProbe
                 b.Check($"{name}@{at}.{bit}", got == want, $"read {(got ? 1 : 0)}, want {(want ? 1 : 0)}");
             }
             b.Check("hat@3", (delivered[d + 3] & 0x0F) == 8, $"read {delivered[d + 3] & 0x0F}, want 8");
-            Axis(b, "leftStickX@4", delivered[d + 4] / 255.0, KnownState.LeftX);
-            Axis(b, "leftStickY@5", delivered[d + 5] / 255.0, KnownState.LeftY);
-            Axis(b, "rightStickX@6", delivered[d + 6] / 255.0, KnownState.RightX);
-            Axis(b, "rightStickY@7", delivered[d + 7] / 255.0, KnownState.RightY);
-            Axis(b, "leftTrigger@10 (inverted)", (0xFF - delivered[d + 10]) / 255.0, KnownState.LeftTrigger);
+            Axis(b, "leftStickX@4", delivered[d + 4] / 255.0, atRest ? 0.5 : KnownState.LeftX);
+            Axis(b, "leftStickY@5", delivered[d + 5] / 255.0, atRest ? 0.5 : KnownState.LeftY);
+            Axis(b, "rightStickX@6", delivered[d + 6] / 255.0, atRest ? 0.5 : KnownState.RightX);
+            Axis(b, "rightStickY@7", delivered[d + 7] / 255.0, atRest ? 0.5 : KnownState.RightY);
+            int circle = (expected & HMButton.B) != 0 ? 0x00 : 0xFF, cross = (expected & HMButton.A) != 0 ? 0x00 : 0xFF;
+            b.Check("circlePressure@8 (inverted)", delivered[d + 8] == circle, $"read {delivered[d + 8]:X2}, want {circle:X2}");
+            b.Check("crossPressure@9 (inverted)", delivered[d + 9] == cross, $"read {delivered[d + 9]:X2}, want {cross:X2}");
+            Axis(b, "leftTrigger@10 (inverted)", (0xFF - delivered[d + 10]) / 255.0, leftPull);
             Axis(b, "rightTrigger@11 (inverted)", (0xFF - delivered[d + 11]) / 255.0, KnownState.RightTrigger);
             return b.Done("nothing");
         }

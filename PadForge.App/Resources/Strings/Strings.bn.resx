@@ -7010,8 +7010,8 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>হার্টজে কাস্টম পোলিং রেট</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>এই পিসির জন্য বাছাই করা</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>প্রথম চালুর সময় এই পিসির জন্য বাছাই করা হয়েছে।</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>প্রথম চালুর সময় এই পিসির জন্য বাছাই করা হয়েছে: {0}।</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>এই পিসির জন্য স্বয়ংক্রিয়ভাবে বাছাই করা হয়েছে।</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>এই পিসির জন্য স্বয়ংক্রিয়ভাবে বাছাই করা হয়েছে: {0}।</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>এই পিসির জন্য আবার বাছাই করা হয়েছে।</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>এই পিসির জন্য আবার বাছাই করা হয়েছে: {0}।</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>এই পিসির জন্য কোনো লেভেল বাছাই করা হয়নি।</value></data>
@@ -7021,11 +7021,12 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>কীভাবে বাছাই হয়েছে তা লুকান</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>আবার বাছাই করুন</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>এই পিসির জন্য বাছাই করুন</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge এই পিসিতে নিজের {1}টি পাস মেপেছে: জাগানোসহ প্রতিটি {2} মাইক্রোসেকেন্ড, লজিক্যাল প্রসেসর {0}টি। এটি {3} লেভেল পর্যন্ত সবচেয়ে দ্রুত সেই লেভেল বাছে, যা PadForge-কে পুরো প্রসেসরের {4}-এর মধ্যে রাখে, টাস্ক ম্যানেজারে যে সংখ্যা দেখা যায়।</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge এই পিসিতে নিজের {1}টি পাস মেপেছে: জাগানোসহ প্রতিটি {2} মাইক্রোসেকেন্ড, লজিক্যাল প্রসেসর {0}টি। এটি {3} লেভেল পর্যন্ত সবচেয়ে দ্রুত সেই লেভেল বাছে, যা PadForge-কে পুরো প্রসেসরের {4}-এর মধ্যে রাখে, টাস্ক ম্যানেজারে যে সংখ্যা দেখা যায়।</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge এই পিসিতে নিজের {1}টি পাস মেপেছে: জাগানোসহ প্রতিটি {2} মাইক্রোসেকেন্ড, লজিক্যাল প্রসেসর {0}টি। এটি {3} লেভেল পর্যন্ত সবচেয়ে দ্রুত সেই লেভেল বাছে, যে লেভেলে এই পাসগুলো পুরো প্রসেসরের সর্বোচ্চ {4} নেয়।</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge এই পিসিতে নিজের {1}টি পাস মেপেছে: জাগানোসহ প্রতিটি {2} মাইক্রোসেকেন্ড, লজিক্যাল প্রসেসর {0}টি। এটি {3} লেভেল পর্যন্ত সবচেয়ে দ্রুত সেই লেভেল বাছে, যে লেভেলে এই পাসগুলো পুরো প্রসেসরের সর্বোচ্চ {4} নেয়।</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>রেট</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>প্রসেসর</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ইঞ্জিন চালু হওয়ার সময় এই পিসির গতি মাপা হবে।</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>সবচেয়ে ধীর লেভেলও এই পিসিতে বেশি প্রসেসর নেয়, তাই PadForge সবচেয়ে ধীরটিই বাছে।</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>রং সরাসরি {0}-এ যায়। বদলাতে থাকা রং, যেমন রঙের চক্র বা শব্দ অনুসরণ করা রং, সেখানে পৌঁছায় না। যে রং একই থাকে তা পৌঁছায়।</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>সব ফাইল (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge প্রোফাইল (*{0})|*{0}</value></data>

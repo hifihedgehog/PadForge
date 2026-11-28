@@ -7010,8 +7010,8 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>อัตราการโพลกำหนดเองเป็นเฮิรตซ์</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้ตอนเปิดครั้งแรก</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้ตอนเปิดครั้งแรก: {0}</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้โดยอัตโนมัติ</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้โดยอัตโนมัติ: {0}</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>เลือกใหม่ให้พีซีเครื่องนี้แล้ว</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>เลือกใหม่ให้พีซีเครื่องนี้แล้ว: {0}</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>ยังไม่ได้เลือกระดับให้พีซีเครื่องนี้</value></data>
@@ -7021,11 +7021,12 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ซ่อนวิธีที่เลือก</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>เลือกใหม่</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>เลือกให้พีซีเครื่องนี้</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge จับเวลารอบการทำงานของตัวเอง {1} รอบบนพีซีเครื่องนี้: รอบละ {2} ไมโครวินาที รวมการปลุกแล้ว บนโปรเซสเซอร์แบบลอจิคัล {0} ตัว โดยเลือกระดับที่เร็วที่สุดไม่เกินระดับ {3} ที่ทำให้ PadForge ใช้ไม่เกิน {4} ของโปรเซสเซอร์ทั้งหมด ตามตัวเลขที่ตัวจัดการงานแสดง</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge จับเวลารอบการทำงานของตัวเอง {1} รอบบนพีซีเครื่องนี้: รอบละ {2} ไมโครวินาที รวมการปลุกแล้ว บนโปรเซสเซอร์แบบลอจิคัล {0} ตัว โดยเลือกระดับที่เร็วที่สุดไม่เกินระดับ {3} ที่ทำให้ PadForge ใช้ไม่เกิน {4} ของโปรเซสเซอร์ทั้งหมด ตามตัวเลขที่ตัวจัดการงานแสดง</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge จับเวลารอบการทำงานของตัวเอง {1} รอบบนพีซีเครื่องนี้: รอบละ {2} ไมโครวินาที รวมการปลุกแล้ว บนโปรเซสเซอร์แบบลอจิคัล {0} ตัว โดยเลือกระดับที่เร็วที่สุดไม่เกินระดับ {3} ที่ทำให้รอบเหล่านี้ใช้โปรเซสเซอร์ทั้งหมดไม่เกิน {4}</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge จับเวลารอบการทำงานของตัวเอง {1} รอบบนพีซีเครื่องนี้: รอบละ {2} ไมโครวินาที รวมการปลุกแล้ว บนโปรเซสเซอร์แบบลอจิคัล {0} ตัว โดยเลือกระดับที่เร็วที่สุดไม่เกินระดับ {3} ที่ทำให้รอบเหล่านี้ใช้โปรเซสเซอร์ทั้งหมดไม่เกิน {4}</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>อัตรา</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>โปรเซสเซอร์</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>พีซีเครื่องนี้จะถูกจับเวลาเมื่อเอนจินเริ่มทำงาน</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>แม้แต่ระดับที่ช้าที่สุดก็ใช้มากกว่านั้นบนพีซีเครื่องนี้ PadForge จึงเลือกระดับที่ช้าที่สุด</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>สีจะส่งตรงไปยัง {0} สีที่เปลี่ยนไปเรื่อย ๆ เช่น สีวนรอบหรือสีที่ตามเสียงจะไม่ไปถึงอุปกรณ์ สีที่คงที่จะไปถึง</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ไฟล์ทั้งหมด (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>โปรไฟล์ PadForge (*{0})|*{0}</value></data>

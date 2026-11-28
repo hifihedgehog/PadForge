@@ -7010,8 +7010,8 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Niestandardowa częstotliwość odpytywania w hercach</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Wybrano dla tego komputera</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Wybrano dla tego komputera przy pierwszym uruchomieniu.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Wybrano dla tego komputera przy pierwszym uruchomieniu: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Wybrano dla tego komputera automatycznie.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Wybrano dla tego komputera automatycznie: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Wybrano ponownie dla tego komputera.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Wybrano ponownie dla tego komputera: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Dla tego komputera nie wybrano żadnego poziomu.</value></data>
@@ -7021,11 +7021,12 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Ukryj, jak to wybrano</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Wybierz ponownie</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Wybierz dla tego komputera</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge zmierzył czas własnych przebiegów na tym komputerze. Liczba przebiegów: {1}. Czas jednego przebiegu wraz z wybudzeniem, w mikrosekundach: {2}. Liczba procesorów logicznych: {0}. Wybiera najszybszy poziom, ale nie wyższy niż {3}, przy którym PadForge zajmuje nie więcej niż {4} całego procesora, czyli tyle, ile pokazuje Menedżer zadań.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge zmierzył czas własnych przebiegów na tym komputerze. Liczba przebiegów: {1}. Czas jednego przebiegu wraz z wybudzeniem, w mikrosekundach: {2}. Liczba procesorów logicznych: {0}. Wybiera najszybszy poziom, ale nie wyższy niż {3}, przy którym PadForge zajmuje nie więcej niż {4} całego procesora, czyli tyle, ile pokazuje Menedżer zadań.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge zmierzył czas własnych przebiegów na tym komputerze. Liczba przebiegów: {1}. Czas jednego przebiegu wraz z wybudzeniem, w mikrosekundach: {2}. Liczba procesorów logicznych: {0}. Wybiera najszybszy poziom, ale nie wyższy niż {3}, przy którym te przebiegi zajmują nie więcej niż {4} całego procesora.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge zmierzył czas własnych przebiegów na tym komputerze. Liczba przebiegów: {1}. Czas jednego przebiegu wraz z wybudzeniem, w mikrosekundach: {2}. Liczba procesorów logicznych: {0}. Wybiera najszybszy poziom, ale nie wyższy niż {3}, przy którym te przebiegi zajmują nie więcej niż {4} całego procesora.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Częstotliwość</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Czas pracy tego komputera zostanie zmierzony po uruchomieniu silnika.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Nawet najwolniejszy poziom zajmuje na tym komputerze więcej, więc PadForge wybiera najwolniejszy.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Kolory trafiają bezpośrednio do urządzenia {0}. Zmieniające się kolory, na przykład cykl kolorów lub kolory reagujące na dźwięk, do niego nie docierają. Kolor, który się nie zmienia, tak.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Wszystkie pliki (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

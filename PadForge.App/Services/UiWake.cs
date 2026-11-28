@@ -4,9 +4,14 @@ using System.Threading;
 namespace PadForge.Services
 {
     /// <summary>
-    /// The one way another thread asks the window thread for an engine UI
-    /// pass: a macro's request, a menu or the On-Screen Keyboard opening, a
-    /// layer change, a device read that failed. Any thread may call
+    /// How the engine and the services it drives ask the window thread for
+    /// a UI pass: a macro's request, a menu or the On-Screen Keyboard
+    /// opening, a layer change, a crosshair, screen or problem recording
+    /// request, a measurement for the polling rate's pick, a show queued for
+    /// a Bliss-Box or keyboard screen. A row going online or offline asks
+    /// through <c>UserDevice.OnlineNotice</c>, which InputService subscribes
+    /// its RequestUiPass to, and a change of the window in front through a
+    /// WinEvent hook whose callback calls RequestUiPass. Any thread may call
     /// <see cref="Request"/>. While the UI timer runs at its own rate the
     /// call costs a volatile read and a counter step, since the next tick
     /// reads the request. While the window is hidden and the timer is parked

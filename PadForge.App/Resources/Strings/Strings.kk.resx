@@ -6238,8 +6238,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Герцпен берілген теңшелетін сұрау жиілігі</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Осы компьютер үшін таңдалған</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Осы компьютер үшін алғашқы іске қосылғанда таңдалды.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Осы компьютер үшін алғашқы іске қосылғанда таңдалды: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Осы компьютер үшін автоматты түрде таңдалды.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Осы компьютер үшін автоматты түрде таңдалды: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Осы компьютер үшін қайта таңдалды.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Осы компьютер үшін қайта таңдалды: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Осы компьютер үшін деңгей таңдалмаған.</value></data>
@@ -6249,9 +6249,10 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Қалай таңдалғанын жасыру</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Қайта таңдау</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Осы компьютер үшін таңдау</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge осы компьютерде өз жүрістерінің {1} данасын өлшеді: әрқайсысы {2} микросекунд, оянуды қоса алғанда, {0} логикалық процессорда. Ол PadForge бүкіл процессордың {4} немесе одан азын алатындай, {3} деңгейіне дейінгі ең жылдам деңгейді таңдайды, бұл мән Тапсырмалар диспетчерінде көрінеді.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge осы компьютерде өз жүрістерінің {1} данасын өлшеді: әрқайсысы {2} микросекунд, оянуды қоса алғанда, {0} логикалық процессорда. Ол PadForge бүкіл процессордың {4} немесе одан азын алатындай, {3} деңгейіне дейінгі ең жылдам деңгейді таңдайды, бұл мән Тапсырмалар диспетчерінде көрінеді.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge осы компьютерде өз жүрістерінің {1} данасын өлшеді: әрқайсысы {2} микросекунд, оянуды қоса алғанда, {0} логикалық процессорда. Ол осы жүрістер бүкіл процессордың көбі {4} алатын, {3} деңгейіне дейінгі ең жылдам деңгейді таңдайды.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge осы компьютерде өз жүрістерінің {1} данасын өлшеді: әрқайсысы {2} микросекунд, оянуды қоса алғанда, {0} логикалық процессорда. Ол осы жүрістер бүкіл процессордың көбі {4} алатын, {3} деңгейіне дейінгі ең жылдам деңгейді таңдайды.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Жиілік</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Осы компьютер қозғалтқыш іске қосылғанда өлшенеді.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ең баяу деңгейдің өзі осы компьютерде көбірек алады, сондықтан PadForge ең баяуын таңдайды.</value></data>
 </root>

@@ -48,7 +48,7 @@ namespace PadForge.Engine.Touchpad
         private const int TwoFingerSessionEntryDelayMs = 30;
 
         // Per-finger path ceiling. One point is appended per poll
-        // (~1000Hz) while a contact is down, so ~8s of history triggers
+        // while a contact is down, so 8,192 points (8 s at 1000 Hz) trigger
         // the first compaction in UpdateActivePaths (anchor kept exact,
         // older half thinned, newest half intact). Caps a long hold
         // (touchpad-as-joystick, touch spots) at ~64KB per finger
@@ -301,7 +301,7 @@ namespace PadForge.Engine.Touchpad
                     var path = ctx.FingerPaths[pathIdx];
                     path.Add(new Vector2(pad.FingerX[s], pad.FingerY[s]));
 
-                    // Bound the path: this appends every poll (~1000Hz) for as
+                    // Bound the path: this appends every poll for as
                     // long as the contact lives, and a long hold (touchpad-as-
                     // joystick, touch spots) otherwise grows the list without
                     // limit. Compact by keeping the anchor (index 0) exact,
@@ -447,7 +447,7 @@ namespace PadForge.Engine.Touchpad
                 }
             }
 
-            // Runs on the ~1000 Hz poll thread. The stored key is
+            // Runs on the poll thread. The stored key is
             // "Touchpad {padIdx} {spot}" (padIdx fixed per context), so a held touch's
             // no-change case is decided by comparing the interned spot literal against
             // the stored key's tail, allocating no per-poll string. The full key is
@@ -522,7 +522,7 @@ namespace PadForge.Engine.Touchpad
             int liveIdx = NthLivePathIndex(ctx, 0);
             if (liveIdx < 0 || NthLivePathIndex(ctx, 1) >= 0) return;
             // Cached per pad: the interpolation allocated a string every
-            // ~1 kHz frame a single finger was touching.
+            // poll frame a single finger was touching.
             string key = LongPressKey(padIdx);
             // One-shot per gesture: skip if already fired this gesture.
             if (ctx.FiredGesturesThisFrame.Contains(key)) return;
@@ -633,7 +633,7 @@ namespace PadForge.Engine.Touchpad
                 // degrees wrap negative and fire the opposite direction
                 // on top of the already-fired one, with CurrentRotateAxis
                 // jumping discontinuously from +1 toward -1 (round 33).
-                // Per-frame steps at ~1 kHz are tiny, so wrapping the STEP
+                // Per-frame steps stay far under half a turn, so wrapping the STEP
                 // and accumulating is exact and unbounded.
                 float step = ang - ctx.TwoFingerLastAngle;
                 while (step > MathF.PI) step -= 2f * MathF.PI;

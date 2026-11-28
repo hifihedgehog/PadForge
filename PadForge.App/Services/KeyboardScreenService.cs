@@ -346,7 +346,8 @@ namespace PadForge.Services
         internal Action<Guid> ChoicesChanged { get; set; }
 
         /// <summary>Changes a screen's choices, drops an entry left at every
-        /// default, and marks the settings to save.</summary>
+        /// default, and marks the settings to save when a choice changed. A
+        /// screen with no entry holds the defaults.</summary>
         public void Update(Guid device, Action<KeyboardScreenData> change)
         {
             var screen = Get(device);
@@ -355,14 +356,19 @@ namespace PadForge.Services
                 screen = new KeyboardScreenData { Device = device.ToString("D") };
                 _settings.KeyboardScreens.Add(screen);
             }
+            var before = Choices(screen);
             change(screen);
             if (screen.IsDefault) _settings.KeyboardScreens.Remove(screen);
             _pictures.Clear();
             _composed.Clear();
             _nextTick = 0;
-            _markDirty();
+            if (Choices(screen) != before) _markDirty();
             ChoicesChanged?.Invoke(device);
         }
+
+        /// <summary>Every choice a screen's entry saves.</summary>
+        private static (KeyboardScreenMode, string, int, int, int, int) Choices(KeyboardScreenData screen)
+            => (screen.Mode, screen.Picture, screen.PanX, screen.PanY, screen.Zoom, screen.LightbarSlot);
 
         /// <summary>Remove Device on a screen's row: its choices go with the
         /// row. The row's GUID comes from the screen's identity, so a screen
@@ -441,11 +447,6 @@ namespace PadForge.Services
             _nextTick = now + (playing ? 0 : TickMs);
         }
 
-        /// <summary>No window is up and the Keyboard Screens switch is off. A macro's
-        /// work still lands: an overlay's show runs for its window to come up to, a
-        /// mode is kept, and the stopwatch starts or stops. Play time counts from the
-        /// profile's switch either way, so a window that comes up later shows the
-        /// whole session.</summary>
         /// <summary>A show plays on an overlay, which each tick advances.</summary>
         internal bool AnyShow
         {
@@ -457,6 +458,11 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>No window is up and the Keyboard Screens switch is off. A macro's
+        /// work still lands: an overlay's show runs for its window to come up to, a
+        /// mode is kept, and the stopwatch starts or stops. Play time counts from the
+        /// profile's switch either way, so a window that comes up later shows the
+        /// whole session.</summary>
         internal void TickWithNothingUp()
         {
             long now = Environment.TickCount64;

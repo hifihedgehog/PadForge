@@ -6046,8 +6046,8 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Pasgemaakte pollingfrekwensie in hertz</value></data>
   <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Gekies vir hierdie rekenaar</value></data>
   <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
-  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Gekies vir hierdie rekenaar met die eerste begin.</value></data>
-  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Gekies vir hierdie rekenaar met die eerste begin: {0}.</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Outomaties vir hierdie rekenaar gekies.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Outomaties vir hierdie rekenaar gekies: {0}.</value></data>
   <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Weer gekies vir hierdie rekenaar.</value></data>
   <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Weer gekies vir hierdie rekenaar: {0}.</value></data>
   <data name="Settings_PollingNoPick" xml:space="preserve"><value>Geen vlak is vir hierdie rekenaar gekies nie.</value></data>
@@ -6057,9 +6057,10 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Versteek hoe dit gekies is</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Kies weer</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kies vir hierdie rekenaar</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge het {1} van sy eie rondtes op hierdie rekenaar getyd: {2} mikrosekondes elk, die wakker word ingesluit, op {0} logiese verwerkers. Dit kies die vinnigste vlak tot by die vlak {3} wat PadForge by of onder {4} van die hele verwerker hou, die syfer wat Taakbestuurder wys.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge het {1} van sy eie rondtes op hierdie rekenaar getyd: {2} mikrosekondes elk, die wakker word ingesluit, op {0} logiese verwerker. Dit kies die vinnigste vlak tot by die vlak {3} wat PadForge by of onder {4} van die hele verwerker hou, die syfer wat Taakbestuurder wys.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge het {1} van sy eie rondtes op hierdie rekenaar getyd: {2} mikrosekondes elk, die wakker word ingesluit, op {0} logiese verwerkers. Dit kies die vinnigste vlak tot by die vlak {3} waarby hierdie rondtes hoogstens {4} van die hele verwerker neem.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge het {1} van sy eie rondtes op hierdie rekenaar getyd: {2} mikrosekondes elk, die wakker word ingesluit, op {0} logiese verwerker. Dit kies die vinnigste vlak tot by die vlak {3} waarby hierdie rondtes hoogstens {4} van die hele verwerker neem.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Frekwensie</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Verwerker</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Hierdie rekenaar word getyd wanneer die enjin begin.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selfs die stadigste vlak neem meer op hierdie rekenaar, so dit kies die stadigste.</value></data>
 </root>

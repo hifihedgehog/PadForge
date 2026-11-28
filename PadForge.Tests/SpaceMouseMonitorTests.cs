@@ -8,12 +8,17 @@ namespace PadForge.Tests
 {
     /// <summary>The SpaceMouse monitor walks the HID interfaces at its start,
     /// after a device change, when a reader ends and while a puck owes a
-    /// retry, and sleeps with no timeout otherwise. The walk here is a
-    /// stand-in, so no test reaches a real device.</summary>
+    /// retry, and sleeps with no timeout otherwise. The walk and the
+    /// backstop's fingerprints here are stand-ins, so no test reaches a real
+    /// device.</summary>
     [Collection("DeviceChanges")]
-    public class SpaceMouseMonitorTests
+    public class SpaceMouseMonitorTests : IDisposable
     {
         private const int IntervalMs = 50;
+
+        private readonly DeviceChangesStandIns _fingerprints = new DeviceChangesStandIns();
+
+        public void Dispose() => _fingerprints.Dispose();
 
         private static bool WaitFor(Func<bool> done, int ms = 2000)
         {

@@ -313,7 +313,7 @@ namespace PadForge.Common
         // PadSetting field (360 samples), reference-stable across polls (GetPadSetting
         // returns a cached PadSetting; the property is reassigned only on recalibration).
         // _cache.GetOrAdd hashes the whole ~1.4 KB string every call, per stick, per
-        // device, per tick at ~1 kHz. The memo compares by reference (O(1)) and only
+        // device, per tick. The memo compares by reference (O(1)) and only
         // falls through to the hash when the stored string identity actually changed.
         // [ThreadStatic]: GetOrBuild runs on the poll thread AND the UI preview thread,
         // so each keeps its own lock-free memo. A small ring covers the realistic live

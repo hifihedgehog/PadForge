@@ -183,59 +183,80 @@ namespace PadForge.Common.Input.ScreenColor
         internal static void EndUses(List<ScreenUse> outer) => t_uses = outer;
 
         /// <summary>Reads again every result <paramref name="uses"/> came from,
-        /// as <see cref="ColorFor"/> and <see cref="PictureFor"/> would now, and
-        /// keeps the reads only when each would hand its light what it handed it
-        /// then, from the same picture. True then: each result took the one
-        /// smoothing step a read takes, and the lights need nothing new. False
-        /// changes nothing but the capture's last read, which every read
-        /// sets.</summary>
+        /// as <see cref="ColorFor"/> and <see cref="PictureFor"/> would now,
+        /// taking a new picture the way they take it, and keeps the reads only
+        /// when each would hand its light what it handed it then. True then:
+        /// each result took the picture and the one smoothing step a read takes,
+        /// and the lights need nothing new. False changes nothing but the
+        /// capture's last read, which every read sets.</summary>
         internal static bool TryRepeat(IReadOnlyList<ScreenUse> uses)
         {
             long now = Now;
             lock (s_gate)
             {
+                var plans = new List<(object Result, ScreenFrame Frame, int Target, int[] Cells, float Step)>(uses.Count);
                 foreach (var use in uses)
                 {
                     var key = (ResultKey)use.Key;
                     var frame = WorkerFor(key.Display)?.Latest;
                     if (use.Result is ColorResult color)
                     {
-                        if (!s_colors.TryGetValue(key, out var held) || !ReferenceEquals(held, color)) return false;
-                        if (!ReferenceEquals(color.Frame, use.Frame) || (frame != null && !ReferenceEquals(frame, color.Frame))) return false;
+                        if (!s_colors.TryGetValue(key, out var held) || !ReferenceEquals(held, color) || !color.HasColor) return false;
+                        int target = color.Target;
+                        var taken = color.Frame;
+                        if (frame != null && !ReferenceEquals(frame, color.Frame))
+                        {
+                            taken = frame;
+                            target = Process(key, Pick(frame, key));
+                        }
                         float step = ScreenColorMath.SmoothingStep(now - color.LastMs, key.Smoothing);
-                        int rgb = (ToByte(Toward(color.R, (color.Target >> 16) & 0xFF, step)) << 16)
-                            | (ToByte(Toward(color.G, (color.Target >> 8) & 0xFF, step)) << 8)
-                            | ToByte(Toward(color.B, color.Target & 0xFF, step));
+                        int rgb = (ToByte(Toward(color.R, (target >> 16) & 0xFF, step)) << 16)
+                            | (ToByte(Toward(color.G, (target >> 8) & 0xFF, step)) << 8)
+                            | ToByte(Toward(color.B, target & 0xFF, step));
                         if (rgb != use.Rgb) return false;
+                        plans.Add((color, taken, target, null, step));
                     }
                     else if (use.Result is PictureResult picture)
                     {
                         if (!s_pictures.TryGetValue(key, out var held) || !ReferenceEquals(held, picture)) return false;
-                        if (!ReferenceEquals(picture.Frame, use.Frame) || (frame != null && !ReferenceEquals(frame, picture.Frame))) return false;
-                        if (use.Picture == null || !ReferenceEquals(picture.Picture, use.Picture)) return false;
+                        if (use.Picture == null || picture.Target == null || !ReferenceEquals(picture.Picture, use.Picture)) return false;
+                        int[] target = picture.Target;
+                        var taken = picture.Frame;
+                        if (frame != null && !ReferenceEquals(frame, picture.Frame))
+                        {
+                            Crop(frame, key, out int cols, out int rows, out target);
+                            if (cols != picture.Cols || rows != picture.Rows) return false;
+                            taken = frame;
+                        }
                         float step = ScreenColorMath.SmoothingStep(now - picture.LastMs, key.Smoothing);
-                        if (!picture.Picture.SameCells(picture.Cols, picture.Rows, StepCells(picture, step, commit: false))) return false;
+                        var was = picture.Target;
+                        picture.Target = target;
+                        bool same = picture.Picture.SameCells(picture.Cols, picture.Rows, StepCells(picture, step, commit: false));
+                        picture.Target = was;
+                        if (!same) return false;
+                        plans.Add((picture, taken, 0, target, step));
                     }
                     else return false;
                 }
                 var stepped = new HashSet<object>(ReferenceEqualityComparer.Instance);
-                foreach (var use in uses)
+                foreach (var plan in plans)
                 {
-                    if (!stepped.Add(use.Result)) continue;
-                    var key = (ResultKey)use.Key;
-                    if (use.Result is ColorResult color)
+                    if (!stepped.Add(plan.Result)) continue;
+                    if (plan.Result is ColorResult color)
                     {
-                        float step = ScreenColorMath.SmoothingStep(now - color.LastMs, key.Smoothing);
+                        color.Frame = plan.Frame;
+                        color.Target = plan.Target;
                         color.LastMs = now;
-                        color.R = Toward(color.R, (color.Target >> 16) & 0xFF, step);
-                        color.G = Toward(color.G, (color.Target >> 8) & 0xFF, step);
-                        color.B = Toward(color.B, color.Target & 0xFF, step);
+                        color.R = Toward(color.R, (color.Target >> 16) & 0xFF, plan.Step);
+                        color.G = Toward(color.G, (color.Target >> 8) & 0xFF, plan.Step);
+                        color.B = Toward(color.B, color.Target & 0xFF, plan.Step);
                     }
-                    else if (use.Result is PictureResult picture)
+                    else if (plan.Result is PictureResult picture)
                     {
-                        float step = ScreenColorMath.SmoothingStep(now - picture.LastMs, key.Smoothing);
+                        picture.Frame = plan.Frame;
+                        picture.Target = plan.Cells;
                         picture.LastMs = now;
-                        StepCells(picture, step, commit: true);
+                        StepCells(picture, plan.Step, commit: true);
                     }
                 }
                 return true;
@@ -306,7 +327,8 @@ namespace PadForge.Common.Input.ScreenColor
                 {
                     var key = (ResultKey)use.Key;
                     var latest = s_workers[key.Display].Latest;
-                    if (latest != null && !ReferenceEquals(latest, use.Frame))
+                    var taken = use.Result is ColorResult c ? c.Frame : ((PictureResult)use.Result).Frame;
+                    if (latest != null && !ReferenceEquals(latest, taken))
                     {
                         ReleaseLocked(hold, long.MinValue);
                         return null;

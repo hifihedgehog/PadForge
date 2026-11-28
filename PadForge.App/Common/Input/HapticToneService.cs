@@ -871,7 +871,7 @@ namespace PadForge.Common.Input
             {
                 _suppressed = false;
                 if (_reconcileTimer != null) return;
-                _reconcileTimer = new Timer(_ => { try { Reconcile(); } catch { } }, null, 0, 3000);
+                _reconcileTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.HapticReconcile); try { Reconcile(); } catch { } }, null, 0, 3000);
                 // Reading an NFC tag kills vibration on the controller until a
                 // power cycle (owner repro 2026-07-24: tap an amiibo, rumble
                 // dies and stays dead). SDL enables vibration exactly once, at

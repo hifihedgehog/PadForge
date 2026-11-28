@@ -62,6 +62,18 @@ namespace PadForge.Engine
             ProcessWalk,
             /// <summary>WM_DEVICECHANGE messages the main window heard.</summary>
             DeviceChange,
+            /// <summary>Ticks of the fixed-period pool timers.</summary>
+            AudioMute,
+            FlydigiSweep,
+            LinkAnnounce,
+            LinkNat,
+            LinkReaper,
+            HapticReconcile,
+            RumbleReconcile,
+            WiiReconcile,
+            CursorControl,
+            /// <summary>Checks a PeriodicWorkerCheck started on the pool.</summary>
+            PeriodicCheck,
             Count,
         }
 
@@ -73,7 +85,8 @@ namespace PadForge.Engine
 
         private static readonly long[] s_counts = new long[(int)Site.Count];
         private static readonly long[] s_written = new long[(int)Site.Count];
-        private static long s_poolWritten;
+        private static long s_poolWritten, s_allocWritten;
+        private static int s_g0, s_g1, s_g2;
         private static int s_armed;
         private static Timer s_timer;
 
@@ -97,6 +110,8 @@ namespace PadForge.Engine
         {
             if (Interlocked.CompareExchange(ref s_armed, 1, 0) != 0) return;
             s_poolWritten = ThreadPool.CompletedWorkItemCount;
+            s_allocWritten = GC.GetTotalAllocatedBytes();
+            s_g0 = GC.CollectionCount(0); s_g1 = GC.CollectionCount(1); s_g2 = GC.CollectionCount(2);
             s_timer = new Timer(_ => Write(), null, LineMs, LineMs);
         }
 
@@ -128,6 +143,14 @@ namespace PadForge.Engine
                 .Append(" poolThreads=").Append(ThreadPool.ThreadCount)
                 .Append(" timers=").Append(Timer.ActiveCount);
             s_poolWritten = pool;
+            // Collections and allocation over the span, which say what the
+            // finalizer and the collector had to do.
+            long allocated = GC.GetTotalAllocatedBytes();
+            int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
+            line.Append(" alloc=").Append(allocated - s_allocWritten)
+                .Append(" gc=").Append(g0 - s_g0).Append('/').Append(g1 - s_g1).Append('/').Append(g2 - s_g2);
+            s_allocWritten = allocated;
+            s_g0 = g0; s_g1 = g1; s_g2 = g2;
             return line.ToString();
         }
     }

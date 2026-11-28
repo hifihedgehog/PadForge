@@ -94,7 +94,7 @@ namespace PadForge.Engine.RemoteLink
 
             IsRunning = true;
             _ = ReceiveLoopAsync(_cts.Token);
-            _announceTimer = new Timer(_ => Announce(), null, 0, AnnounceIntervalMs);
+            _announceTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkAnnounce); Announce(); }, null, 0, AnnounceIntervalMs);
         }
 
         public void Stop()

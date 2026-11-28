@@ -163,7 +163,7 @@ namespace PadForge.Common.Input
             {
                 _suppressed = false;
                 if (_reconcileTimer != null) return;
-                _reconcileTimer = new Timer(_ => { try { Reconcile(); } catch { } },
+                _reconcileTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.WiiReconcile); try { Reconcile(); } catch { } },
                     null, 0, 3000);
             }
         }

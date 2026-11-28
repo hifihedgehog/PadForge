@@ -212,7 +212,7 @@ namespace PadForge.Common.Input
                 // a never-idle reconcile loop. A timer collision simply
                 // waits for its own next tick; explicit RequestReconcile
                 // kicks keep the latch so a routing change is never lost.
-                _reconcileTimer = new Timer(_ => { try { Reconcile(armRerunOnBusy: false); } catch { } }, null, 0, 5000);
+                _reconcileTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.RumbleReconcile); try { Reconcile(armRerunOnBusy: false); } catch { } }, null, 0, 5000);
             }
         }
 

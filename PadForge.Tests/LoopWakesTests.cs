@@ -24,7 +24,7 @@ namespace PadForge.Tests
         public void TheLine_EndsWithThePoolAndTheTimers()
         {
             string line = LoopWakes.Take();
-            Assert.Matches(@"^WAKES( \w+=-?\d+)* \| poolItems=\d+ poolThreads=\d+ timers=\d+$", line);
+            Assert.Matches(@"^WAKES( \w+=-?\d+)* \| poolItems=\d+ poolThreads=\d+ timers=\d+ alloc=-?\d+ gc=\d+/\d+/\d+$", line);
         }
     }
 }

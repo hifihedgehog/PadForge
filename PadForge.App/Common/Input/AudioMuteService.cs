@@ -268,7 +268,7 @@ namespace PadForge.Common.Input
             if (_pollTimer != null) return;
             lock (_gate)
             {
-                _pollTimer ??= new Timer(_ => Poll(), null, PollIntervalMs, PollIntervalMs);
+                _pollTimer ??= new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.AudioMute); Poll(); }, null, PollIntervalMs, PollIntervalMs);
             }
         }
 

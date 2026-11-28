@@ -351,6 +351,7 @@ namespace PadForge.Common.Input
                     return _latest;
                 }
                 Interlocked.Exchange(ref _startedMs, now);
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.PeriodicCheck);
                 Task.Run(() =>
                 {
                     try

@@ -140,7 +140,7 @@ namespace PadForge.Services
             };
             SourceCoercion.MouseCursorProvider = _cursorProvider;
             SourceCoercion.MouseCursorPointProvider = _pointProvider;
-            _timer = new Timer(_ => Tick(), null, 0, SampleIntervalMs);
+            _timer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.CursorControl); Tick(); }, null, 0, SampleIntervalMs);
         }
 
         /// <summary>True while the sampler timer is stopped instead of

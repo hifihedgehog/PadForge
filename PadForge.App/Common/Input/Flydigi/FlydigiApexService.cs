@@ -280,7 +280,7 @@ namespace PadForge.Common.Input.Flydigi
         private static void EnsureSweep()
         {
             lock (s_sweepGate)
-                s_sweep ??= new Timer(static _ => Sweep(), null, SweepMs, SweepMs);
+                s_sweep ??= new Timer(static _ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.FlydigiSweep); Sweep(); }, null, SweepMs, SweepMs);
         }
 
         /// <summary>Lets go of every pad the poll loop has stopped reading,

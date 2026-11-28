@@ -255,7 +255,7 @@ namespace PadForge.Engine.RemoteLink
             _natKeepalive?.Dispose();
             _keepaliveTicks = 0;
             SdlDiagLog.WriteLine($"STUN keepalive: armed every {period.TotalSeconds:0}s (measured CGNAT expiry: alive@20s, gone@40s)");
-            _natKeepalive = new Timer(_ => { _ = NatKeepaliveTickAsync(); }, null, period, period);
+            _natKeepalive = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkNat); _ = NatKeepaliveTickAsync(); }, null, period, period);
         }
 
         private async Task NatKeepaliveTickAsync()
@@ -499,7 +499,7 @@ namespace PadForge.Engine.RemoteLink
             // 3s tick: keepalive (so a quiet-but-live connection isn't reaped, and the
             // responder learns the initiator's endpoint even with no input flowing),
             // then reap genuinely dead ones.
-            _reaper = new Timer(_ => { try { SendKeepalives(); ReapDeadConnections(); MaintainPaths(); } catch { } }, null, 3000, 3000);
+            _reaper = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkReaper); try { SendKeepalives(); ReapDeadConnections(); MaintainPaths(); } catch { } }, null, 3000, 3000);
             StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.Listening, port: port));
             return true;
         }

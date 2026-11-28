@@ -17,7 +17,7 @@ namespace PadForge.Tests
     /// <summary>
     /// The Automation page's Scripts card joined to the libraries PadForge
     /// carries (#597, #600 item 26): the card shows with Automation off,
-    /// checks each library as the user, installs, and opens a library's
+    /// checks each library, installs, and opens a library's
     /// folder. The test answers every run itself (RunSeam), so it writes no
     /// library and sets none of the install's statics, which the install
     /// tests of another collection set and clear. Save a Library through
@@ -52,7 +52,7 @@ namespace PadForge.Tests
                 var card = (FrameworkElement)page.FindName("AutomationScriptsCard");
                 Assert.NotNull(card);
                 var model = page.ScriptsCardModel;
-                // Each check is answered here, as the run as the user would
+                // Each check is answered here, as the install run would
                 // answer it: AutoHotkey current, Python older for one of its
                 // two Pythons, PowerShell not installed.
                 var asked = new List<InstallRequest>();
@@ -103,7 +103,7 @@ namespace PadForge.Tests
                 Assert.Equal(InstallWhat.PowerShell, asked[0].What);
                 Assert.True(asked[1].Check);
 
-                // Open Folder opens the installed copy's folder, as the user.
+                // Open Folder opens the installed copy's folder.
                 string opened = null;
                 model.OpenSeam = folder => { opened = folder; return true; };
                 rows[0].PressCommand.Execute(null);
@@ -129,13 +129,13 @@ namespace PadForge.Tests
 
     /// <summary>A library's check names each place and its state, which
     /// the Scripts card reads (#600 item 26), and Save a Library through the
-    /// host runs the install as the user and writes the embedded file. Both
+    /// host runs the install and writes the embedded file. Both
     /// set the install's statics, so they run in that collection, never
     /// beside an install test that sets them too.</summary>
     [Collection("UserInstallStatics")]
     public class ScriptLibraryCheckTests
     {
-        /// <summary>The run as the user, in this process: the test host
+        /// <summary>The install run, in this process: the test host
         /// starts no install of its own (UserInstall.RunInCopyAsync's
         /// fence), so the page's Save runs the words it would hand
         /// PadForge.exe here.</summary>

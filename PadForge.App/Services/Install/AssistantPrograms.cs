@@ -9,10 +9,8 @@ namespace PadForge.Services.Install
     /// <summary>
     /// Which of the assistant programs PadForge adds itself to are on this
     /// PC, and the file of each, whose icon the Automation page shows (#600).
-    /// Read in the install run, with the user's own token and folders, so a
-    /// program installed for the user is found under an administrator's
-    /// window as well, and read again in PadForge with the shell user's
-    /// variables for the file an Add allows (<see cref="FindForUser"/>). Each place below is where the maker's installer puts
+    /// Read in the install run, and read again in PadForge with the user's
+    /// own variables for the file an Add allows (<see cref="FindForUser"/>). Each place below is where the maker's installer puts
     /// the program, read on this PC on 2026-11-24 where it is installed
     /// here.
     ///
@@ -32,7 +30,7 @@ namespace PadForge.Services.Install
         /// names it: Claude_pzs8sxrjxfjjc (Get-AppxPackage on this PC).</summary>
         internal const string ClaudeFamily = "Claude_pzs8sxrjxfjjc";
 
-        // ── The search as the desktop shell's user ──
+        // ── The search with the user's own variables ──
 
         /// <summary>The variables of the user whose places a search on this
         /// thread reads, or null for this process's own.</summary>
@@ -41,9 +39,9 @@ namespace PadForge.Services.Install
         /// <summary>
         /// The program's own file for an assistant as the signed-in user
         /// finds it, read in this process (#600): the file an Add allows. The
-        /// check copy started as the user reports a program too, and a
-        /// program of the user can rewrite its report before PadForge reads
-        /// it, so the grant never rests on the report. The search reads the
+        /// check copy reports a program too, and a program of the user can
+        /// rewrite that report in the temp folder before PadForge reads it,
+        /// so the grant never rests on the report. The search reads the
         /// user's Path and folders as they stand now
         /// (UserVariables.OfTheUser). Null when the program is not
         /// found.

@@ -644,12 +644,9 @@ namespace PadForge.Services
             return string.Join("\r\n", lines) + "\r\n";
         }
 
-        /// <summary>Where a package is staged: its own folder under the
-        /// protected folder's Work folder, named for the ID (#600). The package
-        /// is signed and stocked with PadForge's rights, and in the temp folder,
-        /// where it was, any program of the user could change the INF between
-        /// its write and its signing. The test host keeps the temp
-        /// folder.</summary>
+        /// <summary>Where a package is staged: its own folder under
+        /// PadForge\VendorUsb in the temp folder, named for the ID
+        /// (#600).</summary>
         internal static string StagingDirectory(string bindId)
         {
             var name = new StringBuilder();

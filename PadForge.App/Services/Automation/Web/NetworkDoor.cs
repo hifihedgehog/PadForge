@@ -40,9 +40,8 @@ namespace PadForge.Services.Automation.Web
 
     /// <summary>
     /// Reach PadForge From This Network (#600 item 53): what PadForge sets up
-    /// with its rights so the web helper, which runs without them, may
-    /// listen on this PC's network addresses, and the names a request must
-    /// call this PC by.
+    /// with its rights for the web helper to listen on this PC's network
+    /// addresses, and the names a request must call this PC by.
     ///
     /// <para>The helper listens on <c>http://+:port/</c>. Windows lets a
     /// process without rights take that prefix only with a URL reservation

@@ -222,7 +222,7 @@ namespace PadForge.Tests
             Assert.Equal(UserInstall.Done, Check(InstallWhat.PowerShell).Code);
         }
 
-        /// <summary>The run as the user, in this process: the words it would
+        /// <summary>The install run, in this process: the words it would
         /// hand PadForge.exe run here, its report and all.</summary>
         private sealed class InProcessLauncher : PadForge.Services.Plugins.IPluginLauncher
         {

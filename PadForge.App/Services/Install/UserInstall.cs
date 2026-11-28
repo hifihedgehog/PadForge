@@ -1151,8 +1151,8 @@ namespace PadForge.Services.Install
             return FindCommandOn(name, Environment.GetEnvironmentVariable("PATH"), Environment.GetEnvironmentVariable("PATHEXT"), skipFolder);
         }
 
-        /// <summary><see cref="FindCommand"/> on a PATH and PATHEXT of
-        /// another process's variables, such as the desktop shell user's. The
+        /// <summary><see cref="FindCommand"/> on a PATH and PATHEXT given
+        /// here, such as the user's own (UserVariables.OfTheUser). The
         /// PATH is searched with this process's rights, so only a folder on a
         /// drive of this PC is looked in: a share or a device path on the
         /// user's PATH would be reached with PadForge's rights
@@ -1194,14 +1194,14 @@ namespace PadForge.Services.Install
 
         /// <summary>
         /// Runs one of the user's own programs (an assistant's add command or
-        /// a Python) with this process's rights and variables, which in an
-        /// install are the user's, and gives its exit code and what it
-        /// wrote. A batch file runs through cmd.exe, and a path cmd.exe would
-        /// read as more than a path is refused (-1). <see cref="ToolTimedOut"/>
+        /// a Python) with this process's rights and variables, and gives
+        /// its exit code and what it wrote. A batch file runs through
+        /// cmd.exe, and a path cmd.exe would read as more than a path is
+        /// refused (-1). <see cref="ToolTimedOut"/>
         /// when the program did not end in <paramref name="timeoutMs"/>, and
         /// <see cref="ToolNotStarted"/> when Windows did not start it.
         /// </summary>
-        internal static (int Code, string Output) RunTool(string exe, IReadOnlyList<string> words, int timeoutMs, IReadOnlyList<string> variables = null)
+        internal static (int Code, string Output) RunTool(string exe, IReadOnlyList<string> words, int timeoutMs)
         {
             if (ToolSeam == null && OffLimitsForTest && !InTestFolder(exe)) return (-1, null);
             if (ToolSeam != null) return ToolSeam(exe, words);
@@ -1214,17 +1214,6 @@ namespace PadForge.Services.Install
                 StandardOutputEncoding = Encoding.UTF8,
                 WorkingDirectory = Path.GetDirectoryName(exe),
             };
-            if (variables != null)
-            {
-                // The desktop shell's own variables, for a run started for
-                // the user from PadForge when the user has no lower right.
-                psi.Environment.Clear();
-                foreach (string line in variables)
-                {
-                    int eq = line.IndexOf('=', 1);
-                    if (eq > 0) psi.Environment[line.Substring(0, eq)] = line.Substring(eq + 1);
-                }
-            }
             string extension = Path.GetExtension(exe);
             if (string.Equals(extension, ".cmd", StringComparison.OrdinalIgnoreCase) || string.Equals(extension, ".bat", StringComparison.OrdinalIgnoreCase))
             {
@@ -1296,13 +1285,10 @@ namespace PadForge.Services.Install
         internal const int CopyMs = 2 * HostCommandMs + 30000;
 
         /// <summary>
-        /// Starts <c>PadForge.exe --install</c> with the user's own rights,
-        /// through the desktop shell as a plugin starts (PluginLauncher), and
-        /// waits for its exit code. When the shell's user has no lower right
-        /// than full rights (UAC is off, or the built-in Administrator's token
-        /// is not split), the user's every program runs with them, and the
-        /// install runs as a PadForge.exe this process starts. Error is null
-        /// when the code is the install's own.
+        /// Starts <c>PadForge.exe --install</c> as a child of PadForge, with
+        /// its rights and a copy of its variables, as a plugin starts
+        /// (PluginLauncher), and waits for its exit code. Error is null when
+        /// the code is the install's own.
         /// </summary>
         internal static async Task<(int Code, string Error)> InCopyAsync(InstallRequest request)
         {
@@ -1313,8 +1299,8 @@ namespace PadForge.Services.Install
         /// <summary>
         /// <see cref="InCopyAsync"/>, and what the run said. The run writes
         /// what it says into a report in the user's own temp folder
-        /// (<c>--report</c>), since a start through the shell hands back its
-        /// exit code alone. This reads the report back and deletes it
+        /// (<c>--report</c>), since the launcher hands back its exit code
+        /// alone. This reads the report back and deletes it
         /// (<see cref="TakeReport"/>), so a failed install names its reason
         /// and a check of every assistant gives its rows.
         /// </summary>

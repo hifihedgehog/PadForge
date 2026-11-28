@@ -40,8 +40,8 @@ namespace PadForge.Services.Automation.Web
     /// <summary>
     /// The app's side of Reach PadForge From the Web (#600 item 11). It
     /// starts the web helper (<c>PadForge.exe --web</c>) through the plugin
-    /// launcher, with the user's ordinary rights, no engine and no window,
-    /// and a one-time key in its variables. It takes the helper's pipe
+    /// launcher, as a child of PadForge with its rights, no engine and no
+    /// window, and a one-time key in its variables. It takes the helper's pipe
     /// connection only from that process with that key, so a helper
     /// anything else starts is refused. It owns what the user decides: the
     /// switch, the armed window of Accept a New Web Assistant, the question
@@ -281,8 +281,8 @@ namespace PadForge.Services.Automation.Web
                     });
                 if (launch?.Process == null)
                 {
-                    // Windows did not start it, as at a sign-in before the
-                    // desktop shell runs: it is tried again after a pause.
+                    // Windows did not start it: it is tried again after a
+                    // pause.
                     StartAgainLocked(s.Web_Helper_Why_NotStarted);
                     return;
                 }
@@ -524,8 +524,7 @@ namespace PadForge.Services.Automation.Web
                     break;
                 case "who":
                     // The helper says it may listen, and whose it is. The
-                    // reservation names the desktop shell's user, whose
-                    // child the launcher started the helper as, and the
+                    // reservation names the desktop shell's user, and the
                     // helper's word is taken only when it names that user:
                     // a pipe message is no proof of whose a SID is.
                     string sid = Str(message["sid"]);
@@ -847,10 +846,9 @@ namespace PadForge.Services.Automation.Web
         public string RuntimeKeyWords { get; private set; }
 
         /// <summary>tunnel-client's path: the copy PadForge fetched and
-        /// checked into its protected folder, or null. A copy on the PATH is
-        /// never used, since a program without rights can put one there.
-        /// The kept copy is looked for once, outside the door's lock, and a
-        /// fetch that ends sets it.</summary>
+        /// checked into the temp folder (TunnelClient.Folder), or null. A copy
+        /// on the PATH is never used. The kept copy is looked for once,
+        /// outside the door's lock, and a fetch that ends sets it.</summary>
         internal string TunnelClientPath
         {
             get

@@ -52,8 +52,8 @@ namespace PadForge.Views
                 (_, e) => { ShowCatalog(); e.Handled = true; },
                 (_, e) => { e.CanExecute = CurrentExtra != null; e.Handled = true; }));
             IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); };
-            // The Scripts card keeps its own rows, checked as the user each
-            // time it shows (#600 item 26).
+            // The Scripts card keeps its own rows, checked each time it
+            // shows (#600 item 26).
             AutomationScriptsCard.DataContext = ScriptsCardModel;
             AutomationScriptsCard.IsVisibleChanged += (_, e) =>
             {
@@ -223,8 +223,8 @@ namespace PadForge.Views
         /// <summary>Save a Library…, under the Scripts card's More: one Save
         /// dialog whose file types are the libraries PadForge carries. The
         /// type the user leaves picked is the library written, by
-        /// <c>--install</c> with the user's own rights, which the page does
-        /// not wait on.</summary>
+        /// a <c>--install</c> copy, which the page does not wait
+        /// on.</summary>
         private async void SaveAutomationLibrary_Click(object sender, RoutedEventArgs e)
         {
             var all = PadForge.Services.Automation.AutomationLibraries.All;
@@ -281,8 +281,7 @@ namespace PadForge.Views
             if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
             string file = dialog.FileName;
             string text = vm.AutomationActivityText() ?? string.Empty;
-            // Written as the user (UserSave): the dialog ran with PadForge's
-            // rights, and the file is the user's to write where the user may.
+            // Written in this process (UserSave.FileAsync).
             if (!await ExportActivityAsync(text, file))
                 ConfirmDialog.Notice(Window.GetWindow(this), title, s.Extras_Automation_NotSaved);
         }

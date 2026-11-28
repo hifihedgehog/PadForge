@@ -12,9 +12,8 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The shift-layer flyout keeps a layer shown while its slide out runs
-    /// (#600 item 42), the flyouts' fallback work area is in the monitor's
-    /// pixels, and the copies older builds left in the user's temp folder
-    /// are deleted as the user.
+    /// (#600 item 42), and the flyouts' fallback work area is in the
+    /// monitor's pixels.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
     public class ShiftLayerFlyoutSlideTests

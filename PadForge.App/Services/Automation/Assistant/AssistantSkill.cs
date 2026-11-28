@@ -186,8 +186,8 @@ namespace PadForge.Services.Automation
         /// <summary>Save the Skill in this process: brings the folder
         /// <c>padforge</c> in <paramref name="folder"/> to exactly the skill's
         /// files (#600), writing only what differs and removing what this
-        /// copy no longer has, and gives the folder. The page starts it with
-        /// the user's own rights through <c>--install skill</c>.</summary>
+        /// copy no longer has, and gives the folder. The page runs it in a
+        /// <c>--install skill</c> copy it starts.</summary>
         internal static string Save(string folder)
         {
             if (string.IsNullOrWhiteSpace(folder)) throw new ArgumentException("No folder was given.", nameof(folder));

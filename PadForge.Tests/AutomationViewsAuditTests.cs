@@ -531,8 +531,8 @@ namespace PadForge.Tests
             public void ForgetAssistant(string hostKey, string program) => Said.Add("forget " + hostKey + " " + program);
         }
 
-        /// <summary>The check copy runs as the user, and a program of the user
-        /// can rewrite its report before PadForge reads it. An assistant's Add
+        /// <summary>A program of the user can rewrite the check copy's report
+        /// before PadForge reads it. An assistant's Add
         /// allows the program PadForge itself finds for that assistant, never
         /// the one the report names, and allows none when PadForge finds
         /// none: that program asks on the card when it first connects.</summary>
@@ -675,7 +675,7 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The shell user's Path is searched with rights, so a share
+        /// <summary>The user's Path is searched with rights, so a share
         /// or a device path on it is never looked in.</summary>
         [Fact]
         public void TheShellUsersPath_IsSearchedOnDrivesAlone()

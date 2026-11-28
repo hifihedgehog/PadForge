@@ -17,8 +17,8 @@ namespace PadForge.Services
     ///
     /// <para>The stand-in is PadForge.DsxStandIn, a .NET Framework program of
     /// a few kilobytes that Windows runs on its own framework. PadForge
-    /// embeds it, writes it as DSX.exe into DSX in the protected folder's
-    /// Work folder (<see cref="Folder"/>) and starts it with its own process
+    /// embeds it, writes it as DSX.exe into PadForge_DSX in the temp folder
+    /// (<see cref="Folder"/>) and starts it with its own process
     /// id. It runs only while the game mod server
     /// listens with the switch on: it starts after the bind and stops before
     /// the socket closes, so a mod that sees it always gets its reply. It

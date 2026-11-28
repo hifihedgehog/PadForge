@@ -33,9 +33,9 @@ namespace PadForge.Services.Automation.Web
 
         /// <summary>OpenAI's tunnel-client (#600 DESIGN-2 N4): it serves no
         /// address, starts PadForge's stdio copy itself, takes a runtime key
-        /// and a tunnel ID, and PadForge fetches and checks it into its
-        /// protected folder and runs that copy alone. A copy on the PATH is
-        /// never looked for: a program without rights can put one there.</summary>
+        /// and a tunnel ID, and PadForge fetches and checks it into the temp
+        /// folder and runs that copy alone. A copy on the PATH is never looked
+        /// for.</summary>
         internal bool Vendor { get; init; }
     }
 

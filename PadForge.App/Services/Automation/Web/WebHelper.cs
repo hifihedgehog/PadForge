@@ -18,8 +18,8 @@ namespace PadForge.Services.Automation.Web
     /// <summary>
     /// What <c>PadForge.exe --web</c> runs (#600 item 11): the web helper,
     /// which PadForge starts through the plugin launcher while Reach PadForge
-    /// From the Web is on, without rights, an engine or a window. It loads
-    /// none of WPF.
+    /// From the Web is on, with PadForge's rights and no engine or window.
+    /// It loads none of WPF.
     ///
     /// <para>It opens <c>PadForge.Automation</c> (owner checked, as every
     /// client does) and says <c>hello kind=web-helper</c> with the one-time key
@@ -41,9 +41,9 @@ namespace PadForge.Services.Automation.Web
     /// also listens on <c>http://+:port/</c> at the network door's own port,
     /// a second listener, so a port another program holds never takes the
     /// loopback door down. PadForge makes the URL reservation for the
-    /// desktop shell's user, whom the launcher starts this helper as, once
-    /// the helper names the same user, and says when it is made. A port
-    /// that is taken is reported, tried again, and never moved.</para>
+    /// desktop shell's user once the helper names the same user, and says
+    /// when it is made. A port that is taken is reported, tried again, and
+    /// never moved.</para>
     /// </summary>
     internal static class WebHelper
     {

@@ -25,9 +25,9 @@ namespace PadForge.ViewModels
     /// One script library on the Scripts card (#600 item 26): AutoHotkey v2,
     /// Python or PowerShell, whether PadForge's copy is installed where that
     /// language finds it, current or older, and one button: Install, Update
-    /// or Open Folder. The state comes from <c>PadForge.exe --install
-    /// &lt;library&gt; --check</c> run with the user's own rights (item 4),
-    /// never from this process, whose token may be another account's.
+    /// or Open Folder. The state comes from a <c>PadForge.exe --install
+    /// &lt;library&gt; --check</c> copy (item 4), never from this
+    /// process.
     /// </summary>
     public sealed class ScriptLibraryRow : ObservableObject
     {
@@ -180,19 +180,19 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Test seam: runs an install, a check or a removal. Null
-        /// runs <c>PadForge.exe --install</c> with the user's own rights.</summary>
+        /// runs a <c>PadForge.exe --install</c> copy with PadForge's rights.</summary>
         internal Func<InstallRequest, Task<InstallRun>> RunSeam;
 
         /// <summary>Test seam: opens a folder. Null opens it in Explorer
-        /// through the desktop shell, with the user's own rights.</summary>
+        /// through ShellLaunch.</summary>
         internal Func<string, bool> OpenSeam;
 
         private Task<InstallRun> Run(InstallRequest request) => (RunSeam ?? UserInstall.RunInCopyAsync)(request);
 
         private static InstallWhat WhatOf(AutomationLibraryKind kind) => AutomationLibraries.WhatOf(kind);
 
-        /// <summary>Checks every library, all at once, each in its own run
-        /// as the user.</summary>
+        /// <summary>Checks every library, all at once, each in its own
+        /// run.</summary>
         public async Task RefreshAsync()
         {
             var rows = Rows.Where(r => !r.Busy).ToList();
@@ -371,7 +371,7 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Remove All: each installed copy goes, through the same
-        /// run as the user. A file of that name that PadForge did not write
+        /// run. A file of that name that PadForge did not write
         /// stays.</summary>
         private async Task RemoveAllAsync()
         {

@@ -10,7 +10,7 @@
 //
 // To add it, open PadForge, go to Extras, Plugins, press Add a Plugin… and
 // pick bin\PadForgePlugin.exe, or drop it on that page. PadForge shows the
-// file, its signer and its SHA-256, and runs it with your ordinary rights
+// file, its signer and its SHA-256, and runs it with PadForge's rights
 // whenever the engine runs. A rebuilt file shows Approve and Restart on its
 // card.
 //

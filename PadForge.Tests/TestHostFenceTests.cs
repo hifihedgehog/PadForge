@@ -408,8 +408,7 @@ namespace PadForge.Tests
             // runs, the Pythons it finds and the commands it looks for.
             new object[] { UserFoldersFile, "internal static string Of(UserFolder folder)", "if (OffLimitsForTest && Seam == null) return null;" },
             // A problem recording's folder and the Downloads folder Save
-            // offers first (#600): the signed-in user's, read through the
-            // desktop shell.
+            // offers first (#600): the user's own.
             new object[] { RecordingFolderFile, "internal static string Get()", "if (OffLimitsForTest && Seam == null) return null;" },
             new object[] { RecordingFolderFile, "internal static string Downloads()", "if (OffLimitsForTest && DownloadsSeam == null) return null;" },
             // Windows' Application log, read at a start for a native crash.
@@ -423,7 +422,7 @@ namespace PadForge.Tests
             new object[] { WebTunnelsFile, "internal static Process Start(WebTunnelKind kind, string exe, int port, Action<string> address, Action<string> line, Action<int> exited)", "if (OffLimitsForTest && StartSeam == null) return null;" },
             // RunTool starts no program but the tests' own helper, in the
             // test host's own folder.
-            new object[] { UserInstallFile, "internal static (int Code, string Output) RunTool(string exe, IReadOnlyList<string> words, int timeoutMs, IReadOnlyList<string> variables = null)", "if (ToolSeam == null && OffLimitsForTest && !InTestFolder(exe)) return (-1, null);" },
+            new object[] { UserInstallFile, "internal static (int Code, string Output) RunTool(string exe, IReadOnlyList<string> words, int timeoutMs)", "if (ToolSeam == null && OffLimitsForTest && !InTestFolder(exe)) return (-1, null);" },
             new object[] { UserInstallFile, "internal static IReadOnlyList<string> RegisteredPythons()", "if (PythonsSeam == null && OffLimitsForTest) return Array.Empty<string>();" },
             new object[] { UserInstallFile, "internal static string FindCommand(string name, Func<string, bool> skipFolder)", "if (FindSeam == null && OffLimitsForTest) return null;" },
             new object[] { UserInstallFile, "private static string UserVariable(string name)", "if (UserVariableSeam == null && OffLimitsForTest) return null;" },
@@ -608,7 +607,7 @@ namespace PadForge.Tests
             // access list (#600 item 44).
             new object[] { RunningCopyFile, "internal static Hold<bool> HoldForClose()", "if (OffLimitsForTest) return null;" },
 
-            // A plugin's start under the desktop shell (#597): only the
+            // A plugin's start (#597): only the
             // tests' own helper, from the test host's folder.
             new object[] { PluginLauncherFile, "public PluginLaunch Start(PluginCommand command, IReadOnlyDictionary<string, string> variables)", "if (Refuses(command?.Program)) return PluginLaunch.Refused(PluginRefusal.OffLimits);" },
             new object[] { PluginLauncherFile, "private static bool Refuses(string program)", "if (!OffLimitsForTest) return false;" },
@@ -750,10 +749,10 @@ namespace PadForge.Tests
         public void EveryProcessStart_IsOnTheList()
         {
             // And the install's run of the user's own tools, an assistant's
-            // add command and a Python, from a process without rights with
-            // the user's own variables (#600).
+            // add command and a Python, from the install copy, with PadForge's
+            // rights and variables (#600).
             // And the web door's tunnel program (#600 item 11), started by the
-            // helper without rights, in the member that asks its fence first.
+            // helper, in the member that asks its fence first.
             // tunnel-client (#600 DESIGN-2 N4) the same way, in StartVendor.
             Assert.Equal(Map((Shell, 4), (Startup, 1), (Services + "UpdateService.cs", 1), (StartWithRightsFile, 1), (UserInstallFile, 1), (WebTunnelsFile, 2),
                 ("PadForge.App/Common/DriverInstaller.cs", 1), ("PadForge.App/Common/HidHideArm64Installer.cs", 1),
@@ -761,7 +760,7 @@ namespace PadForge.Tests
             Assert.Contains("Process.Start(info)",
                 FenceSource.Body(OffLimitsSource.Read(WebTunnelsFile), "internal static Process Start(WebTunnelKind kind, string exe, int port, Action<string> address, Action<string> line, Action<int> exited)"), StringComparison.Ordinal);
             Assert.Contains("using var process = Process.Start(psi);",
-                FenceSource.Body(OffLimitsSource.Read(UserInstallFile), "internal static (int Code, string Output) RunTool(string exe, IReadOnlyList<string> words, int timeoutMs, IReadOnlyList<string> variables = null)"), StringComparison.Ordinal);
+                FenceSource.Body(OffLimitsSource.Read(UserInstallFile), "internal static (int Code, string Output) RunTool(string exe, IReadOnlyList<string> words, int timeoutMs)"), StringComparison.Ordinal);
 
             Assert.Empty(FenceSource.Census(@"\bRightsVariables\.Start\("));
             // And none is made to be started by its own Start().
@@ -914,7 +913,7 @@ namespace PadForge.Tests
                 "PadForge.App/Common/Recording/RecordingStore.cs",
                 "PadForge.App/Services/Ds3DriverInstaller.cs",
                 "PadForge.App/Services/Ds3PairingService.cs",
-                // Opens the report an install as the user wrote, to read and
+                // Opens the report an install copy wrote, to read and
                 // delete that one file, and a folder to read its final path.
                 "PadForge.App/Services/Install/UserInstall.cs",
                 "PadForge.Engine/Common/RawInputListener.cs",

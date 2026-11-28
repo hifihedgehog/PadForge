@@ -142,7 +142,7 @@ namespace PadForge.Tests
             public PluginLaunch Start(PluginCommand command, IReadOnlyDictionary<string, string> variables)
             {
                 Line = command.CommandLine;
-                // The run as the user: it writes the report the line names.
+                // The install run: it writes the report the line names.
                 int at = Line.IndexOf("--report ", StringComparison.Ordinal);
                 string file = Line.Substring(at + "--report ".Length).Trim().Trim('"');
                 if (Writes != null) File.WriteAllText(file, Writes);

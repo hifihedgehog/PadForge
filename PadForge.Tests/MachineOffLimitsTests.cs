@@ -500,8 +500,8 @@ namespace PadForge.Tests
             string delete = OffLimitsSource.Member(source, "internal static void DeleteFolder(string path)");
             OffLimitsSource.BeginsWith(delete, "if (OffLimitsForTest && !IsInTempFolder(path))");
             Assert.True(InMember(source, delete, Assert.Single(OffLimitsSource.Calls(source, "Directory.Delete("))));
-            // The vJoy script is written to a staging folder of its own under
-            // the protected folder (#597), and goes with that folder.
+            // The vJoy script is written to a staging folder of its own in
+            // the temp folder (#597), and goes with that folder.
             Assert.Empty(OffLimitsSource.Calls(source, "File.Delete("));
             Assert.Contains("string scriptFolder = StagingFolder(\"vJoy\");", source);
             Assert.Contains("try { DeleteFolder(scriptFolder); } catch { }", source);

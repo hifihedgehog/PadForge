@@ -160,8 +160,8 @@ namespace PadForge.Tests
 
             Assert.Empty(OffLimitsSource.Calls(controller, "Process.Start("));
             Assert.Empty(OffLimitsSource.Calls(controller, "new Process("));
-            // The release notes open through the desktop shell, with the
-            // user's rights (#597), which the test host's shell fence refuses.
+            // The release notes open through ShellLaunch (#597), which the
+            // test host's shell fence refuses.
             string notes = OffLimitsSource.Member(controller, "private void OpenReleaseNotes()");
             Assert.True(InMember(controller, notes, Assert.Single(OffLimitsSource.Calls(controller, "PadForge.Common.ShellLaunch.TryStart("))));
             Assert.Empty(OffLimitsSource.Calls(controller, "UpdateService.StartProcess("));

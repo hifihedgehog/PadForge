@@ -18,12 +18,10 @@ namespace PadForge.Services.Automation.Web
 {
     /// <summary>
     /// OpenAI's tunnel-client for the ChatGPT Secure MCP Tunnel choice (#600
-    /// DESIGN-2 N4): its latest Windows release fetched from GitHub into the
-    /// protected folder's Work area, as steamcmd is kept there, and used only
-    /// when its zip's SHA-256 is the one the release's SHA256SUMS.txt names,
-    /// as the updater checks its own downloads. PadForge does this with its
-    /// rights, so the file the helper runs is the one PadForge checked; only
-    /// Administrators and SYSTEM can change anything under Work.
+    /// DESIGN-2 N4): its latest Windows release fetched from GitHub into
+    /// PadForge\TunnelClient in the temp folder (<see cref="Folder"/>), and
+    /// kept only when its zip's SHA-256 is the one the release's
+    /// SHA256SUMS.txt names, as the updater checks its own downloads.
     ///
     /// <para>The helper starts it as <c>tunnel-client run --mcp-command
     /// "&lt;PadForge.exe&gt;" --mcp --health.listen-addr 127.0.0.1:&lt;port&gt;</c>,
@@ -105,9 +103,8 @@ namespace PadForge.Services.Automation.Web
         // ─────────────────────────────────────────────
 
         /// <summary>The runtime key encrypted for the user this process runs
-        /// as (DPAPI, CurrentUser), base64. The web helper does this, since
-        /// it runs as the signed-in user, never PadForge with its
-        /// rights.</summary>
+        /// as (DPAPI, CurrentUser), base64. The web helper does
+        /// this.</summary>
         internal static string Protect(string key)
             => Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(key), null, DataProtectionScope.CurrentUser));
 

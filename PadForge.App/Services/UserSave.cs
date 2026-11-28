@@ -65,10 +65,8 @@ namespace PadForge.Services
         }
 
         /// <summary>Whether this process has administrator rights the
-        /// desktop shell lacks, which the shell user's search of an
-        /// assistant and the Plugins page's file drop read. No save decides
-        /// by it (<see cref="SavesInPlace"/>): then a file it opens by a path the user chose
-        /// is opened with rights the user does not have.</summary>
+        /// desktop shell lacks, which the Plugins page's file drop
+        /// reads.</summary>
         internal static bool RunsWithRightsTheShellLacks()
         {
             var seam = RightsSeam;

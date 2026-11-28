@@ -275,9 +275,9 @@ namespace PadForge.Tests
             Assert.Equal(string.Empty, h.Vm.Settings.ControllerDatabaseProfileRowsStatus);
         }
 
-        /// <summary>The variable is read through the desktop shell's token
-        /// from the signed-in user's profile, never from PadForge's own
-        /// process, and the controller reads it that way unless a test gives
+        /// <summary>The variable is read from the user's profile as it
+        /// stands now (UserVariables.OfTheUser), never straight from
+        /// PadForge's own variables, and the controller reads it that way unless a test gives
         /// another reader.</summary>
         [Fact]
         public void TheVariable_IsReadFromTheUsersProfile_AndWhatSdlAppliesFromThisProcess()

@@ -76,7 +76,7 @@ namespace PadForge.Common.Recording
         private readonly PrivacyEnvironment _environment;
 
         /// <summary>The window's share: the save box (the file picked, or
-        /// null), the copy as the user, Explorer, the clipboard, the browser,
+        /// null), the copy, Explorer, the clipboard, the browser,
         /// and what a save or a delete leaves behind.</summary>
         internal Func<string, string, string> PickTarget;
         internal Func<string, string, Task<string>> SaveFile = RecordingSave.SaveAsync;
@@ -345,7 +345,7 @@ namespace PadForge.Common.Recording
         }
 
         /// <summary>Save…: the save box, then a copy with the kept parts when
-        /// some are off, then the copy as the user, then the waiting
+        /// some are off, then the copy to the file picked, then the waiting
         /// recording leaves the folder and Explorer shows the file.</summary>
         internal Task SaveAsync() => SaveAsync(post: false);
 

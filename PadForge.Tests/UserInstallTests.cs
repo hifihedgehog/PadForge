@@ -15,8 +15,8 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// <c>PadForge.exe --install</c> (#600): what it installs, where, as the
-    /// user, writing only its own folder or entry and taking out what a newer
+    /// <c>PadForge.exe --install</c> (#600): what it installs, where,
+    /// writing only its own folder or entry and taking out what a newer
     /// copy no longer has. Every folder is a test's own (UserFolders.Seam),
     /// and no program starts (UserInstall's seams).
     /// </summary>
@@ -487,7 +487,7 @@ namespace PadForge.Tests
             Assert.False(Directory.Exists(folder));
         }
 
-        // ── Starting it as the user ──
+        // ── Starting the copy ──
 
         private sealed class FakeLauncher : IPluginLauncher
         {

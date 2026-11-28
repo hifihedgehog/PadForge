@@ -21,7 +21,7 @@ namespace PadForge.Tests
     /// <summary>
     /// Read Your Recording (#600): a finished recording read part by part,
     /// its sizes, its scrub check of the parts kept, a copy with parts left
-    /// out, Save… as the user, Copy Summary and Delete, a snapshot through
+    /// out, Save…, Copy Summary and Delete, a snapshot through
     /// the same review, and --summarize.
     /// </summary>
     [Collection("RecordingFolderStatics")]
@@ -305,7 +305,7 @@ namespace PadForge.Tests
             await model.SaveAndPostAsync();
             Assert.Empty(steps);
 
-            // The save as the user failed.
+            // The save failed.
             model.PickTarget = (folder, name) => Path.Combine(host.Dir, "failed.zip");
             model.SaveFile = (from, to) => Task.FromResult("refused");
             await model.SaveAndPostAsync();
@@ -557,7 +557,7 @@ namespace PadForge.Tests
             model.Close();
         }
 
-        // ── Save as the user ──
+        // ── The save ──
 
         private sealed class CountingLauncher : PadForge.Services.Plugins.IPluginLauncher
         {

@@ -252,13 +252,6 @@ namespace PadForge.Services
             lock (_lock)
             {
                 if (_state != 0) return;
-                // No protected folder to unpack into: voice macros stay on
-                // SAPI, as when the model cannot be used (#600).
-                if (Root == null)
-                {
-                    LatchUnusable("the protected folder for the voice model could not be made");
-                    return;
-                }
                 string dir = Path.Combine(Root, ModelName);
                 if (File.Exists(Path.Combine(dir, "am", "final.mdl"))
                     || File.Exists(Path.Combine(dir, "final.mdl"))

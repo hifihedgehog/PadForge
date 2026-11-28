@@ -55,8 +55,7 @@ namespace PadForge.Services
     /// web controller's HTTPS address, which lists the questions waiting for
     /// the user and takes Allow or Don't Allow from a phone or another PC the
     /// user paired. PadForge serves it itself, with its rights, so no program
-    /// running as the user can relay or forge an answer, as one could through
-    /// the web helper, which runs without rights.
+    /// running as the user can relay or forge an answer.
     ///
     /// <para>Pairing: Pair a Device… opens a pairing for five minutes. Its QR
     /// code carries the page's address with a long secret after the #, which

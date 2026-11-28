@@ -9,12 +9,10 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// A process PadForge starts as the user without rights (a plugin, the
-    /// failed start's copy) gets the variables Windows
-    /// builds for that user's token, never PadForge's own, which after a
-    /// start with rights are the allow list (#597). The builder drops
-    /// <c>__COMPAT_LAYER</c>, lets the given variables win and runs in the
-    /// protected start.
+    /// A process the plugin launcher starts (a plugin, the install and check
+    /// copy, the web helper) gets PadForge's own variables (#597). The
+    /// builder drops <c>__COMPAT_LAYER</c> and lets the given variables
+    /// win.
     /// </summary>
     public class UserVariablesTests
     {

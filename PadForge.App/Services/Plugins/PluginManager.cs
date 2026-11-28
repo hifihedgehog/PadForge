@@ -190,9 +190,8 @@ namespace PadForge.Services.Plugins
 
     /// <summary>
     /// Runs the plugins the user added and approved (#600). A plugin is a
-    /// program PadForge starts with the user's ordinary rights through
-    /// <see cref="IPluginLauncher"/>, never inside PadForge and never with
-    /// its rights. It connects to <c>PadForge.Automation</c> with the
+    /// program PadForge starts through <see cref="IPluginLauncher"/> as its
+    /// child, with its rights, never inside PadForge. It connects to <c>PadForge.Automation</c> with the
     /// one-time key it finds in its environment, and from then on its
     /// devices are like any program's.
     ///

@@ -19,7 +19,7 @@ namespace PadForge.Tests
     /// <summary>
     /// The Automation page's assistant rows, Allowed Programs card, status
     /// line and the title bar's connected mark (#600 items 9, 13 and 16).
-    /// The rows come from one check as the user, which a seam answers here,
+    /// The rows come from one check run, which a seam answers here,
     /// and every install a row's button starts goes to the same seam. No
     /// program starts and no file of the bench's is read.
     /// </summary>
@@ -142,7 +142,7 @@ namespace PadForge.Tests
             vm.EnableAutomation = true;
             Assert.DoesNotContain(s.Extras_Automation_State_OffNote, vm.AssistantRows[0].Line);
 
-            // One check for every row, as the user.
+            // One check for every row.
             var check = Assert.Single(installs.Runs);
             Assert.Equal(new InstallRequest(InstallWhat.Assistant, null, Check: true), check);
 
@@ -223,7 +223,7 @@ namespace PadForge.Tests
             Assert.False(vm.ShowsNoAssistants);
         }
 
-        /// <summary>Add writes the entry, then the skill, as the user, and is
+        /// <summary>Add writes the entry, then the skill, in a copy, and is
         /// the user's consent for that assistant. The row then says the
         /// assistant must be reopened until it connects, and Connected now
         /// while it is. Remove takes the skill out, then the entry, and the
@@ -376,7 +376,7 @@ namespace PadForge.Tests
             Assert.Equal(string.Format(Strings.Instance.Extras_Automation_NoSettingsFile_Format, Row("codex").Name), Row("codex").Line);
         }
 
-        /// <summary>A path from the run without rights is used only when it is
+        /// <summary>A path from the install run is used only when it is
         /// a full path on a drive of this PC: the app never reaches a share
         /// or a device path for an icon or a settings file.</summary>
         [Fact]

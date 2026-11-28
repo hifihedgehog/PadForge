@@ -34,8 +34,7 @@ namespace PadForge.Services.Plugins
         /// <summary>The program asks for administrator rights in its
         /// manifest (error 740).</summary>
         NeedsAdministrator,
-        /// <summary>Windows refused the start, or refused to read the
-        /// variables Windows builds for the shell's user, with
+        /// <summary>Windows refused the start, with
         /// <see cref="PluginLaunch.Error"/>.</summary>
         Failed,
         /// <summary>The test host does not start this program.</summary>
@@ -178,8 +177,8 @@ namespace PadForge.Services.Plugins
             return lines.ToArray();
         }
 
-        /// <summary>The desktop shell's process, opened to be a new process's
-        /// parent and to read its token, or null when no shell runs.</summary>
+        /// <summary>The desktop shell's process, opened to read its token, or
+        /// null when no shell runs.</summary>
         internal static SafeProcessHandle OpenShell()
         {
             IntPtr shell = GetShellWindow();
@@ -203,11 +202,10 @@ namespace PadForge.Services.Plugins
         /// rights, read as <see cref="HasAdministratorRights"/> reads any
         /// process's, through the handle GetCurrentProcess gives. That
         /// handle needs no rights on the process
-        /// object. Opening this process again by its ID does: a copy PadForge
-        /// starts as the user (<see cref="Start"/>) is refused its own
-        /// process, and the install check's read of its rights through
-        /// Process.SafeHandle failed there with access denied on
-        /// 2026-11-26.</summary>
+        /// object. Opening this process again by its ID does, and a copy
+        /// PadForge started as the user was refused its own process: the
+        /// install check's read of its rights through Process.SafeHandle
+        /// failed there with access denied on 2026-11-26.</summary>
         internal static bool? ThisProcessHasAdministratorRights()
             => OpenProcessToken(GetCurrentProcess(), TokenQuery, out var token) ? RightsOf(token) : null;
 

@@ -50,9 +50,9 @@ namespace PadForge.Services.Plugins
 
         /// <summary>
         /// Show in Folder: Explorer opens the file's folder with the file
-        /// selected, or the folder alone when the file is gone. It starts as
-        /// the user, through the desktop shell, as --settings-folder and the
-        /// recording review's Show in Explorer do. The test host starts
+        /// selected, or the folder alone when the file is gone. It starts
+        /// through ShellLaunch, as --settings-folder and the recording
+        /// review's Show in Explorer do. The test host starts
         /// nothing (ShellLaunch.OffLimitsForTest).
         /// </summary>
         internal static void ShowInFolder(string path)

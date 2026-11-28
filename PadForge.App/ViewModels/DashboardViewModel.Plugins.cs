@@ -44,7 +44,7 @@ namespace PadForge.ViewModels
         void Stop();
 
         /// <summary>Writes the plugin kit into a new folder in
-        /// <paramref name="parent"/> as the user (UserSave.KitAsync) and
+        /// <paramref name="parent"/> in this process (UserSave.KitAsync) and
         /// gives that folder, or null when it was not written.</summary>
         System.Threading.Tasks.Task<string> SaveKitAsync(string parent);
     }

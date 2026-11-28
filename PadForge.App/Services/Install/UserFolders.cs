@@ -24,8 +24,8 @@ namespace PadForge.Services.Install
     /// The user's own folders, read through Windows' known-folder API
     /// (SHGetKnownFolderPath) for the token of the process that asks (#600).
     /// So a Documents folder the user moved, OneDrive's included, is the one
-    /// Windows names, and an install run without rights reads the signed-in
-    /// user's folders, never an administrator's.
+    /// Windows names, and an install reads the folders of the user it runs
+    /// as.
     ///
     /// <para>A packaged app (MSIX) keeps what it writes under AppData in a
     /// folder of its package's own, and reads that copy first once it

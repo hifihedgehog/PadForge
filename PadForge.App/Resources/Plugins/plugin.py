@@ -3,7 +3,7 @@
 To run it, keep this file beside padforge.py, which the kit carries too, and
 add it in PadForge: Extras, Plugins, Add a Plugin…, then pick this file, or
 drop it on that page. PadForge shows the file, its signer and its SHA-256,
-and runs it with your ordinary rights whenever the engine runs, in the Python
+and runs it with PadForge's rights whenever the engine runs, in the Python
 Windows opens .py files with for you, or in the py launcher when Windows names
 none. An edited file shows Approve and Restart on its card.
 

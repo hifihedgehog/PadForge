@@ -20,7 +20,7 @@ namespace PadForge.Tests
     public class UserProfileStagingTests
     {
         private static string FailStaging() =>
-            throw new IOException("The protected folder for HIDMaestroProfiles could not be made under C:\\ProgramData\\PadForge\\Work.");
+            throw new IOException("The temp folder for HIDMaestroProfiles could not be made.");
 
         [Fact]
         public void AStagingFailureKeepsTheBuiltInCatalog()

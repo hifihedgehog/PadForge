@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Refused its key from process {0}, which PadForge did not start</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Add a Plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Approve the Plugin Again</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>This program will run with your rights whenever the engine runs.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>The file changed since you approved it. This program will run with your rights whenever the engine runs.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>This program will run with PadForge’s administrator rights whenever the engine runs.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>The file changed since you approved it. This program will run with PadForge’s administrator rights whenever the engine runs.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>File: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Signed by: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Not signed</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pick</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Press a control…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Not picked</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Add a plugin, or drop its file on this page. PadForge shows its path, its signer and its SHA-256 and asks you before it runs. A plugin runs with your rights, not PadForge’s.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Add a plugin, or drop its file on this page. PadForge shows its path, its signer and its SHA-256 and asks you before it runs. A plugin runs with PadForge’s administrator rights.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Plays a problem recording back as the devices that made it, with their timing.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Running.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Running, by hand.</value></data>
@@ -6889,15 +6889,15 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Web_Reach_Label" xml:space="preserve"><value>Reach PadForge From the Web</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>An assistant that runs on a website reaches PadForge through a tunnel program on this PC. Turning this on asks you first.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Reach PadForge from the web?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge starts a helper without administrator rights that listens on this PC only, and the tunnel program you pick gives it a public address. A web assistant gets in only after you allow its sign-in on PadForge’s question card, and it works at the level above.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge starts a helper that runs with the same rights as PadForge and listens on this PC only, and the tunnel program you pick gives it a public address. A web assistant gets in only after you allow its sign-in on PadForge’s question card, and it works at the level above.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Turn On</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Assistants on the Web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>None</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>An Address I Paste</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Starting, with your rights.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Running, with your rights. Its address stays the same each time it starts.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Running, with your rights. A quick tunnel takes a new address each time it starts, so the assistant would be added again.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Starting.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Running. Its address stays the same each time it starts.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Running. A quick tunnel takes a new address each time it starts, so the assistant would be added again.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Stopped.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Stopped. Its last words: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>It could not be started.</value></data>
@@ -6963,7 +6963,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge’s library is current for {0} and not installed for {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge’s library for {0} differs from this PadForge’s copy, and it is not installed for {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge’s library is current for {0}. The copy for {1} differs from this PadForge’s, and it is not installed for {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows did not start it with your own rights.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows did not start it.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>It did not end in {0} seconds.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>It ended with code {0} and gave no reason.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge cannot read the settings in {0}, so it left the file as it is.</value></data>
@@ -6985,7 +6985,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Net_Reach_Label" xml:space="preserve"><value>Reach PadForge From This Network</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>An assistant on another PC on this network reaches PadForge with a key you make here, with no tunnel program or outside account. Turning this on asks you first.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Reach PadForge from this network?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge’s helper, which runs without administrator rights, listens on this PC’s network addresses, and PadForge lets its port in on private networks only. An assistant on another PC gets in only with a key you make here. Calls and their key cross the network unencrypted.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge’s helper runs with the same rights as PadForge and listens on this PC’s network addresses. PadForge lets its port in on private networks only. An assistant on another PC gets in only with a key you make here. Calls and their key cross the network unencrypted.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Change…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Calls and their key cross this network unencrypted. The Windows Firewall rule PadForge makes for this port names private networks only.</value></data>
@@ -7036,8 +7036,8 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Pick Devices</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} may drive its own devices and the ones you tick. It still reads every device.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>No devices are on the Devices page.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Running, with your rights, and tunnel-client reports itself ready. It starts again with PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Running, with your rights. tunnel-client does not report itself ready now.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Running, and tunnel-client reports itself ready. It starts again with PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Running. tunnel-client does not report itself ready now.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Downloading OpenAI’s tunnel-client and checking it against its release’s SHA-256 sums.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client could not be downloaded: {0}. Pick the tunnel again to try again.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Paste a runtime key and a tunnel ID below, and the tunnel starts.</value></data>

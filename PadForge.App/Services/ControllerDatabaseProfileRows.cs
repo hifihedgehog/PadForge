@@ -13,12 +13,9 @@ namespace PadForge.Services
     /// from it.
     ///
     /// <para>SDL in PadForge's process reads the variable PadForge started
-    /// with. The text here is the value Windows builds for the desktop
-    /// shell's token from the
-    /// signed-in user's profile (<see cref="UserVariables.OfTheUser"/>,
-    /// CreateEnvironmentBlock): the person at the desktop, even when PadForge
-    /// was started with another account's password. With no shell, nothing
-    /// is read. Each row passes the paste's own check
+    /// with. The text here is the variable as it stands now: the value in
+    /// HKEY_CURRENT_USER\Environment of the user PadForge runs as, else
+    /// PadForge's own (<see cref="UserVariables.OfTheUser"/>). Each row passes the paste's own check
     /// (<see cref="SdlMappingRow.ReadAll"/>) and is kept only when the person
     /// presses Add.</para>
     /// </summary>
@@ -26,8 +23,7 @@ namespace PadForge.Services
     {
         internal const string Variable = "SDL_GAMECONTROLLERCONFIG";
 
-        /// <summary>The variable's text in the signed-in user's profile, or
-        /// null.</summary>
+        /// <summary>The variable's text as it stands now, or null.</summary>
         internal static string Read()
         {
             try
@@ -36,8 +32,7 @@ namespace PadForge.Services
             }
             catch (Exception)
             {
-                // A shell that went away between the two calls, or a token
-                // Windows would not read: no rows to offer.
+                // A read that threw: no rows to offer.
                 return null;
             }
         }

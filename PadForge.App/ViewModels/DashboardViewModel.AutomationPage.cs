@@ -232,8 +232,8 @@ namespace PadForge.ViewModels
         /// its Windows setup, in AssistantHosts' order.</summary>
         public ObservableCollection<AssistantRowItem> AssistantRows { get; } = new();
 
-        /// <summary>Test seam: runs an install as the user. Null runs it
-        /// through UserInstall.RunInCopyAsync, the shell's route.</summary>
+        /// <summary>Test seam: runs an install. Null runs it in a copy
+        /// through UserInstall.RunInCopyAsync.</summary>
         internal Func<InstallRequest, Task<InstallRun>> AssistantInstallSeam;
 
         /// <summary>Test seam: a program's icon by its file. Null reads the
@@ -266,7 +266,7 @@ namespace PadForge.ViewModels
         public bool HasAssistantsCheckFailed => _assistantsCheckFailed != null;
 
         /// <summary>
-        /// Asks, as the user, which assistant programs are on this PC and
+        /// Asks which assistant programs are on this PC and
         /// where PadForge stands in each: one install run for every row
         /// (<c>--install assistant --check</c>), whose report the rows are
         /// drawn from. The Automation page asks each time it shows and after
@@ -314,7 +314,7 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Test seam: the program PadForge finds for an assistant's
-        /// key. Null finds it as the desktop shell's user
+        /// key. Null finds it with the user's own variables
         /// (AssistantPrograms.FindForUser).</summary>
         internal Func<string, string> AssistantFindSeam;
 
@@ -322,8 +322,8 @@ namespace PadForge.ViewModels
         /// in AssistantHosts' order, each kept while its program is. A row's
         /// program, which its icon, its connected mark and its Add's consent
         /// read, is the one PadForge found itself (AssistantFindSeam, else
-        /// AssistantPrograms.FindForUser), never the report's: the check copy runs as the user, and a program
-        /// of the user can rewrite its report. A row PadForge found no
+        /// AssistantPrograms.FindForUser), never the report's: a program of the
+        /// user can rewrite the check copy's report. A row PadForge found no
         /// program for keeps none, and its Add allows none, so that program
         /// asks on the card when it first connects.</summary>
         internal void ApplyAssistantChecks(IReadOnlyList<UserInstall.AssistantCheck> checks)
@@ -494,7 +494,7 @@ namespace PadForge.ViewModels
         /// <summary>
         /// A row's button: Add writes PadForge's entry into the program's
         /// settings and the skill where the program reads skills, through
-        /// <c>--install</c> as the user, and is the user's consent for that
+        /// a <c>--install</c> copy, and is the user's consent for that
         /// assistant. Update writes both again. Remove takes both out, and the
         /// consent with them, except a skill folder or settings file another
         /// program found here reads while PadForge stays added there, and
@@ -589,9 +589,8 @@ namespace PadForge.ViewModels
         /// level").</summary>
         private void SaveAssistantZip(AssistantRowItem row) => _ = SaveAssistantZipAsync(row);
 
-        /// <summary>The ZIP is written as the user (UserSave): the Save dialog
-        /// ran with PadForge's rights, and the file is the user's to write
-        /// where the user may.</summary>
+        /// <summary>The ZIP is written in this process
+        /// (UserSave.FileAsync).</summary>
         internal async Task SaveAssistantZipAsync(AssistantRowItem row)
         {
             string file = AssistantZipDialogSeam != null ? AssistantZipDialogSeam(row.Name) : AskZipFile(row.Name);
@@ -630,14 +629,14 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Test seam: what opens a settings file or its folder. Null
-        /// hands it to the desktop shell with the user's rights.</summary>
+        /// opens it through ShellLaunch.</summary>
         internal Action<string, bool> AssistantOpenSeam;
 
         /// <summary>
         /// Open Its Settings File: the program's settings file, as the user's
         /// shell opens a file of its kind, or its folder in Explorer while
-        /// the file is not there yet. The path came from the run without
-        /// rights, so only a .json or .toml file is opened as a file, and
+        /// the file is not there yet. The path came from the install run's
+        /// report, so only a .json or .toml file is opened as a file, and
         /// anything else is shown in its folder.
         /// </summary>
         private void OpenAssistantSettings(AssistantRowItem row)

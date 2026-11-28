@@ -2777,8 +2777,8 @@
                 <!-- Assistants (#600 item 9): a row for each assistant program
                      on this PC whose maker documents its Windows setup, with
                      the program's own icon, its state and one button, and a
-                     menu under the dots. The install run as the user checks
-                     them all at once each time the page shows. Under More:
+                     menu under the dots. One install run checks them all at
+                     once each time the page shows. Under More:
                      Copy Settings and Copy a Message for any other assistant,
                      and the web card's slot. -->
                 <Border x:Name="AutomationAssistantsCard" Style="{StaticResource ExtraCard}">
@@ -2894,8 +2894,7 @@
 
                 <!-- The Scripts card (#600 item 26): a row for each library
                      with its state and one button, Install, Update or Open
-                     Folder, each run with the user's own rights, and under
-                     More, Save a Library… for a folder of the user's choosing
+                     Folder, and under More, Save a Library… for a folder of the user's choosing
                      and Remove All. It keeps its own rows (the page's
                      ScriptsCardModel), checked each time it shows, and shows
                      whether Automation is on or off. Every control is the

@@ -39,9 +39,9 @@ namespace PadForge.Services.Install
         /// file.</summary>
         internal static Func<string, Stream> ShimOpenSeam;
 
-        /// <summary>Test seam: the desktop shell user's variables. Null reads
-        /// them through the shell's token.</summary>
-        internal static Func<IReadOnlyList<string>> ShellVariablesSeam;
+        /// <summary>Test seam: the user's variables. Null reads them
+        /// (UserVariables.OfTheUser).</summary>
+        internal static Func<IReadOnlyList<string>> UserVariablesSeam;
 
         /// <summary>The identity of the program an assistant row found, or
         /// the default for none.</summary>
@@ -168,41 +168,41 @@ namespace PadForge.Services.Install
         }
 
         /// <summary>The first program named that is a file here, else the
-        /// first bare name found as its .exe on the PATH of the desktop
-        /// shell's user, who starts the assistant, as cmd.exe would run it
-        /// for that user, which also holds a Node or Python installed after
-        /// PadForge started. This process's own PATH is searched when the shell gives no
-        /// variables. Null when none is there.</summary>
+        /// first bare name found as its .exe on the user's own PATH as it
+        /// stands now, as cmd.exe would run it for that user, which also holds
+        /// a Node or Python installed after PadForge started. This process's
+        /// own PATH is searched when no variables are read. Null when none is
+        /// there.</summary>
         private static string InterpreterOf(List<string> programs)
         {
             foreach (string program in programs)
                 if (program.Contains('\\') && File.Exists(program)) return Final(Full(program));
-            IReadOnlyList<string> shell = null;
-            bool shellRead = false;
+            IReadOnlyList<string> user = null;
+            bool userRead = false;
             foreach (string program in programs)
             {
                 if (program.Contains('\\') || program.Contains('/')) continue;
                 string name = program.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? program.Substring(0, program.Length - 4) : program;
-                if (!shellRead)
+                if (!userRead)
                 {
-                    shell = ShellVariables();
-                    shellRead = true;
+                    user = TheUsersVariables();
+                    userRead = true;
                 }
-                string path = ValueOf(shell, "PATH");
-                string found = path != null ? UserInstall.FindCommandOn(name, path, ValueOf(shell, "PATHEXT")) : UserInstall.FindCommand(name);
+                string path = ValueOf(user, "PATH");
+                string found = path != null ? UserInstall.FindCommandOn(name, path, ValueOf(user, "PATHEXT")) : UserInstall.FindCommand(name);
                 if (found != null && found.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
                     return Final(found);
             }
             return null;
         }
 
-        /// <summary>The desktop shell user's variables, or null when there is
-        /// no shell, its variables cannot be read, or the test host's fence
+        /// <summary>The user's variables as they stand now
+        /// (UserVariables.OfTheUser), or null while the test host's fence
         /// stands.</summary>
-        private static IReadOnlyList<string> ShellVariables()
+        private static IReadOnlyList<string> TheUsersVariables()
         {
-            if (ShellVariablesSeam == null && UserInstall.OffLimitsForTest) return null;
-            var seam = ShellVariablesSeam;
+            if (UserVariablesSeam == null && UserInstall.OffLimitsForTest) return null;
+            var seam = UserVariablesSeam;
             if (seam != null) return seam();
             return UserVariables.OfTheUser();
         }

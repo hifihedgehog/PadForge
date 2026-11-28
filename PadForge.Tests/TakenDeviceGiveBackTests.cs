@@ -940,8 +940,8 @@ namespace PadForge.Tests
         private const string System32 = @"C:\Windows\System32";
 
         /// <summary>The definitions go to a folder of this class's own, and the
-        /// test exe may be run by a task: the test host has no protected folder,
-        /// and its folder is not PadForge's own (#597).</summary>
+        /// test exe may be run by a task: the test host's folder is not
+        /// PadForge's own (#597).</summary>
         private readonly string _definitions = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PadForgeTests", "definitions-" + Guid.NewGuid().ToString("N"));
 
         public GiveBackTaskTests()

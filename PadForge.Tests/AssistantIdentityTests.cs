@@ -41,7 +41,7 @@ namespace PadForge.Tests
         {
             UserInstall.FindSeam = null;
             AssistantIdentity.ShimOpenSeam = null;
-            AssistantIdentity.ShellVariablesSeam = null;
+            AssistantIdentity.UserVariablesSeam = null;
             AutomationConsent.CommandLineSeam = null;
             AutomationConsent.ParentSeam = null;
             AutomationConsent.ParentPathSeam = null;
@@ -316,16 +316,15 @@ namespace PadForge.Tests
         }
 
         /// <summary>A shim that names bare node runs the node on the PATH of
-        /// the user who starts the assistant. The copy with rights has the
-        /// machine's Path alone, so the node is looked for on the desktop
-        /// shell user's PATH.</summary>
+        /// the user who starts the assistant, so the node is looked for on
+        /// the user's own PATH as it stands now.</summary>
         [Fact]
         public void AShimNamingBareNode_FindsTheNodeOnTheShellUsersPath()
         {
             string folder = Path.Combine(_root, "fnm", "node-v22");
             string node = Plant(Path.Combine(folder, "node.exe"));
             string shim = NodeShim("claude", @"node_modules\@anthropic-ai\claude-code\cli.js");
-            AssistantIdentity.ShellVariablesSeam = () => new[] { @"Path=C:\Nowhere;" + folder, "PATHEXT=.COM;.EXE;.BAT;.CMD" };
+            AssistantIdentity.UserVariablesSeam = () => new[] { @"Path=C:\Nowhere;" + folder, "PATHEXT=.COM;.EXE;.BAT;.CMD" };
             var identity = AssistantIdentity.Of(shim);
             Assert.Equal(Final(node), identity.Path, StringComparer.OrdinalIgnoreCase);
             Assert.Equal(Path.Combine(_npm, "node_modules", "@anthropic-ai", "claude-code", "cli.js"), identity.Script, StringComparer.OrdinalIgnoreCase);

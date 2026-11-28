@@ -624,7 +624,7 @@ namespace PadForge.Tests
 
         /// <summary>The Scripts card stands in its slot whatever the host
         /// provides (#600 item 26), and Save a Library… sits under its More,
-        /// written through --install with the user's own rights, off the
+        /// written through a --install copy, off the
         /// interface's thread.</summary>
         [Fact]
         public void TheScriptsCard_StandsInItsSlot_WithSaveALibraryUnderItsMore()

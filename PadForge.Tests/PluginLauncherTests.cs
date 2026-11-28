@@ -21,8 +21,8 @@ namespace PadForge.Tests
     /// <summary>
     /// How a plugin is started (#597): its environment block, the command a
     /// file runs as, the fence, and real starts of the tests' own helper
-    /// under the desktop shell: it has no administrator rights when the
-    /// test host has them, it reads its key and pipe name, it ends when its
+    /// as the test host's child: it has the test host's rights, it reads
+    /// its key and pipe name, it ends when its
     /// job closes, and the kit's plugin connects with its key and declares
     /// its controller.
     /// </summary>
@@ -288,11 +288,10 @@ namespace PadForge.Tests
 
         /// <summary>PadForge reads its own rights through the handle
         /// GetCurrentProcess gives, never by opening its own process again
-        /// by its ID, which a copy it starts as the user may not do
+        /// by its ID, which a copy PadForge started as the user could not do
         /// (2026-11-26, ElevatedProofTests): every read of this process's
         /// rights is ThisProcessHasAdministratorRights, and
-        /// HasAdministratorRights is given only the desktop shell or the
-        /// child the launcher made.</summary>
+        /// HasAdministratorRights is given only the desktop shell.</summary>
         [Fact]
         public void ThisProcessesRights_AreReadThroughItsOwnHandle_AndNoCallerOpensItsProcessAgain()
         {

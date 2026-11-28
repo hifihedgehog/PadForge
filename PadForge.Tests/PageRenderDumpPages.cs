@@ -442,7 +442,7 @@ namespace PadForge.Tests
                 dash.HeadTrackingFreeTrack = false;
                 dash.HeadTrackingOpenXr = false;
                 dash.AttachAutomation(host, drawing.App.Dispatcher);
-                // The assistant programs found, as the check as the user
+                // The assistant programs found, as the check run
                 // reports them, each with an icon of its own colors in place
                 // of a program's on the bench (#600 item 9).
                 var checks = new List<PadForge.Services.Install.UserInstall.AssistantCheck>();

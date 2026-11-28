@@ -24,13 +24,9 @@ namespace PadForge.Services
     ///
     /// <para>Both files are the user's. Any signed-in program may replace
     /// C:\Temp\DualSenseX with a link to another folder, and
-    /// %LOCALAPPDATA% is the user's own. So PadForge with rights the shell
-    /// lacks writes them in a copy started as the desktop user
-    /// (<c>PadForge.exe --port-files &lt;port&gt;</c> through
-    /// <see cref="Plugins.PluginLauncher"/>, the route a recording's save
-    /// takes), which writes where the user may and puts the new file in the
-    /// user's own %LOCALAPPDATA%. That copy also follows no link: a path
-    /// with a reparse point on it is left alone.</para>
+    /// %LOCALAPPDATA% is the user's own. PadForge writes them in its own
+    /// process and follows no link: a path with a reparse point on it is
+    /// left alone (<see cref="HasLink"/>).</para>
     /// </summary>
     internal static class GameModPortFiles
     {

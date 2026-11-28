@@ -262,9 +262,9 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Test seam for the folder the user's profiles are staged
-        /// under, null in production, where it is the protected folder's
-        /// Work\HIDMaestroProfiles. A test throws from it as that folder
-        /// throws when it cannot be made. The setting thread's alone, so the
+        /// under, null in production, where it is the user's temp folder. A
+        /// test throws from it as that folder throws when it cannot be
+        /// made. The setting thread's alone, so the
         /// checks of other tests running beside it stage as they
         /// would.</summary>
         [System.ThreadStatic]

@@ -40,8 +40,8 @@ namespace PadForge.Services.Automation
     /// Automation pipe. The Scripts card (#600 item 26) installs each where
     /// its language finds it, and its Save a Library… lists
     /// <see cref="All"/> and has the one the user picks written where the
-    /// user says, both by <c>PadForge.exe --install</c> run with the user's
-    /// own rights. PadForge writes no library by itself.
+    /// user says, both by a <c>PadForge.exe --install</c> copy started with
+    /// PadForge's rights. PadForge writes no library in its own process.
     /// </summary>
     internal sealed class AutomationLibraries : IAutomationLibraries
     {
@@ -53,8 +53,8 @@ namespace PadForge.Services.Automation
 
         IReadOnlyList<AutomationLibrary> IAutomationLibraries.All => All;
 
-        /// <summary>The page's Save a Library: <c>--install</c> started with
-        /// the user's own rights (#600), so the file is the user's.</summary>
+        /// <summary>The page's Save a Library: a <c>--install</c> copy writes
+        /// it (#600).</summary>
         void IAutomationLibraries.Save(AutomationLibraryKind kind, string path)
         {
             if (string.IsNullOrWhiteSpace(path)) throw new ArgumentException("No file was named.", nameof(path));

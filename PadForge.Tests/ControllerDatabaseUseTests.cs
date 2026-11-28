@@ -215,7 +215,7 @@ namespace PadForge.Tests
         /// <summary>SDL reaches a row from a joystick's GUID with its name
         /// hash cleared, then its version too, so the row is found for a
         /// joystick that reports either. A joystick on the Bluetooth bus with
-        /// no driver mark reaches it on the USB bus (SDL_gamepad.c:1652-1667).</summary>
+        /// no driver mark reaches it on the USB bus (SDL_gamepad.c:1653-1668).</summary>
         [Theory]
         [InlineData("03000000002000000100000000000000", true)]
         [InlineData("0300a1b2002000000100000000000000", true)]

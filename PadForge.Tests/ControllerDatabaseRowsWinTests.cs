@@ -245,7 +245,7 @@ namespace PadForge.Tests
 
         /// <summary>A row whose ID names a checksum maps only devices of that
         /// name: SDL writes the ID's checksum into the row as it adds it
-        /// (SDL_gamepad.c:2493) and passes over a row whose checksum is not
+        /// (SDL_gamepad.c:2494) and passes over a row whose checksum is not
         /// the device's (:1586). A row with none maps every name of its model,
         /// so the card says "yours" only for a device SDL reads through the
         /// row.</summary>
@@ -270,7 +270,7 @@ namespace PadForge.Tests
         /// <summary>
         /// A row reaches a device at the step of SDL's lookup that would read
         /// it (SDL_PrivateGetGamepadMappingForGUID): the device's version with
-        /// its checksum (SDL_gamepad.c:1618), its version with a row naming no
+        /// its checksum (SDL_gamepad.c:1619), its version with a row naming no
         /// checksum (:1623), then any version, with the checksum and then
         /// without (:1630, :1635), for a device whose ID names a vendor and a
         /// product in SDL's standard form and is no MFi controller's
@@ -368,7 +368,7 @@ namespace PadForge.Tests
 
         /// <summary>
         /// SDL tries a device's exact version and checksum first
-        /// (SDL_gamepad.c:1618), so a row of SDL's that names them stands
+        /// (SDL_gamepad.c:1619), so a row of SDL's that names them stands
         /// over a row of the model with neither, as Add Rows keeps. Where SDL
         /// reads such a device through another row, the user's row is given
         /// to it once more under the device's own ID, as Paste gives one. A
@@ -451,12 +451,12 @@ namespace PadForge.Tests
         private const string Pad = "030000004c050000e60c000000000000";
 
         /// <summary>The Wii U GameCube adapter, 057E:0337, on SDL's GameCube
-        /// list (SDL_joystick.c:539-550).</summary>
+        /// list (SDL_joystick.c:540-551).</summary>
         private const string GameCubeAdapter = "030000007e0500003703000000000000";
 
         /// <summary>A row whose first hint is the button-label hint is stored
         /// with a and b, and x and y, swapped, and the hint marked "!"
-        /// (SDL_gamepad.c:2857, :2996). The GameCube hint swaps b and x
+        /// (SDL_gamepad.c:2858, :2997). The GameCube hint swaps b and x
         /// (:2784, :2936). A hint already marked "!" leaves the row as it is.
         /// SDL's own text for the mapping is the stored form, so the two read
         /// the same.</summary>
@@ -478,7 +478,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>A row for a controller on SDL's GameCube list that names
-        /// no GameCube hint gets it as SDL adds the row (SDL_gamepad.c:2939),
+        /// no GameCube hint gets it as SDL adds the row (SDL_gamepad.c:2940),
         /// and is stored with b and x swapped. One that names it marked "!"
         /// stays, and a row of another controller gets nothing.</summary>
         [Fact]
@@ -496,7 +496,7 @@ namespace PadForge.Tests
         /// It is the stored form already, and a mapping SDL builds itself
         /// never passes the conversion: a driver's automatic mapping goes
         /// straight into SDL's table with no hint
-        /// (SDL_PrivateGenerateAutomaticGamepadMapping, SDL_gamepad.c:2700),
+        /// (SDL_PrivateGenerateAutomaticGamepadMapping, SDL_gamepad.c:2701),
         /// for a controller on the GameCube list too. A row of the user's in
         /// the same bindings, which SDL stores with b and x swapped, is then
         /// not the mapping SDL reads the controller through: the card does not
@@ -571,7 +571,7 @@ namespace PadForge.Tests
         /// A mapping given back is SDL's own text, and SDL takes it through
         /// the turn again (SDL_PrivateAddGamepadMapping). Under an ID on the
         /// GameCube list, a text with no hint field would get the GameCube
-        /// hint unmarked (SDL_gamepad.c:2939) and have b and x swapped
+        /// hint unmarked (SDL_gamepad.c:2940) and have b and x swapped
         /// (:2936), so it goes back with the hint marked "!", which SDL keeps
         /// as it is. SDL stores that hint for such an ID whatever it is given,
         /// so only the swap is avoided. A text with a hint field, or under

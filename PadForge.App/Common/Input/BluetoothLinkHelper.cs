@@ -516,7 +516,7 @@ namespace PadForge.Common.Input
 
         /// <summary>The XInput user-index space PadForge actually runs in:
         /// SDL enumerates 16 slots (SDL_xinput.h:45 XUSER_MAX_COUNT=16,
-        /// SDL_xinputjoystick.c:350), and the bundled OpenXInput fork is
+        /// SDL_xinputjoystick.c:369), and the bundled OpenXInput fork is
         /// built with OPENXINPUT_XUSER_MAX_COUNT=16, so its ordinals accept
         /// the full range in-process. Microsoft's 4-slot limit does not
         /// apply here.</summary>

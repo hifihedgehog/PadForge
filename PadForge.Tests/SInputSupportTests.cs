@@ -17,7 +17,7 @@ namespace PadForge.Tests
     /// and the packer behind the HIDMaestro <c>sinput</c> persona.
     ///
     /// <para>The wire side is checked against a port of SDL's own SInput code
-    /// at the fork PadForge ships, 68f6b71aef: the feature reply parse
+    /// at fork 68f6b71aef: the feature reply parse
     /// (SDL_hidapi_sinput.c:437-557), the style decode (:274-434), the report
     /// decode (:839-1052) and the mapping builder (SDL_gamepad.c:850-1071).
     /// The persona's feature reply is the one HIDMaestro#75 specifies, so the
@@ -30,7 +30,7 @@ namespace PadForge.Tests
 
         // ── identity ───────────────────────────────────────────────────
 
-        /// <summary>SDL_IsJoystickSInputController, SDL_joystick.c:4496-4512,
+        /// <summary>SDL_IsJoystickSInputController, SDL_joystick.c:4483-4499,
         /// with the IDs at usb_ids.h:30, 95 and 316-326.</summary>
         [Theory]
         [InlineData(0x2E8A, 0x10C6, true)]   // generic SInput
@@ -755,7 +755,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>SDL lights an SInput pad's player LED from the index it
-        /// gives the pad itself (SDL_joystick.c:3634-3639 and 2417-2422,
+        /// gives the pad itself (SDL_joystick.c:3621-3626 and 2418-2423,
         /// SDL_hidapi_sinput.c:691-709), so the wrapper writes the slot's index
         /// over it, and both ends of the remote link carry the number.</summary>
         [Fact]

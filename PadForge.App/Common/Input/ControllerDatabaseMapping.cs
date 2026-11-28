@@ -377,7 +377,7 @@ namespace PadForge.Common.Input
         /// rows at one step the first in its list. 5 to 8: steps 1 to 4 for the
         /// device's GUID on the USB bus (ControllerDatabaseRow.UsbBusFallback),
         /// which SDL tries only after every step for its own GUID
-        /// (SDL_gamepad.c:1652-1667).
+        /// (SDL_gamepad.c:1653-1668).
         /// </summary>
         internal static int Reach(string rowGuid, string deviceGuid)
         {

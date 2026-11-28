@@ -175,7 +175,7 @@ namespace PadForge.Tests
         /// <summary>DirectInput puts a Bluetooth pad on the Bluetooth bus in
         /// its GUID since upstream c37e0e81ca, and SDL reads it through the
         /// row of the same GUID on the USB bus when its own has none
-        /// (SDL_gamepad.c:1652-1667). A GUID with a driver mark, or on another
+        /// (SDL_gamepad.c:1653-1668). A GUID with a driver mark, or on another
         /// bus, has no such second try.</summary>
         [Fact]
         public void ABluetoothPadsGuid_FallsBackToItsUsbRow_AsSdlDoes()

@@ -83,14 +83,14 @@ namespace PadForge.Common
                 // (SDL_xinputjoystick.c:181). The path carries no HID GUID
                 // and no BTHENUM, and an SDL binding would not help either:
                 // the XInput driver sets joystick->connection_state to
-                // UNKNOWN when it opens a pad (SDL_xinputjoystick.c:427-428),
+                // UNKNOWN when it opens a pad (SDL_xinputjoystick.c:449-450),
                 // so SDL_GetJoystickConnectionState always answers UNKNOWN
                 // there. XINPUT_CAPS_WIRELESS cannot answer either: pads in
                 // Bluetooth mode speak XUSB 1.1, whose capability reply
                 // carries no Flags field (GamepadCapabilities0101,
-                // OpenXinput.cpp:1022-1050), so on that protocol the flag is
+                // OpenXinput.cpp:1028-1056), so on that protocol the flag is
                 // set only for the 360 2.4GHz wireless receiver
-                // (OpenXinput.cpp:1037-1047). The Bluetooth answer for these
+                // (OpenXinput.cpp:1043-1053). The Bluetooth answer for these
                 // pads is the VID/PID check above. An XInput pad reaching
                 // this line is a Microsoft pad in its non-Bluetooth identity
                 // (USB, Xbox Wireless Adapter, or the 360 receiver) or a
@@ -101,7 +101,7 @@ namespace PadForge.Common
             // Fork BLE Switch 2: the SDL fork's BLE GATT driver surfaces no
             // device path at all (BLE_PublishController records none,
             // SDL_ble_switch2joystick.c:659-676, so SDL_GetJoystickPath returns NULL,
-            // SDL_joystick.c:3148-3153, and SDL3Minimal.SDL_GetJoystickPath
+            // SDL_joystick.c:3135-3140, and SDL3Minimal.SDL_GetJoystickPath
             // coalesces that to string.Empty). A Switch 2-family VID/PID with
             // an empty path is therefore that driver, which is Bluetooth LE by
             // construction (BLE_JoystickOpen sets
@@ -109,7 +109,7 @@ namespace PadForge.Common
             // A wired Switch 2 rides hidapi/libusb and always carries a real
             // path (HIDAPI_CreateJoystickDevice records the HID device's path,
             // SDL_hidapijoystick.c:1619, which the open copies to the joystick,
-            // SDL_joystick.c:2355-2356), and a Remote Link relay carries
+            // SDL_joystick.c:2356-2357), and a Remote Link relay carries
             // peer://, so neither lands in this branch.
             return Input.BluetoothLinkHelper.IsSwitch2(vendorId, productId);
         }

@@ -219,8 +219,8 @@ namespace PadForge.Engine
         /// XInput (hid.c:1334) and DirectInput passes over
         /// while XInput is on (SDL_dinputjoystick.c:480, :898-903). OpenXInput lists XUSB interfaces and
         /// gives no slot to one when a hardware id of its node or one of
-        /// that node's four parents names HIDMaestro (OpenXinput.cpp:1129
-        /// and 1149, IsHidMaestroInterface). A pad xusb22 serves carries
+        /// that node's four parents names HIDMaestro (OpenXinput.cpp:1135
+        /// and 1155, IsHidMaestroInterface). A pad xusb22 serves carries
         /// the interface on the USB device above the HID node, two nodes
         /// below the host controller, and gets no slot. A pad xboxgip
         /// serves carries it on the HID node, four nodes below

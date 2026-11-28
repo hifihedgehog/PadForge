@@ -47,7 +47,7 @@ namespace PadForge.Tests
         public void SdlsVirtualBus_IsNamedVirtual()
         {
             // SDL_HARDWARE_BUS_VIRTUAL is 0xFF, written as the GUID's first
-            // little-endian word (SDL_sysjoystick.h:155, SDL_virtualjoystick.c:234).
+            // little-endian word (SDL_sysjoystick.h:155, SDL_virtualjoystick.c:240).
             Assert.Equal("virtual", RecorderHost.BusOf("ff000000000000000000000000000000"));
             Assert.Equal("usb", RecorderHost.BusOf("030000004c050000e60c000000006800"));
             Assert.Equal("0600", RecorderHost.BusOf("06000000000000000000000000000000"));

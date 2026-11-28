@@ -11843,7 +11843,7 @@ namespace PadForge.Services
                         // player-index DEFAULT color to the lightbar at
                         // multiple points after a fresh open:
                         //   - When the joystick opens, with the player index
-                        //     SDL gave it at connect (SDL_joystick.c:2432-2435),
+                        //     SDL gave it at connect (SDL_joystick.c:2433-2436),
                         //     and on any later index change while it is open
                         //     (:1473-1475). USB hits the firmware right away.
                         //   - On the first SDL_SendGamepadEffect call when
@@ -15707,9 +15707,9 @@ namespace PadForge.Services
                     {
                         // Xbox 360 rings are deliberately NOT repainted here:
                         // the XUSB setter exists (OpenXInput SendLEDState,
-                        // OpenXinput.cpp:2523), but every xinput1_4 instance
+                        // OpenXinput.cpp:2569), but every xinput1_4 instance
                         // recovers a pad's port FROM the ring LED on
-                        // enumeration (OpenXinput.cpp:1252-1271), so writing
+                        // enumeration (OpenXinput.cpp:1258-1277), so writing
                         // a player number that differs from the port re-seats
                         // the pad on the wrong XInput slot in other processes.
                         w.SetPlayerIndex(n - 1);
@@ -19676,7 +19676,7 @@ namespace PadForge.Services
                                     return;
                                 }
                                 // SDL's record of a level would be resent every
-                                // 2 s (SDL_joystick.c:1651-1656) over whatever the
+                                // 2 s (SDL_joystick.c:1652-1657) over whatever the
                                 // raw writer holds, so SDL stops and the raw
                                 // report takes the level.
                                 Buzz(0, 0);

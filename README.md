@@ -681,7 +681,7 @@ An assistant that speaks MCP reads PadForge's settings and devices, changes them
 
 ### Plugins that add devices.
 
-A plugin is a program in any language that adds devices. PadForge starts it with your ordinary rights, runs it only for the exact file you approved, restarts it when it stops, and draws the settings it declares on its own card. The built-in Test Controller moves by itself for trying a mapping with no pad in hand, and Replay plays a problem recording back as the devices that made it. Save the Plugin Kit writes a guide and the same sample plugin in C#, Python, PowerShell and AutoHotkey. See [Plugins](https://padforge.org/docs/features/plugins/).
+A plugin is a program in any language that adds devices. PadForge starts it with its own rights, runs it only for the exact file you approved, restarts it when it stops, and draws the settings it declares on its own card. The built-in Test Controller moves by itself for trying a mapping with no pad in hand, and Replay plays a problem recording back as the devices that made it. Save the Plugin Kit writes a guide and the same sample plugin in C#, Python, PowerShell and AutoHotkey. See [Plugins](https://padforge.org/docs/features/plugins/).
 
 ### Scripts in AutoHotkey, Python and PowerShell.
 

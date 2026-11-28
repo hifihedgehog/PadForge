@@ -26,7 +26,7 @@ The **Assistants** card on the Automation page lists each assistant program on t
 
 A row says **Connected now.** when the program behind a connection is that row's program, as Windows names it. A command npm installed is read for the program it runs, so its row sees it connect too. **It has not connected since** shows for a program added on its row since PadForge started that has not connected after.
 
-**Add** writes PadForge's entry into the program's settings and puts PadForge's skill where that program reads skills. Where the maker gives the program its own add command, PadForge runs that command. Otherwise it edits the program's settings file, under its own key. For a packaged app, the settings file it reads is the one written: its own copy in its package's data folder once that exists, else the documented file. Everything is written with your own rights, as you, even while PadForge runs as administrator. **Add** is also your consent for that assistant, for the program its row found, an npm-installed one included: it is allowed at **Change Settings**, capped by the level on the page, and no question card asks. **Remove** takes out the entry and the skill and forgets the consent. Some programs read one place: GitHub Copilot CLI, VS Code and Visual Studio read one skills folder, GitHub Copilot CLI and VS Code one settings file, and Codex and Zed one skills folder. When another program found here still has PadForge added and reads the same place, that place stays, and the row names the program. Remove on that program as well takes it out.
+**Add** writes PadForge's entry into the program's settings and puts PadForge's skill where that program reads skills. Where the maker gives the program its own add command, PadForge runs that command. Otherwise it edits the program's settings file, under its own key. For a packaged app, the settings file it reads is the one written: its own copy in its package's data folder once that exists, else the documented file. PadForge writes it all from a copy of itself, `PadForge.exe --install`, which it starts with its own rights. **Add** is also your consent for that assistant, for the program its row found, an npm-installed one included: it is allowed at **Change Settings**, capped by the level on the page, and no question card asks. **Remove** takes out the entry and the skill and forgets the consent. Some programs read one place: GitHub Copilot CLI, VS Code and Visual Studio read one skills folder, GitHub Copilot CLI and VS Code one settings file, and Codex and Zed one skills folder. When another program found here still has PadForge added and reads the same place, that place stays, and the row names the program. Remove on that program as well takes it out.
 
 The menu button beside each row's button holds:
 
@@ -110,7 +110,7 @@ Under the Assistants card's **More**, turn on **Reach PadForge From the Web**. P
 
 > **Reach PadForge from the web?** PadForge starts a helper without administrator rights that listens on this PC only, and the tunnel program you pick gives it a public address. A web assistant gets in only after you allow its sign-in on PadForge’s question card, and it works at the level above.
 
-**Turn On** starts the helper, `PadForge.exe --web`, with your ordinary rights, no engine and no window. It listens on `127.0.0.1` only, on the port it used last or one Windows reports free, and checks every request's Host and Origin. PadForge refuses any web helper it did not start itself. The helper waits while Automation is off, starts again after 2, 10 and 30 seconds if it stops by itself, and ends with PadForge. A web assistant reaches no file on the PC: it sends and takes a profile as content.
+**Turn On** starts the helper, `PadForge.exe --web`, as a child of PadForge with its rights and variables, no engine and no window. It listens on `127.0.0.1` only, on the port it used last or one Windows reports free, and checks every request's Host and Origin. PadForge refuses any web helper it did not start itself. The helper waits while Automation is off, starts again after 2, 10 and 30 seconds if it stops by itself, and ends with PadForge. A web assistant reaches no file on the PC: it sends and takes a profile as content.
 
 ### The Assistants on the Web card
 
@@ -118,7 +118,7 @@ The card shows under Assistants while the switch is on.
 
 | Row | What it does |
 |---|---|
-| **Tunnel** | **None**, each tunnel program found on this PC, **ChatGPT Secure MCP Tunnel**, or **An Address I Paste**. Picking one starts it, with your rights, inside the helper's job. Picking another, or turning the switch off, stops it. |
+| **Tunnel** | **None**, each tunnel program found on this PC, **ChatGPT Secure MCP Tunnel**, or **An Address I Paste**. Picking one starts it inside the helper's job, with the helper's rights. Picking another, or turning the switch off, stops it. |
 | **Address** | The public address to give the assistant, ending in `/mcp`, with **Copy** and a button that opens one web assistant's own add page with the address filled in. |
 | **Accept a New Web Assistant** | **Start Accepting** opens the door for five minutes: **Accepting until 21:40.** **Stop Accepting** closes it. One allowed sign-in closes it too. |
 | **Allowed on the Web** | Each web assistant you allowed, with where its sign-in returned, when it was allowed and last used, its **Reach** and **Revoke**. **Reach** holds it to the devices you pick, as [a program's reach](automation.md#a-programs-reach) does. |
@@ -136,7 +136,7 @@ When the address changes, the assistant has to be added again with the new one. 
 
 ### ChatGPT Secure MCP Tunnel
 
-**ChatGPT Secure MCP Tunnel** in the **Tunnel** list connects ChatGPT through OpenAI's own tunnel program, tunnel-client, with no public address and no sign-in here. PadForge uses a copy on the PATH, or the one it downloaded before. Otherwise it downloads the latest Windows release from OpenAI's tunnel-client repository on GitHub into its protected folder, and uses it only when its SHA-256 matches the release's own list of sums.
+**ChatGPT Secure MCP Tunnel** in the **Tunnel** list connects ChatGPT through OpenAI's own tunnel program, tunnel-client, with no public address and no sign-in here. PadForge uses the copy it downloaded before. Otherwise it downloads the latest Windows release from OpenAI's tunnel-client repository on GitHub into `PadForge\TunnelClient` in your temp folder, and uses it only when its SHA-256 matches the release's own list of sums.
 
 While it is picked, two boxes take the place of the address and the sign-in rows:
 
@@ -145,7 +145,7 @@ While it is picked, two boxes take the place of the address and the sign-in rows
 | **Runtime Key** | An OpenAI API key, masked. **Make One** opens OpenAI's API keys page. Make it **Restricted, with Tunnels Read and Use.** |
 | **Tunnel ID** | The tunnel's ID. **Make One** opens OpenAI's tunnel management. |
 
-With both filled, the tunnel starts with your rights and runs `PadForge.exe --mcp`. The line under **Tunnel** says when OpenAI reports the tunnel ready. Under the ID, **Then add this tunnel in ChatGPT.** sits beside **Open ChatGPT**. The tunnel starts again each time PadForge starts.
+With both filled, the tunnel starts inside the helper's job, with the helper's rights, and runs `PadForge.exe --mcp`. The line under **Tunnel** says when OpenAI reports the tunnel ready. Under the ID, **Then add this tunnel in ChatGPT.** sits beside **Open ChatGPT**. The tunnel starts again each time PadForge starts.
 
 The web helper encrypts the key for your Windows account, and PadForge.xml keeps only the encrypted copy. An empty box forgets it. tunnel-client gets the key and the ID in its environment, never on its command line. Picking the tunnel is your consent for the copy of PadForge it starts, and ChatGPT works at the level on the page, from your OpenAI organization alone.
 
@@ -174,7 +174,7 @@ Under the Assistants card's **More**, turn on **Reach PadForge From This Network
 
 > **Reach PadForge from this network?** PadForge’s helper, which runs without administrator rights, listens on this PC’s network addresses, and PadForge lets its port in on private networks only. An assistant on another PC gets in only with a key you make here. Calls and their key cross the network unencrypted.
 
-**Turn On** starts the same helper as the web route, `PadForge.exe --web`, with your ordinary rights. It listens at a port PadForge picks once, from 1024 to 49151, outside the ranges Windows reserves and away from ports other programs use. With its own rights, PadForge reserves that address for your Windows account alone and adds a firewall rule, **PadForge Assistants on This Network**, that lets the port in on private networks only. Both go when you turn the row off or change the port. While Automation is off, the helper waits, and the row says so.
+**Turn On** starts the same helper as the web route, `PadForge.exe --web`, with PadForge's rights. It listens at a port PadForge picks once, from 1024 to 49151, outside the ranges Windows reserves and away from ports other programs use. With its own rights, PadForge reserves that address for your Windows account alone and adds a firewall rule, **PadForge Assistants on This Network**, that lets the port in on private networks only. Both go when you turn the row off or change the port. While Automation is off, the helper waits, and the row says so.
 
 | Row | What it shows |
 |---|---|

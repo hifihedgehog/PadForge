@@ -42,9 +42,9 @@ While a plugin's file carries a valid Authenticode signature, its card has **Tru
 
 PadForge checks the new file's signature with revocation checked, and compares the public key of its signing certificate with the one you approved. A signer's name alone never matches. A different key, a file with no valid signature, and a certificate whose revocation Windows could not check all ask first, with **Approve and Restart…**. The plugin's log says **Took a new version signed with the same certificate key** when one is taken. Approving a version signed with another key, or with none, turns the switch off. A plugin approved by an earlier PadForge shows the switch after its next start.
 
-### Your rights, never PadForge's
+### PadForge's rights
 
-PadForge runs as administrator, and a plugin never does. It starts under the desktop shell, with your ordinary rights and your own environment, inside a job object, so the plugin and everything it starts end when PadForge stops it, closes or stops by itself. If no shell runs, or the shell itself has administrator rights, PadForge does not start the plugin and says why. It never falls back to its own rights.
+PadForge runs as administrator, and a plugin runs with the same rights. PadForge starts it as its own child, with a copy of PadForge's variables plus the one-time key and the pipe's name, inside a job object, so the plugin and everything it starts end when PadForge stops it, closes or stops by itself.
 
 ---
 

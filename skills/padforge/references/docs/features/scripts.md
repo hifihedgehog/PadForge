@@ -33,7 +33,7 @@ The **Scripts** card on the Automation page has a row for each language. Each ro
 
 Each line names the places by what they are for: AutoHotkey v2, PowerShell 7, Windows PowerShell, or a Python by its version, such as Python 3.14.
 
-**Install** writes the library with your own rights, even while PadForge runs as administrator, where the language finds it:
+**Install** writes the library where the language finds it, from a copy of PadForge.exe that runs with PadForge's rights:
 
 | Language | Where | A script starts with |
 |---|---|---|

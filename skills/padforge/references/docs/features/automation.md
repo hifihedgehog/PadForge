@@ -145,7 +145,7 @@ Reads are scrubbed. What a program reads carries no user name, PC name, serial n
 
 Programs reach PadForge through two local named pipes, `PadForge.Control` for one-line commands and `PadForge.Automation` for everything else. Each admits your own programs at medium integrity or above, in your own Windows session, plus administrators and the system, and refuses the network and app containers. PadForge creates both pipes first and sets their owner to Administrators, and PadForge's own clients send nothing to a pipe of those names with any other owner. `PadForge.Control` serves while Automation is on. `PadForge.Automation` also serves while [Plugins](plugins.md) run.
 
-No program needs administrator rights to connect. A launcher, a script, an assistant and a plugin all run with your ordinary rights.
+No program needs administrator rights to connect. A launcher, a script or an assistant you start runs with your ordinary rights. A plugin and the web helper run with PadForge's rights, since PadForge starts them.
 
 ---
 

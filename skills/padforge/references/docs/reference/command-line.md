@@ -50,7 +50,7 @@ A line that holds a switch giving 4 with no copy running gives 4 as a whole.
 
 ### `--install`
 
-`--install` writes with your own rights and folders, Documents moved to OneDrive included, even from a prompt with administrator rights. It writes only its own folder and removes files a newer copy no longer has.
+`--install` writes into your own folders, Documents moved to OneDrive included, with the rights of the prompt or program that runs it. It writes only its own folder and removes files a newer copy no longer has.
 
 | What | Where |
 |---|---|

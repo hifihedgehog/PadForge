@@ -1,6 +1,6 @@
 # The PadForge Plugin Kit
 
-A plugin is a program, in any language, that adds devices to PadForge. PadForge starts it with your ordinary rights whenever the engine runs, approves it for its exact bytes, and starts it again with a growing pause when it stops.
+A plugin is a program, in any language, that adds devices to PadForge. PadForge starts it with its own rights whenever the engine runs, approves it for its exact bytes, and starts it again with a growing pause when it stops.
 
 This folder holds the same small plugin four times, and the libraries the script versions use:
 

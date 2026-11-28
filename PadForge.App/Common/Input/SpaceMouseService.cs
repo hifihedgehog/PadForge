@@ -19,7 +19,7 @@ namespace PadForge.Common.Input
     /// enumeration admits that usage (SDL_hidapi.c:1114-1116) but has no
     /// 3Dconnexion driver to open it. SDL's DirectInput backend takes any HID
     /// game controller DirectInput lists that no other driver claims
-    /// (SDL_dinputjoystick.c:464-480, SDL_joystick.c:1080-1090), and how DirectInput classes a puck has
+    /// (SDL_dinputjoystick.c:464-480, SDL_joystick.c:1081-1091), and how DirectInput classes a puck has
     /// not been measured. The service follows Ds3DirectService's template
     /// (monitor loop, virtual attach, serialized teardown) with
     /// SonyHeadsetMotionDevice's overlapped-read pattern for the HID

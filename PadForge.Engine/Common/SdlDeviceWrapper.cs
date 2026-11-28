@@ -101,7 +101,7 @@ namespace PadForge.Engine
         /// Bluetooth Switch 2 driver when a recovery finds the vibration
         /// characteristic the connect could not, as when the link dropped
         /// during the setup (BLE_FinishRestore,
-        /// SDL_ble_switch2joystick.c:2460-2481), and the HID drivers through
+        /// SDL_ble_switch2joystick.c:2464-2485), and the HID drivers through
         /// HIDAPI_UpdateDeviceProperties (SDL_hidapijoystick.c:1076-1090),
         /// as the PS5 driver does when enhanced mode becomes available
         /// (SDL_hidapi_ps5.c:847-883). The open read the property once, so
@@ -2543,12 +2543,12 @@ namespace PadForge.Engine
         //  SDL caps the duration of one rumble call at 0xFFFF ms
         //  (SDL_MAX_RUMBLE_DURATION_MS, SDL_sysjoystick.h:292), and its
         //  update loop stops the motors once that time runs out
-        //  (SDL_joystick.c:1645-1648, the trigger motors at :3100-3103).
+        //  (SDL_joystick.c:1646-1649, the trigger motors at :3100-3103).
         //  PadForge holds a level until it changes, as XInput does, so a
         //  call made with uint.MaxValue is held here and renewed before the
         //  cap (RenewHeldRumble, #572). A call that repeats the level SDL
         //  holds only moves the end time and never reaches the driver
-        //  (SDL_joystick.c:3203-3206, :3249-3251, and SDL_gamepad.c:4585
+        //  (SDL_joystick.c:3204-3207, :3249-3251, and SDL_gamepad.c:4585
         //  for the trigger motors), so a renewal sends the device nothing.
         // ─────────────────────────────────────────────
 
@@ -2731,7 +2731,7 @@ namespace PadForge.Engine
         /// SDL's PS4/PS5 drivers would fight the sole-writer Sony dispatcher.
         ///
         /// SInput pads (#584) are allowed too. SDL gives every gamepad a player
-        /// index of its own when it is added (SDL_joystick.c:3633-3638) and the
+        /// index of its own when it is added (SDL_joystick.c:3634-3639) and the
         /// SInput driver sends it to the pad's player LED, plus one, when the pad
         /// opens (SDL_hidapi_sinput.c:691-709), so without this call the LED shows
         /// SDL's connection order rather than the slot.

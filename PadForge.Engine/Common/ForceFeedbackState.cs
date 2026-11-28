@@ -273,7 +273,7 @@ namespace PadForge.Engine
         /// refuses a gamepad, SDL_haptic.c:347-348). A Remote Link peer sends
         /// a steady level once, so waiting for the next change would leave the
         /// motors stopped. A level goes out after a stop: SDL skips a write
-        /// that repeats the levels it last took (SDL_joystick.c:3203-3206),
+        /// that repeats the levels it last took (SDL_joystick.c:3204-3207),
         /// and a GPA's final stop from the retired port can end a level SDL
         /// took while the port was retiring. A device with no SDL motors takes
         /// no level, so the recorded ones are dropped: kept, they would go

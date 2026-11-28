@@ -78,7 +78,7 @@ namespace PadForge.Common.Recording
         // ─────────────────────────────────────────────
 
         /// <summary>The driver signature in byte 14 of SDL's joystick GUID
-        /// (SDL_joystick.c:4107), from PadForge's GUID string, or -1.</summary>
+        /// (SDL_joystick.c:4108), from PadForge's GUID string, or -1.</summary>
         internal static int Signature(string sdlGuid)
         {
             if (string.IsNullOrEmpty(sdlGuid) || sdlGuid.Length != 32) return -1;
@@ -86,7 +86,7 @@ namespace PadForge.Common.Recording
         }
 
         /// <summary>The bus in bytes 0 and 1 of SDL's joystick GUID, little
-        /// endian (SDL_joystick.c:4098), or -1.</summary>
+        /// endian (SDL_joystick.c:4099), or -1.</summary>
         internal static int Bus(string sdlGuid)
         {
             if (string.IsNullOrEmpty(sdlGuid) || sdlGuid.Length != 32) return -1;
@@ -102,12 +102,12 @@ namespace PadForge.Common.Recording
         /// signature and its path, or none and why, in the line's words. The
         /// signatures are SDL's: 0 DirectInput (SDL_dinputjoystick.c:1095-1105),
         /// h HIDAPI (SDL_hidapijoystick.c:852, 1159) and the Bluetooth LE Switch 2
-        /// driver (SDL_ble_switch2joystick.c:1598), x XInput (SDL_xinputjoystick.c:
+        /// driver (SDL_ble_switch2joystick.c:1599), x XInput (SDL_xinputjoystick.c:
         /// 186), g GameInput (SDL_gameinputjoystick.cpp:450), v virtual
-        /// (SDL_virtualjoystick.c:314), l BLE GATT (SDL_blegattjoystick.c:1327),
-        /// s serial (SDL_serialjoystick.c:1447-1450), d DJI TCP
-        /// (SDL_djitcpjoystick.c:733), b RFCOMM (SDL_rfcommjoystick.c:931), i iCade
-        /// (SDL_icadejoystick.c:1011).
+        /// (SDL_virtualjoystick.c:314), l BLE GATT (SDL_blegattjoystick.c:1339),
+        /// s serial (SDL_serialjoystick.c:1448-1451), d DJI TCP
+        /// (SDL_djitcpjoystick.c:734), b RFCOMM (SDL_rfcommjoystick.c:932), i iCade
+        /// (SDL_icadejoystick.c:1023).
         /// </summary>
         internal static (ReaderClass Class, string Reason) Classify(string sdlGuid, bool xinputPlace, bool spaceMouse,
             ushort vendor, ushort product, bool gamepadLayout)

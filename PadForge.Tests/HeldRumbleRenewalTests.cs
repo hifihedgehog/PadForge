@@ -8,10 +8,10 @@ namespace PadForge.Tests;
 /// <summary>
 /// #572: SDL ends a rumble 0xFFFF ms after the call that set it
 /// (SDL_MAX_RUMBLE_DURATION_MS, SDL_sysjoystick.h:292, stopped by the update
-/// loop at SDL_joystick.c:1645-1648), while PadForge holds a level until it
+/// loop at SDL_joystick.c:1646-1649), while PadForge holds a level until it
 /// changes. The SDL wrapper asks again for a held level before then. A call
 /// that repeats the level SDL holds only moves the end time
-/// (SDL_joystick.c:3203-3206), so the device itself gets nothing new.
+/// (SDL_joystick.c:3204-3207), so the device itself gets nothing new.
 /// </summary>
 public sealed class HeldRumbleRenewalTests(ITestOutputHelper output)
 {

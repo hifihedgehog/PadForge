@@ -30,8 +30,8 @@ namespace PadForge.Tests
 
         // ── identity ───────────────────────────────────────────────────
 
-        /// <summary>SDL_IsJoystickSInputController, SDL_joystick.c:4495-4511,
-        /// with the IDs at usb_ids.h:30, 94 and 313-323.</summary>
+        /// <summary>SDL_IsJoystickSInputController, SDL_joystick.c:4496-4512,
+        /// with the IDs at usb_ids.h:30, 95 and 316-326.</summary>
         [Theory]
         [InlineData(0x2E8A, 0x10C6, true)]   // generic SInput
         [InlineData(0x2E8A, 0x10DF, true)]   // ProGCC
@@ -755,7 +755,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>SDL lights an SInput pad's player LED from the index it
-        /// gives the pad itself (SDL_joystick.c:3633-3638 and 2416-2421,
+        /// gives the pad itself (SDL_joystick.c:3634-3639 and 2417-2422,
         /// SDL_hidapi_sinput.c:691-709), so the wrapper writes the slot's index
         /// over it, and both ends of the remote link carry the number.</summary>
         [Fact]

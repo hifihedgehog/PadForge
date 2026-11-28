@@ -329,7 +329,7 @@ namespace PadForge.Common.Input
         public static bool IsJoyConPair(ushort vendorId, ushort productId)
             => vendorId == 0x057E && productId == 0x2008;
 
-        /// <summary>The Switch 2 family, mirroring SDL usb_ids.h:197-201 in
+        /// <summary>The Switch 2 family, mirroring SDL usb_ids.h:198-202 in
         /// full (Joy-Con 2 L/R/pair, Pro 2, NSO GameCube), never a hand-picked
         /// subset.</summary>
         public static bool IsSwitch2(ushort vendorId, ushort productId)
@@ -370,7 +370,7 @@ namespace PadForge.Common.Input
         /// what the all-devices target mode asks for.</para>
         ///
         /// <para>Service and characteristic UUIDs per
-        /// SDL_ble_switch2joystick.c:88,90. The command characteristic is
+        /// SDL_ble_switch2joystick.c:89,91. The command characteristic is
         /// write-without-response per the #153 hardware log. Blocking, worker
         /// thread only.</para></summary>
         private static bool TrySwitch2PowerOff(string serial)
@@ -389,7 +389,7 @@ namespace PadForge.Common.Input
         /// payload...]. The fork's BLE_JoystickSendEffect wraps it in the
         /// 0x91 command header with BLE_BuildCommand and writes it without
         /// waiting for a reply, since the pad powers off instead of
-        /// answering (SDL_ble_switch2joystick.c:2797-2827, BLE_BuildCommand
+        /// answering (SDL_ble_switch2joystick.c:2825-2855, BLE_BuildCommand
         /// at 796-813). Returns false when no gamepad is open, or when SDL
         /// refuses or fails the write. SDL refuses it while the driver
         /// waits for a lost link to come back (:2784-2786). The driver

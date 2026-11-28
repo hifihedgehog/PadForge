@@ -451,7 +451,7 @@ namespace PadForge.Tests
         private const string Pad = "030000004c050000e60c000000000000";
 
         /// <summary>The Wii U GameCube adapter, 057E:0337, on SDL's GameCube
-        /// list (SDL_joystick.c:538-549).</summary>
+        /// list (SDL_joystick.c:539-550).</summary>
         private const string GameCubeAdapter = "030000007e0500003703000000000000";
 
         /// <summary>A row whose first hint is the button-label hint is stored

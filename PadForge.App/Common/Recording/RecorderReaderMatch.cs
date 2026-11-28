@@ -88,7 +88,7 @@ namespace PadForge.Common.Recording
     internal static class RecorderReaderMatch
     {
         /// <summary>The fork commit of SDL the rules here were read from.</summary>
-        internal const string SdlRevision = "68f6b71aef";
+        internal const string SdlRevision = "b4c5c2bd66";
 
         // ─────────────────────────────────────────────
         //  DirectInput, as dinput.h lays it out

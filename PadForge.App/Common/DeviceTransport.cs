@@ -100,16 +100,16 @@ namespace PadForge.Common
 
             // Fork BLE Switch 2: the SDL fork's BLE GATT driver surfaces no
             // device path at all (BLE_PublishController records none,
-            // SDL_ble_switch2joystick.c:658-675, so SDL_GetJoystickPath returns NULL,
-            // SDL_joystick.c:3147-3152, and SDL3Minimal.SDL_GetJoystickPath
+            // SDL_ble_switch2joystick.c:659-676, so SDL_GetJoystickPath returns NULL,
+            // SDL_joystick.c:3148-3153, and SDL3Minimal.SDL_GetJoystickPath
             // coalesces that to string.Empty). A Switch 2-family VID/PID with
             // an empty path is therefore that driver, which is Bluetooth LE by
             // construction (BLE_JoystickOpen sets
-            // SDL_JOYSTICK_CONNECTION_WIRELESS, SDL_ble_switch2joystick.c:2702).
+            // SDL_JOYSTICK_CONNECTION_WIRELESS, SDL_ble_switch2joystick.c:2730).
             // A wired Switch 2 rides hidapi/libusb and always carries a real
             // path (HIDAPI_CreateJoystickDevice records the HID device's path,
             // SDL_hidapijoystick.c:1619, which the open copies to the joystick,
-            // SDL_joystick.c:2354-2355), and a Remote Link relay carries
+            // SDL_joystick.c:2355-2356), and a Remote Link relay carries
             // peer://, so neither lands in this branch.
             return Input.BluetoothLinkHelper.IsSwitch2(vendorId, productId);
         }

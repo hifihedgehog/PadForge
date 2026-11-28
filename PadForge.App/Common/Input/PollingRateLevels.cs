@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using PadForge.Resources.Strings;
 
@@ -139,6 +140,17 @@ namespace PadForge.Common.Input
             return list.ToArray();
         }
 
+        /// <summary>Words a list's entries again in place, for a new pick
+        /// or a new interface language: the entries stay the same objects,
+        /// so a box bound to one of them keeps showing it. A list made by
+        /// <see cref="Choices"/> with the same <paramref name="withGlobal"/>.</summary>
+        internal static void Reword(IReadOnlyList<PollingRateChoice> choices, int pickedHz, bool withGlobal)
+        {
+            var fresh = Choices(pickedHz, withGlobal);
+            for (int i = 0; i < choices.Count && i < fresh.Length; i++)
+                choices[i].TakeWords(fresh[i]);
+        }
+
         /// <summary>The fastest level How It Was Picked lists.</summary>
         internal const int HowRowsUpToHz = 4000;
 
@@ -187,21 +199,44 @@ namespace PadForge.Common.Input
 
     /// <summary>One entry of a Polling Rate list (PollingRateLevels.Choices):
     /// a level with its rate and interval, a line between groups, Custom
-    /// Rate, or a profile's "use the global rate".</summary>
-    public sealed class PollingRateChoice
+    /// Rate, or a profile's "use the global rate". Its words change in place
+    /// (<see cref="PollingRateLevels.Reword"/>), so a list that is worded
+    /// again keeps its entries and the box keeps the one it shows.</summary>
+    public sealed class PollingRateChoice : INotifyPropertyChanged
     {
         /// <summary>The level's rate, 0 for every other entry.</summary>
         public int Hz { get; init; }
-        public string Name { get; init; }
+        public string Name { get => _name; init => _name = value; }
         /// <summary>"500 Hz", or null.</summary>
-        public string HzText { get; init; }
+        public string HzText { get => _hzText; init => _hzText = value; }
         /// <summary>"2 ms", or null.</summary>
-        public string MsText { get; init; }
+        public string MsText { get => _msText; init => _msText = value; }
         /// <summary>"Picked for this PC" on the picked level, or null.</summary>
-        public string Tag { get; init; }
+        public string Tag { get => _tag; init => _tag = value; }
         public bool IsSeparator { get; init; }
         public bool IsCustom { get; init; }
         public bool IsGlobal { get; init; }
+
+        private string _name, _hzText, _msText, _tag;
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        /// <summary>Takes the words of <paramref name="from"/>, the same
+        /// entry of a list made again, and says which changed.</summary>
+        internal void TakeWords(PollingRateChoice from)
+        {
+            Set(ref _name, from.Name, nameof(Name));
+            Set(ref _hzText, from.HzText, nameof(HzText));
+            Set(ref _msText, from.MsText, nameof(MsText));
+            Set(ref _tag, from.Tag, nameof(Tag));
+        }
+
+        private void Set(ref string field, string value, string name)
+        {
+            if (string.Equals(field, value, StringComparison.Ordinal)) return;
+            field = value;
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
 
         public override string ToString() => Name ?? string.Empty;
     }

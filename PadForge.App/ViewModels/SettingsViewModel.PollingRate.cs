@@ -167,11 +167,14 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>The list and the note are worded again: the pick, or
-        /// the interface language, changed.</summary>
+        /// the interface language, changed. The list keeps its entries and
+        /// each takes its new words, so the box's selection, an entry of
+        /// the list, still stands: a list made anew left the box holding an
+        /// entry it no longer had, and it showed nothing.</summary>
         private void RewordPollingRateRow()
         {
-            _pollingRateChoices = null;
-            OnPropertyChanged(nameof(PollingRateChoices));
+            if (_pollingRateChoices != null)
+                PollingRateLevels.Reword(_pollingRateChoices, PollingRatePick?.Hz ?? 0, withGlobal: false);
             RaisePollingRateRow();
         }
 

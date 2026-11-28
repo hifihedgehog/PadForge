@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using PadForge.Common.Input;
 using PadForge.Converters;
 using PadForge.ViewModels;
@@ -45,12 +48,88 @@ namespace PadForge.Tests
         public void ThePickedLevelIsTagged()
         {
             var vm = new SettingsViewModel();
-            var changed = new List<string>();
-            vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+            var list = vm.PollingRateChoices;
+            var balanced = Level(vm, 500);
+            var told = new List<string>();
+            balanced.PropertyChanged += (_, e) => told.Add(e.PropertyName);
             vm.PollingRatePick = Example;
-            Assert.Contains(nameof(SettingsViewModel.PollingRateChoices), changed);
-            Assert.Equal(Strings.Instance.Settings_PollingPickedTag, Level(vm, 500).Tag);
+            // The same list and the same entries, the tag set in place.
+            Assert.Same(list, vm.PollingRateChoices);
+            Assert.Same(balanced, Level(vm, 500));
+            Assert.Equal(Strings.Instance.Settings_PollingPickedTag, balanced.Tag);
+            Assert.Equal(new[] { nameof(PollingRateChoice.Tag) }, told);
             Assert.Single(vm.PollingRateChoices, c => c.Tag != null);
+            vm.PollingRatePick = Example with { Hz = 250 };
+            Assert.Null(balanced.Tag);
+            Assert.Equal(Strings.Instance.Settings_PollingPickedTag, Level(vm, 250).Tag);
+        }
+
+        /// <summary>What the box shows, through the page's two bindings,
+        /// after the first launch's pick, Pick Again, a pick on the rate
+        /// already set, a reset, a custom rate and a load's pick: always an
+        /// entry the box holds and the one the rate matches. After the first
+        /// pick the box once showed nothing (owner report 2026-11-28).</summary>
+        [Fact]
+        public void TheBoxShowsTheRatesEntryAfterEveryPick()
+        {
+            DialogTestHost.Run(() =>
+            {
+                var vm = new SettingsViewModel();
+                var box = new ComboBox { DataContext = vm };
+                box.SetBinding(ItemsControl.ItemsSourceProperty, new Binding(nameof(SettingsViewModel.PollingRateChoices)));
+                box.SetBinding(Selector.SelectedItemProperty,
+                    new Binding(nameof(SettingsViewModel.SelectedPollingRateChoice)) { Mode = BindingMode.TwoWay });
+                // Laid out with its template, as the page lays it out, and
+                // read through what its closed box draws (SelectionBoxItem)
+                // once the dispatcher has run what each change queued.
+                var host = new System.Windows.Controls.Grid { Width = 400, Height = 60 };
+                host.Children.Add(box);
+                void Settle()
+                {
+                    host.Measure(new System.Windows.Size(400, 60));
+                    host.Arrange(new System.Windows.Rect(0, 0, 400, 60));
+                    host.UpdateLayout();
+                    var frame = new System.Windows.Threading.DispatcherFrame();
+                    System.Windows.Threading.Dispatcher.CurrentDispatcher.BeginInvoke(
+                        System.Windows.Threading.DispatcherPriority.ContextIdle, new Action(() => frame.Continue = false));
+                    System.Windows.Threading.Dispatcher.PushFrame(frame);
+                }
+                PollingRateChoice Shown()
+                {
+                    Settle();
+                    var shown = Assert.IsType<PollingRateChoice>(box.SelectedItem);
+                    Assert.Contains(shown, box.Items.Cast<object>());
+                    Assert.Same(vm.SelectedPollingRateChoice, shown);
+                    Assert.Same(shown, box.SelectionBoxItem);
+                    return shown;
+                }
+                Assert.Equal(1000, Shown().Hz);
+
+                vm.PollingRatePickOwed = true;
+                vm.TakePollingRatePick(Example, keepRate: false);
+                Assert.Equal(500, Shown().Hz);
+                Assert.Equal(Strings.Instance.Settings_PollingPickedTag, Shown().Tag);
+
+                vm.TakePollingRatePick(Example with { AtFirstLaunch = false, PassMicroseconds = 30 }, keepRate: false);
+                Assert.Equal(500, Shown().Hz);
+
+                vm.PollingRateHz = 1000;
+                vm.TakePollingRatePick(Example with { Hz = 1000, PassMicroseconds = 12 }, keepRate: false);
+                Assert.Equal(1000, Shown().Hz);
+                Assert.Equal(Strings.Instance.Settings_PollingPickedTag, Shown().Tag);
+
+                vm.PollingRateHz = 4000;
+                Assert.Equal(4000, Shown().Hz);
+                vm.ResetSettingCommand.Execute(nameof(SettingsViewModel.PollingRateHz));
+                Assert.Equal(1000, Shown().Hz);
+
+                vm.PollingRateHz = 1500;
+                Assert.True(Shown().IsCustom);
+                // A load sets the rate and then the pick.
+                vm.PollingRateHz = 250;
+                vm.PollingRatePick = Example with { Hz = 250 };
+                Assert.Equal(250, Shown().Hz);
+            });
         }
 
         [Theory]

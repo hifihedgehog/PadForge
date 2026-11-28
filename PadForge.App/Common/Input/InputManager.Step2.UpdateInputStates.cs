@@ -79,6 +79,7 @@ namespace PadForge.Common.Input
 
                 snapshotCount = 0;
                 int online = 0;
+                _pausedMice.Clear();
                 for (int i = 0; i < devices.Count; i++)
                 {
                     // A live remote connection can recover after its input deadline.
@@ -87,13 +88,23 @@ namespace PadForge.Common.Input
                     {
                         online++;
                         // A device nothing reads is not read, and none of
-                        // its Step 2 work runs.
+                        // its Step 2 work runs. A paused mouse is drained
+                        // below instead.
                         if (!ReadPaused(devices[i]))
                             _deviceSnapshotBuffer[snapshotCount++] = devices[i];
+                        else if (devices[i].Device is SdlMouseWrapper or PadForge.Common.Input.Touchpads.TouchpadMouseDevice)
+                            _pausedMice.Add(devices[i]);
                     }
                 }
                 _readGateOnline = online;
             }
+            // A paused mouse's counts are dropped on each pass, outside the
+            // device list's lock, so its first read when it resumes hands out
+            // the counts of that pass and none from before. A touchpad mouse
+            // whose capture stopped is read, which takes it offline as before.
+            for (int i = 0; i < _pausedMice.Count; i++)
+                if (!DrainPausedMouse(_pausedMice[i]))
+                    _deviceSnapshotBuffer[snapshotCount++] = _pausedMice[i];
 
             // Programs' holds and claims (#600 item 22): the steps due land
             // before any device is read, one change per control per pass.

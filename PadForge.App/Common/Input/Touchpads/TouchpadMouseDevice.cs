@@ -197,6 +197,20 @@ namespace PadForge.Common.Input.Touchpads
             return state;
         }
 
+        /// <summary>Drops the motion the touchpad left since the last read and
+        /// the velocity window, so the next read starts as the first read of a
+        /// row just opened, with only what came after this call. The buttons
+        /// are a level and stay. The engine calls it on every pass while
+        /// nothing reads the row. False once the capture stopped reading: the
+        /// engine then reads the row, which takes it offline. Poll thread.</summary>
+        public bool DiscardPendingMotion()
+        {
+            if (_retired) return false;
+            var (reading, _, _, _, _) = _consume();
+            _velocity.Reset();
+            return reading;
+        }
+
         /// <summary>Retires the row. The capture keeps its own life.</summary>
         public void Dispose() => _retired = true;
 

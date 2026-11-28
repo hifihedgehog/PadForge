@@ -13,10 +13,10 @@ namespace PadForge.Common.Input
         //  Reads that pause while nothing reads the device
         // ─────────────────────────────────────────────
         //
-        // A keyboard, a consumer control, a microphone or a precision
-        // touchpad that no slot, row, activator, macro, menu, setting or
-        // haptic mirror engage button names, and that no reader outside the
-        // mappings asks for, is not
+        // A keyboard, a consumer control, a precision touchpad, a
+        // microphone, a mouse or a touchpad read as a mouse that no slot,
+        // row, activator, macro, menu, setting or haptic mirror engage button
+        // names, and that no reader outside the mappings asks for, is not
         // read: its read and its Step 2 work cost a pass and reach nothing.
         // The decision is made again whenever the configuration, the device
         // list or a reader's report changes (ReadGateKey), never from input,
@@ -24,9 +24,11 @@ namespace PadForge.Common.Input
         // publishes no state (InputState, ReadInputState and OldInputState
         // null, as before its first read), so a reader nobody modeled sees
         // a device with nothing held. Its first read after the pause is the
-        // first read of a device that just came online. The kinds are those
-        // whose read is a copy of state kept elsewhere: pausing them moves
-        // nothing a later read hands out.
+        // first read of a device that just came online: a mouse's counts
+        // gathered meanwhile are dropped (DiscardPendingMotion), and the
+        // other kinds' reads copy state kept elsewhere, which a pause leaves
+        // as it is. While no precision touchpad is read, the touchpad reader
+        // stops listening in the background.
 
         private const int WindowReader = 1, RemoteLinkReader = 2, ProgramReader = 4;
 
@@ -95,22 +97,46 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>The kinds whose reads may pause, by the device's family:
-        /// 0 for none. A keyboard, a consumer control, a microphone, a
-        /// precision touchpad. Test seam: <see cref="ReadPauseFamilyForTest"/>
-        /// decides instead when set.</summary>
+        /// 0 for none. A keyboard, a consumer control, a precision touchpad,
+        /// a microphone, a mouse, a touchpad read as a mouse. Test seam:
+        /// <see cref="ReadPauseFamilyForTest"/> decides instead when set.</summary>
         internal static int ReadPauseFamily(UserDevice ud)
         {
             var seam = ReadPauseFamilyForTest;
-            if (seam != null) return seam(ud);
-            return ud.Device switch
-            {
-                SdlKeyboardWrapper => 1,
-                ConsumerControlWrapper => 2,
-                MicrophoneInputDevice => 4,
-                null when ud.IsTouchpad => 3,
-                _ => 0,
-            };
+            return seam != null ? seam(ud) : ReadPauseFamilyOf(ud);
         }
+
+        /// <summary><see cref="ReadPauseFamily"/> without the seam.</summary>
+        internal static int ReadPauseFamilyOf(UserDevice ud) => ud.Device switch
+        {
+            SdlKeyboardWrapper => 1,
+            ConsumerControlWrapper => 2,
+            null when ud.IsTouchpad => 3,
+            MicrophoneInputDevice => 4,
+            SdlMouseWrapper => 5,
+            PadForge.Common.Input.Touchpads.TouchpadMouseDevice => 6,
+            _ => 0,
+        };
+
+        /// <summary>The precision touchpad family, whose reader's background
+        /// listening follows the pause.</summary>
+        private const int TouchpadFamily = 3;
+
+        /// <summary>The devices that share a read, which pause and resume
+        /// together: the mice on one Raw Input handle drain one count between
+        /// them (Step 1 moves the touchpad's mice to handle 0 when the
+        /// precision touchpad reader takes the touchpad), so pausing one would
+        /// hand its counts to another. Null for a device that shares nothing.
+        /// Test seam: <see cref="ReadGroupForTest"/>.</summary>
+        internal static object ReadGroup(UserDevice ud)
+        {
+            var seam = ReadGroupForTest;
+            if (seam != null) return seam(ud);
+            return ud.Device is SdlMouseWrapper m ? (object)m.RawInputHandle : null;
+        }
+
+        /// <summary>Test seam for <see cref="ReadGroup"/>.</summary>
+        internal static Func<UserDevice, object> ReadGroupForTest;
 
         /// <summary>Test seam for <see cref="ReadPauseFamily"/>.</summary>
         internal static Func<UserDevice, int> ReadPauseFamilyForTest;
@@ -127,6 +153,7 @@ namespace PadForge.Common.Input
             {
                 SdlKeyboardWrapper k => k.RawInputHandle == RawInputListener.AggregateKeyboardHandle,
                 ConsumerControlWrapper c => c.RawInputHandle == RawInputListener.AggregateConsumerHandle,
+                SdlMouseWrapper m => m.RawInputHandle == RawInputListener.AggregateMouseHandle,
                 null => ud.InstanceGuid == PtpMergedGuid,
                 _ => false,
             };
@@ -183,10 +210,13 @@ namespace PadForge.Common.Input
         {
             public int Epoch;
             public HashSet<UserDevice> Paused;
+            /// <summary>No precision touchpad is read: the reader may stop
+            /// listening in the background.</summary>
+            public bool TouchpadsQuiet;
         }
 
         /// <summary>A device the scan decides on, as the poll thread saw it.</summary>
-        private readonly record struct GateDevice(UserDevice Device, Guid Guid, int Family, bool Merged, bool Pausable);
+        private readonly record struct GateDevice(UserDevice Device, Guid Guid, int Family, bool Merged, bool Pausable, object Group);
 
         /// <summary>Whether every device is read on this pass regardless of
         /// the configuration: a reader has not reported, the window is shown,
@@ -247,6 +277,7 @@ namespace PadForge.Common.Input
                 _gatePlan = null;
                 _readsPaused = plan.Paused;
                 _readGateOn = true;
+                ListenForTouchpads(!plan.TouchpadsQuiet);
                 // A paused device publishes no state from now on.
                 foreach (var ud in _readsPaused)
                 {
@@ -264,7 +295,42 @@ namespace PadForge.Common.Input
         {
             if (!_readGateOn) return;
             _readGateOn = false;
+            // A paused mouse was drained on each pass (DrainPausedMouse), so
+            // its first read hands out only what came since the last pass.
             _readsPaused = new HashSet<UserDevice>(ReferenceEqualityComparer.Instance);
+            ListenForTouchpads(true);
+        }
+
+        // The paused mice of this pass, gathered under the device list's lock.
+        private readonly List<UserDevice> _pausedMice = new();
+
+        /// <summary>Drops a paused mouse's counts of this pass. False when the
+        /// device must be read instead: a touchpad mouse whose capture stopped.</summary>
+        private static bool DrainPausedMouse(UserDevice ud)
+        {
+            switch (ud.Device)
+            {
+                case SdlMouseWrapper mouse:
+                    mouse.DiscardPendingMotion();
+                    return true;
+                case PadForge.Common.Input.Touchpads.TouchpadMouseDevice pad:
+                    return pad.DiscardPendingMotion();
+                default:
+                    return false;
+            }
+        }
+
+        // What the touchpad reader was last asked for. It starts listening.
+        private bool _touchpadsListen = true;
+
+        /// <summary>Test seam: whether the reader is asked to listen in the
+        /// background.</summary>
+        internal bool TouchpadsListenForTest => _touchpadsListen;
+
+        private void ListenForTouchpads(bool listen)
+        {
+            _touchpadsListen = listen;
+            _ptpReader?.SetListening(listen);
         }
 
         /// <summary>Whether <paramref name="ud"/> is skipped on this pass. A
@@ -295,6 +361,13 @@ namespace PadForge.Common.Input
             key.Add(Volatile.Read(ref _readGateStamp));
             key.Add(devices.Version);
             key.Add(_readGateOnline);
+            // A mouse's handle moves without the list changing (Step 1 moves
+            // the touchpad's mice to handle 0), and the read groups follow it.
+            lock (SettingsManager.UserDevices.SyncRoot)
+            {
+                foreach (var ud in devices)
+                    if (ud.IsOnline && ud.Device is SdlMouseWrapper mouse) key.Add((long)mouse.RawInputHandle);
+            }
             key.Add(_remoteLinkShared);
             var sets = SettingsManager.SlotMappingSets;
             key.Add(sets);
@@ -352,17 +425,22 @@ namespace PadForge.Common.Input
             int epoch = _gateEpoch;
 
             var gathered = new List<GateDevice>();
+            var offlineTouchpads = new HashSet<Guid>();
             lock (SettingsManager.UserDevices.SyncRoot)
             {
                 foreach (var ud in devices)
                 {
-                    if (!ud.IsOnline) continue;
+                    if (!ud.IsOnline)
+                    {
+                        if (ud.IsTouchpad) offlineTouchpads.Add(ud.InstanceGuid);
+                        continue;
+                    }
                     int family = ReadPauseFamily(ud);
                     bool pausable = family != 0
                         && ud.IdleDisconnectSeconds <= 0 && !ud.QuickChargeEnabled
                         && ud.ForceFeedbackState == null
                         && !PadForge.Common.Input.Peripherals.PeripheralOutputs.TakesHaptics(ud);
-                    gathered.Add(new GateDevice(ud, ud.InstanceGuid, family, family != 0 && IsMergedRow(ud), pausable));
+                    gathered.Add(new GateDevice(ud, ud.InstanceGuid, family, family != 0 && IsMergedRow(ud), pausable, ReadGroup(ud)));
                 }
             }
             var named = new List<Guid>();
@@ -397,7 +475,7 @@ namespace PadForge.Common.Input
                 foreach (var ps in padSettings) ConfigDeviceReferences.Collect(ps, referenced);
                 if (sets != null) foreach (var set in sets) ConfigDeviceReferences.Collect(set, referenced);
                 foreach (var items in macros) ConfigDeviceReferences.Collect(items, referenced);
-                return Decide(gathered, referenced, epoch);
+                return Decide(gathered, referenced, offlineTouchpads, epoch);
             }
 
             // A scan that throws (a collection changed under it) leaves every
@@ -417,19 +495,36 @@ namespace PadForge.Common.Input
 
         /// <summary>The scan's decision: a device pauses when its kind may
         /// pause and nothing the configuration holds names it. A merged row
-        /// named anywhere keeps every device of its family read.</summary>
-        private static ReadGatePlan Decide(List<GateDevice> devices, HashSet<Guid> referenced, int epoch)
+        /// named anywhere keeps every device of its family read, and a device
+        /// read keeps every device of its read group read. The precision
+        /// touchpad reader stops listening in the background when no touchpad
+        /// row is read and the configuration names no touchpad that is
+        /// offline (one that comes back is listed by its first report, which
+        /// the reader takes only while it listens).</summary>
+        private static ReadGatePlan Decide(List<GateDevice> devices, HashSet<Guid> referenced,
+            HashSet<Guid> offlineTouchpads, int epoch)
         {
             var keptFamilies = 0;
             foreach (var d in devices)
                 if (d.Merged && referenced.Contains(d.Guid)) keptFamilies |= 1 << d.Family;
+            bool Reads(GateDevice d) => !d.Pausable || referenced.Contains(d.Guid) || (keptFamilies & (1 << d.Family)) != 0;
+            var keptGroups = new HashSet<object>();
+            foreach (var d in devices)
+                if (d.Group != null && Reads(d)) keptGroups.Add(d.Group);
             var paused = new HashSet<UserDevice>(ReferenceEqualityComparer.Instance);
+            bool touchpadRead = false;
             foreach (var d in devices)
             {
-                if (!d.Pausable || referenced.Contains(d.Guid) || (keptFamilies & (1 << d.Family)) != 0) continue;
+                if (Reads(d) || (d.Group != null && keptGroups.Contains(d.Group)))
+                {
+                    touchpadRead |= d.Family == TouchpadFamily;
+                    continue;
+                }
                 paused.Add(d.Device);
             }
-            return new ReadGatePlan { Epoch = epoch, Paused = paused };
+            foreach (var guid in offlineTouchpads)
+                touchpadRead |= referenced.Contains(guid);
+            return new ReadGatePlan { Epoch = epoch, Paused = paused, TouchpadsQuiet = !touchpadRead };
         }
     }
 }

@@ -94,6 +94,20 @@ namespace PadForge.Engine
         /// </summary>
         public void UpdateHandle(IntPtr newHandle) => _rawInputHandle = newHandle;
 
+        /// <summary>Drops the motion gathered since the last read: the
+        /// listener's counts and wheel units for this mouse's handle, and the
+        /// velocity window, so the next read starts as the first read of a
+        /// mouse just opened, with only what came after this call. The engine
+        /// calls it on every pass while nothing reads the mouse. Poll thread,
+        /// the sole caller of <see cref="GetCurrentState"/>.</summary>
+        public void DiscardPendingMotion()
+        {
+            RawInputListener.ConsumeMouseDelta(_rawInputHandle, out _, out _);
+            RawInputListener.ConsumeMouseScroll(_rawInputHandle);
+            RawInputListener.ConsumeMouseScrollH(_rawInputHandle);
+            _velocity.Reset();
+        }
+
         /// <summary>
         /// Opens the mouse from a Raw Input device enumeration result.
         /// </summary>

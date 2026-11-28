@@ -16,6 +16,7 @@ namespace PadForge.Tests
         private readonly Func<int> _changes = BluetoothBatteryService.Changes;
         private readonly Func<string, int> _walk = BluetoothBatteryService.Walk;
         private readonly Func<long> _now = BluetoothBatteryService.Now;
+        private readonly Func<long?> _signature = BluetoothBatteryService.HidSignature;
 
         public void Dispose()
         {
@@ -23,6 +24,7 @@ namespace PadForge.Tests
             BluetoothBatteryService.Changes = _changes;
             BluetoothBatteryService.Walk = _walk;
             BluetoothBatteryService.Now = _now;
+            BluetoothBatteryService.HidSignature = _signature;
             BluetoothBatteryService.ResetForTest();
         }
 
@@ -37,6 +39,8 @@ namespace PadForge.Tests
                 return new List<string> { "HID" + "/" + vid.ToString("X4") + pid.ToString("X4") };
             };
             long now = 1_000_000;
+            long? signature = 41;
+            BluetoothBatteryService.HidSignature = () => signature;
             BluetoothBatteryService.Changes = () => changes;
             BluetoothBatteryService.Now = () => now;
             BluetoothBatteryService.Walk = id => { walks++; return battery; };
@@ -67,6 +71,18 @@ namespace PadForge.Tests
 
             Assert.Equal(73, BluetoothBatteryService.TryGetPercent("XInput#1", 0x054C, 0x0CE6));
             Assert.Equal(4, finds);
+
+            // A node that came with no notice moves the HID interfaces'
+            // fingerprint, and the next tick walks, as the walk on every tick
+            // found it then. An unreadable fingerprint walks too.
+            signature = 42;
+            BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13);
+            Assert.Equal(5, finds);
+            BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13);
+            Assert.Equal(5, finds);
+            signature = null;
+            BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13);
+            Assert.Equal(6, finds);
         }
     }
 }

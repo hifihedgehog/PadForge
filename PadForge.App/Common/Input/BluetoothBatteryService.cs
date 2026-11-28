@@ -95,7 +95,7 @@ namespace PadForge.Common.Input
         }
 
         private static readonly object s_idsGate = new();
-        private static readonly Dictionary<(ushort Vid, ushort Pid), (DeviceScanGate Gate, List<string> Ids)> s_ids = new();
+        private static readonly Dictionary<(ushort Vid, ushort Pid), (DeviceScanGate Gate, List<string> Ids, long? Signature)> s_ids = new();
         private static int s_lookups;
 
         /// <summary>Test seams: the walk of the present HID nodes by VID/PID,
@@ -104,6 +104,11 @@ namespace PadForge.Common.Input
         internal static Func<ushort, ushort, List<string>> FindIds = HidHideController.FindInstanceIdsByVidPid;
         internal static Func<int> Changes = () => DeviceChanges.Count;
         internal static Func<long> Now = () => Environment.TickCount64;
+
+        /// <summary>The present HID interfaces' fingerprint, read at every
+        /// call: one that moved walks again, so a node that came with no
+        /// notice is found at the same tick the walk on every tick found it.</summary>
+        internal static Func<long?> HidSignature = () => PadForge.Engine.DeviceSignature.InterfaceList(PadForge.Engine.DeviceSignature.Hid);
         internal static Func<string, int> Walk = WalkForBattery;
 
         /// <summary>Walks of the present HID nodes made so far, for the tests.</summary>
@@ -120,11 +125,13 @@ namespace PadForge.Common.Input
         {
             int changes = Changes();
             long now = Now();
+            long? signature = HidSignature();
             lock (s_idsGate)
             {
                 if (!s_ids.TryGetValue((vendorId, productId), out var entry))
-                    entry = (new DeviceScanGate(DeviceScanGate.NoRescan), null);
-                bool walk = entry.Gate.Due(now, changes) || entry.Ids == null;
+                    entry = (new DeviceScanGate(DeviceScanGate.NoRescan), null, null);
+                bool walk = entry.Gate.Due(now, changes) | entry.Ids == null
+                    | signature == null | signature != entry.Signature;
                 s_ids[(vendorId, productId)] = entry;
                 if (!walk) return entry.Ids;
             }
@@ -132,7 +139,7 @@ namespace PadForge.Common.Input
             Interlocked.Increment(ref s_lookups);
             lock (s_idsGate)
             {
-                if (s_ids.TryGetValue((vendorId, productId), out var entry)) s_ids[(vendorId, productId)] = (entry.Gate, ids);
+                if (s_ids.TryGetValue((vendorId, productId), out var entry)) s_ids[(vendorId, productId)] = (entry.Gate, ids, signature);
             }
             return ids;
         }

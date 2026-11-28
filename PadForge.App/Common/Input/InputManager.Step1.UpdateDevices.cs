@@ -2191,7 +2191,9 @@ namespace PadForge.Common.Input
         /// change the main window counts, and its node can fail its start a
         /// moment later with no change of its own, so with nothing in flight
         /// the sweep runs on the first pass and every 3 s for the gate's
-        /// settle window after a change, and not with nothing changed.
+        /// settle window after a change. With nothing changed it looks on the
+        /// old 15 s timer (<see cref="_headsetTimed"/>) and sweeps only when
+        /// the look finds something a sweep would act on.
         /// It keeps the 3 s interval while a known tracker is absent (its
         /// reconnect is caught by asking for its HID service), a failed node
         /// waits for its rebind, an open waits for its retry, the last
@@ -2208,7 +2210,63 @@ namespace PadForge.Common.Input
         /// only when nothing keeps the interval, since a yes counts as the
         /// walk.</summary>
         internal static bool HeadsetSweepDue(bool running, long now, long nextAt, bool keepSweeping, Func<bool> changed)
-            => !running && now >= nextAt && (keepSweeping || changed());
+            => HeadsetSweepKind(running, now, nextAt, keepSweeping, changed, () => false) == HeadsetLook.Sweep;
+
+        /// <summary>The 15 s timer the sweep ran on before, asked on the same
+        /// passes the gate is, so its looks fall where the old timed sweeps
+        /// did, and the passes it sets the 3 s interval from are the old
+        /// ones: the first sweep after a change comes when it came before.</summary>
+        private readonly DeviceScanGate _headsetTimed = new(15000);
+        private Func<bool> _headsetTimedAsk;
+
+        /// <summary>The HID interfaces present at the start of the last
+        /// sweep, the worker's.</summary>
+        private string[] _headsetHidPaths;
+
+        /// <summary>Set when the poll thread retired an opened tracker (a dead
+        /// reader, a row the user removed), which the next sweep opens
+        /// again.</summary>
+        private volatile bool _headsetRetired;
+
+        /// <summary>What a pass starts.</summary>
+        internal enum HeadsetLook
+        {
+            None,
+            /// <summary>Read the HID interface list and the failed Bluetooth
+            /// child check, and sweep when either found work.</summary>
+            Look,
+            Sweep,
+        }
+
+        /// <summary>What to start now. Work in flight sweeps on the interval
+        /// and asks neither gate. Otherwise both gates are asked, so the timer
+        /// walks as the old gate did: a change sweeps, the timer looks.</summary>
+        internal static HeadsetLook HeadsetSweepKind(bool running, long now, long nextAt, bool keepSweeping, Func<bool> changed, Func<bool> timed)
+        {
+            if (running || now < nextAt) return HeadsetLook.None;
+            if (keepSweeping) return HeadsetLook.Sweep;
+            bool c = changed();
+            bool t = timed();
+            return c ? HeadsetLook.Sweep : t ? HeadsetLook.Look : HeadsetLook.None;
+        }
+
+        /// <summary>Whether a timed look finds work a sweep would do, with
+        /// nothing in flight: a tracker retired while its node may remain, the
+        /// HID interfaces moved or could not be read, or a present Bluetooth
+        /// node has a child that failed its start (or Windows did not say).
+        /// Otherwise a sweep would enumerate the same interfaces into the same
+        /// cached verdicts and walk for no failed node.</summary>
+        internal static bool HeadsetLookFindsWork(bool retired, string[] lastPaths, string[] paths, int failedBluetoothChild)
+        {
+            if (retired || paths == null || lastPaths == null || failedBluetoothChild != 0) return true;
+            if (paths.Length != lastPaths.Length) return true;
+            for (int i = 0; i < paths.Length; i++)
+                if (!string.Equals(paths[i], lastPaths[i], StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
+        /// <summary>Test seam: the HID interface list in place of Windows.</summary>
+        internal static Func<string[]> HeadsetHidPathsSeam;
 
         /// <summary>Whether the sweep just ended left work for the next
         /// interval.</summary>
@@ -3115,17 +3173,29 @@ namespace PadForge.Common.Input
                 return false;
 
             long now = Environment.TickCount64;
-            if (HeadsetSweepDue(_headsetSweepRunning, now, _headsetNextSweepTicks, _headsetKeepSweeping,
-                    _headsetGateAsk ??= () => _headsetScan.Due(Environment.TickCount64)))
+            var kind = HeadsetSweepKind(_headsetSweepRunning, now, _headsetNextSweepTicks, _headsetKeepSweeping,
+                _headsetGateAsk ??= () => _headsetScan.Due(Environment.TickCount64),
+                _headsetTimedAsk ??= () => _headsetTimed.Due(Environment.TickCount64));
+            if (kind != HeadsetLook.None)
             {
                 _headsetSweepRunning = true;
                 _headsetNextSweepTicks = now + _headsetSweepIntervalMs;
+                bool look = kind == HeadsetLook.Look;
                 CountSweep(SweepSite.Headset);
                 Task.Run(() =>
                 {
                     bool repeat = true;
                     try
                     {
+                        // Work a sweep would take on since the last one (a persisted
+                        // tracker address, say) sweeps as the old timed sweep did.
+                        if (look && !HeadsetSweepMustRepeat() && !HeadsetLookFindsWork(_headsetRetired, _headsetHidPaths,
+                                (HeadsetHidPathsSeam ?? PadForge.Services.HeadsetTrackerRepair.HidInterfacePaths)(),
+                                (HeadsetFailedChildSeam ?? PadForge.Services.HeadsetTrackerRepair.FailedBluetoothChild)()))
+                        {
+                            repeat = false;
+                            return;
+                        }
                         HeadsetMotionSweep();
                         repeat = HeadsetSweepMustRepeat();
                     }
@@ -3181,6 +3251,7 @@ namespace PadForge.Common.Input
                 }
                 if (gone != null)
                 {
+                    _headsetRetired = true;
                     foreach (var path in gone)
                     {
                         var dev = _openedHeadsets[path];
@@ -3218,6 +3289,11 @@ namespace PadForge.Common.Input
         /// registration. All blocking I/O lives here.</summary>
         private void HeadsetMotionSweep()
         {
+            // What the next timed look compares with, read before the
+            // enumeration, so an interface that arrives during it reads as
+            // moved.
+            _headsetRetired = false;
+            _headsetHidPaths = (HeadsetHidPathsSeam ?? PadForge.Services.HeadsetTrackerRepair.HidInterfacePaths)();
             // Self-heal BEFORE enumerating: Windows routinely parks the
             // head-tracker child at CM_PROB_FAILED_START under its sensor
             // class driver (hardware-confirmed 2026-08-07 on a WH-1000XM5),

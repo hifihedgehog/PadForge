@@ -379,6 +379,44 @@ namespace PadForge.Services
             }
         }
 
+        private static readonly Guid HidInterfaceClass = new("4D1E55B2-F16F-11CF-88CB-001111000030");
+
+        /// <summary>The present HID interfaces' paths, sorted, or null when
+        /// Windows did not answer: one Configuration Manager list, no device
+        /// opened.</summary>
+        internal static string[] HidInterfacePaths()
+        {
+            try
+            {
+                var hid = HidInterfaceClass;
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    if (CM_Get_Device_Interface_List_Size(out uint length, ref hid, null, CM_GET_DEVICE_INTERFACE_LIST_PRESENT) != CR_SUCCESS)
+                        return null;
+                    var buffer = new char[Math.Max(length, 1)];
+                    uint cr = CM_Get_Device_Interface_List(ref hid, null, buffer, (uint)buffer.Length, CM_GET_DEVICE_INTERFACE_LIST_PRESENT);
+                    if (cr == CR_BUFFER_SMALL) continue;
+                    if (cr != CR_SUCCESS) return null;
+                    var paths = new System.Collections.Generic.List<string>();
+                    int start = 0;
+                    for (int i = 0; i < buffer.Length; i++)
+                    {
+                        if (buffer[i] != '\0') continue;
+                        if (i == start) break;
+                        paths.Add(new string(buffer, start, i - start));
+                        start = i + 1;
+                    }
+                    paths.Sort(StringComparer.OrdinalIgnoreCase);
+                    return paths.ToArray();
+                }
+                return null;
+            }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+            {
+                return null;
+            }
+        }
+
         /// <summary>
         /// Detection half of the reference's useGenericHidDriver: scan for
         /// present nodes at CM_PROB_FAILED_START under a BTHENUM parent
@@ -669,7 +707,14 @@ namespace PadForge.Services
         [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, EntryPoint = "CM_Get_Device_ID_ListW")]
         private static extern uint CM_Get_Device_ID_List(string filter, [Out] char[] buffer, uint length, uint flags);
 
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, EntryPoint = "CM_Get_Device_Interface_List_SizeW")]
+        private static extern uint CM_Get_Device_Interface_List_Size(out uint length, ref Guid interfaceClass, string deviceId, uint flags);
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, EntryPoint = "CM_Get_Device_Interface_ListW")]
+        private static extern uint CM_Get_Device_Interface_List(ref Guid interfaceClass, string deviceId, [Out] char[] buffer, uint length, uint flags);
+
         private const uint CM_GETIDLIST_FILTER_ENUMERATOR = 0x00000001;
+        private const uint CM_GET_DEVICE_INTERFACE_LIST_PRESENT = 0x00000000;
         private const uint CM_LOCATE_DEVNODE_NORMAL = 0x00000000;
         private const uint CR_BUFFER_SMALL = 0x0000001A;
 

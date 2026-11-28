@@ -127,8 +127,8 @@ namespace PadForge.Tests
             Assert.False(InputManager.HeadsetRebindDue(0, null, null, 10_000, 0));
         }
 
-        /// <summary>The check on this PC, read only: Windows answers it,
-        /// and what it costs beside the walk it stands before. When the
+        /// <summary>The checks on this PC, read only: Windows answers both,
+        /// and what each costs beside the walk they stand before. When the
         /// check finds no failed Bluetooth child, the walk finds no failed
         /// head tracker.</summary>
         [Fact]
@@ -136,6 +136,7 @@ namespace PadForge.Tests
         {
             int child = HeadsetTrackerRepair.FailedBluetoothChild();
             Assert.NotEqual(-1, child);
+            Assert.NotNull(HeadsetTrackerRepair.HidInterfacePaths());
             int matches = HeadsetTrackerRepair.FindFailedStartNode(out _, out _);
             if (child == 0) Assert.Equal(0, matches);
 
@@ -147,8 +148,9 @@ namespace PadForge.Tests
                 return sw.Elapsed.TotalMilliseconds * 1000 / runs;
             }
             double check = Time(() => HeadsetTrackerRepair.FailedBluetoothChild(), 20);
+            double paths = Time(() => HeadsetTrackerRepair.HidInterfacePaths(), 20);
             double walk = Time(() => HeadsetTrackerRepair.FindFailedStartNode(out _, out _), 20);
-            _output.WriteLine($"FailedBluetoothChild {check:F0} us, FindFailedStartNode {walk:F0} us");
+            _output.WriteLine($"FailedBluetoothChild {check:F0} us, HidInterfacePaths {paths:F0} us, FindFailedStartNode {walk:F0} us");
             Assert.True(check < walk, $"check {check:F0} us, walk {walk:F0} us");
         }
     }

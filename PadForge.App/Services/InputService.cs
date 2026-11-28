@@ -13719,6 +13719,7 @@ namespace PadForge.Services
             {
                 _remoteLinkExposed.Clear();
                 _remoteLinkExposedSnapshot = System.Array.Empty<(RemotePeerDeviceInfo, ISdlInputDevice, UserDevice, RemoteDeltaAccumulator, byte)>();
+                ReportRemoteLinkShared();
                 _remoteDeltaAccs.Clear();
             }
             RemoteLinkOutputRouter.SendOutput = null;
@@ -14207,6 +14208,7 @@ namespace PadForge.Services
                 _remoteLinkExposed.Clear();
                 _remoteLinkExposed.AddRange(sources);
                 _remoteLinkExposedSnapshot = sources.ToArray();
+                ReportRemoteLinkShared();
                 inventory = new LinkDeviceInventory(++_remoteInventoryRevision, list,
                     sources.ToDictionary(entry => entry.info.PeerLocalDeviceId, entry => (object)entry.source, StringComparer.Ordinal));
             }

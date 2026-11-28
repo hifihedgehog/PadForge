@@ -234,13 +234,50 @@ namespace PadForge.Services
             _uiWakeTarget = RequestUiPass;
             UiWake.Attach(_uiWakeTarget);
             HookForegroundChanges();
+            // The engine reads every device until each reader outside it has
+            // reported, so this engine hears both at its start.
+            var probe = PadForge.Common.AmbientMotionProbe.Instance;
+            probe.WindowHiddenChanged += OnWindowHiddenChanged;
+            ReportWindowShownTo(_inputManager, probe);
+            ReportRemoteLinkShared();
         }
 
         private void DetachUiWakes()
         {
             if (_uiWakeTarget != null) UiWake.Detach(_uiWakeTarget);
             UnhookForegroundChanges();
+            PadForge.Common.AmbientMotionProbe.Instance.WindowHiddenChanged -= OnWindowHiddenChanged;
             Volatile.Write(ref _uiTimerParked, false);
+        }
+
+        private void OnWindowHiddenChanged(object sender, EventArgs e)
+            => ReportWindowShownTo(_inputManager, PadForge.Common.AmbientMotionProbe.Instance);
+
+        /// <summary>The engine's read gate hears whether the window is shown:
+        /// hidden only in the tray, a minimized window counting as shown.</summary>
+        internal static void ReportWindowShownTo(InputManager engine, PadForge.Common.AmbientMotionProbe probe)
+            => engine?.ReportWindowShown(!probe.IsWindowHidden);
+
+        /// <summary>The engine's read gate hears the devices Remote Link
+        /// streams to other PCs, from the snapshot of what it shares. Any
+        /// thread.</summary>
+        private void ReportRemoteLinkShared()
+        {
+            var exposed = _remoteLinkExposedSnapshot;
+            var devices = new PadForge.Engine.Data.UserDevice[exposed.Length];
+            for (int i = 0; i < exposed.Length; i++) devices[i] = exposed[i].ud;
+            ReportRemoteLinkSharedTo(_inputManager, devices);
+        }
+
+        /// <summary>The rule, for the tests: every shared row's device, a
+        /// share with no row left out.</summary>
+        internal static void ReportRemoteLinkSharedTo(InputManager engine, PadForge.Engine.Data.UserDevice[] shared)
+        {
+            if (engine == null) return;
+            var guids = new System.Collections.Generic.List<Guid>(shared.Length);
+            foreach (var ud in shared)
+                if (ud != null) guids.Add(ud.InstanceGuid);
+            engine.ReportRemoteLinkShared(guids);
         }
     }
 }

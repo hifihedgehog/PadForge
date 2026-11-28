@@ -86,7 +86,29 @@ namespace PadForge.Common
             _awaitingFirstShow = true;
             IsWindowMinimized = true;
             IsAppActive = false;
+            IsWindowHidden = true;
         }
+
+        private bool _isWindowHidden;
+
+        /// <summary>True while the main window is hidden, in the tray or not
+        /// yet shown after a start to the tray. A minimized window is not
+        /// hidden: the problem recorder and the gyro calibrator start from
+        /// it. Raises <see cref="WindowHiddenChanged"/> on a change.</summary>
+        public bool IsWindowHidden
+        {
+            get => _isWindowHidden;
+            private set
+            {
+                if (_isWindowHidden == value) return;
+                _isWindowHidden = value;
+                WindowHiddenChanged?.Invoke(this, System.EventArgs.Empty);
+            }
+        }
+
+        /// <summary>Raised on the UI thread when <see cref="IsWindowHidden"/>
+        /// changes.</summary>
+        public event System.EventHandler WindowHiddenChanged;
 
         /// <summary>True once after <see cref="MarkStartedWithoutWindow"/>,
         /// for the first state that renders: that window then reads as in
@@ -107,6 +129,7 @@ namespace PadForge.Common
         {
             bool cannotRender = ComputeCannotRender(minimized, visible);
             IsWindowMinimized = cannotRender;
+            IsWindowHidden = !visible;
             if (cannotRender) IsAppActive = false;
             else if (TakeFirstShow() | active) IsAppActive = true;
         }

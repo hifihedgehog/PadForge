@@ -252,10 +252,13 @@ namespace PadForge.Common.Input
                 || _motionRowsActive[slot] || SlotCarriesTouchpad(slot)) return;
             if (ms.ShiftActivators is { Count: > 0 }) return;
             // A macro that holds its trigger back changes what the rows read.
+            // One with no raw or descriptor trigger holds nothing back
+            // (RebuildConsumedTriggerSources passes it by).
             var macros = slot < MacroSnapshots.Length ? MacroSnapshots[slot] : null;
             if (macros != null)
                 foreach (var m in macros)
-                    if (m != null && m.IsEnabled && m.ConsumeTriggerButtons) return;
+                    if (m != null && m.IsEnabled && m.ConsumeTriggerButtons
+                        && (m.UsesRawTrigger || m.UsesDescriptorTrigger)) return;
 
             var reads = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             for (int i = settingsFrom; i < settingsFrom + settingsCount; i++)

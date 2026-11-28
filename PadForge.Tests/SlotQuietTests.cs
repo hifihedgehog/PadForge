@@ -488,7 +488,32 @@ namespace PadForge.Tests
             new object[] { "motion stream on a gamepad target", (Action<MappingSet, Rig>)((s, r) => s.Rows[0].Sources.Add(new MappingSource { Descriptor = "Motion Gyro", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() })) },
             new object[] { "gyro axis on a dropped row", (Action<MappingSet, Rig>)((s, r) => s.Rows.Add(new MappingRow { Target = "MotionGyro", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Gyro X", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() } } })) },
             new object[] { "toggle on a dropped row", (Action<MappingSet, Rig>)((s, r) => s.Rows.Add(new MappingRow { Target = "TouchpadClick", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Touchpad 0 Click", Kind = "Toggle", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() } } })) },
+            new object[] { "a macro that holds its trigger back", (Action<MappingSet, Rig>)((_, r) => r.Im.MacroSnapshots[0] = new[]
+            {
+                new PadForge.ViewModels.MacroItem
+                {
+                    IsEnabled = true, ConsumeTriggerButtons = true,
+                    TriggerDeviceGuid = r.Pads[0].Row.InstanceGuid, TriggerRawButtons = new[] { 3 },
+                },
+            }) },
         };
+
+        /// <summary>The owner's slot 0 holds an enabled macro with Consume on
+        /// and no trigger: it holds nothing back, and the slot stays pure.</summary>
+        [Fact]
+        public void AConsumeMacroWithNoTrigger_LeavesTheSlotPure()
+        {
+            var guid = Guid.NewGuid();
+            var set = new MappingSet();
+            set.Rows.Add(new MappingRow { Target = "ButtonA", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Button 0", DeviceGuid = guid.ToString() } } });
+            using var rig = new Rig(new[] { guid }, set, () => new PadSetting());
+            rig.Im.SlotQuietForTest = InputManager.SlotQuietMode.On;
+            rig.Im.MacroSnapshots[0] = new[] { new PadForge.ViewModels.MacroItem { IsEnabled = true, ConsumeTriggerButtons = true } };
+            rig.Pass();
+            rig.Pass();
+            rig.Pass();
+            Assert.True(rig.Im.SlotSkippedForTest(0));
+        }
 
         [Theory]
         [MemberData(nameof(ImpureSlots))]

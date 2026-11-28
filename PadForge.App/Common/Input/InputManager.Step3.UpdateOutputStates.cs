@@ -35,6 +35,10 @@ namespace PadForge.Common.Input
             var settings = SettingsManager.UserSettings?.Items;
             if (settings == null) return;
 
+            // A configuration change since Step 2 reads the paused devices
+            // now (InputManager.ReadGate.cs).
+            CheckReadGateLate();
+
             // New Step-3 pass: arm the per-pass device-state memo so
             // multi-source foreign-device lookups lock UserDevices once per
             // unique GUID per pass instead of once per source per row.

@@ -2507,6 +2507,9 @@ namespace PadForge.Common.Input
                             // baseline reads split motion between two callers).
                             RemoteLinkPollTick?.Invoke();
                             _pollLoad.Mark(PollStep.Read);
+                            // A configuration change since Step 2 reads the
+                            // paused devices now (InputManager.ReadGate.cs).
+                            CheckReadGateLate();
                             UpdateGyroEngageStates();
                             UpdateTriggerRouteEngageStates();
                             UpdateHapticMirrorEngageStates();
@@ -2516,6 +2519,7 @@ namespace PadForge.Common.Input
                             CombineOutputStates();
                             WorkOutOutputCauses();
                             _pollLoad.Mark(PollStep.Map);
+                            CheckReadGateLate();
                             EvaluateMacros();
                             // The On-Screen Keyboard (#566) runs after the
                             // macro pass, which may switch the layer that

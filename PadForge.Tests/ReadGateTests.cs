@@ -92,6 +92,9 @@ namespace PadForge.Tests
                 _read();
             }
 
+            /// <summary>Step 2 alone, with no input moved.</summary>
+            public void ReadOnly() => _read();
+
             public void Dispose()
             {
                 SettingsManager.UserDevices = _devices;
@@ -338,6 +341,38 @@ namespace PadForge.Tests
                 Assert.Equal(SnapshotDifference.None, DeviceSnapshotCompare.Compare(online[i].Old, resumed[i].Old));
             }
             Assert.Null(resumed[0].Old);
+        }
+
+        /// <summary>A device a configuration change names after Step 2 read
+        /// the devices reaches Step 3 on that pass, as it did when every
+        /// device was read: its first press, on the pass it arrives.</summary>
+        [Fact]
+        public void ADeviceNamedAfterTheReads_ReachesTheMappingOnThatPass()
+        {
+            Gamepad Run(bool reported)
+            {
+                using var rig = new Rig(reported, A, B);
+                var map = (Action)Delegate.CreateDelegate(typeof(Action), rig.Im,
+                    typeof(InputManager).GetMethod("UpdateOutputStates", BindingFlags.NonPublic | BindingFlags.Instance));
+                for (int pass = 0; pass < 3; pass++) rig.Pass(pass);
+                rig.Pads[A].Pad.UpdateButton(0, true);
+                rig.ReadOnly();
+                // The slot names A only now, between the reads and the rows.
+                var us = new UserSetting { InstanceGuid = A, MapTo = 0 };
+                us.SetPadSetting(new PadSetting());
+                SettingsManager.UserSettings.Items.Add(us);
+                rig.Set(0).Rows.Add(new MappingRow
+                {
+                    Target = "ButtonA", LayerMask = "Base",
+                    Sources = { new MappingSource { Descriptor = "Button 0", DeviceGuid = A.ToString() } },
+                });
+                map();
+                return us.OutputState;
+            }
+            var before = Run(reported: false);
+            var now = Run(reported: true);
+            Assert.True((before.Buttons & Gamepad.A) != 0);
+            Assert.Equal(before, now);
         }
 
         [Theory]

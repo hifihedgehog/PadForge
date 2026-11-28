@@ -250,6 +250,7 @@ namespace PadForge.Common.Input
             }
 
             FillGateKey(_gateKeyNext, devices);
+            KeepLate();
             if (!_gateKeyNext.SameAs(_gateKey))
             {
                 (_gateKey, _gateKeyNext) = (_gateKeyNext, _gateKey);
@@ -318,6 +319,131 @@ namespace PadForge.Common.Input
                 default:
                     return false;
             }
+        }
+
+        // ── A change seen after Step 2 ──
+
+        // What the late check compares, taken when Step 2 took its key, and
+        // the check's own reading. The two pairs swap, so a pass allocates
+        // nothing.
+        private List<object> _lateRefs = new(64), _lateRefsNow = new(64);
+        private List<int> _lateNumbers = new(64), _lateNumbersNow = new(64);
+        // Whether the reading taken with the key was whole.
+        private bool _lateTaken;
+
+        /// <summary>Takes what the late check compares: every slot's mapping
+        /// set, every macro and every setting with its slot and pad setting.
+        /// Read without the settings lock: a list changed under it reads as a
+        /// change.</summary>
+        private bool FillLate(List<object> refs, List<int> numbers)
+        {
+            refs.Clear();
+            numbers.Clear();
+            try
+            {
+                var sets = SettingsManager.SlotMappingSets;
+                refs.Add(sets);
+                if (sets != null) foreach (var set in sets) refs.Add(set);
+                var macros = MacroSnapshots;
+                for (int slot = 0; slot < macros.Length; slot++)
+                {
+                    var items = macros[slot];
+                    numbers.Add(items?.Length ?? -1);
+                    if (items != null) foreach (var item in items) refs.Add(item);
+                }
+                var settings = SettingsManager.UserSettings?.Items;
+                if (settings != null)
+                {
+                    int count = settings.Count;
+                    numbers.Add(count);
+                    for (int i = 0; i < count; i++)
+                    {
+                        var us = settings[i];
+                        refs.Add(us);
+                        refs.Add(us?.GetPadSetting());
+                        numbers.Add(us?.MapTo ?? int.MinValue);
+                    }
+                }
+                numbers.Add(Volatile.Read(ref _readGateStamp));
+                return true;
+            }
+            catch (Exception ex) when (ex is ArgumentOutOfRangeException or InvalidOperationException or IndexOutOfRangeException)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>The late check's base, taken when the key is taken. A
+        /// reading cut short by a list changed under it makes every later
+        /// check of the pass read the paused devices.</summary>
+        private void KeepLate()
+        {
+            _lateTaken = FillLate(_lateRefsNow, _lateNumbersNow);
+            (_lateRefs, _lateRefsNow) = (_lateRefsNow, _lateRefs);
+            (_lateNumbers, _lateNumbersNow) = (_lateNumbersNow, _lateNumbers);
+        }
+
+        /// <summary>Before each step that reads devices after Step 2 (the
+        /// engage states, Step 3, the macros): when the configuration moved
+        /// since Step 2 took its key, every paused device is read now, so a
+        /// device the change names reaches that step on this pass, as it did
+        /// when every device was read in Step 2. A device read here takes its
+        /// Step 2 work from the next pass, which is when the change reached
+        /// that work before too. One bool while nothing is paused.</summary>
+        private void CheckReadGateLate()
+        {
+            if (!_readGateOn) return;
+            bool same = _lateTaken && FillLate(_lateRefsNow, _lateNumbersNow)
+                && _lateRefsNow.Count == _lateRefs.Count && _lateNumbersNow.Count == _lateNumbers.Count;
+            if (same)
+            {
+                for (int i = 0; i < _lateRefs.Count && same; i++) same = ReferenceEquals(_lateRefs[i], _lateRefsNow[i]);
+                for (int i = 0; i < _lateNumbers.Count && same; i++) same = _lateNumbers[i] == _lateNumbersNow[i];
+            }
+            if (same) return;
+            var paused = _readsPaused;
+            ResumeAllReads();
+            // The next pass decides again from a fresh scan.
+            _gateKey.Clear();
+            foreach (var ud in paused)
+                if (ud.IsOnline) ReadLate(ud);
+        }
+
+        /// <summary>A paused device's read, on the pass a change named it: its
+        /// state as Step 2 publishes it (the kinds that pause take no
+        /// On-Screen Keyboard filter and no program hold: either reads every
+        /// device).</summary>
+        private void ReadLate(UserDevice ud)
+        {
+            CustomInputState state = null;
+            try
+            {
+                if (ud.IsTouchpad && ud.Device == null)
+                {
+                    if (_ptpReader == null || !_ptpReader.IsAvailable) return;
+                    state = ud.PtpStatePool.Next();
+                    if (ud.InstanceGuid == PtpMergedGuid) _ptpReader.ReadInto(state);
+                    else
+                    {
+                        IntPtr handle = FindPtpHandle(ud.InstanceGuid);
+                        if (handle != IntPtr.Zero) _ptpReader.ReadInto(handle, state);
+                    }
+                }
+                else if (ud.Device != null)
+                {
+                    state = ud.Device.GetCurrentState(ud.ForceRawJoystickMode);
+                }
+            }
+            catch (Exception ex)
+            {
+                RaiseDeviceError($"Error reading state for device {ud.ResolvedName}", ex);
+                return;
+            }
+            if (state == null) return;
+            ud.OldInputState = ud.InputState;
+            ud.ReadInputState = state;
+            ud.InputState = state;
+            ud.InputStateSeq++;
         }
 
         // What the touchpad reader was last asked for. It starts listening.

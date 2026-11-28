@@ -185,6 +185,32 @@ namespace PadForge.Tests
         /// <summary>A gyro pad online with no reader of the low-pass in the
         /// configuration: the timer parks, a parked pass steps nothing, and
         /// the first step at the full rate seeds the pad from its sample.</summary>
+        /// <summary>A measurement for the polling rate's pick holds the
+        /// engine awake from the pass its start wakes, and lets it idle on
+        /// the pass its end wakes, with no tick in between: nothing is on a
+        /// slot, so the engine idles whenever no measurement runs.</summary>
+        [Fact]
+        public void A_pick_measurement_holds_the_engine_awake_and_lets_it_go_on_its_wakes() => RunSta(b =>
+        {
+            b.Engine.IsIdle = true;
+            var measure = b.Engine.MeasurePassMicroseconds();
+            b.Pump();
+            Assert.False(b.Engine.IsIdle);
+            for (int i = 0; i < InputManager.RatePickWarmupPasses + InputManager.RatePickPasses; i++)
+                b.Engine.RatePickPass(passGap: 1);
+            Assert.True(measure.IsCompleted);
+            b.Pump();
+            Assert.True(b.Engine.IsIdle);
+
+            // Given up, as a stop gives it up.
+            b.Engine.MeasurePassMicroseconds();
+            b.Pump();
+            Assert.False(b.Engine.IsIdle);
+            b.Engine.CancelRatePick();
+            b.Pump();
+            Assert.True(b.Engine.IsIdle);
+        });
+
         [Fact]
         public void A_gyro_pad_with_no_reader_parks_and_the_low_pass_seeds_again_after() => RunSta(b =>
         {

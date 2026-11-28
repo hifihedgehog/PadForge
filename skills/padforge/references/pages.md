@@ -515,7 +515,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Input Engine: card, free. `settings.card/InputGroup/Settings_InputEngine`
 - Auto-Start Engine on Launch (Input Engine): switch, free. `settings/InputGroup/Settings_AutoStart`
 - Continue Polling When Window Loses Focus (Input Engine): switch, free. `settings/InputGroup/Settings_BackgroundPolling`
-- Polling Rate (Unless a Profile Overrides It) (Input Engine): number, free. `settings/InputGroup/Settings_PollingRate`
+- Polling Rate (Unless a Profile Overrides It) (Input Engine): choice, free. `settings/InputGroup/Settings_PollingRate`
 - Inactivity Timeout (Input Engine): number, free. `settings/InputGroup/Settings_HmInactivityTimeout`
 - Assignment Prompts: card, free. `settings.card/InputGroup/Settings_AssignOffer`
 - Offer New Devices to the Open Virtual Controller (Assignment Prompts): switch, free. `settings/InputGroup/Settings_AssignOfferNew`

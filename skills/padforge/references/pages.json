@@ -5351,7 +5351,7 @@
     "place": "",
     "card": "Input Engine",
     "words": "Polling Rate (Unless a Profile Overrides It)",
-    "kind": "number",
+    "kind": "choice",
     "reach": "free",
     "why": null,
     "under_more": false

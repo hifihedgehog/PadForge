@@ -94,7 +94,8 @@
                           TextSearch.TextPath="Name" SelectionChanged="PollingRateBox_SelectionChanged"
                           AutomationProperties.Name="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
                 <StackPanel x:Name="PollingCustomPanel" Orientation="Horizontal" Margin="10,0,0,0" Visibility="Collapsed">
-                    <ui:NumberBox x:Name="PollingCustomBox" Minimum="60" Maximum="10000" MinWidth="86" Value="1000"
+                    <ui:NumberBox x:Name="PollingCustomBox" Minimum="60" Maximum="10000" MinWidth="86"
+                                  Value="{Binding CustomPollingHz, RelativeSource={RelativeSource AncestorType=views:ProfileDialog}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                   AutomationProperties.Name="{Binding Settings_PollingRateCustomBox, Source={x:Static strings:Strings.Instance}}"/>
                     <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding Common_Hz, Source={x:Static strings:Strings.Instance}}"/>
                     <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}">

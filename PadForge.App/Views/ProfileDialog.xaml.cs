@@ -41,10 +41,22 @@ namespace PadForge.Views
                 // NumberBox reads it on focus loss or Enter), so the text
                 // counts while it is a rate the loop runs at.
                 int? typed = PadForge.Converters.PollingRateMsConverter.TypedRate(PollingCustomBox.Text);
-                double held = PollingCustomBox.Value ?? InputManager.DefaultPollingRateHz;
+                double held = CustomPollingHz ?? InputManager.DefaultPollingRateHz;
                 int hz = typed ?? (double.IsFinite(held) ? (int)System.Math.Round(held) : InputManager.DefaultPollingRateHz);
                 return PollingRates.Resolve(hz, hz);
             }
+        }
+
+        public static readonly DependencyProperty CustomPollingHzProperty = DependencyProperty.Register(
+            nameof(CustomPollingHz), typeof(double?), typeof(ProfileDialog),
+            new PropertyMetadata((double?)InputManager.DefaultPollingRateHz));
+
+        /// <summary>The custom box's rate, which the box saves at each change
+        /// it takes: 1000 Hz until the user or a stored profile sets one.</summary>
+        public double? CustomPollingHz
+        {
+            get => (double?)GetValue(CustomPollingHzProperty);
+            set => SetValue(CustomPollingHzProperty, value);
         }
 
         /// <summary>The box's entries: "use the global rate", every level
@@ -165,7 +177,7 @@ namespace PadForge.Views
             foreach (var choice in _pollingChoices)
                 if (hz > 0 && (PollingRateLevels.IsLevel(hz) ? !choice.IsCustom && choice.Hz == hz : choice.IsCustom))
                     shown = choice;
-            if (shown.IsCustom) PollingCustomBox.Value = hz;
+            if (shown.IsCustom) CustomPollingHz = hz;
             PollingRateBox.SelectedItem = shown;
             Title = Strings.Instance.ProfileDialog_Edit;
             Subtitle = Strings.Instance.ProfileDialog_EditDescription;

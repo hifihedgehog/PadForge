@@ -90,7 +90,8 @@ namespace PadForge.Tests
             Assert.DoesNotContain("int rateHz = PollingRateHz;", loop);
             Assert.Matches(@"_pollLoad\.EndPass\(\);\s+RatePickPass\(passGap\);", loop);
             string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
-            Assert.Contains("_inputManager.IsIdle = !s_benchStayAwake && !_inputManager.RatePickHolds && ", service);
+            Assert.Contains("bool idle = !s_benchStayAwake && !_inputManager.RatePickHolds && ", service);
+            Assert.Contains("if (_inputManager.IsIdle != idle) _inputManager.IsIdle = idle;", service);
             Assert.Matches(@"UpdateIdleState\(\);\s+(//[^\n]*\s+)+StartRatePick\(\);", service);
             Assert.Matches(@"nameof\(SettingsViewModel\.PollingRatePicking\)\)\s+\{\s+RunRatePick\(\);", service);
         }

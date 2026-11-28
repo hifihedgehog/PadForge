@@ -41,6 +41,11 @@ namespace PadForge.Common.Input
         /// rate and idling return the pass after it ends.</summary>
         internal bool RatePickHolds => _ratePick != null;
 
+        // Each start and end of a measurement asks the UI for a pass
+        // (UiWake), whose UpdateIdleState holds the engine awake or lets it
+        // idle at once: with the window hidden the UI timer ticks once a
+        // second.
+
         /// <summary>Times <see cref="RatePickPasses"/> of the loop's own
         /// passes at <see cref="RatePickHz"/> and answers what one costs the
         /// poll thread in microseconds, its sleep and wake included: the
@@ -53,12 +58,18 @@ namespace PadForge.Common.Input
         {
             var run = new RatePickRun();
             var running = Interlocked.CompareExchange(ref _ratePick, run, null);
+            PadForge.Services.UiWake.Request();
             return (running ?? run).Done.Task;
         }
 
         /// <summary>Gives a running measurement up: it answers 0, and the
         /// loop's own rate and idling return at its next pass.</summary>
-        internal void CancelRatePick() => Interlocked.Exchange(ref _ratePick, null)?.Done.TrySetResult(0);
+        internal void CancelRatePick()
+        {
+            if (Interlocked.Exchange(ref _ratePick, null) is not { } run) return;
+            PadForge.Services.UiWake.Request();
+            run.Done.TrySetResult(0);
+        }
 
         /// <summary>The loop's rate for the next pass: the held rate while a
         /// measurement runs, the set one otherwise.</summary>
@@ -83,7 +94,10 @@ namespace PadForge.Common.Input
             QueryThreadCycleTime(GetCurrentThread(), out ulong cycles);
             double us = PassMicroseconds(cycles - run.StartCycles, PollLoad.CyclesPerSecond, run.Counted);
             if (Interlocked.CompareExchange(ref _ratePick, null, run) == run)
+            {
+                PadForge.Services.UiWake.Request();
                 run.Done.TrySetResult(us);
+            }
         }
 
         /// <summary>What one pass cost in microseconds: the cycles over the

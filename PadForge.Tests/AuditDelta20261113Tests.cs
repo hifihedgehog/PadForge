@@ -702,7 +702,7 @@ namespace PadForge.Tests
             // can fall outside the list, and a rate no level holds shows as
             // Custom Rate with the rate in its box.
             Assert.Contains("if (PollingRateBox.SelectedItem is not PollingRateChoice choice || choice.IsGlobal || choice.IsSeparator)", profile);
-            Assert.Contains("if (shown.IsCustom) PollingCustomBox.Value = hz;", profile);
+            Assert.Contains("if (shown.IsCustom) CustomPollingHz = hz;", profile);
             Assert.DoesNotContain("PollingRateBox.SelectedIndex = idx", profile);
 
             string home = Text("PadForge.App", "Views", "HomePage.xaml.cs");

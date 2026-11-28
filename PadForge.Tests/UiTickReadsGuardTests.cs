@@ -66,6 +66,14 @@ namespace PadForge.Tests
             ["engine.OnScreenKeyboardView"] = (Wake, new[] { "InputManager.OnScreenKeyboard.cs|_oskPublishedMs = now;" }),
             ["engine.GetEngagedLayerMask"] = (Wake, new[] { "InputManager.Step3.MappingSetEval.cs|rt.Version++;" }),
             ["SettingsManager.UserDevices"] = (Wake, new[] { "UserDevice.OnlineChanged" }),
+            // A measurement for the polling rate's pick starts on the window
+            // thread and ends on the poll thread or at a stop.
+            ["engine.RatePickHolds"] = (Wake, new[]
+            {
+                "InputManager.RatePick.cs|Interlocked.CompareExchange(ref _ratePick, run, null);",
+                "InputManager.RatePick.cs|Interlocked.CompareExchange(ref _ratePick, null, run) == run)",
+                "InputManager.RatePick.cs|Interlocked.Exchange(ref _ratePick, null)",
+            }),
             ["engine.DevicesEnumeratedSince"] = (Live, new[] { "!_deviceNotesQuiet" }),
 
             ["engine.TakeOnScreenKeyboardMove"] = (Live, new[] { "_oskOwnerSlot >= 0" }),

@@ -194,7 +194,9 @@ namespace PadForge.ViewModels
                 }
                 case nameof(PollingRateHz):
                 {
-                    PollingRateHz = PadForge.Common.Input.InputManager.DefaultPollingRateHz;
+                    // The level picked for this PC, or the default where no
+                    // pick was made.
+                    PollingRateHz = PollingRatePick?.Hz ?? PadForge.Common.Input.InputManager.DefaultPollingRateHz;
                     break;
                 }
                 case nameof(HmInactivityDestroyTimeoutSeconds):

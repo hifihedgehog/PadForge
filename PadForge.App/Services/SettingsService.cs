@@ -217,6 +217,8 @@ namespace PadForge.Services
                 // No settings file. The profiles start with the Default entry.
                 LoadProfiles(null, null);
                 _mainVm.Settings.LegacyDriverCleanupOffered = true;
+                // It holds no rate, so the engine picks one for this PC.
+                _mainVm.Settings.PollingRatePickOwed = true;
             }
         }
 
@@ -484,8 +486,10 @@ namespace PadForge.Services
                     LoadAppSettings(data.AppSettings);
                 else
                 {
-                    // A file without AppSettings has no saved slot topology.
+                    // A file without AppSettings has no saved slot topology,
+                    // and no saved rate, so the engine picks one.
                     AutoCreateSlotsFromExistingAssignments();
+                    _mainVm.Settings.PollingRatePickOwed = true;
                     SlotAppearancePersistence.Apply(_mainVm.Pads,
                         SlotAppearancePersistence.ResolveApp(new AppSettingsData(), _mainVm.Pads));
                 }
@@ -2499,6 +2503,12 @@ namespace PadForge.Services
             vm.PollingRateHz = appSettings.PollingRateHz > 0
                 ? appSettings.PollingRateHz
                 : PadForge.Common.Input.InputManager.DefaultPollingRateHz;
+            // The pick beside it, and a file with no saved rate owes one:
+            // the engine measures this PC at its next start.
+            vm.PollingRatePick = PollingRateLevels.ReadPick(appSettings.PollingRatePickHz,
+                appSettings.PollingRatePickPassMicroseconds, appSettings.PollingRatePickProcessors,
+                appSettings.PollingRatePickDate, appSettings.PollingRatePickAtFirstLaunch);
+            vm.PollingRatePickOwed = appSettings.PollingRateHz <= 0;
             vm.HmInactivityDestroyTimeoutSeconds = appSettings.HmInactivityDestroyTimeoutSeconds;
             // The theme files were read again above. The same pick puts no
             // look on through SetTheme, so it goes on here: a picked file
@@ -5310,7 +5320,14 @@ namespace PadForge.Services
                 ProblemRecordingSaveFolder = vm.ProblemRecordingSaveFolder,
                 StartAtLogin = vm.StartAtLogin,
                 EnablePollingOnFocusLoss = vm.EnablePollingOnFocusLoss,
-                PollingRateHz = vm.PollingRateHz,
+                // While a pick is owed the file keeps holding no rate, so a
+                // save before the measurement ends leaves it owed.
+                PollingRateHz = vm.PollingRatePickOwed ? 0 : vm.PollingRateHz,
+                PollingRatePickHz = vm.PollingRatePick?.Hz ?? 0,
+                PollingRatePickPassMicroseconds = vm.PollingRatePick?.PassMicroseconds ?? 0,
+                PollingRatePickProcessors = vm.PollingRatePick?.Processors ?? 0,
+                PollingRatePickDate = vm.PollingRatePick?.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+                PollingRatePickAtFirstLaunch = vm.PollingRatePick?.AtFirstLaunch ?? false,
                 HmInactivityDestroyTimeoutSeconds = vm.HmInactivityDestroyTimeoutSeconds,
                 ThemeIndex = vm.SelectedThemeIndex,
                 ThemeId = string.IsNullOrEmpty(vm.SelectedThemeId) ? null : vm.SelectedThemeId,
@@ -7739,6 +7756,35 @@ namespace PadForge.Services
         /// that holds none, which the load reads as the default.</summary>
         [XmlElement]
         public int PollingRateHz { get; set; }
+
+        /// <summary>The rate picked for this PC (PollingRateLevels.Pick),
+        /// 0 in a file that holds no pick. Written only with a pick, as are
+        /// the four fields after it.</summary>
+        [XmlElement]
+        public int PollingRatePickHz { get; set; }
+        public bool ShouldSerializePollingRatePickHz() => PollingRatePickHz > 0;
+
+        /// <summary>What one pass with its wake cost when the pick was
+        /// made, in microseconds.</summary>
+        [XmlElement]
+        public double PollingRatePickPassMicroseconds { get; set; }
+        public bool ShouldSerializePollingRatePickPassMicroseconds() => PollingRatePickHz > 0;
+
+        /// <summary>The PC's logical processors when the pick was made.</summary>
+        [XmlElement]
+        public int PollingRatePickProcessors { get; set; }
+        public bool ShouldSerializePollingRatePickProcessors() => PollingRatePickHz > 0;
+
+        /// <summary>The day the pick was made, as yyyy-MM-dd.</summary>
+        [XmlElement]
+        public string PollingRatePickDate { get; set; }
+        public bool ShouldSerializePollingRatePickDate() => PollingRatePickHz > 0;
+
+        /// <summary>Whether the first launch made the pick, where Pick
+        /// Again did not.</summary>
+        [XmlElement]
+        public bool PollingRatePickAtFirstLaunch { get; set; }
+        public bool ShouldSerializePollingRatePickAtFirstLaunch() => PollingRatePickHz > 0;
 
         /// <summary>The interval between two passes in milliseconds, 1 to
         /// 16, which a file saved before PadForge 6 holds in place of the

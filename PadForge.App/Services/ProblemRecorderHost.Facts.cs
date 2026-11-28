@@ -57,6 +57,12 @@ namespace PadForge.Services
             ["VoiceListeningMode"] = _ => VoiceMacroService.ListeningMode,
             ["HeadTrackingOpenXrRuntime"] = _ => HeadTrackingRuntime.OpenXrRuntimeManifest,
             ["WebCustomLayoutsJson"] = _ => LayoutsShape(WebLayoutsSeam?.Invoke() ?? WebCustomLayoutStore.Json),
+            // The polling rate's pick, as the settings file writes it.
+            ["PollingRatePickHz"] = m => m.Settings.PollingRatePick?.Hz ?? 0,
+            ["PollingRatePickPassMicroseconds"] = m => m.Settings.PollingRatePick?.PassMicroseconds ?? 0,
+            ["PollingRatePickProcessors"] = m => m.Settings.PollingRatePick?.Processors ?? 0,
+            ["PollingRatePickDate"] = m => m.Settings.PollingRatePick?.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            ["PollingRatePickAtFirstLaunch"] = m => m.Settings.PollingRatePick?.AtFirstLaunch ?? false,
         };
 
         /// <summary>Test seam: the web controller's layouts as their store

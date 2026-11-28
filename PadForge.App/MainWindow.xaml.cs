@@ -610,6 +610,7 @@ namespace PadForge
                      or nameof(SettingsViewModel.StartAtLogin)
                      or nameof(SettingsViewModel.EnablePollingOnFocusLoss)
                      or nameof(SettingsViewModel.PollingRateHz)
+                     or nameof(SettingsViewModel.PollingRatePick)
                      or nameof(SettingsViewModel.HmInactivityDestroyTimeoutSeconds)
                      or nameof(SettingsViewModel.EnableInputHiding)
                      or nameof(SettingsViewModel.HandheldButtonsEnabled)

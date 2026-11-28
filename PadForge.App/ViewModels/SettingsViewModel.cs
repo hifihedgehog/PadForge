@@ -1731,9 +1731,15 @@ namespace PadForge.ViewModels
         public int PollingRateHz
         {
             get => _pollingRateHz;
-            set => SetProperty(ref _pollingRateHz, Math.Clamp(value,
-                PadForge.Common.Input.InputManager.MinPollingRateHz,
-                PadForge.Common.Input.InputManager.MaxPollingRateHz));
+            set
+            {
+                // A rate set while a pick is owed is a rate chosen, so the
+                // first launch's pick no longer changes it.
+                if (SetProperty(ref _pollingRateHz, Math.Clamp(value,
+                    PadForge.Common.Input.InputManager.MinPollingRateHz,
+                    PadForge.Common.Input.InputManager.MaxPollingRateHz)))
+                    PollingRatePickOwed = false;
+            }
         }
 
         /// <summary>The wakes a second this PC's timer grid gives the engine

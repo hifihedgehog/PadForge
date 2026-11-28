@@ -91,6 +91,17 @@ namespace PadForge.Common.Input
             }
             return best;
         }
+
+        /// <summary>The pick a settings file holds, or null for a file with
+        /// none (one saved before picks, or a field out of its range): a
+        /// level's rate, a cost above 0, at least one processor and a day.</summary>
+        internal static PollingRatePick ReadPick(int hz, double passMicroseconds, int processors, string date, bool atFirstLaunch)
+        {
+            if (!IsLevel(hz) || !(passMicroseconds > 0) || double.IsInfinity(passMicroseconds) || processors <= 0
+                || !DateTime.TryParseExact(date, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime day))
+                return null;
+            return new PollingRatePick(hz, passMicroseconds, processors, day, atFirstLaunch);
+        }
     }
 
     /// <summary>A pick saved beside the rate: the rate picked, what one

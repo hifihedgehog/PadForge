@@ -80,6 +80,19 @@ namespace PadForge.Tests
 
         private static readonly PollingRatePick Example = new(500, 31.25, 4, new DateTime(2026, 11, 27), AtFirstLaunch: true);
 
+        /// <summary>The bench switch PADFORGE_SETTINGS_FILE runs a copy of
+        /// the settings file in place of the one beside the exe.</summary>
+        [Fact]
+        public void TheBenchSwitchNamesTheSettingsFile()
+        {
+            Assert.Equal("PADFORGE_SETTINGS_FILE", SettingsService.BenchSettingsFileVariable);
+            string copy = Path.Combine(Path.GetTempPath(), "PadForgeRatePick_Copy", "PadForge.xml");
+            Assert.Equal(copy, SettingsService.FindSettingsFile(copy));
+            string beside = SettingsService.FindSettingsFile(null);
+            Assert.Equal(AppDomain.CurrentDomain.BaseDirectory, Path.GetDirectoryName(beside) + Path.DirectorySeparatorChar);
+            Assert.Equal(beside, SettingsService.FindSettingsFile("  "));
+        }
+
         [Fact]
         public void AStartWithNoSettingsFile_OwesAPick()
         {

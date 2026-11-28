@@ -226,12 +226,27 @@ namespace PadForge.Services
         //  File discovery
         // ─────────────────────────────────────────────
 
+        /// <summary>Bench switch: launched with PADFORGE_SETTINGS_FILE set to
+        /// a path, PadForge reads and saves that settings file in place of
+        /// the one beside the exe, so a copy is run (a first launch's pick
+        /// on a copy with no saved rate, say) and PadForge.xml stays as it
+        /// was. The window's language at startup still comes from the file
+        /// beside the exe.</summary>
+        internal const string BenchSettingsFileVariable = "PADFORGE_SETTINGS_FILE";
+
         /// <summary>
         /// Finds the settings file. Checks for the primary file first,
         /// then fallback, then creates the primary file path for new installs.
         /// </summary>
         internal static string FindSettingsFile()
+            => FindSettingsFile(Environment.GetEnvironmentVariable(BenchSettingsFileVariable));
+
+        /// <summary>The settings file, or the bench switch's file when it
+        /// names one (<see cref="BenchSettingsFileVariable"/>).</summary>
+        internal static string FindSettingsFile(string bench)
         {
+            if (!string.IsNullOrWhiteSpace(bench))
+                return Path.GetFullPath(bench);
             string appDir = AppDomain.CurrentDomain.BaseDirectory;
 
             // Check primary file.

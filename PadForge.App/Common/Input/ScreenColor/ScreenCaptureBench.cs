@@ -23,7 +23,7 @@ namespace PadForge.Common.Input.ScreenColor
         private const long LineMs = PadForge.Engine.LoopWakes.LineMs;
 
         private static long s_copy, s_mips, s_staging, s_map, s_cells, s_acquire;
-        private static long s_frames, s_noChange, s_lost;
+        private static long s_frames, s_noChange, s_lost, s_pointerOnly;
         private static long s_lineAt;
         private static long s_cpuAt;
 
@@ -48,6 +48,10 @@ namespace PadForge.Common.Input.ScreenColor
         /// <summary>One wait in AcquireNextFrame, in Stopwatch ticks.</summary>
         internal static void Waited(long ticks) => s_acquire += ticks;
 
+        /// <summary>A frame that moved only the pointer, counted among the
+        /// reads with nothing new.</summary>
+        internal static void PointerOnly() => s_pointerOnly++;
+
         /// <summary>What one read came to.</summary>
         internal static void Counted(ScreenGrabResult result)
         {
@@ -71,13 +75,13 @@ namespace PadForge.Common.Input.ScreenColor
             long cpu = ThreadCpu100ns();
             double f = 1000.0 / Stopwatch.Frequency;
             PadForge.Engine.SdlDiagLog.WriteLine(
-                $"SCREENBENCH display='{display}' ms={now - s_lineAt} frames={s_frames} noChange={s_noChange} lost={s_lost}"
+                $"SCREENBENCH display='{display}' ms={now - s_lineAt} frames={s_frames} noChange={s_noChange} pointerOnly={s_pointerOnly} lost={s_lost}"
                 + $" acquireMs={s_acquire * f:F1} copyMs={s_copy * f:F2} mipsMs={s_mips * f:F2} stagingMs={s_staging * f:F2}"
                 + $" mapMs={s_map * f:F2} cellsMs={s_cells * f:F2} threadCpuMs={(cpu - s_cpuAt) / 10000.0:F1}");
             s_lineAt = now;
             s_cpuAt = cpu;
             s_copy = s_mips = s_staging = s_map = s_cells = s_acquire = 0;
-            s_frames = s_noChange = s_lost = 0;
+            s_frames = s_noChange = s_lost = s_pointerOnly = 0;
         }
 
         private static long ThreadCpu100ns()

@@ -515,7 +515,11 @@ namespace PadForge.Common.Input.ScreenColor
             {
                 // A frame with no present time only moved the pointer
                 // (ScreenCapture.NET, DX11ScreenCapture.CaptureScreen).
-                if (resource == 0 || *(long*)info == 0) return ScreenGrabResult.NoChange;
+                if (resource == 0 || *(long*)info == 0)
+                {
+                    if (ScreenCaptureBench.On) ScreenCaptureBench.PointerOnly();
+                    return ScreenGrabResult.NoChange;
+                }
                 if (Marshal.QueryInterface(resource, in ScreenDxgi.IID_ID3D11Texture2D, out nint texture) != 0)
                     return ScreenGrabResult.Lost;
                 try

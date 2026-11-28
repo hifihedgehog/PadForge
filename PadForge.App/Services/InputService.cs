@@ -17966,8 +17966,25 @@ namespace PadForge.Services
             // Real tick delta for the compass integrator (#271 item 5):
             // the UI tick is nominally 60 Hz but not guaranteed.
             long nowTickMs = Environment.TickCount64;
-            // A pass with no such device online steps nothing, and the timer
-            // may park then: the first step after one counts one tick.
+            // A parked timer has no reader of the low-pass to serve
+            // (UiDutyLive), so a parked pass steps nothing and the low-pass
+            // rests. The first step after a rest seeds each device from its
+            // first sample, as a device that connects is seeded, and counts
+            // one tick, as does the first step after a pass with no such
+            // device online.
+            bool rest = UiTimerParked;
+            if (!rest && _gravityRested)
+            {
+                _gravityRested = false;
+                lock (_gravityStateLock)
+                {
+                    _gravityState.Clear();
+                    _gravityStateAux.Clear();
+                    _shakeState.Clear();
+                    _shakeStateAux.Clear();
+                }
+                _lastGravityTickMs = nowTickMs - UiTimerIntervalMs;
+            }
             if (!_gravityDevicesOnline && _lastGravityTickMs != 0)
                 _lastGravityTickMs = nowTickMs - UiTimerIntervalMs;
             float dt = _lastGravityTickMs == 0
@@ -17989,6 +18006,7 @@ namespace PadForge.Services
                     if (st == null) continue;
                     stepped |= d.HasAccel || d.HasAccelAux
                         || (d.Device is PadForge.Engine.SdlDeviceWrapper mw && mw.HasSwitch2Magnetometer);
+                    if (rest) continue;
 
                     if (d.HasAccel && st.Accel != null && st.Accel.Length >= 3)
                     {
@@ -18032,7 +18050,11 @@ namespace PadForge.Services
                 }
             }
             }
-            finally { _gravityDevicesOnline = stepped; }
+            finally
+            {
+                _gravityDevicesOnline = stepped;
+                if (rest && stepped) _gravityRested = true;
+            }
         }
 
         /// <summary>One shake-state step (#364). The baseline g0 tracks the
@@ -18074,6 +18096,9 @@ namespace PadForge.Services
         /// an accelerometer, an auxiliary one, or a Switch 2 magnetometer.
         /// The UI timer keeps its rate while one is online (UiDutyLive).</summary>
         private bool _gravityDevicesOnline;
+
+        /// <summary>A parked pass skipped the low-pass for a device it steps.</summary>
+        private bool _gravityRested;
         private readonly Dictionary<Guid, (float integYaw, bool seeded)> _compassState = new();
 
         // Figure-8 magnetometer calibration capture (#271 item 5): the

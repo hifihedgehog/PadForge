@@ -91,7 +91,9 @@ namespace PadForge.Services
             _inUiPass = false;
             var timer = _uiTimer;
             if (timer == null) return;
-            bool park = ShouldPark(WindowCannotRender(), UiDutyLive());
+            // The duties are asked only while the window cannot render.
+            bool cannotRender = WindowCannotRender();
+            bool park = ShouldPark(cannotRender, cannotRender && UiDutyLive());
             if (!park)
             {
                 UnparkUiTimer();
@@ -145,11 +147,7 @@ namespace PadForge.Services
                 || (_keyboardScreens?.AnyShow ?? false)) return true;
             // Web Menus phones.
             if (_webServer != null) return true;
-            // Player and World Space gyro, shake, lean, tilt and the compass
-            // read the gravity low-pass, which steps once a tick with a fixed
-            // alpha, so its cutoff is the tick rate. It steps while a device
-            // with a sensor it reads is online, as it always has.
-            if (_gravityDevicesOnline || _magCalGuid != Guid.Empty) return true;
+            if (_magCalGuid != Guid.Empty) return true;
             // Device notes with a decision still counting.
             if (!_deviceNotesQuiet) return true;
             // A layer set to stay keeps its flyout up each tick.
@@ -166,6 +164,12 @@ namespace PadForge.Services
             // virtual controller waiting for its teardown, a Remote Link
             // server that may share devices.
             if (_mcuPadOnline || _idleTeardownPending || (_linkServer?.IsRunning ?? false)) return true;
+            // Player and World Space gyro, shake, lean, tilt and the compass
+            // read the gravity low-pass, which steps once a tick with a fixed
+            // alpha, so its cutoff is the tick rate. With a device it steps
+            // online and a reader in the configuration it keeps that rate.
+            // Last, since the configuration's scan is the dearest term.
+            if (_gravityDevicesOnline && GravityReadConfigured()) return true;
             return false;
         }
 

@@ -209,7 +209,6 @@ namespace PadForge.Tests
             Assert.False(service.UiDutyLive());
             foreach (var (field, on, off) in new (string, object, object)[]
             {
-                ("_gravityDevicesOnline", true, false),
                 ("_magCalGuid", Guid.NewGuid(), Guid.Empty),
                 ("_deviceNotesQuiet", false, true),
                 ("_magnifierHeld", true, false),
@@ -223,6 +222,18 @@ namespace PadForge.Tests
                 Set(service, field, off);
                 Assert.False(service.UiDutyLive(), field);
             }
+
+            // A gyro pad online keeps the full rate only with a reader of the
+            // low-pass in the configuration.
+            long wakes = (long)typeof(InputService).GetField("_uiWakes", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(service);
+            Set(service, "_gravityScanWakes", wakes);
+            Set(service, "_gravityDevicesOnline", true);
+            Set(service, "_gravityReadConfigured", false);
+            Assert.False(service.UiDutyLive());
+            Set(service, "_gravityReadConfigured", true);
+            Assert.True(service.UiDutyLive());
+            Set(service, "_gravityDevicesOnline", false);
+            Assert.False(service.UiDutyLive());
         }
 
         [Fact]

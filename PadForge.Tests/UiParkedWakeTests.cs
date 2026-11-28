@@ -182,6 +182,31 @@ namespace PadForge.Tests
             Assert.Equal(TimeSpan.FromMilliseconds(InputService.ParkedIntervalMs), b.Timer.Interval);
         });
 
+        /// <summary>A gyro pad online with no reader of the low-pass in the
+        /// configuration: the timer parks, a parked pass steps nothing, and
+        /// the first step at the full rate seeds the pad from its sample.</summary>
+        [Fact]
+        public void A_gyro_pad_with_no_reader_parks_and_the_low_pass_seeds_again_after() => RunSta(b =>
+        {
+            var state = new PadForge.Engine.CustomInputState();
+            state.Accel[0] = 1f; state.Accel[1] = 2f; state.Accel[2] = -9f;
+            var pad = new UserDevice { InstanceGuid = Guid.NewGuid(), ProductName = "Gyro", InstanceName = "Gyro", HasAccel = true, IsOnline = true, InputState = state };
+            lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(pad);
+            var gravity = Get<System.Collections.Generic.Dictionary<Guid, (float gx, float gy, float gz)>>(b.Service, "_gravityState");
+
+            // Parked: the pass steps nothing, sees the pad, and parks again.
+            b.Service.RequestUiPass();
+            b.Pump();
+            Assert.Empty(gravity);
+            Assert.True(Get<bool>(b.Service, "_gravityDevicesOnline"));
+            Assert.True(b.Service.UiTimerParked);
+
+            // At the full rate the low-pass steps, seeded from the sample.
+            Set(b.Service, "_uiTimerParked", false);
+            typeof(InputService).GetMethod("UpdateGravityEstimates", Private)!.Invoke(b.Service, null);
+            Assert.Equal((1f, 2f, -9f), gravity[pad.InstanceGuid]);
+        });
+
         [Fact]
         public void A_return_after_a_long_hide_with_an_unmapped_device_reads_it_and_takes_the_full_rate() => RunSta(b =>
         {

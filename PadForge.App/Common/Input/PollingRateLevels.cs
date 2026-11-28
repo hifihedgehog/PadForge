@@ -1,0 +1,100 @@
+using System;
+using System.Globalization;
+using PadForge.Resources.Strings;
+
+namespace PadForge.Common.Input
+{
+    /// <summary>The polling rate's levels: each a name for one rate, slowest
+    /// first, and the rule that picks one for a PC from what a pass costs
+    /// there. A level is only a rate. The setting stays the rate, and a rate
+    /// no level holds is a custom rate.</summary>
+    internal static class PollingRateLevels
+    {
+        /// <summary>The levels' rates, slowest first.</summary>
+        internal static readonly int[] Rates = { 125, 250, 500, 1000, 2000, 4000, 8000, 10000 };
+
+        /// <summary>The string keys of the levels' names, in the order of
+        /// <see cref="Rates"/>.</summary>
+        private static readonly string[] s_nameKeys =
+        {
+            nameof(Strings.Settings_PollingLevel_PowerSaver),
+            nameof(Strings.Settings_PollingLevel_Light),
+            nameof(Strings.Settings_PollingLevel_Balanced),
+            nameof(Strings.Settings_PollingLevel_Responsive),
+            nameof(Strings.Settings_PollingLevel_Fast),
+            nameof(Strings.Settings_PollingLevel_Faster),
+            nameof(Strings.Settings_PollingLevel_Fastest),
+            nameof(Strings.Settings_PollingLevel_Maximum),
+        };
+
+        /// <summary>The level of a rate, or -1 for a rate no level holds.</summary>
+        internal static int IndexOf(int hz) => Array.IndexOf(Rates, hz);
+
+        /// <summary>Whether a level holds the rate.</summary>
+        internal static bool IsLevel(int hz) => IndexOf(hz) >= 0;
+
+        /// <summary>A level's name in the interface language, or null for a
+        /// rate no level holds.</summary>
+        internal static string Name(int hz)
+        {
+            int at = IndexOf(hz);
+            return at < 0 ? null : Strings.Get(s_nameKeys[at]);
+        }
+
+        /// <summary>A rate as a person reads it, with the culture's group
+        /// separator: "10,000".</summary>
+        internal static string HzText(int hz, CultureInfo culture) => hz.ToString("N0", culture);
+
+        /// <summary>The time between two passes at a rate in milliseconds,
+        /// as a person reads it: two decimals at most from 1 ms up, three
+        /// significant digits below, and no trailing zero. 60 Hz is 16.67,
+        /// 1500 Hz is 0.667 and 125 Hz is 8.</summary>
+        internal static string MsText(int hz, CultureInfo culture)
+        {
+            double ms = 1000.0 / Math.Max(1, hz);
+            // Every rate is at least 60 and at most 10000, so below 1 ms the
+            // interval is at least 0.1, where three decimals are three
+            // significant digits.
+            return ms.ToString(ms >= 1 ? "0.##" : "0.###", culture);
+        }
+
+        /// <summary>The fastest level a pick may land on: Responsive.</summary>
+        internal const int PickCapHz = 1000;
+
+        /// <summary>The most of the whole processor a picked level may cost
+        /// PadForge's poll thread, in percent.</summary>
+        internal const double PickBudgetPercent = 0.5;
+
+        /// <summary>The share of the whole processor, in percent, that a
+        /// rate costs when one pass with its wake costs
+        /// <paramref name="passMicroseconds"/> on a PC of
+        /// <paramref name="processors"/> logical processors: the figure
+        /// Task Manager shows for the thread.</summary>
+        internal static double SharePercent(int hz, double passMicroseconds, int processors)
+            => hz * passMicroseconds / 1e6 / Math.Max(1, processors) * 100;
+
+        /// <summary>The level picked for a PC: the fastest at or under
+        /// <paramref name="capHz"/> whose share stays at or under
+        /// <paramref name="budgetPercent"/>, and the slowest level when none
+        /// does. The comparison is done on whole products, so a share that
+        /// lands on the budget exactly counts as within it.</summary>
+        internal static int Pick(double passMicroseconds, int processors,
+            double budgetPercent = PickBudgetPercent, int capHz = PickCapHz)
+        {
+            int cpus = Math.Max(1, processors);
+            int best = Rates[0];
+            foreach (int hz in Rates)
+            {
+                // hz * us / 1e6 / cpus * 100 <= budget, without the divisions.
+                if (hz <= capHz && hz * passMicroseconds * 100 <= budgetPercent * cpus * 1e6)
+                    best = hz;
+            }
+            return best;
+        }
+    }
+
+    /// <summary>A pick saved beside the rate: the rate picked, what one
+    /// pass with its wake cost, the PC's logical processors, the day, and
+    /// whether the first launch made it or Pick Again did.</summary>
+    internal sealed record PollingRatePick(int Hz, double PassMicroseconds, int Processors, DateTime Date, bool AtFirstLaunch);
+}

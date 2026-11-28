@@ -7074,4 +7074,12 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>The typed code is closed after five wrong tries. The QR code still works until {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>The code ran out. Pair a Device makes a new one.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge keeps {0} network key at most. Revoke it first.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Power saver</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Balanced</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Responsive</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Fast</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Faster</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Fastest</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximum</value></data>
 </root>

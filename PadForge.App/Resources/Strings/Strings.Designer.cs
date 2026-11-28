@@ -6828,4 +6828,12 @@ public class Strings : INotifyPropertyChanged
     public string Answer_Pair_CodeClosed_Format => Get("Answer_Pair_CodeClosed_Format");
     public string Answer_Pair_Ended_Expired => Get("Answer_Pair_Ended_Expired");
     public string Net_Add_Full_One_Format => Get("Net_Add_Full_One_Format");
+    public string Settings_PollingLevel_PowerSaver => Get("Settings_PollingLevel_PowerSaver");
+    public string Settings_PollingLevel_Light => Get("Settings_PollingLevel_Light");
+    public string Settings_PollingLevel_Balanced => Get("Settings_PollingLevel_Balanced");
+    public string Settings_PollingLevel_Responsive => Get("Settings_PollingLevel_Responsive");
+    public string Settings_PollingLevel_Fast => Get("Settings_PollingLevel_Fast");
+    public string Settings_PollingLevel_Faster => Get("Settings_PollingLevel_Faster");
+    public string Settings_PollingLevel_Fastest => Get("Settings_PollingLevel_Fastest");
+    public string Settings_PollingLevel_Maximum => Get("Settings_PollingLevel_Maximum");
 }

@@ -1,153 +1,155 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
+using System.Diagnostics;
 using PadForge.Common.Input;
+using PadForge.Services;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The headset sweep's repair walked every device node for a head-tracker
-    /// node that failed its start on every sweep, every 3 s while a known
-    /// tracker was away. It walks now when a device change is in sight, after
-    /// a walk that threw, and when the one matched node's retry is due. The
-    /// old and the new decision run side by side here over the same world:
-    /// failed nodes that appear up to 7 s after the device change Windows
-    /// announces for them (the gate's settle window holds three 3 s sweeps
-    /// for that late arrival) and leave with a change, a rebind that fixes
-    /// the node and one that does not, and two failed nodes at once.
+    /// The headset sweep's repair walked every device node of every class for
+    /// a head-tracker node that failed its start, on every sweep. Every sweep
+    /// still looks, but first asks whether any present Bluetooth node has a
+    /// child that failed its start, and walks only when one has or Windows
+    /// did not answer. A failed tracker node is such a child, so without one
+    /// the walk finds none and the count is 0, as the walk would set it.
     /// </summary>
     public class HeadsetRepairWalkTests
     {
+        private readonly ITestOutputHelper _output;
+
+        public HeadsetRepairWalkTests(ITestOutputHelper output) => _output = output;
+
         private const long Sweep = 3000;
 
-        private readonly record struct Failed(long At, long Until, string Instance);
+        /// <summary>A failed node under a Bluetooth parent: a head tracker,
+        /// or another device whose node failed its start.</summary>
+        private readonly record struct Failed(long At, long Until, string Instance, bool Tracker);
 
-        private sealed class World
+        private static (int Matches, string Instance, bool AnyChild) Look(List<Failed> nodes, long now)
         {
-            public readonly List<long> Changes = new();
-            public readonly List<Failed> Nodes = new();
-
-            public int ChangesBy(long now)
+            int matches = 0;
+            string instance = null;
+            bool any = false;
+            foreach (var f in nodes)
             {
-                int n = 0;
-                foreach (long c in Changes) if (c <= now) n++;
-                return n;
+                if (now < f.At || now >= f.Until) continue;
+                any = true;
+                if (!f.Tracker) continue;
+                matches++;
+                instance = f.Instance;
             }
-
-            public int Matches(long now, out string instance)
-            {
-                instance = null;
-                int n = 0;
-                foreach (var f in Nodes)
-                    if (f.At <= now && now < f.Until) { n++; instance = f.Instance; }
-                return n;
-            }
+            return (matches, instance, any);
         }
 
-        /// <summary>One run of sweeps every 3 s. Returns each rebind as its
-        /// time and node, and counts the walks.</summary>
-        private static List<(long, string)> Run(World world, long end, bool gated, out int walks)
+        /// <summary>Sweeps every 3 s. Each rebind with its time and node, the
+        /// count after each sweep, and the walks made.</summary>
+        private static (List<(long, string)> Rebinds, List<int> Counts, int Walks) Run(List<Failed> nodes, long end, bool checkFirst)
         {
-            var gate = new DeviceScanGate(EngineRepairGate().RescanMs);
             var rebinds = new List<(long, string)>();
-            int lastMatches = 0;
+            var counts = new List<int>();
             string lastInstance = null;
             long lastTicks = 0;
-            walks = 0;
+            int walks = 0;
             for (long now = 0; now <= end; now += Sweep)
             {
-                bool changed = gate.Due(now, world.ChangesBy(now));
-                if (gated && !InputManager.HeadsetRepairWalkDue(changed, false, lastMatches, now, lastTicks)) continue;
-                walks++;
-                int matches = world.Matches(now, out string instance);
-                lastMatches = matches;
-                if (InputManager.HeadsetRebindDue(matches, instance, lastInstance, now, lastTicks))
+                var world = Look(nodes, now);
+                int matches;
+                if (checkFirst && !InputManager.HeadsetRepairWalkDue(world.AnyChild ? 1 : 0)) matches = 0;
+                else
                 {
-                    lastInstance = instance;
-                    lastTicks = now;
-                    rebinds.Add((now, instance));
+                    walks++;
+                    matches = world.Matches;
+                    if (InputManager.HeadsetRebindDue(matches, world.Instance, lastInstance, now, lastTicks))
+                    {
+                        lastInstance = world.Instance;
+                        lastTicks = now;
+                        rebinds.Add((now, world.Instance));
+                    }
                 }
+                counts.Add(matches);
             }
-            return rebinds;
+            return (rebinds, counts, walks);
         }
 
-        private static DeviceScanGate EngineRepairGate()
-        {
-            using var im = new InputManager();
-            var field = typeof(InputManager).GetField("_headsetRepairScan", BindingFlags.NonPublic | BindingFlags.Instance);
-            Assert.NotNull(field);
-            return (DeviceScanGate)field.GetValue(im);
-        }
-
+        /// <summary>Failed nodes at random times with no device change at
+        /// all, trackers and other devices, single and two at once, rebinds
+        /// that fix the node and ones that leave it failed for minutes (60 s
+        /// retries). The old repair (a walk every sweep) and the new one run
+        /// side by side: every rebind lands on the same sweep for the same
+        /// node and the count is the same after every sweep.</summary>
         [Fact]
-        public void TheRepairGateWalksOnlyAfterADeviceChange()
-            => Assert.Equal(InputManager.OnlyOnDeviceChanges, EngineRepairGate().RescanMs);
-
-        [Fact]
-        public void WithNoFailedNodeAndNoChange_TheRepairWalksOnce()
-        {
-            var world = new World();
-            Run(world, 600_000, gated: false, out int oldWalks);
-            Run(world, 600_000, gated: true, out int walks);
-            Assert.Equal(201, oldWalks);
-            Assert.Equal(1, walks);
-        }
-
-        [Fact]
-        public void TheRebindsLandOnTheSameSweepsAsBefore()
+        public void TheRebindsAndCountsAreTheSameOnEverySweep()
         {
             for (int seed = 1; seed <= 30; seed++)
             {
                 var random = new Random(seed);
-                var world = new World();
-                long t = 5_000;
-                const long end = 1_800_000;
-                int node = 0;
-                while (t < end - 200_000)
+                var nodes = new List<Failed>();
+                for (int n = 0; n < 25; n++)
                 {
-                    t += 20_000 + random.Next(120_000);
-                    long change = t;
-                    world.Changes.Add(change);
-                    long at = change + random.Next(7_001);
-                    // A rebind that fixes the node leaves with a change soon
-                    // after, one that does not leaves it failed for minutes.
-                    long until = random.Next(2) == 0 ? at + 2_000 + random.Next(10_000) : at + 60_000 + random.Next(240_000);
-                    string instance = "BTHENUM\\TRACKER\\" + (node++);
-                    world.Nodes.Add(new Failed(at, until, instance));
-                    world.Changes.Add(until);
-                    // Now and then a second node fails beside it.
-                    if (random.Next(5) == 0)
-                    {
-                        long second = at + random.Next(3_000);
-                        world.Changes.Add(second - random.Next(2_000));
-                        world.Nodes.Add(new Failed(second, until, instance + "B"));
-                    }
-                    // Device changes that bring no failed node.
-                    if (random.Next(3) == 0) world.Changes.Add(t + random.Next(60_000));
-                    t = until;
+                    long at = random.Next(1_800_000);
+                    long until = at + 1_000 + (random.Next(2) == 0 ? random.Next(10_000) : random.Next(300_000));
+                    nodes.Add(new Failed(at, until, "BTHENUM\\NODE\\" + n, random.Next(3) != 0));
                 }
-
-                var old = Run(world, end, gated: false, out int oldWalks);
-                var now = Run(world, end, gated: true, out int walks);
-                Assert.Equal(old, now);
-                Assert.True(walks < oldWalks, $"seed {seed}: {walks} walks against {oldWalks}");
+                var old = Run(nodes, 1_800_000, checkFirst: false);
+                var now = Run(nodes, 1_800_000, checkFirst: true);
+                Assert.Equal(old.Rebinds, now.Rebinds);
+                Assert.Equal(old.Counts, now.Counts);
+                Assert.True(now.Walks < old.Walks, $"seed {seed}: {now.Walks} walks against {old.Walks}");
             }
         }
 
         [Fact]
-        public void AWalkThatThrewWalksAgainOnTheNextSweep()
+        public void WithNoFailedBluetoothChild_TheRepairWalksNever()
         {
-            Assert.True(InputManager.HeadsetRepairWalkDue(changed: false, again: true, lastMatches: 0, now: 10_000, lastRebindTicks: 0));
-            Assert.False(InputManager.HeadsetRepairWalkDue(changed: false, again: false, lastMatches: 0, now: 10_000, lastRebindTicks: 0));
+            var nodes = new List<Failed>();
+            Assert.Equal(201, Run(nodes, 600_000, checkFirst: false).Walks);
+            Assert.Equal(0, Run(nodes, 600_000, checkFirst: true).Walks);
         }
 
         [Fact]
-        public void AMatchedNodeWalksAgainAtItsRetryTime()
+        public void AFailedChild_OrNoAnswer_Walks()
         {
-            Assert.False(InputManager.HeadsetRepairWalkDue(false, false, 1, 60_000, 0));
-            Assert.True(InputManager.HeadsetRepairWalkDue(false, false, 1, 60_001, 0));
-            Assert.False(InputManager.HeadsetRepairWalkDue(false, false, 2, 600_000, 0));
+            Assert.True(InputManager.HeadsetRepairWalkDue(1));
+            Assert.True(InputManager.HeadsetRepairWalkDue(-1));
+            Assert.False(InputManager.HeadsetRepairWalkDue(0));
+        }
+
+        [Fact]
+        public void AMatchedNodeIsRebound_WhenNewOrPastItsRetry()
+        {
+            Assert.True(InputManager.HeadsetRebindDue(1, "A", null, 10_000, 0));
+            Assert.False(InputManager.HeadsetRebindDue(1, "A", "A", 60_000, 0));
+            Assert.True(InputManager.HeadsetRebindDue(1, "A", "A", 60_001, 0));
+            Assert.False(InputManager.HeadsetRebindDue(2, "A", null, 10_000, 0));
+            Assert.False(InputManager.HeadsetRebindDue(0, null, null, 10_000, 0));
+        }
+
+        /// <summary>The check on this PC, read only: Windows answers it,
+        /// and what it costs beside the walk it stands before. When the
+        /// check finds no failed Bluetooth child, the walk finds no failed
+        /// head tracker.</summary>
+        [Fact]
+        public void TheChecksAnswerOnThisPc_AndCostLessThanTheWalk()
+        {
+            int child = HeadsetTrackerRepair.FailedBluetoothChild();
+            Assert.NotEqual(-1, child);
+            int matches = HeadsetTrackerRepair.FindFailedStartNode(out _, out _);
+            if (child == 0) Assert.Equal(0, matches);
+
+            double Time(Action a, int runs)
+            {
+                a();
+                var sw = Stopwatch.StartNew();
+                for (int i = 0; i < runs; i++) a();
+                return sw.Elapsed.TotalMilliseconds * 1000 / runs;
+            }
+            double check = Time(() => HeadsetTrackerRepair.FailedBluetoothChild(), 20);
+            double walk = Time(() => HeadsetTrackerRepair.FindFailedStartNode(out _, out _), 20);
+            _output.WriteLine($"FailedBluetoothChild {check:F0} us, FindFailedStartNode {walk:F0} us");
+            Assert.True(check < walk, $"check {check:F0} us, walk {walk:F0} us");
         }
     }
 }

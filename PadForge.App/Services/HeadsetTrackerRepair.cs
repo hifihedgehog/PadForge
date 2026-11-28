@@ -332,6 +332,53 @@ namespace PadForge.Services
             }
         }
 
+        /// <summary>Whether a present Bluetooth-enumerated node has a child at
+        /// CM_PROB_FAILED_START: 1 yes, 0 no, -1 when Windows did not answer.
+        /// Every node <see cref="FindFailedStartNode"/> counts is such a child
+        /// (present, failed start, a BTHENUM parent), so 0 means that walk
+        /// would count none. Reads the BTHENUM device ids and the children of
+        /// the present ones, not every node of every class.</summary>
+        internal static int FailedBluetoothChild()
+        {
+            try
+            {
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    if (CM_Get_Device_ID_List_Size(out uint length, "BTHENUM", CM_GETIDLIST_FILTER_ENUMERATOR) != CR_SUCCESS)
+                        return -1;
+                    if (length <= 1) return 0;
+                    var buffer = new char[length];
+                    uint cr = CM_Get_Device_ID_List("BTHENUM", buffer, length, CM_GETIDLIST_FILTER_ENUMERATOR);
+                    if (cr == CR_BUFFER_SMALL) continue;
+                    if (cr != CR_SUCCESS) return -1;
+                    int start = 0;
+                    for (int i = 0; i < buffer.Length; i++)
+                    {
+                        if (buffer[i] != '\0') continue;
+                        if (i == start) break;
+                        string id = new string(buffer, start, i - start);
+                        start = i + 1;
+                        // A node that is not present is not found here.
+                        if (CM_Locate_DevNode(out uint parent, id, CM_LOCATE_DEVNODE_NORMAL) != CR_SUCCESS) continue;
+                        if (CM_Get_Child(out uint child, parent, 0) != CR_SUCCESS) continue;
+                        do
+                        {
+                            if (CM_Get_DevNode_Status(out _, out uint problem, child, 0) == CR_SUCCESS
+                                && problem == CM_PROB_FAILED_START)
+                                return 1;
+                        }
+                        while (CM_Get_Sibling(out child, child, 0) == CR_SUCCESS);
+                    }
+                    return 0;
+                }
+                return -1;
+            }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+            {
+                return -1;
+            }
+        }
+
         /// <summary>
         /// Detection half of the reference's useGenericHidDriver: scan for
         /// present nodes at CM_PROB_FAILED_START under a BTHENUM parent
@@ -609,6 +656,22 @@ namespace PadForge.Services
 
         [DllImport("cfgmgr32.dll")]
         private static extern uint CM_Get_DevNode_Status(out uint status, out uint problem, uint devInst, uint flags);
+
+        [DllImport("cfgmgr32.dll")]
+        private static extern uint CM_Get_Child(out uint child, uint devInst, uint flags);
+
+        [DllImport("cfgmgr32.dll")]
+        private static extern uint CM_Get_Sibling(out uint sibling, uint devInst, uint flags);
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, EntryPoint = "CM_Get_Device_ID_List_SizeW")]
+        private static extern uint CM_Get_Device_ID_List_Size(out uint length, string filter, uint flags);
+
+        [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode, EntryPoint = "CM_Get_Device_ID_ListW")]
+        private static extern uint CM_Get_Device_ID_List(string filter, [Out] char[] buffer, uint length, uint flags);
+
+        private const uint CM_GETIDLIST_FILTER_ENUMERATOR = 0x00000001;
+        private const uint CM_LOCATE_DEVNODE_NORMAL = 0x00000000;
+        private const uint CR_BUFFER_SMALL = 0x0000001A;
 
         [DllImport("newdev.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         private static extern bool UpdateDriverForPlugAndPlayDevices(

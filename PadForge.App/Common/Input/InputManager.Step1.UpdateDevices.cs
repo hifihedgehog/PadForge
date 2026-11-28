@@ -2223,27 +2223,29 @@ namespace PadForge.Common.Input
         }
         private const int _headsetOpenRetryMs = 60000;
         // Unattended rebind of a failed-start head-tracker node (worker
-        // thread). A node fails its start after a device change Windows
-        // announces, so detection walks the device nodes on every sweep of
-        // the repair gate's settle window after a change, on the first
-        // sweep, after a walk that threw, and when a matched node's retry
-        // is due: a node that fails right after a Bluetooth connect is
-        // fixed within one sweep interval. The backoff is per node instance,
+        // thread). Every sweep looks, so a node that fails right after a
+        // Bluetooth connect is fixed within one sweep interval. The look
+        // first asks whether any present Bluetooth node has a child that
+        // failed its start (HeadsetTrackerRepair.FailedBluetoothChild), and
+        // walks every node of every class only when one has or the answer
+        // did not come: a failed tracker node is such a child, so without
+        // one the walk would find none. The backoff is per node instance,
         // so only a node that refuses to start under the inbox driver is
         // left alone between retries. A blanket 30 s cooldown here was the
         // owner-reported 10-20 s connect-to-row latency.
         private string _headsetLastRebindInstance;
         private long _headsetLastRebindTicks;
         private const int _headsetRebindRetryMs = 60000;
-        private readonly DeviceScanGate _headsetRepairScan = new(OnlyOnDeviceChanges);
-        private volatile bool _headsetRepairWalkAgain;
 
-        /// <summary>Whether a sweep walks the device nodes for a head-tracker
-        /// node that failed its start: a device change in sight
-        /// (<paramref name="changed"/>, the repair gate's answer), a walk that
-        /// threw, or the one matched node's retry time.</summary>
-        internal static bool HeadsetRepairWalkDue(bool changed, bool again, int lastMatches, long now, long lastRebindTicks)
-            => changed || again || (lastMatches == 1 && now - lastRebindTicks > _headsetRebindRetryMs);
+        /// <summary>Test seam: the failed Bluetooth child check in place of
+        /// Windows.</summary>
+        internal static Func<int> HeadsetFailedChildSeam;
+
+        /// <summary>Whether a sweep walks every node for a head-tracker node
+        /// that failed its start: a present Bluetooth node has a failed child
+        /// (1), or Windows did not say (-1). With none (0) the walk would find
+        /// none, and the count is 0.</summary>
+        internal static bool HeadsetRepairWalkDue(int failedBluetoothChild) => failedBluetoothChild != 0;
 
         /// <summary>Whether a walk that found <paramref name="matches"/>
         /// failed nodes rebinds the one it found: a node other than the last
@@ -3220,19 +3222,18 @@ namespace PadForge.Common.Input
             // head-tracker child at CM_PROB_FAILED_START under its sensor
             // class driver (hardware-confirmed 2026-08-07 on a WH-1000XM5),
             // and a failed node never qualifies, so no row exists exactly
-            // when the repair is needed. Detection walks only when
-            // HeadsetRepairWalkDue says, and between walks the last count
-            // stands. The rebind acts only on exactly one matching node (the
+            // when the repair is needed. Detection runs every sweep, through
+            // the failed Bluetooth child check first (HeadsetRepairWalkDue).
+            // The rebind acts only on exactly one matching node (the
             // reference's own gate) with a per-node retry backoff.
             long repairTick = Environment.TickCount64;
-            bool repairChanged = _headsetRepairScan.Due(repairTick);
-            if (HeadsetRepairWalkDue(repairChanged, _headsetRepairWalkAgain, _headsetRepairMatches, repairTick, _headsetLastRebindTicks))
+            int failedChild = (HeadsetFailedChildSeam ?? PadForge.Services.HeadsetTrackerRepair.FailedBluetoothChild)();
+            if (!HeadsetRepairWalkDue(failedChild)) _headsetRepairMatches = 0;
+            else
             try
             {
-                _headsetRepairWalkAgain = true;
                 int matches = PadForge.Services.HeadsetTrackerRepair.FindFailedStartNode(
                     out string failedInstance, out string failedHardwareId);
-                _headsetRepairWalkAgain = false;
                 _headsetRepairMatches = matches;
                 if (HeadsetRebindDue(matches, failedInstance, _headsetLastRebindInstance, repairTick, _headsetLastRebindTicks))
                 {

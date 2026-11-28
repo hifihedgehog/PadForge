@@ -39,11 +39,13 @@ namespace PadForge.Tests
             string reader = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.Engine", "Common", "Tablets", "WindowsTabletReader.cs")).Replace("\r\n", "\n");
             Assert.Contains("internal const int FallbackWalkMs = 30000;", reader);
             Assert.Contains("timer = new Timer(_ => { LoopWakes.Mark(LoopWakes.Site.Tablet); ScheduleEnumeration(owe: false); }, null, Timeout.Infinite, Timeout.Infinite);\n            timer.Change(0, Timeout.Infinite);", reader);
-            Assert.Contains("Interlocked.Exchange(ref enumerating, 0);\n                ArmTimer(unreadable);", reader);
+            Assert.Contains("Interlocked.Exchange(ref enumerating, 0);\n                ArmTimer();", reader);
             Assert.Contains("try { timer?.Change(due, Timeout.Infinite); }", reader);
-            Assert.Contains("bool unreadable = skips.HasUnreadable || Volatile.Read(ref keepsGoneRows);", reader);
+            Assert.Contains("Volatile.Write(ref retriesOwed, skips.HasUnreadable || Volatile.Read(ref keepsGoneRows));", reader);
             Assert.Contains("Volatile.Write(ref keepsGoneRows, candidates.Length > absent.Length);", reader);
-            Assert.Contains("else if (Volatile.Read(ref owed) == 0 && Environment.TickCount64 - Volatile.Read(ref lastWalk) < FallbackWalkMs) return;", reader);
+            Assert.Contains("if (now - Volatile.Read(ref lastWalk) < FallbackWalkMs) return;", reader);
+            Assert.Contains("if (!FallbackWalkDue(Volatile.Read(ref retriesOwed), HidSignature(), walkedSignature))", reader);
+            Assert.Contains("walkedSignature = HidSignature();", reader);
             Assert.Contains("skips.BeginWalk(retry);", reader);
             Assert.Contains("if (skips.Skip(item.Path)) continue;", reader);
             Assert.Contains("if (notATablet) skips.NoteNotATablet(item.Path);\n                            else\n                            {\n                                skips.NoteUnreadable(item.Path);", reader);
@@ -84,20 +86,25 @@ namespace PadForge.Tests
             Assert.False(skips.Skip(keyboard));
         }
 
-        /// <summary>The timer's next tick after a walk. With nothing owed and
-        /// every collection read it never ticks, where it ticked every two
-        /// seconds.</summary>
+        /// <summary>The timer ticks at the thirty-second fallback whatever
+        /// is owed, and that tick walks only when the HID interfaces moved or
+        /// a retry is owed, so a tablet no message announced is found no
+        /// later than the old thirty-second walk found it.</summary>
         [Fact]
-        public void TheTimerTicksOnlyForAnOwedWalkOrAnUnreadableCollection()
+        public void TheTimerTicksAtTheFallbackAndWalksOnlyWhenSomethingMoved()
         {
-            const int never = System.Threading.Timeout.Infinite;
-            Assert.Equal(never, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, false, 0));
-            Assert.Equal(never, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, false, 120000));
-            Assert.Equal(PadForge.Engine.Tablets.WindowsTabletReader.OwedWalkMs, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(true, false, 0));
-            Assert.Equal(PadForge.Engine.Tablets.WindowsTabletReader.OwedWalkMs, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(true, true, 0));
-            Assert.Equal(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkMs, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, true, 0));
-            Assert.Equal(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkMs - 10000, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, true, 10000));
-            Assert.Equal(1, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, true, 45000));
+            const int fallback = PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkMs;
+            Assert.Equal(fallback, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, 0));
+            Assert.Equal(fallback - 10000, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, 10000));
+            Assert.Equal(1, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(false, 45000));
+            Assert.Equal(PadForge.Engine.Tablets.WindowsTabletReader.OwedWalkMs, PadForge.Engine.Tablets.WindowsTabletReader.NextTickMs(true, 0));
+            // The thirty-second tick walks as the old walk did when anything
+            // moved, and when it cannot tell.
+            Assert.False(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkDue(false, 7, 7));
+            Assert.True(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkDue(false, 8, 7));
+            Assert.True(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkDue(false, null, 7));
+            Assert.True(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkDue(false, 7, null));
+            Assert.True(PadForge.Engine.Tablets.WindowsTabletReader.FallbackWalkDue(true, 7, 7));
         }
 
         private static string RepoRoot()

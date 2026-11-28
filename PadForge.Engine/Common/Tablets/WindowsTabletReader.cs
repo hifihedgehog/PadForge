@@ -57,25 +57,44 @@ public sealed class WindowsTabletReader : IDisposable
     /// failed.</summary>
     internal const int OwedWalkMs = 2000;
 
-    /// <summary>When the timer ticks next, after a walk: <see cref="OwedWalkMs"/>
-    /// out while a walk is owed, at <see cref="FallbackWalkMs"/> from the
-    /// walk while a collection could not be read or a row whose interface
-    /// left is kept for its node, and never otherwise. Every
-    /// change that owes a walk comes to the window as a message, Raw Input's
-    /// for the digitizer and pen collections and the HID interface notice
-    /// for every collection, and walks at once. The timer ticked every two
-    /// seconds with nothing owed.</summary>
-    internal static int NextTickMs(bool owedWalk, bool unreadable, long sinceWalkMs)
-        => owedWalk ? OwedWalkMs
-            : unreadable ? (int)Math.Clamp(FallbackWalkMs - sinceWalkMs, 1, FallbackWalkMs)
-            : Timeout.Infinite;
+    /// <summary>When the timer ticks next, after a walk or a look:
+    /// <see cref="OwedWalkMs"/> out while a walk is owed, else at
+    /// <see cref="FallbackWalkMs"/> from the last walk or look. Every change
+    /// that owes a walk comes to the window as a message, Raw Input's for the
+    /// digitizer and pen collections and the HID interface notice for every
+    /// collection, and walks at once. The thirty-second tick is the backstop
+    /// for a change no message told: it walks while a collection could not be
+    /// read or a row is kept for a node whose interface left, and otherwise
+    /// only when the HID interfaces' fingerprint moved since the last walk
+    /// (<see cref="FallbackWalkDue"/>), so a tablet is found no later than
+    /// the thirty-second walk found it. The timer ticked every two seconds
+    /// with nothing owed.</summary>
+    internal static int NextTickMs(bool owedWalk, long sinceWalkMs)
+        => owedWalk ? OwedWalkMs : (int)Math.Clamp(FallbackWalkMs - sinceWalkMs, 1, FallbackWalkMs);
+
+    /// <summary>Whether the thirty-second tick walks: while a collection
+    /// could not be read or a gone interface's row is kept, when the HID
+    /// interfaces' fingerprint moved since the last walk, and when it cannot
+    /// be read.</summary>
+    internal static bool FallbackWalkDue(bool retriesOwed, long? signature, long? walkedSignature)
+        => retriesOwed || signature == null || signature != walkedSignature;
+
+    /// <summary>The HID interfaces' fingerprint, a seam for the tests.</summary>
+    internal Func<long?> HidSignature = () => DeviceSignature.InterfaceList(DeviceSignature.Hid);
+
+    /// <summary>The fingerprint read as the last walk began.</summary>
+    private long? walkedSignature;
+
+    /// <summary>Whether the last walk left a collection unread or kept a
+    /// gone interface's row, set as it ends.</summary>
+    private bool retriesOwed;
 
     /// <summary>1 while a walk is owed.</summary>
     private int owed = 1;
     private long lastWalk;
 
     /// <summary>Whether the last walk kept a row whose interface left while
-    /// its node stayed (<see cref="NextTickMs"/>).</summary>
+    /// its node stayed (<see cref="FallbackWalkDue"/>).</summary>
     private bool keepsGoneRows;
 
     /// <summary>1 after a device or raw input change, until a walk tries the
@@ -97,8 +116,21 @@ public sealed class WindowsTabletReader : IDisposable
             Volatile.Write(ref retryUnreadable, 1);
             Volatile.Write(ref owed, 1);
         }
-        else if (Volatile.Read(ref owed) == 0 && Environment.TickCount64 - Volatile.Read(ref lastWalk) < FallbackWalkMs) return;
+        else if (Volatile.Read(ref owed) == 0)
+        {
+            long now = Environment.TickCount64;
+            if (now - Volatile.Read(ref lastWalk) < FallbackWalkMs) return;
+            if (!FallbackWalkDue(Volatile.Read(ref retriesOwed), HidSignature(), walkedSignature))
+            {
+                // Nothing moved: the look counts as the walk for the next
+                // thirty seconds.
+                Volatile.Write(ref lastWalk, now);
+                ArmTimer();
+                return;
+            }
+        }
         if (Interlocked.CompareExchange(ref enumerating, 1, 0) != 0) return;
+        walkedSignature = HidSignature();
         // The thirty-second walk, which nothing owed, tries the unreadable
         // collections again too.
         bool retry = Interlocked.Exchange(ref retryUnreadable, 0) != 0 || (!owe && Volatile.Read(ref owed) == 0);
@@ -191,20 +223,20 @@ public sealed class WindowsTabletReader : IDisposable
             }
             finally
             {
-                bool unreadable = skips.HasUnreadable || Volatile.Read(ref keepsGoneRows);
+                Volatile.Write(ref retriesOwed, skips.HasUnreadable || Volatile.Read(ref keepsGoneRows));
                 // A full fence before owed is read: an ask that found this
                 // walk running wrote owed before its exchange failed, so the
                 // read below sees it.
                 Interlocked.Exchange(ref enumerating, 0);
-                ArmTimer(unreadable);
+                ArmTimer();
             }
         });
     }
 
-    private void ArmTimer(bool unreadable)
+    private void ArmTimer()
     {
         if (!running) return;
-        int due = NextTickMs(Volatile.Read(ref owed) != 0, unreadable, Environment.TickCount64 - Volatile.Read(ref lastWalk));
+        int due = NextTickMs(Volatile.Read(ref owed) != 0, Environment.TickCount64 - Volatile.Read(ref lastWalk));
         try { timer?.Change(due, Timeout.Infinite); }
         catch (ObjectDisposedException) { }
     }

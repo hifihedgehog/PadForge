@@ -293,29 +293,6 @@ namespace PadForge.Tests
                 Assert.InRange(PollingRates.FromIntervalMs(ms), InputManager.MinPollingRateHz, InputManager.MaxPollingRateHz);
         }
 
-        [Fact]
-        public void TheChoicesRunFastestFirstInsideTheRange()
-        {
-            Assert.Equal(PollingRates.Choices.OrderByDescending(hz => hz), PollingRates.Choices);
-            Assert.Equal(InputManager.MaxPollingRateHz, PollingRates.Choices[0]);
-            Assert.Equal(InputManager.MinPollingRateHz, PollingRates.Choices[^1]);
-            Assert.Contains(InputManager.DefaultPollingRateHz, PollingRates.Choices);
-        }
-
-        [Theory]
-        [InlineData(1000, "en-US", "1000 Hz (1 ms)")]
-        [InlineData(4000, "en-US", "4000 Hz (0.25 ms)")]
-        [InlineData(10000, "en-US", "10000 Hz (0.1 ms)")]
-        [InlineData(60, "en-US", "60 Hz (16.667 ms)")]
-        [InlineData(4000, "de-DE", "4000 Hz (0,25 ms)")]
-        public void ARateIsLabeledWithItsInterval(int hz, string culture, string expected)
-            => Assert.Equal(expected, PollingRates.Label(hz, System.Globalization.CultureInfo.GetCultureInfo(culture), "Hz", "ms"));
-
-        [Fact]
-        public void ARatesLabelTakesItsUnitsFromTheInterfaceLanguage()
-            => Assert.Equal("4000 Гц (0,25 мс)",
-                PollingRates.Label(4000, System.Globalization.CultureInfo.GetCultureInfo("ru-RU"), "Гц", "мс"));
-
         /// <summary>The rate Home and the heartbeat show, in whole hertz
         /// (PollRateMeter), driven by the loop's own schedule on a test
         /// clock: every second reads the rate though each wake comes up to

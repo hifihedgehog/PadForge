@@ -79,15 +79,33 @@
 
         <!-- Polling rate override (#365, discussion #362): the loop stays
              global, and this profile retunes it while it is loaded. The
-             first choice follows the Settings page's rate. -->
+             first choice follows the Settings page's rate, then come the
+             levels (PollingRateLevels) and Custom Rate, which opens a box
+             for any rate the loop runs at. -->
         <controls:MoreRow x:Name="ProfileMore" Style="{StaticResource DialogMoreRow}"
                           Header="{Binding Common_More, Source={x:Static strings:Strings.Instance}}"
                           Hint="{Binding ProfileDialog_MoreHint, Source={x:Static strings:Strings.Instance}}">
             <controls:SettingRow MinHeight="44">
                 <TextBlock Style="{StaticResource DialogLabel}"
                            Text="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
-                <ComboBox x:Name="PollingRateBox" Style="{StaticResource DialogSelect}" MinWidth="200" SelectedIndex="0"
+                <ComboBox x:Name="PollingRateBox" Style="{StaticResource DialogSelect}" MinWidth="262" SelectedIndex="0"
+                          ItemTemplate="{StaticResource PollingRateChoiceTemplate}"
+                          ItemContainerStyle="{StaticResource PollingRateChoiceItem}"
+                          TextSearch.TextPath="Name" SelectionChanged="PollingRateBox_SelectionChanged"
                           AutomationProperties.Name="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
+                <StackPanel x:Name="PollingCustomPanel" Orientation="Horizontal" Margin="10,0,0,0" Visibility="Collapsed">
+                    <ui:NumberBox x:Name="PollingCustomBox" Minimum="60" Maximum="10000" MinWidth="86" Value="1000"
+                                  AutomationProperties.Name="{Binding Settings_PollingRateCustomBox, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding Common_Hz, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{StaticResource PollingRateMsConverter}">
+                                <Binding Path="Text" ElementName="PollingCustomBox"/>
+                                <Binding Path="Value" ElementName="PollingCustomBox"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </StackPanel>
                 <reset:SettingResetButton Click="ResetPollingRate_Click" Tag="" Visibility="{Binding Visibility, ElementName=PollingRateBox}" IsEnabled="{Binding IsEnabled, ElementName=PollingRateBox}" SettingLabel="{Binding ProfileDialog_PollingRate, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_?dialog_PollingRateBox_109"/>
             </controls:SettingRow>
         </controls:MoreRow>

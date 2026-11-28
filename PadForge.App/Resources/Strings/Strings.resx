@@ -3504,7 +3504,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>New Profile</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Games That Load It</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Polling Rate</value></data>
-  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Default (Global Setting)</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Use the global rate</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Overridden while profile “{0}” is active: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Saves every controller’s mappings and settings under one name. It loads by itself when one of its games is in front.</value></data>
   <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>A profile loads by itself when one of its games is in front.</value></data>

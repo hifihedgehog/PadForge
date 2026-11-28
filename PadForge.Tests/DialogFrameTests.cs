@@ -469,7 +469,11 @@ namespace PadForge.Tests
             string root = RepoRoot();
             static HashSet<string> Keys(string text)
                 => Regex.Matches(text, "x:Key=\"([A-Za-z0-9_]+)\"").Select(m => m.Groups[1].Value).ToHashSet();
-            var looks = Keys(File.ReadAllText(Path.Combine(root, "PadForge.App", "Resources", "Dialogs.xaml")));
+            string dialogLooks = File.ReadAllText(Path.Combine(root, "PadForge.App", "Resources", "Dialogs.xaml"));
+            var looks = Keys(dialogLooks);
+            // The Polling Rate list's look, which Dialogs.xaml merges.
+            Assert.Contains("<ResourceDictionary Source=\"/PadForge;component/Resources/PollingRateList.xaml\"/>", dialogLooks);
+            looks.UnionWith(Keys(File.ReadAllText(Path.Combine(root, "PadForge.App", "Resources", "PollingRateList.xaml"))));
             var app = new HashSet<string>();
             foreach (string file in new[] { "App.xaml", Path.Combine("Resources", "ControllerIcons.xaml"), Path.Combine("Resources", "Shell.xaml") })
                 app.UnionWith(Keys(File.ReadAllText(Path.Combine(root, "PadForge.App", file))));

@@ -37,6 +37,9 @@
 
                 <ResourceDictionary Source="/Resources/ControllerIcons.xaml"/>
                 <ResourceDictionary Source="/Resources/Shell.xaml"/>
+                <!-- The Polling Rate list's look, which a profile's dialog shares
+                     through Dialogs.xaml. -->
+                <ResourceDictionary Source="/Resources/PollingRateList.xaml"/>
 
                 <!-- Custom theme overrides -->
                 <ResourceDictionary>
@@ -1691,57 +1694,6 @@
             <conv:LogScaleConverter x:Key="LogScaleConverter" />
             <conv:CultureLanguageConverter x:Key="CultureLanguageConverter" />
             <conv:LanguageFaceConverter x:Key="LanguageFaceConverter" />
-            <conv:PollingRateMsConverter x:Key="PollingRateMsConverter" />
-
-            <!-- A Polling Rate entry, on the Settings page and in a profile's
-                 dialog (PollingRateChoice): a level's name with its tag, its
-                 rate and the time between two of its passes in two columns
-                 that end at the right, a line between groups, and Custom
-                 Rate. A line is no entry: it takes no focus and no click. -->
-            <Style x:Key="PollingRateChoiceItem" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}">
-                <Setter Property="AutomationProperties.Name" Value="{Binding Name, TargetNullValue=''}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsSeparator}" Value="True">
-                        <Setter Property="IsEnabled" Value="False"/>
-                        <Setter Property="Focusable" Value="False"/>
-                        <Setter Property="IsTabStop" Value="False"/>
-                        <Setter Property="MinHeight" Value="0"/>
-                        <Setter Property="Padding" Value="4,2"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-            <DataTemplate x:Key="PollingRateChoiceTemplate">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Border x:Name="Line" Grid.ColumnSpan="3" Height="1" Background="{DynamicResource SteelLineSoftBrush}" Visibility="Collapsed"/>
-                    <StackPanel x:Name="Words" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Name}"/>
-                        <Border x:Name="TagBox" Margin="8,0,0,0" Padding="6,0" CornerRadius="4" VerticalAlignment="Center"
-                                Background="{DynamicResource EmberTintBrush}">
-                            <TextBlock Text="{Binding Tag}" FontSize="12" Foreground="{DynamicResource EmberHotBrush}"/>
-                        </Border>
-                    </StackPanel>
-                    <TextBlock x:Name="Rate" Grid.Column="1" Text="{Binding HzText}" MinWidth="72" Margin="16,0,0,0" TextAlignment="Right"
-                               VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                    <TextBlock x:Name="Interval" Grid.Column="2" Text="{Binding MsText}" MinWidth="66" Margin="8,0,0,0" TextAlignment="Right"
-                               VerticalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                </Grid>
-                <DataTemplate.Triggers>
-                    <DataTrigger Binding="{Binding Tag}" Value="{x:Null}">
-                        <Setter TargetName="TagBox" Property="Visibility" Value="Collapsed"/>
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding IsSeparator}" Value="True">
-                        <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
-                        <Setter TargetName="Words" Property="Visibility" Value="Collapsed"/>
-                        <Setter TargetName="Rate" Property="Visibility" Value="Collapsed"/>
-                        <Setter TargetName="Interval" Property="Visibility" Value="Collapsed"/>
-                    </DataTrigger>
-                </DataTemplate.Triggers>
-            </DataTemplate>
 
         </ResourceDictionary>
     </Application.Resources>

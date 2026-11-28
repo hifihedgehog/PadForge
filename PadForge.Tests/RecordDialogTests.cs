@@ -372,51 +372,72 @@ namespace PadForge.Tests
             Assert.Contains("dialog.ForSaveAs(_viewModel);", main.Substring(at, 300));
         }
 
-        /// <summary>The polling rate box: following the global setting first,
-        /// then the rates fastest first, each with the time between two of
-        /// its passes. A profile whose rate is none of the choices, as one
-        /// saved at 3 ms before PadForge 6 is, gets an entry of its own in
-        /// its place, and a save of the dialog keeps it.</summary>
+        /// <summary>The polling rate box: "use the global rate" first, then
+        /// every level slowest first with its rate and the time between two
+        /// of its passes, then Custom Rate, which opens a box for any rate
+        /// the loop runs at. A profile whose rate is no level's, as one
+        /// saved at 3 ms before PadForge 6 is, opens on Custom Rate with its
+        /// rate in the box, and a save of the dialog keeps it.</summary>
         [Fact]
-        public void TheProfilesPollingRatesRunFastestFirst()
+        public void TheProfilesPollingRateOffersEveryLevelAndACustomRate()
         {
-            // A rate as the box writes it: in the culture's number form, with
-            // the interface language's two units.
-            static string Label(int hz) => PollingRates.Label(hz, System.Globalization.CultureInfo.CurrentCulture,
-                Strings.Instance.Common_Hz, Strings.Instance.Common_Ms);
-
             DialogTestHost.Run(() =>
             {
                 var fresh = new ProfileDialog();
                 var box = Part<ComboBox>(fresh, "PollingRateBox");
-                var entries = box.Items.Cast<string>().ToList();
-                Assert.Equal(Strings.Instance.ProfileDialog_PollingDefault, entries[0]);
-                Assert.Equal(PollingRates.Choices.Length + 1, entries.Count);
-                Assert.Equal(Label(10000), entries[1]);
-                Assert.Equal(Label(60), entries[^1]);
+                var entries = box.Items.Cast<PollingRateChoice>().ToList();
+                Assert.Equal(Strings.Instance.ProfileDialog_PollingDefault, entries[0].Name);
+                Assert.True(entries[0].IsGlobal);
+                Assert.True(entries[1].IsSeparator);
+                Assert.Equal(PollingRateLevels.Rates, entries.Skip(2).Take(PollingRateLevels.Rates.Length).Select(c => c.Hz));
+                Assert.Equal(PollingRateLevels.Rates.Select(PollingRateLevels.Name), entries.Skip(2).Take(PollingRateLevels.Rates.Length).Select(c => c.Name));
+                Assert.Equal(PollingRateLevels.HzText(10000, CultureInfo.CurrentCulture) + " " + Strings.Instance.Common_Hz, entries[2 + 7].HzText);
+                Assert.Equal(PollingRateLevels.MsText(125, CultureInfo.CurrentCulture) + " " + Strings.Instance.Common_Ms, entries[2].MsText);
+                Assert.True(entries[^2].IsSeparator);
+                Assert.True(entries[^1].IsCustom);
+                Assert.Equal(Strings.Instance.Settings_PollingRateCustom, entries[^1].Name);
+                Assert.Equal(2 + PollingRateLevels.Rates.Length + 2, entries.Count);
+                // A profile's list tags no pick: the pick is the Settings page's.
+                Assert.All(entries, c => Assert.Null(c.Tag));
+
+                var custom = Part<FrameworkElement>(fresh, "PollingCustomPanel");
                 Assert.Equal(0, fresh.PollingOverrideHz);
-                box.SelectedIndex = 3;
+                Assert.Equal(Visibility.Collapsed, custom.Visibility);
+                box.SelectedItem = entries.Single(c => c.Hz == 4000);
                 Assert.Equal(4000, fresh.PollingOverrideHz);
+                Assert.Equal(Visibility.Collapsed, custom.Visibility);
+                box.SelectedItem = entries[^1];
+                Assert.Equal(Visibility.Visible, custom.Visibility);
+                var number = Part<Wpf.Ui.Controls.NumberBox>(fresh, "PollingCustomBox");
+                number.Value = 1500;
+                Assert.Equal(1500, fresh.PollingOverrideHz);
+                // What is typed counts before the box takes it.
+                number.Text = "60";
+                Assert.Equal(60, fresh.PollingOverrideHz);
+                box.SelectedIndex = 0;
+                Assert.Equal(0, fresh.PollingOverrideHz);
                 fresh.Close();
 
                 var old = new ProfileDialog();
                 old.LoadForEdit("Old", Array.Empty<string>(), pollingOverrideHz: 333);
                 var oldBox = Part<ComboBox>(old, "PollingRateBox");
-                var oldEntries = oldBox.Items.Cast<string>().ToList();
-                Assert.Equal(PollingRates.Choices.Length + 2, oldEntries.Count);
+                Assert.True(((PollingRateChoice)oldBox.SelectedItem).IsCustom);
+                Assert.Equal(Visibility.Visible, Part<FrameworkElement>(old, "PollingCustomPanel").Visibility);
                 Assert.Equal(333, old.PollingOverrideHz);
-                Assert.Equal(Label(333), (string)oldBox.SelectedItem);
-                // Between 500 and 250, where the list stays fastest first.
-                int at333 = oldBox.SelectedIndex;
-                Assert.Equal(Label(500), oldEntries[at333 - 1]);
-                Assert.Equal(Label(250), oldEntries[at333 + 1]);
+                Assert.Equal(2 + PollingRateLevels.Rates.Length + 2, oldBox.Items.Count);
                 old.Close();
 
-                // A rate outside the loop's range is held to it.
+                var level = new ProfileDialog();
+                level.LoadForEdit("Level", Array.Empty<string>(), pollingOverrideHz: 250);
+                Assert.Equal(250, ((PollingRateChoice)Part<ComboBox>(level, "PollingRateBox").SelectedItem).Hz);
+                Assert.Equal(250, level.PollingOverrideHz);
+                level.Close();
+
+                // A rate outside the loop's range is held to it, and is a level.
                 var wild = new ProfileDialog();
                 wild.LoadForEdit("Wild", Array.Empty<string>(), pollingOverrideHz: 50000);
                 Assert.Equal(10000, wild.PollingOverrideHz);
-                Assert.Equal(PollingRates.Choices.Length + 1, Part<ComboBox>(wild, "PollingRateBox").Items.Count);
+                Assert.False(((PollingRateChoice)Part<ComboBox>(wild, "PollingRateBox").SelectedItem).IsCustom);
                 wild.Close();
             });
         }

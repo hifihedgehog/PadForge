@@ -698,9 +698,12 @@ namespace PadForge.Tests
             Assert.Matches(@"private void SaveButton_Click\(object sender, RoutedEventArgs e\)\s+\{(\s+//[^\n]*)+\s+if \(System\.Windows\.Input\.Keyboard\.FocusedElement is System\.Windows\.Controls\.TextBox typed\)\s+typed\.GetBindingExpression\(System\.Windows\.Controls\.TextBox\.TextProperty\)\?\.UpdateSource\(\);",
                 Text("PadForge.App", "Views", "ShiftActivatorDialog.xaml.cs"));
             string profile = Text("PadForge.App", "Views", "ProfileDialog.xaml.cs");
-            Assert.Contains("=> _pollingHz[System.Math.Clamp(PollingRateBox.SelectedIndex, 0, _pollingHz.Count - 1)];", profile);
-            Assert.Contains("_pollingHz.Insert(idx, hz);", profile);
-            Assert.DoesNotContain("PollingRateBox.SelectedIndex = idx >= 0 ? idx : 0;", profile);
+            // The rate is read from the entry shown, never by an index that
+            // can fall outside the list, and a rate no level holds shows as
+            // Custom Rate with the rate in its box.
+            Assert.Contains("if (PollingRateBox.SelectedItem is not PollingRateChoice choice || choice.IsGlobal || choice.IsSeparator)", profile);
+            Assert.Contains("if (shown.IsCustom) PollingCustomBox.Value = hz;", profile);
+            Assert.DoesNotContain("PollingRateBox.SelectedIndex = idx", profile);
 
             string home = Text("PadForge.App", "Views", "HomePage.xaml.cs");
             Assert.Matches(@"SlotsItemsControl\.LostMouseCapture -= OnDragCaptureLost;\s+SlotsItemsControl\.LostMouseCapture \+= OnDragCaptureLost;", home);

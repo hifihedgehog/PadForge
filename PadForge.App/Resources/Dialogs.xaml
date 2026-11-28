@@ -7,6 +7,11 @@
                     xmlns:strings="clr-namespace:PadForge.Resources.Strings"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
+    <!-- The Polling Rate list's look, shared with the Settings page. -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/PadForge;component/Resources/PollingRateList.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
     <!-- ═══════════════════════════════════════════
          The dialogs of PadForge 6 (#574): the frame every dialog is, and
          the parts the dialog boards repeat. DialogWindow merges this

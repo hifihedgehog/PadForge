@@ -80,7 +80,7 @@ namespace PadForge.Tests
             resources["RgbToBrushConverter"] = new PadForge.Converters.RgbToBrushConverter();
             foreach (var type in new[]
                      {
-                         typeof(Button), typeof(ComboBox), typeof(PasswordBox),
+                         typeof(Button), typeof(ComboBox), typeof(ComboBoxItem), typeof(PasswordBox),
                          typeof(Wpf.Ui.Controls.Button), typeof(Wpf.Ui.Controls.TextBox), typeof(Wpf.Ui.Controls.NumberBox),
                          typeof(Wpf.Ui.Controls.FluentWindow),
                      })

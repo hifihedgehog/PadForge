@@ -28,23 +28,40 @@ namespace PadForge.Views
         public ObservableCollection<string> ExecutablePaths { get; } = new();
 
         /// <summary>Chosen polling override in passes a second, 0 = follow
-        /// the global setting (the ProfileData sentinel).</summary>
+        /// the global setting (the ProfileData sentinel): a level's rate, or
+        /// the custom box's, held to the range the loop runs in.</summary>
         public int PollingOverrideHz
-            => _pollingHz[System.Math.Clamp(PollingRateBox.SelectedIndex, 0, _pollingHz.Count - 1)];
+        {
+            get
+            {
+                if (PollingRateBox.SelectedItem is not PollingRateChoice choice || choice.IsGlobal || choice.IsSeparator)
+                    return 0;
+                if (!choice.IsCustom) return choice.Hz;
+                // A box still focused has not taken what was typed (wpfui
+                // NumberBox reads it on focus loss or Enter), so the text
+                // counts while it is a rate the loop runs at.
+                int? typed = PadForge.Converters.PollingRateMsConverter.TypedRate(PollingCustomBox.Text);
+                double held = PollingCustomBox.Value ?? InputManager.DefaultPollingRateHz;
+                int hz = typed ?? (double.IsFinite(held) ? (int)System.Math.Round(held) : InputManager.DefaultPollingRateHz);
+                return PollingRates.Resolve(hz, hz);
+            }
+        }
 
-        /// <summary>The rates the box holds, entry for entry and fastest
-        /// first after the "follow the global setting" entry (0): the
-        /// choices of <see cref="PollingRates.Choices"/> (#365), and a
-        /// profile's own rate when it is none of them.</summary>
-        private readonly List<int> _pollingHz = new() { 0 };
+        /// <summary>The box's entries: "use the global rate", every level
+        /// slowest first, and Custom Rate (#365).</summary>
+        private readonly PollingRateChoice[] _pollingChoices = PollingRateLevels.Choices(0, withGlobal: true);
+
+        /// <summary>Custom Rate opens its box beside the list.</summary>
+        private void PollingRateBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+            => PollingCustomPanel.Visibility = PollingRateBox.SelectedItem is PollingRateChoice { IsCustom: true }
+                ? Visibility.Visible : Visibility.Collapsed;
 
         public ProfileDialog()
         {
             InitializeComponent();
 
             ExecutablePaths.CollectionChanged += (_, _) => RebuildGames();
-            _pollingHz.AddRange(PollingRates.Choices);
-            PollingRateBox.ItemsSource = PollingEntries();
+            PollingRateBox.ItemsSource = _pollingChoices;
             PollingRateBox.SelectedIndex = 0;
             NameBox.Text = Strings.Instance.ProfileDialog_DefaultName;
             NameBox.Focus();
@@ -139,38 +156,21 @@ namespace PadForge.Views
                 ExecutablePaths.Add(p);
             _gamesBefore = ExecutablePaths.ToArray();
             // The engine holds an override to the range its loop runs in,
-            // so that is what a stored one means. A rate the choices do not
-            // hold (a profile from before PadForge 6 at 3 ms, a hand-edited
-            // file) gets an entry of its own: shown as "follow the global
-            // setting", a save of this dialog wrote 0 over it.
+            // so that is what a stored one means. A rate no level holds (a
+            // profile from before PadForge 6 at 3 ms, a hand-edited file)
+            // shows as Custom Rate with the rate in its box, so a save of
+            // this dialog keeps it.
             int hz = pollingOverrideHz <= 0 ? 0 : PollingRates.Resolve(pollingOverrideHz, pollingOverrideHz);
-            int idx = _pollingHz.IndexOf(hz);
-            if (idx < 0)
-            {
-                // After the follow entry, where the list stays fastest first.
-                idx = _pollingHz.FindIndex(1, held => held < hz);
-                if (idx < 0) idx = _pollingHz.Count;
-                _pollingHz.Insert(idx, hz);
-                PollingRateBox.ItemsSource = PollingEntries();
-            }
-            PollingRateBox.SelectedIndex = idx;
+            PollingRateChoice shown = _pollingChoices[0];
+            foreach (var choice in _pollingChoices)
+                if (hz > 0 && (PollingRateLevels.IsLevel(hz) ? !choice.IsCustom && choice.Hz == hz : choice.IsCustom))
+                    shown = choice;
+            if (shown.IsCustom) PollingCustomBox.Value = hz;
+            PollingRateBox.SelectedItem = shown;
             Title = Strings.Instance.ProfileDialog_Edit;
             Subtitle = Strings.Instance.ProfileDialog_EditDescription;
             // A profile with a rate of its own shows it: More opens on it.
             ProfileMore.IsExpanded = PollingRateBox.SelectedIndex != 0;
-        }
-
-        /// <summary>The box's entries as it shows them: the words for
-        /// following the global setting, then each rate with the time
-        /// between two of its passes.</summary>
-        private string[] PollingEntries()
-        {
-            var entries = new string[_pollingHz.Count];
-            entries[0] = Strings.Instance.ProfileDialog_PollingDefault;
-            for (int i = 1; i < entries.Length; i++)
-                entries[i] = PollingRates.Label(_pollingHz[i], System.Globalization.CultureInfo.CurrentCulture,
-                    Strings.Instance.Common_Hz, Strings.Instance.Common_Ms);
-            return entries;
         }
 
         /// <summary>A game's file name, as its chip shows it. A stored entry

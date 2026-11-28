@@ -3317,24 +3317,32 @@ namespace PadForge
             };
             _driverStatusTimer.Tick += (s, ev) =>
             {
+                // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
+                ulong lap = Services.UiThreadMeter.Mark();
                 RefreshHidHideStatus();
+                Services.UiThreadMeter.Lap(ref lap, "status.hidhide");
                 // The engine installs HIDMaestro with its first virtual
                 // controller, so the card follows it here.
                 RefreshHIDMaestroStatus();
+                Services.UiThreadMeter.Lap(ref lap, "status.hidmaestro");
                 // A touchpad or tablet a refused HidHide write kept from
                 // Windows, or a hide a release could not take off.
                 _inputService?.RetryOwedGiveBacks();
+                Services.UiThreadMeter.Lap(ref lap, "status.givebacks");
                 // A pairing installs BthPS3. Two service reads, and the
                 // driver database only after a device change or PadForge's
                 // own BthPS3 install or removal.
                 RefreshBthPS3Status();
+                Services.UiThreadMeter.Lap(ref lap, "status.bthps3");
                 RefreshMidiServicesStatus();
+                Services.UiThreadMeter.Lap(ref lap, "status.midi+steamvr");
                 // Status decay (#175 item 7) rides this always-on 5 s lane
                 // (started in the constructor, never stopped) instead of a
                 // timer of its own. The engine's 30 Hz UI timer would be
                 // the wrong host: it dies with the engine, and "Engine
                 // stopped." would burn in exactly like the bug being fixed.
                 SweepStatusMessage();
+                Services.UiThreadMeter.Lap(ref lap, "status.sweep");
             };
             _driverStatusTimer.Start();
         }

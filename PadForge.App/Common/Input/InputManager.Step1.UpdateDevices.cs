@@ -66,6 +66,47 @@ namespace PadForge.Common.Input
         /// / pair-disconnect still surfaces to the UI quickly.</summary>
         private const int SdlDisconnectDebounceMs = 2000;
 
+        /// <summary>The device pass's workers, one per place this file hands
+        /// work to the thread pool.</summary>
+        internal enum SweepSite
+        {
+            RawInput, FlydigiWatch, FlydigiArrival, Midi, MidiRestart, Mic, VoiceStart, Headset, Handheld, Analog,
+        }
+
+        /// <summary>Whether the PADFORGE_DIAG bench variable is set. Only
+        /// then are the workers counted and the count written. Tests set
+        /// it.</summary>
+        internal static bool CountSweeps =
+            !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PADFORGE_DIAG"));
+
+        private readonly int[] _sweepStarts = new int[Enum.GetValues<SweepSite>().Length];
+        private long _sweepCountSince = -1;
+
+        /// <summary>A worker of <paramref name="site"/> is handed to the pool.
+        /// One test of a static field with the bench variable unset.</summary>
+        internal void CountSweep(SweepSite site)
+        {
+            if (CountSweeps) Interlocked.Increment(ref _sweepStarts[(int)site]);
+        }
+
+        /// <summary>The workers handed to the pool since the last line, one
+        /// line each 10 s or more, from the device pass, under PADFORGE_DIAG
+        /// alone. The line written, or null.</summary>
+        internal string WriteSweepCounts(long now)
+        {
+            if (!CountSweeps) return null;
+            if (_sweepCountSince < 0) { _sweepCountSince = now; return null; }
+            if (now - _sweepCountSince < 10_000) return null;
+            var line = new System.Text.StringBuilder("SWEEPS in ");
+            line.Append(now - _sweepCountSince).Append(" ms:");
+            foreach (SweepSite site in Enum.GetValues<SweepSite>())
+                line.Append(' ').Append(site).Append('=').Append(Interlocked.Exchange(ref _sweepStarts[(int)site], 0));
+            _sweepCountSince = now;
+            string text = line.ToString();
+            Engine.SdlDiagLog.WriteLine(text);
+            return text;
+        }
+
         // Keyboard/mouse tracking moved to _openedKeyboardHandles / _openedMouseHandles
         // (Raw Input IntPtr handles instead of SDL uint IDs).
 
@@ -209,6 +250,7 @@ namespace PadForge.Common.Input
 
             bool changed = false;
             long enumerationBegan = Environment.TickCount64;
+            WriteSweepCounts(enumerationBegan);
 
             // SDL3: Get array of instance IDs for all connected joysticks.
             uint[] joystickIds = SDL_GetJoysticks();
@@ -410,6 +452,7 @@ namespace PadForge.Common.Input
                 {
                     _rawInputListAgain = false;
                     _rawInputEnumRunning = true;
+                    CountSweep(SweepSite.RawInput);
                     Task.Run(() =>
                     {
                         try { ListRawInput(); }
@@ -783,6 +826,7 @@ namespace PadForge.Common.Input
                 _flydigiWatchTick = now;
                 _flydigiWatchRunning = true;
                 var scan = FlydigiWatchScan;
+                CountSweep(SweepSite.FlydigiWatch);
                 Task.Run(() =>
                 {
                     try { scan(); }
@@ -807,6 +851,7 @@ namespace PadForge.Common.Input
         {
             _flydigiWatchTick = Environment.TickCount64;
             var scan = FlydigiWatchScan;
+            CountSweep(SweepSite.FlydigiArrival);
             Task.Run(() =>
             {
                 try
@@ -2339,6 +2384,7 @@ namespace PadForge.Common.Input
                 _midiEnumRunning = true;
                 Volatile.Write(ref _midiEnumQueryStartedMs, 0);
                 int enumGeneration = generation;
+                CountSweep(SweepSite.Midi);
                 Task.Run(() =>
                 {
                     try
@@ -2379,7 +2425,10 @@ namespace PadForge.Common.Input
                             $"MIDIINPUT endpoint query in flight {midiEnumNow - queryStartedMs} ms: {follows}");
                     _midiEnumRescueMs = midiEnumNow;
                     if (restarts)
+                    {
+                        CountSweep(SweepSite.MidiRestart);
                         Task.Run(() => MidiVirtualController.RestartService("a MIDI endpoint query hung", legacyCall));
+                    }
                 }
             }
 
@@ -2649,6 +2698,7 @@ namespace PadForge.Common.Input
                 _micSweepRunning = true;
                 System.Threading.Interlocked.Exchange(ref _micNextSweepTicks,
                     now + (reported ? _micSweepAfterReportMs : _micSweepIntervalMs));
+                CountSweep(SweepSite.Mic);
                 System.Threading.Tasks.Task.Run(() =>
                 {
                     MicEndpointWatch watch = _micWatch;
@@ -2708,7 +2758,10 @@ namespace PadForge.Common.Input
             // report now, so a Start that failed is tried again on this 4 s
             // pass, on a worker, while no service runs.
             if (PadForge.Services.VoiceMacroService.Active == null && !PadForge.Services.VoiceMacroService.SuppressStart && !_micSweepRunning)
+            {
+                CountSweep(SweepSite.VoiceStart);
                 System.Threading.Tasks.Task.Run(() => PadForge.Services.VoiceMacroService.Start());
+            }
             var current = _micEndpointSnapshot;
             if (current == null)
                 return false; // no snapshot yet
@@ -2937,6 +2990,7 @@ namespace PadForge.Common.Input
             {
                 _headsetSweepRunning = true;
                 _headsetNextSweepTicks = now + _headsetSweepIntervalMs;
+                CountSweep(SweepSite.Headset);
                 Task.Run(() =>
                 {
                     bool repeat = true;
@@ -3332,6 +3386,7 @@ namespace PadForge.Common.Input
             {
                 _handheldSweepRunning = true;
                 _handheldNextSweepTicks = now + _handheldSweepIntervalMs;
+                CountSweep(SweepSite.Handheld);
                 Task.Run(() =>
                 {
                     try { HandheldSweep(); }
@@ -3670,6 +3725,7 @@ namespace PadForge.Common.Input
                 {
                     _analogSweepRunning = true;
                     if (full) _analogNextSweepTicks = now + _analogSweepIntervalMs;
+                    CountSweep(SweepSite.Analog);
                     _analogWorker = Task.Run(() =>
                     {
                         try

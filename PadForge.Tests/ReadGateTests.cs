@@ -155,7 +155,7 @@ namespace PadForge.Tests
             new object[] { "slot" }, new object[] { "row source" }, new object[] { "row descriptor" },
             new object[] { "row key" }, new object[] { "activator" }, new object[] { "menu" },
             new object[] { "pad setting" }, new object[] { "macro trigger" }, new object[] { "macro action" },
-            new object[] { "remote link" }, new object[] { "idle disconnect" },
+            new object[] { "remote link" }, new object[] { "idle disconnect" }, new object[] { "haptic mirror" },
         };
 
         private static void Consume(string kind, Rig rig)
@@ -199,6 +199,16 @@ namespace PadForge.Tests
                     break;
                 case "idle disconnect":
                     rig.Pads[A].Row.IdleDisconnectSeconds = 300;
+                    break;
+                case "haptic mirror":
+                    // Slot 0's mirror engages while a button of A is held,
+                    // set in the window and handed over by the provider.
+                    SettingsManager.SlotCreated[0] = true;
+                    rig.Im.HapticMirrorEngageConfigProvider = slot => slot == 0
+                        ? new List<(Guid, int, string, string, int)> { (C, 1, a, "Button 0", 0) }
+                        : null;
+                    typeof(InputManager).GetMethod("UpdateHapticMirrorEngageStates", BindingFlags.NonPublic | BindingFlags.Instance)
+                        .Invoke(rig.Im, null);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(kind), kind, null);

@@ -14,8 +14,9 @@ namespace PadForge.Common.Input
         // ─────────────────────────────────────────────
         //
         // A keyboard, a consumer control, a microphone or a precision
-        // touchpad that no slot, row, activator, macro, menu or setting
-        // names, and that no reader outside the mappings asks for, is not
+        // touchpad that no slot, row, activator, macro, menu, setting or
+        // haptic mirror engage button names, and that no reader outside the
+        // mappings asks for, is not
         // read: its read and its Step 2 work cost a pass and reach nothing.
         // The decision is made again whenever the configuration, the device
         // list or a reader's report changes (ReadGateKey), never from input,
@@ -141,18 +142,24 @@ namespace PadForge.Common.Input
         {
             private readonly List<object> _refs = new(64);
             private readonly List<long> _numbers = new(64);
+            private readonly List<string> _texts = new(8);
 
-            public void Clear() { _refs.Clear(); _numbers.Clear(); }
+            public void Clear() { _refs.Clear(); _numbers.Clear(); _texts.Clear(); }
             public void Add(object item) => _refs.Add(item);
             public void Add(long number) => _numbers.Add(number);
+            /// <summary>A text compared by its characters.</summary>
+            public void AddText(string text) => _texts.Add(text);
 
             public bool SameAs(ReadGateKey other)
             {
-                if (_refs.Count != other._refs.Count || _numbers.Count != other._numbers.Count) return false;
+                if (_refs.Count != other._refs.Count || _numbers.Count != other._numbers.Count
+                    || _texts.Count != other._texts.Count) return false;
                 for (int i = 0; i < _refs.Count; i++)
                     if (!ReferenceEquals(_refs[i], other._refs[i])) return false;
                 for (int i = 0; i < _numbers.Count; i++)
                     if (_numbers[i] != other._numbers[i]) return false;
+                for (int i = 0; i < _texts.Count; i++)
+                    if (!string.Equals(_texts[i], other._texts[i], StringComparison.Ordinal)) return false;
                 return true;
             }
         }
@@ -300,6 +307,16 @@ namespace PadForge.Common.Input
                 if (items == null) continue;
                 foreach (var item in items) key.Add(item);
             }
+            // A haptic mirror's engage device (#185) is named only in the
+            // window's per-device settings, which reach the engine as this
+            // cache, rebuilt every 250 ms with the same texts.
+            for (int slot = 0; slot < MaxPads; slot++)
+            {
+                var entries = _mirrorEngageCfg[slot];
+                key.Add(entries?.Length ?? -1);
+                if (entries == null) continue;
+                foreach (var entry in entries) key.AddText(entry.EngageDeviceGuid);
+            }
             var settings = SettingsManager.UserSettings;
             if (settings != null)
             {
@@ -348,6 +365,13 @@ namespace PadForge.Common.Input
                         if (us.GetPadSetting() is { } ps) padSettings.Add(ps);
                     }
                 }
+            }
+            for (int slot = 0; slot < MaxPads; slot++)
+            {
+                var entries = _mirrorEngageCfg[slot];
+                if (entries == null) continue;
+                foreach (var entry in entries)
+                    if (Guid.TryParse(entry.EngageDeviceGuid, out var engage)) named.Add(engage);
             }
             var sets = (MappingSet[])SettingsManager.SlotMappingSets?.Clone();
             var macros = (PadForge.ViewModels.MacroItem[][])MacroSnapshots.Clone();

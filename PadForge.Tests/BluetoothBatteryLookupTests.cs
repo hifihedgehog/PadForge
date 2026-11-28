@@ -15,12 +15,14 @@ namespace PadForge.Tests
         private readonly Func<ushort, ushort, List<string>> _find = BluetoothBatteryService.FindIds;
         private readonly Func<int> _changes = BluetoothBatteryService.Changes;
         private readonly Func<string, int> _walk = BluetoothBatteryService.Walk;
+        private readonly Func<long> _now = BluetoothBatteryService.Now;
 
         public void Dispose()
         {
             BluetoothBatteryService.FindIds = _find;
             BluetoothBatteryService.Changes = _changes;
             BluetoothBatteryService.Walk = _walk;
+            BluetoothBatteryService.Now = _now;
             BluetoothBatteryService.ResetForTest();
         }
 
@@ -34,7 +36,9 @@ namespace PadForge.Tests
                 finds++;
                 return new List<string> { "HID" + "/" + vid.ToString("X4") + pid.ToString("X4") };
             };
+            long now = 1_000_000;
             BluetoothBatteryService.Changes = () => changes;
+            BluetoothBatteryService.Now = () => now;
             BluetoothBatteryService.Walk = id => { walks++; return battery; };
 
             Assert.Equal(74, BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13));
@@ -43,13 +47,26 @@ namespace PadForge.Tests
             Assert.Equal(1, finds);
             Assert.Equal(2, walks);
 
+            now += 5000;
+            Assert.Equal(73, BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13));
+            Assert.Equal(1, finds);
+
+            // A change walks at every tick through the settle window, since
+            // a node can come after the last notice, then the nodes hold.
             changes++;
             Assert.Equal(73, BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13));
             Assert.Equal(2, finds);
+            now += 5000;
+            BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13);
+            Assert.Equal(3, finds);
+            now += PadForge.Common.Input.DeviceScanGate.SettleMs;
+            BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13);
+            now += 5000;
+            BluetoothBatteryService.TryGetPercent("XInput#0", 0x045E, 0x0B13);
+            Assert.Equal(3, finds);
 
             Assert.Equal(73, BluetoothBatteryService.TryGetPercent("XInput#1", 0x054C, 0x0CE6));
-            Assert.Equal(3, finds);
-            Assert.Equal(4, walks);
+            Assert.Equal(4, finds);
         }
     }
 }

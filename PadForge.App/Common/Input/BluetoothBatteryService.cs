@@ -30,9 +30,10 @@ namespace PadForge.Common.Input
     /// A pad with a synthetic path is found by its VID/PID among the present
     /// HID nodes, a walk of every HID-class devnode. Which nodes are present
     /// changes only with a device change Windows reports
-    /// (<see cref="DeviceChanges"/>), so the nodes found are kept per VID/PID
-    /// until the next change, and the battery tick reads only the property
-    /// on them. The walk ran on every tick, on the window thread.
+    /// (<see cref="DeviceChanges"/>), so the nodes found are kept per VID/PID,
+    /// walked for again through the settle window after a change, and the
+    /// battery tick reads only the property on them. The walk ran on every
+    /// tick, on the window thread.
     /// </summary>
     internal static class BluetoothBatteryService
     {
@@ -94,7 +95,7 @@ namespace PadForge.Common.Input
         }
 
         private static readonly object s_idsGate = new();
-        private static readonly Dictionary<(ushort Vid, ushort Pid), (int Changes, List<string> Ids)> s_ids = new();
+        private static readonly Dictionary<(ushort Vid, ushort Pid), (DeviceScanGate Gate, List<string> Ids)> s_ids = new();
         private static int s_lookups;
 
         /// <summary>Test seams: the walk of the present HID nodes by VID/PID,
@@ -102,26 +103,37 @@ namespace PadForge.Common.Input
         /// ancestry.</summary>
         internal static Func<ushort, ushort, List<string>> FindIds = HidHideController.FindInstanceIdsByVidPid;
         internal static Func<int> Changes = () => DeviceChanges.Count;
+        internal static Func<long> Now = () => Environment.TickCount64;
         internal static Func<string, int> Walk = WalkForBattery;
 
         /// <summary>Walks of the present HID nodes made so far, for the tests.</summary>
         internal static int Lookups => Volatile.Read(ref s_lookups);
 
         /// <summary>The present HID nodes of a VID/PID, from the last walk
-        /// unless a device change came since. The count is read before the
-        /// walk, so a change during it makes the next call walk again. Any
-        /// thread.</summary>
+        /// unless the key's gate says to walk: at the first call, and at every
+        /// call for the settle window after a device change
+        /// (<see cref="DeviceScanGate.SettleMs"/>), since a node can come
+        /// after the last notice Windows sends for it. The count is read
+        /// before the walk, so a change during it makes the next call walk
+        /// again. Any thread: the gate is asked under the lock.</summary>
         internal static List<string> IdsFor(ushort vendorId, ushort productId)
         {
             int changes = Changes();
+            long now = Now();
             lock (s_idsGate)
             {
-                if (s_ids.TryGetValue((vendorId, productId), out var known) && known.Changes == changes)
-                    return known.Ids;
+                if (!s_ids.TryGetValue((vendorId, productId), out var entry))
+                    entry = (new DeviceScanGate(DeviceScanGate.NoRescan), null);
+                bool walk = entry.Gate.Due(now, changes) || entry.Ids == null;
+                s_ids[(vendorId, productId)] = entry;
+                if (!walk) return entry.Ids;
             }
             var ids = FindIds(vendorId, productId) ?? new List<string>();
             Interlocked.Increment(ref s_lookups);
-            lock (s_idsGate) s_ids[(vendorId, productId)] = (changes, ids);
+            lock (s_idsGate)
+            {
+                if (s_ids.TryGetValue((vendorId, productId), out var entry)) s_ids[(vendorId, productId)] = (entry.Gate, ids);
+            }
             return ids;
         }
 

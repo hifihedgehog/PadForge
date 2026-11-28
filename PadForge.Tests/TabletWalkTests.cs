@@ -41,6 +41,8 @@ namespace PadForge.Tests
             Assert.Contains("timer = new Timer(_ => { LoopWakes.Mark(LoopWakes.Site.Tablet); ScheduleEnumeration(owe: false); }, null, Timeout.Infinite, Timeout.Infinite);\n            timer.Change(0, Timeout.Infinite);", reader);
             Assert.Contains("Interlocked.Exchange(ref enumerating, 0);\n                ArmTimer(unreadable);", reader);
             Assert.Contains("try { timer?.Change(due, Timeout.Infinite); }", reader);
+            Assert.Contains("bool unreadable = skips.HasUnreadable || Volatile.Read(ref keepsGoneRows);", reader);
+            Assert.Contains("Volatile.Write(ref keepsGoneRows, candidates.Length > absent.Length);", reader);
             Assert.Contains("else if (Volatile.Read(ref owed) == 0 && Environment.TickCount64 - Volatile.Read(ref lastWalk) < FallbackWalkMs) return;", reader);
             Assert.Contains("skips.BeginWalk(retry);", reader);
             Assert.Contains("if (skips.Skip(item.Path)) continue;", reader);

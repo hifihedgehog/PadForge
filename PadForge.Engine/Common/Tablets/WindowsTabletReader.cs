@@ -47,7 +47,8 @@ public sealed class WindowsTabletReader : IDisposable
     }
 
     /// <summary>How long after a walk a collection that could not be read
-    /// is tried again when no change comes first
+    /// is tried again, and a row kept for a node whose interface left is
+    /// looked at again, when no change comes first
     /// (<see cref="TabletWalkSkips"/>).</summary>
     internal const int FallbackWalkMs = 30000;
 
@@ -58,7 +59,8 @@ public sealed class WindowsTabletReader : IDisposable
 
     /// <summary>When the timer ticks next, after a walk: <see cref="OwedWalkMs"/>
     /// out while a walk is owed, at <see cref="FallbackWalkMs"/> from the
-    /// walk while a collection could not be read, and never otherwise. Every
+    /// walk while a collection could not be read or a row whose interface
+    /// left is kept for its node, and never otherwise. Every
     /// change that owes a walk comes to the window as a message, Raw Input's
     /// for the digitizer and pen collections and the HID interface notice
     /// for every collection, and walks at once. The timer ticked every two
@@ -71,6 +73,10 @@ public sealed class WindowsTabletReader : IDisposable
     /// <summary>1 while a walk is owed.</summary>
     private int owed = 1;
     private long lastWalk;
+
+    /// <summary>Whether the last walk kept a row whose interface left while
+    /// its node stayed (<see cref="NextTickMs"/>).</summary>
+    private bool keepsGoneRows;
 
     /// <summary>1 after a device or raw input change, until a walk tries the
     /// collections that could not be read again.</summary>
@@ -149,6 +155,11 @@ public sealed class WindowsTabletReader : IDisposable
                 lock (gate) candidates = devices.Values.Where(d => !present.Contains(d.DevicePath)).ToArray();
                 // A stopped collection can still be connected. Keep its failure status and unhide control.
                 var absent = candidates.Where(d => !TabletNative.IsPresent(d.DeviceInstanceId)).ToArray();
+                // A row kept this way goes when its node leaves, and the
+                // node's removal sends the window no message once the
+                // interface has gone, so the walk after the fallback interval
+                // looks again.
+                Volatile.Write(ref keepsGoneRows, candidates.Length > absent.Length);
                 lock (gate)
                 {
                     if (!running) return;
@@ -180,7 +191,7 @@ public sealed class WindowsTabletReader : IDisposable
             }
             finally
             {
-                bool unreadable = skips.HasUnreadable;
+                bool unreadable = skips.HasUnreadable || Volatile.Read(ref keepsGoneRows);
                 // A full fence before owed is read: an ask that found this
                 // walk running wrote owed before its exchange failed, so the
                 // read below sees it.

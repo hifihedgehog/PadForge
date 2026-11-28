@@ -195,8 +195,9 @@ namespace PadForge.Common.Input
             }
 
             /// <summary>The processor's cycles in a second, as Windows
-            /// records its rated speed, or 0 where it does not say.</summary>
-            private static double CyclesPerSecond => s_cyclesPerSecond ??= ReadCyclesPerSecond();
+            /// records its rated speed, or 0 where it does not say. The
+            /// polling rate's pick reads it too (RatePickPass).</summary>
+            internal static double CyclesPerSecond => s_cyclesPerSecond ??= ReadCyclesPerSecond();
 
             private static double? s_cyclesPerSecond;
 

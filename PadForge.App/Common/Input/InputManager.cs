@@ -2438,8 +2438,9 @@ namespace PadForge.Common.Input
                     }
 
                     // The rate is read before every pass, so a change from
-                    // the Settings page or a profile takes effect at once.
-                    int rateHz = PollingRateHz;
+                    // the Settings page or a profile takes effect at once,
+                    // and a measurement of the pass holds its own (RatePick).
+                    int rateHz = PassRateHz();
                     schedule.SetRate(rateHz);
                     HoldFineClock(ref fineClock, rateHz > FineClockAboveHz);
                     bool spaceFrames = rateHz > EveryPassFrameGate.EveryPassUpToHz;
@@ -2569,6 +2570,7 @@ namespace PadForge.Common.Input
                         NoteAssignments();
                         _pollLoad.Mark(PollStep.Output);
                         _pollLoad.EndPass();
+                        RatePickPass(passGap);
 
                         // Stall watchdog report: only outliers write anything.
                         long cycleMs = cycleTimer.ElapsedMilliseconds;

@@ -28,6 +28,18 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _pollingRatePickOwed, value);
         }
 
+        private bool _pollingRatePicking;
+
+        /// <summary>Whether this PC is to be measured and a level picked:
+        /// set by the first launch's pick and by Pick Again, cleared when
+        /// the measurement ends (InputService.RunRatePick). Asked while the
+        /// engine is stopped, it runs at the next start.</summary>
+        public bool PollingRatePicking
+        {
+            get => _pollingRatePicking;
+            set => SetProperty(ref _pollingRatePicking, value);
+        }
+
         /// <summary>Takes a pick made for this PC: saved, and its rate set
         /// unless <paramref name="keepRate"/>, which the first launch's pick
         /// asks when a rate was chosen while it measured.</summary>

@@ -2577,6 +2577,10 @@ namespace PadForge.Services
             // Enter idle immediately if no slots are created.
             UpdateIdleState();
 
+            // A settings file with no saved rate, or a Pick Again asked
+            // while the engine was stopped, has this PC measured now.
+            StartRatePick();
+
             // What this copy's own command line asked for once the engine is
             // up (#366, #600): a profile, a recording. They run in process,
             // so they work with Automation off (the control pipe is for a
@@ -3794,7 +3798,9 @@ namespace PadForge.Services
             }
 
             _idleTeardownPending = teardownPending;
-            bool idle = !s_benchStayAwake && !anyActive && !remoteSharing && !teardownPending;
+            // A measurement of the pass for the polling rate's pick holds
+            // the engine awake as the bench switch does.
+            bool idle = !s_benchStayAwake && !_inputManager.RatePickHolds && !anyActive && !remoteSharing && !teardownPending;
             if (_inputManager.IsIdle != idle) _inputManager.IsIdle = idle;
 
             RefreshSwitchNfcArming();
@@ -12143,6 +12149,10 @@ namespace PadForge.Services
                 // profile's override outranks the global knob until that
                 // profile deactivates.
                 ApplyEffectivePollingRate();
+            }
+            else if (e.PropertyName == nameof(SettingsViewModel.PollingRatePicking))
+            {
+                RunRatePick();
             }
             else if (e.PropertyName == nameof(SettingsViewModel.HmInactivityDestroyTimeoutSeconds) && _inputManager != null)
             {

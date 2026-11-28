@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using PadForge.Services;
-using PadForge.ViewModels;
 using System.Text.RegularExpressions;
 using PadForge.Common;
 using Xunit;
@@ -42,69 +40,61 @@ namespace PadForge.Tests
 
         /// <summary>What each reader of the probe reads. The views' frame
         /// subscriptions (RenderingSubscription: the 3D, 2D, schematic, KBM,
-        /// MIDI, mouse and VR previews), the gates written inline in those
-        /// views, the stick trail and peak hold, and the Pad page's centering
-        /// and bass shaker meters all read IsWindowMinimized beside their own
-        /// visibility. The halos and marquees read IsAppActive. The service
-        /// reads both for its mirrors, its dashboard lane and its page lanes.</summary>
-        private static List<string> Readings(AmbientMotionProbe probe, InputService service)
+        /// MIDI, mouse and VR previews, and the 3D annotation clock), the
+        /// gates written inline in those views, the stick trail and peak hold,
+        /// the Pad page's centering and bass shaker meters, the service's
+        /// mirrors and page lanes all read IsWindowMinimized and nothing else
+        /// of the probe. The halos and marquees read IsAppActive. The
+        /// dashboard lane reads both through DashboardGateMs. A private probe,
+        /// so no view another test loaded hears these changes.</summary>
+        private static List<string> Readings(AmbientMotionProbe probe)
             => new()
             {
                 "IsWindowMinimized=" + probe.IsWindowMinimized,
                 "IsAppActive=" + probe.IsAppActive,
                 "view frames attach=" + RenderingSubscription.ShouldAttach(true, true, probe.IsWindowMinimized),
-                "mirrors stopped=" + (bool)typeof(InputService).GetMethod("DisplayMirrorsSuspended",
-                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).Invoke(service, null),
                 "dashboard every ms=" + probe.DashboardGateMs,
             };
 
-        /// <summary>The same probe, from its state at launch, through one
-        /// path, read by every reader.</summary>
-        private static List<string> After(InputService service, Action<AmbientMotionProbe> path)
+        /// <summary>A probe in its launch state, through one path, read by
+        /// every reader.</summary>
+        private static List<string> After(Action<AmbientMotionProbe> path)
         {
-            var probe = AmbientMotionProbe.Instance;
-            probe.TakeFirstShow();
-            probe.IsWindowMinimized = false;
-            probe.IsAppActive = true;
+            var probe = new AmbientMotionProbe();
             path(probe);
-            return Readings(probe, service);
+            return Readings(probe);
         }
 
         [Fact]
         public void Every_reader_gets_from_a_tray_start_what_a_window_shown_then_sent_to_the_tray_gives_it()
         {
-            var probe = AmbientMotionProbe.Instance;
-            bool minimized = probe.IsWindowMinimized, active = probe.IsAppActive;
-            var main = new MainViewModel();
-            main.Settings.EnablePollingOnFocusLoss = true;
-            var service = new InputService(main);
-            try
-            {
-                // In the tray: shown and active, then hidden by minimize to
-                // tray (Hide, which deactivates), against a start to the tray.
-                var sentToTray = After(service, p => { p.ApplyWindowState(false, true, true); p.ApplyWindowState(false, false, false); });
-                var trayStart = After(service, p => p.MarkStartedWithoutWindow());
-                Assert.Equal(sentToTray, trayStart);
-                Assert.Contains("IsWindowMinimized=True", trayStart);
-                Assert.Contains("IsAppActive=False", trayStart);
+            // In the tray: shown and active, then hidden by minimize to tray
+            // (Hide, which deactivates), against a start to the tray.
+            var sentToTray = After(p => { p.ApplyWindowState(false, true, true); p.ApplyWindowState(false, false, false); });
+            var trayStart = After(p => p.MarkStartedWithoutWindow());
+            Assert.Equal(sentToTray, trayStart);
+            Assert.Contains("IsWindowMinimized=True", trayStart);
+            Assert.Contains("IsAppActive=False", trayStart);
 
-                // Shown again and activated: the same readings both ways.
-                var shownAgain = After(service, p => { p.ApplyWindowState(false, true, true); p.ApplyWindowState(false, false, false); p.ApplyWindowState(false, true, true); });
-                var firstShow = After(service, p => { p.MarkStartedWithoutWindow(); p.ApplyWindowState(false, true, true); });
-                Assert.Equal(shownAgain, firstShow);
+            // Shown again and activated: the same readings both ways.
+            var shownAgain = After(p => { p.ApplyWindowState(false, true, true); p.ApplyWindowState(false, false, false); p.ApplyWindowState(false, true, true); });
+            var firstShow = After(p => { p.MarkStartedWithoutWindow(); p.ApplyWindowState(false, true, true); });
+            Assert.Equal(shownAgain, firstShow);
 
-                // A first show that is not activated reads as a tray start's
-                // first show read before: renders, in front.
-                var launchDefaults = After(service, p => { });
-                var firstShowInactive = After(service, p => { p.MarkStartedWithoutWindow(); p.ApplyWindowState(false, true, false); });
-                Assert.Equal(launchDefaults, firstShowInactive);
-            }
-            finally
-            {
-                probe.TakeFirstShow();
-                probe.IsWindowMinimized = minimized;
-                probe.IsAppActive = active;
-            }
+            // A first show that is not activated reads as a tray start's
+            // first show read before: renders, in front.
+            var launchDefaults = After(p => { });
+            var firstShowInactive = After(p => { p.MarkStartedWithoutWindow(); p.ApplyWindowState(false, true, false); });
+            Assert.Equal(launchDefaults, firstShowInactive);
+        }
+
+        [Fact]
+        public void The_service_reads_only_IsWindowMinimized_for_its_mirrors_and_page_lanes()
+        {
+            string service = Text("PadForge.App", "Services", "InputService.cs");
+            Assert.Contains("private bool DisplayMirrorsSuspended()\n            => PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized\n               || BackgroundUiSuspended();", service);
+            Assert.Contains("if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized || BackgroundUiSuspended())\n                return;", service);
+            Assert.Contains("long dashGateMs = ambientProbe.DashboardGateMs;", service);
         }
 
         [Fact]

@@ -1978,10 +1978,13 @@ namespace PadForge.Tests
             Advance(LampArrayBackend.LitReadMs / 2);
             Passes(backend);
             Assert.Equal(LampArrayBackend.LitReadMs / 2, backend.WaitMs);
+            // A link table wakes the worker well inside its 500 ms sleep.
+            Thread.Sleep(20);
             int passes = backend.PassCount;
-            PeripheralOutputs.PublishLinks(new LinkTable(System.Array.Empty<DeviceLinks>()));
+            var clock = System.Diagnostics.Stopwatch.StartNew();
             PeripheralOutputs.PublishLinks(new LinkTable(new[] { new DeviceLinks { Device = System.Guid.NewGuid(), Lighting = new[] { new OutputPath(OutputFamily.LampArrayUnit, BoardPath) } } }));
             Assert.True(SpinWait.SpinUntil(() => backend.PassCount > passes, 30000), "a link table woke the worker");
+            Assert.True(clock.ElapsedMilliseconds < 250, $"the link table woke the worker after {clock.ElapsedMilliseconds} ms");
         }
 
         /// <summary>Windows' switches are read once a second while a unit

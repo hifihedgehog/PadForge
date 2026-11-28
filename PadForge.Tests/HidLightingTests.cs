@@ -770,6 +770,10 @@ namespace PadForge.Tests
             int passes = backend.PassCount;
             Thread.Sleep(50);
             Assert.Equal(passes, backend.PassCount);
+            // A new presence wakes it: a vendor program that stops lets a
+            // unit take back the colors an earlier run left.
+            PeripheralOutputs.Presence = PeripheralOutputs.Presence with { RazerSoftwareRunning = !PeripheralOutputs.Presence.RazerSoftwareRunning };
+            Assert.True(SpinWait.SpinUntil(() => backend.PassCount > passes, 30000), "a presence woke the worker");
             Link(PathOf(Spectrum));
             Light(0x112233);
             Assert.True(SpinWait.SpinUntil(() => Opens > 0, 30000), "the claim opened the keyboard");

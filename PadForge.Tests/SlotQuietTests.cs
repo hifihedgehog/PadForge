@@ -419,6 +419,42 @@ namespace PadForge.Tests
             Assert.True(rig.Pads[0].Setting.OutputState.IsButtonPressed(Gamepad.A));
         }
 
+        /// <summary>A row the gamepad pass drops leaves the slot pure with no
+        /// sensor moving: the dropped-row class alone.</summary>
+        [Fact]
+        public void ADroppedTouchpadRow_LeavesTheSlotPure()
+        {
+            var guid = Guid.NewGuid();
+            var set = new MappingSet();
+            set.Rows.Add(new MappingRow { Target = "ButtonA", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Button 0", DeviceGuid = guid.ToString() } } });
+            set.Rows.Add(new MappingRow { Target = "TouchpadClick", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Touchpad 0 Click", DeviceGuid = guid.ToString() } } });
+            using var rig = new Rig(new[] { guid }, set, () => new PadSetting());
+            rig.Im.SlotQuietForTest = InputManager.SlotQuietMode.On;
+            for (int i = 0; i < 4; i++)
+            {
+                rig.Pass();
+                Assert.Equal(i >= 2, rig.Im.SlotSkippedForTest(0));
+            }
+        }
+
+        /// <summary>A slot with only gamepad rows reuses them while only a
+        /// pad's sensors move: the sensor sameness alone.</summary>
+        [Fact]
+        public void APlainSlot_ReusesItsRowsWhileOnlyTheSensorsMove()
+        {
+            var guid = Guid.NewGuid();
+            var set = new MappingSet();
+            set.Rows.Add(new MappingRow { Target = "ButtonA", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Button 0", DeviceGuid = guid.ToString() } } });
+            using var rig = new Rig(new[] { guid }, set, () => new PadSetting());
+            rig.Im.SlotQuietForTest = InputManager.SlotQuietMode.On;
+            for (int i = 0; i < 5; i++)
+            {
+                rig.Pads[0].Pad.UpdateMotion(0.1f * i, 0, 0, 0, 1, 0);
+                rig.Pass();
+                Assert.Equal(i >= 2, rig.Im.SlotSkippedForTest(0));
+            }
+        }
+
         /// <summary>A configuration decided on is reused only from a pass
         /// that ran more than 250 ms after it, when every provider's answer
         /// from before it has expired.</summary>

@@ -389,9 +389,18 @@
          unstable in-progress work from the HIDMaestro repo. Update by
          copying the Release build of HIDMaestro.Core.dll from the
          HIDMaestro repo into Resources\HIDMaestro\ after tagging a
-         release there. Current: v2.4.0, whose UMDF2 driver is 2.4.0, so
-         the first HIDMaestro controller created after the upgrade installs
-         it. An extended report may run to 1,024 bytes, where 80 was the
+         release there. Current: v2.4.1, whose UMDF2 driver is 2.4.1, the
+         2.4.0 code under the SDK's version, so the first HIDMaestro
+         controller created after the upgrade installs it. dualshock-3
+         sends its native report 0x01 whole (HIDMaestro#78): each button on
+         its own DS3 button, the hat as the D-pad, L2 and R2 analog from
+         the trigger axes its axisMap names, with the accelerometer, the
+         yaw rate, the battery and the pressure bytes. The wired Xbox One
+         and Series presets name their HID device's PID (HMProfile.
+         HidProductId, 045E:02FF), which Game Controllers reads an OEM name
+         under. 23 Xbox profiles carry the device names Windows gives the
+         real pads.
+         v2.4.0 before it has a 2.4.0 UMDF2 driver. An extended report may run to 1,024 bytes, where 80 was the
          most, and a raw report still stops at 256. On an older driver an
          extended report past 80 is refused with
          NotSupportedException. PadForge's largest frame is 78 bytes. Touch

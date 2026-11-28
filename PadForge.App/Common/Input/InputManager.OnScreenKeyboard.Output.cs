@@ -273,7 +273,7 @@ namespace PadForge.Common.Input
                 }
             }
             _oskMenuScan = list.Count == 0 ? Array.Empty<OskMenuRef>() : list.ToArray();
-            _oskWantsTextFocus = focus;
+            SetWantsTextFocus(focus);
         }
 
         // ── A keyboard menu's own HIDMaestro keyboard ──────────

@@ -1429,7 +1429,7 @@ namespace PadForge.Common.Input
             _oskHidClosed = false;
             _oskMenuScan = Array.Empty<OskMenuRef>();
             _oskScanMs = _oskHidCheckedMs = long.MinValue / 2;
-            _oskWantsTextFocus = false;
+            SetWantsTextFocus(false);
             _osk?.Close();
             _oskView = null;
             _oskPublishedVersion = -1;

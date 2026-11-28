@@ -20,9 +20,28 @@ namespace PadForge.Common.Input
     public partial class InputManager
     {
         /// <summary>True while an enabled keyboard menu asks for text focus,
-        /// read by the watcher's thread.</summary>
+        /// read by the watcher's thread. Written through
+        /// <see cref="SetWantsTextFocus"/> alone.</summary>
         private volatile bool _oskWantsTextFocus;
         internal bool OnScreenKeyboardWantsTextFocus => _oskWantsTextFocus;
+
+        // Set each time the ask changes.
+        private readonly AutoResetEvent _oskTextFocusWantChanged = new(false);
+
+        /// <summary>Signaled each time <see cref="OnScreenKeyboardWantsTextFocus"/>
+        /// changes, for the watcher's thread to wait on instead of reading the
+        /// ask on a timer.</summary>
+        internal WaitHandle OnScreenKeyboardTextFocusWantChanged => _oskTextFocusWantChanged;
+
+        /// <summary>Records whether a keyboard menu asks for text focus, and
+        /// signals <see cref="OnScreenKeyboardTextFocusWantChanged"/> when that
+        /// changed.</summary>
+        internal void SetWantsTextFocus(bool wants)
+        {
+            if (_oskWantsTextFocus == wants) return;
+            _oskWantsTextFocus = wants;
+            _oskTextFocusWantChanged.Set();
+        }
 
         private volatile bool _oskFocusEditable;
         private int _oskFocusSeq;
@@ -83,7 +102,7 @@ namespace PadForge.Common.Input
             var w = _oskFocusWatcher;
             _oskFocusWatcher = null;
             w?.Dispose();
-            _oskWantsTextFocus = false;
+            SetWantsTextFocus(false);
         }
     }
 }

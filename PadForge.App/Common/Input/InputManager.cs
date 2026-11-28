@@ -2393,6 +2393,7 @@ namespace PadForge.Common.Input
                                 // eat no layer-gated input.
                                 PublishLayerGatedHookKeys(evaluating: false);
                             }
+                            NoteAssignments();
                         }
                         catch (Exception ex)
                         {
@@ -2420,6 +2421,8 @@ namespace PadForge.Common.Input
                     {
                         try { PublishLayerGatedHookKeys(evaluating: false); }
                         catch (Exception ex) { RaiseEngineError("Focus-suspend hook release", ex); }
+                        try { NoteAssignments(); }
+                        catch (Exception ex) { RaiseEngineError("Focus-suspend assignments", ex); }
                         HoldFineClock(ref fineClock, false);
                         CurrentFrequency = 0;
                         _rateMeter.Reset();
@@ -2543,6 +2546,9 @@ namespace PadForge.Common.Input
                         // UpdateVirtualDevices so a slot destroyed this
                         // tick publishes zeros the same tick.
                         UpdateRumbleAudioLane();
+                        // Whether a slot's devices, their online states or the
+                        // live controllers changed (AssignmentsChanged).
+                        NoteAssignments();
                         _pollLoad.Mark(PollStep.Output);
                         _pollLoad.EndPass();
 

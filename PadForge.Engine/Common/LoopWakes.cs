@@ -58,6 +58,9 @@ namespace PadForge.Engine
             WootingSdk,
             /// <summary>Ticks of a controller's lighting and rumble writer.</summary>
             UserEffects,
+            /// <summary>Ticks among them that repeated a settled Screen Color
+            /// pass and wrote nothing.</summary>
+            UserEffectsRepeat,
             /// <summary>Reads of the running processes (RunningProcessList).</summary>
             ProcessWalk,
             /// <summary>WM_DEVICECHANGE messages the main window heard.</summary>

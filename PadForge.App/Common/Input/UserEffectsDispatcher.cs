@@ -2141,6 +2141,8 @@ namespace PadForge.Common.Input
             if (_config != null)
                 _config.PropertyChanged -= OnConfigChanged;
             _config = null;
+            ClearSettled();
+            _configWatch.Stop();
             // Only remove from the registry if WE are still the registered
             // instance — a fresh dispatcher could have replaced us mid-life
             // (rebind during VC reset) and we shouldn't yank its slot key.
@@ -2455,6 +2457,229 @@ namespace PadForge.Common.Input
 
         private int _benchTicks;
 
+        /// <summary>Test switch: every tick runs its pass, as before a settled
+        /// pass could be repeated. Never set by the app.</summary>
+        internal static bool SettledSkipOffForTest;
+
+        /// <summary>One device a pass visited, as the pass saw it.</summary>
+        private readonly record struct SeenDevice(UserDevice Device, bool Online, string Path, object Input, bool Lit);
+
+        /// <summary>One DualSense or DualShock 4 a pass wrote, and the inputs
+        /// its frame took that no event announces.</summary>
+        private readonly record struct SettledPad(Guid Id, bool IsDs5, string Path, DeviceSlotConfig Config,
+            int Identity, byte Battery, int OutputPath);
+
+        /// <summary>A pass whose every write landed and whose next pass, with
+        /// the same inputs, writes the same frames and moves no state: no
+        /// countdown, drop frame, one-shot, linger, external or mod or macro
+        /// hold, pulse or time-driven mode is in it. Its Screen Color reads are
+        /// in <see cref="Uses"/>.</summary>
+        private sealed class SettledPass
+        {
+            public DeviceSlotConfig Anchor;
+            public KeyValuePair<Guid, DeviceSlotConfig>[] Configs;
+            public long ConfigVersion;
+            public SettingsCollection Settings;
+            public DeviceCollection Devices;
+            public List<Guid> Guids;
+            public Dictionary<Guid, int> Owners;
+            public int GroupMask;
+            public int Player;
+            public bool RoutesReleased;
+            public List<SeenDevice> Seen;
+            public List<SettledPad> Pads;
+            public List<ScreenColor.ScreenColorSource.ScreenUse> Uses;
+        }
+
+        private SettledPass _settled;
+        private long _settledSeq;
+        private long _passCounter;
+        private readonly object _settledLock = new();
+        private readonly ConfigWatch _configWatch = new();
+        private readonly List<Guid> _tickGuids = new();
+        private readonly Dictionary<Guid, int> _tickOwners = new();
+
+        /// <summary>Set by anything in a pass that the next pass would not
+        /// repeat as it is. One per thread, since passes run on several.</summary>
+        [ThreadStatic] private static bool t_unsettled;
+
+        /// <summary>Counts every change to the slot's device configs, which a
+        /// pass reads before it reads any of them.</summary>
+        private sealed class ConfigWatch
+        {
+            private readonly List<DeviceSlotConfig> _watched = new();
+            private long _version;
+
+            internal long Version => System.Threading.Interlocked.Read(ref _version);
+
+            private void OnChanged(object sender, PropertyChangedEventArgs e)
+                => System.Threading.Interlocked.Increment(ref _version);
+
+            /// <summary>Watches the anchor and the slot's device configs, and no
+            /// others. The version after.</summary>
+            internal long Sync(DeviceSlotConfig anchor, IReadOnlyDictionary<Guid, DeviceSlotConfig> configs)
+            {
+                lock (_watched)
+                {
+                    if (!Watches(anchor, configs))
+                    {
+                        foreach (var c in _watched) c.PropertyChanged -= OnChanged;
+                        _watched.Clear();
+                        Add(anchor);
+                        if (configs != null)
+                            foreach (var pair in configs) Add(pair.Value);
+                        System.Threading.Interlocked.Increment(ref _version);
+                    }
+                    return Version;
+                }
+            }
+
+            private void Add(DeviceSlotConfig cfg)
+            {
+                if (cfg == null || _watched.Contains(cfg)) return;
+                _watched.Add(cfg);
+                cfg.PropertyChanged += OnChanged;
+            }
+
+            private bool Watches(DeviceSlotConfig anchor, IReadOnlyDictionary<Guid, DeviceSlotConfig> configs)
+            {
+                int expected = 0;
+                if (anchor != null)
+                {
+                    if (!_watched.Contains(anchor)) return false;
+                    expected++;
+                }
+                if (configs != null)
+                    foreach (var pair in configs)
+                    {
+                        if (pair.Value == null || ReferenceEquals(pair.Value, anchor)) continue;
+                        if (!_watched.Contains(pair.Value)) return false;
+                        expected++;
+                    }
+                return _watched.Count <= expected;
+            }
+
+            internal void Stop()
+            {
+                lock (_watched)
+                {
+                    foreach (var c in _watched) c.PropertyChanged -= OnChanged;
+                    _watched.Clear();
+                    System.Threading.Interlocked.Increment(ref _version);
+                }
+            }
+        }
+
+        private void ClearSettled() => System.Threading.Volatile.Write(ref _settled, null);
+
+        /// <summary>Keeps the newest pass's verdict: a pass captured before
+        /// another cannot replace it.</summary>
+        private void PublishSettled(long seq, SettledPass pass)
+        {
+            lock (_settledLock)
+            {
+                if (seq < _settledSeq) return;
+                _settledSeq = seq;
+                System.Threading.Volatile.Write(ref _settled, pass);
+            }
+        }
+
+        /// <summary>Whether this tick's pass would write what the last settled
+        /// pass wrote, which the pads still hold, and move no state but the
+        /// Screen Color smoothing, which this takes as the pass would. Every
+        /// input the pass reads is the same object with the same values, or an
+        /// event dispatches its change (a battery level, a sound route, a
+        /// device list, a light link). Called on the tick after its pulse
+        /// drain, with no time-driven mode, overlay, rumble or other output
+        /// demand on the slot.</summary>
+        private bool RepeatsSettledPass(DeviceSlotConfig cfg, IReadOnlyDictionary<Guid, DeviceSlotConfig> perDeviceCfgs)
+        {
+            if (SettledSkipOffForTest) return false;
+            var pass = System.Threading.Volatile.Read(ref _settled);
+            if (pass == null || !ReferenceEquals(pass.Anchor, cfg)) return false;
+            if (_configWatch.Version != pass.ConfigVersion) return false;
+            if (!SameConfigs(pass.Configs, perDeviceCfgs)) return false;
+            lock (s_externalStateLock)
+                if (s_externalState.ContainsKey(_padIndex)) return false;
+            if (GameModEffects.AnyHeld || MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Any == true) return false;
+            if (s_audioRoutesReleased != pass.RoutesReleased || !_usbRouteRetryAt.IsEmpty) return false;
+
+            long nowMs = Environment.TickCount64;
+            if (cfg.HasActiveMacroLightbarOverride || ComputePulseIntensity(nowMs, cfg) > 0f) return false;
+            foreach (var pair in pass.Configs)
+                if (pair.Value != null && (pair.Value.HasActiveMacroLightbarOverride || ComputePulseIntensity(nowMs, pair.Value) > 0f))
+                    return false;
+
+            int player = SettingsManager.SlotOrders.GetGlobalSlotNumber(_padIndex);
+            if (player <= 0) player = _padIndex + 1;
+            if (player != pass.Player) return false;
+
+            var settings = SettingsManager.UserSettings;
+            var devices = SettingsManager.UserDevices;
+            if (!ReferenceEquals(settings, pass.Settings) || !ReferenceEquals(devices, pass.Devices)) return false;
+            lock (settings.SyncRoot)
+            {
+                _tickGuids.Clear();
+                _tickOwners.Clear();
+                foreach (var us in settings.Items)
+                    if (us != null && us.MapTo == _padIndex && us.InstanceGuid != Guid.Empty) _tickGuids.Add(us.InstanceGuid);
+                if (!System.Linq.Enumerable.SequenceEqual(_tickGuids, pass.Guids)) return false;
+                int groupMask = 1 << _padIndex;
+                ResolveOwnersAndGroup(settings.Items, _tickGuids, _padIndex,
+                    static slot => _instances.ContainsKey(slot), _tickOwners, ref groupMask);
+                if (groupMask != pass.GroupMask || _tickOwners.Count != pass.Owners.Count) return false;
+                foreach (var owner in _tickOwners)
+                    if (!pass.Owners.TryGetValue(owner.Key, out int was) || was != owner.Value) return false;
+            }
+            bool lit = false;
+            lock (devices.SyncRoot)
+            {
+                int k = 0;
+                foreach (var ud in devices.Items)
+                {
+                    if (ud == null || !pass.Guids.Contains(ud.InstanceGuid)) continue;
+                    if (k >= pass.Seen.Count) return false;
+                    var seen = pass.Seen[k++];
+                    if (!ReferenceEquals(seen.Device, ud) || seen.Online != ud.IsOnline
+                        || !string.Equals(seen.Path, ud.DevicePath, StringComparison.Ordinal)
+                        || !ReferenceEquals(seen.Input, ud.Device) || seen.Lit != IsLitPeripheral(ud))
+                        return false;
+                    lit |= seen.Lit;
+                }
+                if (k != pass.Seen.Count) return false;
+            }
+            if (lit)
+            {
+                Common.Input.Peripherals.GameLightbarCapture.Read(_padIndex, nowMs, out int? fresh, out _);
+                if (fresh != null || MacroKeyColorsProvider?.Invoke(_padIndex)?.Any == true) return false;
+            }
+            foreach (var pad in pass.Pads)
+            {
+                int identity = SettingsManager.SlotOrders.GetIdentityPlayerNumber(pad.Id);
+                if (identity <= 0) identity = player;
+                if (identity != pad.Identity
+                    || (SlotBatteryPercentProvider?.Invoke(_padIndex, pad.Id) ?? (byte)100) != pad.Battery
+                    || AudioPassthroughService.ResolveOutputPath((int)pad.Config.AudioOutputPath, pad.Id) != pad.OutputPath
+                    || PlaysToSpeaker(pad.Id)
+                    || (pad.IsDs5 && AudioPassthroughService.PeekSpeakerPathCleared(pad.Id))
+                    || s_routedOffHeadset.ContainsKey(pad.Id)
+                    || _btBarReleasePending.ContainsKey(pad.Id)
+                    || _failedDeliveries.ContainsKey(pad.Id)
+                    || RemoteLinkOutputRouter.IsClaimedByPeer(pad.Path)
+                    || !ShouldAssertLightbar(_padIndex, pad.Id, false, pad.IsDs5))
+                    return false;
+            }
+            return ScreenColor.ScreenColorSource.TryRepeat(pass.Uses);
+        }
+
+        private static bool SameConfigs(KeyValuePair<Guid, DeviceSlotConfig>[] was, IReadOnlyDictionary<Guid, DeviceSlotConfig> now)
+        {
+            if (was.Length != (now?.Count ?? 0)) return false;
+            foreach (var pair in was)
+                if (!now.TryGetValue(pair.Key, out var cfg) || !ReferenceEquals(cfg, pair.Value)) return false;
+            return true;
+        }
+
         /// <summary>In a bench run, which demand keeps the writer's timer
         /// running, every 300 ticks (about 10 s): each config that needs it
         /// and each other clause of <see cref="HasTimerDemand"/>.</summary>
@@ -2513,6 +2738,7 @@ namespace PadForge.Common.Input
             bool anyReactiveRunning = false;
             bool anyAudioMode = false;
             bool anyTimeDrivenMode = false;
+            bool anyOtherTimeDrivenMode = false;
             bool anyAudioPulseRandom = false;
             bool anyInputReactiveOverlay = false;
             float maxSensitivity = (float)cfg.AudioLightbarSensitivity;
@@ -2528,6 +2754,8 @@ namespace PadForge.Common.Input
                     var devMode = devCfg.LightbarMode;
                     if (IsAnimated(devMode)) anyAnimated = true;
                     if (IsAnimated(devMode) && !IsAudioMode(devMode)) anyTimeDrivenMode = true;
+                    if (IsAnimated(devMode) && !IsAudioMode(devMode) && devMode != LightbarMode.ScreenColor)
+                        anyOtherTimeDrivenMode = true;
                     if (IsAudioMode(devMode))
                     {
                         anyAudioMode = true;
@@ -2549,6 +2777,7 @@ namespace PadForge.Common.Input
                 anyAnimated = IsAnimated(mode);
                 anyAudioMode = IsAudioMode(mode);
                 anyTimeDrivenMode = anyAnimated && !anyAudioMode;
+                anyOtherTimeDrivenMode = anyTimeDrivenMode && mode != LightbarMode.ScreenColor;
                 anyAudioPulseRandom = mode == LightbarMode.AudioPulseRandom;
                 bool overrideActive = cfg.HasActiveMacroLightbarOverride;
                 anyReactiveRunning = overrideActive && cfg.MacroOverrideHoldMode == MacroLightbarHoldMode.Reactive;
@@ -2640,6 +2869,18 @@ namespace PadForge.Common.Input
             // color using its own LightbarMode + palette, so two
             // DualSenses on the slot can flash independently.
             DrainInputPulses();
+
+            // Screen Color whose color has stopped changing writes what the
+            // last pass wrote, so that pass is repeated without its writes
+            // when nothing else on the slot moves.
+            if (!anyAudioMode && !anyOtherTimeDrivenMode && !anyReactiveRunning && !anyInputReactiveOverlay
+                && !outputNeedsDispatch && !keyColorsPaint && !_flydigiHoldsExternal
+                && !ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)
+                && RepeatsSettledPass(cfg, perDeviceCfgs))
+            {
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffectsRepeat);
+                return;
+            }
 
             if (anyAudioMode)
             {
@@ -2936,6 +3177,11 @@ namespace PadForge.Common.Input
                 var picture = ScreenColor.ScreenColorSource.PictureFor(devCfg);
                 if (picture != null) keys = (keys ?? Common.Input.Peripherals.KeyFrame.Empty).WithPicture(picture);
             }
+            // A game color, a mod color, a pulse, a macro color and macro key
+            // colors end or fade at a time no event announces.
+            if (fresh != null || pulseIntensity > 0f || devCfg.ComputeMacroOverrideIntensity() > 0f
+                || MacroKeyColorsProvider?.Invoke(_padIndex)?.Any == true)
+                t_unsettled = true;
             Common.Input.Peripherals.PeripheralOutputs.SetLighting(guid, _padIndex, slotNumber, r, g, b, level, keys,
                 devCfg.LedStripCountsParsed, ColorKeepsChanging(devCfg.LightbarMode, baseModeShows));
             return true;
@@ -3017,6 +3263,17 @@ namespace PadForge.Common.Input
         /// pad or PS Move color. For a refresh only they need.</param>
         private void DispatchSnapshot(bool peripheralsOnly = false)
         {
+            // The pass's Screen Color reads are listed on this thread, and the
+            // list ends with the pass whatever it throws.
+            var outer = ScreenColor.ScreenColorSource.BeginUses();
+            try { DispatchPass(peripheralsOnly); }
+            finally { ScreenColor.ScreenColorSource.EndUses(outer); }
+        }
+
+        private void DispatchPass(bool peripheralsOnly)
+        {
+            ClearSettled();
+            t_unsettled = peripheralsOnly;
             // Snapshot once (Dispose can null the field on the UI thread while a
             // timer-thread dispatch is mid-flight).
             var cfg = _config;
@@ -3073,6 +3330,10 @@ namespace PadForge.Common.Input
             // _config (the slot's selected device) when the per-device
             // dictionary hasn't been wired yet.
             var perDeviceCfgs = SlotPerDeviceConfigsProvider?.Invoke(_padIndex);
+            // Read before any config is: a change after it makes this pass one
+            // the next would not repeat.
+            long configVersion = _configWatch.Sync(cfg, perDeviceCfgs);
+            if (testTarget != Guid.Empty) t_unsettled = true;
 
             var settings = SettingsManager.UserSettings;
             var devices = SettingsManager.UserDevices;
@@ -3134,9 +3395,13 @@ namespace PadForge.Common.Input
             int litPeripherals = 0;
             Dictionary<Guid, bool> peripheralKinds = null;
             bool flydigiAny = false, flydigiHeld = false;
+            var seen = new List<SeenDevice>(guids.Count);
+            var pads = new List<SettledPad>(2);
+            long passSeq;
 
             lock (devices.SyncRoot)
             {
+                passSeq = ++_passCounter;
                 // Per-subsystem override snapshot for this dispatch. Subsystems
                 // the external writer recently touched are mirrored from their
                 // captured bytes; subsystems they didn't touch keep flowing
@@ -3153,6 +3418,8 @@ namespace PadForge.Common.Input
                 // pair after the stop with no timer left to correct it
                 // (#434).
                 var overrides = GetActiveOverrides(_padIndex);
+                lock (s_externalStateLock)
+                    if (s_externalState.ContainsKey(_padIndex)) t_unsettled = true;
                 if (testTarget != Guid.Empty)
                 {
                     overrides.RumbleRight = null;
@@ -3167,6 +3434,7 @@ namespace PadForge.Common.Input
                 byte[] macroLeftTrig = null, macroRightTrig = null;
                 MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Read(
                     Environment.TickCount64, out macroLeftTrig, out macroRightTrig);
+                if (modHold != null || macroLeftTrig != null || macroRightTrig != null) t_unsettled = true;
 
                 foreach (var ud in devices.Items)
                 {
@@ -3179,6 +3447,7 @@ namespace PadForge.Common.Input
                     bool isPs = isDs5 || isDs4;
 
                     if (!guids.Contains(ud.InstanceGuid)) continue;
+                    seen.Add(new SeenDevice(ud, ud.IsOnline, ud.DevicePath, ud.Device, IsLitPeripheral(ud)));
                     if (peripheralsOnly)
                     {
                         if (isPs || !IsLitPeripheral(ud)) continue;
@@ -3206,6 +3475,7 @@ namespace PadForge.Common.Input
                     }
                     if (_deviceWasOffline.Remove(ud.InstanceGuid))
                     {
+                        t_unsettled = true;
                         // The device came back. A USB re-enumeration (and a BT
                         // re-pair) FACTORY-RESETS the pad's audio state: output
                         // path back to headphones, volumes back to defaults,
@@ -3241,6 +3511,7 @@ namespace PadForge.Common.Input
                         && !_btBarReleaseSeen.Contains(ud.InstanceGuid)
                         && PlayStationEffectWriter.IsBluetoothPath(ud.DevicePath))
                     {
+                        t_unsettled = true;
                         _btBarReleaseSeen.Add(ud.InstanceGuid);
                         _btBarReleasePending.TryAdd(ud.InstanceGuid, 0);
                     }
@@ -3258,6 +3529,7 @@ namespace PadForge.Common.Input
                     // live, so it cannot overwrite an overlay or macro color.
                     if (ud.Device is PadForge.Engine.IRelayedFeedbackDevice webPad && webPad.HasLightbar)
                     {
+                        t_unsettled = true;
                         if (owners.TryGetValue(ud.InstanceGuid, out int webOwner) && webOwner != _padIndex)
                             continue;
                         DeviceSlotConfig webCfg = null;
@@ -3293,6 +3565,7 @@ namespace PadForge.Common.Input
                     // HID effect packet. The service is the pad's sole writer.
                     if (ud.VendorId == SonyVid && ud.ProdId == 0x03D5)
                     {
+                        t_unsettled = true;
                         // Single-writer ownership applies to the sphere too
                         // (2026-08-18 audit): a Move assigned to two slots
                         // must not have two dispatchers fighting its color.
@@ -3391,6 +3664,7 @@ namespace PadForge.Common.Input
                             if (flydigiCfg != null)
                             {
                                 flydigiAny = true;
+                                t_unsettled = true;
                                 flydigiHeld |= DriveFlydigiTriggers(ud, flydigi, flydigiCfg, testTarget, nowMs);
                             }
                         }
@@ -3433,6 +3707,7 @@ namespace PadForge.Common.Input
                     _failedDeliveries.TryGetValue(ud.InstanceGuid, out long recoveredThrough);
                     if (_ownedLastDispatch.Add(ud.InstanceGuid) || recoveredThrough != 0)
                     {
+                        t_unsettled = true;
                         _prevHadRumble[ud.InstanceGuid] = true;
                         _prevPadForgeWantsLeftTrig[ud.InstanceGuid] = true;
                         _prevPadForgeWantsRightTrig[ud.InstanceGuid] = true;
@@ -3588,6 +3863,7 @@ namespace PadForge.Common.Input
                     // it presented as "only the lightbar is dead".
                     bool assertLightbar = ShouldAssertLightbar(
                         _padIndex, ud.InstanceGuid, gameDrivenBar, isDs5);
+                    if (!assertLightbar) t_unsettled = true;
 
                     // A game mod's hold (#529) fills each subsystem a game is
                     // not writing within its grace window, after the lightbar
@@ -3658,6 +3934,7 @@ namespace PadForge.Common.Input
                             && nowTickMs - lrR < ImpulseAtLingerMs;
                         bool leftLingerActive  = _impulseLastNonZeroTickLeft.TryGetValue(ud.InstanceGuid, out var lrL)
                             && nowTickMs - lrL < ImpulseAtLingerMs;
+                        if (rightLingerActive || leftLingerActive) t_unsettled = true;
                         if (rightLingerActive && devOverrides.RightTriggerEffect == null)
                             devOverrides.RightTriggerEffect = Ds5EffectSynthesizer.BuildAtVibrationOverrideBlock(impR);
                         if (leftLingerActive && devOverrides.LeftTriggerEffect == null)
@@ -3676,6 +3953,7 @@ namespace PadForge.Common.Input
                         float steerVib = SteeringTriggerVibProvider?.Invoke(_padIndex) ?? 0f;
                         if (steerVib > 0f)
                         {
+                            t_unsettled = true;
                             byte strength = (byte)Math.Clamp((int)(steerVib * 255f), 0, 255);
                             if (devCfg.RightTriggerMode == AdaptiveTriggerMode.Off && devOverrides.RightTriggerEffect == null)
                                 devOverrides.RightTriggerEffect = Ds5EffectSynthesizer.BuildAtVibrationOverrideBlock(strength);
@@ -3686,6 +3964,7 @@ namespace PadForge.Common.Input
                         float steerRes = SteeringAtResistanceProvider?.Invoke(_padIndex) ?? 0f;
                         if (steerRes > 0f)
                         {
+                            t_unsettled = true;
                             byte force = (byte)Math.Clamp((int)(steerRes * 255f), 0, 255);
                             if (devCfg.RightTriggerMode == AdaptiveTriggerMode.Off && devOverrides.RightTriggerEffect == null)
                                 devOverrides.RightTriggerEffect = Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(force);
@@ -3705,6 +3984,7 @@ namespace PadForge.Common.Input
                     var devState = _deviceStates.TryGetValue(ud.InstanceGuid, out var ds) ? ds : null;
                     uint devPulseColor = devState?.PulseColor ?? 0;
                     float devPulseIntensity = ComputePulseIntensity(nowMs, devCfg);
+                    if (devPulseIntensity > 0f || devCfg.ComputeMacroOverrideIntensity() > 0f) t_unsettled = true;
 
                     // Rumble enable gating — clear validFlag0 bit 0 once
                     // PadForge's own rumble has been zero for one full
@@ -3719,6 +3999,7 @@ namespace PadForge.Common.Input
                     bool prevHadRumble = _prevHadRumble.TryGetValue(ud.InstanceGuid, out var phr) && phr;
                     bool assertRumbleEnable = padForgeHasRumble || prevHadRumble;
                     _prevHadRumble[ud.InstanceGuid] = padForgeHasRumble;
+                    if (assertRumbleEnable) t_unsettled = true;
 
                     // One rumble state on the wire from both writers. The
                     // pass-through lane forwards a game's frames to this same
@@ -3796,6 +4077,12 @@ namespace PadForge.Common.Input
                     bool assertPips = pipsGate.Assert
                         | ModHoldEnded(_prevModPips, ud.InstanceGuid, modFill.PlayerLights);
                     _prevPadForgeWantsPips[ud.InstanceGuid] = pipsGate.NextPrev;
+                    // A gate that moved or a hold that ended asserts once.
+                    if (rightTrigGate.NextPrev != prevPadForgeWantsRightAt || leftTrigGate.NextPrev != prevPadForgeWantsLeftAt
+                        || micLedGate.NextPrev != prevWantsMicLed || pipsGate.NextPrev != prevWantsPips
+                        || assertRightTrig != rightTrigGate.Assert || assertLeftTrig != leftTrigGate.Assert
+                        || assertMicLed != micLedGate.Assert || assertPips != pipsGate.Assert)
+                        t_unsettled = true;
 
                     // Bounded unmute burst. Counts down per dispatch and
                     // then stops, so an external program's deliberate mute
@@ -3804,6 +4091,7 @@ namespace PadForge.Common.Input
                         ? mb : AudioMuteBurstFrames;
                     bool assertAudioMute = muteBurst > 0;
                     _audioMuteBurstLeft[ud.InstanceGuid] = muteBurst > 0 ? muteBurst - 1 : 0;
+                    if (muteBurst > 0) t_unsettled = true;
 
                     // Headphone volume: assert the enable bit while the
                     // audio-hardware claim burst runs or when the configured
@@ -3863,6 +4151,7 @@ namespace PadForge.Common.Input
                         : -1;
                     if (ds4UsbRoute < 0) _usbRouteRetryAt.TryRemove(ud.InstanceGuid, out _);
                     else if (!UsbRouteRetryDue(ud.InstanceGuid, nowMs)) ds4UsbRoute = -1;
+                    if (hpChanged || pathChanged || ds4MicArmed || ds4UsbRoute >= 0) t_unsettled = true;
                     // Track whether THIS tick wrote a trigger effect for
                     // either source — PadForge cfg OR a dispatcher-injected
                     // override (external mirror, impulse-trigger → AT
@@ -3917,6 +4206,7 @@ namespace PadForge.Common.Input
                         // the stale-skip drops must leave it armed.
                         bool btConnectRelease = isDs5
                             && _btBarReleasePending.ContainsKey(ud.InstanceGuid);
+                        if (btConnectRelease) t_unsettled = true;
                         var fields = isDs5
                             ? Ds5EffectSynthesizer.BuildFields(
                                 devCfg, devPeak, nowMs,
@@ -3970,6 +4260,7 @@ namespace PadForge.Common.Input
                             bool userPathForced = pathVal > 0;
                             if (PlaysToSpeaker(ud.InstanceGuid))
                             {
+                                t_unsettled = true;
                                 int master = SoundMacroService.GetSlotVolume(_padIndex);
                                 byte spkVol = master <= 0
                                     ? (byte)0
@@ -3998,6 +4289,7 @@ namespace PadForge.Common.Input
                                     && (cleared || lastPath > (int)AudioOutputPath.StereoHeadset
                                         || s_routedOffHeadset.ContainsKey(ud.InstanceGuid)))
                                 {
+                                    t_unsettled = true;
                                     fields["validFlag0"] = (byte)((byte)fields["validFlag0"] | 0x80);
                                     fields["validFlag1"] = (byte)((byte)fields["validFlag1"] | 0x80);
                                     fields["audioControlFlags"] = (byte)0;
@@ -4047,9 +4339,12 @@ namespace PadForge.Common.Input
                             speakerCleared,
                             btConnectRelease ? ud.InstanceGuid : Guid.Empty,
                             (hpVol, pathVal, ds4MicArmed, ds4UsbRoute)));
+                        if (RemoteLinkOutputRouter.IsPeerPath(path)) t_unsettled = true;
+                        pads.Add(new SettledPad(ud.InstanceGuid, isDs5, path, devCfg, devPlayerNumber, pctByte, pathVal));
                     }
                     catch
                     {
+                        t_unsettled = true;
                         // Best-effort: a failed synthesis on one device shouldn't
                         // prevent the dispatcher from servicing the rest of
                         // the slot's mapped Sony pads on the next tick.
@@ -4060,13 +4355,33 @@ namespace PadForge.Common.Input
             _litPeripherals = litPeripherals;
             _peripheralKinds = peripheralKinds ?? EmptyPeripheralKinds;
             if (!peripheralsOnly) NoteFlydigiSlot(flydigiAny, flydigiHeld);
+            var settled = new SettledPass
+            {
+                Anchor = cfg,
+                Configs = perDeviceCfgs == null ? Array.Empty<KeyValuePair<Guid, DeviceSlotConfig>>() : System.Linq.Enumerable.ToArray(perDeviceCfgs),
+                ConfigVersion = configVersion,
+                Settings = settings,
+                Devices = devices,
+                Guids = guids,
+                Owners = owners,
+                GroupMask = groupMask,
+                Player = playerNumber,
+                RoutesReleased = s_audioRoutesReleased,
+                Seen = seen,
+                Pads = pads,
+                Uses = ScreenColor.ScreenColorSource.CurrentUses,
+            };
 
             // Lock released. Do the blocking HID I/O here, serialized against
             // every other dispatch's writes and ordered by capture sequence so
             // the newest captured frame is the one that survives on each
             // device. See the s_writeGate notes at the field declaration for
             // why this gate is a leaf and not an outer dispatch lock.
-            if (pending.Count == 0) return;
+            if (pending.Count == 0)
+            {
+                PublishSettled(passSeq, t_unsettled ? null : settled);
+                return;
+            }
             bool deliveryStateChanged = false;
             List<(Guid Device, long Seq, (int HeadphoneVolume, int OutputPath, bool Ds4MicArmed, int Ds4UsbRoute) Audio)> delivered = null;
             lock (s_writeGate)
@@ -4081,21 +4396,29 @@ namespace PadForge.Common.Input
                         // frame carries motor bytes the newer one just zeroed
                         // and no further dispatch is scheduled to correct it.
                         if (s_lastWriteSeq.TryGetValue(w.Path, out var last) && last > w.Seq)
+                        {
+                            t_unsettled = true;
                             continue;
+                        }
                         if (w.Seq < System.Threading.Interlocked.Read(ref s_audioReleaseSeq)
                             && (DeliveredRoute(w.Fields, out _) > 0 || LowersHeadphones(w.Fields, out _)))
+                        {
+                            t_unsettled = true;
                             continue;
+                        }
                         // A prebuilt frame has not re-armed the transitions
                         // lost by a later failure. Let the retry build fresh state.
                         if (_failedDeliveries.TryGetValue(w.Device, out long failedAt)
                             && failedAt > w.RecoveredThrough)
                         {
+                            t_unsettled = true;
                             deliveryStateChanged = true;
                             continue;
                         }
                         s_lastWriteSeq[w.Path] = w.Seq;
                         if (!PlayStationEffectWriter.Write(w.Path, w.Profile, w.Fields, out bool routeLanded))
                         {
+                            t_unsettled = true;
                             _failedDeliveries[w.Device] = w.Seq;
                             deliveryStateChanged = true;
                             continue;
@@ -4119,6 +4442,7 @@ namespace PadForge.Common.Input
                         if (routeLanded) NoteDeliveredRoute(w.Device, w.Path, w.Profile, w.Fields);
                         else
                         {
+                            t_unsettled = true;
                             audio.Ds4UsbRoute = -1;
                             _usbRouteRetryAt[w.Device] = Environment.TickCount64 + UsbRouteRetryMs;
                             deliveryStateChanged = true;
@@ -4128,18 +4452,23 @@ namespace PadForge.Common.Input
                         // for it, so it put back nothing, and never saw what the
                         // frame just listed.
                         if (w.Seq < System.Threading.Interlocked.Read(ref s_audioReleaseSeq))
+                        {
+                            t_unsettled = true;
                             LetGoOfEveryListedPad();
+                        }
                         // The audio values are committed once the gate is
                         // released, which takes nothing while held.
                         (delivered ??= new()).Add((w.Device, w.Seq, audio));
                     }
                     catch
                     {
+                        t_unsettled = true;
                         _failedDeliveries[w.Device] = w.Seq;
                         deliveryStateChanged = true;
                     }
                 }
             }
+            PublishSettled(passSeq, t_unsettled ? null : settled);
             if (delivered != null)
                 foreach (var d in delivered)
                     CommitDeliveredAudio(d.Device, d.Seq, d.Audio);

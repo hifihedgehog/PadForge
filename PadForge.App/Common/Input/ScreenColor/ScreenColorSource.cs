@@ -112,11 +112,138 @@ namespace PadForge.Common.Input.ScreenColor
                 }
                 float step = ScreenColorMath.SmoothingStep(now - result.LastMs, key.Smoothing);
                 result.LastMs = now;
-                result.R += (((result.Target >> 16) & 0xFF) - result.R) * step;
-                result.G += (((result.Target >> 8) & 0xFF) - result.G) * step;
-                result.B += ((result.Target & 0xFF) - result.B) * step;
-                return (ToByte(result.R), ToByte(result.G), ToByte(result.B));
+                result.R = Toward(result.R, (result.Target >> 16) & 0xFF, step);
+                result.G = Toward(result.G, (result.Target >> 8) & 0xFF, step);
+                result.B = Toward(result.B, result.Target & 0xFF, step);
+                var color = (ToByte(result.R), ToByte(result.G), ToByte(result.B));
+                t_uses?.Add(new ScreenUse(key, result, result.Frame, (color.Item1 << 16) | (color.Item2 << 8) | color.Item3, null));
+                return color;
             }
+        }
+
+        /// <summary>One smoothing step of one channel, the same arithmetic for a
+        /// read and for its repeat (<see cref="TryRepeat"/>).</summary>
+        private static float Toward(float now, int target, float step) => now + (target - now) * step;
+
+        /// <summary>What one read handed a light: the result it came from, the
+        /// picture behind it, and the color or the picture it gave.</summary>
+        internal sealed class ScreenUse
+        {
+            internal readonly object Key;
+            internal readonly object Result;
+            internal readonly ScreenFrame Frame;
+            internal readonly int Rgb;
+            internal readonly ScreenPicture Picture;
+
+            internal ScreenUse(object key, object result, ScreenFrame frame, int rgb, ScreenPicture picture)
+            {
+                Key = key;
+                Result = result;
+                Frame = frame;
+                Rgb = rgb;
+                Picture = picture;
+            }
+        }
+
+        [ThreadStatic] private static List<ScreenUse> t_uses;
+
+        /// <summary>Starts a list, on this thread, of every read
+        /// <see cref="ColorFor"/> and <see cref="PictureFor"/> answer until
+        /// <see cref="EndUses"/>. The list it replaces, which
+        /// <see cref="EndUses"/> puts back.</summary>
+        internal static List<ScreenUse> BeginUses()
+        {
+            var outer = t_uses;
+            t_uses = new List<ScreenUse>();
+            return outer;
+        }
+
+        /// <summary>The reads listed on this thread since <see cref="BeginUses"/>.</summary>
+        internal static List<ScreenUse> CurrentUses => t_uses;
+
+        /// <summary>Ends this thread's list and puts back <paramref name="outer"/>.</summary>
+        internal static void EndUses(List<ScreenUse> outer) => t_uses = outer;
+
+        /// <summary>Reads again every result <paramref name="uses"/> came from,
+        /// as <see cref="ColorFor"/> and <see cref="PictureFor"/> would now, and
+        /// keeps the reads only when each would hand its light what it handed it
+        /// then, from the same picture. True then: each result took the one
+        /// smoothing step a read takes, and the lights need nothing new. False
+        /// changes nothing but the capture's last read, which every read
+        /// sets.</summary>
+        internal static bool TryRepeat(IReadOnlyList<ScreenUse> uses)
+        {
+            long now = Now;
+            lock (s_gate)
+            {
+                foreach (var use in uses)
+                {
+                    var key = (ResultKey)use.Key;
+                    var frame = WorkerFor(key.Display)?.Latest;
+                    if (use.Result is ColorResult color)
+                    {
+                        if (!s_colors.TryGetValue(key, out var held) || !ReferenceEquals(held, color)) return false;
+                        if (!ReferenceEquals(color.Frame, use.Frame) || (frame != null && !ReferenceEquals(frame, color.Frame))) return false;
+                        float step = ScreenColorMath.SmoothingStep(now - color.LastMs, key.Smoothing);
+                        int rgb = (ToByte(Toward(color.R, (color.Target >> 16) & 0xFF, step)) << 16)
+                            | (ToByte(Toward(color.G, (color.Target >> 8) & 0xFF, step)) << 8)
+                            | ToByte(Toward(color.B, color.Target & 0xFF, step));
+                        if (rgb != use.Rgb) return false;
+                    }
+                    else if (use.Result is PictureResult picture)
+                    {
+                        if (!s_pictures.TryGetValue(key, out var held) || !ReferenceEquals(held, picture)) return false;
+                        if (!ReferenceEquals(picture.Frame, use.Frame) || (frame != null && !ReferenceEquals(frame, picture.Frame))) return false;
+                        if (use.Picture == null || !ReferenceEquals(picture.Picture, use.Picture)) return false;
+                        float step = ScreenColorMath.SmoothingStep(now - picture.LastMs, key.Smoothing);
+                        if (!picture.Picture.SameCells(picture.Cols, picture.Rows, StepCells(picture, step, commit: false))) return false;
+                    }
+                    else return false;
+                }
+                var stepped = new HashSet<object>(ReferenceEqualityComparer.Instance);
+                foreach (var use in uses)
+                {
+                    if (!stepped.Add(use.Result)) continue;
+                    var key = (ResultKey)use.Key;
+                    if (use.Result is ColorResult color)
+                    {
+                        float step = ScreenColorMath.SmoothingStep(now - color.LastMs, key.Smoothing);
+                        color.LastMs = now;
+                        color.R = Toward(color.R, (color.Target >> 16) & 0xFF, step);
+                        color.G = Toward(color.G, (color.Target >> 8) & 0xFF, step);
+                        color.B = Toward(color.B, color.Target & 0xFF, step);
+                    }
+                    else if (use.Result is PictureResult picture)
+                    {
+                        float step = ScreenColorMath.SmoothingStep(now - picture.LastMs, key.Smoothing);
+                        picture.LastMs = now;
+                        StepCells(picture, step, commit: true);
+                    }
+                }
+                return true;
+            }
+        }
+
+        /// <summary>A picture's cells one smoothing step on, and with
+        /// <paramref name="commit"/> that step taken.</summary>
+        private static int[] StepCells(PictureResult result, float step, bool commit)
+        {
+            var cells = new int[result.Target.Length];
+            for (int i = 0; i < cells.Length; i++)
+            {
+                int target = result.Target[i];
+                float r = Toward(result.Now[i * 3], (target >> 16) & 0xFF, step);
+                float g = Toward(result.Now[i * 3 + 1], (target >> 8) & 0xFF, step);
+                float b = Toward(result.Now[i * 3 + 2], target & 0xFF, step);
+                if (commit)
+                {
+                    result.Now[i * 3] = r;
+                    result.Now[i * 3 + 1] = g;
+                    result.Now[i * 3 + 2] = b;
+                }
+                cells[i] = (ToByte(r) << 16) | (ToByte(g) << 8) | ToByte(b);
+            }
+            return cells;
         }
 
         /// <summary>The chosen area as a picture for a device's lights, or null
@@ -153,20 +280,17 @@ namespace PadForge.Common.Input.ScreenColor
                     }
                     result.Target = target;
                 }
-                if (result.Target == null) return null;
+                if (result.Target == null)
+                {
+                    t_uses?.Add(new ScreenUse(key, result, result.Frame, 0, null));
+                    return null;
+                }
                 float step = ScreenColorMath.SmoothingStep(now - result.LastMs, key.Smoothing);
                 result.LastMs = now;
-                var cells = new int[result.Target.Length];
-                for (int i = 0; i < cells.Length; i++)
-                {
-                    int target = result.Target[i];
-                    float r = result.Now[i * 3] += (((target >> 16) & 0xFF) - result.Now[i * 3]) * step;
-                    float g = result.Now[i * 3 + 1] += (((target >> 8) & 0xFF) - result.Now[i * 3 + 1]) * step;
-                    float b = result.Now[i * 3 + 2] += ((target & 0xFF) - result.Now[i * 3 + 2]) * step;
-                    cells[i] = (ToByte(r) << 16) | (ToByte(g) << 8) | ToByte(b);
-                }
+                var cells = StepCells(result, step, commit: true);
                 if (result.Picture == null || !result.Picture.SameCells(result.Cols, result.Rows, cells))
                     result.Picture = new ScreenPicture(result.Cols, result.Rows, cells);
+                t_uses?.Add(new ScreenUse(key, result, result.Frame, 0, result.Picture));
                 return result.Picture;
             }
         }

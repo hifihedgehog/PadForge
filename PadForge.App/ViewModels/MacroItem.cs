@@ -1868,8 +1868,8 @@ namespace PadForge.ViewModels
         private bool _carriesPressure;
 
         /// <summary>
-        /// True on a slot whose preset sends button pressure, the
-        /// DualShock 3 (SIXAXIS): Full (#530). Stamped by PadViewModel
+        /// True on a slot whose preset sends button pressure, either
+        /// DualShock 3 preset (#530). Stamped by PadViewModel
         /// beside ButtonStyle and handed to every action, whose axis
         /// pickers offer the ten pressure targets only then.
         /// </summary>

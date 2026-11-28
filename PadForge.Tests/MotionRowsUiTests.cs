@@ -88,7 +88,6 @@ namespace PadForge.Tests
         }
 
         [Theory]
-        [InlineData(VirtualControllerType.PlayStation, "dualshock-3", true)]
         [InlineData(VirtualControllerType.Nintendo, "switch2-pro-controller", true)]
         [InlineData(VirtualControllerType.Nintendo, "switch2-pro-controller-composite", false)]
         [InlineData(VirtualControllerType.PlayStation, "dualsense-composite", false)]
@@ -109,15 +108,18 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>The DualShock 3 (SIXAXIS): Full's report carries the
-        /// accelerometer and the yaw rate but no pitch or roll rate, so a
+        /// <summary>A DualShock 3 preset's report carries the accelerometer
+        /// and the yaw rate but no pitch or roll rate (the plain preset's from
+        /// HIDMaestro 2.4.1), so a
         /// Speed turn on Motion Pitch or Roll reaches the game only as tilt.
         /// The note sits on those two rows in Speed mode and leaves with
         /// Angle mode, which leans the accelerometer the report carries.</summary>
-        [Fact]
-        public void TheFullPresetNotesASpeedPitchOrRollTurn()
+        [Theory]
+        [InlineData("dualshock-3-full")]
+        [InlineData("dualshock-3")]
+        public void ADualShock3PresetNotesASpeedPitchOrRollTurn(string preset)
         {
-            var vm = Grid(VirtualControllerType.PlayStation, "dualshock-3-full");
+            var vm = Grid(VirtualControllerType.PlayStation, preset);
             MappingItem RowOf(string target) => vm.Mappings.Single(m => m.TargetSettingName == target);
             string note = Strings.Instance.Pad_Mapping_MotionPitchRollRateNote;
             var pitch = RowOf(MappingSetMigrator.MotionPitchTarget);
@@ -140,11 +142,13 @@ namespace PadForge.Tests
         public void SwitchingPresetsMovesTheNote()
         {
             var vm = Grid(VirtualControllerType.PlayStation, "dualshock-4-v1");
-            Assert.All(vm.Mappings, m => Assert.False(m.PresetCarriesNoMotion));
+            Assert.All(vm.Mappings, m => Assert.False(m.PresetCarriesNoPitchRollRate));
             vm.ProfileId = "dualshock-3";
-            Assert.True(vm.Mappings.Single(m => m.TargetSettingName == MappingSetMigrator.MotionYawTarget).PresetCarriesNoMotion);
-            vm.ProfileId = "dualsense-composite";
+            Assert.True(vm.Mappings.Single(m => m.TargetSettingName == MappingSetMigrator.MotionPitchTarget).PresetCarriesNoPitchRollRate);
+            // The plain DualShock 3 carries motion from HIDMaestro 2.4.1.
             Assert.All(vm.Mappings, m => Assert.False(m.PresetCarriesNoMotion));
+            vm.ProfileId = "dualsense-composite";
+            Assert.All(vm.Mappings, m => Assert.False(m.PresetCarriesNoPitchRollRate));
         }
 
         // ── The rows ──

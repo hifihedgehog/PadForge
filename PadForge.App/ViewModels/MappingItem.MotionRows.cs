@@ -104,13 +104,13 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Set by the grid builder on the Motion rows of a preset
-        /// whose report carries no motion (DualShock 3, Switch 2 Pro, plain
-        /// Steam Deck).</summary>
+        /// whose report carries no motion (Switch 2 Pro, plain Steam
+        /// Deck).</summary>
         public bool PresetCarriesNoMotion { get; init; }
 
         /// <summary>Set by the grid builder on the Motion rows of a preset
-        /// whose report carries no pitch or roll rate (DualShock 3
-        /// (SIXAXIS): Full). The note shows on Motion Pitch and Roll in
+        /// whose report carries no pitch or roll rate (the two DualShock 3
+        /// presets). The note shows on Motion Pitch and Roll in
         /// Speed mode.</summary>
         public bool PresetCarriesNoPitchRollRate { get; init; }
 

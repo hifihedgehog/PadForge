@@ -475,8 +475,8 @@ namespace PadForge.ViewModels
                         //
                         // A live change fills, from the slot's pads, what the
                         // new preset's default maps and the outgoing one's
-                        // does not: the DualShock 3 (SIXAXIS): Full's
-                        // pressure rows (discussion #476), and the touchpad,
+                        // does not: a DualShock 3 preset's pressure rows
+                        // (discussion #476), and the touchpad,
                         // Mic Mute and Edge rows a DualShock 3 preset withheld
                         // at assign. Merged into the set before the rebuild
                         // for the reason the Extended branch gives. A restore
@@ -3234,8 +3234,8 @@ namespace PadForge.ViewModels
             Mappings.Add(new MappingItem(isPlayStation ? "L2" : Strings.Instance.Btn_LeftTrigger, "LeftTrigger", MappingCategory.Triggers));
             Mappings.Add(new MappingItem(isPlayStation ? "R2" : Strings.Instance.Btn_RightTrigger, "RightTrigger", MappingCategory.Triggers));
 
-            // Button pressure (discussion #476): only the DualShock 3
-            // (SIXAXIS): Full preset's report carries it.
+            // Button pressure (discussion #476): only the two DualShock 3
+            // presets' reports carry it.
             if (isPlayStation
                 && PadForge.Common.Input.HMaestroProfileCatalog.ReportCarriesPressure(ProfileId))
                 AddPressureRows();
@@ -7395,8 +7395,8 @@ namespace PadForge.ViewModels
                 or VirtualControllerType.Nintendo
                 ? _profileId : null;
 
-        /// <summary>True when the slot's preset sends button pressure, the
-        /// DualShock 3 (SIXAXIS): Full, the rule the pressure mapping rows
+        /// <summary>True when the slot's preset sends button pressure, either
+        /// DualShock 3 preset, the rule the pressure mapping rows
         /// follow. The macro editor offers the pressure targets then (#530).</summary>
         private bool SlotCarriesPressure =>
             _outputType == VirtualControllerType.PlayStation

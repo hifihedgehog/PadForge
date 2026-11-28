@@ -812,10 +812,8 @@ namespace PadForge.Common.Input
             || string.Equals(p.Id, "switch2-pro-controller-composite", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
-        /// True for the three presets in the motion-carrying families whose
-        /// input report has no motion field: the DualShock 3 (its HM profile
-        /// declares no extended report, and PadForge has no packer for it),
-        /// the plain Switch 2 Pro (its report 0x09 carries no IMU data, the
+        /// True for the two presets in the motion-carrying families whose
+        /// input report has no motion field: the plain Switch 2 Pro (its report 0x09 carries no IMU data, the
         /// controller-slots page says the same, and its composite persona's
         /// report 0x05 carries both sensors), and the plain Steam Deck
         /// (its standard 10-byte report has no motion field, its HM profile
@@ -823,31 +821,34 @@ namespace PadForge.Common.Input
         /// composite). Their Motion rows still feed the motion server.
         /// </summary>
         internal static bool ReportCarriesNoMotion(string profileId) =>
-            string.Equals(profileId, "dualshock-3", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(profileId, "switch2-pro-controller", StringComparison.OrdinalIgnoreCase)
+            string.Equals(profileId, "switch2-pro-controller", StringComparison.OrdinalIgnoreCase)
             || string.Equals(profileId, "steam-deck", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
-        /// True for the preset whose report carries motion but no pitch or
-        /// roll rate: the DualShock 3 (SIXAXIS): Full, whose extended report
-        /// carries the accelerometer and the yaw rate only, as the pad does.
+        /// True for the presets whose report carries motion but no pitch or
+        /// roll rate: the two DualShock 3 presets, whose reports carry the
+        /// accelerometer and the yaw rate only, as the pad does. The plain
+        /// dualshock-3 sends them from HIDMaestro 2.4.1, whose report 0x01
+        /// carries the Full preset's fields at the pad's own offsets
+        /// (HIDMaestro#78).
         /// A Speed turn on its Motion Pitch or Roll row reaches the game only
         /// as tilt, which the slot's motion composes into the accelerometer
         /// only while no real accelerometer is mapped.
         /// </summary>
-        internal static bool ReportCarriesNoPitchRollRate(string profileId) =>
-            string.Equals(profileId, "dualshock-3-full", StringComparison.OrdinalIgnoreCase);
+        internal static bool ReportCarriesNoPitchRollRate(string profileId) => IsDualShock3(profileId);
 
         /// <summary>
-        /// True for the preset whose report carries button pressure: the
-        /// DualShock 3 (SIXAXIS): Full, HIDMaestro 1.10.0's form of the pad
-        /// that Sony's sixaxis driver and DsHidMini's SXS mode present, and
-        /// the one PCSX2 and RPCS3 read pressure from (discussion #476). Its
-        /// slots grow the ten pressure rows. An id, not a descriptor read,
-        /// because the SDK keeps the profile's sixaxis flag internal.
+        /// True for the presets whose report carries button pressure: the
+        /// two DualShock 3 presets. The DualShock 3 (SIXAXIS): Full is
+        /// HIDMaestro 1.10.0's form of the pad that Sony's sixaxis driver and
+        /// DsHidMini's SXS mode present, the one PCSX2 and RPCS3 read
+        /// pressure from (discussion #476), and from HIDMaestro 2.4.1 the
+        /// plain preset's report 0x01 carries the ten pressure bytes too
+        /// (HIDMaestro#78). Their slots grow the ten pressure rows. An id,
+        /// not a descriptor read, because the SDK keeps the profile's
+        /// sixaxis flag internal.
         /// </summary>
-        internal static bool ReportCarriesPressure(string profileId) =>
-            string.Equals(profileId, "dualshock-3-full", StringComparison.OrdinalIgnoreCase);
+        internal static bool ReportCarriesPressure(string profileId) => IsDualShock3(profileId);
 
         /// <summary>
         /// True for the two DualShock 3 presets, dualshock-3 and

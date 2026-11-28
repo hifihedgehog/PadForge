@@ -438,11 +438,11 @@ namespace PadForge.Tests
 
         [Theory]
         [InlineData(VirtualControllerType.PlayStation, Full, true)]
-        [InlineData(VirtualControllerType.PlayStation, "dualshock-3", false)]
+        [InlineData(VirtualControllerType.PlayStation, "dualshock-3", true)]
         [InlineData(VirtualControllerType.PlayStation, "dualsense", false)]
         [InlineData(VirtualControllerType.Xbox, Full, false)]
         [InlineData(VirtualControllerType.Extended, Full, false)]
-        public void ALoadedMacro_CarriesPressureOnTheFullPresetAlone(VirtualControllerType type, string profile, bool expected)
+        public void ALoadedMacro_CarriesPressureOnTheDualShock3PresetsAlone(VirtualControllerType type, string profile, bool expected)
         {
             var m = new MacroItem { Name = "Load" };
             m.Actions.Add(Action(MacroActionType.AxisHold, MacroAxisTarget.LeftTrigger, 100));
@@ -469,7 +469,7 @@ namespace PadForge.Tests
             Assert.True(macro.Actions.Last().CarriesPressure);
 
             // Another preset on the slot clears it on the macro and its actions.
-            Restore(vm, "dualshock-3");
+            Restore(vm, "dualshock-4-v2");
             Assert.False(macro.CarriesPressure);
             Assert.All(macro.Actions, a => Assert.False(a.CarriesPressure));
 

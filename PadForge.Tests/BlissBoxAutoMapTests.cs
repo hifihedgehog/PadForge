@@ -379,8 +379,10 @@ namespace PadForge.Tests
             var ps = Default(Port(12), VirtualControllerType.PlayStation, "dualshock-3-full");
             Assert.Equal(new[] { 14, 13, 15, 12, 16, 17, 10, 11, 9, 8 }.Select(A),
                 MappingSetMigrator.PressureTargets.Select(t => (string)typeof(PadSetting).GetProperty(t).GetValue(ps)));
-            // Other presets and other pads carry none.
-            Assert.True(string.IsNullOrEmpty(Default(Port(12), VirtualControllerType.PlayStation, "dualshock-3").PressureButtonA));
+            // The plain DualShock 3 preset carries it alike (HIDMaestro
+            // 2.4.1). Other presets and other pads carry none.
+            Assert.Equal(A(14), Default(Port(12), VirtualControllerType.PlayStation, "dualshock-3").PressureButtonA);
+            Assert.True(string.IsNullOrEmpty(Default(Port(12), VirtualControllerType.PlayStation, "dualshock-4-v2").PressureButtonA));
             Assert.True(string.IsNullOrEmpty(Default(Port(), VirtualControllerType.PlayStation, "dualshock-3-full", controller: 115).PressureButtonA));
             // A pressure axis missing from the port's list stays unbound.
             Assert.True(string.IsNullOrEmpty(Default(Port(5), VirtualControllerType.PlayStation, "dualshock-3-full").PressureButtonA));

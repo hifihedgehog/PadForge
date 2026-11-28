@@ -8,7 +8,7 @@ namespace PadForge.Common.Input
     /// <summary>
     /// The button pressure rows (discussion #476): how hard cross, circle,
     /// square, triangle, L1, R1 and the four D-pad directions are pressed,
-    /// which the DualShock 3 (SIXAXIS): Full preset's report carries.
+    /// which the reports of the two DualShock 3 presets carry.
     ///
     /// <para>Step 3 reads each row like a trigger, once per device pass, the
     /// way the Motion rows are read. Step 4 takes the harder press per button
@@ -36,7 +36,7 @@ namespace PadForge.Common.Input
         private readonly bool[] _pressureHasRows = new bool[MaxPads];
 
         /// <summary>True when the slot's preset carries button pressure: a
-        /// PlayStation slot on the DualShock 3 (SIXAXIS): Full.</summary>
+        /// PlayStation slot on either DualShock 3 preset.</summary>
         internal bool SlotCarriesPressure(int slot)
             => slot >= 0 && slot < MaxPads
             && SlotControllerTypes[slot] == VirtualControllerType.PlayStation

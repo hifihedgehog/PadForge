@@ -1085,8 +1085,8 @@ namespace PadForge.Common.Input
         /// physical pad reported via SDL. For non-Sony or sensor-less
         /// physicals, supply zeros / Has=false and the encoder writes
         /// zeros to those positions. The slot's button pressure (discussion
-        /// #476) rides along too, which only the DualShock 3 (SIXAXIS): Full
-        /// preset's report carries, and <see cref="PressureOnTheWire"/>
+        /// #476) rides along too, which only the two DualShock 3 presets'
+        /// reports carry, and <see cref="PressureOnTheWire"/>
         /// sends each button's pressure only while the frame presses
         /// it.</summary>
         public void SubmitGamepadState(

@@ -192,7 +192,6 @@ namespace PadForge.Tests
         }
 
         [Theory]
-        [InlineData(VirtualControllerType.PlayStation, "dualshock-3")]
         [InlineData(VirtualControllerType.PlayStation, "dualshock-4-v2")]
         [InlineData(VirtualControllerType.PlayStation, "dualsense")]
         [InlineData(VirtualControllerType.Xbox, "xbox-360-wired")]
@@ -375,7 +374,7 @@ namespace PadForge.Tests
             rig.Poll();
             Assert.Equal(200, rig.Manager.CombinedPressureStates[0].ButtonA);
 
-            rig.Manager.SlotProfileIds[0] = "dualshock-3";
+            rig.Manager.SlotProfileIds[0] = "dualshock-4-v2";
             rig.Poll();
             Assert.Equal(default(ButtonPressureState), rig.Manager.CombinedPressureStates[0]);
         }
@@ -488,12 +487,12 @@ namespace PadForge.Tests
         [Theory]
         [InlineData("dualshock-3-full", true)]
         [InlineData("DualShock-3-Full", true)]
-        [InlineData("dualshock-3", false)]
+        [InlineData("dualshock-3", true)]
         [InlineData("dualshock-4-v2", false)]
         [InlineData("dualsense", false)]
         [InlineData("", false)]
         [InlineData(null, false)]
-        public void OnlyTheFullPresetCarriesPressure(string id, bool expected)
+        public void OnlyTheDualShock3PresetsCarryPressure(string id, bool expected)
             => Assert.Equal(expected, HMaestroProfileCatalog.ReportCarriesPressure(id));
 
         [Fact]
@@ -549,7 +548,6 @@ namespace PadForge.Tests
 
         [Theory]
         [InlineData(VirtualControllerType.PlayStation, null)]
-        [InlineData(VirtualControllerType.PlayStation, "dualshock-3")]
         [InlineData(VirtualControllerType.PlayStation, "dualshock-4-v2")]
         [InlineData(VirtualControllerType.PlayStation, "dualsense-edge")]
         [InlineData(VirtualControllerType.Xbox, null)]
@@ -568,7 +566,10 @@ namespace PadForge.Tests
             Assert.DoesNotContain(vm.Mappings, m => MappingSetMigrator.IsPressureTarget(m.TargetSettingName));
             Restore(vm, Full);
             Assert.Equal(Targets.Length, vm.Mappings.Count(m => MappingSetMigrator.IsPressureTarget(m.TargetSettingName)));
+            // From HIDMaestro 2.4.1 the plain preset carries pressure too.
             Restore(vm, "dualshock-3");
+            Assert.Equal(Targets.Length, vm.Mappings.Count(m => MappingSetMigrator.IsPressureTarget(m.TargetSettingName)));
+            Restore(vm, "dualshock-4-v1");
             Assert.DoesNotContain(vm.Mappings, m => MappingSetMigrator.IsPressureTarget(m.TargetSettingName));
         }
 
@@ -690,12 +691,15 @@ namespace PadForge.Tests
             {
                 var ps = SettingsManager.CreateDefaultPadSetting(ds3, PS, Full);
                 Assert.Equal(Enumerable.Range(6, 10).Select(i => $"Axis {i}"), Targets.Select(t => Field(ps, t)));
+                // The plain preset sends pressure from HIDMaestro 2.4.1 and maps it alike.
+                var plain = SettingsManager.CreateDefaultPadSetting(ds3, PS, "dualshock-3");
+                Assert.Equal(Targets.Select(t => Field(ps, t)), Targets.Select(t => Field(plain, t)));
 
                 // Presets without pressure, and a pad PadForge cannot read it
                 // from in this order, get none.
                 foreach (var other in new[]
                 {
-                    SettingsManager.CreateDefaultPadSetting(ds3, PS, "dualshock-3"),
+                    SettingsManager.CreateDefaultPadSetting(ds3, PS, "dualshock-4-v2"),
                     SettingsManager.CreateDefaultPadSetting(ds3, VirtualControllerType.Xbox, "xbox-360-wired"),
                     SettingsManager.CreateDefaultPadSetting(sdf, PS, Full),
                 })
@@ -752,7 +756,7 @@ namespace PadForge.Tests
             // A preset without pressure, or another slot type, gets none.
             foreach (var other in new[]
             {
-                SettingsManager.CreateDefaultPadSetting(cached, PS, "dualshock-3"),
+                SettingsManager.CreateDefaultPadSetting(cached, PS, "dualshock-4-v2"),
                 SettingsManager.CreateDefaultPadSetting(cached, VirtualControllerType.Xbox, "xbox-360-wired"),
             })
                 Assert.All(Targets, t => Assert.Equal("", Field(other, t)));
@@ -836,7 +840,7 @@ namespace PadForge.Tests
                 us.SetPadSetting(ps);
                 lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Add(us);
 
-                Assert.True(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-3", Full));
+                Assert.True(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-4-v2", Full));
                 Assert.Equal("Axis 6", ps.PressureButtonA);
                 Assert.Equal("Axis 15", ps.PressureDPadRight);
             }
@@ -908,7 +912,7 @@ namespace PadForge.Tests
                 // driver, get none.
                 foreach (var other in new[]
                 {
-                    SettingsManager.CreateDefaultPadSetting(xid, PS, "dualshock-3"),
+                    SettingsManager.CreateDefaultPadSetting(xid, PS, "dualshock-4-v2"),
                     SettingsManager.CreateDefaultPadSetting(xid, VirtualControllerType.Xbox, "xbox-360-wired"),
                     SettingsManager.CreateDefaultPadSetting(rawInput, PS, Full),
                 })
@@ -1012,7 +1016,7 @@ namespace PadForge.Tests
                 us.SetPadSetting(ps);
                 lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Add(us);
 
-                Assert.True(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-3", Full));
+                Assert.True(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-4-v2", Full));
                 Assert.Equal("Axis 6", ps.PressureButtonA);
                 Assert.Equal("Axis 11", ps.PressureRightShoulder);
                 Assert.Equal("", ps.PressureDPadUp);
@@ -1044,7 +1048,7 @@ namespace PadForge.Tests
                 us.SetPadSetting(ps);
                 lock (SettingsManager.UserSettings.SyncRoot) SettingsManager.UserSettings.Items.Add(us);
 
-                Assert.True(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-3", Full));
+                Assert.True(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-4-v2", Full));
 
                 Assert.Equal("Axis 6", ps.PressureButtonA);
                 Assert.Equal("Axis 3", ps.PressureButtonB);   // the user's own stays
@@ -1054,6 +1058,9 @@ namespace PadForge.Tests
                 Assert.Equal(ps.ComputeChecksum(), ps.PadSettingChecksum);
                 Assert.Equal(ps.PadSettingChecksum, us.PadSettingChecksum);
                 // Nothing left to fill, so nothing to merge.
+                Assert.False(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-4-v2", Full));
+                // Both DualShock 3 presets carry pressure, so moving between
+                // them fills nothing.
                 Assert.False(DeviceService.FillEmptyPresetMappingsForSlot(0, "dualshock-3", Full));
             }
             finally

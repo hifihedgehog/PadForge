@@ -5112,7 +5112,7 @@ namespace PadForge.Common.Input
 
         // ── Button pressure targets (#530) ──
         //
-        // The virtual DualShock 3 (SIXAXIS): Full sends how hard ten buttons
+        // The two virtual DualShock 3 presets send how hard ten buttons
         // are pressed (discussion #476). A pressure target writes the press
         // and the pressure together: above 0 presses the button at that
         // pressure and 0 releases it. PCSX2 reads any pressure above 0 as a

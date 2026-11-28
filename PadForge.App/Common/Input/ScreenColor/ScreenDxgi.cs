@@ -332,15 +332,21 @@ namespace PadForge.Common.Input.ScreenColor
                 if (!Build(desc[0], desc[1], desc[4])) return null;
             }
 
+            bool bench = ScreenCaptureBench.On;
+            long start = bench ? Stopwatch.GetTimestamp() : 0;
             var copy = (delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, uint, nint, uint, void*, void>)ScreenDxgi.Slot(_context, 46);
             copy(_context, _scale, 0, 0, 0, 0, texture, 0, null);
+            long copied = bench ? Stopwatch.GetTimestamp() : 0;
             ((delegate* unmanaged[Stdcall]<nint, nint, void>)ScreenDxgi.Slot(_context, 54))(_context, _view);
+            long mipped = bench ? Stopwatch.GetTimestamp() : 0;
             copy(_context, _staging, 0, 0, 0, 0, _scale, _mip, null);
+            long staged = bench ? Stopwatch.GetTimestamp() : 0;
 
             const uint MapRead = 1;
             byte* mapped = stackalloc byte[16];
             int hr = ((delegate* unmanaged[Stdcall]<nint, nint, uint, uint, uint, void*, int>)ScreenDxgi.Slot(_context, 14))(_context, _staging, 0, MapRead, 0, mapped);
             if (hr != 0) return null;
+            long read = bench ? Stopwatch.GetTimestamp() : 0;
             var cells = new int[_cols * _rows];
             byte* data = *(byte**)mapped;
             uint pitch = *(uint*)(mapped + 8);
@@ -363,7 +369,9 @@ namespace PadForge.Common.Input.ScreenColor
                 }
             }
             ((delegate* unmanaged[Stdcall]<nint, nint, uint, void>)ScreenDxgi.Slot(_context, 15))(_context, _staging, 0);
-            return ScreenColorMath.Oriented((int)_cols, (int)_rows, cells, dxgiRotation);
+            var frame = ScreenColorMath.Oriented((int)_cols, (int)_rows, cells, dxgiRotation);
+            if (bench) ScreenCaptureBench.Read(start, copied, mipped, staged, read, Stopwatch.GetTimestamp());
+            return frame;
         }
 
         private bool Build(uint width, uint height, uint format)
@@ -498,7 +506,9 @@ namespace PadForge.Common.Input.ScreenColor
             frame = null;
             byte* info = stackalloc byte[48];
             nint resource = 0;
+            long waitFrom = ScreenCaptureBench.On ? Stopwatch.GetTimestamp() : 0;
             int hr = ((delegate* unmanaged[Stdcall]<nint, uint, byte*, nint*, int>)ScreenDxgi.Slot(_duplication, 8))(_duplication, (uint)timeoutMs, info, &resource);
+            if (ScreenCaptureBench.On) ScreenCaptureBench.Waited(Stopwatch.GetTimestamp() - waitFrom);
             if (hr == ScreenDxgi.ERROR_WAIT_TIMEOUT) return ScreenGrabResult.NoChange;
             if (hr != 0) return ScreenGrabResult.Lost;
             try

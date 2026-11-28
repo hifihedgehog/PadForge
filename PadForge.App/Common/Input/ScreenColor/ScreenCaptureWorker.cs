@@ -160,6 +160,7 @@ namespace PadForge.Common.Input.ScreenColor
                 while (true)
                 {
                     int wait = Step();
+                    if (ScreenCaptureBench.On) ScreenCaptureBench.MaybeLine(Display);
                     if (wait < 0) return;
                     if (wait > 0) Thread.Sleep(wait);
                 }
@@ -230,6 +231,7 @@ namespace PadForge.Common.Input.ScreenColor
             try
             {
                 result = _grabber.Grab(GrabTimeoutMs, out frame);
+                if (ScreenCaptureBench.On) ScreenCaptureBench.Counted(result);
             }
             catch (Exception e)
             {

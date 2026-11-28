@@ -193,7 +193,7 @@ namespace PadForge.Tests
         public void A_pick_measurement_holds_the_engine_awake_and_lets_it_go_on_its_wakes() => RunSta(b =>
         {
             b.Engine.IsIdle = true;
-            var measure = b.Engine.MeasurePassMicroseconds();
+            var measure = b.Engine.MeasurePass();
             b.Pump();
             Assert.False(b.Engine.IsIdle);
             for (int i = 0; i < InputManager.RatePickWarmupPasses + InputManager.RatePickPasses; i++)
@@ -203,7 +203,7 @@ namespace PadForge.Tests
             Assert.True(b.Engine.IsIdle);
 
             // Given up, as a stop gives it up.
-            b.Engine.MeasurePassMicroseconds();
+            b.Engine.MeasurePass();
             b.Pump();
             Assert.False(b.Engine.IsIdle);
             b.Engine.CancelRatePick();

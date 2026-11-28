@@ -1,3 +1,5 @@
+using System;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -19,17 +21,41 @@ namespace PadForge.Common.Input
         /// still compiling.</summary>
         internal const int RatePickWarmupPasses = 250;
 
+        /// <summary>The windows the timed passes fall in, 250 passes each.
+        /// A pass costs the median window's cost, so a few windows another
+        /// program slowed do not decide it.</summary>
+        internal const int RatePickWindows = 8;
+
+        /// <summary>The passes of one window.</summary>
+        internal const int RatePickWindowPasses = RatePickPasses / RatePickWindows;
+
+        /// <summary>What a measurement found: one pass's cost (the median
+        /// window's), each window's, and how busy the whole processor was
+        /// across the timed span, in percent. A cost of 0 is a measurement
+        /// given up, or a PC that does not say its processor's speed.</summary>
+        internal readonly record struct RatePickMeasure(double PassMicroseconds, double[] WindowMicroseconds, double BusyPercent)
+        {
+            internal static readonly RatePickMeasure None = new(0, Array.Empty<double>(), 0);
+        }
+
         /// <summary>One measurement of the pass. Its counts are the poll
         /// thread's alone.</summary>
         private sealed class RatePickRun
         {
-            internal readonly TaskCompletionSource<double> Done = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            internal readonly TaskCompletionSource<RatePickMeasure> Done = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
             /// <summary>Passes since the warm-up ended, negative during it.</summary>
             internal int Counted = -RatePickWarmupPasses;
 
-            /// <summary>The poll thread's cycles when the timed span began.</summary>
+            /// <summary>The poll thread's cycles when the window began.</summary>
             internal ulong StartCycles;
+
+            /// <summary>Each window's cost of a pass, in microseconds.</summary>
+            internal readonly double[] Windows = new double[RatePickWindows];
+
+            /// <summary>The processor's idle and whole times when the timed
+            /// span began (GetSystemTimes).</summary>
+            internal long StartIdle, StartTotal;
         }
 
         private volatile RatePickRun _ratePick;
@@ -47,14 +73,14 @@ namespace PadForge.Common.Input
         // second.
 
         /// <summary>Times <see cref="RatePickPasses"/> of the loop's own
-        /// passes at <see cref="RatePickHz"/> and answers what one costs the
-        /// poll thread in microseconds, its sleep and wake included: the
-        /// thread's own cycles over the span (as the heartbeat's thread
-        /// share reads them, <see cref="PollLoad"/>) over the passes. 0 when
-        /// the measurement was given up or this PC does not say its
-        /// processor's speed. A second call while one runs answers with
-        /// the same measurement.</summary>
-        internal Task<double> MeasurePassMicroseconds()
+        /// passes at <see cref="RatePickHz"/>, in <see cref="RatePickWindows"/>
+        /// windows, and answers what one costs the poll thread in
+        /// microseconds, its sleep and wake included: each window's thread
+        /// cycles (as the heartbeat's thread share reads them,
+        /// <see cref="PollLoad"/>) over its passes, and the median window's
+        /// for the pass. With it, how busy the whole processor was. A second
+        /// call while one runs answers with the same measurement.</summary>
+        internal Task<RatePickMeasure> MeasurePass()
         {
             var run = new RatePickRun();
             var running = Interlocked.CompareExchange(ref _ratePick, run, null);
@@ -68,7 +94,7 @@ namespace PadForge.Common.Input
         {
             if (Interlocked.Exchange(ref _ratePick, null) is not { } run) return;
             PadForge.Services.UiWake.Request();
-            run.Done.TrySetResult(0);
+            run.Done.TrySetResult(RatePickMeasure.None);
         }
 
         /// <summary>The loop's rate for the next pass: the held rate while a
@@ -88,17 +114,58 @@ namespace PadForge.Common.Input
             if (++run.Counted == 0)
             {
                 QueryThreadCycleTime(GetCurrentThread(), out run.StartCycles);
+                SystemTimes(out run.StartIdle, out run.StartTotal);
                 return;
             }
-            if (run.Counted < RatePickPasses) return;
+            if (run.Counted < 0 || run.Counted % RatePickWindowPasses != 0) return;
+            // A window ended: its cost, and the next window starts here.
             QueryThreadCycleTime(GetCurrentThread(), out ulong cycles);
-            double us = PassMicroseconds(cycles - run.StartCycles, PollLoad.CyclesPerSecond, run.Counted);
+            run.Windows[run.Counted / RatePickWindowPasses - 1] =
+                PassMicroseconds(cycles - run.StartCycles, PollLoad.CyclesPerSecond, RatePickWindowPasses);
+            run.StartCycles = cycles;
+            if (run.Counted < RatePickPasses) return;
+            SystemTimes(out long idle, out long total);
+            var measure = new RatePickMeasure(Median(run.Windows), (double[])run.Windows.Clone(),
+                BusyPercent(idle - run.StartIdle, total - run.StartTotal));
             if (Interlocked.CompareExchange(ref _ratePick, null, run) == run)
             {
                 PadForge.Services.UiWake.Request();
-                run.Done.TrySetResult(us);
+                run.Done.TrySetResult(measure);
             }
         }
+
+        /// <summary>The middle of the values, or the mean of the middle two
+        /// for an even count: a few windows slowed by another program, on
+        /// either side, move it not at all.</summary>
+        internal static double Median(double[] values)
+        {
+            if (values == null || values.Length == 0) return 0;
+            var sorted = (double[])values.Clone();
+            Array.Sort(sorted);
+            int half = sorted.Length / 2;
+            return sorted.Length % 2 == 1 ? sorted[half] : (sorted[half - 1] + sorted[half]) / 2;
+        }
+
+        /// <summary>How busy the whole processor was over a span, in percent:
+        /// the share of all processors' time that was not idle. 0 when the
+        /// span holds no time.</summary>
+        internal static double BusyPercent(long idle, long total)
+            => total > 0 ? Math.Clamp(100.0 * (total - idle) / total, 0, 100) : 0;
+
+        /// <summary>The processor's idle time and whole time (kernel and
+        /// user, the kernel's including the idle), in 100 ns units, summed
+        /// over every processor. Both 0 where Windows does not answer.</summary>
+        private static void SystemTimes(out long idle, out long total)
+        {
+            if (GetSystemTimes(out idle, out long kernel, out long user))
+                total = kernel + user;
+            else
+                idle = total = 0;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetSystemTimes(out long idleTime, out long kernelTime, out long userTime);
 
         /// <summary>What one pass cost in microseconds: the cycles over the
         /// passes at the processor's rated cycles a second, or 0 where the

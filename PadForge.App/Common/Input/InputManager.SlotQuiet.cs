@@ -351,7 +351,9 @@ namespace PadForge.Common.Input
         /// they last ran.</summary>
         private void PrepareSlotSkips(int settingsCount)
         {
-            bool acts = SlotQuiet != SlotQuietMode.Off || SlotShadow ? SlotQuietActs() || SlotShadow : false;
+            // The shadow compares on the passes the skip would act on, so an
+            // edit made in the shown window is not counted.
+            bool acts = SlotQuietActs();
             for (int slot = 0; slot < MaxPads; slot++)
             {
                 _slotSkip[slot] = false;

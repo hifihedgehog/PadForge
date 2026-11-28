@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace PadForge.Common.Input
 {
@@ -24,6 +26,13 @@ namespace PadForge.Common.Input
     /// The property is a cached devnode value (cheap local reads, no radio
     /// round-trip), so polling it on the 5 s battery tick cannot rate-limit
     /// or flicker the way live WinRT battery reports did.
+    ///
+    /// A pad with a synthetic path is found by its VID/PID among the present
+    /// HID nodes, a walk of every HID-class devnode. Which nodes are present
+    /// changes only with a device change Windows reports
+    /// (<see cref="DeviceChanges"/>), so the nodes found are kept per VID/PID
+    /// until the next change, and the battery tick reads only the property
+    /// on them. The walk ran on every tick, on the window thread.
     /// </summary>
     internal static class BluetoothBatteryService
     {
@@ -70,19 +79,56 @@ namespace PadForge.Common.Input
                 && devicePath.StartsWith(@"\\?\", StringComparison.Ordinal))
             {
                 string instanceId = HidHideController.DevicePathToInstanceId(devicePath);
-                return WalkForBattery(instanceId);
+                return Walk(instanceId);
             }
 
             // Synthetic path: resolve the physical pad's PnP instances by
             // VID/PID (HM-filtered) and take the first chain with a battery.
             if (vendorId <= 0 || productId <= 0) return -1;
-            foreach (var id in HidHideController.FindInstanceIdsByVidPid(
-                         (ushort)vendorId, (ushort)productId))
+            foreach (var id in IdsFor((ushort)vendorId, (ushort)productId))
             {
-                int pct = WalkForBattery(id);
+                int pct = Walk(id);
                 if (pct >= 0) return pct;
             }
             return -1;
+        }
+
+        private static readonly object s_idsGate = new();
+        private static readonly Dictionary<(ushort Vid, ushort Pid), (int Changes, List<string> Ids)> s_ids = new();
+        private static int s_lookups;
+
+        /// <summary>Test seams: the walk of the present HID nodes by VID/PID,
+        /// the device changes so far, and the walk up one node's
+        /// ancestry.</summary>
+        internal static Func<ushort, ushort, List<string>> FindIds = HidHideController.FindInstanceIdsByVidPid;
+        internal static Func<int> Changes = () => DeviceChanges.Count;
+        internal static Func<string, int> Walk = WalkForBattery;
+
+        /// <summary>Walks of the present HID nodes made so far, for the tests.</summary>
+        internal static int Lookups => Volatile.Read(ref s_lookups);
+
+        /// <summary>The present HID nodes of a VID/PID, from the last walk
+        /// unless a device change came since. The count is read before the
+        /// walk, so a change during it makes the next call walk again. Any
+        /// thread.</summary>
+        internal static List<string> IdsFor(ushort vendorId, ushort productId)
+        {
+            int changes = Changes();
+            lock (s_idsGate)
+            {
+                if (s_ids.TryGetValue((vendorId, productId), out var known) && known.Changes == changes)
+                    return known.Ids;
+            }
+            var ids = FindIds(vendorId, productId) ?? new List<string>();
+            Interlocked.Increment(ref s_lookups);
+            lock (s_idsGate) s_ids[(vendorId, productId)] = (changes, ids);
+            return ids;
+        }
+
+        /// <summary>Test seam: forgets the nodes found.</summary>
+        internal static void ResetForTest()
+        {
+            lock (s_idsGate) s_ids.Clear();
         }
 
         /// <summary>Walks UP the instance's own PnP ancestry and returns the

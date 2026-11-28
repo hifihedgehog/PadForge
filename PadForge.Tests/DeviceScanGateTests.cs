@@ -14,6 +14,7 @@ namespace PadForge.Tests
     /// source of garbage for the collector (measured 2026-11-16). Each
     /// collection stops every thread, the poll loop's among them.</para>
     /// </summary>
+    [Collection("DeviceChanges")]
     public class DeviceScanGateTests
     {
         [Fact]

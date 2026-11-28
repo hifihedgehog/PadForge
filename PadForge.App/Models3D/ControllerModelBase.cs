@@ -924,12 +924,15 @@ namespace PadForge.Models3D
                     bmp.EndInit();
                     bmp.Freeze();
                     // OnLoad decodes everything at EndInit, so the buffer has
-                    // no reader left. It used to stay alive behind the frozen
-                    // bitmap's StreamSource, and since the atlases are now
-                    // STORED rather than deflated, what was pinned was the
-                    // expanded image: about 21 MB per Xbox Series model and
-                    // 33 MB for Starfield, on the large object heap, for as
-                    // long as the model lived.
+                    // no reader left. The frozen bitmap still holds the stream
+                    // as its StreamSource, and a disposed MemoryStream keeps
+                    // its buffer, so the buffer is swapped for an empty one
+                    // first. Since the atlases are STORED rather than
+                    // deflated, that buffer is the expanded image: about 21 MB
+                    // per Xbox Series model and 33 MB for Starfield, on the
+                    // large object heap, for as long as the model lived.
+                    ms.SetLength(0);
+                    ms.Capacity = 0;
                     ms.Dispose();
                     var brush = new ImageBrush(bmp)
                     {

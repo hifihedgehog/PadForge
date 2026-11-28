@@ -841,14 +841,8 @@ namespace PadForge.Tests
             return buttons;
         }
 
-        private static bool PhysicallyDown(int vk)
-            => ((bool[])typeof(InputHookManager)
-                .GetField("_physKeyDown", BindingFlags.NonPublic | BindingFlags.Static)
-                .GetValue(null))[vk];
-
         /// <summary>PadForge's own key output passes the keyboard hook
-        /// untouched: it is not consumed, not kept as a hooked key, and not
-        /// counted as a physical key for the global hotkeys. A physical press
+        /// untouched: it is not consumed and not kept as a hooked key. A physical press
         /// of the same key is consumed, and so is a replayed chord prefix,
         /// which is a physical key.</summary>
         [Fact]
@@ -864,11 +858,9 @@ namespace PadForge.Tests
             {
                 Assert.False(InputHookManager.HandleKeyboardEvent(A, ScanA, 0, InputHookManager.OutputTag, isDown: true));
                 Assert.False(HookedKeys()[A]);
-                Assert.False(PhysicallyDown(A));
 
                 Assert.True(InputHookManager.HandleKeyboardEvent(A, ScanA, 0, IntPtr.Zero, isDown: true));
                 Assert.True(HookedKeys()[A]);
-                Assert.True(PhysicallyDown(A));
                 Assert.True(InputHookManager.HandleKeyboardEvent(A, ScanA, 0, IntPtr.Zero, isDown: false));
 
                 Assert.True(InputHookManager.HandleKeyboardEvent(A, ScanA, 0, InputHookManager.ReplayTag, isDown: true));

@@ -215,25 +215,6 @@ namespace PadForge.Engine.Common
         // thread (ConsumePaused), read before each set lookup.
         private static volatile bool _consumePaused = true;
 
-        // Global hotkeys — registered combos that fire callbacks when all
-        // their VK codes are held simultaneously. Edge-triggered (one fire per
-        // chord-completion). Volatile reference swap on Register / Unregister.
-        // Modifier VKs in the combo match left/right specific keys via
-        // GlobalHotkeyParser.NormalizeModifier.
-        private static volatile List<GlobalHotkeyRegistration> _globalHotkeys = new();
-        private static readonly bool[] _physKeyDown = new bool[256];
-        // Combo-armed snapshot: stores whether each combo was satisfied last
-        // poll, so we only fire on rising-edge satisfaction.
-        private static readonly Dictionary<int, bool> _comboSatisfied = new();
-        private static int _nextHotkeyId = 1;
-
-        private sealed class GlobalHotkeyRegistration
-        {
-            public int Id;
-            public int[] VkCodes;     // canonical (modifier sentinels + non-modifier)
-            public Action Callback;
-        }
-
         // Key/button state captured from suppressed inputs. WH_KEYBOARD_LL and
         // WH_MOUSE_LL run in the RIT before WM_INPUT is generated — suppressed
         // inputs never reach RawInputListener. These arrays bridge that gap so
@@ -591,9 +572,8 @@ namespace PadForge.Engine.Common
         /// <summary>True while the engine evaluates nothing, and then the
         /// hooks eat none of the consume sets, static or layer-gated. A key
         /// or button already held goes on the way its down went
-        /// (<see cref="ConsumeKey"/>). Chord swallows, global hotkeys and
-        /// PadForge's own output are no consume set and are not
-        /// affected. The poll thread sets it when it changes.</summary>
+        /// (<see cref="ConsumeKey"/>). Chord swallows and PadForge's own
+        /// output are no consume set and are not affected. The poll thread sets it when it changes.</summary>
         public static bool ConsumePaused
         {
             get => _consumePaused;
@@ -614,57 +594,10 @@ namespace PadForge.Engine.Common
         public bool HasAnySuppression =>
             _suppressedVKeys.Count > 0 || _suppressedMouseButtons.Count > 0;
 
-        // ─────────────────────────────────────────────
-        //  Global hotkeys
-        // ─────────────────────────────────────────────
-
         /// <summary>
-        /// Register a global keyboard hotkey. <paramref name="vkCodes"/> is the
-        /// VK-code array returned by <see cref="GlobalHotkeyParser.Parse"/>.
-        /// The callback fires once on the rising edge when every VK in the
-        /// combo is held simultaneously (modifier keys match left/right
-        /// variants). Returns the registration id used by
-        /// <see cref="UnregisterGlobalHotkey"/>. Does NOT suppress the
-        /// keystroke from reaching focused windows.
+        /// Does nothing. The engine's teardown in InputService still calls it.
         /// </summary>
-        public int RegisterGlobalHotkey(int[] vkCodes, Action callback)
-        {
-            if (vkCodes == null || vkCodes.Length == 0 || callback == null) return 0;
-            int id = System.Threading.Interlocked.Increment(ref _nextHotkeyId);
-            var newList = new List<GlobalHotkeyRegistration>(_globalHotkeys);
-            newList.Add(new GlobalHotkeyRegistration
-            {
-                Id = id,
-                VkCodes = (int[])vkCodes.Clone(),
-                Callback = callback,
-            });
-            lock (_comboSatisfied) { _comboSatisfied[id] = false; }
-            _globalHotkeys = newList;
-            return id;
-        }
-
-        /// <summary>
-        /// Unregister a previously-registered global hotkey. No-ops if the id
-        /// was never registered or has already been removed.
-        /// </summary>
-        public void UnregisterGlobalHotkey(int id)
-        {
-            if (id <= 0) return;
-            var newList = new List<GlobalHotkeyRegistration>(_globalHotkeys);
-            newList.RemoveAll(r => r.Id == id);
-            lock (_comboSatisfied) { _comboSatisfied.Remove(id); }
-            _globalHotkeys = newList;
-        }
-
-        /// <summary>
-        /// Remove every global-hotkey registration. Called on engine teardown.
-        /// </summary>
-        public void ClearGlobalHotkeys()
-        {
-            _globalHotkeys = new List<GlobalHotkeyRegistration>();
-            lock (_comboSatisfied) { _comboSatisfied.Clear(); }
-            Array.Clear(_physKeyDown, 0, 256);
-        }
+        public void ClearGlobalHotkeys() { }
 
         /// <summary>
         /// Merges suppressed-key state into a destination boolean array.
@@ -794,23 +727,6 @@ namespace PadForge.Engine.Common
                     return false;
             }
 
-            // Track physical key state for global-hotkey combo
-            // matching. Updated unconditionally (including for
-            // non-suppressed keys) so hotkeys composed entirely of
-            // pass-through keys still fire.
-            if (vk >= 0 && vk < 256) _physKeyDown[vk] = isDown;
-
-            // Edge-triggered global-hotkey check: only on key-down
-            // events (chord completion happens on the last key
-            // pressed). Released keys clear the satisfied snapshot
-            // for any combo they belong to, re-arming the trigger.
-            var hotkeys = _globalHotkeys;
-            if (hotkeys.Count > 0)
-            {
-                if (isDown) CheckHotkeyTriggers(hotkeys);
-                else ReleaseHotkeyArming(hotkeys, vk);
-            }
-
             // Handheld chords (#343) decide before consumption: a
             // swallowed chord key never reaches the shell, and a held
             // prefix key is replayed later with the tag above, as the
@@ -863,64 +779,6 @@ namespace PadForge.Engine.Common
             // swallowed as the set says and leaves the state up.
             _hookedKeyState[key] = isDown;
             _hasHookedKeys = true;
-            return true;
-        }
-
-        private static void CheckHotkeyTriggers(List<GlobalHotkeyRegistration> hotkeys)
-        {
-            foreach (var reg in hotkeys)
-            {
-                bool nowSatisfied = IsComboFullyDown(reg.VkCodes);
-                bool wasSatisfied;
-                lock (_comboSatisfied)
-                {
-                    _comboSatisfied.TryGetValue(reg.Id, out wasSatisfied);
-                    _comboSatisfied[reg.Id] = nowSatisfied;
-                }
-                if (nowSatisfied && !wasSatisfied)
-                {
-                    try { reg.Callback?.Invoke(); }
-                    catch (Exception ex)
-                    {
-                        Debug.WriteLine($"[InputHookManager] hotkey callback threw: {ex}");
-                    }
-                }
-            }
-        }
-
-        private static void ReleaseHotkeyArming(List<GlobalHotkeyRegistration> hotkeys, int releasedVk)
-        {
-            // When any VK in a combo is released, that combo is no longer
-            // satisfied — clear its snapshot so the next chord-completion
-            // re-fires.
-            int normalized = GlobalHotkeyParser.NormalizeModifier(releasedVk);
-            foreach (var reg in hotkeys)
-            {
-                bool belongs = false;
-                foreach (var vk in reg.VkCodes)
-                {
-                    if (vk == releasedVk || (normalized >= 0 && vk == normalized)) { belongs = true; break; }
-                }
-                if (!belongs) continue;
-                lock (_comboSatisfied) { _comboSatisfied[reg.Id] = false; }
-            }
-        }
-
-        private static bool IsComboFullyDown(int[] vkCodes)
-        {
-            foreach (var vk in vkCodes)
-            {
-                if (vk == 0x11) // Ctrl
-                { if (!_physKeyDown[0x11] && !_physKeyDown[0xA2] && !_physKeyDown[0xA3]) return false; }
-                else if (vk == 0x12) // Alt (VK_MENU)
-                { if (!_physKeyDown[0x12] && !_physKeyDown[0xA4] && !_physKeyDown[0xA5]) return false; }
-                else if (vk == 0x10) // Shift
-                { if (!_physKeyDown[0x10] && !_physKeyDown[0xA0] && !_physKeyDown[0xA1]) return false; }
-                else if (vk == 0x5B) // Win
-                { if (!_physKeyDown[0x5B] && !_physKeyDown[0x5C]) return false; }
-                else
-                { if (vk < 0 || vk >= 256 || !_physKeyDown[vk]) return false; }
-            }
             return true;
         }
 

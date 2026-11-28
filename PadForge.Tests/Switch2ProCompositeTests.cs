@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using HIDMaestro;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -26,8 +28,46 @@ namespace PadForge.Tests
     /// way and these two profiles read names, so no row of the 21 reached
     /// its own bit.</para>
     /// </summary>
+    [Collection("SettingsManagerStatics")]
     public class Switch2ProCompositeTests
     {
+        /// <summary>The persona scope and the ancestry seams these tests set
+        /// (InputManager.UsbipAncestryOf, InDeviceTree) are one per process.
+        /// The class runs in the collection of every other class that reads
+        /// or writes them, and each test starts with no retired persona in
+        /// scope: one retired by an earlier test of the collection stays in
+        /// scope for its 10 s grace, and the DualSense composite the Sony
+        /// wire test connects and disposes made the scope checks below read
+        /// its ids as live.</summary>
+        public Switch2ProCompositeTests() => InputManager.ChecksUsbipAncestry(0, 0, Far);
+
+        /// <summary>Every test file that sets the ancestry seams, notes a
+        /// persona itself, or connects a controller for every profile of a
+        /// catalog list with no skip of the USB/IP personas runs in this
+        /// collection.</summary>
+        [Fact]
+        public void EveryClassThatSetsThePersonaScopeOrTheAncestrySeams_RunsInThisCollection()
+        {
+            var seams = new Regex(@"\bInputManager\.(?:UsbipAncestryOf|InDeviceTree)\s*=(?!=)|\bInputManager\.NotePersona(?:Live|Retired)\(");
+            var catalogWalk = new Regex(@"foreach\s*\(var\s+[^)]*\bin\s+HMaestroProfileCatalog\.\w*Profiles\)|\([\w.]+,\s*HMaestroProfileCatalog\.\w*Profiles\)");
+            string dir = Path.Combine(OffLimitsSource.RepoRoot(), "PadForge.Tests");
+            string bin = Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar;
+            string obj = Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar;
+            var outside = Directory.EnumerateFiles(dir, "*.cs", SearchOption.AllDirectories)
+                .Where(f => !f.Contains(bin, StringComparison.OrdinalIgnoreCase) && !f.Contains(obj, StringComparison.OrdinalIgnoreCase))
+                .Where(f =>
+                {
+                    string text = File.ReadAllText(f);
+                    bool touches = seams.IsMatch(text)
+                        || (catalogWalk.IsMatch(text) && text.Contains(".Connect()", StringComparison.Ordinal)
+                            && !text.Contains("RequiresUsbipBackend) continue", StringComparison.Ordinal));
+                    return touches && !text.Contains("[Collection(\"SettingsManagerStatics\")]", StringComparison.Ordinal);
+                })
+                .Select(Path.GetFileName)
+                .ToList();
+            Assert.Empty(outside);
+        }
+
         private const string S1 = "switch-pro";
         private const string Plain = "switch2-pro-controller";
         private const string Full = "switch2-pro-controller-composite";

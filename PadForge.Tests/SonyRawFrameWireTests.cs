@@ -25,7 +25,14 @@ namespace PadForge.Tests
     /// (SubmitRawExtendedReportCore). So PadForge 6.0.0's DualSense and
     /// DualShock 4 frames went out headed by the left stick's X instead of
     /// 0x01, and Windows took no input from them.</para>
+    ///
+    /// <para>The DualSense composite persona's Connect puts its ids in
+    /// Step 1's process-wide persona scope (InputManager.NotePersonaLive),
+    /// so the class runs in the collection of the other classes that read
+    /// or write that scope, and lets go of the persona it retired before the
+    /// next test reads the scope.</para>
     /// </summary>
+    [Collection("SettingsManagerStatics")]
     public class SonyRawFrameWireTests
     {
         /// <summary>Records which HIDMaestro call each frame reached and its
@@ -105,6 +112,9 @@ namespace PadForge.Tests
                 finally
                 {
                     vc.Dispose();
+                    // A retired persona stays in scope for its grace. The
+                    // check at a time past every grace drops it.
+                    if (profile.RequiresUsbipBackend) InputManager.ChecksUsbipAncestry(0, 0, long.MaxValue / 2);
                 }
 
                 // HIDMaestro heads the data with the report id when the frame

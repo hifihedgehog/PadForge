@@ -488,6 +488,7 @@ namespace PadForge.Tests
             new object[] { "motion stream on a gamepad target", (Action<MappingSet, Rig>)((s, r) => s.Rows[0].Sources.Add(new MappingSource { Descriptor = "Motion Gyro", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() })) },
             new object[] { "gyro axis on a dropped row", (Action<MappingSet, Rig>)((s, r) => s.Rows.Add(new MappingRow { Target = "MotionGyro", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Gyro X", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() } } })) },
             new object[] { "toggle on a dropped row", (Action<MappingSet, Rig>)((s, r) => s.Rows.Add(new MappingRow { Target = "TouchpadClick", LayerMask = "Base", Sources = { new MappingSource { Descriptor = "Touchpad 0 Click", Kind = "Toggle", DeviceGuid = r.Pads[0].Row.InstanceGuid.ToString() } } })) },
+            new object[] { "toggle on an offline device", (Action<MappingSet, Rig>)((s, _) => s.Rows[0].Sources.Add(new MappingSource { Descriptor = "Button 1", Kind = "Toggle", DeviceGuid = Guid.NewGuid().ToString() })) },
             new object[] { "a macro that holds its trigger back", (Action<MappingSet, Rig>)((_, r) => r.Im.MacroSnapshots[0] = new[]
             {
                 new PadForge.ViewModels.MacroItem

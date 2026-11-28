@@ -300,8 +300,11 @@ namespace PadForge.Common.Input
                         if (PlainSource(src)) continue;
                     }
                     // A source of the slot's own devices (empty guid) that is
-                    // not plain is read whenever the slot runs.
-                    if (device.Length == 0) return;
+                    // not plain is read whenever the slot runs. A kind other
+                    // than Direct keeps a runtime whose frame count moves on
+                    // the passes its device is away, so it is impure even
+                    // while its device is offline.
+                    if (device.Length == 0 || !DirectKind(src)) return;
                     q.Impure.Add(device);
                 }
             }

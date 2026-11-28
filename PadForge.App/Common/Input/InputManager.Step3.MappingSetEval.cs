@@ -304,6 +304,15 @@ namespace PadForge.Common.Input
         // each frame from the engine's polling-loop timestamp.
         private static readonly double[] _lastEvalTime = new double[MaxPads];
 
+        /// <summary>Test seam, on the thread that sets it: the frame clock in
+        /// seconds, in place of the Stopwatch, so two runs of the rows see the
+        /// same frame times.</summary>
+        [System.ThreadStatic] internal static System.Func<double> FrameSecondsForTest;
+
+        /// <summary>Test seam, on the thread that sets it: the activators'
+        /// clock in DateTime ticks, in place of DateTime.UtcNow.</summary>
+        [System.ThreadStatic] internal static System.Func<long> ActivatorClockForTest;
+
         // ─────────────────────────────────────────────
         //  Multi-source cross-device evaluation tracking
         //
@@ -363,7 +372,7 @@ namespace PadForge.Common.Input
 
         private static void StampFrameDelta()
         {
-            double now = (double)System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency;
+            double now = FrameSecondsForTest?.Invoke() ?? (double)System.Diagnostics.Stopwatch.GetTimestamp() / System.Diagnostics.Stopwatch.Frequency;
             for (int slot = 0; slot < _lastEvalTime.Length; slot++)
             {
                 double last = _lastEvalTime[slot];
@@ -1765,7 +1774,7 @@ namespace PadForge.Common.Input
             //    second press, the edge modes fire on its rising edge. ──
             if (act.DoublePressMs > 0)
             {
-                long dpNow = System.DateTime.UtcNow.Ticks;
+                long dpNow = ActivatorClockForTest?.Invoke() ?? System.DateTime.UtcNow.Ticks;
                 bool rawRising = inputDown && !rt.DoublePressRawWasDown[actIdx];
                 if (rawRising)
                 {
@@ -1788,7 +1797,7 @@ namespace PadForge.Common.Input
 
             // ── v2 Delay before Jump: gate transitions until the input
             //    has been continuously down for DelayMs ──
-            long nowTicks = System.DateTime.UtcNow.Ticks;
+            long nowTicks = ActivatorClockForTest?.Invoke() ?? System.DateTime.UtcNow.Ticks;
             if (inputDown && !rt.WasDown[actIdx])
                 rt.EngageStartTicks[actIdx] = nowTicks;
             long heldMs = inputDown
@@ -2354,7 +2363,7 @@ namespace PadForge.Common.Input
             if (slotIndex < 0 || slotIndex >= _shiftRuntime.Length) return;
             var rt = _shiftRuntime[slotIndex];
             if (rt == null) return;
-            rt.LayerOutputTicks[layer] = System.DateTime.UtcNow.Ticks;
+            rt.LayerOutputTicks[layer] = ActivatorClockForTest?.Invoke() ?? System.DateTime.UtcNow.Ticks;
         }
 
         /// <summary>Axis read used by the Axis activator kind. Mirrors

@@ -64,6 +64,14 @@ namespace PadForge.Tests
                 SettingsManager.SlotMappingSets[0] = set;
                 Im = new InputManager { QuietCountForTest = null };
                 Im.SlotQuietClockForTest = () => ClockMs;
+                // The rows' frame times and the activators' clock follow the
+                // same fake clock, and the runtimes the rows keep across
+                // passes start clean, so two runs of a seed see the same.
+                InputManager.FrameSecondsForTest = () => ClockMs / 1000.0;
+                InputManager.ActivatorClockForTest = () => ClockMs * TimeSpan.TicksPerMillisecond;
+                InputManager.ClearSourceKindRuntime();
+                InputManager.ClearAllShiftRuntime();
+                Array.Clear((double[])typeof(InputManager).GetField("_lastEvalTime", BindingFlags.NonPublic | BindingFlags.Static).GetValue(null));
                 foreach (var guid in guids)
                 {
                     var wrapper = new WebControllerDevice(guid.ToString(), "Quiet slot probe") { HasRumble = false };
@@ -102,6 +110,8 @@ namespace PadForge.Tests
                 SettingsManager.SlotMappingSets = _sets;
                 SettingsManager.GlobalMacros = _globals;
                 InputManager.SameReadsForTest = null;
+                InputManager.FrameSecondsForTest = null;
+                InputManager.ActivatorClockForTest = null;
             }
         }
 
@@ -252,6 +262,211 @@ namespace PadForge.Tests
             }
             mismatches = rig.Im.SlotShadowMismatchesForTest;
             return frames;
+        }
+
+        // ── The mixed scenario: every kind of input, configuration and time ──
+        //
+        // One script per seed, the same in both runs. The slot starts on a pure
+        // set (A), turns impure on a second set (B) with stateful kinds
+        // (Toggle, Ramped, Incremental), activators (Hold with a delay and a
+        // release linger, Toggle with an auto-cancel) and layer rows, goes back
+        // to A, turns impure again on a macro that holds its trigger back, and
+        // back to pure on a macro that does not. The inputs press and release
+        // buttons and hold them, move sticks far and drift them a little inside
+        // and outside the dead zones, pull the analog triggers in steps, turn
+        // the hats, touch the touchpad, move the motion sensors, take a pad
+        // offline and back, and rest for stretches in which only time moves.
+
+        private enum Phase { PureA, ImpureB, PureAgain, MacroImpure, MacroPure }
+
+        private static Phase PhaseAt(int pass) => pass < 100 ? Phase.PureA : pass < 180 ? Phase.ImpureB
+            : pass < 260 ? Phase.PureAgain : pass < 300 ? Phase.MacroImpure : Phase.MacroPure;
+
+        // Passes with no input at all, only time.
+        private static bool Resting(int pass) => (pass >= 60 && pass < 90) || (pass >= 150 && pass < 175)
+            || (pass >= 220 && pass < 255) || pass >= 340;
+
+        private static MappingSet ImpureSet(Random rng, Guid[] guids)
+        {
+            var set = RandomPureSet(rng, guids);
+            string[] kinds = { "Toggle", "Ramped", "Incremental" };
+            foreach (var row in set.Rows)
+            {
+                if (rng.Next(3) != 0) continue;
+                var guid = guids[rng.Next(guids.Length)].ToString();
+                string kind = kinds[rng.Next(kinds.Length)];
+                row.Sources.Add(new MappingSource
+                {
+                    Kind = kind, DeviceGuid = guid,
+                    Descriptor = kind == "Incremental" ? "" : s_descriptors[rng.Next(s_descriptors.Length - 1)],
+                    ParamUp = kind == "Incremental" ? "Button 6" : "", ParamDown = kind == "Incremental" ? "Button 7" : "",
+                    ParamUpDeviceGuid = kind == "Incremental" ? guid : "", ParamDownDeviceGuid = kind == "Incremental" ? guid : "",
+                    ParamRate = 0.2 + rng.NextDouble(), ParamAttackTime = 0.05 + rng.NextDouble() * 0.3,
+                    ParamReleaseTime = 0.05 + rng.NextDouble() * 0.3, ParamMin = -1, ParamMax = 1,
+                });
+            }
+            var pad = guids[0].ToString();
+            // An Incremental count on the first pad's keys 6 and 7, which the
+            // script holds across a resting stretch. Its own row, last, so no
+            // other source of the target hides it.
+            set.Rows.Add(new MappingRow
+            {
+                Target = "RightThumbAxisY", LayerMask = "Base",
+                Sources =
+                {
+                    new MappingSource
+                    {
+                        Kind = "Incremental", DeviceGuid = pad, Descriptor = "", ParamUp = "Button 6", ParamDown = "Button 7",
+                        ParamUpDeviceGuid = pad, ParamDownDeviceGuid = pad, ParamRate = 0.5, ParamMin = -1, ParamMax = 1,
+                    },
+                },
+            });
+            set.ShiftActivators.Add(new ShiftActivator
+            {
+                LayerMask = "Shift1", Mode = "Hold", DeviceGuid = pad, Descriptor = "Button 8",
+                DelayMs = rng.Next(0, 120), ReleaseDelayMs = rng.Next(0, 120),
+            });
+            set.ShiftActivators.Add(new ShiftActivator
+            {
+                LayerMask = "Shift2", Mode = "Toggle", DeviceGuid = pad, Descriptor = "Button 9",
+                AutoCancelMs = rng.Next(2) == 0 ? 0 : 200,
+            });
+            foreach (var layer in new[] { "Shift1", "Shift2" })
+                foreach (var target in new[] { "ButtonA", "ButtonB", "LeftThumbAxisX", "RightTrigger" })
+                    set.Rows.Add(new MappingRow
+                    {
+                        Target = target, LayerMask = layer, CombineMode = "OR",
+                        Sources = { new MappingSource { Descriptor = s_descriptors[rng.Next(s_descriptors.Length - 1)], DeviceGuid = guids[rng.Next(guids.Length)].ToString() } },
+                    });
+            return set;
+        }
+
+        private static List<Frame> RunMixed(int seed, int passes, InputManager.SlotQuietMode mode)
+        {
+            var guidRng = new Random(seed * 7919);
+            var guids = new Guid[3];
+            for (int i = 0; i < guids.Length; i++)
+            {
+                var bytes = new byte[16];
+                guidRng.NextBytes(bytes);
+                guids[i] = new Guid(bytes);
+            }
+            var rng = new Random(seed);
+            var pure = RandomPureSet(rng, guids);
+            var impure = ImpureSet(rng, guids);
+            var padSeed = rng.Next();
+            var padRng = new Random(padSeed);
+            using var rig = new Rig(guids, pure, () => RandomPad(padRng));
+            rig.Im.SlotQuietForTest = mode;
+            rig.MsPerPass = 10;
+            var holding = new PadForge.ViewModels.MacroItem
+            {
+                IsEnabled = true, ConsumeTriggerButtons = true,
+                TriggerDeviceGuid = guids[0], TriggerRawButtons = new[] { 4 },
+            };
+            var plain = new PadForge.ViewModels.MacroItem { IsEnabled = true };
+            var frames = new List<Frame>();
+            for (int pass = 0; pass < passes; pass++)
+            {
+                if (pass == 100) SettingsManager.SlotMappingSets[0] = impure;
+                if (pass == 180) SettingsManager.SlotMappingSets[0] = pure;
+                if (pass == 260) rig.Im.MacroSnapshots[0] = new[] { holding };
+                if (pass == 300) rig.Im.MacroSnapshots[0] = new[] { plain };
+                // Under the impure set, the Hold activator is pressed past its
+                // delay and let go just before a resting stretch, and the
+                // Incremental keys are held across it, so time alone moves the
+                // delay, the release linger, the ramps and the count.
+                if (pass == 140)
+                {
+                    // Every pad online for the held stretch, which no pad
+                    // leaves until the slot is pure again.
+                    foreach (var p in rig.Pads) p.Row.IsOnline = true;
+                    rig.Pads[0].Pad.UpdateButton(8, true);
+                    rig.Pads[0].Pad.UpdateButton(6, true);
+                    rig.Pads[1].Pad.UpdateButton(6, true);
+                    rig.Pads[0].Pad.UpdateAxis(2, 65535);
+                }
+                if (pass == 146) rig.Pads[0].Pad.UpdateButton(8, false);
+                if (pass == 176) rig.Pads[0].Pad.UpdateButton(9, true);
+                if (pass == 178) rig.Pads[0].Pad.UpdateButton(9, false);
+                bool input = false, motion = false;
+                if (!Resting(pass))
+                {
+                    motion = rng.Next(3) != 0;
+                    if (motion)
+                        rig.Pads[rng.Next(rig.Pads.Count)].Pad.UpdateMotion(
+                            (float)rng.NextDouble(), (float)rng.NextDouble(), (float)rng.NextDouble(),
+                            (float)rng.NextDouble(), (float)rng.NextDouble(), (float)rng.NextDouble());
+                    input = rng.Next(3) == 0;
+                    if (input)
+                    {
+                        var (row, pad, _) = rig.Pads[rng.Next(rig.Pads.Count)];
+                        int stick = new[] { 0, 1, 3, 4 }[rng.Next(4)];
+                        switch (rng.Next(9))
+                        {
+                            // Buttons 6 to 9 are the script's: the activators
+                            // and the Incremental keys.
+                            case 0: case 1: { int b = rng.Next(12); pad.UpdateButton(b < 6 ? b : b + 4, rng.Next(2) == 0); break; }
+                            case 2: pad.UpdateAxis(stick, rng.Next(65536)); break;
+                            // Drift around the center, inside and outside the
+                            // dead zones the random pad settings draw.
+                            case 3: pad.UpdateAxis(stick, 32767 + rng.Next(-12000, 12001)); break;
+                            case 4: pad.UpdateAxis(stick, 32767 + rng.Next(-600, 601)); break;
+                            // An analog trigger pulled or let go in steps.
+                            case 5: pad.UpdateAxis(rng.Next(2) == 0 ? 2 : 5, rng.Next(0, 17) * 4096 % 65536); break;
+                            case 6: pad.UpdatePov(rng.Next(3) == 0 ? -1 : rng.Next(8) * 4500); break;
+                            case 7: pad.UpdateTouchpadFinger(0, (float)rng.NextDouble(), (float)rng.NextDouble(), rng.Next(2) == 0); break;
+                            case 8: if (rng.Next(3) == 0 && (pass < 130 || pass >= 180)) row.IsOnline = !row.IsOnline; break;
+                        }
+                    }
+                }
+                rig.Pass();
+                frames.Add(new Frame(
+                    rig.Pads.Select(p => p.Setting.OutputState).ToArray(),
+                    rig.Pads.Select(p => p.Setting.RawMappedState).ToArray(),
+                    rig.Im.CombinedOutputStates[0],
+                    rig.Im.SlotRawTouchpadClick[0],
+                    rig.Im.SlotSkippedForTest(0),
+                    motion && !input));
+            }
+            return frames;
+        }
+
+        [Theory]
+        [MemberData(nameof(Seeds))]
+        public void EveryKindOfInputConfigurationAndTime_GivesTheSameOutputsWithTheReuse(int seed)
+        {
+            const int passes = 400;
+            var full = RunMixed(seed, passes, InputManager.SlotQuietMode.Off);
+            var quiet = RunMixed(seed, passes, InputManager.SlotQuietMode.On);
+            var reused = new Dictionary<Phase, int>();
+            bool timeMovedAnOutput = false;
+            for (int pass = 0; pass < passes; pass++)
+            {
+                for (int d = 0; d < full[pass].Outputs.Length; d++)
+                {
+                    Assert.True(InputManager.SameGamepad(full[pass].Outputs[d], quiet[pass].Outputs[d]),
+                        $"seed {seed} pass {pass} ({PhaseAt(pass)}) device {d}: {InputManager.FirstGamepadDifference(full[pass].Outputs[d], quiet[pass].Outputs[d])}");
+                    Assert.True(InputManager.SameGamepad(full[pass].Raws[d], quiet[pass].Raws[d]),
+                        $"seed {seed} pass {pass} ({PhaseAt(pass)}) device {d} raw: {InputManager.FirstGamepadDifference(full[pass].Raws[d], quiet[pass].Raws[d])}");
+                    if (pass > 0 && Resting(pass) && Resting(pass - 1)
+                        && !InputManager.SameGamepad(full[pass].Outputs[d], full[pass - 1].Outputs[d]))
+                        timeMovedAnOutput = true;
+                }
+                Assert.True(InputManager.SameGamepad(full[pass].Combined, quiet[pass].Combined), $"seed {seed} pass {pass} ({PhaseAt(pass)}) combined");
+                Assert.Equal(full[pass].Click, quiet[pass].Click);
+                Assert.False(full[pass].Skipped);
+                var phase = PhaseAt(pass);
+                if (quiet[pass].Skipped) reused[phase] = reused.GetValueOrDefault(phase) + 1;
+            }
+            // Reused only while pure, and reused again after each impure stretch.
+            Assert.Equal(0, reused.GetValueOrDefault(Phase.ImpureB));
+            Assert.Equal(0, reused.GetValueOrDefault(Phase.MacroImpure));
+            Assert.True(reused.GetValueOrDefault(Phase.PureA) > 0, $"seed {seed}: no reuse on the first pure set");
+            Assert.True(reused.GetValueOrDefault(Phase.PureAgain) > 0, $"seed {seed}: no reuse after the impure set");
+            Assert.True(reused.GetValueOrDefault(Phase.MacroPure) > 0, $"seed {seed}: no reuse after the macro let go");
+            // On the impure set some output moved with time alone.
+            Assert.True(timeMovedAnOutput, $"seed {seed}: no output moved while only time did");
         }
 
         public static IEnumerable<object[]> Seeds() => Enumerable.Range(1, 24).Select(s => new object[] { s });

@@ -2072,7 +2072,7 @@ namespace PadForge.Tests
             // flyout's word on what it shows, and a line in place changing
             // the note on screen without showing it again (#600 item 42).
             string update = Body(notes, "        private void UpdateDeviceNotes(bool noteDrops, bool noteReturns)\n");
-            Assert.Contains("if (now - _lastDeviceNoteWalk < DeviceNoteDirector.WalkMs) return;", update);
+            Assert.Contains("switch (WhenToWalk(now, _nextDeviceNoteWalk, UiTimerParked, _deviceNotesQuiet, _uiPassIsTimerTick))", update);
             Assert.Contains("long cycled = _controllerRelease.LastCycleAt;", update);
             Assert.Contains("_deviceNotes.Mark(cycled);", update);
             int settled = update.IndexOf("long settled = OwnDrops.SettleAt;", StringComparison.Ordinal);

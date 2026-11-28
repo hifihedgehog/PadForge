@@ -1343,6 +1343,7 @@ namespace PadForge.Common.Input
                     rt.CustomLayer = mask;
                 }
                 rt.Version++;
+                PadForge.Services.UiWake.Request();
             }
         }
 
@@ -1877,6 +1878,7 @@ namespace PadForge.Common.Input
                                 rt.CustomLayer = string.Equals(rt.CustomLayer, own, System.StringComparison.Ordinal)
                                     ? "" : own;
                                 rt.Version++;
+                                PadForge.Services.UiWake.Request();
                             }
                         }
                     }
@@ -1974,6 +1976,7 @@ namespace PadForge.Common.Input
                             rt.CycleIndex[actIdx] = pos;
                             rt.CustomLayer = pos == 0 ? "" : layers[pos - 1];
                             rt.Version++;
+                            PadForge.Services.UiWake.Request();
                         }
                     }
 
@@ -2275,12 +2278,14 @@ namespace PadForge.Common.Input
                     {
                         rt.Stack.Add(actIdx);
                         rt.Version++;
+                        PadForge.Services.UiWake.Request();
                     }
                 }
                 else if (existing >= 0)
                 {
                     rt.Stack.RemoveAt(existing);
                     rt.Version++;
+                    PadForge.Services.UiWake.Request();
                 }
             }
         }

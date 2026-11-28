@@ -187,6 +187,7 @@ namespace PadForge.Services
             if (BlissBoxRuntime.Ports.Length == 0) return;
             if (_requests.Count >= MaxQueuedShows) _requests.TryDequeue(out _);
             _requests.Enqueue(new ShowRequest(padIndex, frames, frameMs, repeat));
+            UiWake.Request();
         }
 
         public BlissBoxPortData Get(Guid device)

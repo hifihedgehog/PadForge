@@ -220,7 +220,6 @@ namespace PadForge.Services
 
         /// <summary>Test seam: the capture the engine would write to.</summary>
         internal RecordingCapture CaptureForTest => Volatile.Read(ref _capture);
-
         /// <summary>Test seam: returns once everything handed over so far
         /// is in the file and in the minute kept.</summary>
         internal void WaitForFlush()

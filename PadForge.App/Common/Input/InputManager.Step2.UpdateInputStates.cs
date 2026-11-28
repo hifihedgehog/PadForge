@@ -190,7 +190,9 @@ namespace PadForge.Common.Input
                     if (newState == null)
                     {
                         // Read failed — device may have been disconnected.
+                        bool wasOnline = ud.IsOnline;
                         ud.IsOnline = false;
+                        if (wasOnline) PadForge.Services.UiWake.Request();
                         RecordReadFailed(ud, inputDevice);
                         InvalidateGyroTiltGravity(ud.InstanceGuid);
                         InvalidateGyroSimulation(ud.InstanceGuid);

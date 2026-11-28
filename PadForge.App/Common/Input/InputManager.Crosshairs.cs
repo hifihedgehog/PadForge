@@ -30,17 +30,27 @@ namespace PadForge.Common.Input
         /// <summary>A Toggle Crosshair macro, for the UI thread to carry out:
         /// a bit per crosshair's number, and bit 0 for every crosshair.</summary>
         private void RequestCrosshairToggle(int number)
-            => Interlocked.Or(ref ToggleCrosshairMask, 1 << Math.Clamp(number, 0, CrosshairData.MaxCrosshairs));
+        {
+            Interlocked.Or(ref ToggleCrosshairMask, 1 << Math.Clamp(number, 0, CrosshairData.MaxCrosshairs));
+            PadForge.Services.UiWake.Request();
+        }
 
         /// <summary>A Toggle Magnifier macro, for the UI thread to carry
         /// out.</summary>
-        private void RequestMagnifierToggle() => Interlocked.Exchange(ref ToggleMagnifierRequested, 1);
+        private void RequestMagnifierToggle()
+        {
+            Interlocked.Exchange(ref ToggleMagnifierRequested, 1);
+            PadForge.Services.UiWake.Request();
+        }
 
         /// <summary>Magnifier While Held's beat, once a frame while its macro
         /// is held. Release needs no call: the hold lapses
         /// <see cref="MagnifierHoldMs"/> after the last beat.</summary>
         private void NoteMagnifierHeld()
-            => Interlocked.Exchange(ref _magnifierHeldUntil, Environment.TickCount64 + MagnifierHoldMs);
+        {
+            Interlocked.Exchange(ref _magnifierHeldUntil, Environment.TickCount64 + MagnifierHoldMs);
+            PadForge.Services.UiWake.Request();
+        }
 
         /// <summary>A Magnifier While Held macro is held.</summary>
         public bool MagnifierHeld => Environment.TickCount64 < Interlocked.Read(ref _magnifierHeldUntil);

@@ -49,9 +49,11 @@ namespace PadForge.Common.Input
                     break;
                 case PadForge.ViewModels.ProblemRecordingMode.SaveLastMinute:
                     Interlocked.Or(ref PendingProblemRecording, PendingRecordingSave);
+                    PadForge.Services.UiWake.Request();
                     break;
                 default:
                     Interlocked.Or(ref PendingProblemRecording, PendingRecordingToggle);
+                    PadForge.Services.UiWake.Request();
                     break;
             }
         }

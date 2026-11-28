@@ -28,8 +28,6 @@ namespace PadForge.Services
         private readonly List<DeviceNoteReading> _deviceNoteReadings = new List<DeviceNoteReading>();
         private UserDevice[] _deviceNoteRows;
 
-        private long _lastDeviceNoteWalk;
-
         // The last USB port cycle of PadForge's own that the notes were
         // told of (HiddenControllerRelease.LastCycleAt), and the last other
         // work of its own that drops devices for a while (OwnDrops.Settle).
@@ -107,6 +105,44 @@ namespace PadForge.Services
             return -1;
         }
 
+        /// <summary>The last walk found the director with nothing counting
+        /// down and nothing to say until a device changes.</summary>
+        private bool _deviceNotesQuiet;
+
+        /// <summary>The walk's due time on the clock's quarter-second grid.</summary>
+        private long _nextDeviceNoteWalk;
+
+        internal enum NoteWalk
+        {
+            /// <summary>Not yet: the next quarter second.</summary>
+            Wait,
+            /// <summary>Walk now.</summary>
+            Walk,
+            /// <summary>A parked timer's pass for a change: the walk waits for
+            /// the next quarter second at the timer's full rate.</summary>
+            WaitAtFullRate,
+        }
+
+        /// <summary>When the device notes' walk runs, pure for the tests. The
+        /// walks fall on the clock's quarter seconds, as they fall every
+        /// quarter second while the timer runs at its rate. With the timer
+        /// parked and the director quiet, its once a second tick walks, which
+        /// changes nothing while the director is quiet, and a pass a change
+        /// asked for waits for the next quarter second at the full rate, the
+        /// walk a timer at its rate would have made.</summary>
+        internal static NoteWalk WhenToWalk(long nowMs, long nextWalkMs, bool parked, bool quiet, bool timerTick)
+        {
+            if (parked && quiet)
+            {
+                if (timerTick || nowMs % DeviceNoteDirector.WalkMs == 0) return NoteWalk.Walk;
+                return NoteWalk.WaitAtFullRate;
+            }
+            return nowMs >= nextWalkMs ? NoteWalk.Walk : NoteWalk.Wait;
+        }
+
+        /// <summary>The first quarter second of the clock after <paramref name="nowMs"/>.</summary>
+        internal static long NextQuarter(long nowMs) => nowMs - nowMs % DeviceNoteDirector.WalkMs + DeviceNoteDirector.WalkMs;
+
         /// <summary>UI-timer leg for the device notes, four times a second.
         /// Gated inside, as the flyouts beside it are: with both switches
         /// off the director forgets what it knew, so a note turned on later
@@ -114,8 +150,16 @@ namespace PadForge.Services
         private void UpdateDeviceNotes(bool noteDrops, bool noteReturns)
         {
             long now = Environment.TickCount64;
-            if (now - _lastDeviceNoteWalk < DeviceNoteDirector.WalkMs) return;
-            _lastDeviceNoteWalk = now;
+            switch (WhenToWalk(now, _nextDeviceNoteWalk, UiTimerParked, _deviceNotesQuiet, _uiPassIsTimerTick))
+            {
+                case NoteWalk.Wait:
+                    return;
+                case NoteWalk.WaitAtFullRate:
+                    _nextDeviceNoteWalk = NextQuarter(now);
+                    _deviceNotesQuiet = false;
+                    return;
+            }
+            _nextDeviceNoteWalk = NextQuarter(now);
             try
             {
                 // A hidden controller's USB port that PadForge cycled drops
@@ -150,6 +194,10 @@ namespace PadForge.Services
                     _inputManager?.DevicesEnumeratedSince ?? DeviceNoteDirector.Never,
                     _deviceNoteReadings, noteDrops, noteReturns,
                     waiting: up && !shown, free: !up, shown: shown);
+                // Whether a walk with these readings would decide nothing
+                // more: the parked UI timer's rule (UiDutyLive).
+                _deviceNotesQuiet = note.Kind == DeviceNoteKind.None
+                    && _deviceNotes.QuietAfter(_deviceNoteReadings, now, noteDrops, noteReturns);
                 if (note.Kind == DeviceNoteKind.None) return;
 
                 string text = DeviceNoteText(note);
@@ -221,7 +269,7 @@ namespace PadForge.Services
         /// sleep is listened for from here to the stop.</summary>
         private void StartDeviceNotes()
         {
-            _lastDeviceNoteWalk = 0;
+            _nextDeviceNoteWalk = 0;
             _deviceNotes.Reset();
             _deviceNotes.Mark(Environment.TickCount64);
             SystemEvents.PowerModeChanged -= OnDeviceNotePowerMode;

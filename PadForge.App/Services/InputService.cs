@@ -596,6 +596,11 @@ namespace PadForge.Services
             {
                 padVm.SelectedDeviceChanged += OnSelectedDeviceChanged;
                 padVm.MappingsRebuilt += OnMappingsRebuilt;
+                // A setting changed on the controller reaches the engine on
+                // the next pass (SyncViewModelToPadSettings), and so does a
+                // macro added or removed (SyncMacroSnapshots).
+                padVm.PropertyChanged += OnPadVmChangedForPass;
+                padVm.Macros.CollectionChanged += (_, _) => RequestUiPass();
                 padVm.LayerChanging += OnLayerChanging;
                 padVm.LayerActivated += OnLayerActivated;
                 // RebuildStickConfigs resets the new items' steering to defaults; reload the
@@ -1592,6 +1597,7 @@ namespace PadForge.Services
             // matches the v3.2 motion-snapshot default orientation.
             PadForge.Engine.Common.Mapping.SourceCoercion.GravityProvider = deviceGuid =>
             {
+                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid)) return (0f, 0f, -1f);
                 if (!Guid.TryParse(deviceGuid, out var g)) return (0f, 0f, -1f);
                 lock (_gravityStateLock)
@@ -1604,6 +1610,7 @@ namespace PadForge.Services
             // "Motion Shake" pair reads, computed beside the gravity EMA.
             PadForge.Engine.Common.Mapping.SourceCoercion.ShakeEnvelopeProvider = deviceGuid =>
             {
+                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return 0f;
                 lock (_gravityStateLock)
                 {
@@ -1612,6 +1619,7 @@ namespace PadForge.Services
             };
             PadForge.Engine.Common.Mapping.SourceCoercion.ShakeEnvelopeProviderAux = deviceGuid =>
             {
+                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return 0f;
                 lock (_gravityStateLock)
                 {
@@ -1657,6 +1665,7 @@ namespace PadForge.Services
             // left Joy-Con), read by the "Motion Lean L" family.
             PadForge.Engine.Common.Mapping.SourceCoercion.GravityProviderAux = deviceGuid =>
             {
+                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid)) return (0f, 0f, -1f);
                 if (!Guid.TryParse(deviceGuid, out var g)) return (0f, 0f, -1f);
                 lock (_gravityStateLock)
@@ -1680,6 +1689,7 @@ namespace PadForge.Services
             // UpdateCompassEstimates on the same tick as the gravity EMA.
             PadForge.Engine.Common.Mapping.SourceCoercion.CompassYawCorrectionProvider = deviceGuid =>
             {
+                NoteGravityDemand();
                 if (string.IsNullOrEmpty(deviceGuid) || !Guid.TryParse(deviceGuid, out var g)) return null;
                 lock (_gravityStateLock)
                     return _compassCorr.TryGetValue(g, out float c) ? c : (float?)null;
@@ -2563,6 +2573,7 @@ namespace PadForge.Services
             _uiTimer.Tick += UiTimer_Tick;
             _uiTimer.Start();
             PadForge.Common.AmbientMotionProbe.Instance.RenderabilityChanged += OnWindowRenderabilityChanged;
+            AttachUiWakes();
 
             // Update main VM state.
             _mainVm.IsEngineRunning = true;
@@ -2628,6 +2639,7 @@ namespace PadForge.Services
                     _uiTimer = null;
                 }
                 PadForge.Common.AmbientMotionProbe.Instance.RenderabilityChanged -= OnWindowRenderabilityChanged;
+                DetachUiWakes();
 
                 // The pipeline heat chips (#175 item 10) ride the timer
                 // just torn down, so nothing would ever clear the last
@@ -3339,6 +3351,7 @@ namespace PadForge.Services
         private void OnWindowRenderabilityChanged(object sender, EventArgs e)
         {
             if (PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized) return;
+            UnparkUiTimer();
             if (_inputManager == null || !_inputManager.IsRunning) return;
             if (!DisplayMirrorsSuspended())
                 UpdatePadMirrors();
@@ -3349,12 +3362,40 @@ namespace PadForge.Services
                 UpdateDashboard();
             }
             UpdatePageLanes();
+            UpdateAudioMeters();
+        }
+
+        /// <summary>A controller setting changed outside the display mirrors'
+        /// scope (<see cref="PadViewModel.SuppressSettingsDirty"/>): the next
+        /// pass carries it to the engine.</summary>
+        private void OnPadVmChangedForPass(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (sender is PadViewModel padVm && !padVm.SuppressSettingsDirty) RequestUiPass();
+        }
+
+        /// <summary>The Rumble section's audio level meters: the detector's
+        /// bass energy on each created slot that uses it.</summary>
+        private void UpdateAudioMeters()
+        {
+            if (_audioBassDetector == null) return;
+            double level = _audioBassDetector.BassEnergy;
+            double triggerLevel = _audioBassDetector.TriggerBassEnergy;
+            for (int i = 0; i < _mainVm.Pads.Count; i++)
+            {
+                if (!SettingsManager.SlotCreated[i]) continue;
+                if (_mainVm.Pads[i].AudioRumbleEnabled)
+                    _mainVm.Pads[i].AudioRumbleLevelMeter = level;
+                if (_mainVm.Pads[i].AudioRumbleTriggersEnabled)
+                    _mainVm.Pads[i].AudioRumbleTriggersLevelMeter = triggerLevel;
+            }
         }
 
         private void UiTimer_Tick(object sender, EventArgs e)
         {
             if (_inputManager == null || !_inputManager.IsRunning)
                 return;
+
+            NoteUiPassStart(sender);
 
             // Bench sections (UiThreadMeter, PADFORGE_DIAG only).
             ulong lap = UiThreadMeter.Mark();
@@ -3507,12 +3548,21 @@ namespace PadForge.Services
             // Engine half of the background-polling setting: push the
             // user's choice and the foreground fact to the poll thread. The
             // suspend decision itself lives in the poll loop.
-            _inputManager.SuspendWhenBackground =
-                !(_mainVm?.Settings?.EnablePollingOnFocusLoss ?? true);
-            _inputManager.HostIsForeground = IsPadForgeForeground();
+            // Written only when they change, so the engine reads a write
+            // as news.
+            bool suspendWhenBackground = !(_mainVm?.Settings?.EnablePollingOnFocusLoss ?? true);
+            if (_inputManager.SuspendWhenBackground != suspendWhenBackground)
+                _inputManager.SuspendWhenBackground = suspendWhenBackground;
+            bool hostIsForeground = IsPadForgeForeground();
+            if (_inputManager.HostIsForeground != hostIsForeground)
+                _inputManager.HostIsForeground = hostIsForeground;
 
             var ambientProbe = PadForge.Common.AmbientMotionProbe.Instance;
             long dashGateMs = ambientProbe.DashboardGateMs;
+            // The parked timer's passes come a second apart, and the tick
+            // count moves in 15.6 ms steps, so the 1 s gate takes the pass
+            // that comes at its second.
+            if (UiTimerParked && dashGateMs > ParkedIntervalMs - 100) dashGateMs = ParkedIntervalMs - 100;
             if (BackgroundUiSuspended())
             {
                 // Setting off and we are behind the game: stop the mirror
@@ -3621,20 +3671,11 @@ namespace PadForge.Services
 
             UiThreadMeter.Lap(ref lap, "syncmacros");
 
-            // ── Update audio rumble level meters + sync detector on/off ──
-            if (_audioBassDetector != null)
-            {
-                double level = _audioBassDetector.BassEnergy;
-                double triggerLevel = _audioBassDetector.TriggerBassEnergy;
-                for (int i = 0; i < _mainVm.Pads.Count; i++)
-                {
-                    if (!SettingsManager.SlotCreated[i]) continue;
-                    if (_mainVm.Pads[i].AudioRumbleEnabled)
-                        _mainVm.Pads[i].AudioRumbleLevelMeter = level;
-                    if (_mainVm.Pads[i].AudioRumbleTriggersEnabled)
-                        _mainVm.Pads[i].AudioRumbleTriggersLevelMeter = triggerLevel;
-                }
-            }
+            // ── Audio rumble level meters, drawn only, while the window can
+            //    render. The detector's on and off rides
+            //    SyncViewModelToPadSettings above ──
+            if (!PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized)
+                UpdateAudioMeters();
 
             UiThreadMeter.Lap(ref lap, "audio");
 
@@ -3675,6 +3716,10 @@ namespace PadForge.Services
                 }
             }
             UiThreadMeter.Lap(ref lap, "fgreadout");
+
+            // ── The timer's rate for what comes next: parked while the
+            //    window cannot render and no duty needs the full rate ──
+            UpdateUiTimerRate();
         }
 
         // ─────────────────────────────────────────────
@@ -3753,7 +3798,9 @@ namespace PadForge.Services
                 }
             }
 
-            _inputManager.IsIdle = !s_benchStayAwake && !anyActive && !remoteSharing && !teardownPending;
+            _idleTeardownPending = teardownPending;
+            bool idle = !s_benchStayAwake && !anyActive && !remoteSharing && !teardownPending;
+            if (_inputManager.IsIdle != idle) _inputManager.IsIdle = idle;
 
             RefreshSwitchNfcArming();
         }
@@ -3762,6 +3809,14 @@ namespace PadForge.Services
         /// the engine never idles, so its passes are measured with no
         /// controller on a slot. It goes with PADFORGE_POLL_HZ
         /// (<see cref="s_benchPollingRateHz"/>).</summary>
+        /// <summary>UpdateIdleState's last word: a live virtual controller
+        /// waits for its inactivity teardown, which keeps the engine awake.</summary>
+        private bool _idleTeardownPending;
+
+        /// <summary>RefreshSwitchNfcArming's last word: an NFC-capable
+        /// Switch pad is online on Bluetooth.</summary>
+        private bool _nfcCapableOnline;
+
         private static readonly bool s_benchStayAwake =
             Environment.GetEnvironmentVariable("PADFORGE_POLL_AWAKE") == "1";
 
@@ -3864,6 +3919,7 @@ namespace PadForge.Services
                 }
             }
 
+            _nfcCapableOnline = capable;
             bool armed = PadForge.Common.Input.NfcTagRegistry.RegistrationCaptureActive
                 || (capable && (nfcWanted || remoteWanted));
 
@@ -7531,19 +7587,27 @@ namespace PadForge.Services
                 // Sync output type and per-slot config to engine (always, even when no device is selected).
                 if (_inputManager != null && i < InputManager.MaxPads)
                 {
-                    _inputManager.SlotControllerTypes[i] = padVm.OutputType;
-                    _inputManager.SlotProfileIds[i] = padVm.ProfileId;
+                    // Each slot array is written only when its value
+                    // changed, so the engine sees a write only then.
+                    if (_inputManager.SlotControllerTypes[i] != padVm.OutputType)
+                        _inputManager.SlotControllerTypes[i] = padVm.OutputType;
+                    if (!string.Equals(_inputManager.SlotProfileIds[i], padVm.ProfileId, StringComparison.Ordinal))
+                        _inputManager.SlotProfileIds[i] = padVm.ProfileId;
                     SyncExtendedConfigToSlot(i, padVm);
-                    _inputManager._midiConfigs[i] = padVm.MidiConfig;
-                    _inputManager._kbmConfigs[i] = padVm.KbmConfig;
-                    _inputManager._deviceSlotConfigs[i] = padVm.DeviceConfig;
+                    if (!ReferenceEquals(_inputManager._midiConfigs[i], padVm.MidiConfig))
+                        _inputManager._midiConfigs[i] = padVm.MidiConfig;
+                    if (!ReferenceEquals(_inputManager._kbmConfigs[i], padVm.KbmConfig))
+                        _inputManager._kbmConfigs[i] = padVm.KbmConfig;
+                    if (!ReferenceEquals(_inputManager._deviceSlotConfigs[i], padVm.DeviceConfig))
+                        _inputManager._deviceSlotConfigs[i] = padVm.DeviceConfig;
                     // Per-(slot, device) lighting configs — source of
                     // truth for the dispatcher's per-device synthesis and
                     // macro lightbar fan-out. Mirroring is a reference
                     // copy (shared dictionary instance), so config edits
                     // on the UI thread are visible to the polling thread
                     // without an extra sync step.
-                    _inputManager._perDeviceSlotConfigs[i] = padVm.PerDeviceSlotConfigs;
+                    if (!ReferenceEquals(_inputManager._perDeviceSlotConfigs[i], padVm.PerDeviceSlotConfigs))
+                        _inputManager._perDeviceSlotConfigs[i] = padVm.PerDeviceSlotConfigs;
                 }
 
                 if (SettingsManager.SlotCreated[i] && (padVm.AudioRumbleEnabled || padVm.AudioRumbleTriggersEnabled))
@@ -7552,7 +7616,8 @@ namespace PadForge.Services
                 var selected = padVm.SelectedMappedDevice;
                 if (selected == null || selected.InstanceGuid == Guid.Empty)
                 {
-                    if (_inputManager != null && i < InputManager.MaxPads)
+                    if (_inputManager != null && i < InputManager.MaxPads
+                        && _inputManager.SelectedDeviceGuids[i] != Guid.Empty)
                         _inputManager.SelectedDeviceGuids[i] = Guid.Empty;
                     continue;
                 }
@@ -7582,7 +7647,8 @@ namespace PadForge.Services
                 // device PadSetting for the meter, and the per-device
                 // rumble paths (SDL + DS5 dispatcher) can resolve each
                 // mapped device's own PadSetting independently.
-                if (_inputManager != null && i < InputManager.MaxPads)
+                if (_inputManager != null && i < InputManager.MaxPads
+                    && _inputManager.SelectedDeviceGuids[i] != selected.InstanceGuid)
                     _inputManager.SelectedDeviceGuids[i] = selected.InstanceGuid;
             }
 
@@ -7658,7 +7724,7 @@ namespace PadForge.Services
             // these counts. The values come from ExtendedConfig which
             // SyncExtendedConfigFromProfile already seeds to match the
             // active profile's HID descriptor when a profile is selected.
-            _inputManager.SlotCustomLayouts[slotIndex] = new CustomControllerLayout
+            var layout = new CustomControllerLayout
             {
                 Axes = cfg.TotalAxes,
                 Buttons = cfg.ButtonCount,
@@ -7671,15 +7737,17 @@ namespace PadForge.Services
                 // profiles when they ship) gets activation semantics.
                 TriggerClickButtonMask = TriggerClickButtonMaskFrom(activeProfile?.Layout)
             };
+            if (!SameLayout(_inputManager.SlotCustomLayouts[slotIndex], layout))
+                _inputManager.SlotCustomLayouts[slotIndex] = layout;
             // Extended and Nintendo always produce raw HID axes/buttons per
             // the active HIDMaestro profile; the gate is OutputType alone.
             // This flag IS the raw data path: Step 3 production, Step 4
             // combine, Step 5 SubmitExtendedState, and the UI raw push all
             // key on it. Nintendo rides it with the switch-pro profile and
             // no Customize surface (customize above stays Extended-only).
-            _inputManager.SlotRawHidSurface[slotIndex] =
+            SetIfChanged(_inputManager.SlotRawHidSurface, slotIndex,
                 padVm.OutputType is VirtualControllerType.Extended
-                    or VirtualControllerType.Nintendo;
+                    or VirtualControllerType.Nintendo);
 
             // The Customize flag gates only the override-producing paths
             // (custom HMProfile build, OEM name override). When off we still
@@ -7687,9 +7755,11 @@ namespace PadForge.Services
             // flips on without re-editing, but SlotExtendedCustomize tells
             // CreateHMaestroController and ApplyLiveOemOverrideUpdates to
             // ignore it until the user opts in.
-            _inputManager.SlotExtendedCustomize[slotIndex] = customize;
-            _inputManager.SlotOemOverrideEnabled[slotIndex] = customize && cfg.OemNameOverride;
-            _inputManager.SlotOemOverrideLabel[slotIndex] = customize ? effectiveLabel : string.Empty;
+            SetIfChanged(_inputManager.SlotExtendedCustomize, slotIndex, customize);
+            SetIfChanged(_inputManager.SlotOemOverrideEnabled, slotIndex, customize && cfg.OemNameOverride);
+            string oemLabel = customize ? effectiveLabel : string.Empty;
+            if (!string.Equals(_inputManager.SlotOemOverrideLabel[slotIndex], oemLabel, StringComparison.Ordinal))
+                _inputManager.SlotOemOverrideLabel[slotIndex] = oemLabel;
             // FFB toggle is Customize-gated, same shape as OemNameOverride /
             // OemOverrideLabel above: push the user's value through only when
             // Customize is on; push the catalog default (true) when off, so
@@ -7700,12 +7770,24 @@ namespace PadForge.Services
             // a flip vs the applied snapshot and triggers destroy + recreate
             // so HIDMaestro regenerates the descriptor with or without the
             // PID block to match.
-            _inputManager.SlotExtendedFfbEnabled[slotIndex] = customize ? cfg.ForceFeedbackEnabled : true;
+            SetIfChanged(_inputManager.SlotExtendedFfbEnabled, slotIndex, customize ? cfg.ForceFeedbackEnabled : true);
             // VID/PID override — Customize-gated like the OEM/FFB fields. 0 means
             // "use the active profile's value" (the build path falls back to it).
-            _inputManager.SlotExtendedVendorId[slotIndex] = customize ? cfg.VendorId : 0;
-            _inputManager.SlotExtendedProductId[slotIndex] = customize ? cfg.ProductId : 0;
+            SetIfChanged(_inputManager.SlotExtendedVendorId, slotIndex, customize ? cfg.VendorId : 0);
+            SetIfChanged(_inputManager.SlotExtendedProductId, slotIndex, customize ? cfg.ProductId : 0);
         }
+
+        /// <summary>Writes <paramref name="value"/> into the slot array only
+        /// when it differs, so the engine sees a write only on a change.</summary>
+        internal static void SetIfChanged<T>(T[] slots, int index, T value) where T : IEquatable<T>
+        {
+            if (!slots[index].Equals(value)) slots[index] = value;
+        }
+
+        /// <summary>Field by field, every field of the layout.</summary>
+        internal static bool SameLayout(CustomControllerLayout a, CustomControllerLayout b)
+            => a.Axes == b.Axes && a.Buttons == b.Buttons && a.Povs == b.Povs && a.Sticks == b.Sticks
+               && a.Triggers == b.Triggers && a.TriggerClickButtonMask == b.TriggerClickButtonMask;
 
         /// <summary>
         /// Saves the current PadViewModel state to a specific device's PadSetting.
@@ -11251,6 +11333,28 @@ namespace PadForge.Services
         // transport tears down) instead of polling or latching.
         private readonly bool[] _lastSlotWantsMacroAudio = new bool[InputManager.MaxPads];
 
+        /// <summary>A slot's macro list as the engine reads it: null for an
+        /// empty list, else a new array of the same items in order.</summary>
+        internal static MacroItem[] TakeMacroSnapshot(System.Collections.Generic.IList<MacroItem> macros)
+        {
+            if (macros.Count == 0) return null;
+            var snapshot = new MacroItem[macros.Count];
+            macros.CopyTo(snapshot, 0);
+            return snapshot;
+        }
+
+        /// <summary>Whether <paramref name="snapshot"/> holds the same items as
+        /// <paramref name="macros"/>, in order, by reference, an empty list
+        /// matching only null.</summary>
+        internal static bool SameMacros(MacroItem[] snapshot, System.Collections.Generic.IList<MacroItem> macros)
+        {
+            if (macros.Count == 0) return snapshot == null;
+            if (snapshot == null || snapshot.Length != macros.Count) return false;
+            for (int i = 0; i < snapshot.Length; i++)
+                if (!ReferenceEquals(snapshot[i], macros[i])) return false;
+            return true;
+        }
+
         private void SyncMacroSnapshots()
         {
             if (_inputManager == null)
@@ -11260,18 +11364,17 @@ namespace PadForge.Services
             for (int i = 0; i < InputManager.MaxPads && i < _mainVm.Pads.Count; i++)
             {
                 var padVm = _mainVm.Pads[i];
-                MacroItem[] snapshot = null;
-                if (padVm.Macros.Count != 0)
-                {
-                    // Create a snapshot array. The MacroItem objects are shared
-                    // references. Runtime state (IsExecuting, CurrentActionIndex,
-                    // etc.) is read/written by the engine thread, but the
-                    // properties themselves are simple fields that don't need
-                    // locking for this use case.
-                    snapshot = new MacroItem[padVm.Macros.Count];
-                    padVm.Macros.CopyTo(snapshot, 0);
-                }
-                _inputManager.MacroSnapshots[i] = snapshot;
+                // The snapshot array is replaced only when the slot's list
+                // changed, so the engine sees a new array only then. The
+                // MacroItem objects are shared references. Runtime state
+                // (IsExecuting, CurrentActionIndex, etc.) is read/written by
+                // the engine thread, but the properties themselves are simple
+                // fields that don't need locking for this use case.
+                MacroItem[] snapshot = SameMacros(_inputManager.MacroSnapshots[i], padVm.Macros)
+                    ? _inputManager.MacroSnapshots[i]
+                    : TakeMacroSnapshot(padVm.Macros);
+                if (!ReferenceEquals(_inputManager.MacroSnapshots[i], snapshot))
+                    _inputManager.MacroSnapshots[i] = snapshot;
 
                 bool wants = SoundMacroService.SnapshotWantsControllerAudio(snapshot);
                 if (wants != _lastSlotWantsMacroAudio[i])
@@ -11619,6 +11722,9 @@ namespace PadForge.Services
 
         private void OnDevicesUpdated(object sender, EventArgs e)
         {
+            // The walk below runs first (Normal against the pass's Render),
+            // then a parked timer's pass reads what it changed.
+            RequestUiPass();
             System.Threading.Volatile.Write(ref _devicesWalkSender, sender);
             if (System.Threading.Interlocked.Exchange(ref _devicesWalkQueued, 1) != 0) return;
             _dispatcher.BeginInvoke(new Action(() =>
@@ -11912,6 +12018,7 @@ namespace PadForge.Services
 
         private void OnHmVcInactivityDestroyed(object sender, int padIndex)
         {
+            RequestUiPass();
             // Engine fires on the polling thread. Marshal to the UI thread
             // before raising SlotInactivityTimedOut, whose handler reads the
             // slot's PadViewModel and refreshes the pad status.
@@ -11936,6 +12043,7 @@ namespace PadForge.Services
         /// </summary>
         private void OnHmVcWentNonActive(object sender, int padIndex)
         {
+            RequestUiPass();
             _dispatcher.BeginInvoke(new Action(() =>
             {
                 // Identity, not just null: the cascade below destroys live
@@ -12025,6 +12133,9 @@ namespace PadForge.Services
         /// </summary>
         private void OnSettingsPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
+            // A setting the tick carries to the engine (the focus rule, auto
+            // switching) reaches a parked timer's next pass at once.
+            RequestUiPass();
             if (e.PropertyName == nameof(SettingsViewModel.PollingRateHz) && _inputManager != null)
             {
                 // Through the resolver, not a direct write: an active
@@ -17849,6 +17960,28 @@ namespace PadForge.Services
         private void UpdateGravityEstimates()
         {
             const float a = 0.02f;
+            // Nothing reads the low-pass while no descriptor asks for it and
+            // the window cannot render, so it rests. The first pass after a
+            // rest seeds every device from its first sample again, as a
+            // device that connects is seeded.
+            if (!GravityInDemand(Environment.TickCount64) && _magCalGuid == Guid.Empty
+                && PadForge.Common.AmbientMotionProbe.Instance.IsWindowMinimized)
+            {
+                _gravityResting = true;
+                return;
+            }
+            if (_gravityResting)
+            {
+                _gravityResting = false;
+                _lastGravityTickMs = 0;
+                lock (_gravityStateLock)
+                {
+                    _gravityState.Clear();
+                    _gravityStateAux.Clear();
+                    _shakeState.Clear();
+                    _shakeStateAux.Clear();
+                }
+            }
             // Real tick delta for the compass integrator (#271 item 5):
             // the UI tick is nominally 60 Hz but not guaranteed.
             long nowTickMs = Environment.TickCount64;
@@ -17944,6 +18077,7 @@ namespace PadForge.Services
         // All under _gravityStateLock (written here on the UI tick, read
         // by the provider from the poll thread).
         private long _lastGravityTickMs;
+        private bool _gravityResting;
         private readonly Dictionary<Guid, (float integYaw, bool seeded)> _compassState = new();
 
         // Figure-8 magnetometer calibration capture (#271 item 5): the

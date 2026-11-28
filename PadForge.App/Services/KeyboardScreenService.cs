@@ -280,6 +280,7 @@ namespace PadForge.Services
         {
             if (_requests.Count >= MaxQueuedRequests) _requests.TryDequeue(out _);
             _requests.Enqueue(request);
+            UiWake.Request();
         }
 
         /// <summary>Show Keyboard Screen: frames over the mode of each screen
@@ -445,6 +446,17 @@ namespace PadForge.Services
         /// mode is kept, and the stopwatch starts or stops. Play time counts from the
         /// profile's switch either way, so a window that comes up later shows the
         /// whole session.</summary>
+        /// <summary>A show plays on an overlay, which each tick advances.</summary>
+        internal bool AnyShow
+        {
+            get
+            {
+                foreach (var overlay in _overlays.Values)
+                    if (overlay.Show != null) return true;
+                return false;
+            }
+        }
+
         internal void TickWithNothingUp()
         {
             long now = Environment.TickCount64;

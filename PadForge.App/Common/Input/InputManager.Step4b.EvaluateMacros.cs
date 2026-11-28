@@ -3721,6 +3721,7 @@ namespace PadForge.Common.Input
 
                 case MacroActionType.ToggleTouchpadOverlay:
                     ToggleTouchpadOverlayRequested = true;
+                    PadForge.Services.UiWake.Request();
                     AdvanceAction(macro);
                     break;
 
@@ -6775,6 +6776,7 @@ namespace PadForge.Common.Input
                 // every tick with CurrentActionIndex frozen.
                 case MacroActionType.ToggleTouchpadOverlay:
                     ToggleTouchpadOverlayRequested = true;
+                    PadForge.Services.UiWake.Request();
                     AdvanceAction(macro);
                     break;
 
@@ -8458,12 +8460,14 @@ namespace PadForge.Common.Input
             if (mode == SwitchProfileMode.ToggleWindow)
             {
                 PendingToggleWindow = true;
+                PadForge.Services.UiWake.Request();
                 return;
             }
 
             if (mode == SwitchProfileMode.ToggleVCsDisabled)
             {
                 PendingToggleVCsDisabled = true;
+                PadForge.Services.UiWake.Request();
                 return;
             }
 
@@ -8485,6 +8489,7 @@ namespace PadForge.Common.Input
 
             PendingProfileSwitchId = targetId;
             PendingProfileSwitchIsManual = true;
+            PadForge.Services.UiWake.Request();
         }
 
         private string GetNextProfileId(int direction)

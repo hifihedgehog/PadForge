@@ -544,6 +544,36 @@ namespace PadForge.Services
 
         /// <summary>What the note on screen says of a device, or that its
         /// count of drops waits behind it.</summary>
+        /// <summary>Whether another walk with the same readings, the same
+        /// switches and the same flyout changes nothing and says nothing: no
+        /// settle, burst or line waits, and every device's state already
+        /// stands where Decide leaves it. A device that is online has been
+        /// told so, and one that is away has had its drop counted and told,
+        /// or waits for PadForge's own work to bring it back. A device that
+        /// changes, a switch, or the flyout is news the walk takes when it
+        /// comes.</summary>
+        internal bool QuietAfter(IReadOnlyList<DeviceNoteReading> mapped, long nowMs, bool noteDrops, bool noteReturns)
+        {
+            if (!noteDrops && !noteReturns) return true;
+            if (_settling || _droppedSince != Never || _returnedSince != Never || _lines.Count > 0) return false;
+            for (int i = 0; i < mapped.Count; i++)
+            {
+                var reading = mapped[i];
+                if (!reading.RaisesNotes) continue;
+                if (!_states.TryGetValue(reading.Device, out var s)) return false;
+                if (s.KeepsOwed) return false;
+                if (reading.Online)
+                {
+                    if (!s.Told || s.AwaySince != Never) return false;
+                    continue;
+                }
+                if (s.OwnUntil == UntilBack) continue;
+                if (s.OwnUntil != Never && nowMs < s.OwnUntil) return false;
+                if (!s.DropCounted || s.Told || s.AwaySince == Never) return false;
+            }
+            return true;
+        }
+
         private DeviceNoteScreen ScreenOf(Guid device)
         {
             if (_screen.Count == 0 || !_screen.Contains(device))

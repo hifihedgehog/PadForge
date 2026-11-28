@@ -944,6 +944,7 @@ namespace PadForge.Common.Input
                     vs?.Bindings);
                 _oskPublishedVersion = e.Version;
                 _oskPublishedMs = now;
+                if (e.IsOpen) PadForge.Services.UiWake.Request();
             }
             ApplyOutput();
             ForgetIdleMenus(now);

@@ -77,6 +77,10 @@ namespace PadForge.Services
         private string _shownMask = Base;
         private bool _shownStays;
 
+        /// <summary>A layer set to stay holds the flyout up, which each tick
+        /// keeps alive.</summary>
+        internal bool Holding => _shownStays;
+
         /// <summary>Forgets everything, as when the flyout is turned off or
         /// there are no mapping sets. True when a flyout asked for here may
         /// still be up, so the caller takes it down.</summary>

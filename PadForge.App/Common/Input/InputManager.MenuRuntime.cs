@@ -805,6 +805,7 @@ namespace PadForge.Common.Input
                     HoveredIndex = st.HoveredIndex,
                     StampMs = nowMs,
                 };
+                PadForge.Services.UiWake.Request();
             }
             else if (owner)
             {

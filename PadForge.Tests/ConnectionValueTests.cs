@@ -245,7 +245,8 @@ namespace PadForge.Tests
             int release = manager.IndexOf("ReleaseAllLatchedMacroKeys();", idle, StringComparison.Ordinal);
             Assert.True(idle > 0 && global > idle && connection > global && release > connection);
             string service = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
-            Assert.Contains("_inputManager.IsIdle = !s_benchStayAwake && !anyActive && !remoteSharing && !teardownPending;", service, StringComparison.Ordinal);
+            Assert.Contains("bool idle = !s_benchStayAwake && !anyActive && !remoteSharing && !teardownPending;", service, StringComparison.Ordinal);
+            Assert.Contains("if (_inputManager.IsIdle != idle) _inputManager.IsIdle = idle;", service, StringComparison.Ordinal);
         }
 
         /// <summary>A connection macro the engine evaluates while it idles,

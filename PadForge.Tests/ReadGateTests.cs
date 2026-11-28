@@ -340,6 +340,16 @@ namespace PadForge.Tests
             Assert.Null(resumed[0].Old);
         }
 
+        [Theory]
+        [InlineData(null, "On")]
+        [InlineData("", "On")]
+        [InlineData("1", "On")]
+        [InlineData("0", "Off")]
+        [InlineData("bench", "Bench")]
+        [InlineData("BENCH", "Bench")]
+        public void TheBenchSwitchReadsItsThreeValues(string value, string expected)
+            => Assert.Equal(expected, InputManager.ParseReadGate(value).ToString());
+
         [Fact]
         public void AConfigurationChange_ReadsEveryDeviceUntilItsScanAnswers()
         {

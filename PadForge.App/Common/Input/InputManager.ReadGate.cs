@@ -30,18 +30,31 @@ namespace PadForge.Common.Input
 
         private const int WindowReader = 1, RemoteLinkReader = 2, ProgramReader = 4;
 
+        /// <summary>The PADFORGE_READ_GATE bench switch: every device read on
+        /// every pass (0), the pause as this file says (unset or any other
+        /// value), or the pause with the window, Remote Link and the
+        /// automation host taken as reported: the window hidden, nothing
+        /// shared, no session live (bench). Bench is for a run with PadForge
+        /// in the tray before those readers report themselves.</summary>
+        internal enum ReadGateMode { On, Off, Bench }
+
+        internal static ReadGateMode ParseReadGate(string value)
+        {
+            if (value == "0") return ReadGateMode.Off;
+            if (string.Equals(value, "bench", StringComparison.OrdinalIgnoreCase)) return ReadGateMode.Bench;
+            return ReadGateMode.On;
+        }
+
+        private static readonly ReadGateMode s_readGate = ParseReadGate(Environment.GetEnvironmentVariable("PADFORGE_READ_GATE"));
+        private static readonly bool s_readGateOff = s_readGate == ReadGateMode.Off;
+
         // The readers outside the engine that have not reported yet. Until
         // each has, every device is read.
-        private int _readersUnreported = WindowReader | RemoteLinkReader | ProgramReader;
-        private volatile bool _windowShown = true;
+        private int _readersUnreported = s_readGate == ReadGateMode.Bench ? 0 : WindowReader | RemoteLinkReader | ProgramReader;
+        private volatile bool _windowShown = s_readGate != ReadGateMode.Bench;
         private volatile Guid[] _remoteLinkShared = Array.Empty<Guid>();
         private int _programReaders;
         private int _readGateStamp;
-
-        /// <summary>The PADFORGE_READ_GATE bench switch: 0 reads every device
-        /// on every pass. Unset or any other value, the reads pause as this
-        /// file says.</summary>
-        private static readonly bool s_readGateOff = Environment.GetEnvironmentVariable("PADFORGE_READ_GATE") == "0";
 
         /// <summary>The window reports whether it is shown, visible and not
         /// minimized. Its pages read every device, so while it is shown every

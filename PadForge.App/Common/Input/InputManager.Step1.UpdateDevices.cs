@@ -1889,8 +1889,9 @@ namespace PadForge.Common.Input
         /// shutdown or resume. While any endpoint is listed it runs on every
         /// pass, since a renamed endpoint or one the service adds with no
         /// device node raises no device change and PadForge watches no MIDI
-        /// endpoint events. The service check still
-        /// runs on every pass.</summary>
+        /// endpoint events. The service check runs on
+        /// every pass while the probe has recorded a MIDI service instance to
+        /// watch (<see cref="MidiWorkerDue"/>).</summary>
         private readonly DeviceScanGate _midiScan = new(15000);
         /// <summary>The gate's ask, made once, so a device pass allocates
         /// nothing for it.</summary>
@@ -1904,6 +1905,15 @@ namespace PadForge.Common.Input
         /// walk.</summary>
         internal static bool MidiQueryDue(bool again, List<(string Id, string Name)> listed, Func<bool> changed)
             => again || listed == null || listed.Count > 0 || changed();
+
+        /// <summary>Whether this pass starts the MIDI worker: for the endpoint
+        /// query, or for the service check while a MIDI backend runs through a
+        /// service instance the probe recorded
+        /// (<see cref="MidiVirtualController.ServiceInstanceRecorded"/>). With
+        /// neither the worker had nothing to do: the check returns at once
+        /// with no instance, and the service's presence it reads first is
+        /// read again by every query before the watchdog needs it.</summary>
+        internal static bool MidiWorkerDue(bool query, bool serviceInstanceRecorded) => query || serviceInstanceRecorded;
         // When the worker's endpoint query began, or 0 while it has not yet:
         // the worker first waits for the availability probe. Written by the
         // worker, read by the polling thread.
@@ -2405,35 +2415,38 @@ namespace PadForge.Common.Input
             {
                 bool query = MidiQueryDue(_midiEnumAgain, _cachedMidiEndpoints, _midiGateAsk ??= () => _midiScan.Due(Environment.TickCount64));
                 if (query) _midiEnumAgain = false;
-                _midiEnumRunning = true;
-                Volatile.Write(ref _midiEnumQueryStartedMs, 0);
-                int enumGeneration = generation;
-                CountSweep(SweepSite.Midi);
-                Task.Run(() =>
+                if (MidiWorkerDue(query, MidiVirtualController.ServiceInstanceRecorded))
                 {
-                    try
+                    _midiEnumRunning = true;
+                    Volatile.Write(ref _midiEnumQueryStartedMs, 0);
+                    int enumGeneration = generation;
+                    CountSweep(SweepSite.Midi);
+                    Task.Run(() =>
                     {
-                        // The watchdog below reads this answer on the poll
-                        // thread, where the service manager is not asked.
-                        _ = MidiServiceRecovery.ServiceExists;
-                        // A MIDI service restarted under PadForge leaves every
-                        // slot and input on a dead instance. A new generation
-                        // rebuilds them.
-                        MidiVirtualController.CheckServiceInstance();
-                        if (!query) return;
-                        var found = MidiInputRuntime.EnumerateEndpoints(
-                            () => Volatile.Write(ref _midiEnumQueryStartedMs, Math.Max(1, Environment.TickCount64)));
-                        if (MidiVirtualController.Generation == enumGeneration)
-                            _cachedMidiEndpoints = found;
-                    }
-                    catch (Exception ex)
-                    {
-                        _midiEnumAgain = true;
-                        PadForge.Engine.SdlDiagLog.WriteLine(
-                            $"MIDIINPUT endpoint query failed: {ex.GetType().Name} 0x{ex.HResult:X8}");
-                    }
-                    finally { _midiEnumRunning = false; }
-                });
+                        try
+                        {
+                            // The watchdog below reads this answer on the poll
+                            // thread, where the service manager is not asked.
+                            _ = MidiServiceRecovery.ServiceExists;
+                            // A MIDI service restarted under PadForge leaves every
+                            // slot and input on a dead instance. A new generation
+                            // rebuilds them.
+                            MidiVirtualController.CheckServiceInstance();
+                            if (!query) return;
+                            var found = MidiInputRuntime.EnumerateEndpoints(
+                                () => Volatile.Write(ref _midiEnumQueryStartedMs, Math.Max(1, Environment.TickCount64)));
+                            if (MidiVirtualController.Generation == enumGeneration)
+                                _cachedMidiEndpoints = found;
+                        }
+                        catch (Exception ex)
+                        {
+                            _midiEnumAgain = true;
+                            PadForge.Engine.SdlDiagLog.WriteLine(
+                                $"MIDIINPUT endpoint query failed: {ex.GetType().Name} 0x{ex.HResult:X8}");
+                        }
+                        finally { _midiEnumRunning = false; }
+                    });
+                }
             }
             else
             {

@@ -1798,6 +1798,12 @@ namespace PadForge.Common.Input
         // through it, else 0.
         private static volatile uint s_servicePid;
 
+        /// <summary>Whether <see cref="CheckServiceInstance"/> has an instance
+        /// to watch: the probe settled on an API that runs through midisrv and
+        /// recorded its process. Without one the check returns at once, so the
+        /// device pass starts no worker for it.</summary>
+        internal static bool ServiceInstanceRecorded => s_servicePid != 0 && _probeState == ProbeAvailable;
+
         // When the recorded instance was first seen not running, or 0.
         private static long s_serviceDownSinceMs;
 

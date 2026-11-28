@@ -3698,6 +3698,70 @@ namespace PadForge.Tests
             Assert.Equal(watched ? generation + 1 : generation, MidiVirtualController.Generation);
         }
 
+        /// <summary>The device pass started a MIDI worker on every pass for
+        /// the service check alone, five a 10 s window on the bench, MIDI in
+        /// use or not. It starts one now only for a query or while the probe
+        /// recorded a service instance to watch. The old pass (the check on
+        /// every pass) and the new one run side by side from each state the
+        /// probe can leave: not run, a backend that talks to no service, and
+        /// one that does, each with the service restarting under PadForge.
+        /// The generations they start are the same, and the new pass asks the
+        /// service manager for nothing where the old one's check returned at
+        /// once.</summary>
+        [Theory]
+        [InlineData(0, 0, 0)]
+        [InlineData(1, 22631, MidiApiSelection.ApiModeFull)]
+        [InlineData(1, 26100, MidiApiSelection.ApiModeHybrid)]
+        [InlineData(1, 26100, MidiApiSelection.ApiModeFull)]
+        [InlineData(2, 26100, MidiApiSelection.ApiModeFull)]
+        public void TheServiceCheck_RunsOnlyWhileAnInstanceIsWatched_AndStartsTheSameGenerations(int probe, int build, int mode)
+        {
+            int Pass(bool gated)
+            {
+                uint pid = 100;
+                int asks = 0;
+                if (probe == 2) Use(new FakeBackend(MidiApiKind.InBox));
+                else MidiVirtualController.UseBackendFactoryForTest(() => null,
+                    () => new MidiBackendLegacy(new MidiBackendLegacyTests.FakeWinMm()));
+                MidiApiSelection.OsBuildSeam = () => build == 0 ? 26100 : build;
+                MidiApiSelection.ApiModeSeam = () => mode;
+                MidiServiceRecovery.ProcessIdSeam = () => { asks++; return Volatile.Read(ref pid); };
+                MidiVirtualController.ResetAvailability();
+                if (probe != 0) Assert.True(MidiVirtualController.IsAvailable());
+                int generation = MidiVirtualController.Generation;
+                asks = 0;
+                bool watchedAtStart = MidiVirtualController.ServiceInstanceRecorded;
+                // The service restarts under PadForge, then the passes run.
+                Volatile.Write(ref pid, 200);
+                for (int pass = 0; pass < 5; pass++)
+                    if (!gated || InputManager.MidiWorkerDue(query: false, MidiVirtualController.ServiceInstanceRecorded))
+                        MidiVirtualController.CheckServiceInstance();
+                if (gated && !watchedAtStart) Assert.Equal(0, asks);
+                return MidiVirtualController.Generation - generation;
+            }
+
+            try
+            {
+                int old = Pass(gated: false);
+                int now = Pass(gated: true);
+                Assert.Equal(old, now);
+                Assert.Equal(probe == 2 || (build == 26100 && mode == MidiApiSelection.ApiModeFull && probe == 1) ? 1 : 0, now);
+            }
+            finally
+            {
+                MidiServiceRecovery.ProcessIdSeam = null;
+                MidiApiSelection.ApiModeSeam = null;
+            }
+        }
+
+        [Fact]
+        public void TheMidiWorker_StartsForAQuery_OrAWatchedInstance()
+        {
+            Assert.True(InputManager.MidiWorkerDue(query: true, serviceInstanceRecorded: false));
+            Assert.True(InputManager.MidiWorkerDue(query: false, serviceInstanceRecorded: true));
+            Assert.False(InputManager.MidiWorkerDue(query: false, serviceInstanceRecorded: false));
+        }
+
         // ── A hang no service restart reaches ──
 
         /// <summary>Windows before 24H2 has no MIDI service, and WinMM talks

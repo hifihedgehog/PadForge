@@ -19,7 +19,7 @@ namespace PadForge.Tests
         public void The_annotation_timer_runs_only_while_the_view_can_be_seen()
         {
             string view = Text("PadForge.App", "Views", "ControllerModelView.Annotations.cs");
-            Assert.Equal(1, Regex.Matches(view, @"_annotationTimer\.Start\(\);").Count);
+            Assert.Single(Regex.Matches(view, @"_annotationTimer\.Start\(\);"));
             Assert.Matches(new Regex(@"private void StartAnnotationClock\(\)\n\s+\{\n\s+_annotationTimer\.Start\(\);\n\s+Dispatcher\.BeginInvoke\(DispatcherPriority\.Loaded, new Action\(\(\) => AnnotationTick\(this, EventArgs\.Empty\)\)\);"), view);
             Assert.Matches(new Regex(@"_annotationClock = new PadForge\.Common\.RenderingSubscription\(this, null,\n\s+PadForge\.Common\.AmbientMotionProbe\.Instance,\n\s+_ => StartAnnotationClock\(\), _ => _annotationTimer\.Stop\(\)\);"), view);
             Assert.Contains("_annotationClock.Wanted = true;\n                    RebuildAnnotations();", view);

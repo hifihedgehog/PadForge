@@ -74,6 +74,9 @@ namespace PadForge.Engine
             CursorControl,
             /// <summary>Checks a PeriodicWorkerCheck started on the pool.</summary>
             PeriodicCheck,
+            /// <summary>Comparisons of the present devices' fingerprints
+            /// (DeviceChanges.Check).</summary>
+            DeviceCheck,
             Count,
         }
 

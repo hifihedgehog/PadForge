@@ -135,6 +135,8 @@ namespace PadForge.ViewModels
             // Strings.Instance, so it is as culture-dependent as the two
             // above. The picker's entries reword themselves.
             OnPropertyChanged(nameof(IdentityProtectionHint));
+            // The Polling Rate list and its note are worded from the table.
+            RewordPollingRateRow();
             // A paired PC's state line and its fingerprint's gamepad-only
             // word are built from the string table on every read.
             foreach (var peer in TrustedPeers) peer.RefreshText();
@@ -1738,7 +1740,10 @@ namespace PadForge.ViewModels
                 if (SetProperty(ref _pollingRateHz, Math.Clamp(value,
                     PadForge.Common.Input.InputManager.MinPollingRateHz,
                     PadForge.Common.Input.InputManager.MaxPollingRateHz)))
+                {
                     PollingRatePickOwed = false;
+                    PollingRateChanged();
+                }
             }
         }
 

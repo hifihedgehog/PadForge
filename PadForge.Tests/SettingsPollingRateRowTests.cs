@@ -1,0 +1,258 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using PadForge.Common.Input;
+using PadForge.Converters;
+using PadForge.ViewModels;
+using Xunit;
+using Strings = PadForge.Resources.Strings.Strings;
+
+namespace PadForge.Tests
+{
+    /// <summary>The Polling Rate row of the Settings page: the level list
+    /// and the rate it sets, Custom Rate and its box, and the note under
+    /// the row that says which level was picked for this PC and how.</summary>
+    public class SettingsPollingRateRowTests
+    {
+        private static readonly PollingRatePick Example = new(500, 31, 4, new DateTime(2026, 11, 27), AtFirstLaunch: true);
+
+        private static PollingRateChoice Level(SettingsViewModel vm, int hz)
+            => vm.PollingRateChoices.Single(c => !c.IsCustom && !c.IsSeparator && c.Hz == hz);
+
+        private static PollingRateChoice Custom(SettingsViewModel vm) => vm.PollingRateChoices.Single(c => c.IsCustom);
+
+        [Fact]
+        public void TheListHoldsEveryLevelThenALineThenCustomRate()
+        {
+            var vm = new SettingsViewModel();
+            var choices = vm.PollingRateChoices;
+            Assert.Equal(PollingRateLevels.Rates.Length + 2, choices.Count);
+            Assert.Equal(PollingRateLevels.Rates, choices.Take(PollingRateLevels.Rates.Length).Select(c => c.Hz));
+            Assert.Equal("Balanced", choices[2].Name);
+            Assert.Equal("500 " + Strings.Instance.Common_Hz, choices[2].HzText);
+            Assert.Equal("2 " + Strings.Instance.Common_Ms, choices[2].MsText);
+            Assert.Equal("10,000 " + Strings.Instance.Common_Hz, choices[7].HzText);
+            Assert.Equal("0.1 " + Strings.Instance.Common_Ms, choices[7].MsText);
+            Assert.True(choices[^2].IsSeparator);
+            Assert.Equal(Strings.Instance.Settings_PollingRateCustom, choices[^1].Name);
+            Assert.DoesNotContain(choices, c => c.IsGlobal);
+            // No pick: no tag.
+            Assert.All(choices, c => Assert.Null(c.Tag));
+        }
+
+        [Fact]
+        public void ThePickedLevelIsTagged()
+        {
+            var vm = new SettingsViewModel();
+            var changed = new List<string>();
+            vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+            vm.PollingRatePick = Example;
+            Assert.Contains(nameof(SettingsViewModel.PollingRateChoices), changed);
+            Assert.Equal(Strings.Instance.Settings_PollingPickedTag, Level(vm, 500).Tag);
+            Assert.Single(vm.PollingRateChoices, c => c.Tag != null);
+        }
+
+        [Theory]
+        [InlineData(125, false)]
+        [InlineData(1000, false)]
+        [InlineData(10000, false)]
+        [InlineData(1500, true)]
+        [InlineData(60, true)]
+        public void ARateShowsAsItsLevel_AndAnyOtherAsCustom(int hz, bool custom)
+        {
+            var vm = new SettingsViewModel { PollingRateHz = hz };
+            Assert.Equal(custom, vm.PollingRateIsCustom);
+            var shown = vm.SelectedPollingRateChoice;
+            Assert.Equal(custom, shown.IsCustom);
+            if (!custom) Assert.Equal(hz, shown.Hz);
+        }
+
+        [Fact]
+        public void ALevelSetsItsRate_AndCustomRateKeepsTheRateInItsBox()
+        {
+            var vm = new SettingsViewModel();
+            vm.SelectedPollingRateChoice = Level(vm, 250);
+            Assert.Equal(250, vm.PollingRateHz);
+            Assert.False(vm.PollingRateIsCustom);
+
+            vm.SelectedPollingRateChoice = Custom(vm);
+            Assert.Equal(250, vm.PollingRateHz);
+            Assert.True(vm.PollingRateIsCustom);
+            Assert.Equal(250, vm.PollingRateCustomHz);
+
+            // A level's rate typed in the box stays Custom Rate.
+            vm.PollingRateCustomHz = 1000;
+            Assert.Equal(1000, vm.PollingRateHz);
+            Assert.True(vm.PollingRateIsCustom);
+            Assert.True(vm.SelectedPollingRateChoice.IsCustom);
+            vm.PollingRateCustomHz = 1500;
+            Assert.Equal(1500, vm.PollingRateHz);
+            // The box is held to the range the loop runs in.
+            vm.PollingRateCustomHz = 20;
+            Assert.Equal(60, vm.PollingRateHz);
+
+            // A line is no entry.
+            vm.SelectedPollingRateChoice = vm.PollingRateChoices.First(c => c.IsSeparator);
+            Assert.Equal(60, vm.PollingRateHz);
+
+            // A level picked again, or a rate set anywhere else, shows its level.
+            vm.SelectedPollingRateChoice = Level(vm, 2000);
+            Assert.False(vm.PollingRateIsCustom);
+            vm.SelectedPollingRateChoice = Custom(vm);
+            vm.PollingRateHz = 4000;
+            Assert.False(vm.PollingRateIsCustom);
+            Assert.Equal(4000, vm.SelectedPollingRateChoice.Hz);
+        }
+
+        [Fact]
+        public void TheResetLeavesCustomRateForThePickedLevel()
+        {
+            var vm = new SettingsViewModel { PollingRatePick = Example };
+            vm.SelectedPollingRateChoice = Custom(vm);
+            vm.PollingRateCustomHz = 1500;
+            vm.ResetSettingCommand.Execute(nameof(SettingsViewModel.PollingRateHz));
+            Assert.Equal(500, vm.PollingRateHz);
+            Assert.False(vm.PollingRateIsCustom);
+            Assert.Same(Level(vm, 500), vm.SelectedPollingRateChoice);
+        }
+
+        // ── The note ──
+
+        private static string Note(SettingsViewModel vm) => vm.PollingPickLead + vm.PollingPickBold + vm.PollingPickTrail;
+
+        [Fact]
+        public void WithNoPick_TheNoteSaysSoAndOffersAPick()
+        {
+            var vm = new SettingsViewModel();
+            Assert.Equal("No level has been picked for this PC. Higher rates answer sooner and use more processor time.", Note(vm));
+            Assert.Equal(string.Empty, vm.PollingPickBold);
+            Assert.False(vm.PollingPickHowLinkShown);
+            Assert.True(vm.PollingPickLinksShown);
+            Assert.Equal("Pick for this PC", vm.PollingPickAgainLink);
+            Assert.False(vm.PollingPickHowOpen);
+        }
+
+        [Fact]
+        public void OnThePickedLevel_TheNoteSaysItWasPickedAtFirstLaunch()
+        {
+            var vm = new SettingsViewModel { PollingRateHz = 500, PollingRatePick = Example };
+            Assert.Equal("Picked for this PC at first launch.", vm.PollingPickBold);
+            Assert.Equal(string.Empty, vm.PollingPickLead);
+            Assert.Equal(" Higher rates answer sooner and use more processor time.", vm.PollingPickTrail);
+            Assert.Equal("Pick again", vm.PollingPickAgainLink);
+            Assert.Equal("How it was picked", vm.PollingPickHowLink);
+
+            vm.PollingRatePick = Example with { AtFirstLaunch = false };
+            Assert.Equal("Picked again for this PC.", vm.PollingPickBold);
+        }
+
+        [Fact]
+        public void OnAnotherRate_TheNoteNamesThePickedLevel()
+        {
+            var vm = new SettingsViewModel { PollingRateHz = 2000, PollingRatePick = Example };
+            Assert.Equal("Picked for this PC at first launch: ", vm.PollingPickLead);
+            Assert.Equal("Balanced, 500 Hz (2 ms)", vm.PollingPickBold);
+            Assert.Equal(". Higher rates answer sooner and use more processor time.", vm.PollingPickTrail);
+
+            // Custom Rate on the picked level's rate is another rate.
+            vm.PollingRateHz = 500;
+            vm.SelectedPollingRateChoice = Custom(vm);
+            Assert.Equal("Balanced, 500 Hz (2 ms)", vm.PollingPickBold);
+
+            vm.PollingRatePick = Example with { AtFirstLaunch = false };
+            Assert.Equal("Picked again for this PC: ", vm.PollingPickLead);
+        }
+
+        [Fact]
+        public void WhileItMeasures_TheNoteSaysSoAndHidesItsLinks()
+        {
+            var vm = new SettingsViewModel { PollingRatePick = Example, PollingPickHowShown = true };
+            Assert.True(vm.PollingPickHowOpen);
+            vm.PickPollingRateAgainCommand.Execute(null);
+            Assert.True(vm.PollingRatePicking);
+            Assert.Equal("Timing this PC to pick its polling rate…", Note(vm));
+            Assert.False(vm.PollingPickLinksShown);
+            Assert.False(vm.PollingPickHowLinkShown);
+            Assert.False(vm.PollingPickHowOpen);
+            vm.PollingRatePicking = false;
+            Assert.True(vm.PollingPickHowOpen);
+        }
+
+        [Fact]
+        public void HowItWasPicked_OpensAndCloses()
+        {
+            var vm = new SettingsViewModel { PollingRatePick = Example };
+            Assert.False(vm.PollingPickHowOpen);
+            vm.TogglePollingPickHowCommand.Execute(null);
+            Assert.True(vm.PollingPickHowOpen);
+            Assert.Equal("Hide how it was picked", vm.PollingPickHowLink);
+            vm.TogglePollingPickHowCommand.Execute(null);
+            Assert.False(vm.PollingPickHowOpen);
+        }
+
+        [Fact]
+        public void HowItWasPicked_SaysThePassesTheCostTheProcessorsAndTheRule()
+        {
+            var en = CultureInfo.GetCultureInfo("en-US");
+            Assert.Equal("PadForge timed 2,000 of its own passes on this PC: 31 microseconds each, the wake included, on 4 logical processors. "
+                + "It picks the fastest level up to Responsive that keeps PadForge at or under 0.5% of the whole processor, the figure Task Manager shows.",
+                PollingRateLevels.HowText(Example, en));
+            Assert.Contains("31.3 microseconds", PollingRateLevels.HowText(Example with { PassMicroseconds = 31.25 }, en));
+            Assert.Contains("on 1 logical processor. ", PollingRateLevels.HowText(Example with { Processors = 1 }, en));
+
+            var rows = PollingRateLevels.HowRows(Example, en);
+            Assert.Equal(new[] { "Power saver", "Light", "Balanced", "Responsive", "Fast", "Faster" }, rows.Select(r => r.Name));
+            Assert.Equal(new[] { "0.10%", "0.19%", "0.39%", "0.78%", "1.55%", "3.10%" }, rows.Select(r => r.ShareText));
+            Assert.Equal(new[] { false, false, true, false, false, false }, rows.Select(r => r.IsPicked));
+            Assert.Equal("4,000 " + Strings.Instance.Common_Hz, rows[^1].HzText);
+
+            var vm = new SettingsViewModel { PollingRatePick = Example };
+            Assert.Equal(PollingRateLevels.HowText(Example, CultureInfo.CurrentCulture), vm.PollingPickHowText);
+            Assert.Equal(6, vm.PollingPickRows.Count);
+        }
+
+        [Theory]
+        [InlineData("1500", 1000.0, "0.667")]
+        [InlineData("60", 1000.0, "16.67")]
+        [InlineData("1,500", 1000.0, "0.667")]
+        // Text that is no rate the loop runs at: the box's own value.
+        [InlineData("50", 2000.0, "0.5")]
+        [InlineData("", 125.0, "8")]
+        [InlineData("20000", 10000.0, "0.1")]
+        public void TheIntervalBesideTheBoxFollowsWhatIsTyped(string typed, double held, string ms)
+        {
+            var culture = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+                object text = new PollingRateMsConverter().Convert(new object[] { typed, held }, typeof(string), null, CultureInfo.InvariantCulture);
+                Assert.Equal(ms + " " + Strings.Instance.Common_Ms, text);
+            }
+            finally { CultureInfo.CurrentCulture = culture; }
+        }
+
+        [Fact]
+        public void TheRowKeepsItsLabelTooltipNoteAndReset()
+        {
+            string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "SettingsPage.xaml");
+            int at = page.IndexOf("x:Name=\"PollingRateList\"", StringComparison.Ordinal);
+            Assert.True(at > 0);
+            int from = page.LastIndexOf("<controls:SettingItem>", at, StringComparison.Ordinal);
+            int to = page.IndexOf("</controls:SettingItem>", at, StringComparison.Ordinal);
+            string row = page.Substring(from, to - from);
+            Assert.Contains("Text=\"{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}\"", row);
+            Assert.Contains("ItemsSource=\"{Binding PollingRateChoices}\"", row);
+            Assert.Contains("SelectedItem=\"{Binding SelectedPollingRateChoice, Mode=TwoWay}\"", row);
+            Assert.Contains("<Binding Path=\"Settings_PollingRateTooltip_Format\"", row);
+            Assert.Contains("Value=\"{Binding PollingRateCustomHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}\"", row);
+            Assert.Contains("Visibility=\"{Binding PollingRateIsCustom, Converter={StaticResource BoolToVisibilityConverter}}\"", row);
+            Assert.Contains("Text=\"{Binding PollingOverrideNote}\"", row);
+            Assert.Contains("CommandParameter=\"PollingRateHz\"", row);
+            Assert.Contains("AutomationProperties.AutomationId=\"Reset_SettingsViewModel_PollingRateHz_179\"", row);
+            Assert.Contains("Command=\"{Binding PickPollingRateAgainCommand}\"", row);
+            Assert.Contains("Command=\"{Binding TogglePollingPickHowCommand}\"", row);
+            Assert.DoesNotContain("Value=\"{Binding PollingRateHz", page);
+        }
+    }
+}

@@ -817,21 +817,43 @@
                                      dormant, and a setting that is silently outranked reads
                                      as broken. The note says which profile rules, in the
                                      row's free width, and is collapsed while the global
-                                     value rules. -->
+                                     value rules.
+                                     The rate is picked from its levels (PollingRateLevels),
+                                     each with its rate and the time between two passes, or
+                                     typed as a custom rate in the box that Custom Rate opens.
+                                     The line under the row says which level was picked for
+                                     this PC and how, and Pick Again measures it again. -->
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44">
                                         <TextBlock Style="{StaticResource DzLabel}" Text="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}"/>
-                                        <ui:NumberBox Value="{Binding PollingRateHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                      Minimum="60" Maximum="10000"
-                                                      AutomationProperties.Name="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}">
-                                            <ui:NumberBox.ToolTip>
+                                        <ComboBox x:Name="PollingRateList" ItemsSource="{Binding PollingRateChoices}"
+                                                  SelectedItem="{Binding SelectedPollingRateChoice, Mode=TwoWay}"
+                                                  ItemTemplate="{StaticResource PollingRateChoiceTemplate}"
+                                                  ItemContainerStyle="{StaticResource PollingRateChoiceItem}"
+                                                  TextSearch.TextPath="Name" MinWidth="262"
+                                                  AutomationProperties.Name="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}">
+                                            <ComboBox.ToolTip>
                                                 <MultiBinding Converter="{StaticResource FormatTextConverter}">
                                                     <Binding Path="PollingWakesPerSecond"/>
                                                     <Binding Path="Settings_PollingRateTooltip_Format" Source="{x:Static strings:Strings.Instance}"/>
                                                 </MultiBinding>
-                                            </ui:NumberBox.ToolTip>
-                                        </ui:NumberBox>
-                                        <TextBlock Style="{StaticResource DzPercent}" Text="{Binding Common_Hz, Source={x:Static strings:Strings.Instance}}"/>
+                                            </ComboBox.ToolTip>
+                                        </ComboBox>
+                                        <StackPanel Orientation="Horizontal" Margin="10,0,0,0"
+                                                    Visibility="{Binding PollingRateIsCustom, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <ui:NumberBox x:Name="PollingRateCustomBox" Value="{Binding PollingRateCustomHz, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                          Minimum="60" Maximum="10000" MinWidth="86"
+                                                          AutomationProperties.Name="{Binding Settings_PollingRateCustomBox, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock Style="{StaticResource DzPercent}" Margin="8,0,0,0" Text="{Binding Common_Hz, Source={x:Static strings:Strings.Instance}}"/>
+                                            <TextBlock Style="{StaticResource DzPercent}" Margin="8,0,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource PollingRateMsConverter}">
+                                                        <Binding Path="Text" ElementName="PollingRateCustomBox"/>
+                                                        <Binding Path="Value" ElementName="PollingRateCustomBox"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </StackPanel>
                                         <TextBlock Style="{StaticResource RowStatus}" Text="{Binding PollingOverrideNote}"
                                                    Foreground="{DynamicResource WaitBrush}"
                                                    Visibility="{Binding PollingOverrideNote, Converter={StaticResource StringToVisibility}}"/>
@@ -839,6 +861,71 @@
                                                                   SettingLabel="{Binding Settings_PollingRate, Source={x:Static strings:Strings.Instance}}"
                                                                   AutomationProperties.AutomationId="Reset_SettingsViewModel_PollingRateHz_179"/>
                                     </controls:SettingRow>
+                                    <StackPanel Margin="20,0,20,12">
+                                        <TextBlock FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                   common:LiveText.Polite="True"><Run Text="{Binding PollingPickLead, Mode=OneWay}"/><Run Text="{Binding PollingPickBold, Mode=OneWay}"
+                                                   FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/><Run Text="{Binding PollingPickTrail, Mode=OneWay}"/></TextBlock>
+                                        <ProgressBar IsIndeterminate="True" Height="4" Margin="0,6,0,0"
+                                                     AutomationProperties.Name="{Binding Settings_PollingPicking, Source={x:Static strings:Strings.Instance}}"
+                                                     Visibility="{Binding PollingRatePicking, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0"
+                                                    Visibility="{Binding PollingPickLinksShown, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <Button Style="{StaticResource LinkButton}" Margin="0,0,14,0" Content="{Binding PollingPickHowLink}"
+                                                    Command="{Binding TogglePollingPickHowCommand}"
+                                                    Visibility="{Binding PollingPickHowLinkShown, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            <Button Style="{StaticResource LinkButton}" Content="{Binding PollingPickAgainLink}"
+                                                    Command="{Binding PickPollingRateAgainCommand}"/>
+                                        </StackPanel>
+                                        <Border Margin="0,8,0,0" Padding="12,10" CornerRadius="8" Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                                                Visibility="{Binding PollingPickHowOpen, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <StackPanel>
+                                                <TextBlock FontSize="13" TextWrapping="Wrap" Text="{Binding PollingPickHowText}"
+                                                           Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                <Grid Margin="0,6,0,0" HorizontalAlignment="Left" Grid.IsSharedSizeScope="True">
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto" SharedSizeGroup="PickName"/>
+                                                            <ColumnDefinition Width="Auto" SharedSizeGroup="PickRate"/>
+                                                            <ColumnDefinition Width="Auto" SharedSizeGroup="PickShare"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="1" FontSize="13" Margin="14,0,0,0" TextAlignment="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                                   Text="{Binding Settings_PollingPickRate, Source={x:Static strings:Strings.Instance}}"/>
+                                                        <TextBlock Grid.Column="2" FontSize="13" Margin="14,0,0,0" TextAlignment="Right" Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                                   Text="{Binding Settings_PollingPickProcessor, Source={x:Static strings:Strings.Instance}}"/>
+                                                    </Grid>
+                                                    <ItemsControl Grid.Row="1" ItemsSource="{Binding PollingPickRows}" Focusable="False">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Grid>
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="PickName"/>
+                                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="PickRate"/>
+                                                                        <ColumnDefinition Width="Auto" SharedSizeGroup="PickShare"/>
+                                                                    </Grid.ColumnDefinitions>
+                                                                    <TextBlock x:Name="PickName" FontSize="13" Text="{Binding Name}" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                    <TextBlock x:Name="PickRate" Grid.Column="1" FontSize="13" Margin="14,0,0,0" TextAlignment="Right" Text="{Binding HzText}"
+                                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                    <TextBlock x:Name="PickShare" Grid.Column="2" FontSize="13" Margin="14,0,0,0" TextAlignment="Right" Text="{Binding ShareText}"
+                                                                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                                                </Grid>
+                                                                <DataTemplate.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsPicked}" Value="True">
+                                                                        <Setter TargetName="PickName" Property="Foreground" Value="{DynamicResource EmberHotBrush}"/>
+                                                                        <Setter TargetName="PickRate" Property="Foreground" Value="{DynamicResource EmberHotBrush}"/>
+                                                                        <Setter TargetName="PickShare" Property="Foreground" Value="{DynamicResource EmberHotBrush}"/>
+                                                                    </DataTrigger>
+                                                                </DataTemplate.Triggers>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
                                 </controls:SettingItem>
                                 <controls:SettingItem>
                                     <controls:SettingRow MinHeight="44">

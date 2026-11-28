@@ -7082,4 +7082,23 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Faster</value></data>
   <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Fastest</value></data>
   <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Settings_PollingRateCustom" xml:space="preserve"><value>Custom rate</value></data>
+  <data name="Settings_PollingRateCustomBox" xml:space="preserve"><value>Custom polling rate in hertz</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Picked for this PC</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedFirst" xml:space="preserve"><value>Picked for this PC at first launch.</value></data>
+  <data name="Settings_PollingPickedFirstOther_Format" xml:space="preserve"><value>Picked for this PC at first launch: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Picked again for this PC.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Picked again for this PC: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>No level has been picked for this PC.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Higher rates answer sooner and use more processor time.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Timing this PC to pick its polling rate…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>How it was picked</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Hide how it was picked</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Pick again</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Pick for this PC</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge timed {1} of its own passes on this PC: {2} microseconds each, the wake included, on {0} logical processors. It picks the fastest level up to {3} that keeps PadForge at or under {4} of the whole processor, the figure Task Manager shows.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge timed {1} of its own passes on this PC: {2} microseconds each, the wake included, on {0} logical processor. It picks the fastest level up to {3} that keeps PadForge at or under {4} of the whole processor, the figure Task Manager shows.</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rate</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
 </root>

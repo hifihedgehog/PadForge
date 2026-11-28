@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using PadForge.Resources.Strings;
 
@@ -102,10 +103,116 @@ namespace PadForge.Common.Input
                 return null;
             return new PollingRatePick(hz, passMicroseconds, processors, day, atFirstLaunch);
         }
+
+        /// <summary>A level as the note names it: "Balanced, 500 Hz (2 ms)".</summary>
+        internal static string LevelLabel(int hz, CultureInfo culture)
+            => string.Format(culture, Strings.Instance.Settings_PollingLevelLabel_Format,
+                Name(hz) ?? HzText(hz, culture), HzText(hz, culture), Strings.Instance.Common_Hz,
+                MsText(hz, culture), Strings.Instance.Common_Ms);
+
+        /// <summary>The entries of a Polling Rate list, in the interface
+        /// language: with <paramref name="withGlobal"/> a profile's "use the
+        /// global rate" first and a line, then every level slowest first,
+        /// the one at <paramref name="pickedHz"/> tagged as picked for this
+        /// PC, a line, and Custom Rate.</summary>
+        internal static PollingRateChoice[] Choices(int pickedHz, bool withGlobal)
+        {
+            var culture = CultureInfo.CurrentCulture;
+            var s = Strings.Instance;
+            var list = new List<PollingRateChoice>(Rates.Length + 4);
+            if (withGlobal)
+            {
+                list.Add(new PollingRateChoice { IsGlobal = true, Name = s.ProfileDialog_PollingDefault });
+                list.Add(new PollingRateChoice { IsSeparator = true });
+            }
+            foreach (int hz in Rates)
+                list.Add(new PollingRateChoice
+                {
+                    Hz = hz,
+                    Name = Name(hz),
+                    HzText = HzText(hz, culture) + " " + s.Common_Hz,
+                    MsText = MsText(hz, culture) + " " + s.Common_Ms,
+                    Tag = hz == pickedHz ? s.Settings_PollingPickedTag : null,
+                });
+            list.Add(new PollingRateChoice { IsSeparator = true });
+            list.Add(new PollingRateChoice { IsCustom = true, Name = s.Settings_PollingRateCustom });
+            return list.ToArray();
+        }
+
+        /// <summary>The fastest level How It Was Picked lists.</summary>
+        internal const int HowRowsUpToHz = 4000;
+
+        /// <summary>How a pick was made, in words: the passes timed, what
+        /// one cost, the processors, and the rule.</summary>
+        internal static string HowText(PollingRatePick pick, CultureInfo culture)
+            => string.Format(culture, Strings.CountFormat(nameof(Strings.Settings_PollingPickHow_Format), pick.Processors),
+                pick.Processors,
+                InputManager.RatePickPasses.ToString("N0", culture),
+                pick.PassMicroseconds.ToString("0.#", culture),
+                Name(PickCapHz),
+                (PickBudgetPercent / 100).ToString("P1", culture));
+
+        /// <summary>How It Was Picked's table: each level up to
+        /// <see cref="HowRowsUpToHz"/>, its rate, and PadForge's share of the
+        /// whole processor at it on the PC the pick measured.</summary>
+        internal static PollingPickRow[] HowRows(PollingRatePick pick, CultureInfo culture)
+        {
+            var rows = new List<PollingPickRow>();
+            foreach (int hz in Rates)
+            {
+                if (hz > HowRowsUpToHz) break;
+                rows.Add(new PollingPickRow
+                {
+                    Name = Name(hz),
+                    HzText = HzText(hz, culture) + " " + Strings.Instance.Common_Hz,
+                    ShareText = FormatShare(SharePercent(hz, pick.PassMicroseconds, pick.Processors), culture),
+                    IsPicked = hz == pick.Hz,
+                });
+            }
+            return rows.ToArray();
+        }
+
+        /// <summary>A share in percent as the table writes it, to two
+        /// decimals with a half going up: 0.775 reads 0.78%. The share is
+        /// first held to nine decimals, so a product that lands a hair
+        /// under a half in binary still goes up.</summary>
+        internal static string FormatShare(double percent, CultureInfo culture)
+            => (Math.Round(Math.Round(percent, 9), 2, MidpointRounding.AwayFromZero) / 100).ToString("P2", culture);
     }
 
     /// <summary>A pick saved beside the rate: the rate picked, what one
     /// pass with its wake cost, the PC's logical processors, the day, and
     /// whether the first launch made it or Pick Again did.</summary>
     internal sealed record PollingRatePick(int Hz, double PassMicroseconds, int Processors, DateTime Date, bool AtFirstLaunch);
+
+    /// <summary>One entry of a Polling Rate list (PollingRateLevels.Choices):
+    /// a level with its rate and interval, a line between groups, Custom
+    /// Rate, or a profile's "use the global rate".</summary>
+    public sealed class PollingRateChoice
+    {
+        /// <summary>The level's rate, 0 for every other entry.</summary>
+        public int Hz { get; init; }
+        public string Name { get; init; }
+        /// <summary>"500 Hz", or null.</summary>
+        public string HzText { get; init; }
+        /// <summary>"2 ms", or null.</summary>
+        public string MsText { get; init; }
+        /// <summary>"Picked for this PC" on the picked level, or null.</summary>
+        public string Tag { get; init; }
+        public bool IsSeparator { get; init; }
+        public bool IsCustom { get; init; }
+        public bool IsGlobal { get; init; }
+
+        public override string ToString() => Name ?? string.Empty;
+    }
+
+    /// <summary>One line of How It Was Picked's table.</summary>
+    public sealed class PollingPickRow
+    {
+        public string Name { get; init; }
+        public string HzText { get; init; }
+        /// <summary>PadForge's share of the whole processor: "0.78%".</summary>
+        public string ShareText { get; init; }
+        public bool IsPicked { get; init; }
+    }
 }

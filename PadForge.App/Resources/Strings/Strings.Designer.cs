@@ -185,6 +185,7 @@ public class Strings : INotifyPropertyChanged
         [nameof(SdlMappingDialog_AddSome_Format)] = nameof(SdlMappingDialog_AddSome_One_Format),
         [nameof(ControllerDatabase_BuiltInUpdatedFrom_Format)] = nameof(ControllerDatabase_BuiltInUpdatedFrom_One_Format),
         [nameof(SdlMappingDialog_AddOther_Format)] = nameof(SdlMappingDialog_AddOther_One_Format),
+        [nameof(Settings_PollingPickHow_Format)] = nameof(Settings_PollingPickHow_One_Format),
     };
 
     /// <summary>The words a count is written in: the string for a count of
@@ -6836,4 +6837,23 @@ public class Strings : INotifyPropertyChanged
     public string Settings_PollingLevel_Faster => Get("Settings_PollingLevel_Faster");
     public string Settings_PollingLevel_Fastest => Get("Settings_PollingLevel_Fastest");
     public string Settings_PollingLevel_Maximum => Get("Settings_PollingLevel_Maximum");
+    public string Settings_PollingRateCustom => Get("Settings_PollingRateCustom");
+    public string Settings_PollingRateCustomBox => Get("Settings_PollingRateCustomBox");
+    public string Settings_PollingPickedTag => Get("Settings_PollingPickedTag");
+    public string Settings_PollingLevelLabel_Format => Get("Settings_PollingLevelLabel_Format");
+    public string Settings_PollingPickedFirst => Get("Settings_PollingPickedFirst");
+    public string Settings_PollingPickedFirstOther_Format => Get("Settings_PollingPickedFirstOther_Format");
+    public string Settings_PollingPickedAgain => Get("Settings_PollingPickedAgain");
+    public string Settings_PollingPickedAgainOther_Format => Get("Settings_PollingPickedAgainOther_Format");
+    public string Settings_PollingNoPick => Get("Settings_PollingNoPick");
+    public string Settings_PollingPickTail => Get("Settings_PollingPickTail");
+    public string Settings_PollingPicking => Get("Settings_PollingPicking");
+    public string Settings_PollingPickHowShow => Get("Settings_PollingPickHowShow");
+    public string Settings_PollingPickHowHide => Get("Settings_PollingPickHowHide");
+    public string Settings_PollingPickAgain => Get("Settings_PollingPickAgain");
+    public string Settings_PollingPickNow => Get("Settings_PollingPickNow");
+    public string Settings_PollingPickHow_Format => Get("Settings_PollingPickHow_Format");
+    public string Settings_PollingPickHow_One_Format => Get("Settings_PollingPickHow_One_Format");
+    public string Settings_PollingPickRate => Get("Settings_PollingPickRate");
+    public string Settings_PollingPickProcessor => Get("Settings_PollingPickProcessor");
 }

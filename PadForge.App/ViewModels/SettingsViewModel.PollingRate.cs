@@ -1,4 +1,9 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using CommunityToolkit.Mvvm.Input;
 using PadForge.Common.Input;
+using PadForge.Resources.Strings;
 
 namespace PadForge.ViewModels
 {
@@ -14,7 +19,10 @@ namespace PadForge.ViewModels
         internal PollingRatePick PollingRatePick
         {
             get => _pollingRatePick;
-            set => SetProperty(ref _pollingRatePick, value);
+            set
+            {
+                if (SetProperty(ref _pollingRatePick, value)) RewordPollingRateRow();
+            }
         }
 
         private bool _pollingRatePickOwed;
@@ -37,7 +45,10 @@ namespace PadForge.ViewModels
         public bool PollingRatePicking
         {
             get => _pollingRatePicking;
-            set => SetProperty(ref _pollingRatePicking, value);
+            set
+            {
+                if (SetProperty(ref _pollingRatePicking, value)) RaisePollingPickNote();
+            }
         }
 
         /// <summary>Takes a pick made for this PC: saved, and its rate set
@@ -48,6 +59,183 @@ namespace PadForge.ViewModels
             if (!keepRate) PollingRateHz = pick.Hz;
             PollingRatePickOwed = false;
             PollingRatePick = pick;
+        }
+
+        // ── The row and its note ──
+
+        private PollingRateChoice[] _pollingRateChoices;
+
+        /// <summary>The Polling Rate list: every level, slowest first, the
+        /// level picked for this PC tagged, then Custom Rate after a line.</summary>
+        public IReadOnlyList<PollingRateChoice> PollingRateChoices
+            => _pollingRateChoices ??= PollingRateLevels.Choices(PollingRatePick?.Hz ?? 0, withGlobal: false);
+
+        /// <summary>Whether Custom Rate was chosen from the list, so the rate
+        /// shows as custom even while it is a level's.</summary>
+        private bool _pollingRateCustomChosen;
+
+        /// <summary>Whether the custom box is being typed in, which keeps
+        /// Custom Rate chosen whatever rate it lands on.</summary>
+        private bool _pollingRateTyping;
+
+        /// <summary>Whether the rate shows as Custom Rate: chosen so, or a
+        /// rate no level holds.</summary>
+        public bool PollingRateIsCustom => _pollingRateCustomChosen || !PollingRateLevels.IsLevel(PollingRateHz);
+
+        /// <summary>The entry of the list the rate shows as. A level sets
+        /// the rate. Custom Rate keeps it and opens the box beside the
+        /// list, which starts at it.</summary>
+        public PollingRateChoice SelectedPollingRateChoice
+        {
+            get
+            {
+                var choices = PollingRateChoices;
+                foreach (var choice in choices)
+                    if (PollingRateIsCustom ? choice.IsCustom : !choice.IsCustom && !choice.IsSeparator && choice.Hz == PollingRateHz)
+                        return choice;
+                return null;
+            }
+            set
+            {
+                if (value == null || value.IsSeparator || value.IsGlobal) return;
+                if (value.IsCustom)
+                {
+                    _pollingRateCustomChosen = true;
+                    RaisePollingRateRow();
+                    return;
+                }
+                _pollingRateCustomChosen = false;
+                PollingRateHz = value.Hz;
+                RaisePollingRateRow();
+            }
+        }
+
+        /// <summary>The custom box: any whole rate the loop runs at.</summary>
+        public int PollingRateCustomHz
+        {
+            get => PollingRateHz;
+            set
+            {
+                _pollingRateCustomChosen = true;
+                _pollingRateTyping = true;
+                try { PollingRateHz = value; }
+                finally { _pollingRateTyping = false; }
+                RaisePollingRateRow();
+            }
+        }
+
+        /// <summary>The rate changed: a rate set anywhere but the custom box
+        /// shows as its level when one holds it.</summary>
+        private void PollingRateChanged()
+        {
+            if (!_pollingRateTyping) _pollingRateCustomChosen = false;
+            RaisePollingRateRow();
+        }
+
+        private void RaisePollingRateRow()
+        {
+            OnPropertyChanged(nameof(PollingRateIsCustom));
+            OnPropertyChanged(nameof(SelectedPollingRateChoice));
+            OnPropertyChanged(nameof(PollingRateCustomHz));
+            RaisePollingPickNote();
+        }
+
+        /// <summary>The list and the note are worded again: the pick, or
+        /// the interface language, changed.</summary>
+        private void RewordPollingRateRow()
+        {
+            _pollingRateChoices = null;
+            OnPropertyChanged(nameof(PollingRateChoices));
+            RaisePollingRateRow();
+        }
+
+        private bool _pollingPickHowShown;
+
+        /// <summary>Whether How It Was Picked is open under the note.</summary>
+        public bool PollingPickHowShown
+        {
+            get => _pollingPickHowShown;
+            set
+            {
+                if (SetProperty(ref _pollingPickHowShown, value)) RaisePollingPickNote();
+            }
+        }
+
+        private RelayCommand _togglePollingPickHowCommand;
+
+        /// <summary>How It Was Picked, and Hide How It Was Picked.</summary>
+        public RelayCommand TogglePollingPickHowCommand
+            => _togglePollingPickHowCommand ??= new RelayCommand(() => PollingPickHowShown = !PollingPickHowShown);
+
+        private RelayCommand _pickPollingRateAgainCommand;
+
+        /// <summary>Pick Again: this PC is measured as at the first launch
+        /// and the level it picks is saved and set.</summary>
+        public RelayCommand PickPollingRateAgainCommand
+            => _pickPollingRateAgainCommand ??= new RelayCommand(() => PollingRatePicking = true);
+
+        /// <summary>The note's sentence in three runs, the middle one bold:
+        /// while it measures, what it is doing, with no pick that none was
+        /// made, with the picked level set the words for it bold, and with
+        /// another rate set the picked level bold.</summary>
+        public string PollingPickLead => PollingPickNote().Lead;
+        public string PollingPickBold => PollingPickNote().Bold;
+        public string PollingPickTrail => PollingPickNote().Trail;
+
+        private (string Lead, string Bold, string Trail) PollingPickNote()
+        {
+            var s = Strings.Instance;
+            var pick = PollingRatePick;
+            if (PollingRatePicking) return (s.Settings_PollingPicking, string.Empty, string.Empty);
+            if (pick == null) return (s.Settings_PollingNoPick + " " + s.Settings_PollingPickTail, string.Empty, string.Empty);
+            if (!PollingRateIsCustom && PollingRateHz == pick.Hz)
+                return (string.Empty, pick.AtFirstLaunch ? s.Settings_PollingPickedFirst : s.Settings_PollingPickedAgain, " " + s.Settings_PollingPickTail);
+            string format = pick.AtFirstLaunch ? s.Settings_PollingPickedFirstOther_Format : s.Settings_PollingPickedAgainOther_Format;
+            int at = format.IndexOf("{0}", StringComparison.Ordinal);
+            if (at < 0) return (format + " " + s.Settings_PollingPickTail, string.Empty, string.Empty);
+            return (format.Substring(0, at), PollingRateLevels.LevelLabel(pick.Hz, CultureInfo.CurrentCulture),
+                format.Substring(at + 3) + " " + s.Settings_PollingPickTail);
+        }
+
+        /// <summary>Whether the note's two links show: not while it
+        /// measures. How It Was Picked needs a pick.</summary>
+        public bool PollingPickLinksShown => !PollingRatePicking;
+        public bool PollingPickHowLinkShown => !PollingRatePicking && PollingRatePick != null;
+
+        /// <summary>How It Was Picked or Hide How It Was Picked.</summary>
+        public string PollingPickHowLink => PollingPickHowShown
+            ? Strings.Instance.Settings_PollingPickHowHide : Strings.Instance.Settings_PollingPickHowShow;
+
+        /// <summary>Pick Again, or Pick for This PC where none was made.</summary>
+        public string PollingPickAgainLink => PollingRatePick != null
+            ? Strings.Instance.Settings_PollingPickAgain : Strings.Instance.Settings_PollingPickNow;
+
+        /// <summary>Whether the how is open: asked, with a pick, and not
+        /// while it measures.</summary>
+        public bool PollingPickHowOpen => PollingPickHowShown && PollingPickHowLinkShown;
+
+        /// <summary>How the pick was made, in words.</summary>
+        public string PollingPickHowText => PollingRatePick == null ? string.Empty
+            : PollingRateLevels.HowText(PollingRatePick, CultureInfo.CurrentCulture);
+
+        /// <summary>The how's table: each level up to Faster, its rate and
+        /// PadForge's share of the whole processor at it on this PC.</summary>
+        public IReadOnlyList<PollingPickRow> PollingPickRows => PollingRatePick == null
+            ? Array.Empty<PollingPickRow>()
+            : PollingRateLevels.HowRows(PollingRatePick, CultureInfo.CurrentCulture);
+
+        private void RaisePollingPickNote()
+        {
+            OnPropertyChanged(nameof(PollingPickLead));
+            OnPropertyChanged(nameof(PollingPickBold));
+            OnPropertyChanged(nameof(PollingPickTrail));
+            OnPropertyChanged(nameof(PollingPickLinksShown));
+            OnPropertyChanged(nameof(PollingPickHowLinkShown));
+            OnPropertyChanged(nameof(PollingPickHowLink));
+            OnPropertyChanged(nameof(PollingPickAgainLink));
+            OnPropertyChanged(nameof(PollingPickHowOpen));
+            OnPropertyChanged(nameof(PollingPickHowText));
+            OnPropertyChanged(nameof(PollingPickRows));
         }
     }
 }

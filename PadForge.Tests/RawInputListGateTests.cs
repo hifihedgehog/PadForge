@@ -1,116 +1,233 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using PadForge.Common.Input;
+using PadForge.Engine;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace PadForge.Tests
 {
     /// <summary>
-    /// The Raw Input lists opened every keyboard, mouse and Consumer Control
-    /// collection on every 2 s device pass. They are read after a device
-    /// change or a list that failed, and the gate is not asked when a failed
-    /// list already asks for a read.
+    /// The Raw Input lists open every keyboard, mouse and Consumer Control
+    /// collection for its name and ids. They are read in full after a device
+    /// change or a list that failed. On the 15 s timer they were read on
+    /// before, only Raw Input's handles are read, and the lists in full when
+    /// those moved, so an entry Windows lists with no device change is found
+    /// when it was before.
     /// </summary>
     public class RawInputListGateTests
     {
+        private readonly ITestOutputHelper _output;
+
+        public RawInputListGateTests(ITestOutputHelper output) => _output = output;
+
         [Fact]
-        public void WithNothingNew_ThePassReadsNoList()
-            => Assert.False(InputManager.RawInputListDue(again: false, changed: () => false));
+        public void WithNothingNew_ThePassLooksAtNothing()
+            => Assert.Equal(InputManager.RawInputLook.None, InputManager.RawInputLookDue(false, () => false, () => false));
 
         [Fact]
         public void ADeviceChange_ReadsTheLists()
-            => Assert.True(InputManager.RawInputListDue(again: false, changed: () => true));
+            => Assert.Equal(InputManager.RawInputLook.List, InputManager.RawInputLookDue(false, () => true, () => true));
 
         [Fact]
-        public void AFailedList_ReadsAgainWithoutAskingTheGate()
-        {
-            bool asked = false;
-            Assert.True(InputManager.RawInputListDue(again: true, changed: () => { asked = true; return false; }));
-            Assert.False(asked);
-        }
+        public void TheOldTimer_ReadsTheHandles()
+            => Assert.Equal(InputManager.RawInputLook.Handles, InputManager.RawInputLookDue(false, () => false, () => true));
 
-        /// <summary>The engine's own gate, read off a manager.</summary>
-        private static DeviceScanGate EngineGate()
-        {
-            using var im = new InputManager();
-            var field = typeof(InputManager).GetField("_rawInputScan",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            Assert.NotNull(field);
-            return (DeviceScanGate)field.GetValue(im);
-        }
-
-        /// <summary>The lists were read every 15 s with nothing changed: each
-        /// read opens every keyboard, mouse and Consumer Control for its name
-        /// and ids. Asked on every 2 s pass for ten minutes with no device
-        /// change, the old gate read them 38 times and the engine's reads them
-        /// once, at the start.</summary>
+        /// <summary>Both gates are asked on every pass that asks one, so the
+        /// timer walks as the old gate did. Neither is asked while a failed
+        /// list asks for a read, as the old gate was not.</summary>
         [Fact]
-        public void WithNoDeviceChange_TheListsAreReadOnceAtTheStart()
+        public void AFailedList_ReadsAgainWithoutAskingEitherGate()
+        {
+            int asked = 0;
+            Assert.Equal(InputManager.RawInputLook.List,
+                InputManager.RawInputLookDue(true, () => { asked++; return false; }, () => { asked++; return false; }));
+            Assert.Equal(0, asked);
+            InputManager.RawInputLookDue(false, () => { asked++; return true; }, () => { asked++; return true; });
+            Assert.Equal(2, asked);
+        }
+
+        [Fact]
+        public void TheListsAreReadWhenTheHandlesMoved()
+        {
+            var a = new List<(long, uint, bool)> { (1, 1, false), (2, 0, false) };
+            var same = new List<(long, uint, bool)> { (1, 1, false), (2, 0, false) };
+            var moved = new List<(long, uint, bool)> { (1, 1, false), (3, 0, false) };
+            var claimed = new List<(long, uint, bool)> { (1, 1, true), (2, 0, false) };
+            Assert.False(InputManager.RawInputListMoved(true, true, same, a, pathUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, moved, a, pathUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, claimed, a, pathUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, new List<(long, uint, bool)> { (1, 1, false) }, a, pathUnread: false));
+            Assert.True(InputManager.RawInputListMoved(false, true, same, a, pathUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, false, same, a, pathUnread: false));
+            Assert.True(InputManager.RawInputListMoved(true, true, same, a, pathUnread: true));
+        }
+
+        /// <summary>A world of Raw Input entries that come and go at random
+        /// times, most with a device change Windows announces and some with
+        /// none, and entries that settle long after their change. The old
+        /// procedure (a full read whenever the 15 s gate said) and the new one
+        /// (a full read after a change, the handles on the old timer) run side
+        /// by side on 2 s passes for an hour. The lists they hold are the same
+        /// on every pass.</summary>
+        [Fact]
+        public void TheListsAreTheSameOnEveryPassAsBefore()
+        {
+            for (int seed = 1; seed <= 30; seed++)
+            {
+                var random = new Random(seed);
+                var spans = new List<(long At, long Until, long Handle)>();
+                var changes = new List<long>();
+                for (int n = 0; n < 40; n++)
+                {
+                    long at = random.Next(3_600_000);
+                    long until = at + 5_000 + random.Next(1_200_000);
+                    spans.Add((at, until, 100 + n));
+                    int kind = random.Next(4);
+                    if (kind == 0) { }                                    // no announcement at all
+                    else if (kind == 1) changes.Add(at - 30_000 - random.Next(60_000)); // settles long after
+                    else changes.Add(at - random.Next(3_000));
+                    if (random.Next(3) != 0) changes.Add(until);
+                }
+                List<(long, uint, bool)> World(long now)
+                {
+                    var list = new List<(long, uint, bool)>();
+                    foreach (var s in spans) if (s.At <= now && now < s.Until) list.Add((s.Handle, 1u, false));
+                    list.Sort();
+                    return list;
+                }
+                int ChangesBy(long now)
+                {
+                    int c = 0;
+                    foreach (long t in changes) if (t <= now) c++;
+                    return c;
+                }
+
+                var oldGate = new DeviceScanGate(15000);
+                var changeGate = new DeviceScanGate(InputManager.OnlyOnDeviceChanges);
+                var timedGate = new DeviceScanGate(15000);
+                List<(long, uint, bool)> oldLists = null, newLists = null, known = new();
+                bool knownRead = false;
+                int oldReads = 0, newReads = 0, handleReads = 0;
+                for (long now = 0; now <= 3_600_000; now += 2000)
+                {
+                    if (oldGate.Due(now, ChangesBy(now))) { oldLists = World(now); oldReads++; }
+
+                    var look = InputManager.RawInputLookDue(false, () => changeGate.Due(now, ChangesBy(now)), () => timedGate.Due(now, ChangesBy(now)));
+                    if (look != InputManager.RawInputLook.None)
+                    {
+                        var handles = World(now);
+                        if (look == InputManager.RawInputLook.Handles) handleReads++;
+                        if (look == InputManager.RawInputLook.List
+                            || InputManager.RawInputListMoved(true, knownRead, handles, known, pathUnread: false))
+                        {
+                            newLists = World(now);
+                            newReads++;
+                            known = handles;
+                            knownRead = true;
+                        }
+                    }
+                    Assert.Equal(oldLists, newLists);
+                }
+                Assert.True(newReads < oldReads, $"seed {seed}: {newReads} full reads against {oldReads}");
+                Assert.True(handleReads > 0);
+            }
+        }
+
+        /// <summary>With nothing changing, ten minutes of 2 s passes read the
+        /// lists in full 38 times before. Now once, with 37 reads of the
+        /// handles alone.</summary>
+        [Fact]
+        public void WithNothingChanging_OneFullReadAndTheHandlesOnTheOldTimer()
         {
             var old = new DeviceScanGate(15000);
-            var gate = new DeviceScanGate(EngineGate().RescanMs);
-            int oldReads = 0, reads = 0;
+            var change = new DeviceScanGate(InputManager.OnlyOnDeviceChanges);
+            var timed = new DeviceScanGate(15000);
+            int oldReads = 0, full = 0, handles = 0;
             for (long now = 0; now <= 600_000; now += 2000)
             {
                 if (old.Due(now, 0)) oldReads++;
-                if (gate.Due(now, 0)) reads++;
+                var look = InputManager.RawInputLookDue(false, () => change.Due(now, 0), () => timed.Due(now, 0));
+                if (look == InputManager.RawInputLook.List) full++;
+                if (look == InputManager.RawInputLook.Handles) handles++;
             }
             Assert.Equal(38, oldReads);
-            Assert.Equal(1, reads);
+            Assert.Equal(1, full);
+            Assert.Equal(37, handles);
         }
 
-        /// <summary>The old and the new gate side by side over an hour of
-        /// 2 s passes with device changes at random times, single and in
-        /// bursts. On every pass that sees a change, and on every pass of the
-        /// settle window after one, both read the lists, so a device that
-        /// comes or goes is found on the same pass as before. The new gate
-        /// reads on no pass the old one did not, and the passes it leaves
-        /// out are the old gate's timed reads with no change in sight.</summary>
-        [Fact]
-        public void AfterEveryChange_TheListsAreReadOnTheSamePassesAsBefore()
-        {
-            for (int seed = 1; seed <= 20; seed++)
-            {
-                var random = new System.Random(seed);
-                var old = new DeviceScanGate(15000);
-                var gate = new DeviceScanGate(EngineGate().RescanMs);
-                int changes = 0, seen = 0;
-                long settleUntil = long.MinValue;
-                int timedOnly = 0;
-                for (long now = 0; now <= 3_600_000; now += 2000)
-                {
-                    // About one change a minute, sometimes three at once.
-                    if (random.Next(30) == 0) changes += random.Next(3) == 0 ? 3 : 1;
-                    bool oldReads = old.Due(now, changes);
-                    bool reads = gate.Due(now, changes);
-                    bool first = now == 0;
-                    bool sawChange = changes != seen;
-                    if (sawChange) settleUntil = now + DeviceScanGate.SettleMs;
-                    seen = changes;
-                    bool changeInSight = first || sawChange || now < settleUntil;
+        private static RawInputListener.DeviceInfo Keyboard(long handle, string path)
+            => new RawInputListener.DeviceInfo { Handle = new IntPtr(handle), DevicePath = path, Name = "k", Type = 1 };
 
-                    Assert.False(reads && !oldReads, $"seed {seed}: read at {now} where the old gate did not");
-                    if (changeInSight)
-                        Assert.True(reads && oldReads, $"seed {seed}: a change in sight at {now} went unread");
-                    else
-                    {
-                        Assert.False(reads, $"seed {seed}: read at {now} with no change in sight");
-                        if (oldReads) timedOnly++;
-                    }
-                }
-                Assert.True(timedOnly > 0, $"seed {seed}: the old gate's timed reads did not show");
+        /// <summary>The engine's own look: a timed look with the handles of
+        /// the last full read reads no list, one whose handles moved does,
+        /// and so does one while a listed device's path was not read.</summary>
+        [Fact]
+        public void ATimedLook_ReadsTheListsOnlyWhenTheHandlesMoved()
+        {
+            using var im = new InputManager();
+            var handles = new List<(long, uint, bool)> { (0x10, 1, false) };
+            im.RawInputHandlesSeam = into => { into.Clear(); into.AddRange(handles); return true; };
+            int reads = 0;
+            im.RawInputListSeam = () => { reads++; return true; };
+            im.SetRawInputListsForTest(new[] { Keyboard(-99, "aggregate://keyboards"), Keyboard(0x10, @"\\?\HID#VID_1&PID_2#1") },
+                new[] { Keyboard(-98, "aggregate://mice") });
+
+            im.LookAtRawInput(timed: false);
+            Assert.Equal(1, reads);
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(1, reads);
+
+            handles.Add((0x20, 1, false));
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(2, reads);
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(2, reads);
+
+            im.SetRawInputListsForTest(new[] { Keyboard(-99, "aggregate://keyboards"), Keyboard(0x10, "") },
+                new[] { Keyboard(-98, "aggregate://mice") });
+            im.LookAtRawInput(timed: true);
+            Assert.Equal(3, reads);
+        }
+
+        /// <summary>The handle read on this PC: it lists every keyboard and
+        /// mouse handle the full read finds, and what it costs. It opens no
+        /// device: GetRawInputDeviceList alone, with the iCade query stood
+        /// in for.</summary>
+        [Fact]
+        public void TheHandleRead_ListsTheHandles_AndCostsMicroseconds()
+        {
+            var feed = RawInputListener.ICadeFeed;
+            RawInputListener.ICadeFeed = (h, m, f) => false;
+            try
+            {
+                var into = new List<(long Handle, uint Type, bool Claimed)>();
+                Assert.True(RawInputListener.ReadHandles(into));
+                var sw = Stopwatch.StartNew();
+                const int runs = 200;
+                for (int i = 0; i < runs; i++) Assert.True(RawInputListener.ReadHandles(into));
+                sw.Stop();
+                double us = sw.Elapsed.TotalMilliseconds * 1000 / runs;
+                _output.WriteLine($"ReadHandles: {into.Count} handles, {us:F1} us a read");
+                Assert.True(us < 1000, $"{us:F1} us");
             }
+            finally { RawInputListener.ICadeFeed = feed; }
         }
 
         /// <summary>The list check runs on every device pass (2 s, 5 s with no
-        /// slot online), and its lambda made a new delegate on each. The
-        /// gate's ask is made once.</summary>
+        /// slot online), and its lambdas made a new delegate on each. The
+        /// gates' asks are made once.</summary>
         [Fact]
-        public void TheRawInputGateAskIsMadeOnce()
+        public void TheRawInputGateAsksAreMadeOnce()
         {
             var d = new System.IO.DirectoryInfo(System.AppContext.BaseDirectory);
             while (d != null && !System.IO.File.Exists(System.IO.Path.Combine(d.FullName, "PadForge.sln"))) d = d.Parent;
             Assert.NotNull(d);
             string source = System.IO.File.ReadAllText(System.IO.Path.Combine(d.FullName, "PadForge.App", "Common", "Input", "InputManager.Step1.UpdateDevices.cs"));
-            Assert.Contains("RawInputListDue(_rawInputListAgain, _rawInputGateAsk ??= () => _rawInputScan.Due(Environment.TickCount64))", source);
+            Assert.Contains("_rawInputGateAsk ??= () => _rawInputScan.Due(Environment.TickCount64)", source);
+            Assert.Contains("_rawInputTimedAsk ??= () => _rawInputTimed.Due(Environment.TickCount64)", source);
+            Assert.Contains("private readonly DeviceScanGate _rawInputTimed = new(15000);", source);
         }
     }
 }

@@ -130,18 +130,105 @@ namespace PadForge.Common.Input
         /// goes as a device change the main window counts, so the list is read
         /// on the first pass, on every pass for the gate's settle window after
         /// a change, and on the next pass after a list that failed. With
-        /// nothing changed it is not read. The passes between reconcile the
-        /// last lists again, as a fresh list of the same devices did.</summary>
+        /// nothing changed only Raw Input's handles are read, on the old
+        /// 15 s timer (<see cref="_rawInputTimed"/>), and the lists only when
+        /// those moved. The passes between reconcile the last lists again, as
+        /// a fresh list of the same devices did.</summary>
         private readonly DeviceScanGate _rawInputScan = new(OnlyOnDeviceChanges);
         /// <summary>The gate's ask, made once, so a device pass allocates
         /// nothing for it.</summary>
         private Func<bool> _rawInputGateAsk;
         private volatile bool _rawInputListAgain;
 
-        /// <summary>Whether this pass reads the Raw Input lists again. The
-        /// gate is asked only when no failed list asks for it, since a yes
-        /// counts as the walk.</summary>
-        internal static bool RawInputListDue(bool again, Func<bool> changed) => again || changed();
+        /// <summary>The 15 s timer the lists were read on before, asked on
+        /// the same passes the gate is, so its looks fall where the old reads
+        /// did. Such a look reads only Raw Input's handles
+        /// (<see cref="RawInputListener.ReadHandles"/>), and reads the lists
+        /// in full when they differ from the last full read's, or a listed
+        /// device's path was not read. A Raw Input entry that settles after
+        /// every device change's settle window is found when it was before.</summary>
+        private readonly DeviceScanGate _rawInputTimed = new(15000);
+        private Func<bool> _rawInputTimedAsk;
+
+        /// <summary>The handles of the last full read, the worker's.</summary>
+        private readonly List<(long Handle, uint Type, bool Claimed)> _rawInputHandles = new();
+        private bool _rawInputHandlesKnown;
+
+        /// <summary>Test seam: reads the handles in place of Raw Input.</summary>
+        internal Func<List<(long Handle, uint Type, bool Claimed)>, bool> RawInputHandlesSeam;
+
+        /// <summary>Test seam: the full read in place of
+        /// <see cref="ListRawInput"/>, true when every kind was listed.</summary>
+        internal Func<bool> RawInputListSeam;
+
+        /// <summary>What a pass does with the Raw Input lists.</summary>
+        internal enum RawInputLook
+        {
+            /// <summary>Reconcile the last lists again.</summary>
+            None,
+            /// <summary>Read the handles, and the lists when they moved.</summary>
+            Handles,
+            /// <summary>Read the lists.</summary>
+            List,
+        }
+
+        /// <summary>What this pass does with the Raw Input lists. Neither
+        /// gate is asked while a failed list asks for a read, as the old
+        /// timer was not, since a yes counts as the walk. Otherwise both are
+        /// asked, so the timer walks as it did.</summary>
+        internal static RawInputLook RawInputLookDue(bool again, Func<bool> changed, Func<bool> timed)
+        {
+            if (again) return RawInputLook.List;
+            bool c = changed();
+            bool t = timed();
+            return c ? RawInputLook.List : t ? RawInputLook.Handles : RawInputLook.None;
+        }
+
+        /// <summary>Whether a timed look reads the lists in full: the handles
+        /// could not be read, no full read recorded any, they moved since,
+        /// or a listed device's path was not read.</summary>
+        internal static bool RawInputListMoved(bool read, bool known,
+            List<(long Handle, uint Type, bool Claimed)> now, List<(long Handle, uint Type, bool Claimed)> last, bool pathUnread)
+        {
+            if (!read || !known || pathUnread || now.Count != last.Count) return true;
+            for (int i = 0; i < now.Count; i++)
+                if (now[i] != last[i]) return true;
+            return false;
+        }
+
+        /// <summary>A worker's look at Raw Input: the handles first, then
+        /// the full lists unless a timed look found nothing moved, in which
+        /// case the last lists are reconciled again, as a full read of the
+        /// same devices did.</summary>
+        internal void LookAtRawInput(bool timed)
+        {
+            var now = new List<(long Handle, uint Type, bool Claimed)>();
+            bool read = (RawInputHandlesSeam ?? RawInputListener.ReadHandles)(now);
+            if (timed && !RawInputListMoved(read, _rawInputHandlesKnown, now, _rawInputHandles, RawInputPathUnread()))
+            {
+                lock (_rawInputCacheLock) _rawInputEnumPending = true;
+                return;
+            }
+            bool whole = RawInputListSeam?.Invoke() ?? ListRawInput();
+            _rawInputHandles.Clear();
+            if (read) _rawInputHandles.AddRange(now);
+            _rawInputHandlesKnown = read && whole;
+        }
+
+        /// <summary>Whether a listed device came with no path read.</summary>
+        private bool RawInputPathUnread()
+        {
+            lock (_rawInputCacheLock)
+            {
+                foreach (var list in new[] { _cachedKeyboards, _cachedMice, _cachedConsumerControls })
+                {
+                    if (list == null) return true;
+                    for (int i = 1; i < list.Length; i++)
+                        if (string.IsNullOrEmpty(list[i].DevicePath)) return true;
+                }
+            }
+            return false;
+        }
 
         // Whether the cached keyboards and mice came from a list Raw Input
         // handed over whole.
@@ -153,13 +240,13 @@ namespace PadForge.Common.Input
         /// arriving between the count and the fill fails the fill) leaves
         /// that kind's last list in place: the aggregate alone would take
         /// every device of the kind as unplugged.</summary>
-        internal void ListRawInput()
+        internal bool ListRawInput()
         {
             var kb = RawInputListener.EnumerateKeyboards(out bool kbListed);
             var ms = RawInputListener.EnumerateMice(out bool msListed);
             var cc = RawInputListener.EnumerateConsumerControls(out bool ccListed);
             if (!kbListed || !msListed || !ccListed) _rawInputListAgain = true;
-            if (!kbListed && !msListed && !ccListed) return;
+            if (!kbListed && !msListed && !ccListed) return false;
             lock (_rawInputCacheLock)
             {
                 if (kbListed) { _cachedKeyboards = kb; _keyboardsListed = true; }
@@ -167,6 +254,7 @@ namespace PadForge.Common.Input
                 if (ccListed) _cachedConsumerControls = cc;
                 _rawInputEnumPending = true;
             }
+            return kbListed && msListed && ccListed;
         }
 
         /// <summary>The keyboards and mice of the engine's last Raw Input
@@ -452,14 +540,17 @@ namespace PadForge.Common.Input
             // results are ready by the next 2-second UpdateDevices cycle.
             if (!_rawInputEnumRunning)
             {
-                if (RawInputListDue(_rawInputListAgain, _rawInputGateAsk ??= () => _rawInputScan.Due(Environment.TickCount64)))
+                var look = RawInputLookDue(_rawInputListAgain, _rawInputGateAsk ??= () => _rawInputScan.Due(Environment.TickCount64),
+                    _rawInputTimedAsk ??= () => _rawInputTimed.Due(Environment.TickCount64));
+                if (look != RawInputLook.None)
                 {
                     _rawInputListAgain = false;
                     _rawInputEnumRunning = true;
+                    bool timedLook = look == RawInputLook.Handles;
                     CountSweep(SweepSite.RawInput);
                     Task.Run(() =>
                     {
-                        try { ListRawInput(); }
+                        try { LookAtRawInput(timedLook); }
                         catch { _rawInputListAgain = true; /* best effort: the next cycle retries */ }
                         finally { _rawInputEnumRunning = false; }
                     });

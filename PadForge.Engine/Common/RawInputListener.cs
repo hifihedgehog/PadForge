@@ -556,6 +556,32 @@ namespace PadForge.Engine
             return GetRawInputDeviceList(list, ref count, size);
         }
 
+        /// <summary>What a listing holds before any device's name or ids are
+        /// read: each handle Raw Input lists, with its type, and for a
+        /// keyboard whether SDL's iCade claims it (a claimed keyboard gets no
+        /// row, EnumerateDevicesByType). Sorted. One count and one fill of
+        /// GetRawInputDeviceList, and the iCade query per keyboard, which
+        /// moves no control. False when a list call failed.</summary>
+        public static bool ReadHandles(List<(long Handle, uint Type, bool Claimed)> into)
+        {
+            into.Clear();
+            uint numDevices = 0;
+            uint structSize = (uint)Marshal.SizeOf<RAWINPUTDEVICELIST>();
+            if (ListDevices(null, ref numDevices, structSize) != 0) return false;
+            if (numDevices == 0) return true;
+            var deviceList = new RAWINPUTDEVICELIST[numDevices];
+            uint result = ListDevices(deviceList, ref numDevices, structSize);
+            if (result == unchecked((uint)-1)) return false;
+            for (int i = 0; i < (int)result; i++)
+            {
+                var d = deviceList[i];
+                bool claimed = d.dwType == RIM_TYPEKEYBOARD && ICadeFeed(d.hDevice, 0, RI_KEY_BREAK);
+                into.Add((d.hDevice.ToInt64(), d.dwType, claimed));
+            }
+            into.Sort();
+            return true;
+        }
+
         /// <summary>
         /// Enumerates all currently connected Raw Input keyboard devices.
         /// Includes a synthetic "All Keyboards" aggregate device if multiple keyboards exist.

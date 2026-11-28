@@ -107,6 +107,81 @@ namespace PadForge.Common.Input
             private readonly long[] _partTicks = new long[s_partNames.Length];
             private long _partFrom;
 
+            /// <summary>The pieces the meter times inside the parts whose own
+            /// figure does not say where the time goes: pre, gather, derived,
+            /// rowsetup and the tail of the pass. Timed on a clock of their own,
+            /// so the parts' marks are left as they were.</summary>
+            internal enum Sub
+            {
+                /// <summary>Pre: the travel frame.</summary>
+                Travel,
+                /// <summary>Pre: the audio bass detector.</summary>
+                Bass,
+                /// <summary>Pre: the slots' rumble meter.</summary>
+                Vibration,
+                /// <summary>Gather: the read pause's key and plan.</summary>
+                GateKey,
+                /// <summary>Gather: the device list taken under its lock.</summary>
+                DeviceList,
+                /// <summary>Gather: the paused mice drained.</summary>
+                Drain,
+                /// <summary>Derived: the filters, holds and marks, the state
+                /// published and recorded.</summary>
+                Publish,
+                /// <summary>Derived: the gyro tilt and the simulated gyro.</summary>
+                Tilt,
+                /// <summary>Derived: the idle disconnect countdown.</summary>
+                Idle,
+                /// <summary>Derived: the touchpad and mouse gestures.</summary>
+                Gestures,
+                /// <summary>Derived: the menus' hover and commit.</summary>
+                Menus,
+                /// <summary>Derived: the two-stage pulls and the phone tiles.</summary>
+                Pulls,
+                /// <summary>Derived: the device's rumble written.</summary>
+                Feedback,
+                /// <summary>Rowsetup: the late configuration check.</summary>
+                Late,
+                /// <summary>Rowsetup: the device memo armed.</summary>
+                Memo,
+                /// <summary>Rowsetup: the consumed macro triggers rebuilt.</summary>
+                Consumed,
+                /// <summary>Rowsetup: the frame stamps and the settings gathered.</summary>
+                Frame,
+                /// <summary>Rowsetup: the quiet slots decided.</summary>
+                SlotSkips,
+                /// <summary>Output: the steering angles and the player numbers.</summary>
+                Players,
+                /// <summary>Output: the rumble audio lane.</summary>
+                Audio,
+                /// <summary>Output: the assignments compared.</summary>
+                Assignments,
+            }
+
+            private static readonly string[] s_subNames =
+            {
+                "travel", "bass", "vib", "gatekey", "list", "drain", "publish", "tilt", "idle", "gestures",
+                "menus", "pulls", "feedback", "late", "memo", "consumed", "frame", "skips", "players", "audio",
+                "assign",
+            };
+            private readonly long[] _subTicks = new long[s_subNames.Length];
+            private long _subFrom;
+
+            /// <summary>A timed piece starts now.</summary>
+            internal void SubFrom() => _subFrom = Stopwatch.GetTimestamp();
+
+            /// <summary>The piece since <see cref="SubFrom"/> or the last piece
+            /// ended now.</summary>
+            internal void SubMark(Sub sub)
+            {
+                long now = Stopwatch.GetTimestamp();
+                _subTicks[(int)sub] += now - _subFrom;
+                _subFrom = now;
+            }
+
+            /// <summary>Test seam: the piece's ticks in the window.</summary>
+            internal long SubTicks(Sub sub) => _subTicks[(int)sub];
+
             /// <summary>A timed part starts now.</summary>
             internal void From() => _partFrom = Stopwatch.GetTimestamp();
 
@@ -254,6 +329,9 @@ namespace PadForge.Common.Input
                 _line.Append(" parts");
                 for (int i = 0; i < s_partNames.Length; i++)
                     _line.Append(culture, $" {s_partNames[i]}={_partTicks[i] * microseconds:F2}");
+                _line.Append(" subs");
+                for (int i = 0; i < s_subNames.Length; i++)
+                    _line.Append(culture, $" {s_subNames[i]}={_subTicks[i] * microseconds:F2}");
                 foreach (var d in _order)
                 {
                     _line.Append(culture, $" | {d.Id} \"{d.Name}\" slots=");
@@ -274,6 +352,7 @@ namespace PadForge.Common.Input
                 _windowStart = _pass + 1;
                 _passes = _same = _sameBeyondSensors = _ticks = _readTicks = 0;
                 Array.Clear(_partTicks);
+                Array.Clear(_subTicks);
                 return word;
             }
         }

@@ -32,8 +32,9 @@ namespace PadForge.Common.Input
             long passNow = System.Diagnostics.Stopwatch.GetTimestamp();
             // The bench meter's parts (PADFORGE_DIAG). Without it the
             // optimized code compiles them out, as the read timing below.
-            if (QuietPassCount.Armed) _quietCount?.From();
+            if (QuietPassCount.Armed) { _quietCount?.From(); _quietCount?.SubFrom(); }
             BeginTravelReadPass(passNow);
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Travel);
             var devices = SettingsManager.UserDevices?.Items;
             if (devices == null) return;
 
@@ -59,6 +60,7 @@ namespace PadForge.Common.Input
                 det.DecayIfSilent();
                 ApplyDetectorSettingsForTick(det);
             }
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Bass);
 
             // Fill FinalVibrationStates (the slot-wide rumble the Joy-Con
             // pair's tone sink reads) and SelectedDeviceVibrationStates (the
@@ -66,11 +68,12 @@ namespace PadForge.Common.Input
             // device's rumble themselves (ApplyForceFeedback) and read
             // neither.
             ComputeFinalVibrationStates();
-            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Pre);
+            if (QuietPassCount.Armed) { _quietCount?.SubMark(QuietPassCount.Sub.Vibration); _quietCount?.Mark(QuietPassCount.Part.Pre); }
 
             // Whose reads pause while nothing reads the device
             // (InputManager.ReadGate.cs).
             UpdateReadGate(devices);
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.GateKey);
 
             // Snapshot online devices into pre-allocated buffer (no LINQ allocation).
             int snapshotCount;
@@ -102,6 +105,7 @@ namespace PadForge.Common.Input
                 }
                 _readGateOnline = online;
             }
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.DeviceList);
             // A paused mouse's counts are dropped on each pass, outside the
             // device list's lock, so its first read when it resumes hands out
             // the counts of that pass and none from before. A touchpad mouse
@@ -109,7 +113,7 @@ namespace PadForge.Common.Input
             for (int i = 0; i < _pausedMice.Count; i++)
                 if (!DrainPausedMouse(_pausedMice[i]))
                     _deviceSnapshotBuffer[snapshotCount++] = _pausedMice[i];
-            if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Gather);
+            if (QuietPassCount.Armed) { _quietCount?.SubMark(QuietPassCount.Sub.Drain); _quietCount?.Mark(QuietPassCount.Part.Gather); }
 
             // Programs' holds and claims (#600 item 22): the steps due land
             // before any device is read, one change per control per pass.
@@ -185,6 +189,7 @@ namespace PadForge.Common.Input
                     {
                         _quietCount?.AddRead(System.Diagnostics.Stopwatch.GetTimestamp() - readStart);
                         _quietCount?.From();
+                        _quietCount?.SubFrom();
                     }
 
                     if (newState == null)
@@ -234,14 +239,17 @@ namespace PadForge.Common.Input
                     PadForge.Common.Input.Flydigi.FlydigiApexService.OnPolled(ud, rawState);
                     if (Ds5WriteTrace.Enabled && ud.VendorId == 0x054C && newState.Accel != null)
                         Ds5WriteTrace.Sample(ud.InstanceGuid, ud.InstanceName, newState.Accel);
+                    if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Publish);
                     UpdateGyroTiltGravity(ud, inputDevice, newState, gyroTiltTimestamp);
                     UpdateGyroSimulation(ud, inputDevice, newState, gyroTiltTimestamp);
+                    if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Tilt);
 
                     // Idle disconnect countdown (#162). Tracks last activity at
                     // poll rate, checks the countdown ~1 Hz, and hands the
                     // radio I/O to the thread pool. Charging does not block
                     // the idle timeout.
                     UpdateIdleDisconnect(ud, rawState);
+                    if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Idle);
 
                     // Touchpad gesture engine — runs once per device per
                     // tick, across every touchpad surface this device
@@ -254,11 +262,13 @@ namespace PadForge.Common.Input
                     // lane for mouse-class devices, which the touchpad walk
                     // above never enters.
                     UpdateMouseGestureContexts(ud, newState);
+                    if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Gestures);
 
                     // Radial / touch menu hover-commit state (#9 B-17).
                     // Not gated on touchpads: sticks host menus too. Keyboard
                     // menus (#566) read the real state.
                     UpdateMenuContexts(ud, newState, rawState);
+                    if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Menus);
 
                     // Two-stage trigger pulls (#561): the hip fire and hair
                     // trigger state DS4Windows keeps per trigger, stepped here
@@ -270,10 +280,11 @@ namespace PadForge.Common.Input
                     // Web Menus (#471): a phone's held tiles fire their cells.
                     if (ud.Device is WebControllerDevice webMenus && webMenus.IsMenuSurface)
                         UpdateMenuDirectPresses(ud, webMenus);
+                    if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Pulls);
 
                     // Apply force feedback (rumble) if applicable.
                     WriteFeedback(ud);
-                    if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.Derived);
+                    if (QuietPassCount.Armed) { _quietCount?.SubMark(QuietPassCount.Sub.Feedback); _quietCount?.Mark(QuietPassCount.Part.Derived); }
                 }
                 catch (Exception ex)
                 {

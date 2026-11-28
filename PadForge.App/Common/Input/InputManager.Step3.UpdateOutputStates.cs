@@ -36,19 +36,24 @@ namespace PadForge.Common.Input
             if (settings == null) return;
 
             // A configuration change since Step 2 reads the paused devices
-            // now (InputManager.ReadGate.cs).
+            // now (InputManager.ReadGate.cs). The bench meter times the
+            // pieces of the setup (PADFORGE_DIAG).
+            if (QuietPassCount.Armed) _quietCount?.SubFrom();
             CheckReadGateLate();
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Late);
 
             // New Step-3 pass: arm the per-pass device-state memo so
             // multi-source foreign-device lookups lock UserDevices once per
             // unique GUID per pass instead of once per source per row.
             BeginDeviceStateMemo();
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Memo);
 
             // Consume-armed macro trigger sources read as released in this
             // pass's row evaluators (the raw/descriptor half of "Consume
             // Trigger Buttons"). Rebuilt before any row eval so the first
             // pressed tick is already suppressed.
             RebuildConsumedTriggerSources();
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Consumed);
 
             // Reset per-slot multi-source row evaluation tracking so
             // the new frame's first device pass triggers fresh cross-
@@ -72,9 +77,11 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < settings.Count; i++)
                     _settingSnapshotBuffer[snapshotCount++] = settings[i];
             }
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Frame);
             // The slots whose rows may be reused on this pass
             // (InputManager.SlotQuiet.cs).
             PrepareSlotSkips(snapshotCount);
+            if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.SlotSkips);
 
             // The bench meter's parts (PADFORGE_DIAG), compiled out without it.
             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsSetup);

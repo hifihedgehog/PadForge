@@ -2557,17 +2557,21 @@ namespace PadForge.Common.Input
                             UpdateVirtualDevices();
                             _pollLoad.Mark(PollStep.Virtual);
                         }
+                        if (QuietPassCount.Armed) _quietCount?.SubFrom();
                         PublishSteeringAngles();
                         UpdateDs3PlayerNumber();
                         UpdateMovePlayerNumber();
+                        if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Players);
                         // #236: publish the per-slot inbound-feedback packs
                         // for the rumble-to-audio renderer. Must follow
                         // UpdateVirtualDevices so a slot destroyed this
                         // tick publishes zeros the same tick.
                         UpdateRumbleAudioLane();
+                        if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Audio);
                         // Whether a slot's devices, their online states or the
                         // live controllers changed (AssignmentsChanged).
                         NoteAssignments();
+                        if (QuietPassCount.Armed) _quietCount?.SubMark(QuietPassCount.Sub.Assignments);
                         _pollLoad.Mark(PollStep.Output);
                         _pollLoad.EndPass();
                         RatePickPass(passGap);

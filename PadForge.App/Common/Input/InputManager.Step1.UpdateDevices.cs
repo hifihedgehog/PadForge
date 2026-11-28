@@ -121,14 +121,18 @@ namespace PadForge.Common.Input
         private RawInputListener.DeviceInfo[] _cachedConsumerControls;
         private readonly object _rawInputCacheLock = new object();
 
-        /// <summary>The list opened every keyboard, mouse and Consumer Control
-        /// collection on every 2 s device pass. A device comes and goes as a
-        /// device change the main window counts, so the list is read on every
-        /// pass for the gate's settle window after one, after 15 s all the
-        /// same, and on the next pass after a list
-        /// that failed. The passes between reconcile the last lists again, as
-        /// a fresh list of the same devices did.</summary>
-        private readonly DeviceScanGate _rawInputScan = new(15000);
+        /// <summary>A rescan time for a gate that walks only after a device
+        /// change: the time since its last walk never reaches it.</summary>
+        internal const long OnlyOnDeviceChanges = long.MaxValue;
+
+        /// <summary>The list opens every keyboard, mouse and Consumer Control
+        /// collection and reads each one's name and ids. A device comes and
+        /// goes as a device change the main window counts, so the list is read
+        /// on the first pass, on every pass for the gate's settle window after
+        /// a change, and on the next pass after a list that failed. With
+        /// nothing changed it is not read. The passes between reconcile the
+        /// last lists again, as a fresh list of the same devices did.</summary>
+        private readonly DeviceScanGate _rawInputScan = new(OnlyOnDeviceChanges);
         /// <summary>The gate's ask, made once, so a device pass allocates
         /// nothing for it.</summary>
         private Func<bool> _rawInputGateAsk;

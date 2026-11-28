@@ -16764,9 +16764,8 @@ namespace PadForge.Services
 
         /// <summary>
         /// Idempotent: create + start the keyboard / mouse hook manager if it
-        /// is not yet running. Called by the global-hotkey
-        /// registration paths that need the hook alive even with zero
-        /// suppressed inputs.
+        /// is not yet running. Called by ApplyInputHooks when a suppressed
+        /// input, a layer-gated input or a learned chord needs the hooks.
         /// </summary>
         private void EnsureHookManager()
         {
@@ -16971,7 +16970,6 @@ namespace PadForge.Services
             InputManager.SetLayerGatedHookRows(Array.Empty<InputManager.HookRowKey>());
             if (_hookManager != null)
             {
-                _hookManager.ClearGlobalHotkeys();
                 _hookManager.Stop();
                 _hookManager.Dispose();
                 _hookManager = null;

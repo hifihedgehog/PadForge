@@ -163,11 +163,12 @@ namespace PadForge.Common.Input
             long before = Stopwatch.GetTimestamp();
             Engine.SdlDiagLog.WriteLine(
                 $"HEARTBEAT poll hz={CurrentFrequency:F0} idle={(IsIdle ? 1 : 0)} cycle={cycleMs}ms"
-                + _pollLoad.Report(before) + PollPinWord() + PollQosWord() + QuietCountWord(out string quiet));
+                + _pollLoad.Report(before) + PollPinWord() + PollQosWord() + SlotQuietWord() + QuietCountWord(out string quiet));
             if (quiet != null) Engine.SdlDiagLog.WriteLine(quiet + PausedReadsWord());
             _pollLoad.LineWritten(Stopwatch.GetTimestamp() - before);
             NextPollPinWindow();
             NextPollQosWindow();
+            NextSlotQuietWindow();
         }
         // Injects accumulated macro mouse-move delta with a single SendInput per
         // tick, off the poll thread. See FlushPendingMouseMove: SendInput on the

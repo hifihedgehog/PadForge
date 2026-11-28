@@ -72,12 +72,25 @@ namespace PadForge.Common.Input
                 for (int i = 0; i < settings.Count; i++)
                     _settingSnapshotBuffer[snapshotCount++] = settings[i];
             }
+            // The slots whose rows may be reused on this pass
+            // (InputManager.SlotQuiet.cs).
+            PrepareSlotSkips(snapshotCount);
+
             // The bench meter's parts (PADFORGE_DIAG), compiled out without it.
             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.RowsSetup);
 
             for (int si = 0; si < snapshotCount; si++)
             {
                 var us = _settingSnapshotBuffer[si];
+                // A quiet pure slot keeps what its rows last wrote, which is
+                // what they would write again. Under the shadow they run, and
+                // what they write is compared with it.
+                if ((uint)us.MapTo < MaxPads && _slotSkip[us.MapTo])
+                {
+                    if (!StillSkips(us)) _slotSkip[us.MapTo] = false;
+                    else if (!SlotShadow) continue;
+                    else KeepForShadow(us);
+                }
                 try
                 {
                     // Find the device for this setting.
@@ -244,6 +257,8 @@ namespace PadForge.Common.Input
                     RaiseDeviceError($"Error mapping device {us.InstanceGuid}", ex);
                 }
             }
+
+            FinishSlotSkips(snapshotCount);
 
             // Disarm the memo so nothing that runs on this thread after the
             // pass (Step 4 macros, SOCD, tests driving eval helpers directly)

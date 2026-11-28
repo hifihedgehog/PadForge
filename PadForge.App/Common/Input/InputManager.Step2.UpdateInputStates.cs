@@ -64,6 +64,10 @@ namespace PadForge.Common.Input
             // neither.
             ComputeFinalVibrationStates();
 
+            // Whose reads pause while nothing reads the device
+            // (InputManager.ReadGate.cs).
+            UpdateReadGate(devices);
+
             // Snapshot online devices into pre-allocated buffer (no LINQ allocation).
             int snapshotCount;
             lock (SettingsManager.UserDevices.SyncRoot)
@@ -74,13 +78,21 @@ namespace PadForge.Common.Input
                     _deviceSnapshotBuffer = new UserDevice[devices.Count];
 
                 snapshotCount = 0;
+                int online = 0;
                 for (int i = 0; i < devices.Count; i++)
                 {
                     // A live remote connection can recover after its input deadline.
                     if (devices[i].IsOnline
                         || devices[i].Device is PadForge.Engine.RemoteLink.RemotePeerDevice { IsAttached: true })
-                        _deviceSnapshotBuffer[snapshotCount++] = devices[i];
+                    {
+                        online++;
+                        // A device nothing reads is not read, and none of
+                        // its Step 2 work runs.
+                        if (!ReadPaused(devices[i]))
+                            _deviceSnapshotBuffer[snapshotCount++] = devices[i];
+                    }
                 }
+                _readGateOnline = online;
             }
 
             // Programs' holds and claims (#600 item 22): the steps due land

@@ -153,7 +153,8 @@ namespace PadForge.Common.Input
         /// <para>Under PADFORGE_DIAG the line also says on how many passes
         /// every device gave the snapshot it gave on the pass before
         /// (<see cref="QuietPassCount"/>), and a QUIET line after it gives
-        /// each device's count.</para></summary>
+        /// each device's count and the devices whose reads are paused
+        /// (InputManager.ReadGate.cs).</para></summary>
         private void WritePollHeartbeat(long cycleMs)
         {
             if (Environment.TickCount64 - _pollHeartbeatTick <= 10_000)
@@ -163,7 +164,7 @@ namespace PadForge.Common.Input
             Engine.SdlDiagLog.WriteLine(
                 $"HEARTBEAT poll hz={CurrentFrequency:F0} idle={(IsIdle ? 1 : 0)} cycle={cycleMs}ms"
                 + _pollLoad.Report(before) + PollPinWord() + PollQosWord() + QuietCountWord(out string quiet));
-            if (quiet != null) Engine.SdlDiagLog.WriteLine(quiet);
+            if (quiet != null) Engine.SdlDiagLog.WriteLine(quiet + PausedReadsWord());
             _pollLoad.LineWritten(Stopwatch.GetTimestamp() - before);
             NextPollPinWindow();
             NextPollQosWindow();
@@ -2351,7 +2352,10 @@ namespace PadForge.Common.Input
                             RunControllerDatabaseWork();
 
                             // Read input states even in idle mode so the Devices
-                            // page preview works for unassigned devices.
+                            // page preview works for unassigned devices while
+                            // the window shows it. A device nothing reads
+                            // pauses here as in the active branch
+                            // (InputManager.ReadGate.cs).
                             using (EnterMenuPublication())
                             {
                                 UpdateInputStates();

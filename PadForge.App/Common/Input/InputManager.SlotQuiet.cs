@@ -568,7 +568,7 @@ namespace PadForge.Common.Input
             if (a.ThumbLY != b.ThumbLY) return $"ThumbLY {a.ThumbLY}/{b.ThumbLY}";
             if (a.ThumbRX != b.ThumbRX) return $"ThumbRX {a.ThumbRX}/{b.ThumbRX}";
             if (a.ThumbRY != b.ThumbRY) return $"ThumbRY {a.ThumbRY}/{b.ThumbRY}";
-            if (!a.Equals(b)) return "another field";
+            if (!SameGamepad(a, b)) return "another field";
             return null;
         }
 

@@ -1999,15 +1999,20 @@ namespace PadForge.Views
         //  Art plumbing
         // ─────────────────────────────────────────────
 
+        /// <summary>The picture in <paramref name="data"/>, decoded and
+        /// frozen, or null when it is no picture. The image keeps its
+        /// StreamSource for life, so it is given a stream that lets go of
+        /// the file's bytes once OnLoad has decoded them.</summary>
         private static BitmapImage DecodeBitmap(byte[] data, int decodeWidth)
         {
             try
             {
+                using var source = new PadForge.Common.ReleasingStream(new MemoryStream(data));
                 var bmp = new BitmapImage();
                 bmp.BeginInit();
                 bmp.CacheOption = BitmapCacheOption.OnLoad;
                 bmp.CreateOptions = BitmapCreateOptions.IgnoreColorProfile;
-                bmp.StreamSource = new MemoryStream(data);
+                bmp.StreamSource = source;
                 if (decodeWidth > 0) bmp.DecodePixelWidth = decodeWidth;
                 bmp.EndInit();
                 bmp.Freeze();

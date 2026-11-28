@@ -1149,9 +1149,20 @@ namespace PadForge.Engine
             // output. Detachment is permanent for this handle (a replug gets a
             // new SDL instance), so refuse the read; Step 2 treats null as a
             // failed read and marks the device offline, keeping the last GOOD
-            // input state.
-            if (!SDL_JoystickConnected(Joystick))
+            // input state. A device read through the gamepad API takes its
+            // whole read in one SDL call (hifihedgehog/SDL#58), the connection
+            // included, before any pooled state is touched.
+            bool gamepadRead = !forceRaw && GameController != IntPtr.Zero;
+            SDL_GamepadSnapshot snapshot = default;
+            if (gamepadRead)
+            {
+                if (!SDL_GetGamepadSnapshot(GameController, out snapshot) || snapshot.connected == 0)
+                    return null;
+            }
+            else if (!SDL_JoystickConnected(Joystick))
+            {
                 return null;
+            }
 
             // When the device is opened as a Gamepad, use the gamepad API to read
             // through SDL's built-in mapping layer (gamecontrollerdb). This remaps
@@ -1159,8 +1170,8 @@ namespace PadForge.Engine
             // so the same auto-mapping works for all recognized controllers.
             // ForceRaw bypasses this for devices whose SDL mapping is wrong
             // (e.g., DsHidMini DS3 in SDF mode).
-            CustomInputState state = (!forceRaw && GameController != IntPtr.Zero)
-                ? GetGamepadState()
+            CustomInputState state = gamepadRead
+                ? GetGamepadState(in snapshot)
                 : GetJoystickState();
 
             // Wii Remote IR pointer rides dedicated raw joystick axes 6-9 (SDL#6
@@ -2083,20 +2094,27 @@ namespace PadForge.Engine
 
         private CustomInputState NextPooledState() => _statePool.Next();
 
-        private CustomInputState GetGamepadState()
+        /// <summary>
+        /// The controls of a gamepad read through SDL's mapping, from its
+        /// snapshot (SDL_GetGamepadSnapshot), which holds what
+        /// SDL_GetGamepadAxis, SDL_GetGamepadButton and SDL_GetJoystickButton
+        /// return. Axes 0 to 5, buttons 0 to 21 with position 16 left to the
+        /// touchpad block when the device has a touchpad, the raw buttons past
+        /// 21 the mapping leaves free, and POV 0 from the D-pad.
+        /// </summary>
+        internal static void ReadSnapshotControls(in SDL_GamepadSnapshot snapshot, CustomInputState state,
+            bool[] extPresent, bool hasTouchpad, int rawCount, HashSet<int> mappedRawButtons)
         {
-            var state = NextPooledState();
-
             // --- Axes ---
             // Read standardized gamepad axes and reorder to match the auto-mapping layout:
             //   CustomInputState Axis[0..5] = LX, LY, LT, RX, RY, RT
             //   SDL gamepad axis enum       = LX(0), LY(1), RX(2), RY(3), LT(4), RT(5)
 
             // Stick axes: signed -32768..32767 → unsigned 0..65535
-            short lx = SDL_GetGamepadAxis(GameController, SDL_GAMEPAD_AXIS_LEFTX);
-            short ly = SDL_GetGamepadAxis(GameController, SDL_GAMEPAD_AXIS_LEFTY);
-            short rx = SDL_GetGamepadAxis(GameController, SDL_GAMEPAD_AXIS_RIGHTX);
-            short ry = SDL_GetGamepadAxis(GameController, SDL_GAMEPAD_AXIS_RIGHTY);
+            short lx = snapshot.Axis(SDL_GAMEPAD_AXIS_LEFTX);
+            short ly = snapshot.Axis(SDL_GAMEPAD_AXIS_LEFTY);
+            short rx = snapshot.Axis(SDL_GAMEPAD_AXIS_RIGHTX);
+            short ry = snapshot.Axis(SDL_GAMEPAD_AXIS_RIGHTY);
 
             state.Axis[0] = (ushort)(lx - short.MinValue);  // LX
             state.Axis[1] = (ushort)(ly - short.MinValue);  // LY
@@ -2105,14 +2123,92 @@ namespace PadForge.Engine
 
             // Trigger axes: gamepad API returns 0..32767 (0=released, 32767=full).
             // Scale to 0..65535 unsigned to match the convention used by the mapping pipeline.
-            short lt = SDL_GetGamepadAxis(GameController, SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
-            short rt = SDL_GetGamepadAxis(GameController, SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
+            short lt = snapshot.Axis(SDL_GAMEPAD_AXIS_LEFT_TRIGGER);
+            short rt = snapshot.Axis(SDL_GAMEPAD_AXIS_RIGHT_TRIGGER);
             state.Axis[2] = (int)(lt * 65535L / 32767);     // LT
             state.Axis[5] = (int)(rt * 65535L / 32767);     // RT
 
+            // --- Buttons ---
+            // Reorder from SDL gamepad button enum to the auto-mapping layout:
+            //   [0]=A(South), [1]=B(East), [2]=X(West), [3]=Y(North),
+            //   [4]=LB, [5]=RB, [6]=Back, [7]=Start, [8]=LS, [9]=RS, [10]=Guide
+            state.Buttons[0] = snapshot.Button(SDL_GAMEPAD_BUTTON_SOUTH);
+            state.Buttons[1] = snapshot.Button(SDL_GAMEPAD_BUTTON_EAST);
+            state.Buttons[2] = snapshot.Button(SDL_GAMEPAD_BUTTON_WEST);
+            state.Buttons[3] = snapshot.Button(SDL_GAMEPAD_BUTTON_NORTH);
+            state.Buttons[4] = snapshot.Button(SDL_GAMEPAD_BUTTON_LEFT_SHOULDER);
+            state.Buttons[5] = snapshot.Button(SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);
+            state.Buttons[6] = snapshot.Button(SDL_GAMEPAD_BUTTON_BACK);
+            state.Buttons[7] = snapshot.Button(SDL_GAMEPAD_BUTTON_START);
+            state.Buttons[8] = snapshot.Button(SDL_GAMEPAD_BUTTON_LEFT_STICK);
+            state.Buttons[9] = snapshot.Button(SDL_GAMEPAD_BUTTON_RIGHT_STICK);
+            state.Buttons[10] = snapshot.Button(SDL_GAMEPAD_BUTTON_GUIDE);
+
+            // Suppress Guide when Back+Start are both pressed. Windows/XInput
+            // synthesizes a Guide button press from this combo when the app has focus.
+            if (state.Buttons[6] && state.Buttons[7] && state.Buttons[10])
+                state.Buttons[10] = false;
+
+            // --- Extended gamepad buttons (positions 11-21) ---
+            // Indices 11-21 follow SDL3's SDL_GamepadButton enum order
+            // (skipping the four DPad slots, which PadForge synthesizes
+            // into POV[0] below). The snapshot holds false for buttons the
+            // device lacks, as SDL_GetGamepadButton does. Positions the
+            // open-time presence probe found absent are left as
+            // ResetForReuse cleared them, false.
+            // Position 16 is reserved for SDL_GAMEPAD_BUTTON_TOUCHPAD. The
+            // touchpad section of GetGamepadState writes it when the device
+            // has a touchpad, and it stays false otherwise.
+            for (int pos = 11; pos <= 21; pos++)
+            {
+                // The touchpad block owns position 16 when a touchpad
+                // surface exists, so both readers see one coherent click
+                // sample. Without one it owns nothing: HasTouchpad comes from
+                // SDL_GetNumGamepadTouchpads while the position is advertised
+                // from SDL_GamepadHasButton, a MAPPING check, so a mapping
+                // that declares the touchpad button on a device SDL registers
+                // no pad for left "Touchpad 0 Click" in the picker reading
+                // false forever. Read it here in exactly that case.
+                if (pos == 16 && hasTouchpad) continue;
+                if (extPresent != null && !extPresent[pos]) continue;
+                state.Buttons[pos] = snapshot.Button(GamepadButtonForPosition(pos));
+            }
+
+            // --- Extra raw buttons ---
+            // Append raw joystick buttons beyond the 22 standardized gamepad
+            // positions (0-10 PadForge standard + 11-21 SDL extended). This
+            // exposes native device buttons that aren't part of any SDL
+            // gamepad button enum for use as macro triggers. Skip indices
+            // already consumed by the gamepad mapping to avoid double-
+            // reporting. MaxButtons is the snapshot's 256.
+            for (int i = 22; i < rawCount && i < CustomInputState.MaxButtons; i++)
+            {
+                if (mappedRawButtons != null && mappedRawButtons.Contains(i))
+                    continue;
+                state.Buttons[i] = snapshot.JoystickButton(i);
+            }
+
+            // --- D-pad → POV[0] ---
+            // Synthesize a POV hat from the four D-pad buttons.
+            bool up = snapshot.Button(SDL_GAMEPAD_BUTTON_DPAD_UP);
+            bool down = snapshot.Button(SDL_GAMEPAD_BUTTON_DPAD_DOWN);
+            bool left = snapshot.Button(SDL_GAMEPAD_BUTTON_DPAD_LEFT);
+            bool right = snapshot.Button(SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
+            state.Povs[0] = DpadToCentidegrees(up, down, left, right);
+        }
+
+        private CustomInputState GetGamepadState(in SDL_GamepadSnapshot snapshot)
+        {
+            var state = NextPooledState();
+
+            // The sticks, triggers, buttons, raw buttons past the mapping and
+            // the D-pad, from the snapshot GetCurrentState took.
+            ReadSnapshotControls(in snapshot, state, _extButtonPresent, HasTouchpad,
+                RawButtonCount, _mappedRawButtonIndices);
+
             // --- Extra raw axes ---
             // Append raw joystick axes beyond the six standardized gamepad axes,
-            // the same passthrough shape as the extra raw buttons below (issue
+            // the same passthrough shape as the extra raw buttons (issue
             // #193). SDL posts device-specific analog data on axes 6+ (e.g. the
             // DualShock 3's pressure buttons), which the gamepad mapping does not
             // surface. Gated to HasExtraGenericAxes so the sensor-camera devices
@@ -2125,79 +2221,6 @@ namespace PadForge.Engine
                 for (int i = 6; i < extraCount; i++)
                     state.Axis[i] = (ushort)(SDL_GetJoystickAxis(Joystick, i) - short.MinValue);
             }
-
-            // --- Buttons ---
-            // Reorder from SDL gamepad button enum to the auto-mapping layout:
-            //   [0]=A(South), [1]=B(East), [2]=X(West), [3]=Y(North),
-            //   [4]=LB, [5]=RB, [6]=Back, [7]=Start, [8]=LS, [9]=RS, [10]=Guide
-            state.Buttons[0] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_SOUTH);
-            state.Buttons[1] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_EAST);
-            state.Buttons[2] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_WEST);
-            state.Buttons[3] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_NORTH);
-            state.Buttons[4] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_LEFT_SHOULDER);
-            state.Buttons[5] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER);
-            state.Buttons[6] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_BACK);
-            state.Buttons[7] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_START);
-            state.Buttons[8] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_LEFT_STICK);
-            state.Buttons[9] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_RIGHT_STICK);
-            state.Buttons[10] = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_GUIDE);
-
-            // Suppress Guide when Back+Start are both pressed — Windows/XInput
-            // synthesizes a Guide button press from this combo when the app has focus.
-            if (state.Buttons[6] && state.Buttons[7] && state.Buttons[10])
-                state.Buttons[10] = false;
-
-            // --- Extended gamepad buttons (positions 11-21) ---
-            // Indices 11-21 follow SDL3's SDL_GamepadButton enum order
-            // (skipping the four DPad slots, which PadForge synthesizes
-            // into POV[0] above). SDL_GetGamepadButton returns false on
-            // devices that lack a given button, so this is harmless on a
-            // plain Xbox 360 / DualShock 4.
-            // Extended positions 11-21, gated by the open-time presence
-            // probe: reading an absent position returned constant false at
-            // ~10 crossings per pad per tick. ResetForReuse zeroed the
-            // buttons, so skipping absent positions is bit-identical.
-            // Position 16 is reserved for SDL_GAMEPAD_BUTTON_TOUCHPAD;
-            // written by the touchpad section below when HasTouchpad is
-            // true, false otherwise.
-            var extPresent = _extButtonPresent;
-            for (int pos = 11; pos <= 21; pos++)
-            {
-                // The touchpad block below owns position 16 when a touchpad
-                // surface exists, so both readers see one coherent click
-                // sample. Without one it owns nothing: HasTouchpad comes from
-                // SDL_GetNumGamepadTouchpads while the position is advertised
-                // from SDL_GamepadHasButton, a MAPPING check, so a mapping
-                // that declares the touchpad button on a device SDL registers
-                // no pad for left "Touchpad 0 Click" in the picker reading
-                // false forever. Read it here in exactly that case.
-                if (pos == 16 && HasTouchpad) continue;
-                if (extPresent != null && !extPresent[pos]) continue;
-                state.Buttons[pos] = SDL_GetGamepadButton(GameController, GamepadButtonForPosition(pos));
-            }
-
-            // --- Extra raw buttons ---
-            // Append raw joystick buttons beyond the 22 standardized gamepad
-            // positions (0-10 PadForge standard + 11-21 SDL extended). This
-            // exposes native device buttons that aren't part of any SDL
-            // gamepad button enum for use as macro triggers. Skip indices
-            // already consumed by the gamepad mapping to avoid double-
-            // reporting.
-            int rawCount = RawButtonCount;
-            for (int i = 22; i < rawCount && i < CustomInputState.MaxButtons; i++)
-            {
-                if (_mappedRawButtonIndices != null && _mappedRawButtonIndices.Contains(i))
-                    continue;
-                state.Buttons[i] = SDL_GetJoystickButton(Joystick, i);
-            }
-
-            // --- D-pad → POV[0] ---
-            // Synthesize a POV hat from the four D-pad buttons.
-            bool up = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_DPAD_UP);
-            bool down = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_DPAD_DOWN);
-            bool left = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_DPAD_LEFT);
-            bool right = SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_DPAD_RIGHT);
-            state.Povs[0] = DpadToCentidegrees(up, down, left, right);
 
             // --- Sensors (gyro / accelerometer) ---
             if (HasGyro)
@@ -2286,7 +2309,7 @@ namespace PadForge.Engine
                     {
                         bool mapped = _extButtonPresent != null && _extButtonPresent.Length > 16 && _extButtonPresent[16];
                         primaryClick = mapped
-                            ? SDL_GetGamepadButton(GameController, SDL_GAMEPAD_BUTTON_TOUCHPAD)
+                            ? snapshot.Button(SDL_GAMEPAD_BUTTON_TOUCHPAD)
                             : pressureClick;
                         tp.Clicked = primaryClick;
                     }
@@ -2314,12 +2337,11 @@ namespace PadForge.Engine
                     state.Touchpads[p] = tp;
                 }
 
-                // Buttons[16] = primary touchpad click — kept current with
+                // Buttons[16] = primary touchpad click, kept current with
                 // the gamepad button so existing readers (Touchpad 0 Click
                 // descriptor, virtual-DualSense output) continue to work
-                // unchanged.
-                // Same value the p==0 branch just read; one SDL crossing
-                // and both readers see one coherent click sample.
+                // unchanged. It is the value the p==0 branch read from the
+                // snapshot, so both readers see one click sample.
                 state.Buttons[16] = primaryClick;
             }
 

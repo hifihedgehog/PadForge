@@ -168,7 +168,7 @@ namespace PadForge.Common.Recording
         /// DualSense's mute are left out: the DualSense driver calls mute Misc1
         /// (SDL_gamepad.c:1527-1529) where the row calls the touchpad click
         /// Misc1, and PadForge's touchpad block decides the touchpad position
-        /// (SdlDeviceWrapper.cs:2232-2260).
+        /// (SdlDeviceWrapper.cs:2247-2346).
         /// </summary>
         internal static readonly ProvenControl[] SonyPad =
         {
@@ -219,7 +219,7 @@ namespace PadForge.Common.Recording
         /// SDL's mapping when PadForge reads the gamepad layout. The counts
         /// SDL keeps must match the replay's, a kind that does not is left out
         /// (a device read through a mapping keeps no raw hat count,
-        /// SdlDeviceWrapper.cs:650, so its hats go unchecked).
+        /// SdlDeviceWrapper.cs:697, so its hats go unchecked).
         /// </summary>
         internal static ReaderPlan DirectInputPlan(IReadOnlyList<DiObject> objects, IReadOnlyList<HidControl> controls,
             string mappingText, bool gamepadLayout, bool extraAxes, bool touchpad, int rawAxes, int rawButtons,
@@ -335,7 +335,7 @@ namespace PadForge.Common.Recording
                         if (SignedValue(values[c], control) == control.LogicalMin && f >= 0 && values[f] != 0) full = 65535;
                         // SDL_GetGamepadAxis takes the joystick axis's whole
                         // range to 0..32767 (SDL_gamepad.c:3862-3866), and
-                        // PadForge spreads that to 0..65535 (SdlDeviceWrapper.cs:2063).
+                        // PadForge spreads that to 0..65535 (SdlDeviceWrapper.cs:2128).
                         short sdl = (short)(full - 32768);
                         int trigger = (int)((float)(sdl - RecorderReaderMatch.AxisMin) / (RecorderReaderMatch.AxisMax - RecorderReaderMatch.AxisMin) * RecorderReaderMatch.AxisMax);
                         expected.Add(new(p.Field, p.Index, (int)(trigger * 65535L / 32767)));
@@ -360,7 +360,7 @@ namespace PadForge.Common.Recording
                 }
             }
             // Windows makes Guide of Back and Start held together, and
-            // PadForge lets that Guide go (SdlDeviceWrapper.cs:2098-2101).
+            // PadForge lets that Guide go (SdlDeviceWrapper.cs:2149-2150).
             if (guide >= 0 && back == true && start == true && expected[guide].Value == 1)
                 expected[guide] = expected[guide] with { Value = 0 };
             return expected;

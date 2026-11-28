@@ -305,7 +305,7 @@ namespace PadForge.Tests
             Assert.Contains(new ExpectedControl(RecordingField.Hat, 0, 9000), e);
             Assert.Contains(new ExpectedControl(RecordingField.Button, 6, 1), e);
             Assert.Contains(new ExpectedControl(RecordingField.Button, 7, 1), e);
-            // Back and Start held together let Guide go (SdlDeviceWrapper.cs:2098-2101).
+            // Back and Start held together let Guide go (SdlDeviceWrapper.cs:2149-2150).
             Assert.Contains(new ExpectedControl(RecordingField.Button, 10, 0), e);
             // Raw buttons past 22 the mapping leaves free pass through.
             Assert.Contains(new ExpectedControl(RecordingField.Button, 23, 1), e);
@@ -314,7 +314,7 @@ namespace PadForge.Tests
             Assert.DoesNotContain(withPad, x => x.Field == RecordingField.Button && x.Index == 16);
             Assert.Contains(e, x => x.Field == RecordingField.Button && x.Index == 16);
             // That one position alone: Misc2, position 17, is still the loop's
-            // (SdlDeviceWrapper.cs:2127-2129, against 2276 for position 16).
+            // (SdlDeviceWrapper.cs:2172-2174, against 2345 for position 16).
             var misc2 = RecorderReaderMatch.ParseMapping("guid,name,touchpad:b0,misc2:b1,");
             var pad = new SdlJoystickState(0, 2, 0);
             pad.ButtonKnown[0] = pad.ButtonKnown[1] = true;

@@ -317,8 +317,9 @@ namespace SDL3
         // ─────────────────────────────────────────────
         //  Gamepad state polling (standardized layout)
         //
-        //  SDL_GetGamepadAxis / SDL_GetGamepadButton read through SDL's
-        //  built-in gamecontrollerdb mapping layer. Any recognized device
+        //  SDL_GetGamepadSnapshot reads through SDL's built-in
+        //  gamecontrollerdb mapping layer, as SDL_GetGamepadAxis and
+        //  SDL_GetGamepadButton do. Any recognized device
         //  (DualSense, DualShock, Switch Pro, etc.) is remapped to the
         //  standardized Xbox-like layout automatically.
         //
@@ -336,15 +337,76 @@ namespace SDL3
         //    RIGHT_PADDLE2=18, LEFT_PADDLE2=19, TOUCHPAD=20
         // ─────────────────────────────────────────────
 
-        [DllImport(lib, CallingConvention = CallingConvention.Cdecl)]
-        public static extern short SDL_GetGamepadAxis(IntPtr gamepad, int axis);
+        /// <summary>
+        /// A gamepad's read in one call (hifihedgehog/SDL#58): what
+        /// SDL_GamepadConnected, the six SDL_GetGamepadAxis, every
+        /// SDL_GetGamepadButton, SDL_GetNumJoystickButtons and
+        /// SDL_GetJoystickButton for the first 256 buttons return, under one
+        /// joystick lock and one object check. With no SDL_UpdateJoysticks
+        /// between them, each value equals the single getter's. The layout is
+        /// the fork's, 64 bytes on x64 and ARM64, which its compile-time
+        /// asserts pin (SDL_gamepad.c:4289-4293).
+        /// </summary>
+        [StructLayout(LayoutKind.Explicit, Size = 64)]
+        public struct SDL_GamepadSnapshot
+        {
+            [FieldOffset(0)] public byte connected;
+            [FieldOffset(2)] public short axis0;
+            [FieldOffset(4)] public short axis1;
+            [FieldOffset(6)] public short axis2;
+            [FieldOffset(8)] public short axis3;
+            [FieldOffset(10)] public short axis4;
+            [FieldOffset(12)] public short axis5;
+            /// <summary>Bit n is SDL_GamepadButton n.</summary>
+            [FieldOffset(16)] public ulong buttons;
+            [FieldOffset(24)] public int num_joystick_buttons;
+            /// <summary>Bit i % 64 of word i / 64 is joystick button i.</summary>
+            [FieldOffset(32)] public ulong joystick_buttons0;
+            [FieldOffset(40)] public ulong joystick_buttons1;
+            [FieldOffset(48)] public ulong joystick_buttons2;
+            [FieldOffset(56)] public ulong joystick_buttons3;
 
-        [DllImport(lib, CallingConvention = CallingConvention.Cdecl, EntryPoint = "SDL_GetGamepadButton")]
-        [return: MarshalAs(UnmanagedType.U1)]
-        private static extern bool _SDL_GetGamepadButton(IntPtr gamepad, int button);
+            /// <summary>The joystick buttons the snapshot carries.</summary>
+            public const int JoystickButtonCount = 256;
 
-        public static bool SDL_GetGamepadButton(IntPtr gamepad, int button) =>
-            _SDL_GetGamepadButton(gamepad, button);
+            /// <summary>SDL_GetGamepadAxis(axis), in SDL_GamepadAxis order.</summary>
+            public readonly short Axis(int axis) => axis switch
+            {
+                0 => axis0,
+                1 => axis1,
+                2 => axis2,
+                3 => axis3,
+                4 => axis4,
+                5 => axis5,
+                _ => 0,
+            };
+
+            /// <summary>SDL_GetGamepadButton(button).</summary>
+            public readonly bool Button(int button) =>
+                button >= 0 && button < 64 && ((buttons >> button) & 1) != 0;
+
+            /// <summary>SDL_GetJoystickButton(button) for a button under 256.</summary>
+            public readonly bool JoystickButton(int button)
+            {
+                if (button < 0 || button >= JoystickButtonCount) return false;
+                ulong word = (button >> 6) switch
+                {
+                    0 => joystick_buttons0,
+                    1 => joystick_buttons1,
+                    2 => joystick_buttons2,
+                    _ => joystick_buttons3,
+                };
+                return ((word >> (button & 63)) & 1) != 0;
+            }
+        }
+
+        [DllImport(lib, CallingConvention = CallingConvention.Cdecl, EntryPoint = "SDL_GetGamepadSnapshot")]
+        private static extern byte _SDL_GetGamepadSnapshot(IntPtr gamepad, out SDL_GamepadSnapshot snapshot);
+
+        /// <summary>Fills the snapshot of a gamepad. False, with SDL_GetError,
+        /// for an invalid gamepad.</summary>
+        public static bool SDL_GetGamepadSnapshot(IntPtr gamepad, out SDL_GamepadSnapshot snapshot) =>
+            _SDL_GetGamepadSnapshot(gamepad, out snapshot) != 0;
 
         /// <summary>The label SDL gives a face button for this gamepad's face
         /// style (SDL_gamepad.h, since SDL 3.2): A B X Y, Cross Circle Square

@@ -467,7 +467,7 @@ namespace PadForge.Common.Input
                 // Plain joystick, NOT a gamepad: six bipolar axes (0-2
                 // translation X/Y/Z, 3-5 rotation pitch/roll/yaw) plus buttons.
                 // SdlDeviceWrapper.Open falls back to raw-joystick mode for
-                // non-gamepads (SdlDeviceWrapper.cs:319-324) and Step1 admits
+                // non-gamepads (SdlDeviceWrapper.cs:654-659) and Step1 admits
                 // every SDL joystick without a gamepad gate
                 // (InputManager.Step1.UpdateDevices.cs:110-140), so the axes
                 // surface in the mapping grid as Axis 0..5 with no new target

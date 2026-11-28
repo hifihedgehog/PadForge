@@ -372,7 +372,7 @@ namespace PadForge.Common.Recording
         internal static int Angle(byte hat) => SdlDeviceWrapper.HatToCentidegrees(hat);
 
         /// <summary>An SDL axis value as PadForge writes it in the joystick
-        /// layout (SdlDeviceWrapper.cs:2438-2440).</summary>
+        /// layout (SdlDeviceWrapper.cs:2510).</summary>
         internal static int Unsigned(short value) => (ushort)(value - short.MinValue);
 
         // ─────────────────────────────────────────────
@@ -716,19 +716,19 @@ namespace PadForge.Common.Recording
         private static readonly int[] ExtendedButtons = { 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 };
 
         /// <summary>PadForge's positions 0 to 10 in SDL's button numbers
-        /// (SdlDeviceWrapper.cs:2086-2096).</summary>
+        /// (SdlDeviceWrapper.cs:2135-2145).</summary>
         private static readonly int[] StandardButtons = { South, East, West, North, LeftShoulder, RightShoulder, Back, Start, LeftStick, RightStick, Guide };
 
         /// <summary>
         /// What PadForge's reader writes for a device read through SDL's
         /// mapping, from SDL's joystick state and the mapping
-        /// (SdlDeviceWrapper.GetGamepadState, SdlDeviceWrapper.cs:2039-2153):
+        /// (SdlDeviceWrapper.ReadSnapshotControls and GetGamepadState, SdlDeviceWrapper.cs:2105-2380):
         /// sticks plus 32768, triggers to 0..65535, the eleven buttons with the
         /// Back, Start and Guide rule, positions 11 to 21 a binding sets, the
         /// D-pad's angle, raw axes past 6 and raw buttons past 22 the mapping
         /// leaves free. A control is left out when a binding of it reads what
         /// the comparison cannot rebuild, and position 16 when the device has
-        /// a touchpad, since the touchpad block decides it (2232-2276).
+        /// a touchpad, since the touchpad block decides it (2247-2346).
         /// </summary>
         internal static List<ExpectedControl> GamepadLayout(IReadOnlyList<GamepadBinding> bindings, SdlJoystickState s,
             string mappingText, bool extraAxes, int rawAxes, int rawButtons, bool touchpad)
@@ -751,7 +751,7 @@ namespace PadForge.Common.Recording
 
             var standard = new bool?[StandardButtons.Length];
             for (int p = 0; p < StandardButtons.Length; p++) standard[p] = GamepadButton(bindings, StandardButtons[p], s);
-            // Windows makes Guide of Back and Start held together (2098-2101).
+            // Windows makes Guide of Back and Start held together (2149-2150).
             if (standard[6] == true && standard[7] == true && standard[10] == true) standard[10] = false;
             for (int p = 0; p < standard.Length; p++)
                 if (standard[p] is bool down) expected.Add(new(RecordingField.Button, p, down ? 1 : 0));

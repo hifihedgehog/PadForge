@@ -254,6 +254,38 @@ public sealed class ScreenColorSettleTests : IDisposable
             Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
     }
 
+    /// <summary>A demand that lands after a tick read its inputs and before
+    /// it slept, here a game's rumble from the poll thread, keeps the timer
+    /// awake, and the next tick writes it.</summary>
+    [Fact]
+    public void AWakeBetweenTheChecksAndTheSleep_KeepsTheTimerAwake()
+    {
+        int woke = -1, at = 0;
+        Run current = null;
+        UserEffectsDispatcher.BeforeParkForTest = () =>
+        {
+            if (woke >= 0) return;
+            woke = at;
+            current.Right = 120;
+            UserEffectsDispatcher.OnPollingTick(Slot, true, false);
+        };
+        try
+        {
+            var now = Play(asBefore: false, sleeps: true, 140, (t, run) =>
+            {
+                current = run;
+                at = t;
+                if (t == 3) run.Show(0x204060);
+            }, out _);
+            Assert.True(woke > 0, "the timer never went to sleep");
+            Assert.True(now[woke + 1].Length > 0, $"tick {woke + 1}, after the wake at {woke}, wrote nothing");
+        }
+        finally
+        {
+            UserEffectsDispatcher.BeforeParkForTest = null;
+        }
+    }
+
     /// <summary>With no tick left out the comparison would prove nothing, so
     /// the same scenario with the repeat switched off leaves none out.</summary>
     [Fact]

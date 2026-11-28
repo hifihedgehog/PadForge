@@ -2401,7 +2401,9 @@ namespace PadForge.Common.Input
         private bool StartOrStopAnimTimer()
         {
             // Animation, reactive overlays, rumble and speaker routing share
-            // one writer. Every demand keeps that writer alive.
+            // one writer. Every demand keeps that writer alive, and each one
+            // counts as a wake of a writer asleep on a settled Screen Color.
+            System.Threading.Interlocked.Increment(ref _wakes);
             bool wantTimer = HasTimerDemand();
 
             bool dispatchFinal = false;
@@ -2498,27 +2500,67 @@ namespace PadForge.Common.Input
         /// Screen Color results would move their smoothing. A new picture, a
         /// config change, a demand, a game's write, a peer's claim and any
         /// pass from outside the tick wake it.</summary>
-        private void TryPark(SettledPass pass)
+        private void TryPark(SettledPass pass, long wakesAtTick)
         {
+            _noRepeat = "repeated";
             foreach (var seen in pass.Seen)
-                if (seen.Lit) return;
-            if (!ScreenColor.ScreenColorSource.AtRest(pass.Uses, RestCheckMs)) return;
+            {
+                if (!seen.Lit) continue;
+                DeviceSlotConfig lit = null;
+                foreach (var pair in pass.Configs)
+                    if (pair.Key == seen.Device.InstanceGuid) lit = pair.Value;
+                // Only a lit device in an animated mode shows a press: its
+                // picture and its keeps-changing claim follow the pulse.
+                if (lit != null && IsAnimated(lit.LightbarMode))
+                {
+                    _noPark = "lit peripheral";
+                    return;
+                }
+            }
+            if (!ScreenColor.ScreenColorSource.AtRest(pass.Uses, RestCheckMs))
+            {
+                _noPark = "smoothing";
+                return;
+            }
+            BeforeParkForTest?.Invoke();
             lock (_animTimerLock)
             {
                 if (_disposed || _parked) return;
                 var hold = ScreenColor.ScreenColorSource.Hold(pass.Uses, Unpark);
-                if (hold == null) return;
+                if (hold == null)
+                {
+                    _noPark = "new picture";
+                    return;
+                }
                 _hold = hold;
                 _parked = true;
                 try { _animTimer?.Change(System.Threading.Timeout.Infinite, System.Threading.Timeout.Infinite); } catch { }
+                // A wake that came after this tick read its inputs found the
+                // writer awake and did nothing, so it is taken here.
+                if (System.Threading.Interlocked.Read(ref _wakes) != wakesAtTick)
+                {
+                    UnparkLocked();
+                    _noPark = "woken";
+                    return;
+                }
             }
+            _noPark = "slept";
             PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffectsPark);
         }
+
+        /// <summary>Test seam: runs between a tick's checks and its sleep.
+        /// Null in the app.</summary>
+        internal static Action BeforeParkForTest;
+
+        /// <summary>Counts every wake, asleep or not, so a tick that goes to
+        /// sleep sees one that came after it read its inputs.</summary>
+        private long _wakes;
 
         /// <summary>Wakes a writer asleep on a settled Screen Color. Any
         /// thread.</summary>
         internal void Unpark()
         {
+            System.Threading.Interlocked.Increment(ref _wakes);
             if (!_parked) return;
             lock (_animTimerLock) UnparkLocked();
         }
@@ -2688,42 +2730,42 @@ namespace PadForge.Common.Input
             out SettledPass repeated)
         {
             repeated = null;
-            if (SettledSkipOffForTest) return false;
+            if (SettledSkipOffForTest) return No("off");
             var pass = System.Threading.Volatile.Read(ref _settled);
-            if (pass == null || !ReferenceEquals(pass.Anchor, cfg)) return false;
-            if (_configWatch.Version != pass.ConfigVersion) return false;
-            if (!SameConfigs(pass.Configs, perDeviceCfgs)) return false;
+            if (pass == null || !ReferenceEquals(pass.Anchor, cfg)) return No("no settled pass");
+            if (_configWatch.Version != pass.ConfigVersion) return No("config changed");
+            if (!SameConfigs(pass.Configs, perDeviceCfgs)) return No("configs");
             lock (s_externalStateLock)
-                if (s_externalState.ContainsKey(_padIndex)) return false;
-            if (GameModEffects.AnyHeld || MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Any == true) return false;
-            if (s_audioRoutesReleased != pass.RoutesReleased || !_usbRouteRetryAt.IsEmpty) return false;
+                if (s_externalState.ContainsKey(_padIndex)) return No("external");
+            if (GameModEffects.AnyHeld || MacroTriggerEffectsProvider?.Invoke(_padIndex)?.Any == true) return No("mod or macro hold");
+            if (s_audioRoutesReleased != pass.RoutesReleased || !_usbRouteRetryAt.IsEmpty) return No("route");
 
             long nowMs = Environment.TickCount64;
-            if (cfg.HasActiveMacroLightbarOverride || ComputePulseIntensity(nowMs, cfg) > 0f) return false;
+            if (cfg.HasActiveMacroLightbarOverride || ComputePulseIntensity(nowMs, cfg) > 0f) return No("pulse or macro color");
             foreach (var pair in pass.Configs)
                 if (pair.Value != null && (pair.Value.HasActiveMacroLightbarOverride || ComputePulseIntensity(nowMs, pair.Value) > 0f))
-                    return false;
+                    return No("pulse or macro color");
 
             int player = SettingsManager.SlotOrders.GetGlobalSlotNumber(_padIndex);
             if (player <= 0) player = _padIndex + 1;
-            if (player != pass.Player) return false;
+            if (player != pass.Player) return No("player");
 
             var settings = SettingsManager.UserSettings;
             var devices = SettingsManager.UserDevices;
-            if (!ReferenceEquals(settings, pass.Settings) || !ReferenceEquals(devices, pass.Devices)) return false;
+            if (!ReferenceEquals(settings, pass.Settings) || !ReferenceEquals(devices, pass.Devices)) return No("lists");
             lock (settings.SyncRoot)
             {
                 _tickGuids.Clear();
                 _tickOwners.Clear();
                 foreach (var us in settings.Items)
                     if (us != null && us.MapTo == _padIndex && us.InstanceGuid != Guid.Empty) _tickGuids.Add(us.InstanceGuid);
-                if (!System.Linq.Enumerable.SequenceEqual(_tickGuids, pass.Guids)) return false;
+                if (!System.Linq.Enumerable.SequenceEqual(_tickGuids, pass.Guids)) return No("assignment");
                 int groupMask = 1 << _padIndex;
                 ResolveOwnersAndGroup(settings.Items, _tickGuids, _padIndex,
                     static slot => _instances.ContainsKey(slot), _tickOwners, ref groupMask);
-                if (groupMask != pass.GroupMask || _tickOwners.Count != pass.Owners.Count) return false;
+                if (groupMask != pass.GroupMask || _tickOwners.Count != pass.Owners.Count) return No("owners");
                 foreach (var owner in _tickOwners)
-                    if (!pass.Owners.TryGetValue(owner.Key, out int was) || was != owner.Value) return false;
+                    if (!pass.Owners.TryGetValue(owner.Key, out int was) || was != owner.Value) return No("owners");
             }
             bool lit = false;
             lock (devices.SyncRoot)
@@ -2732,20 +2774,20 @@ namespace PadForge.Common.Input
                 foreach (var ud in devices.Items)
                 {
                     if (ud == null || !pass.Guids.Contains(ud.InstanceGuid)) continue;
-                    if (k >= pass.Seen.Count) return false;
+                    if (k >= pass.Seen.Count) return No("devices");
                     var seen = pass.Seen[k++];
                     if (!ReferenceEquals(seen.Device, ud) || seen.Online != ud.IsOnline
                         || !string.Equals(seen.Path, ud.DevicePath, StringComparison.Ordinal)
                         || !ReferenceEquals(seen.Input, ud.Device) || seen.Lit != IsLitPeripheral(ud))
-                        return false;
+                        return No("devices");
                     lit |= seen.Lit;
                 }
-                if (k != pass.Seen.Count) return false;
+                if (k != pass.Seen.Count) return No("devices");
             }
             if (lit)
             {
                 Common.Input.Peripherals.GameLightbarCapture.Read(_padIndex, nowMs, out int? fresh, out _);
-                if (fresh != null || MacroKeyColorsProvider?.Invoke(_padIndex)?.Any == true) return false;
+                if (fresh != null || MacroKeyColorsProvider?.Invoke(_padIndex)?.Any == true) return No("game color");
             }
             foreach (var pad in pass.Pads)
             {
@@ -2761,11 +2803,21 @@ namespace PadForge.Common.Input
                     || _failedDeliveries.ContainsKey(pad.Id)
                     || RemoteLinkOutputRouter.IsClaimedByPeer(pad.Path)
                     || !ShouldAssertLightbar(_padIndex, pad.Id, false, pad.IsDs5))
-                    return false;
+                    return No("pad");
             }
-            if (!ScreenColor.ScreenColorSource.TryRepeat(pass.Uses)) return false;
+            if (!ScreenColor.ScreenColorSource.TryRepeat(pass.Uses)) return No("screen");
             repeated = pass;
             return true;
+        }
+
+        /// <summary>For the bench line: why the last tick did not repeat its
+        /// pass, and why the last repeat did not sleep.</summary>
+        private string _noRepeat = "none", _noPark = "none";
+
+        private bool No(string why)
+        {
+            _noRepeat = why;
+            return false;
         }
 
         private static bool SameConfigs(KeyValuePair<Guid, DeviceSlotConfig>[] was, IReadOnlyDictionary<Guid, DeviceSlotConfig> now)
@@ -2798,7 +2850,8 @@ namespace PadForge.Common.Input
                     .Append($" ds4mic={AudioPassthroughService.SlotHasArmedDs4Mic(_padIndex)}")
                     .Append($" mod={ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)}")
                     .Append($" macroTrigger={MacroTriggerEffectsProvider?.Invoke(_padIndex)?.AnyTimed == true}")
-                    .Append($" macroKeys={MacroKeyColorsProvider?.Invoke(_padIndex)?.AnyTimed == true}");
+                    .Append($" macroKeys={MacroKeyColorsProvider?.Invoke(_padIndex)?.AnyTimed == true}")
+                    .Append($" repeat={_noRepeat} sleep={_noPark}");
                 Engine.SdlDiagLog.WriteLine(line.ToString());
             }
             catch { }
@@ -2826,6 +2879,7 @@ namespace PadForge.Common.Input
             // and every deref below would NRE on the raw field.
             var cfg = _config;
             if (_disposed || cfg == null) return;
+            long wakesAtTick = System.Threading.Interlocked.Read(ref _wakes);
             _lastTickAt = ScreenColor.ScreenColorSource.NowMs;
             _lastTickStamp = System.Diagnostics.Stopwatch.GetTimestamp();
 
@@ -2977,7 +3031,7 @@ namespace PadForge.Common.Input
                 && RepeatsSettledPass(cfg, perDeviceCfgs, out var repeated))
             {
                 PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffectsRepeat);
-                TryPark(repeated);
+                TryPark(repeated, wakesAtTick);
                 return;
             }
 
@@ -3366,7 +3420,7 @@ namespace PadForge.Common.Input
             // list ends with the pass whatever it throws.
             // A pass from outside the tick wakes a writer asleep on a settled
             // Screen Color, so its next tick decides again.
-            if (_parked) Unpark();
+            Unpark();
             var outer = ScreenColor.ScreenColorSource.BeginUses();
             try { DispatchPass(peripheralsOnly); }
             finally { ScreenColor.ScreenColorSource.EndUses(outer); }

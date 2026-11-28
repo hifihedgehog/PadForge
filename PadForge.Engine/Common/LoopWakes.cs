@@ -61,6 +61,8 @@ namespace PadForge.Engine
             /// <summary>Ticks among them that repeated a settled Screen Color
             /// pass and wrote nothing.</summary>
             UserEffectsRepeat,
+            /// <summary>Times that writer went to sleep on a settled color.</summary>
+            UserEffectsPark,
             /// <summary>Reads of the running processes (RunningProcessList).</summary>
             ProcessWalk,
             /// <summary>WM_DEVICECHANGE messages the main window heard.</summary>

@@ -1663,6 +1663,9 @@ namespace PadForge.Common.Input
             // way a game mod's change does.
             if (triggerChanged && SlotHasFlydigi(padIndex))
                 NotifyModEffectsChanged(padIndex);
+            // A writer asleep on a settled Screen Color has a game's write to
+            // take at its next tick.
+            if (_instances.TryGetValue(padIndex, out var asleep)) asleep?.Unpark();
         }
 
         private const int MirrorLogPerSecond = 200;
@@ -1898,6 +1901,8 @@ namespace PadForge.Common.Input
                 if (_config != null)
                     _config.PropertyChanged += OnConfigChanged;
                 _instances[padIndex] = this;
+                _configWatch.Changed = Unpark;
+                RemoteLinkOutputRouter.Claimed ??= OnPeerClaimed;
                 RollRandomColor();
                 if (startTimer) UpdateAnimTimer();
             }
@@ -2417,6 +2422,9 @@ namespace PadForge.Common.Input
                     StopAnimTimerLocked();
                     dispatchFinal = true;
                 }
+                // A demand came while the writer slept on a settled Screen
+                // Color: its tick decides again.
+                if (wantTimer && _parked) UnparkLocked();
             }
             return dispatchFinal;
         }
@@ -2442,6 +2450,12 @@ namespace PadForge.Common.Input
         /// <summary>Timer teardown; caller must hold <see cref="_animTimerLock"/>.</summary>
         private void StopAnimTimerLocked()
         {
+            if (_parked)
+            {
+                _parked = false;
+                ScreenColor.ScreenColorSource.Release(_hold, long.MinValue);
+                _hold = null;
+            }
             _animTickActive = false;
             try { _animTimer?.Dispose(); } catch { }
             _animTimer = null;
@@ -2460,6 +2474,78 @@ namespace PadForge.Common.Input
         /// <summary>Test switch: every tick runs its pass, as before a settled
         /// pass could be repeated. Never set by the app.</summary>
         internal static bool SettledSkipOffForTest;
+
+        /// <summary>Test switch: a writer that wakes leaves its timer as it is,
+        /// for a test that runs the ticks itself. Never set by the app.</summary>
+        internal static bool WakeArmsNoTimerForTest;
+
+        /// <summary>The longest gap between two ticks a settled color is
+        /// checked against before the writer sleeps: four periods.</summary>
+        private const int RestCheckMs = 4 * AnimTickMs;
+
+        /// <summary>True while the timer sleeps on a settled Screen Color, with
+        /// its results and captures kept in <see cref="_hold"/>.</summary>
+        private volatile bool _parked;
+        private ScreenColor.ScreenColorSource.ScreenHold _hold;
+
+        /// <summary>When the last tick ran, on the smoothing's clock and on the
+        /// timer's. A writer that wakes keeps the tick grid from there.</summary>
+        private long _lastTickAt, _lastTickStamp;
+
+        /// <summary>Sleeps the timer after a tick that repeated a settled pass,
+        /// when no lit peripheral is on the slot (a button press there hides
+        /// a spread picture, read only by a tick) and no read of the pass's
+        /// Screen Color results would move their smoothing. A new picture, a
+        /// config change, a demand, a game's write, a peer's claim and any
+        /// pass from outside the tick wake it.</summary>
+        private void TryPark(SettledPass pass)
+        {
+            foreach (var seen in pass.Seen)
+                if (seen.Lit) return;
+            if (!ScreenColor.ScreenColorSource.AtRest(pass.Uses, RestCheckMs)) return;
+            lock (_animTimerLock)
+            {
+                if (_disposed || _parked) return;
+                var hold = ScreenColor.ScreenColorSource.Hold(pass.Uses, Unpark);
+                if (hold == null) return;
+                _hold = hold;
+                _parked = true;
+                try { _animTimer?.Change(System.Threading.Timeout.Infinite, System.Threading.Timeout.Infinite); } catch { }
+            }
+            PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffectsPark);
+        }
+
+        /// <summary>Wakes a writer asleep on a settled Screen Color. Any
+        /// thread.</summary>
+        internal void Unpark()
+        {
+            if (!_parked) return;
+            lock (_animTimerLock) UnparkLocked();
+        }
+
+        /// <summary>The next tick lands where the old timer's would, on the
+        /// grid of the last tick, and the smoothing's last read moves to the
+        /// grid point before now, where that timer's reads would have left
+        /// it. Caller holds <see cref="_animTimerLock"/>.</summary>
+        private void UnparkLocked()
+        {
+            if (!_parked) return;
+            _parked = false;
+            long now = ScreenColor.ScreenColorSource.NowMs;
+            long periods = Math.Max(0, (now - _lastTickAt - 1) / AnimTickMs);
+            ScreenColor.ScreenColorSource.Release(_hold, _lastTickAt + periods * AnimTickMs);
+            _hold = null;
+            if (WakeArmsNoTimerForTest || _disposed) return;
+            long sinceTick = (System.Diagnostics.Stopwatch.GetTimestamp() - _lastTickStamp) * 1000
+                / System.Diagnostics.Stopwatch.Frequency;
+            long due = AnimTickMs - sinceTick % AnimTickMs;
+            try { _animTimer?.Change(due, AnimTickMs); } catch { }
+        }
+
+        private static void OnPeerClaimed(string path)
+        {
+            foreach (var d in _instances.Values) d?.Unpark();
+        }
 
         /// <summary>One device a pass visited, as the pass saw it.</summary>
         private readonly record struct SeenDevice(UserDevice Device, bool Online, string Path, object Input, bool Lit);
@@ -2512,8 +2598,14 @@ namespace PadForge.Common.Input
 
             internal long Version => System.Threading.Interlocked.Read(ref _version);
 
+            /// <summary>Called after each change, on the changing thread.</summary>
+            internal Action Changed;
+
             private void OnChanged(object sender, PropertyChangedEventArgs e)
-                => System.Threading.Interlocked.Increment(ref _version);
+            {
+                System.Threading.Interlocked.Increment(ref _version);
+                Changed?.Invoke();
+            }
 
             /// <summary>Watches the anchor and the slot's device configs, and no
             /// others. The version after.</summary>
@@ -2592,8 +2684,10 @@ namespace PadForge.Common.Input
         /// device list, a light link). Called on the tick after its pulse
         /// drain, with no time-driven mode, overlay, rumble or other output
         /// demand on the slot.</summary>
-        private bool RepeatsSettledPass(DeviceSlotConfig cfg, IReadOnlyDictionary<Guid, DeviceSlotConfig> perDeviceCfgs)
+        private bool RepeatsSettledPass(DeviceSlotConfig cfg, IReadOnlyDictionary<Guid, DeviceSlotConfig> perDeviceCfgs,
+            out SettledPass repeated)
         {
+            repeated = null;
             if (SettledSkipOffForTest) return false;
             var pass = System.Threading.Volatile.Read(ref _settled);
             if (pass == null || !ReferenceEquals(pass.Anchor, cfg)) return false;
@@ -2669,7 +2763,9 @@ namespace PadForge.Common.Input
                     || !ShouldAssertLightbar(_padIndex, pad.Id, false, pad.IsDs5))
                     return false;
             }
-            return ScreenColor.ScreenColorSource.TryRepeat(pass.Uses);
+            if (!ScreenColor.ScreenColorSource.TryRepeat(pass.Uses)) return false;
+            repeated = pass;
+            return true;
         }
 
         private static bool SameConfigs(KeyValuePair<Guid, DeviceSlotConfig>[] was, IReadOnlyDictionary<Guid, DeviceSlotConfig> now)
@@ -2730,6 +2826,8 @@ namespace PadForge.Common.Input
             // and every deref below would NRE on the raw field.
             var cfg = _config;
             if (_disposed || cfg == null) return;
+            _lastTickAt = ScreenColor.ScreenColorSource.NowMs;
+            _lastTickStamp = System.Diagnostics.Stopwatch.GetTimestamp();
 
             // Aggregate state across every per-device config on the
             // slot. The timer only stops when NO device wants it.
@@ -2876,9 +2974,10 @@ namespace PadForge.Common.Input
             if (!anyAudioMode && !anyOtherTimeDrivenMode && !anyReactiveRunning && !anyInputReactiveOverlay
                 && !outputNeedsDispatch && !keyColorsPaint && !_flydigiHoldsExternal
                 && !ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)
-                && RepeatsSettledPass(cfg, perDeviceCfgs))
+                && RepeatsSettledPass(cfg, perDeviceCfgs, out var repeated))
             {
                 PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.UserEffectsRepeat);
+                TryPark(repeated);
                 return;
             }
 
@@ -3265,6 +3364,9 @@ namespace PadForge.Common.Input
         {
             // The pass's Screen Color reads are listed on this thread, and the
             // list ends with the pass whatever it throws.
+            // A pass from outside the tick wakes a writer asleep on a settled
+            // Screen Color, so its next tick decides again.
+            if (_parked) Unpark();
             var outer = ScreenColor.ScreenColorSource.BeginUses();
             try { DispatchPass(peripheralsOnly); }
             finally { ScreenColor.ScreenColorSource.EndUses(outer); }

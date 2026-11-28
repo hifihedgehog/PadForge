@@ -43,6 +43,7 @@ public sealed class ScreenColorSettleTests : IDisposable
     public void Dispose()
     {
         UserEffectsDispatcher.SettledSkipOffForTest = false;
+        UserEffectsDispatcher.WakeArmsNoTimerForTest = false;
         UserEffectsDispatcher.SlotPerDeviceConfigsProvider = configs;
         UserEffectsDispatcher.SlotRumbleForDeviceProvider = rumble;
         UserEffectsDispatcher.AudioPeakProvider = peak;
@@ -86,7 +87,12 @@ public sealed class ScreenColorSettleTests : IDisposable
 
     /// <summary>Runs <paramref name="ticks"/> ticks 33 ms apart and returns the
     /// report each tick's window wrote, or an empty array for none.</summary>
-    List<byte[]> Play(bool asBefore, int ticks, Action<int, Run> before)
+    List<byte[]> Play(bool asBefore, int ticks, Action<int, Run> before) => Play(asBefore, false, ticks, before, out _);
+
+    /// <summary>With <paramref name="sleeps"/>, a tick runs only while the
+    /// writer's timer is awake, as the timer would run it, and
+    /// <paramref name="ran"/> counts the ticks that ran.</summary>
+    List<byte[]> Play(bool asBefore, bool sleeps, int ticks, Action<int, Run> before, out int ran)
     {
         ClearExternal();
         ScreenColorSource.ResetForTest();
@@ -95,6 +101,9 @@ public sealed class ScreenColorSettleTests : IDisposable
         ScreenColorSource.GrabberSeam = _ => run.Grabber;
         ScreenColorSource.StartSeam = w => run.Worker = w;
         UserEffectsDispatcher.SettledSkipOffForTest = asBefore;
+        UserEffectsDispatcher.WakeArmsNoTimerForTest = sleeps;
+        var parked = typeof(UserEffectsDispatcher).GetField("_parked", Instance)!;
+        ran = 0;
         UserEffectsDispatcher.AudioPeakProvider = () => 0f;
         UserEffectsDispatcher.SlotRumbleForDeviceProvider = (_, _) => (run.Right, run.Left);
 
@@ -134,7 +143,11 @@ public sealed class ScreenColorSettleTests : IDisposable
                 // A demand starts the real timer. The test runs the ticks.
                 (typeof(UserEffectsDispatcher).GetField("_animTimer", Instance)!.GetValue(run.Dispatcher) as Timer)
                     ?.Change(Timeout.Infinite, Timeout.Infinite);
-                tick.Invoke(run.Dispatcher, [null]);
+                if (!sleeps || !(bool)parked.GetValue(run.Dispatcher)!)
+                {
+                    tick.Invoke(run.Dispatcher, [null]);
+                    ran++;
+                }
                 using var stream = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
                 var bytes = new byte[stream.Length];
                 stream.ReadExactly(bytes);
@@ -190,8 +203,16 @@ public sealed class ScreenColorSettleTests : IDisposable
                 break;
             case 170: run.Show(0xC08020); break;              // the same colors in a new picture
             case 190: run.Config.ScreenColorBrightness = 40; break;
-            case 210: run.Device.IsOnline = false; break;
-            case 220: run.Device.IsOnline = true; break;
+            // The device list's change runs ApplyOnce for the slot, as
+            // InputService's re-apply loop does.
+            case 210:
+                run.Device.IsOnline = false;
+                UserEffectsDispatcher.TryApplyOnce(Slot);
+                break;
+            case 220:
+                run.Device.IsOnline = true;
+                UserEffectsDispatcher.TryApplyOnce(Slot);
+                break;
             case 300: run.Show(0x10F010); break;
             case 330:
                 var payload = new byte[47];
@@ -213,6 +234,22 @@ public sealed class ScreenColorSettleTests : IDisposable
         // each change.
         Assert.True(before.Count(b => b.Length > 0) >= 335, "the old path did not write every tick");
         Assert.True(repeats > 150, $"only {repeats} ticks were left out");
+        foreach (int change in new[] { 3, 90, 120, 140, 150, 190, 220, 300, 330 })
+            Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
+    }
+
+    /// <summary>The timer sleeps once the color has settled, and the ticks
+    /// that still run, woken by a new picture, a config change, a demand, a
+    /// device's return and a game's write, write what every tick before the
+    /// change would have, at the same ticks.</summary>
+    [Fact]
+    public void ASleepingTimer_WakesForEachChange_AndWritesWhatEveryTickWouldHave()
+    {
+        var before = Play(asBefore: true, 345, Scenario);
+        var now = Play(asBefore: false, sleeps: true, 345, Scenario, out int ran);
+        int repeats = Compare(before, now);
+        Assert.True(repeats > 150, $"only {repeats} ticks were left out");
+        Assert.True(ran < 345 - 100, $"{ran} of 345 ticks ran");
         foreach (int change in new[] { 3, 90, 120, 140, 150, 190, 220, 300, 330 })
             Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
     }

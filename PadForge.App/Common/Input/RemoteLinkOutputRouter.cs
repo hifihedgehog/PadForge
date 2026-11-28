@@ -331,9 +331,14 @@ namespace PadForge.Common.Input
 
         /// <summary>Owner: a relayed output frame arrived for this LOCAL shared device —
         /// a remote game is driving it. Refreshes the sole-writer lease.</summary>
+        /// <summary>Called with a local path when a peer's lease on it starts,
+        /// after the lease is recorded. Any thread.</summary>
+        internal static Action<string> Claimed;
+
         public static bool ClaimOutput(string localDevicePath, string peerFingerprint = null)
         {
             if (string.IsNullOrEmpty(localDevicePath)) return false;
+            bool starts;
             lock (_ownerLock)
             {
                 // A frame decoded before its peer's last session dropped, and
@@ -343,10 +348,13 @@ namespace PadForge.Common.Input
                 // either precedes the removal (and the release that follows it
                 // cleans up) or sees no session and is refused.
                 if (!string.IsNullOrEmpty(peerFingerprint) && !PeerHasSession(peerFingerprint)) return false;
-                _outputLease[localDevicePath] = Environment.TickCount64;
+                long now = Environment.TickCount64;
+                starts = !_outputLease.TryGetValue(localDevicePath, out long was) || now - was > OutputLeaseMs;
+                _outputLease[localDevicePath] = now;
                 _peerWroteLast[localDevicePath] = peerFingerprint ?? string.Empty;
-                return true;
             }
+            if (starts) Claimed?.Invoke(localDevicePath);
+            return true;
         }
 
         // Claim, release and takeover are one critical section (#402): a release

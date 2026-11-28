@@ -64,6 +64,7 @@ namespace PadForge.Common.Input.ScreenColor
             public int Target;
             public float R, G, B;
             public long LastMs;
+            public int Held;
         }
 
         private sealed class PictureResult
@@ -74,9 +75,26 @@ namespace PadForge.Common.Input.ScreenColor
             public float[] Now;
             public ScreenPicture Picture;
             public long LastMs;
+            public int Held;
         }
 
         private static long Now => ClockSeam?.Invoke() ?? Environment.TickCount64;
+
+        /// <summary>The time the smoothing steps by, in milliseconds.</summary>
+        internal static long NowMs => Now;
+
+        /// <summary>What wakes each holder of a display's results when the
+        /// display's capture has a new picture.</summary>
+        private static readonly Dictionary<string, List<Action>> s_wakes = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Results and captures a sleeping writer keeps, and what wakes
+        /// it.</summary>
+        internal sealed class ScreenHold
+        {
+            internal readonly Action Wake;
+            internal readonly List<(object Result, ScreenCaptureWorker Worker)> Items = new();
+            internal ScreenHold(Action wake) => Wake = wake;
+        }
 
         private static ResultKey KeyOf(DeviceSlotConfig cfg) => new(cfg.ScreenColorDisplay ?? string.Empty,
             ScreenColorMath.RectOf(cfg.ScreenColorArea, cfg.ScreenColorLeft, cfg.ScreenColorTop, cfg.ScreenColorWidth, cfg.ScreenColorHeight),
@@ -94,7 +112,7 @@ namespace PadForge.Common.Input.ScreenColor
                 var frame = WorkerFor(key.Display)?.Latest;
                 if (!s_colors.TryGetValue(key, out var result))
                 {
-                    Forget(s_colors, now, r => r.LastMs);
+                    Forget(s_colors, now, r => r.Held > 0 ? now : r.LastMs);
                     result = new ColorResult { LastMs = now };
                     s_colors[key] = result;
                 }
@@ -224,6 +242,130 @@ namespace PadForge.Common.Input.ScreenColor
             }
         }
 
+        /// <summary>Whether no read of these results would move their smoothing
+        /// any more: a step of <paramref name="longestGapMs"/>, and so any
+        /// shorter one, leaves every channel where it is.</summary>
+        internal static bool AtRest(IReadOnlyList<ScreenUse> uses, long longestGapMs)
+        {
+            lock (s_gate)
+            {
+                foreach (var use in uses)
+                {
+                    var key = (ResultKey)use.Key;
+                    float step = ScreenColorMath.SmoothingStep(longestGapMs, key.Smoothing);
+                    if (use.Result is ColorResult c)
+                    {
+                        if (Toward(c.R, (c.Target >> 16) & 0xFF, step) != c.R
+                            || Toward(c.G, (c.Target >> 8) & 0xFF, step) != c.G
+                            || Toward(c.B, c.Target & 0xFF, step) != c.B) return false;
+                    }
+                    else if (use.Result is PictureResult p && p.Target != null)
+                    {
+                        for (int i = 0; i < p.Target.Length; i++)
+                        {
+                            int t = p.Target[i];
+                            if (Toward(p.Now[i * 3], (t >> 16) & 0xFF, step) != p.Now[i * 3]
+                                || Toward(p.Now[i * 3 + 1], (t >> 8) & 0xFF, step) != p.Now[i * 3 + 1]
+                                || Toward(p.Now[i * 3 + 2], t & 0xFF, step) != p.Now[i * 3 + 2]) return false;
+                        }
+                    }
+                    else return false;
+                }
+                return true;
+            }
+        }
+
+        /// <summary>Keeps the results <paramref name="uses"/> came from and
+        /// their captures for a writer that stops reading them, and calls
+        /// <paramref name="wake"/> when a capture has a new picture. Null, with
+        /// nothing kept, when a capture is gone or already has a picture the
+        /// results have not read.</summary>
+        internal static ScreenHold Hold(IReadOnlyList<ScreenUse> uses, Action wake)
+        {
+            lock (s_gate)
+            {
+                var hold = new ScreenHold(wake);
+                foreach (var use in uses)
+                {
+                    var key = (ResultKey)use.Key;
+                    if (!s_workers.TryGetValue(key.Display, out var worker))
+                    {
+                        ReleaseLocked(hold, long.MinValue);
+                        return null;
+                    }
+                    if (use.Result is ColorResult c) c.Held++;
+                    else if (use.Result is PictureResult p) p.Held++;
+                    System.Threading.Interlocked.Increment(ref worker.Holds);
+                    hold.Items.Add((use.Result, worker));
+                    if (!s_wakes.TryGetValue(key.Display, out var wakes)) s_wakes[key.Display] = wakes = new List<Action>();
+                    if (!wakes.Contains(wake)) wakes.Add(wake);
+                }
+                // A picture the capture took before the wake was listed would
+                // wake nothing, so it is looked for after.
+                foreach (var use in uses)
+                {
+                    var key = (ResultKey)use.Key;
+                    var latest = s_workers[key.Display].Latest;
+                    if (latest != null && !ReferenceEquals(latest, use.Frame))
+                    {
+                        ReleaseLocked(hold, long.MinValue);
+                        return null;
+                    }
+                }
+                return hold;
+            }
+        }
+
+        /// <summary>Lets go of what <see cref="Hold"/> kept. Each result's last
+        /// read moves up to <paramref name="lastReadMs"/>, where the writer's
+        /// reads would have left it, so the next read steps from there.</summary>
+        internal static void Release(ScreenHold hold, long lastReadMs)
+        {
+            if (hold == null) return;
+            lock (s_gate) ReleaseLocked(hold, lastReadMs);
+        }
+
+        private static void ReleaseLocked(ScreenHold hold, long lastReadMs)
+        {
+            foreach (var (result, worker) in hold.Items)
+            {
+                if (result is ColorResult c)
+                {
+                    c.Held--;
+                    c.LastMs = Math.Max(c.LastMs, lastReadMs);
+                }
+                else if (result is PictureResult p)
+                {
+                    p.Held--;
+                    p.LastMs = Math.Max(p.LastMs, lastReadMs);
+                }
+                System.Threading.Interlocked.Decrement(ref worker.Holds);
+                if (s_wakes.TryGetValue(worker.Display, out var wakes))
+                {
+                    wakes.Remove(hold.Wake);
+                    if (wakes.Count == 0) s_wakes.Remove(worker.Display);
+                }
+            }
+            hold.Items.Clear();
+        }
+
+        /// <summary>A capture has a new picture: wakes its holders, outside the
+        /// lock. Called on the capture's thread.</summary>
+        private static void Published(ScreenCaptureWorker worker)
+        {
+            Action[] wakes;
+            lock (s_gate)
+            {
+                if (!s_wakes.TryGetValue(worker.Display, out var list) || list.Count == 0) return;
+                wakes = list.ToArray();
+            }
+            foreach (var wake in wakes)
+            {
+                try { wake(); }
+                catch (Exception e) { PadForge.Engine.SdlDiagLog.WriteLine($"SCREEN wake failed: {e.GetType().Name}"); }
+            }
+        }
+
         /// <summary>A picture's cells one smoothing step on, and with
         /// <paramref name="commit"/> that step taken.</summary>
         private static int[] StepCells(PictureResult result, float step, bool commit)
@@ -258,7 +400,7 @@ namespace PadForge.Common.Input.ScreenColor
                 var frame = WorkerFor(key.Display)?.Latest;
                 if (!s_pictures.TryGetValue(key, out var result))
                 {
-                    Forget(s_pictures, now, r => r.LastMs);
+                    Forget(s_pictures, now, r => r.Held > 0 ? now : r.LastMs);
                     result = new PictureResult { LastMs = now };
                     s_pictures[key] = result;
                 }
@@ -310,7 +452,7 @@ namespace PadForge.Common.Input.ScreenColor
             if (OffLimitsForTest && GrabberSeam == null) return null;
             if (!s_workers.TryGetValue(display, out var worker))
             {
-                worker = new ScreenCaptureWorker(display, GrabberSeam ?? MakeGrabber, () => Now, Retire, CanReadAgain);
+                worker = new ScreenCaptureWorker(display, GrabberSeam ?? MakeGrabber, () => Now, Retire, CanReadAgain, Published);
                 s_workers[display] = worker;
                 if (StartSeam != null) StartSeam(worker);
                 else worker.Start();
@@ -407,6 +549,7 @@ namespace PadForge.Common.Input.ScreenColor
                 s_workers.Clear();
                 s_colors.Clear();
                 s_pictures.Clear();
+                s_wakes.Clear();
             }
         }
 

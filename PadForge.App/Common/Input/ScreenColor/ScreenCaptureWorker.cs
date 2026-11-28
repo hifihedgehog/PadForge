@@ -100,6 +100,7 @@ namespace PadForge.Common.Input.ScreenColor
         private readonly Func<long> _clock;
         private readonly Func<ScreenCaptureWorker, bool> _retire;
         private readonly Func<string, bool> _attached;
+        private readonly Action<ScreenCaptureWorker> _published;
         private long _returnCheckAt;
         private string _lastOutput;
         private IScreenGrabber _grabber;
@@ -118,21 +119,27 @@ namespace PadForge.Common.Input.ScreenColor
 
         /// <param name="attached">Whether a capture built now would read a display
         /// by its GDI name, and not fall back to the primary. Null never looks.</param>
+        /// <param name="published">Called on this thread after each new picture.</param>
         internal ScreenCaptureWorker(string display, Func<string, IScreenGrabber> factory, Func<long> clock, Func<ScreenCaptureWorker, bool> retire,
-            Func<string, bool> attached = null)
+            Func<string, bool> attached = null, Action<ScreenCaptureWorker> published = null)
         {
             Display = display ?? string.Empty;
             _factory = factory;
             _clock = clock;
             _retire = retire;
             _attached = attached;
+            _published = published;
             _lastRead = clock();
         }
 
         /// <summary>Says something still reads this display.</summary>
         public void Touch() => Volatile.Write(ref _lastRead, _clock());
 
-        internal bool IsIdle => _clock() - Volatile.Read(ref _lastRead) > IdleStopMs;
+        /// <summary>Writers that sleep until this capture's next picture. While
+        /// one does, the capture runs with no reads.</summary>
+        internal int Holds;
+
+        internal bool IsIdle => Volatile.Read(ref Holds) == 0 && _clock() - Volatile.Read(ref _lastRead) > IdleStopMs;
 
         internal void Start()
         {
@@ -237,6 +244,7 @@ namespace PadForge.Common.Input.ScreenColor
                     Volatile.Write(ref _state, (int)ScreenCaptureState.Capturing);
                     _retryMs = RetryMinMs;
                     _endsWithoutPicture = 0;
+                    _published?.Invoke(this);
                     long work = _grabber.LastWorkMs;
                     return (int)Math.Max(FrameMs - work, work * (WorkShare - 1));
                 }

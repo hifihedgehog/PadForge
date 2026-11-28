@@ -475,6 +475,21 @@ namespace PadForge.Common.Input
             int looks = settling ? LookMs : Timeout.Infinite;
             int wait = NoPadWaitMs(looks, _winUsbFound != null || _pdoFound != null, _bindRetryOwed, now - _lastUsbBindAttempt);
             _lookWake.WaitOne(wait);
+            FloorLooks(_lookWake, now, () => _running);
+        }
+
+        /// <summary>Holds the next look until <see cref="LookMs"/> after the
+        /// last, as the 500 ms sleep kept them apart, so a burst of device
+        /// changes costs one look per interval and not one per notice. Stop
+        /// ends the hold at once.</summary>
+        internal static void FloorLooks(System.Threading.WaitHandle wake, long lookedAt, Func<bool> running)
+        {
+            while (running())
+            {
+                long left = lookedAt + LookMs - Environment.TickCount64;
+                if (left <= 0) return;
+                wake.WaitOne((int)left);
+            }
         }
 
         private void WatchLoop()

@@ -472,6 +472,7 @@ namespace PadForge.Common.Input
             long now = Environment.TickCount64;
             int looks = _usbLook.Settling(now) || _pdoLook.Settling(now) ? Ds3DirectService.LookMs : Timeout.Infinite;
             _lookWake.WaitOne(Ds3DirectService.NoPadWaitMs(looks, _usbFound != null || _pdoFound != null, false, 0));
+            Ds3DirectService.FloorLooks(_lookWake, now, () => _running);
         }
 
         private void WatchLoop()

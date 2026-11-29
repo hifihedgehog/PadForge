@@ -354,6 +354,7 @@ namespace PadForge.Common.Input
             // every 250 ms. Each polling tick consumes those cached facts.
             var settingsForPoke = SettingsManager.UserSettings;
             long pokeNow = System.Environment.TickCount64;
+            long steeringNow = SteeringResistanceClockForTest?.Invoke() ?? pokeNow;
             if (pokeNow - _sonyPokeCfgRefreshTick >= 250)
             {
                 _sonyPokeCfgRefreshTick = pokeNow;
@@ -426,7 +427,7 @@ namespace PadForge.Common.Input
                 // DualSense or Flydigi pad shows it, and the pass after the last
                 // change writes where it stopped. A force that holds still, or
                 // that no pad on the slot shows, keeps no timer.
-                if (SteeringResistanceMoved(padIndex, pokeNow) && SlotShowsSteeringResistance(padIndex))
+                if (SteeringResistanceMoved(padIndex, steeringNow) && SlotShowsSteeringResistance(padIndex))
                     hasGameRumble = true;
                 var poke = _sonyPokeCfg[padIndex];
                 bool hasAudioRumbleEnabled = poke.audio;
@@ -468,6 +469,11 @@ namespace PadForge.Common.Input
         /// <summary>How long after the steering resistance's force last moved
         /// the dispatcher's timer keeps running: three of its ticks.</summary>
         internal const int SteeringResistanceHoldMs = 100;
+
+        /// <summary>Test seam: the clock of the steering resistance's hold, in
+        /// place of Environment.TickCount64, for a test that runs the
+        /// dispatcher's ticks on its own clock. Null in the app.</summary>
+        internal Func<long> SteeringResistanceClockForTest;
 
         // The force each slot's steering resistance last wrote, as the
         // dispatcher writes it, and when it last changed. Poll thread only.

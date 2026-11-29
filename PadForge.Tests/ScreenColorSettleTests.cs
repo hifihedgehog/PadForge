@@ -91,6 +91,16 @@ public sealed class ScreenColorSettleTests : IDisposable
         run.Device.Device = DispatchProxy.Create<ISdlInputDevice, ReadStub>();
     }
 
+    /// <summary>As <see cref="Polls"/>, with the steering resistance's
+    /// hold on the scenario's clock, where the ticks are 33 ms apart as the
+    /// timer runs them. On the wall clock the test's ticks come about 1 ms
+    /// apart, and the 100 ms hold would cover a hundred of them.</summary>
+    static void PollsOnTheScenarioClock(Run run)
+    {
+        Polls(run);
+        run.Manager.SteeringResistanceClockForTest = () => run.Now;
+    }
+
     static ScreenFrame Solid(int rgb) => new(4, 4, Enumerable.Repeat(rgb, 16).ToArray());
 
     /// <summary>What a scenario can do before a tick.</summary>
@@ -360,15 +370,20 @@ public sealed class ScreenColorSettleTests : IDisposable
     [Fact]
     public void ASteeringResistance_ReachesASettledScreenColor_AtTheTickItWouldHave()
     {
-        var before = Play(asBefore: true, false, 260, SteeringScenario, out _, Polls);
-        var now = Play(asBefore: false, sleeps: true, 260, SteeringScenario, out int ran, Polls);
+        var before = Play(asBefore: true, false, 260, SteeringScenario, out _, PollsOnTheScenarioClock);
+        var now = Play(asBefore: false, sleeps: true, 260, SteeringScenario, out int ran, PollsOnTheScenarioClock);
         int repeats = Compare(before, now);
         Assert.True(repeats > 40, $"only {repeats} ticks were left out");
         Assert.True(Holds(before[120], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(127)), "the old path wrote no resistance");
         foreach (int change in new[] { 120, 130, 160 })
             Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
         Assert.False(Holds(now[160], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(127)), "the release kept the resistance");
-        Assert.True(ran < 260 - 60, $"{ran} of 260 ticks ran");
+        // Ticks 0 to 61 run before the color settles and the timer sleeps.
+        // Each move runs its own tick and the three inside the 100 ms hold. A
+        // pass that writes a resistance settles nothing, so the timer stays
+        // awake from 124 to 159, through the held forces of 0.5 and 0.8. The
+        // release's tick 164 repeats the settled pass and sleeps.
+        Assert.Equal(62 + 40 + 5, ran);
     }
 
     /// <summary>On a slot whose lighting keeps no timer, the resistance reaches

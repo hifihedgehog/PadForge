@@ -115,6 +115,7 @@ namespace PadForge.Tests
             "Dashboard_GameMods",
             "Dashboard_Overlays",
             "Dashboard_TouchpadOverlay",
+            "Dashboard_TouchController",
             "Dashboard_ScreenOverlay",
             "Extras_Crosshair_Title",
             "Extras_Magnifier_Title",
@@ -122,7 +123,7 @@ namespace PadForge.Tests
             "Extras_Plugins_Title",
         };
 
-        /// <summary>The Extras page carries the fourteen extras in the decided
+        /// <summary>The Extras page carries the fifteen extras in the decided
         /// order three times over: the catalog's tiles, the pages' titles and
         /// the key list the page's code shows them by. The four groups head
         /// the tiles in order, each over its own.</summary>
@@ -159,7 +160,7 @@ namespace PadForge.Tests
                 && magnifier < programs && programs < automation && automation < last,
                 "a group heading is not over its own tiles");
 
-            // The code's list is the same fourteen keys in the same order, and
+            // The code's list is the same fifteen keys in the same order, and
             // each names a tile, a page and a way back. The ten that were the
             // Dashboard's cards keep its title strings, and the four added
             // since (#585, #597) have Extras_ ones.

@@ -141,9 +141,11 @@ namespace PadForge.Tests
             })
                 Assert.True(Regex.IsMatch(page, "\\{Binding " + Regex.Escape(name) + "\\}"), name + " is not on the page");
             Assert.Equal(2, Count(page, "Command=\"{Binding ResetOpacityCommand}\""));
-            foreach (string handler in new[] { "ManageChatCommands_Click", "PeerRename_Click", "PeerName_KeyDown" })
+            // A paired PC's name and a Touch Controller pad's name (#599)
+            // keep or put back a typed name with the same keys.
+            foreach (var (handler, uses) in new[] { ("ManageChatCommands_Click", 1), ("PeerRename_Click", 1), ("PeerName_KeyDown", 2) })
             {
-                Assert.Equal(1, Count(page, "=\"" + handler + "\""));
+                Assert.Equal(uses, Count(page, "=\"" + handler + "\""));
                 Assert.Contains("private void " + handler + "(object sender, ", ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml.cs"));
             }
         }

@@ -28,6 +28,7 @@ The pages people read, by what they cover, each on the web and as this skill car
 - The crosshair: https://padforge.org/docs/features/crosshair/, `references/docs/features/crosshair.md`
 - The magnifier: https://padforge.org/docs/features/magnifier/, `references/docs/features/magnifier.md`
 - Touchpads: https://padforge.org/docs/features/touchpad/, `references/docs/features/touchpad.md`
+- The Touch Controller: pads, Arrange, the grip, look, feel and display: https://padforge.org/docs/features/touch-controller/, `references/docs/features/touch-controller.md`
 - Settings: https://padforge.org/docs/features/settings/, `references/docs/features/settings.md`
 - Drivers and HidHide: https://padforge.org/docs/features/driver-management/, `references/docs/features/driver-management.md`
 - Automation: the level, consent per program, the question card, Allowed Programs and Activity: https://padforge.org/docs/features/automation/, `references/docs/features/automation.md`

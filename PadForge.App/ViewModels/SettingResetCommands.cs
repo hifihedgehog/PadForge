@@ -348,6 +348,7 @@ namespace PadForge.ViewModels
             nameof(ReplayOn) or
             nameof(ReplayRepeat) or
             nameof(EnableTouchController) or
+            nameof(TouchControllerPadId) or
             nameof(TouchControllerOpacity) or
             nameof(TouchControllerOpacityPercent) or
             nameof(TouchControllerFadeIdleSeconds) or
@@ -499,6 +500,12 @@ namespace PadForge.ViewModels
                 case nameof(EnableTouchController):
                 {
                     EnableTouchController = false;
+                    break;
+                }
+                // No pad chosen, the default: the Pads card's Pad Shown.
+                case nameof(TouchControllerPadId):
+                {
+                    TouchControllerPadId = string.Empty;
                     break;
                 }
                 // A percent box resets under the name it binds, so its typed

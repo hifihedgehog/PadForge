@@ -117,11 +117,11 @@ namespace PadForge.Tests
             }
             // The 43 reset buttons of the cards, and the two beside the
             // switches of Head Tracking and Overlays, on the pages of the ten
-            // extras that were cards. The four added since (#585, #597) have
+            // extras that were cards. The five added since (#585, #597, #599) have
             // their own. The two device notes (#597) brought the Overlays
             // page two more, and the controllers on or off note (#600 item
             // 42) one.
-            Assert.Equal(48, PadForge.Views.ExtrasPage.Keys.Where(k => k is not ("Crosshair" or "Magnifier" or "Automation" or "Plugins"))
+            Assert.Equal(48, PadForge.Views.ExtrasPage.Keys.Where(k => k is not ("TouchController" or "Crosshair" or "Magnifier" or "Automation" or "Plugins"))
                 .Sum(k => Count(PageOf(k), "<reset:SettingResetButton ")));
             Assert.Equal(7, Count(PageOf("Overlays"), "<reset:SettingResetButton "));
             foreach (string id in new[]
@@ -330,6 +330,7 @@ namespace PadForge.Tests
         [InlineData("TwitchChat", "EnableTwitchChat", "CommandParameter=\"EnableTwitchChat\"")]
         [InlineData("Overlays", "OverlaysAnyEnabled", "Command=\"{Binding ResetOverlaysCommand}\"")]
         [InlineData("TouchpadOverlay", "EnableTouchpadOverlay", "CommandParameter=\"EnableTouchpadOverlay\"")]
+        [InlineData("TouchController", "EnableTouchController", "CommandParameter=\"EnableTouchController\"")]
         [InlineData("Automation", "EnableAutomation", "CommandParameter=\"EnableAutomation\"")]
         [InlineData("Plugins", "EnablePlugins", "CommandParameter=\"EnablePlugins\"")]
         public void APage_OpensOnItsTitleAndItsOwnSwitch(string key, string property, string reset)
@@ -435,8 +436,9 @@ namespace PadForge.Tests
             Assert.All(headings, h => Assert.Equal("0,26,0,12", (string)h.Attribute("Margin")));
             var grids = parts.Where(e => e.Name.LocalName == "TileGridPanel").ToList();
             // On Screen took Crosshair and Magnifier after the board's three
-            // (#585), and With Other Programs holds Automation and Plugins (#597).
-            Assert.Equal(new[] { 4, 3, 5, 2 }, grids.Select(g => g.Elements().Count()));
+            // (#585) and Touch Controller beside Touchpad Overlay (#599), and With
+            // Other Programs holds Automation and Plugins (#597).
+            Assert.Equal(new[] { 4, 3, 6, 2 }, grids.Select(g => g.Elements().Count()));
             // Tiles at least 240 wide, 14 apart, sharing their row's whole
             // width, and two and two where four do not fit one row.
             Assert.All(grids, g =>

@@ -588,7 +588,7 @@ The trigger is the pad's own charging report, read from SDL's battery state, whi
 
 A Sony pad reports the same Bluetooth address as its serial number over both links, so PadForge holds one row for it, and a cable rebinds that row to the USB path. That is why the switch stays on the panel while the pad is wired, and why the drop can still find the radio link: it is addressed by that serial. A pad that was never paired makes that a lookup that finds nothing.
 
-The switch appears for any pad Idle Disconnect can target, plus any device whose serial number parses as a nonzero Bluetooth address. In a diagnostics log every outcome prints a `QUICKCHARGE` line, so a silent log means the charging change never arrived or the switch was off.
+The switch appears for any pad Idle Disconnect can target, plus any device whose serial number parses as a nonzero Bluetooth address. On the XInput driver it appears only for an Xbox controller on Bluetooth. An XInput controller on a cable, an Xbox 360 wireless controller on its receiver and one on the Xbox Wireless Adapter have no switch, though Idle Disconnect still targets them: they hold no Bluetooth link, and XInput reports no serial number to find one by, so Quick Charge would have nothing to drop. In a diagnostics log every outcome prints a `QUICKCHARGE` line, so a silent log means the charging change never arrived or the switch was off.
 
 ---
 

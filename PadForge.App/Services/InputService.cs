@@ -588,6 +588,7 @@ namespace PadForge.Services
             _controllerRelease.RowsPending = EngineIsListing;
             _deviceNotes.Silenced = LogDeviceNoteSilence;
             TouchController = new PadForge.Services.TouchController.TouchControllerService(_mainVm, _dispatcher);
+            _mainVm.Dashboard.TouchControllerPage.Attach(new ViewModels.TouchControllerServiceActions(TouchController, _mainVm));
 
             // Refresh server status strings when language changes.
             Strings.CultureChanged += OnCultureChanged;

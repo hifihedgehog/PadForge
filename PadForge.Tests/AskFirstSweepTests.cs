@@ -69,6 +69,7 @@ namespace PadForge.Tests
             ("PadForge.App/ViewModels/WebAccessViewModel.cs", 2, "an assistant's add page, and OpenAI's key, tunnel and ChatGPT pages (routes AddToClaudeCommand, MakeKeyCommand, MakeTunnelCommand, OpenChatGptCommand, the user's own)"),
             ("PadForge.App/Views/AboutPage.xaml.cs", 1, "About's links (routes Documentation_Click, GitHub_Click, the credits' invites)"),
             ("PadForge.App/Views/CommunityConfigsPanel.xaml.cs", 1, "a Workshop item's page (route OpenInSteam_Click)"),
+            ("PadForge.App/Views/ExtrasPage.xaml.cs", 1, "Windows' Touch settings page (route OpenTouchSettings_Click on the Touch Controller page)"),
             ("PadForge.App/Views/DevicesPage.xaml.cs", 2, "a new device mapping issue and the community database's page (routes SubmitMapping_Click, SdlCommunity_Click)"),
             ("PadForge.App/Views/SettingsPage.xaml.cs", 1, "Explorer on the diagnostics folder (route OpenDiagFolder_Click)"),
         };
@@ -166,6 +167,9 @@ namespace PadForge.Tests
             // Home.
             // Get Profiles, the Workshop's panel.
             new("Views/CommunityConfigsPanel.xaml", RouteKind.Click, "OpenInSteam_Click", ReachClass.Asks, ReachReason.OpensPlace, "the Workshop item's page"),
+            // The Touch Controller's page: Windows' Touch settings, where
+            // its three- and four-finger gestures are turned off (#599).
+            new("Views/ExtrasPage.xaml", RouteKind.Click, "OpenTouchSettings_Click", ReachClass.Asks, ReachReason.OpensPlace, "Windows' Touch settings page (ms-settings:devices-touch)"),
             // A controller's page: a macro whose step runs a program, made in
             // the step's fields or brought in by a paste, and fired later by
             // its trigger.
@@ -256,6 +260,8 @@ namespace PadForge.Tests
                 "PadForge's own windows over the screen"),
             ("TouchpadOverlay", "EnableTouchpadOverlay", new[] { "EnableTouchpadOverlay" }, ReachClass.Free, ReachReason.None,
                 "PadForge's own window over the screen"),
+            ("TouchController", "EnableTouchController", new[] { "EnableTouchController" }, ReachClass.Free, ReachReason.None,
+                "PadForge's own windows over the screen and the Touch Controller's device row, which plays through the user's own mappings"),
             ("ScreenOverlay", "ScreenOverlaysAnyEnabled", new[] { "ScreenOverlaysAnyEnabled", "Enabled" }, ReachClass.Free, ReachReason.None,
                 "PadForge's own windows over the screen, each overlay of the list"),
             ("Crosshair", "CrosshairsAnyEnabled", new[] { "CrosshairsAnyEnabled", "Enabled" }, ReachClass.Free, ReachReason.None,

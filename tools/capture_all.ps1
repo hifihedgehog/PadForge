@@ -6041,7 +6041,7 @@ function Capture-SettingsSearch {
 # open More row is saved to the staged settings file, which the run restores
 # at its end like every other change. The keys are ExtrasPage.Keys:
 # WebController, HeadTracking, GameTelemetry, TwitchChat, RemoteLink,
-# MotionServer, GameMods, Overlays, TouchpadOverlay, ScreenOverlay,
+# MotionServer, GameMods, Overlays, TouchpadOverlay, TouchController, ScreenOverlay,
 # Crosshair, Magnifier, Automation, Plugins. A page's
 # way back, Extras_Back_ plus the key, is in the tree only while that page
 # shows, so finding it proves the page opened. False when the tile, the page

@@ -674,6 +674,30 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Opacity (Look and Place): number, free. `extras/TouchpadOverlay/TouchpadOverlayLookCard/Dashboard_TouchpadOverlayOpacity`
 - Reset Position Place on Screen (Look and Place): action, free. `extras.action/TouchpadOverlay/TouchpadOverlayLookCard/Dashboard_TouchpadOverlayResetPosition#Extras_PlaceOnScreen`
 
+### Touch Controller
+
+- Touch Controller: extra, free. `extras.extra/TouchController/TouchControllerTile/Dashboard_TouchController`
+- Show Touch Controller: switch, free. `extras/TouchController/TouchControllerPage/Extras_TouchController_Show`
+- Pads: card, free. `extras.card/TouchController/TouchControllerPadsCard/Extras_TouchController_Card_Pads`
+- New Pad (Pads): action, free. `extras.action/TouchController/TouchControllerPadsCard/Extras_TouchController_NewPad`
+- Pad Shown (Pads): choice, free. `extras/TouchController/TouchControllerPadsCard/Extras_TouchController_PadShown`
+- Look: card, free. `extras.card/TouchController/TouchControllerLookCard/Extras_TouchController_Card_Look`
+- Opacity (Look): number, free. `extras/TouchController/TouchControllerLookCard/Extras_TouchController_Opacity`
+- Fade When Idle (Look): number, free. `extras/TouchController/TouchControllerLookCard/Extras_TouchController_FadeIdle`
+- Fade While Another Device Plays (Look): switch, free. `extras/TouchController/TouchControllerLookCard/Extras_TouchController_FadeWhileOther`
+- Size (Look): number, free. `extras/TouchController/TouchControllerLookCard/Extras_TouchController_Size`
+- Labels (Look): choice, free. `extras/TouchController/TouchControllerLookCard/Extras_TouchController_Labels`
+- Feel: card, free. `extras.card/TouchController/TouchControllerFeelCard/Extras_TouchController_Card_Feel`
+- New Sticks (Feel): choice, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_NewSticks`
+- D-Pad (Feel): choice, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_NewDpads`
+- Slide Between Buttons (Feel): switch, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_Slide`
+- Press Sound (Feel): switch, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_PressSound`
+- Press Rumble (Feel): switch, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_PressRumble`
+- Display: card, free. `extras.card/TouchController/TouchControllerDisplayCard/Extras_TouchController_Card_Display`
+- Display (Display): choice, free. `extras/TouchController/TouchControllerDisplayCard/Pad_Lighting_ScreenDisplay`
+- Hide From Recordings (Display): switch, free. `extras/TouchController/TouchControllerDisplayCard/Extras_TouchController_HideFromRecordings`
+- Open Touch Settings Windows Gestures (Display): action, asks (OpensPlace). `extras.action/TouchController/TouchControllerDisplayCard/Extras_TouchController_OpenTouchSettings#Extras_TouchController_Gestures`
+
 ### Screen Overlay
 
 - Screen Overlay: extra, free. `extras.extra/ScreenOverlay/ScreenOverlayTile/Dashboard_ScreenOverlay`

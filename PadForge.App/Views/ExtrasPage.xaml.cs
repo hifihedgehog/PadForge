@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using PadForge.Controls;
 
@@ -10,7 +11,7 @@ namespace PadForge.Views
 {
     /// <summary>
     /// The Extras page (#574): a catalog of the optional features and a page
-    /// for each. The catalog and the fourteen pages are panels of one scroll view,
+    /// for each. The catalog and the fifteen pages are panels of one scroll view,
     /// and this class shows one of them at a time.
     ///
     /// <para>An extra is named by its key (<see cref="Keys"/>). The key names
@@ -32,7 +33,7 @@ namespace PadForge.Views
         {
             "WebController", "HeadTracking", "GameTelemetry", "TwitchChat",
             "RemoteLink", "MotionServer", "GameMods",
-            "Overlays", "TouchpadOverlay", "ScreenOverlay", "Crosshair", "Magnifier",
+            "Overlays", "TouchpadOverlay", "TouchController", "ScreenOverlay", "Crosshair", "Magnifier",
             "Automation", "Plugins",
         };
 
@@ -51,7 +52,8 @@ namespace PadForge.Views
             CommandBindings.Add(new CommandBinding(BackCommand,
                 (_, e) => { ShowCatalog(); e.Handled = true; },
                 (_, e) => { e.CanExecute = CurrentExtra != null; e.Handled = true; }));
-            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); };
+            IsVisibleChanged += (_, _) => { FollowDisplays(); FollowShellDrop(); FollowTouchController(); };
+            DataContextChanged += (_, _) => FollowTouchController();
             // The Scripts card keeps its own rows, checked each time it
             // shows (#600 item 26).
             AutomationScriptsCard.DataContext = ScriptsCardModel;
@@ -100,6 +102,7 @@ namespace PadForge.Views
             PageScroll.ScrollToTop();
             FollowDisplays();
             FollowShellDrop();
+            FollowTouchController();
             RefreshAutomationPage();
             ExtraShown?.Invoke(this, EventArgs.Empty);
             return true;
@@ -198,7 +201,7 @@ namespace PadForge.Views
         /// screen, as the Lighting group's box does.</summary>
         private void FollowDisplays()
         {
-            if (!IsVisible || CurrentExtra is not ("Crosshair" or "Magnifier"))
+            if (!IsVisible || CurrentExtra is not ("Crosshair" or "Magnifier" or "TouchController"))
             {
                 _displayTimer?.Stop();
                 return;
@@ -211,10 +214,74 @@ namespace PadForge.Views
                     if (DataContext is not ViewModels.DashboardViewModel dash) return;
                     foreach (var crosshair in dash.Crosshairs) crosshair.RefreshDisplays();
                     dash.Magnifier.RefreshDisplays();
+                    dash.TouchControllerPage.RefreshDisplays();
                 };
             }
             _displayTimer.Start();
         }
+
+        // ─────────────────────────────────────────────
+        //  Touch Controller (#599)
+        // ─────────────────────────────────────────────
+
+        private ViewModels.TouchControllerPage _touchPage;
+
+        /// <summary>The Touch Controller's rows and pictures are made while
+        /// its page is the one open, and drawn at the display's scale under
+        /// the page. A page that stands in no window (a picture of it) counts
+        /// as shown once it is the one open. Remove's question is
+        /// PadForge's own confirmation.</summary>
+        private void FollowTouchController()
+        {
+            var page = (DataContext as ViewModels.DashboardViewModel)?.TouchControllerPage;
+            if (!ReferenceEquals(page, _touchPage) && _touchPage != null)
+            {
+                _touchPage.PageShown = false;
+                _touchPage.ConfirmRemove = null;
+            }
+            _touchPage = page;
+            if (page == null) return;
+            page.ConfirmRemove = ConfirmPadRemove;
+            bool shown = CurrentExtra == "TouchController" && (IsVisible || PresentationSource.FromVisual(this) == null);
+            if (shown) page.PictureScale = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            page.PageShown = shown;
+        }
+
+        /// <summary>The pictures follow the display's scale when the window
+        /// moves to another display.</summary>
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            if (_touchPage != null) _touchPage.PictureScale = newDpi.DpiScaleX;
+        }
+
+        private bool ConfirmPadRemove(string name, IReadOnlyList<string> profiles)
+        {
+            var s = PadForge.Resources.Strings.Strings.Instance;
+            string list = string.Join(System.Globalization.CultureInfo.CurrentCulture.TextInfo.ListSeparator + " ", profiles);
+            return ConfirmDialog.Show(Window.GetWindow(this), s.Extras_TouchController_RemoveTitle,
+                string.Format(System.Globalization.CultureInfo.CurrentCulture, s.Extras_TouchController_RemoveMessage_Format, name, list),
+                s.Common_Remove);
+        }
+
+        /// <summary>New Pad opens its starters under it, as an assistant
+        /// row's menu opens (AssistantMenu_Click).</summary>
+        private void TouchControllerNewPad_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not FrameworkElement button || button.ContextMenu is not { } menu) return;
+            menu.PlacementTarget = button;
+            menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
+            menu.DataContext = button.DataContext;
+            menu.IsOpen = true;
+        }
+
+        /// <summary>Windows' Touch page, where its three- and four-finger
+        /// gestures are turned off. Windows has no switch for one
+        /// window.</summary>
+        internal const string TouchSettingsUri = "ms-settings:devices-touch";
+
+        private void OpenTouchSettings_Click(object sender, RoutedEventArgs e)
+            => PadForge.Common.ShellLaunch.TryStart(new System.Diagnostics.ProcessStartInfo { FileName = TouchSettingsUri, UseShellExecute = true }, out _);
 
         // ─────────────────────────────────────────────
         //  Automation (#600)

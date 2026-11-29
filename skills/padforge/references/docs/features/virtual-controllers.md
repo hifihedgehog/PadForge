@@ -509,14 +509,14 @@ The composite builds its reports on the device side from a state block, so it ta
 
 `HMaestroVirtualController.cs`. Submits a pre-packed frame (after a `TickFfb()`). Step 5 calls it for PlayStation slots whose profile has a `SonyReportPackers` packer (the USB Report 0x01 layouts, carrying the touchpad, gyro, accel and battery fields `HMGamepadState` doesn't model), for every Extended slot on a Valve profile that has a packer, and for every Extended slot on the SInput persona (`SInputReportPacker`, see [SInput persona](#sinput-persona-issue-584)). Above 1000 passes a second, Step 5 first packs the frame with its counter and clock at zero and sends only when `RawReportDue` says it is due (`EveryPassFrameGate`). On USB Sony slots this is the only submit per poll now that Step 5 skips the redundant extended leg when a raw packer exists.
 
-Two driver-side paths, chosen once at construction by `_extendedFrameCarriesItsOwnId` (true when the profile declares a non-zero input report id and is always armed):
+Two driver-side paths, chosen once at construction by `_extendedFrameCarriesItsOwnId` (true when the profile declares a non-zero input report id, is always armed and has no Sony packer, whose frames never carry their id):
 
 | Frame | Call | Driver behavior |
 |---|---|---|
 | Data bytes only | `_controller.SubmitRawReport` | The driver prepends the descriptor's first report id |
 | Carries its own id | `_controller.SubmitRawExtendedReport` | Emitted verbatim (HIDMaestro v1.7.1, HIDMaestro#58) |
 
-HIDMaestro can infer the second case from frame length, but PadForge says it outright, because the inference flips silently the day a packer size or a declared size moves by one byte. On the 2026 Steam Controller the prepend branch means that pad's lizard-mode mouse. See [Descriptors that lead with a mouse](#descriptors-that-lead-with-a-mouse). `PackerFramesCarryTheirOwnReportId` pins the pairing.
+HIDMaestro can infer the second case from frame length, but PadForge says it outright, because the inference flips silently the day a packer size or a declared size moves by one byte. On the 2026 Steam Controller the prepend branch means that pad's lizard-mode mouse. See [Descriptors that lead with a mouse](#descriptors-that-lead-with-a-mouse). `PackerFramesCarryTheirOwnReportId` pins the pairing. The flag is also true for the plain `dualshock-3` from HIDMaestro 2.4.1, which has no packer, and Step 5 sends that preset no raw frame.
 
 ### Inbound game-feedback pack (issue #236)
 

@@ -210,5 +210,22 @@ namespace PadForge.Tests
                 Assert.Contains(index.Entries, e => e.Page == SearchPage.Extras && e.Kind == SearchKind.Card && e.Label.Key == title);
             _output.WriteLine($"{underTitled} settings under {titles.Count} titled ExtraCards");
         }
+
+        /// <summary>The Touch Controller's Pad Shown (#599) is a setting
+        /// Search finds on its own page, under the Pads card, by its words and
+        /// with its reset, as every setting of the page is.</summary>
+        [Fact]
+        public void TheTouchControllersPadShown_IsASettingOfThePadsCard()
+        {
+            var index = Index();
+            var entry = Assert.Single(index.Entries, e => e.Kind == SearchKind.Setting && e.Label.Key == "Extras_TouchController_PadShown");
+            Assert.Equal(SearchPage.Extras, entry.Page);
+            Assert.Equal("TouchController", entry.ExtraKey);
+            Assert.True(entry.CardTitle?.Key == "Extras_TouchController_Card_Pads" || entry.Qualifier?.Key == "Extras_TouchController_Card_Pads");
+            // The entry is its reset's: the page's one Pad Shown row.
+            string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml");
+            Assert.Single(Regex.Matches(page, "CommandParameter=\"TouchControllerPadId\""));
+            Assert.DoesNotContain("<RadioButton GroupName=\"TouchControllerPadShown\"", page);
+        }
     }
 }

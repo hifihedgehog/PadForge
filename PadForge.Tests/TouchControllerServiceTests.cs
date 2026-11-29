@@ -43,7 +43,7 @@ namespace PadForge.Tests
         public void TheClassesRunInACollectionNoOtherRunsBeside()
         {
             foreach (var type in new[] { typeof(TouchControllerServiceTests), typeof(TouchControllerMacroTests), typeof(TouchControllerSettingsTests),
-                typeof(TouchControllerPadStoreTests) })
+                typeof(TouchControllerPadStoreTests), typeof(TouchControllerPageStoreTests) })
                 Assert.Equal("TouchControllerStatics", Assert.Single(type.GetCustomAttributesData(),
                     data => data.AttributeType == typeof(CollectionAttribute)).ConstructorArguments[0].Value);
             Assert.True(typeof(TouchControllerStaticsCollection).GetCustomAttribute<CollectionDefinitionAttribute>()!.DisableParallelization);

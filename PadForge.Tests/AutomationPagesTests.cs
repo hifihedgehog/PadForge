@@ -83,18 +83,18 @@ namespace PadForge.Tests
 
         // ── The catalog ────────────────────────────────────────────────
 
-        /// <summary>Fourteen extras in the decided order, the last two in
+        /// <summary>Fifteen extras in the decided order, the last two in
         /// a fourth group, With Other Programs, each with the glyph its page
         /// wears.</summary>
         [Fact]
-        public void TheCatalog_HasFourteenExtras_TheLastTwoInAFourthGroup()
+        public void TheCatalog_HasFifteenExtras_TheLastTwoInAFourthGroup()
         {
-            Assert.Equal(14, DashboardViewModel.ExtrasCount);
+            Assert.Equal(15, DashboardViewModel.ExtrasCount);
             Assert.Equal(new[]
             {
                 "WebController", "HeadTracking", "GameTelemetry", "TwitchChat",
                 "RemoteLink", "MotionServer", "GameMods",
-                "Overlays", "TouchpadOverlay", "ScreenOverlay", "Crosshair", "Magnifier",
+                "Overlays", "TouchpadOverlay", "TouchController", "ScreenOverlay", "Crosshair", "Magnifier",
                 "Automation", "Plugins",
             }, ExtrasPage.Keys);
 

@@ -233,12 +233,14 @@ namespace PadForge.Tests
             // Profiles by Game and the profile dialog's Save, which let the
             // foreground watcher put a profile that turns one on in force. A
             // layer tab's Paste and Clear ask as the controller's Paste and
-            // Clear All's confirm do.
+            // Clear All's confirm do. The Touch Controller's page asks for a
+            // pad's Remove, behind its question, and for Windows' Touch
+            // settings, a place (#599).
             Assert.Equal(new[]
             {
                 "AboutPage.xaml OpensPlace x1", "CommunityConfigsPanel.xaml OpensPlace x1", "ConfirmDialog.xaml - x1",
-                "DevicesPage.xaml Drivers x4", "DevicesPage.xaml OpensPlace x2", "DevicesPage.xaml UseOnly x2",
-                "ExtrasPage.xaml Network x7", "GetProfilesDialog.xaml ImportsProfile x1", "ImportConfigDialog.xaml ImportsProfile x1",
+                "DevicesPage.xaml Drivers x4", "DevicesPage.xaml OpensPlace x2", "DevicesPage.xaml UseOnly x2", "ExtrasPage.xaml - x1",
+                "ExtrasPage.xaml Network x7", "ExtrasPage.xaml OpensPlace x1", "GetProfilesDialog.xaml ImportsProfile x1", "ImportConfigDialog.xaml ImportsProfile x1",
                 "KeepDriverDialog.xaml Drivers x1", "PadPage.xaml - x30", "PadPage.xaml ImportsProfile x2", "PadPage.xaml RunsProgram x1", "PadPage.xaml SendsInput x31",
                 "ProfileDialog.xaml Network x1", "ProfilesPage.xaml ImportsProfile x1", "ProfilesPage.xaml Network x1",
                 "SettingsPage.xaml - x1", "SettingsPage.xaml Drivers x3", "SettingsPage.xaml OpensPlace x4", "SettingsPage.xaml RunsProgram x8",

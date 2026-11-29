@@ -1882,5 +1882,89 @@
     "Id": "Reset_WebAccessViewModel_IsNetworkOn_60053",
     "Owner": "PadForge.ViewModels.WebAccessViewModel",
     "Property": "IsNetworkOn"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_EnableTouchController_59901",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "EnableTouchController"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerOpacityPercent_59902",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerOpacityPercent"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerFadeIdleSeconds_59903",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerFadeIdleSeconds"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerFadeWhileOtherPlays_59904",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerFadeWhileOtherPlays"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerSizePercent_59905",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerSizePercent"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerLabelsIndex_59906",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerLabelsIndex"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerNewSticksIndex_59907",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerNewSticksIndex"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerNewDpadsIndex_59908",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerNewDpadsIndex"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerSlideBetweenButtons_59909",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerSlideBetweenButtons"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerPressSound_59910",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerPressSound"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerPressRumble_59911",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerPressRumble"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerDisplay_59912",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerDisplay"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerHideFromRecordings_59913",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerHideFromRecordings"
+  },
+  {
+    "File": "PadForge.App/Views/ExtrasPage.xaml",
+    "Id": "Reset_DashboardViewModel_TouchControllerPadId_59914",
+    "Owner": "PadForge.ViewModels.DashboardViewModel",
+    "Property": "TouchControllerPadId"
   }
 ]

@@ -140,10 +140,11 @@ namespace PadForge.Tests
         /// Activation Input picker between them (seen in the 6.0.0
         /// screenshots). The Extras page's crosshair Picture Size kept its
         /// style's 8 the same way, and a trigger's raw Anti-Deadzone its
-        /// style's 6 under the trigger's Range.</summary>
+        /// style's 6 under the trigger's Range. The Touch Controller's Fade
+        /// When Idle (#599) opens its row with a box as well.</summary>
         [Theory]
         [InlineData("PadPage.xaml", 19)]
-        [InlineData("ExtrasPage.xaml", 1)]
+        [InlineData("ExtrasPage.xaml", 2)]
         public void ANumberBoxThatOpensARowStartsAtItsColumn(string file, int boxes)
         {
             var page = XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Views", file));

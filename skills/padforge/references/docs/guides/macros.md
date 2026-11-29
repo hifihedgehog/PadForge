@@ -357,7 +357,7 @@ Force a virtual controller axis to a fixed value for one frame. **Hold Axis** ke
 |---|---|
 | Stick (LX, LY, RX, RY) | -100 to 100 percent. 0 is center. |
 | Trigger (LT, RT) | Percent of pull. 0 is released and 100 is a full pull. |
-| Button pressure (✕, ○, ◻, △, L1, R1, D-pad) | Percent of a full press, on the **DualShock 3 (SIXAXIS): Full** preset. 0 releases the button. See [Button pressure](#button-pressure). |
+| Button pressure (✕, ○, ◻, △, L1, R1, D-pad) | Percent of a full press, on either DualShock 3 preset. 0 releases the button. See [Button pressure](#button-pressure). |
 
 ### Hold Axis
 
@@ -393,7 +393,7 @@ Hold Axis, Set Axis (Latched), Toggle Axis, and Repeat Axis While Held carry a *
 
 ### Button pressure
 
-On a PlayStation slot set to the **DualShock 3 (SIXAXIS): Full** preset, the axis actions offer ten more targets: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. They set how hard the virtual DualShock 3 presses that button, so a controller or keyboard with plain digital buttons can press one partway. L2 and R2 need none of their own: the Left Trigger and Right Trigger targets are their pressure.
+On a PlayStation slot set to either DualShock 3 preset, **DualShock 3 (SIXAXIS)** or **DualShock 3 (SIXAXIS): Full**, the axis actions offer ten more targets: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. They set how hard the virtual DualShock 3 presses that button, so a controller or keyboard with plain digital buttons can press one partway. L2 and R2 need none of their own: the Left Trigger and Right Trigger targets are their pressure.
 
 A pressure target sets the press along with the pressure. Any value above 0 presses the button at that pressure, and 0 releases it, the way PCSX2 reads the pad, which counts any pressure as a press. The **Value** box runs from 0 (released) to 100 percent (a full press), like a trigger's pull.
 

@@ -466,6 +466,13 @@
                                         IsOn="{Binding EnableTouchpadOverlay}"
                                         SwitchReach="Free"
                                         Status="{Binding TouchpadOverlayStatus}"/>
+                    <controls:ExtraTile x:Name="TouchControllerTile" Key="TouchController" Glyph="&#xE7FC;"
+                                        Title="{Binding Dashboard_TouchController, Source={x:Static strings:Strings.Instance}}"
+                                        Line="{Binding Extras_Tile_TouchController, Source={x:Static strings:Strings.Instance}}"
+                                        SwitchLabel="{Binding Extras_TouchController_Show, Source={x:Static strings:Strings.Instance}}"
+                                        IsOn="{Binding EnableTouchController}"
+                                        SwitchReach="Free"
+                                        Status="{Binding TouchControllerPage.StatusLine}"/>
                     <controls:ExtraTile x:Name="ScreenOverlayTile" Key="ScreenOverlay" Glyph="&#xE7F4;"
                                         Title="{Binding Dashboard_ScreenOverlay, Source={x:Static strings:Strings.Instance}}"
                                         Line="{Binding Extras_Tile_ScreenOverlay, Source={x:Static strings:Strings.Instance}}"
@@ -1969,6 +1976,338 @@
                         <TextBlock Text="{Binding Extras_TouchpadOverlay_DragHint, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
                     </StackPanel>
                 </Border>
+            </StackPanel>
+
+            <!-- ═══ Touch Controller (#599) ═══
+                 A pad the user builds, over the game on a touch screen. The
+                 head carries the switch, the profile's. The status card says
+                 what shows and where, or why nothing does, from the Touch
+                 Controller's service. The Pads card lists the pads, each
+                 drawn by the code that draws the overlay, its name typed over in
+                 place, the profile's choice of the pad that shows, and
+                 Arrange, Duplicate and Remove. Then the Look, Feel and
+                 Display cards, the note and the line on exclusive full
+                 screen. The rows and their pictures are made only while the
+                 page shows (TouchControllerPage.PageShown). -->
+            <StackPanel x:Name="TouchControllerPage" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource ExtrasCrumb}" Click="Back_Click"
+                            AutomationProperties.AutomationId="Extras_Back_TouchController"
+                            Content="{Binding Extras_Title, Source={x:Static strings:Strings.Instance}}"/>
+                    <TextBlock Text="/" Style="{StaticResource ExtrasCrumbText}" Margin="4,0,4,0"/>
+                    <TextBlock Text="{Binding Dashboard_TouchController, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtrasCrumbText}"/>
+                </StackPanel>
+                <controls:HeadRowPanel LeadingMinWidth="328" Gap="12" Margin="0,10,0,0">
+                    <Grid Margin="0,0,14,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <controls:ExtraBadge Glyph="&#xE7FC;" IsOn="{Binding EnableTouchController}"/>
+                        <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="TouchControllerTitle" AutomationProperties.HeadingLevel="Level1" Text="{Binding Dashboard_TouchController, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraTitle}"/>
+                            <TextBlock Text="{Binding Extras_TouchController_Description, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraLine}"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <CheckBox Style="{StaticResource SwitchCheckBox}" controls:SwitchLook.ShowState="True"
+                                  AutomationProperties.AutomationId="TouchController_Enable"
+                                  Content="{Binding Extras_TouchController_Show, Source={x:Static strings:Strings.Instance}}"
+                                  IsChecked="{Binding EnableTouchController}"/>
+                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableTouchController" SettingLabel="{Binding Extras_TouchController_Show, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_EnableTouchController_59901" Margin="14,0,0,0"/>
+                    </StackPanel>
+                </controls:HeadRowPanel>
+
+                <!-- Showing = flame: the pad is on the screen and takes
+                     touches. The line names the pad and the display, or why
+                     nothing shows. -->
+                <Border x:Name="TouchControllerStatusCard" Style="{StaticResource ExtraStatusCard}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <controls:StatusFlame IsOn="{Binding EnableTouchController}" IsLive="{Binding TouchControllerPage.IsShowing}"
+                                              VerticalAlignment="Center" Margin="0,0,14,0"/>
+                        <TextBlock Grid.Column="1" common:LiveText.Polite="True" Text="{Binding TouchControllerPage.StatusLine}"
+                                   AutomationProperties.AutomationId="TouchController_Status"
+                                   Style="{StaticResource ExtraStatusText}" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- The pads: New Pad at the card's head opens the starters.
+                     Pad Shown is the profile's choice, made here alone, so a
+                     profile switch moves it, and each row marks the pad it
+                     names. A pad a profile shows asks before Remove takes
+                     it. -->
+                <Border x:Name="TouchControllerPadsCard" Style="{StaticResource ExtraCard}">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Extras_TouchController_Card_Pads, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                            <ui:Button DockPanel.Dock="Right" AutomationProperties.AutomationId="TouchController_NewPad" MinHeight="36" Padding="14,0" VerticalAlignment="Center"
+                                       DataContext="{Binding TouchControllerPage}" Click="TouchControllerNewPad_Click"
+                                       Content="{Binding Extras_TouchController_NewPad, Source={x:Static strings:Strings.Instance}}">
+                                <ui:Button.Icon>
+                                    <controls:DecorativeStrokeIcon Data="{StaticResource PlusLineGeometry}" Size="14" StrokeWidth="2"/>
+                                </ui:Button.Icon>
+                                <ui:Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="{Binding StarterFullGamepad}" Command="{Binding NewPadCommand}" CommandParameter="FullGamepad"
+                                                  AutomationProperties.AutomationId="TouchController_NewPad_FullGamepad"/>
+                                        <MenuItem Header="{Binding StarterRacing}" Command="{Binding NewPadCommand}" CommandParameter="Racing"
+                                                  AutomationProperties.AutomationId="TouchController_NewPad_Racing"/>
+                                        <MenuItem Header="{Binding StarterHandheld}" Command="{Binding NewPadCommand}" CommandParameter="Handheld"
+                                                  AutomationProperties.AutomationId="TouchController_NewPad_Handheld"/>
+                                        <MenuItem Header="{Binding StarterTouchArea}" Command="{Binding NewPadCommand}" CommandParameter="TouchArea"
+                                                  AutomationProperties.AutomationId="TouchController_NewPad_TouchArea"/>
+                                    </ContextMenu>
+                                </ui:Button.ContextMenu>
+                            </ui:Button>
+                        </DockPanel>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_PadShown, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <ComboBox controls:SettingRow.Fills="True" MaxWidth="300" ItemsSource="{Binding TouchControllerPage.PadChoices}" DisplayMemberPath="Label"
+                                      SelectedValuePath="Id" SelectedValue="{Binding TouchControllerPage.PadShown, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="TouchController_PadShown"
+                                      AutomationProperties.Name="{Binding Extras_TouchController_PadShown, Source={x:Static strings:Strings.Instance}}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerPadId" SettingLabel="{Binding Extras_TouchController_PadShown, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerPadId_59914"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_PadShownNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <TextBlock Text="{Binding Extras_TouchController_NoPads, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraSmall}" TextWrapping="Wrap" Margin="0,6,0,6"
+                                   AutomationProperties.AutomationId="TouchController_NoPads"
+                                   Visibility="{Binding TouchControllerPage.HasNoPads, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                        <ItemsControl x:Name="TouchControllerPadList" ItemsSource="{Binding TouchControllerPage.Pads}" IsTabStop="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <!-- A hairline over every pad but the first. -->
+                                    <Border BorderBrush="{DynamicResource SteelLineSoftBrush}">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="BorderThickness" Value="0,1,0,0"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding RelativeSource={RelativeSource PreviousData}}" Value="{x:Null}">
+                                                        <Setter Property="BorderThickness" Value="0"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <controls:FlexLinePanel Margin="0,10,0,10" Gap="16" LineGap="10">
+                                            <!-- The pad as the overlay draws it on the display
+                                                 chosen, on a well the shape of that display. -->
+                                            <Border Width="196" Height="124" CornerRadius="6" ClipToBounds="True" VerticalAlignment="Center"
+                                                    Background="{DynamicResource SteelFieldBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                                <Image Source="{Binding Picture}" Stretch="Uniform" Width="192" Height="120"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{Binding Name, TargetNullValue=''}"/>
+                                            </Border>
+                                            <StackPanel controls:FlexLinePanel.Basis="200" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center">
+                                                <TextBox Style="{StaticResource PeerNameEdit}" MaxLength="40" HorizontalAlignment="Left"
+                                                         Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                         AutomationProperties.AutomationId="{Binding NameId}"
+                                                         AutomationProperties.Name="{Binding Extras_TouchController_PadName, Source={x:Static strings:Strings.Instance}}"
+                                                         KeyDown="PeerName_KeyDown"/>
+                                                <!-- The row's one mark: the pad Pad Shown names. -->
+                                                <TextBlock Margin="0,6,0,0" FontSize="13" Foreground="{DynamicResource EmberHotBrush}"
+                                                           Text="{Binding Extras_TouchController_PadShown, Source={x:Static strings:Strings.Instance}}"
+                                                           Visibility="{Binding IsChosen, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button Style="{StaticResource ExtraButton}" Command="{Binding ArrangeCommand}" Margin="0,0,10,0"
+                                                        AutomationProperties.AutomationId="{Binding ArrangeId}"
+                                                        Content="{Binding Extras_TouchController_Arrange, Source={x:Static strings:Strings.Instance}}"/>
+                                                <Button Style="{StaticResource ExtraButton}" Command="{Binding DuplicateCommand}" Margin="0,0,10,0"
+                                                        AutomationProperties.AutomationId="{Binding DuplicateId}"
+                                                        Content="{Binding Extras_TouchController_Duplicate, Source={x:Static strings:Strings.Instance}}"/>
+                                                <!-- Asks first: a pad a profile shows goes only
+                                                     after the confirmation. -->
+                                                <Button Style="{StaticResource ExtraButton}" Command="{Binding RemoveCommand}" common:Reach.Class="Asks"
+                                                        AutomationProperties.AutomationId="{Binding RemoveId}"
+                                                        Content="{Binding Common_Remove, Source={x:Static strings:Strings.Instance}}"/>
+                                            </StackPanel>
+                                        </controls:FlexLinePanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="TouchControllerLookCard" Style="{StaticResource ExtraCard}">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Extras_TouchController_Card_Look, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                            <ui:Button Command="{Binding TouchControllerPage.ResetLookCommand}" Style="{StaticResource ResetAllButton}"
+                                       Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}"
+                                       AutomationProperties.AutomationId="Extras_ResetAll_TouchControllerLook">
+                                <ui:Button.ToolTip>
+                                    <MultiBinding Converter="{StaticResource FormatTextConverter}">
+                                        <Binding Path="Extras_TouchController_Card_Look" Source="{x:Static strings:Strings.Instance}"/>
+                                        <Binding Path="Pad_ResetSection_Format" Source="{x:Static strings:Strings.Instance}"/>
+                                    </MultiBinding>
+                                </ui:Button.ToolTip>
+                            </ui:Button>
+                        </DockPanel>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <Slider Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
+                                    Minimum="10" Maximum="100" SmallChange="5" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    Value="{Binding TouchControllerOpacityPercent, Mode=TwoWay}"
+                                    AutomationProperties.AutomationId="TouchController_Opacity"
+                                    AutomationProperties.Name="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
+                                     Text="{Binding TouchControllerOpacityPercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                     AutomationProperties.Name="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerOpacityPercent" SettingLabel="{Binding Extras_TouchController_Opacity, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerOpacityPercent_59902"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_OpacityNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_FadeIdle, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <!-- The row's first control: at the control column, with
+                                 none of the lead-in a box after a slider takes. -->
+                            <TextBox Style="{StaticResource DzValueEdit}" Margin="0" FontSize="12"
+                                     Text="{Binding TouchControllerFadeIdleSeconds, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                     AutomationProperties.AutomationId="TouchController_FadeIdle"
+                                     AutomationProperties.Name="{Binding Extras_TouchController_FadeIdle, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Text="{Binding Settings_SecondsZeroNever, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerFadeIdleSeconds" SettingLabel="{Binding Extras_TouchController_FadeIdle, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerFadeIdleSeconds_59903"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_FadeIdleNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_FadeWhileOther, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <CheckBox Style="{StaticResource SwitchCheckBox}" AutomationProperties.AutomationId="TouchController_FadeWhileOther"
+                                      Content="{Binding Extras_TouchController_FadeWhileOther, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding TouchControllerFadeWhileOtherPlays}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerFadeWhileOtherPlays" SettingLabel="{Binding Extras_TouchController_FadeWhileOther, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerFadeWhileOtherPlays_59904"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_FadeWhileOtherNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <Slider Style="{StaticResource EmberSlider}" MaxWidth="240" VerticalAlignment="Center"
+                                    Minimum="50" Maximum="200" SmallChange="5" LargeChange="10" IsSnapToTickEnabled="True" TickFrequency="1"
+                                    Value="{Binding TouchControllerSizePercent, Mode=TwoWay}"
+                                    AutomationProperties.AutomationId="TouchController_Size"
+                                    AutomationProperties.Name="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBox Style="{StaticResource DzValueEdit}" FontSize="12"
+                                     Text="{Binding TouchControllerSizePercent, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                     AutomationProperties.Name="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}"/>
+                            <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerSizePercent" SettingLabel="{Binding Extras_TouchController_Size, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerSizePercent_59905"/>
+                        </controls:SettingRow>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_Labels, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <ComboBox controls:SettingRow.Fills="True" MaxWidth="300" ItemsSource="{Binding TouchControllerPage.LabelNames}" SelectedIndex="{Binding TouchControllerLabelsIndex, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="TouchController_Labels"
+                                      AutomationProperties.Name="{Binding Extras_TouchController_Labels, Source={x:Static strings:Strings.Instance}}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerLabelsIndex" SettingLabel="{Binding Extras_TouchController_Labels, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerLabelsIndex_59906"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_LabelsNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="TouchControllerFeelCard" Style="{StaticResource ExtraCard}">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Extras_TouchController_Card_Feel, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                            <ui:Button Command="{Binding TouchControllerPage.ResetFeelCommand}" Style="{StaticResource ResetAllButton}"
+                                       Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}"
+                                       AutomationProperties.AutomationId="Extras_ResetAll_TouchControllerFeel">
+                                <ui:Button.ToolTip>
+                                    <MultiBinding Converter="{StaticResource FormatTextConverter}">
+                                        <Binding Path="Extras_TouchController_Card_Feel" Source="{x:Static strings:Strings.Instance}"/>
+                                        <Binding Path="Pad_ResetSection_Format" Source="{x:Static strings:Strings.Instance}"/>
+                                    </MultiBinding>
+                                </ui:Button.ToolTip>
+                            </ui:Button>
+                        </DockPanel>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_NewSticks, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <ComboBox controls:SettingRow.Fills="True" MaxWidth="300" ItemsSource="{Binding TouchControllerPage.StickNames}" SelectedIndex="{Binding TouchControllerNewSticksIndex, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="TouchController_NewSticks"
+                                      AutomationProperties.Name="{Binding Extras_TouchController_NewSticks, Source={x:Static strings:Strings.Instance}}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerNewSticksIndex" SettingLabel="{Binding Extras_TouchController_NewSticks, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerNewSticksIndex_59907"/>
+                        </controls:SettingRow>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_NewDpads, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <ComboBox controls:SettingRow.Fills="True" MaxWidth="300" ItemsSource="{Binding TouchControllerPage.DpadNames}" SelectedIndex="{Binding TouchControllerNewDpadsIndex, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="TouchController_NewDpads"
+                                      AutomationProperties.Name="{Binding Extras_TouchController_NewDpads, Source={x:Static strings:Strings.Instance}}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerNewDpadsIndex" SettingLabel="{Binding Extras_TouchController_NewDpads, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerNewDpadsIndex_59908"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_NewNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_Slide, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <CheckBox Style="{StaticResource SwitchCheckBox}" AutomationProperties.AutomationId="TouchController_Slide"
+                                      Content="{Binding Extras_TouchController_Slide, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding TouchControllerSlideBetweenButtons}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerSlideBetweenButtons" SettingLabel="{Binding Extras_TouchController_Slide, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerSlideBetweenButtons_59909"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_SlideNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_PressSound, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <CheckBox Style="{StaticResource SwitchCheckBox}" AutomationProperties.AutomationId="TouchController_PressSound"
+                                      Content="{Binding Extras_TouchController_PressSound, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding TouchControllerPressSound}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerPressSound" SettingLabel="{Binding Extras_TouchController_PressSound, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerPressSound_59910"/>
+                        </controls:SettingRow>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_PressRumble, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <CheckBox Style="{StaticResource SwitchCheckBox}" AutomationProperties.AutomationId="TouchController_PressRumble"
+                                      Content="{Binding Extras_TouchController_PressRumble, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding TouchControllerPressRumble}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerPressRumble" SettingLabel="{Binding Extras_TouchController_PressRumble, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerPressRumble_59911"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_PressRumbleNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="TouchControllerDisplayCard" Style="{StaticResource ExtraCard}">
+                    <StackPanel>
+                        <DockPanel LastChildFill="False" Margin="0,0,0,4">
+                            <TextBlock Text="{Binding Extras_TouchController_Card_Display, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                            <ui:Button Command="{Binding TouchControllerPage.ResetDisplayCommand}" Style="{StaticResource ResetAllButton}"
+                                       Content="{Binding Pad_ResetAll, Source={x:Static strings:Strings.Instance}}"
+                                       AutomationProperties.AutomationId="Extras_ResetAll_TouchControllerDisplay">
+                                <ui:Button.ToolTip>
+                                    <MultiBinding Converter="{StaticResource FormatTextConverter}">
+                                        <Binding Path="Extras_TouchController_Card_Display" Source="{x:Static strings:Strings.Instance}"/>
+                                        <Binding Path="Pad_ResetSection_Format" Source="{x:Static strings:Strings.Instance}"/>
+                                    </MultiBinding>
+                                </ui:Button.ToolTip>
+                            </ui:Button>
+                        </DockPanel>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Pad_Lighting_ScreenDisplay, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <ComboBox controls:SettingRow.Fills="True" MaxWidth="300" ItemsSource="{Binding TouchControllerPage.DisplayChoices}" DisplayMemberPath="Label"
+                                      SelectedValuePath="Id" SelectedValue="{Binding TouchControllerPage.Display, Mode=TwoWay}"
+                                      AutomationProperties.AutomationId="TouchController_Display"
+                                      AutomationProperties.Name="{Binding Pad_Lighting_ScreenDisplay, Source={x:Static strings:Strings.Instance}}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerDisplay" SettingLabel="{Binding Pad_Lighting_ScreenDisplay, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerDisplay_59912"/>
+                        </controls:SettingRow>
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_HideFromRecordings, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <CheckBox Style="{StaticResource SwitchCheckBox}" AutomationProperties.AutomationId="TouchController_HideFromRecordings"
+                                      Content="{Binding Extras_TouchController_HideFromRecordings, Source={x:Static strings:Strings.Instance}}"
+                                      IsChecked="{Binding TouchControllerHideFromRecordings}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerHideFromRecordings" SettingLabel="{Binding Extras_TouchController_HideFromRecordings, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerHideFromRecordings_59913"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_HideFromRecordingsNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                        <!-- Windows' own gestures cannot be turned off for one
+                             window: the button opens Windows' Touch page, a
+                             place, so a program's press asks first. -->
+                        <controls:SettingRow MinHeight="44">
+                            <TextBlock Text="{Binding Extras_TouchController_Gestures, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <Button Style="{StaticResource ExtraButton}" Click="OpenTouchSettings_Click" common:Reach.Class="Asks" common:Reach.Why="OpensPlace"
+                                    AutomationProperties.AutomationId="TouchController_OpenTouchSettings"
+                                    Content="{Binding Extras_TouchController_OpenTouchSettings, Source={x:Static strings:Strings.Instance}}"/>
+                        </controls:SettingRow>
+                        <TextBlock Text="{Binding Extras_TouchController_GesturesNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- One line of markup: a line break between runs would add a space. -->
+                <TextBlock Style="{StaticResource ExtraNote}"><Run Text="{Binding Extras_Note_TouchController, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=0, Mode=OneWay}"/><Hyperlink Click="DevicesLink_Click" AutomationProperties.AutomationId="Extras_Link_TouchController"><Run Text="{Binding Extras_Note_TouchController, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=1, Mode=OneWay}"/></Hyperlink><Run Text="{Binding Extras_Note_TouchController, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=2, Mode=OneWay}"/></TextBlock>
+                <TextBlock Style="{StaticResource ExtraNote}" Margin="0,4,0,0"><Run Text="{Binding Extras_Note_TouchController_Macros, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=0, Mode=OneWay}"/><Hyperlink Click="MenusLink_Click" AutomationProperties.AutomationId="Extras_Link_TouchControllerMacros"><Run Text="{Binding Extras_Note_TouchController_Macros, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=1, Mode=OneWay}"/></Hyperlink><Run Text="{Binding Extras_Note_TouchController_Macros, Source={x:Static strings:Strings.Instance}, Converter={StaticResource BracketPartConverter}, ConverterParameter=2, Mode=OneWay}"/></TextBlock>
+                <TextBlock Text="{Binding Extras_TouchController_Footer, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraNote}"/>
             </StackPanel>
 
             <!-- ═══ Screen Overlay (#560) ═══

@@ -51,6 +51,7 @@ namespace PadForge.Services.Automation
             ("features/crosshair/", "The crosshair"),
             ("features/magnifier/", "The magnifier"),
             ("features/touchpad/", "Touchpads"),
+            ("features/touch-controller/", "The Touch Controller: pads, Arrange, the grip, look, feel and display"),
             ("features/settings/", "Settings"),
             ("features/driver-management/", "Drivers and HidHide"),
             ("features/automation/", "Automation: the level, consent per program, the question card, Allowed Programs and Activity"),
@@ -77,6 +78,7 @@ namespace PadForge.Services.Automation
             ["Crosshair"] = "features/crosshair/",
             ["Magnifier"] = "features/magnifier/",
             ["TouchpadOverlay"] = "features/touchpad/",
+            ["TouchController"] = "features/touch-controller/",
             ["Automation"] = "features/automation/",
             ["Plugins"] = "features/plugins/",
         };

@@ -416,6 +416,114 @@ namespace PadForge.Tests
             return (Button)System.Windows.Markup.XamlReader.Parse(markup);
         }
 
+        /// <summary>The Touch Controller's page (#599) on a store of the
+        /// test's own: off with no pad, then on with three pads drawn by the
+        /// overlay's renderer, the second chosen, each status line the
+        /// service gives, at the board's width and the window's own, and the
+        /// owner's window size. Then the catalog's On Screen group with the
+        /// new tile, and Home with the extra on.</summary>
+        [Fact]
+        public void DrawTouchController()
+        {
+            Run("touchcontroller", drawing =>
+            {
+                const double Board = 1440 - 264, Usual = 1100 - 264, Owner = 1721 - 264;
+                var dash = new DashboardViewModel
+                {
+                    RemoteLink = new SettingsViewModel(),
+                    DiscoverOpenXrRuntimes = () => Array.Empty<PadForge.Engine.Common.OpenXr.OpenXrRuntimeEntry>(),
+                };
+                dash.HeadTrackingFreeTrack = false;
+                dash.HeadTrackingOpenXr = false;
+                var store = new DrawnPadStore();
+                var touch = dash.TouchControllerPage;
+                touch.Store = store;
+                var status = new DrawnTouchStatus();
+                touch.Attach(status);
+                var page = new ExtrasPage { DataContext = dash };
+                var ground = drawing.Ground(page);
+                drawing.Step("the Extras page is made");
+                drawing.Picture(ground, "touch-empty.png", Board, 1900, () => page.Show("TouchController"));
+
+                string racing = store.Add(PadForge.Common.CustomPads.CustomPadStarter.Racing, "Racing");
+                store.Add(PadForge.Common.CustomPads.CustomPadStarter.FullGamepad, "Full Gamepad");
+                store.Add(PadForge.Common.CustomPads.CustomPadStarter.Handheld, "Handheld");
+                dash.EnableTouchController = true;
+                dash.TouchControllerPadId = racing;
+                status.Set(new PadForge.Services.TouchController.TouchControllerStatus(true, racing, "Racing",
+                    PadForge.Services.TouchController.TouchControllerAbsence.None, false, false,
+                    PadForge.Services.TouchController.TouchControllerService.DisplayOf("")));
+                touch.Rebuild();
+                drawing.Step("rows: " + string.Join(", ", touch.Pads.Select(r => r.Name + (r.Picture == null ? " (no picture)" : " " + r.Picture.PixelWidth + "x" + r.Picture.PixelHeight) + (r.IsChosen ? " (shown)" : ""))));
+                drawing.Step("pad shown: " + string.Join(", ", touch.PadChoices.Select(c => c.Label)) + "; chosen " + touch.PadShown);
+                Assert.Equal(racing, touch.PadShown);
+                Assert.Equal(4, touch.PadChoices.Count);
+                drawing.Picture(ground, "touch-on.png", Board, 2100, () => page.Show("TouchController"));
+                drawing.Picture(ground, "touch-on-usual.png", Usual, 2300);
+                drawing.Picture(ground, "touch-on-least.png", 900 - 264, 2600);
+                drawing.Picture(ground, "touch-on-owner.png", Owner, 1040 - 52);
+
+                foreach (var (file, absence, hidden) in new[]
+                {
+                    ("touch-status-hidden.png", PadForge.Services.TouchController.TouchControllerAbsence.None, true),
+                    ("touch-status-exclusive.png", PadForge.Services.TouchController.TouchControllerAbsence.ExclusiveFullScreen, false),
+                    ("touch-status-nopad.png", PadForge.Services.TouchController.TouchControllerAbsence.NoPadChosen, false),
+                })
+                {
+                    status.Set(new PadForge.Services.TouchController.TouchControllerStatus(true, racing, "Racing", absence, hidden, false,
+                        PadForge.Services.TouchController.TouchControllerService.DisplayOf("")));
+                    drawing.Picture(ground, file, Board, 420);
+                }
+                drawing.Picture(ground, "touch-catalog.png", Board, 1300, () => page.Show(null));
+                var home = new HomePage { DataContext = dash };
+                drawing.Picture(drawing.Ground(home), "touch-home.png", Board, 1400);
+                touch.PageShown = false;
+                touch.Attach(null);
+            });
+        }
+
+        private sealed class DrawnPadStore : ITouchControllerPadStore
+        {
+            private readonly List<PadForge.Common.CustomPads.CustomPad> _pads = new();
+            public List<PadForge.Common.CustomPads.CustomPad> Ordered()
+            {
+                var list = _pads.Select(p => p.Clone()).ToList();
+                list.Sort(PadForge.Common.CustomPads.CustomPads.Compare);
+                return list;
+            }
+            public PadForge.Common.CustomPads.CustomPad Find(string id) => _pads.FirstOrDefault(p => p.Id == id)?.Clone();
+            public string Save(PadForge.Common.CustomPads.CustomPad pad)
+            {
+                var kept = pad.Clone();
+                kept.Id ??= "d" + _pads.Count;
+                _pads.RemoveAll(p => p.Id == kept.Id);
+                _pads.Add(kept);
+                pad.Id = kept.Id;
+                return kept.Id;
+            }
+            public bool Delete(string id) => _pads.RemoveAll(p => p.Id == id) > 0;
+            public event Action Changed { add { } remove { } }
+            public event Action Reloaded { add { } remove { } }
+            public string Add(PadForge.Common.CustomPads.CustomPadStarter starter, string name)
+                => Save(PadForge.Common.CustomPads.CustomPadStarters.Make(starter, name));
+        }
+
+        private sealed class DrawnTouchStatus : ITouchControllerPageActions
+        {
+            public PadForge.Services.TouchController.TouchControllerStatus Status { get; private set; }
+                = new(false, "", null, PadForge.Services.TouchController.TouchControllerAbsence.Off, false, false,
+                    PadForge.Services.TouchController.TouchControllerService.DisplayOf(""));
+            public event EventHandler StatusChanged;
+            public void Set(PadForge.Services.TouchController.TouchControllerStatus status)
+            {
+                Status = status;
+                StatusChanged?.Invoke(this, EventArgs.Empty);
+            }
+            public void ArrangePad(string padId) { }
+            public void ArrangeNewPad(PadForge.Common.CustomPads.CustomPadStarter starter) { }
+            public IReadOnlyList<string> MappingLabels(PadForge.Common.CustomPads.CustomPad pad) => new string[pad.Widgets.Count];
+        }
+
         /// <summary>The Automation and Plugins extras (#597): the catalog with
         /// its fourth group, the Automation page off, then on with programs
         /// connected, two questions waiting, a record of calls and every

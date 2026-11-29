@@ -388,10 +388,12 @@ namespace PadForge.Tests
                 Assert.True(d.ResetSettingCommand.CanExecute(name), name);
                 d.ResetSettingCommand.Execute(name);
             }
-            // The pad that shows is chosen on the Pads card, not reset.
+            // The pad that shows is chosen by the Pads card's Pad Shown,
+            // whose reset puts None back, no pad chosen (#599).
             Assert.Equal("a1b2c3", d.TouchControllerPadId);
-            Assert.False(d.ResetSettingCommand.CanExecute(nameof(DashboardViewModel.TouchControllerPadId)));
-            d.TouchControllerPadId = "";
+            Assert.True(d.ResetSettingCommand.CanExecute(nameof(DashboardViewModel.TouchControllerPadId)));
+            d.ResetSettingCommand.Execute(nameof(DashboardViewModel.TouchControllerPadId));
+            Assert.Equal("", d.TouchControllerPadId);
             AssertDefaults(d);
 
             // One reset leaves the rest.

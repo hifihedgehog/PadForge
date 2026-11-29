@@ -310,6 +310,9 @@ namespace PadForge.ViewModels
                     base.OnPropertyChanged(new PropertyChangedEventArgs(nameof(AutomationLevelLine)));
                     break;
             }
+            // The Touch Controller's page: its rows' choice and its
+            // pictures (#599).
+            _touchControllerPage?.Follow(e.PropertyName);
             // Home's own followers: its engine button and its count of the
             // extras in use (the Home part).
             HomeFollows(e.PropertyName);

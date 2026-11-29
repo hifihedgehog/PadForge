@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Take trigger and light effects from game mods.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Show menus, layers, profile switches and device connections while you play.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>An on-screen touch surface for PlayStation touchpad games.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>A controller you build, drawn over the game on a touch screen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>A picture, timer or clock above other windows.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Your own crosshair over a game.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>A zoom lens, a full-screen zoom or a spotlight.</value></data>
@@ -572,6 +573,66 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Darkness</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows did not start the magnifier.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>The lens and the spotlight show over windowed and borderless games, and clicks pass through them. Full Screen zooms the whole desktop with Windows’ full-screen magnifier. A macro can show or hide the magnifier, or show it only while held.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>A pad you build, over the game on a touch screen. Its controls map like any controller’s.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Show Touch Controller</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Showing “{0}” on {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” is hidden on {1}. A tap on the grip brings it back.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Arranging “{0}” on {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>A game in exclusive full screen hides “{0}” on {1}. Run the game windowed or borderless.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>No pad is chosen. Choose one under Pads, or make one with New Pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>The chosen pad is gone. Choose another under Pads.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>The engine is stopped. The pad shows when it starts.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>the primary display</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>display {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pads</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>No pads yet. New Pad makes one from a starter and opens Arrange on the screen.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>New Pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad Shown</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Each profile keeps its own. A pad made with New Pad becomes the pad shown.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>None</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Removed Pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad Name</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Arrange</value></data>
+  <data name="Extras_TouchController_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Copy</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Remove Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Remove “{0}”? These profiles show it: {1}. They then show no pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Look</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>How solid the controls are at rest. A pressed control lights at full strength.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Fade When Idle</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>The pad fades this long after the last touch. The first touch brings it back.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Fade While Another Device Plays</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>The pad fades while another device on the same virtual controller sends input, such as a handheld’s built-in pad.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Labels</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>As Written</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>None</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Follow Mapping</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Follow Mapping shows what each control does on the controller it is mapped to, in that controller’s own glyphs.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Feel</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>New Sticks</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Floating</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fixed</value></data>
+  <data name="Extras_TouchController_NewDpads" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Eight-Way</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Four-Way</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>New Pad and Arrange give new sticks and D-pads these. A placed control keeps its own, which Arrange changes.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Slide Between Buttons</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>A thumb that slides off a button onto another lets go of the first and presses the second.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Press Sound</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Press Rumble</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>A short pulse on the rumble devices assigned to the same virtual controller, such as a handheld’s built-in pad.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Hide From Recordings</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>The pad stays on the screen and is left out of screenshots, recordings and streams.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows Gestures</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Open Touch Settings</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows’ three- and four-finger gestures act over every window, a pad’s too. Turn them off in Windows’ touch settings. Placement keeps controls off the screen’s left and right edges, where Windows takes edge swipes.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>The pad is the Touch Controller row on [Devices], mapped like any controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad and Touch Controller (While Held) are steps in a controller’s [Macros &amp; Menus].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>The pad shows over windowed and borderless games. A game in exclusive full screen hides it, so run it windowed or borderless.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automation</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Allow Outside Programs</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>What Programs May Do</value></data>

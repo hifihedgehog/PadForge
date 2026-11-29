@@ -5543,6 +5543,7 @@ public class Strings : INotifyPropertyChanged
     public string Menu_Host_SteerWith => Get("Menu_Host_SteerWith");
     public string Menu_Host_SteerWith_Tip => Get("Menu_Host_SteerWith_Tip");
     public string Menu_Host_SteerWith_Caption => Get("Menu_Host_SteerWith_Caption");
+    public string Menu_Host_SteerWith_OpenerTip => Get("Menu_Host_SteerWith_OpenerTip");
     public string Menu_IconScale => Get("Menu_IconScale");
     public string Menu_IconScale_Tip => Get("Menu_IconScale_Tip");
     public string Menu_Fire_Click_LayerHold_Desc => Get("Menu_Fire_Click_LayerHold_Desc");
@@ -6553,6 +6554,19 @@ public class Strings : INotifyPropertyChanged
     public string Menu_Keyboard_OpenPress_Short_Desc => Get("Menu_Keyboard_OpenPress_Short_Desc");
     public string Menu_Keyboard_OpenPress_Triple_Desc => Get("Menu_Keyboard_OpenPress_Triple_Desc");
     public string Menu_Keyboard_OpenPress_Single_Desc => Get("Menu_Keyboard_OpenPress_Single_Desc");
+    public string Menu_OpensWith_Caption => Get("Menu_OpensWith_Caption");
+    public string Menu_OpensWith_Empty_Push_Format => Get("Menu_OpensWith_Empty_Push_Format");
+    public string Menu_OpensWith_Empty_Press_Format => Get("Menu_OpensWith_Empty_Press_Format");
+    public string Menu_OpensWith_Empty_Touch_Format => Get("Menu_OpensWith_Empty_Touch_Format");
+    public string Menu_OpenPress_Tip => Get("Menu_OpenPress_Tip");
+    public string Menu_OpenPress_Press_Desc => Get("Menu_OpenPress_Press_Desc");
+    public string Menu_OpenPress_Release_Desc => Get("Menu_OpenPress_Release_Desc");
+    public string Menu_OpenPress_WhileHeld_Desc => Get("Menu_OpenPress_WhileHeld_Desc");
+    public string Menu_OpenPress_Hold_Desc => Get("Menu_OpenPress_Hold_Desc");
+    public string Menu_OpenPress_Short_Desc => Get("Menu_OpenPress_Short_Desc");
+    public string Menu_OpenPress_Double_Desc => Get("Menu_OpenPress_Double_Desc");
+    public string Menu_OpenPress_Triple_Desc => Get("Menu_OpenPress_Triple_Desc");
+    public string Menu_OpenPress_Single_Desc => Get("Menu_OpenPress_Single_Desc");
     public string Automation_Status_Off => Get("Automation_Status_Off");
     public string Automation_Names_Two_Format => Get("Automation_Names_Two_Format");
     public string Automation_Names_List_Format => Get("Automation_Names_List_Format");

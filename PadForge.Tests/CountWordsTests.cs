@@ -93,6 +93,9 @@ namespace PadForge.Tests
             ["SdlMapping_CopyNotReadInRows_Format"] = "{0} is a controller's name, and gives is the verb",
             ["Extras_Automation_Reason_TimedOut_Format"] = "{0} is UserInstall.HostCommandMs or UserInstall.CopyMs in seconds",
             ["Extras_Automation_Reason_NoPythonAnswered_Format"] = "{0} is UserInstall.PythonMs in seconds",
+            ["Menu_OpensWith_Empty_Push_Format"] = "{0} is the Steer With input's name, and opens is the verb",
+            ["Menu_OpensWith_Empty_Press_Format"] = "{0} is the Steer With input's name, and opens is the verb",
+            ["Menu_OpensWith_Empty_Touch_Format"] = "{0} is the Steer With input's name, and opens is the verb",
         };
 
         /// <summary>Every English string that puts a count before a plural

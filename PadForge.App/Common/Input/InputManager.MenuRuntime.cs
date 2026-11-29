@@ -117,10 +117,36 @@ namespace PadForge.Common.Input
             public string HostSigHotbar;
             public MappingSource SrcUp, SrcDown, SrcLeft, SrcRight;
             public MappingSource SrcX, SrcY, SrcEngage, SrcClick;
+            /// <summary>Opens With (#603): its one or two inputs, built from
+            /// the menu and rebuilt when one of its fields is replaced, and
+            /// its press state. A Radial Ring or a Touch Grid opens by it, and
+            /// a hotbar's Show or Hide reads it.</summary>
+            public readonly MenuOpenerState Opener = new();
+            public MenuOpenLeg OpenA, OpenB;
+            public bool OpenSigInitialized;
+            public string OpenSigDescriptor, OpenSigDevice, OpenSigAnd, OpenSigAndDevice;
+            public int OpenSigThreshold;
+            public KeyboardOpenPress OpenSigPress;
             /// <summary>Last tick timestamp. The fired provider treats a
             /// context nobody ticks (deleted menu, unmapped device) as
             /// expired so stale asserts can never wedge a row on.</summary>
             public long LastTickMs;
+        }
+
+        /// <summary>One input of Opens With (#603), read as the Keyboard menu
+        /// reads its own (OskLeg): its source at the press point, the same
+        /// source at the release point for a held press, the device it was
+        /// recorded on (empty for an "(Any Device)" input), and its press.</summary>
+        internal sealed class MenuOpenLeg
+        {
+            public MappingSource Src, HeldSrc;
+            public Guid Device;
+            public string DeviceString;
+            public bool Was;
+            /// <summary>The controller an input recorded on another controller
+            /// of the slot reads, found once and again only while it is
+            /// offline, so the poll takes no lock on the device list.</summary>
+            public UserDevice Other;
         }
 
         /// <summary>How long a context stays credible without a tick
@@ -574,6 +600,17 @@ namespace PadForge.Common.Input
                     // surface path even with the flag set.
                     bool layerHolds = def.LayerHoldsOpen && mask.Length > 0 && mask != "Base";
 
+                    // Opens With (#603). On a Radial Ring or a Touch Grid it
+                    // opens and closes the menu by its press, and the menu
+                    // then runs as a layer-held one does: the surface only
+                    // steers. A hotbar's Show or Hide reads it below.
+                    bool openerSet = EnsureMenuOpener(ctx, def);
+                    bool openerHeld = openerSet && OpenerHeld(ctx, ud, newState, slot);
+                    bool opensByOpener = openerSet && !ctx.IsHotbar;
+                    bool openerOpen = opensByOpener && MenuOpener.Step(ctx.Opener, def.OpenPress,
+                        KeyboardMenuDefaults.OpenPressMs(def), openerHeld, layerOk, nowMs);
+                    bool stayOpen = layerHolds || opensByOpener;
+
                     double dz = Math.Clamp(def.EngageDeadzonePercent, 1, 95) / 100.0;
                     double dx = 0, dy = 0;
                     bool physical;
@@ -593,8 +630,10 @@ namespace PadForge.Common.Input
                             => src != null
                                && (!deviceFree || HasAxesFor(ud, src, newState))
                                && SourceCoercion.EvaluateForButtonTarget(newState, src, 50, slot, ud.InstanceGuidString);
+                        // Show or Hide set in Opens With (#603) reads there,
+                        // one input or two held together.
                         MenuHotbar.Step(ctx.State, def, layerOk,
-                            HotbarHeld(ctx.SrcDown), HotbarHeld(ctx.SrcLeft),
+                            openerSet ? openerHeld : HotbarHeld(ctx.SrcDown), HotbarHeld(ctx.SrcLeft),
                             HotbarHeld(ctx.SrcRight), HotbarHeld(ctx.SrcUp), nowMs);
                         PublishMenuOverlay(slot, ud.InstanceGuid, def, ctx.State, ctx.State.HotbarShown, nowMs, engagedLayer);
                         continue;
@@ -624,16 +663,20 @@ namespace PadForge.Common.Input
                         // step-commit pulse.
                         if (def.Kind == MenuKind.Grid)
                         {
-                            MenuEvaluator.StepButtonPairGrid(ctx.State, def, layerOk,
+                            // With Opens With (#603) the grid steps only while
+                            // it is open.
+                            bool gridLive = opensByOpener ? layerOk && (layerHolds || openerOpen) : layerOk;
+                            MenuEvaluator.StepButtonPairGrid(ctx.State, def, gridLive,
                                 up, down, left, right, nowMs);
                             NoteMenuCommitLayer(slot, def, ctx.State, mask, layerOk, pulseSeqBefore, nowMs);
                             // The grid keeps its step-and-pulse contract in
                             // every mode. Only the overlay's lifetime follows
-                            // the stay-open flag (#413), so a layer-held
-                            // grid stays on screen between presses.
+                            // the stay-open flag (#413) and Opens With, so a
+                            // held-open grid stays on screen between presses.
                             bool pairPhysical = up || down || left || right;
-                            bool pairActive = MenuEvaluator.ComputeSurfaceActive(def, pairPhysical, layerOk);
-                            if (layerHolds && pairActive)
+                            bool pairActive = MenuEvaluator.ComputeSurfaceActive(def, pairPhysical, layerOk,
+                                opensByOpener, openerOpen);
+                            if (stayOpen && pairActive)
                                 pairActive = ResolveStayOpenDriver(slot, def.MenuId, ud.InstanceGuid, pairPhysical, nowMs);
                             PublishMenuOverlay(slot, ud.InstanceGuid, def, ctx.State, pairActive, nowMs, engagedLayer);
                             continue;
@@ -679,10 +722,11 @@ namespace PadForge.Common.Input
                         // IS the commit gesture (Steam: a stick inside the
                         // deadzone counts as untouched), so hysteresis there
                         // would break every no-click commit.
-                        // Not in stay-open mode (#413): State.Engaged stays
-                        // true at rest there, so the lowered threshold would
-                        // apply before any new deflection and misread it.
-                        bool centerNeedsHold = !layerHolds
+                        // Not in stay-open mode (#413, and Opens With, #603):
+                        // State.Engaged stays true at rest there, so the
+                        // lowered threshold would apply before any new
+                        // deflection and misread it.
+                        bool centerNeedsHold = !stayOpen
                             && def.Kind == MenuKind.Radial
                             && def.HasCenter
                             && def.FireType != MenuFireType.TouchRelease;
@@ -713,9 +757,9 @@ namespace PadForge.Common.Input
                             clicked = clickReads && SourceCoercion.EvaluateForButtonTarget(
                                 newState, ctx.SrcClick, 50, slot, ud.InstanceGuidString);
                         }
-                        else if (layerHolds && clickReads)
+                        else if (stayOpen && clickReads)
                         {
-                            // Stay-open (#413): the menu is open with the
+                            // Stay-open (#413, #603): the menu is open with the
                             // finger up, so a separately assigned click that
                             // is still held must read as held. Leaving it
                             // false here manufactured a click-release edge on
@@ -725,9 +769,10 @@ namespace PadForge.Common.Input
                         }
                     }
 
-                    bool surfaceActive = MenuEvaluator.ComputeSurfaceActive(def, physical, layerOk);
+                    bool surfaceActive = MenuEvaluator.ComputeSurfaceActive(def, physical, layerOk,
+                        opensByOpener, openerOpen);
                     bool publishActive = surfaceActive;
-                    if (layerHolds)
+                    if (stayOpen)
                     {
                         // Only the driving device (see _menuDrivers) hovers
                         // the resting center and publishes the overlay. A
@@ -869,12 +914,13 @@ namespace PadForge.Common.Input
                 ctx.SrcClick = null;
                 return;
             }
-            // A host / axis / click reassignment on a stay-open menu (#413)
-            // must not complete the previous physical interaction through
-            // the new sources. Surface-mode menus never hold state across a
-            // host edit worth preserving either, but only the stay-open case
-            // can misfire from it, so the reset is scoped to it.
-            if (def.LayerHoldsOpen) ctx.State.Reset();
+            // A host / axis / click reassignment on a stay-open menu (#413),
+            // or one Opens With holds open (#603), must not complete the
+            // previous physical interaction through the new sources.
+            // Surface-mode menus never hold state across a host edit worth
+            // preserving either, but only the stay-open case can misfire
+            // from it, so the reset is scoped to it.
+            if (def.LayerHoldsOpen || !string.IsNullOrWhiteSpace(def.OpenDescriptor)) ctx.State.Reset();
             ctx.HostSigHost = def.HostDescriptor;
             ctx.HostSigCustomX = def.CustomXDescriptor;
             ctx.HostSigCustomY = def.CustomYDescriptor;
@@ -959,6 +1005,99 @@ namespace PadForge.Common.Input
         {
             string d = MenuHotbar.ControlDescriptor(def, control);
             return d.Length > 0 ? new MappingSource { Descriptor = d } : null;
+        }
+
+        /// <summary>Builds Opens With's inputs for a menu context (#603), or
+        /// builds them again after an edit, and returns whether it is set.
+        /// The UI thread replaces each field it edits, so reference compares
+        /// find every edit and the poll allocates nothing. An edit starts the
+        /// press over, an input held then waiting for its release, and resets
+        /// a ring's or a grid's state, so the edit never reads as a release
+        /// that fires a cell. A hotbar's bar stays as it was.</summary>
+        private static bool EnsureMenuOpener(MenuTickContext ctx, MenuDefinitionEntry def)
+        {
+            if (ctx.OpenSigInitialized
+                && ReferenceEquals(ctx.OpenSigDescriptor, def.OpenDescriptor)
+                && ReferenceEquals(ctx.OpenSigDevice, def.OpenDeviceGuid)
+                && ReferenceEquals(ctx.OpenSigAnd, def.OpenAndDescriptor)
+                && ReferenceEquals(ctx.OpenSigAndDevice, def.OpenAndDeviceGuid)
+                && ctx.OpenSigThreshold == def.OpenThreshold
+                && ctx.OpenSigPress == def.OpenPress)
+                return ctx.OpenA != null;
+            bool edit = ctx.OpenSigInitialized;
+            ctx.OpenSigInitialized = true;
+            ctx.OpenSigDescriptor = def.OpenDescriptor;
+            ctx.OpenSigDevice = def.OpenDeviceGuid;
+            ctx.OpenSigAnd = def.OpenAndDescriptor;
+            ctx.OpenSigAndDevice = def.OpenAndDeviceGuid;
+            ctx.OpenSigThreshold = def.OpenThreshold;
+            ctx.OpenSigPress = def.OpenPress;
+            var open = KeyboardMenuDefaults.OpenInput(def);
+            int press = open.ThresholdPercent;
+            ctx.OpenA = open.IsEmpty ? null : OpenLeg(open.Descriptor, open.DeviceGuid, press);
+            ctx.OpenB = open.IsEmpty || !open.HasAnd ? null : OpenLeg(open.AndDescriptor, open.AndDeviceGuid, press);
+            ctx.Opener.Reset();
+            if (edit && !ctx.IsHotbar) ctx.State.Reset();
+            return ctx.OpenA != null;
+        }
+
+        /// <summary>One input of Opens With, as the Keyboard menu builds its
+        /// own (OskSources.Leg): pressed at the press point, let go at 70
+        /// percent of it.</summary>
+        private static MenuOpenLeg OpenLeg(string descriptor, string device, int press)
+        {
+            Guid g = Guid.Empty;
+            if (!string.IsNullOrWhiteSpace(device) && Guid.TryParse(device.Trim(), out var parsed))
+                g = parsed;
+            return new MenuOpenLeg
+            {
+                Src = OskSources.SourceOf(descriptor, press),
+                HeldSrc = OskSources.SourceOf(descriptor, OskSources.ReleasePercent(press)),
+                Device = g,
+                DeviceString = g == Guid.Empty ? null : g.ToString().ToLowerInvariant(),
+            };
+        }
+
+        /// <summary>Opens With's press on this context's device (#603): its
+        /// input held, or both inputs of a combination. Both read every poll,
+        /// so each keeps its hysteresis.</summary>
+        private bool OpenerHeld(MenuTickContext ctx, UserDevice ud, CustomInputState state, int slot)
+        {
+            bool a = OpenLegHeld(ctx.OpenA, ud, state, slot);
+            bool b = ctx.OpenB == null || OpenLegHeld(ctx.OpenB, ud, state, slot);
+            return a && b;
+        }
+
+        /// <summary>One input's press, by the Keyboard menu's rules (LegReads,
+        /// LegHeld): an input recorded on a controller reads that controller,
+        /// this device's state or, for another controller on the slot, its
+        /// latest, and an "(Any Device)" input reads this device when it has
+        /// what the input reads (#431).</summary>
+        private bool OpenLegHeld(MenuOpenLeg leg, UserDevice ud, CustomInputState state, int slot)
+        {
+            if (leg?.Src == null) return false;
+            var src = leg.Was ? leg.HeldSrc : leg.Src;
+            bool held;
+            if (leg.Device == Guid.Empty)
+                held = HasAxesFor(ud, leg.Src, state)
+                       && SourceCoercion.EvaluateForButtonTarget(state, src, KeyboardInput.DefaultThreshold,
+                           slot, ud.InstanceGuidString);
+            else if (leg.Device == ud.InstanceGuid)
+                held = SourceCoercion.EvaluateForButtonTarget(state, src, KeyboardInput.DefaultThreshold,
+                    slot, ud.InstanceGuidString);
+            else if (Array.IndexOf(GetAssignedSlotsSnapshot(leg.Device), slot) < 0)
+                held = false;
+            else
+            {
+                var other = leg.Other;
+                if (other == null || !other.IsOnline) leg.Other = other = FindUserDevice(leg.Device);
+                var otherState = other != null && other.IsOnline ? other.InputState : null;
+                held = otherState != null
+                       && SourceCoercion.EvaluateForButtonTarget(otherState, src, KeyboardInput.DefaultThreshold,
+                           slot, other.InstanceGuidString);
+            }
+            leg.Was = held;
+            return held;
         }
 
         /// <summary>The SourceCoercion.MenuItemFiredProvider body: true

@@ -61,8 +61,8 @@ namespace PadForge.Tests
             Assert.True(e.TryApplyRecorded(MenuEditorItem.MenuRecordTarget.HotbarFire, "Button 5"));
             Assert.Equal("Button 5", e.Entry.HotbarFireDescriptor);
             Assert.Equal("Button 5", e.HotbarFireSelected);
-            Assert.False(e.TryApplyRecorded(MenuEditorItem.MenuRecordTarget.HotbarShow, "Axis 2"));
-            Assert.Equal("", e.Entry.HotbarShowDescriptor);
+            Assert.False(e.TryApplyRecorded(MenuEditorItem.MenuRecordTarget.HotbarPrevious, "Axis 2"));
+            Assert.Equal("", e.Entry.HotbarPreviousDescriptor);
             e.ResetHotbarFireCommand.Execute(null);
             Assert.Equal("", e.Entry.HotbarFireDescriptor);
             Assert.Equal("Gamepad DPadUp", MenuHotbar.ControlDescriptor(e.Entry, HotbarControl.Fire));
@@ -77,7 +77,7 @@ namespace PadForge.Tests
             var e = Ring();
             e.KindIndex = 3;
             e.Entry.HostDescriptor = "Custom";
-            Assert.Equal(Strings.Instance.Menu_NotRecorded, e.HotbarShowSubtitle);
+            Assert.Equal(Strings.Instance.Menu_NotRecorded, e.OpenRow.Subtitle);
             Assert.False(e.ShowsCustomAxesRows);
         }
 

@@ -181,20 +181,20 @@ namespace PadForge.Services
                     if (names(m.DeviceGuid, m.HotbarPreviousDescriptor)) { m.HotbarPreviousDescriptor = ""; changed = true; }
                     if (names(m.DeviceGuid, m.HotbarNextDescriptor)) { m.HotbarNextDescriptor = ""; changed = true; }
                     if (names(m.DeviceGuid, m.HotbarFireDescriptor)) { m.HotbarFireDescriptor = ""; changed = true; }
-                    changed |= ClearKeyboardMenu(m, names);
+                    changed |= ClearMenuOpenerAndKeyboard(m, names);
                 }
             }
             return changed;
         }
 
-        /// <summary>A keyboard menu's inputs without the button (#566): Opens
-        /// With and every control of every layout, steering and pointers
+        /// <summary>A menu's own inputs without the button: Opens With on every
+        /// style (#603), a hotbar's Show or Hide among them, and a keyboard
+        /// menu's every control of every layout (#566), steering and pointers
         /// among them. An input reads on its own device, else the menu's. A
         /// combination that names the button goes whole, as a chord left with
         /// one leg would fire on that leg alone.</summary>
-        private static bool ClearKeyboardMenu(PadForge.Engine.Menus.MenuDefinitionEntry m, NamesButton names)
+        private static bool ClearMenuOpenerAndKeyboard(PadForge.Engine.Menus.MenuDefinitionEntry m, NamesButton names)
         {
-            if (m.Kind != PadForge.Engine.Menus.MenuKind.Keyboard) return false;
             bool changed = false;
             string On(string device) => string.IsNullOrEmpty(device) ? m.DeviceGuid : device;
             bool Names(PadForge.Engine.Menus.KeyboardInput input)
@@ -205,6 +205,7 @@ namespace PadForge.Services
                 PadForge.Engine.Menus.KeyboardMenuDefaults.SetOpenInput(m, PadForge.Engine.Menus.KeyboardInput.None);
                 changed = true;
             }
+            if (m.Kind != PadForge.Engine.Menus.MenuKind.Keyboard) return changed;
             foreach (PadForge.Engine.Menus.KeyboardLayout layout in Enum.GetValues(typeof(PadForge.Engine.Menus.KeyboardLayout)))
                 foreach (var a in PadForge.Engine.Menus.KeyboardMenuDefaults.Actions(layout))
                     if (Names(PadForge.Engine.Menus.KeyboardMenuDefaults.Effective(m, layout, a)))

@@ -92,13 +92,14 @@ namespace PadForge.ViewModels
             LayerHoldFireOptionsBacking = BuildLayerHoldFireOptions();
             KeyboardLayoutOptionsBacking = BuildKeyboardLayoutOptions();
             OpenPressOptionsBacking = BuildOpenPressOptions();
+            MenuOpenPressOptionsBacking = BuildMenuOpenPressOptions();
             HotbarFireOptionsBacking = BuildHotbarFireOptions();
         }
 
         /// <summary>Which input the freeform recorder is currently aimed
         /// at: the opener fold, one of the Custom steer axes, or the
         /// Click input.</summary>
-        public enum MenuRecordTarget { Host, CustomX, CustomY, Click, HotbarShow, HotbarPrevious, HotbarNext, HotbarFire }
+        public enum MenuRecordTarget { Host, CustomX, CustomY, Click, HotbarPrevious, HotbarNext, HotbarFire }
 
         public MenuEditorItem(MenuDefinitionEntry entry)
         {
@@ -236,6 +237,7 @@ namespace PadForge.ViewModels
             // The rows carry their labels, so they are made again in the new
             // language.
             RebuildKeyboardControls();
+            RaiseOpenerDependents();
         }
 
         private void OnEdited()
@@ -575,16 +577,25 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>The host row's label: "Opens With" in surface mode, where
-        /// the surface opens the menu, and "Steer With" in stay-open mode, where
-        /// the layer opens it and the surface only moves the highlight.</summary>
-        public string HostInputLabel => EffectiveLayerHoldsOpen
+        /// <summary>A Radial Ring or a Touch Grid: the styles Opens With opens
+        /// and Steer With steers (#603).</summary>
+        public bool IsRingOrGrid => Entry.Kind is MenuKind.Radial or MenuKind.Grid;
+
+        /// <summary>The host row's label. A Radial Ring and a Touch Grid read
+        /// "Steer With" (#603): their Opens With opens them, a layer that holds
+        /// them open does (#413), or, while both are unset, the host does, as
+        /// the line under Opens With says. A hotbar's host fills its empty
+        /// controls with its directions and reads "Opens With". A keyboard
+        /// shows no host row.</summary>
+        public string HostInputLabel => IsRingOrGrid
             ? Strings.Instance.Menu_Host_SteerWith
             : Strings.Instance.Menu_HostInput;
 
         public string HostInputTip => EffectiveLayerHoldsOpen
             ? Strings.Instance.Menu_Host_SteerWith_Tip
-            : Strings.Instance.Menu_HostInput_Tip;
+            : IsRingOrGrid
+                ? Strings.Instance.Menu_Host_SteerWith_OpenerTip
+                : Strings.Instance.Menu_HostInput_Tip;
 
         public string HostInputCaption => EffectiveLayerHoldsOpen
             ? Strings.Instance.Menu_Host_SteerWith_Caption
@@ -685,6 +696,8 @@ namespace PadForge.ViewModels
             // Fire Mode does not apply, a recorded axis host says it does.
             OnPropertyChanged(nameof(IsButtonPairGrid));
             OnPropertyChanged(nameof(SelectedFireDescription));
+            // The line under an empty Opens With names the host (#603).
+            _openRow?.RaiseSubtitle();
         }
 
         public MenuHostOption SelectedHost
@@ -708,6 +721,7 @@ namespace PadForge.ViewModels
                 OnPropertyChanged(nameof(IsCustomHost)); OnPropertyChanged(nameof(ShowsCustomAxesRows));
                 OnPropertyChanged(nameof(IsButtonPairGrid));
                 OnPropertyChanged(nameof(SelectedFireDescription));
+                _openRow?.RaiseSubtitle();
                 RefreshInputChoices();
                 OnEdited();
             }
@@ -829,7 +843,6 @@ namespace PadForge.ViewModels
                     OnEdited();
                     return true;
 
-                case MenuRecordTarget.HotbarShow:
                 case MenuRecordTarget.HotbarPrevious:
                 case MenuRecordTarget.HotbarNext:
                 case MenuRecordTarget.HotbarFire:

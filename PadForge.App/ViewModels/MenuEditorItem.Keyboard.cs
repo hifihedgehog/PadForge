@@ -56,6 +56,60 @@ namespace PadForge.ViewModels
         /// Mode, Show Labels, the cell bindings and the opener rows.</summary>
         public bool IsCellMenu => !IsKeyboard;
 
+        /// <summary>The Opens With row of the Opens block: a keyboard's (#566),
+        /// and a Radial Ring's or a Touch Grid's (#603). A hotbar shows the
+        /// same row as its Show or Hide.</summary>
+        public bool ShowsOpensWithRow => !IsHotbar;
+
+        /// <summary>Opens On: a keyboard's always, and a Radial Ring's or a
+        /// Touch Grid's once Opens With is set, since an empty one leaves the
+        /// menu to its host (#603).</summary>
+        public bool ShowsOpensOnRow => IsKeyboard
+            || (IsRingOrGrid && !KeyboardMenuDefaults.OpenInput(Entry).IsEmpty);
+
+        /// <summary>Opens With's tooltip, the keyboard's own or a menu's.</summary>
+        public string OpensWithTip => IsKeyboard
+            ? Strings.Instance.Menu_Keyboard_OpensWith_Caption
+            : Strings.Instance.Menu_OpensWith_Caption;
+
+        /// <summary>Opens On's tooltip, the keyboard's own or a menu's.</summary>
+        public string OpenPressTip => IsKeyboard
+            ? Strings.Instance.Menu_Keyboard_OpenPress_Tip
+            : Strings.Instance.Menu_OpenPress_Tip;
+
+        /// <summary>The line under an empty Opens With. A keyboard opens by no
+        /// input then. A Radial Ring or a Touch Grid opens by its host, as it
+        /// did before Opens With (#603), and the line says how: a stick or
+        /// Custom Axes pushed, the D-pad or the face buttons pressed, a
+        /// touchpad touched. A hotbar's Show or Hide reads its host's down
+        /// direction.</summary>
+        internal string EmptyOpenerText()
+        {
+            var s = Strings.Instance;
+            if (IsKeyboard) return s.Menu_NotRecorded;
+            if (IsHotbar) return HotbarShowEmptyText;
+            var host = SelectedHost;
+            string d = host.Descriptor ?? "";
+            if (host.IsTouchpad) return string.Format(s.Menu_OpensWith_Empty_Touch_Format, host.Label);
+            if (d is "Gamepad DPad" or "Gamepad Diamond") return string.Format(s.Menu_OpensWith_Empty_Press_Format, host.Label);
+            return string.Format(s.Menu_OpensWith_Empty_Push_Format, host.Label);
+        }
+
+        /// <summary>Re-reads Opens With and what follows it after the style or
+        /// the language changed: the row itself, whose input a hotbar reads
+        /// from its Show or Hide (#603), Opens On's row, and the line under an
+        /// empty Opens With.</summary>
+        private void RaiseOpenerDependents()
+        {
+            OnPropertyChanged(nameof(ShowsOpensWithRow));
+            OnPropertyChanged(nameof(ShowsOpensOnRow));
+            OnPropertyChanged(nameof(OpensWithTip));
+            OnPropertyChanged(nameof(OpenPressTip));
+            OnPropertyChanged(nameof(OpenPressOptions));
+            OnPropertyChanged(nameof(OpenPressIndex));
+            _openRow?.Refresh();
+        }
+
         /// <summary>Click Input: a keyboard types with its own controls, and a
         /// hotbar fires with its Fire control.</summary>
         public bool ShowsClickRow => !IsKeyboard && !IsHotbar;
@@ -104,8 +158,12 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(KeyboardLayoutIndex));
             OnPropertyChanged(nameof(KeyboardLayoutDescription));
             OnPropertyChanged(nameof(PosYPercent));
+            OnPropertyChanged(nameof(IsRingOrGrid));
+            OnPropertyChanged(nameof(HostInputLabel));
+            OnPropertyChanged(nameof(HostInputTip));
             RefreshHostOptions();
             RebuildKeyboardControls();
+            RaiseOpenerDependents();
         }
 
         // ── Layout ───────────────────────────────────────────────
@@ -173,7 +231,27 @@ namespace PadForge.ViewModels
             };
         }
 
-        public IReadOnlyList<MenuIntOption> OpenPressOptions => OpenPressOptionsBacking;
+        private static IReadOnlyList<MenuIntOption> MenuOpenPressOptionsBacking = BuildMenuOpenPressOptions();
+
+        /// <summary>The same press modes on a Radial Ring or a Touch Grid
+        /// (#603), each saying what it does to the menu.</summary>
+        private static IReadOnlyList<MenuIntOption> BuildMenuOpenPressOptions()
+        {
+            var s = Strings.Instance;
+            return new[]
+            {
+                new MenuIntOption { Value = (int)KeyboardOpenPress.Press, Label = s.Macro_OnPress, Description = s.Menu_OpenPress_Press_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.Release, Label = s.Macro_OnRelease, Description = s.Menu_OpenPress_Release_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.WhileHeld, Label = s.Macro_WhileHeld, Description = s.Menu_OpenPress_WhileHeld_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.Hold, Label = s.Macro_HoldForMs, Description = s.Menu_OpenPress_Hold_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.ShortPress, Label = s.Macro_ShortPress, Description = s.Menu_OpenPress_Short_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.DoublePress, Label = s.Macro_DoublePress, Description = s.Menu_OpenPress_Double_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.TriplePress, Label = s.Macro_TriplePress, Description = s.Menu_OpenPress_Triple_Desc },
+                new MenuIntOption { Value = (int)KeyboardOpenPress.SinglePress, Label = s.Macro_SinglePress, Description = s.Menu_OpenPress_Single_Desc },
+            };
+        }
+
+        public IReadOnlyList<MenuIntOption> OpenPressOptions => IsKeyboard ? OpenPressOptionsBacking : MenuOpenPressOptionsBacking;
 
         private const int LastOpenPress = (int)KeyboardOpenPress.SinglePress;
 
@@ -470,8 +548,12 @@ namespace PadForge.ViewModels
             }
             else
             {
-                if (KeyboardMenuDefaults.OpenInput(Entry).SameAs(input)) return;
+                if (row.Input.SameAs(input)) return;
                 KeyboardMenuDefaults.SetOpenInput(Entry, input);
+                // A hotbar's Show or Hide saved before Opens With took it
+                // goes with the first edit, so the two never disagree (#603).
+                if (IsHotbar) Entry.HotbarShowDescriptor = "";
+                OnPropertyChanged(nameof(ShowsOpensOnRow));
             }
             row.Refresh();
             // A control that now shares an input with Move the Keyboard reads
@@ -788,9 +870,13 @@ namespace PadForge.ViewModels
         /// <summary>The row's id for UI Automation, stable across languages.</summary>
         public string AutomationId => "MenuKeyboard_" + (Action?.ToString() ?? "OpensWith");
 
+        /// <summary>The row's input. Opens With on a hotbar is its Show or
+        /// Hide, which reads one saved before Opens With took it (#603).</summary>
         public KeyboardInput Input => Action is { } a
             ? KeyboardMenuDefaults.Effective(_owner.Entry, Layout, a)
-            : KeyboardMenuDefaults.OpenInput(_owner.Entry);
+            : _owner.IsHotbar
+                ? MenuHotbar.ShowInput(_owner.Entry)
+                : KeyboardMenuDefaults.OpenInput(_owner.Entry);
 
         public KeyboardInput Default => Action is { } a ? KeyboardMenuDefaults.DefaultInput(Layout, a) : KeyboardInput.None;
 
@@ -816,10 +902,27 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>The device the input is read on, or, while the row records,
-        /// what to do.</summary>
-        public string Subtitle => IsRecording
-            ? (RecordsAnAxis ? Strings.Instance.Menu_Keyboard_RecordingAxisPrompt : Strings.Instance.Menu_Keyboard_RecordingPrompt)
-            : _owner.KeyboardSubtitle(Input);
+        /// what to do. An empty Opens With says what opens the menu instead
+        /// (<see cref="MenuEditorItem.EmptyOpenerText"/>).</summary>
+        public string Subtitle
+        {
+            get
+            {
+                if (IsRecording)
+                    return RecordsAnAxis ? Strings.Instance.Menu_Keyboard_RecordingAxisPrompt : Strings.Instance.Menu_Keyboard_RecordingPrompt;
+                var input = Input;
+                return IsOpensWith && input.IsEmpty ? _owner.EmptyOpenerText() : _owner.KeyboardSubtitle(input);
+            }
+        }
+
+        /// <summary>Opens With's tooltip, the keyboard's or a menu's (#603).</summary>
+        public string OpenerTip => _owner.OpensWithTip;
+
+        internal void RaiseSubtitle()
+        {
+            OnPropertyChanged(nameof(Subtitle));
+            OnPropertyChanged(nameof(OpenerTip));
+        }
 
         /// <summary>The reset button's name: what the default is.</summary>
         public string ResetTip => string.Format(Strings.Instance.Menu_Keyboard_Reset_Format, Label,
@@ -907,6 +1010,7 @@ namespace PadForge.ViewModels
             }
             OnPropertyChanged(nameof(Input));
             OnPropertyChanged(nameof(Subtitle));
+            OnPropertyChanged(nameof(OpenerTip));
             OnPropertyChanged(nameof(ResetTip));
             OnPropertyChanged(nameof(ShowsThreshold));
             OnPropertyChanged(nameof(ThresholdPercent));

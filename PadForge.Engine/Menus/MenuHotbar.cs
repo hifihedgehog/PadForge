@@ -244,8 +244,23 @@ namespace PadForge.Engine.Menus
             return BoundedReads.Wedge(center, 45.0, 90.0 / 50.0, press, release, gate, pair);
         }
 
+        /// <summary>Show or Hide as an input (#603): Opens With when it is set,
+        /// one input or two held together, else the Show or Hide saved before
+        /// Opens With took it, read on the menu's device. Empty when neither
+        /// is set, and the control then reads the host's down direction
+        /// (<see cref="ControlDescriptor"/>).</summary>
+        public static KeyboardInput ShowInput(MenuDefinitionEntry def)
+        {
+            if (def == null) return KeyboardInput.None;
+            var open = KeyboardMenuDefaults.OpenInput(def);
+            if (!open.IsEmpty) return open;
+            string own = (def.HotbarShowDescriptor ?? "").Trim();
+            return own.Length > 0 ? new KeyboardInput(own) : KeyboardInput.None;
+        }
+
         /// <summary>The input a control reads: the menu's own, else the
-        /// host's.</summary>
+        /// host's. A Show or Hide set in Opens With is read there instead
+        /// (<see cref="ShowInput"/>).</summary>
         public static string ControlDescriptor(MenuDefinitionEntry def, HotbarControl control)
         {
             if (def == null) return "";

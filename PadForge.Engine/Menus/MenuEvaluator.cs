@@ -122,6 +122,20 @@ namespace PadForge.Engine.Menus
             return layerOk && (layerHolds || physical);
         }
 
+        /// <summary>Whether a menu is open this frame, with Opens With
+        /// (#603). Set, it holds the menu open in the surface's place, so the
+        /// surface only steers, and the layer gate still applies. A layer that
+        /// holds the menu open holds it either way.</summary>
+        public static bool ComputeSurfaceActive(MenuDefinitionEntry def, bool physical, bool layerOk,
+            bool openerSet, bool openerOpen)
+        {
+            if (!openerSet) return ComputeSurfaceActive(def, physical, layerOk);
+            if (def == null) return false;
+            string mask = def.LayerMask ?? "";
+            bool layerHolds = def.LayerHoldsOpen && mask.Length > 0 && mask != "Base";
+            return layerOk && (layerHolds || openerOpen);
+        }
+
         /// <summary>Advances one SURFACE-mode menu's state for this poll frame.
         /// <paramref name="surfaceActive"/> = physically engaged AND the
         /// hosting layer active; a layer ending therefore lands here as a

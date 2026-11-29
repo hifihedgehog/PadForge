@@ -339,14 +339,18 @@ namespace PadForge.Tests
             // data or asks whether there is one.
             Assert.DoesNotContain(section.Descendants(), e => (string)e.Attribute("DataContext") == "{Binding SelectedAction}");
             Assert.DoesNotContain(section.Descendants().SelectMany(e => e.Attributes()), a => a.Value.Contains("DataContext.SelectedAction", StringComparison.Ordinal));
-            // A keyboard menu's Opens With row takes its opener's row as its
-            // data inside a border that shows by the menu's own style, so it
-            // asks no other element, and the editor with no menu picked has no
-            // lookup that finds nothing.
-            var openRow = Assert.Single(section.Descendants(), e => (string)e.Attribute("DataContext") == "{Binding OpenRow}");
-            Assert.Null(openRow.Attribute("Visibility"));
-            Assert.Equal("Border", openRow.Parent!.Name.LocalName);
-            Assert.Equal("{Binding IsKeyboard, Converter={StaticResource BoolToVisibilityConverter}}", (string)openRow.Parent.Attribute("Visibility"));
+            // Opens With takes its opener's row as its data inside a parent
+            // that shows by the menu's own style, so it asks no other element,
+            // and the editor with no menu picked has no lookup that finds
+            // nothing: the Opens With row of a keyboard, a ring and a grid
+            // (#566, #603), and a hotbar's Show or Hide, the same row (#603).
+            var openRows = section.Descendants().Where(e => (string)e.Attribute("DataContext") == "{Binding OpenRow}").ToList();
+            Assert.Equal(2, openRows.Count);
+            Assert.All(openRows, r => Assert.Null(r.Attribute("Visibility")));
+            Assert.Equal("Border", openRows[0].Parent!.Name.LocalName);
+            Assert.Equal("{Binding ShowsOpensWithRow, Converter={StaticResource BoolToVisibilityConverter}}", (string)openRows[0].Parent.Attribute("Visibility"));
+            Assert.Equal("FlexLinePanel", openRows[1].Parent!.Name.LocalName);
+            Assert.Equal("{Binding IsHotbar, Converter={StaticResource BoolToVisibilityConverter}}", (string)openRows[1].Parent.Attribute("Visibility"));
             Assert.DoesNotContain(section.Descendants().SelectMany(e => e.Attributes()), a => a.Value.Contains("ElementName=MenuEditorHost", StringComparison.Ordinal));
 
             Assert.Matches(@"private void RenameName_Click\(object sender, RoutedEventArgs e\)\s*\{\s*if \(\(sender as FrameworkElement\)\?\.Tag is not TextBox box\) return;\s*box\.Focus\(\);\s*box\.SelectAll\(\);", Code());
@@ -481,7 +485,7 @@ namespace PadForge.Tests
             var opensRows = Assert.Single(opens.Elements()).Elements().Skip(1).ToList();
             Assert.Equal(new[]
                 {
-                    "", "IsKeyboard", "IsKeyboard", "IsKeyboard", "IsKeyboard", "IsKeyboard",
+                    "", "IsKeyboard", "IsKeyboard", "ShowsOpensWithRow", "ShowsOpensOnRow", "IsKeyboard",
                     "IsCellMenu", "ShowsCustomAxesRows", "ShowsCustomAxesRows",
                     "IsHotbar", "IsHotbar", "IsHotbar", "IsHotbar", "IsHotbar", "IsHotbar", "IsHotbar", "ShowsHostHalfRow",
                 },
@@ -537,7 +541,7 @@ namespace PadForge.Tests
             // own.
             string[] captions =
             {
-                "Menu_Style_Caption", "Menu_Keyboard_OpensWith_Caption", "Menu_OpenOnTextFocus_Caption", "HostInputCaption",
+                "Menu_Style_Caption", "OpenerTip", "Menu_OpenOnTextFocus_Caption", "HostInputCaption",
                 "Menu_Hotbar_Caption", "Menu_TypesThrough_Caption", "Menu_FunctionRow_Caption", "Menu_WordSuggestions_Caption",
                 "Menu_Keyboard_Overlay_Caption",
             };

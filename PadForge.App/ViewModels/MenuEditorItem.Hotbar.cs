@@ -7,8 +7,10 @@ namespace PadForge.ViewModels
 {
     /// <summary>
     /// The Hotbar style: Steam Input's hotbar as a menu. Four controls run it,
-    /// Show or Hide, Previous, Next and Fire, each any button-family input on
-    /// the slot's devices. A control left empty reads the opener's direction
+    /// Show or Hide, Previous, Next and Fire. Show or Hide is Opens With's row
+    /// (#603): any input on the slot's devices, or two held together
+    /// (<see cref="MenuHotbar.ShowInput"/>). The other three each take any
+    /// button-family input. A control left empty reads the opener's direction
     /// (<see cref="MenuHotbar.DefaultControl"/>): Down, Left, Right and Up.
     /// The Click Input and stay-open rows hide, since the bar is shown and
     /// fired by its own controls.
@@ -43,19 +45,17 @@ namespace PadForge.ViewModels
 
         private void RaiseHotbarControls()
         {
-            RaiseCustomInput(MenuRecordTarget.HotbarShow);
             RaiseCustomInput(MenuRecordTarget.HotbarPrevious);
             RaiseCustomInput(MenuRecordTarget.HotbarNext);
             RaiseCustomInput(MenuRecordTarget.HotbarFire);
         }
 
         private static bool IsHotbarTarget(MenuRecordTarget t)
-            => t is MenuRecordTarget.HotbarShow or MenuRecordTarget.HotbarPrevious
-                 or MenuRecordTarget.HotbarNext or MenuRecordTarget.HotbarFire;
+            => t is MenuRecordTarget.HotbarPrevious or MenuRecordTarget.HotbarNext
+                 or MenuRecordTarget.HotbarFire;
 
         private string HotbarDescriptor(MenuRecordTarget t) => t switch
         {
-            MenuRecordTarget.HotbarShow => Entry.HotbarShowDescriptor,
             MenuRecordTarget.HotbarPrevious => Entry.HotbarPreviousDescriptor,
             MenuRecordTarget.HotbarNext => Entry.HotbarNextDescriptor,
             _ => Entry.HotbarFireDescriptor,
@@ -68,7 +68,6 @@ namespace PadForge.ViewModels
             if (HotbarDescriptor(t) == value) return false;
             switch (t)
             {
-                case MenuRecordTarget.HotbarShow: Entry.HotbarShowDescriptor = value; break;
                 case MenuRecordTarget.HotbarPrevious: Entry.HotbarPreviousDescriptor = value; break;
                 case MenuRecordTarget.HotbarNext: Entry.HotbarNextDescriptor = value; break;
                 default: Entry.HotbarFireDescriptor = value; break;
@@ -82,7 +81,6 @@ namespace PadForge.ViewModels
         {
             var control = t switch
             {
-                MenuRecordTarget.HotbarShow => HotbarControl.Show,
                 MenuRecordTarget.HotbarPrevious => HotbarControl.Previous,
                 MenuRecordTarget.HotbarNext => HotbarControl.Next,
                 _ => HotbarControl.Fire,
@@ -92,8 +90,13 @@ namespace PadForge.ViewModels
                 hostHasIt ? Strings.Instance.Menu_ClickDefault : Strings.Instance.Menu_NotRecorded);
         }
 
-        public System.ComponentModel.ICollectionView HotbarShowChoicesView
-            => BuildChoicesView(BuildInputChoices(analog: false, Entry.HotbarShowDescriptor));
+        /// <summary>Under an empty Show or Hide, Opens With's row on a hotbar
+        /// (#603): "(host default)" when the opener has a down direction,
+        /// "(not set)" when it has none.</summary>
+        internal string HotbarShowEmptyText => MenuHotbar.DefaultControl(Entry, HotbarControl.Show).Length > 0
+            ? Strings.Instance.Menu_ClickDefault
+            : Strings.Instance.Menu_NotRecorded;
+
         public System.ComponentModel.ICollectionView HotbarPreviousChoicesView
             => BuildChoicesView(BuildInputChoices(analog: false, Entry.HotbarPreviousDescriptor));
         public System.ComponentModel.ICollectionView HotbarNextChoicesView
@@ -101,11 +104,6 @@ namespace PadForge.ViewModels
         public System.ComponentModel.ICollectionView HotbarFireChoicesView
             => BuildChoicesView(BuildInputChoices(analog: false, Entry.HotbarFireDescriptor));
 
-        public string HotbarShowSelected
-        {
-            get => Entry.HotbarShowDescriptor ?? "";
-            set => SetCustomInput(MenuRecordTarget.HotbarShow, value);
-        }
         public string HotbarPreviousSelected
         {
             get => Entry.HotbarPreviousDescriptor ?? "";
@@ -122,28 +120,23 @@ namespace PadForge.ViewModels
             set => SetCustomInput(MenuRecordTarget.HotbarFire, value);
         }
 
-        public string HotbarShowSubtitle => HotbarSubtitle(MenuRecordTarget.HotbarShow);
         public string HotbarPreviousSubtitle => HotbarSubtitle(MenuRecordTarget.HotbarPrevious);
         public string HotbarNextSubtitle => HotbarSubtitle(MenuRecordTarget.HotbarNext);
         public string HotbarFireSubtitle => HotbarSubtitle(MenuRecordTarget.HotbarFire);
 
-        public string HotbarShowRecordIcon => IconFor(MenuRecordTarget.HotbarShow);
         public string HotbarPreviousRecordIcon => IconFor(MenuRecordTarget.HotbarPrevious);
         public string HotbarNextRecordIcon => IconFor(MenuRecordTarget.HotbarNext);
         public string HotbarFireRecordIcon => IconFor(MenuRecordTarget.HotbarFire);
 
-        public string HotbarShowRecordText => TextFor(MenuRecordTarget.HotbarShow);
         public string HotbarPreviousRecordText => TextFor(MenuRecordTarget.HotbarPrevious);
         public string HotbarNextRecordText => TextFor(MenuRecordTarget.HotbarNext);
         public string HotbarFireRecordText => TextFor(MenuRecordTarget.HotbarFire);
 
         private void RaiseHotbarRecordGlyphs()
         {
-            OnPropertyChanged(nameof(HotbarShowRecordIcon));
             OnPropertyChanged(nameof(HotbarPreviousRecordIcon));
             OnPropertyChanged(nameof(HotbarNextRecordIcon));
             OnPropertyChanged(nameof(HotbarFireRecordIcon));
-            OnPropertyChanged(nameof(HotbarShowRecordText));
             OnPropertyChanged(nameof(HotbarPreviousRecordText));
             OnPropertyChanged(nameof(HotbarNextRecordText));
             OnPropertyChanged(nameof(HotbarFireRecordText));
@@ -153,11 +146,6 @@ namespace PadForge.ViewModels
         {
             switch (t)
             {
-                case MenuRecordTarget.HotbarShow:
-                    OnPropertyChanged(nameof(HotbarShowChoicesView));
-                    OnPropertyChanged(nameof(HotbarShowSelected));
-                    OnPropertyChanged(nameof(HotbarShowSubtitle));
-                    break;
                 case MenuRecordTarget.HotbarPrevious:
                     OnPropertyChanged(nameof(HotbarPreviousChoicesView));
                     OnPropertyChanged(nameof(HotbarPreviousSelected));
@@ -175,10 +163,6 @@ namespace PadForge.ViewModels
                     break;
             }
         }
-
-        public RelayCommand ResetHotbarShowCommand => _resetHotbarShow ??= new RelayCommand(
-            () => SetCustomInput(MenuRecordTarget.HotbarShow, ""));
-        private RelayCommand _resetHotbarShow;
 
         public RelayCommand ResetHotbarPreviousCommand => _resetHotbarPrevious ??= new RelayCommand(
             () => SetCustomInput(MenuRecordTarget.HotbarPrevious, ""));

@@ -322,10 +322,14 @@ namespace PadForge.Tests
             Assert.True(vm.LayerHoldsOpen);
             Assert.True(vm.EffectiveLayerHoldsOpen);
             Assert.Equal(Strings.Instance.Menu_Host_SteerWith, vm.HostInputLabel);
+            Assert.Equal(Strings.Instance.Menu_Host_SteerWith_Tip, vm.HostInputTip);
 
             vm.LayerMask = "";
             Assert.False(vm.Entry.LayerHoldsOpen, "clearing the gate clears the flag");
-            Assert.Equal(Strings.Instance.Menu_HostInput, vm.HostInputLabel);
+            // A ring reads Steer With either way (#603). The tooltip says
+            // what opens it: the layer, or Opens With, else the host.
+            Assert.Equal(Strings.Instance.Menu_Host_SteerWith, vm.HostInputLabel);
+            Assert.Equal(Strings.Instance.Menu_Host_SteerWith_OpenerTip, vm.HostInputTip);
         }
 
         [Fact]

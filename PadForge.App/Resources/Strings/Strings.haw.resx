@@ -1317,7 +1317,7 @@
   <data name="Extras_Crosshair_DotSize" xml:space="preserve"><value>Nui</value></data>
   <data name="Extras_Crosshair_Picture" xml:space="preserve"><value>Kiʻi</value></data>
   <data name="Extras_Crosshair_NoPictureChosen" xml:space="preserve"><value>ʻAʻohe kiʻi i koho ʻia</value></data>
-  <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Nā kiʻi (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|All Files (*.*)|*.*</value></data>
+  <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Nā kiʻi (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|Nā faila a pau (*.*)|*.*</value></data>
   <data name="Extras_Crosshair_PictureSize" xml:space="preserve"><value>Nui</value></data>
   <data name="Extras_Crosshair_Width" xml:space="preserve"><value>Laulā</value></data>
   <data name="Extras_Crosshair_Height" xml:space="preserve"><value>Kiʻekiʻe</value></data>
@@ -1516,7 +1516,7 @@
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Hoʻopiha i ka pākū</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Hōʻike i ke kiʻi holoʻokoʻa</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Hoʻomālō i ke ana o ka pākū</value></data>
-  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Nā kiʻi (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|All Files (*.*)|*.*</value></data>
+  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Nā kiʻi (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Nā faila a pau (*.*)|*.*</value></data>
   <data name="FlydigiScreen_Send" xml:space="preserve"><value>Hoʻouna</value></data>
   <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Ke hoʻomaka nei…</value></data>
   <data name="FlydigiScreen_Step_Writing_Format" xml:space="preserve"><value>Ke hoʻouna nei i ke kiʻi… {0}%</value></data>
@@ -1566,7 +1566,7 @@
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Hoʻohālike i ke kiʻi</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>Lawe i nā waihoʻoluʻu ʻehā mai ke kiʻi.</value></data>
   <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Koho i kekahi waihoʻoluʻu</value></data>
-  <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Nā kiʻi (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|All Files (*.*)|*.*</value></data>
+  <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Nā kiʻi (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Nā faila a pau (*.*)|*.*</value></data>
   <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>ʻAʻole hiki iā PadForge ke heluhelu i kēlā faila ma ke ʻano he kiʻi.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>ʻAʻole i hiki ke wehe, heluhelu a hoʻonohonoho ʻia kekahi hāmeʻa. Aia kona inoa ma ka moʻolelo nānā pilikia.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Ua loaʻa iā {0} kekahi hewa. Aia ke kumu ma ka moʻolelo nānā pilikia.</value></data>

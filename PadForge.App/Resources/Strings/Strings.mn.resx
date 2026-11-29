@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge-ийн эхлүүлээгүй {0} процессоос ирсэн түлхүүрээс татгалзсан</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Залгаас нэмэх</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Залгаасыг дахин зөвшөөрөх</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Энэ програм хөдөлгүүр ажиллах бүрд таны эрхээр ажиллана.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Таныг зөвшөөрснөөс хойш файл өөрчлөгдсөн. Энэ програм хөдөлгүүр ажиллах бүрд таны эрхээр ажиллана.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Энэ програм хөдөлгүүр ажиллах бүрд PadForge-ийн администраторын эрхээр ажиллана.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Таныг зөвшөөрснөөс хойш файл өөрчлөгдсөн. Энэ програм хөдөлгүүр ажиллах бүрд PadForge-ийн администраторын эрхээр ажиллана.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Гарын үсэг зурсан: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Гарын үсэггүй</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Сонгох</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Удирдлага дарна уу…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Сонгоогүй</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Залгаас нэмэх эсвэл түүний файлыг энэ хуудас руу чирж оруулна уу. PadForge түүний зам, гарын үсэг зурсан этгээд болон SHA-256 утгыг харуулж, ажиллуулахаас өмнө танаас асууна. Залгаас PadForge-ийн бус таны эрхээр ажиллана.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Залгаас нэмэх эсвэл түүний файлыг энэ хуудас руу чирж оруулна уу. PadForge түүний зам, гарын үсэг зурсан этгээд болон SHA-256 утгыг харуулж, ажиллуулахаас өмнө танаас асууна. Залгаас PadForge-ийн администраторын эрхээр ажиллана.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Асуудлын бичлэгийг түүнийг үүсгэсэн төхөөрөмжүүдийн дүрээр, тэдний цаг хугацааны дагуу дахин тоглуулна.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Ажиллаж байна.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Гараар ажиллаж байна.</value></data>
@@ -6098,9 +6098,9 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Туннель</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Байхгүй</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Миний буулгах хаяг</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Таны эрхээр эхэлж байна.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Таны эрхээр ажиллаж байна. Эхлэх бүрд хаяг нь ижил хэвээр байна.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Таны эрхээр ажиллаж байна. Түргэн туннель эхлэх бүрдээ шинэ хаяг авдаг тул туслахыг дахин нэмэх шаардлагатай болно.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Эхэлж байна.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ажиллаж байна. Эхлэх бүрд хаяг нь ижил хэвээр байна.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ажиллаж байна. Түргэн туннель эхлэх бүрдээ шинэ хаяг авдаг тул туслахыг дахин нэмэх шаардлагатай болно.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Зогссон.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Зогссон. Сүүлчийн мөр нь: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Эхлүүлж чадсангүй.</value></data>
@@ -6199,7 +6199,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Дуунууд{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Дүрсүүд{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Бусад системд зориулсан {0:N0} мөрийг алгасна.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows үүнийг таны өөрийн эрхээр эхлүүлсэнгүй.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows үүнийг эхлүүлсэнгүй.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Энэ нь {0} секундийн дотор дуусаагүй.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Энэ нь {0} кодоор дуусаж, шалтгаан өгсөнгүй.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} дахь тохиргоог уншиж чадахгүй тул файлыг хэвээр нь үлдээсэн.</value></data>

@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ప్రారంభించని ప్రాసెస్ {0} నుండి దాని కీని నిరాకరించింది</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ప్లగిన్ జోడించు</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>ప్లగిన్‌ను మళ్లీ ఆమోదించండి</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ఇంజిన్ నడిచినప్పుడల్లా ఈ ప్రోగ్రామ్ మీ హక్కులతో నడుస్తుంది.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>మీరు ఆమోదించిన తర్వాత ఫైల్ మారింది. ఇంజిన్ నడిచినప్పుడల్లా ఈ ప్రోగ్రామ్ మీ హక్కులతో నడుస్తుంది.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ఇంజిన్ నడిచినప్పుడల్లా ఈ ప్రోగ్రామ్ PadForge అడ్మినిస్ట్రేటర్ హక్కులతో నడుస్తుంది.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>మీరు ఆమోదించిన తర్వాత ఫైల్ మారింది. ఇంజిన్ నడిచినప్పుడల్లా ఈ ప్రోగ్రామ్ PadForge అడ్మినిస్ట్రేటర్ హక్కులతో నడుస్తుంది.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ఫైల్: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>సంతకం చేసినది: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>సంతకం లేదు</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>ఎంచుకో</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ఒక నియంత్రణను నొక్కు…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>ఎంచుకోలేదు</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ప్లగిన్ జోడించండి, లేదా దాని ఫైల్‌ను ఈ పేజీపై వదలండి. PadForge దాని మార్గం, సంతకం చేసినవారు, SHA-256 చూపిస్తుంది, నడిపే ముందు మిమ్మల్ని అడుగుతుంది. ప్లగిన్ మీ హక్కులతో నడుస్తుంది, PadForge హక్కులతో కాదు.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ప్లగిన్ జోడించండి, లేదా దాని ఫైల్‌ను ఈ పేజీపై వదలండి. PadForge దాని మార్గం, సంతకం చేసినవారు, SHA-256 చూపిస్తుంది, నడిపే ముందు మిమ్మల్ని అడుగుతుంది. ప్లగిన్ PadForge అడ్మినిస్ట్రేటర్ హక్కులతో నడుస్తుంది.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>సమస్య రికార్డింగ్‌ను దాన్ని చేసిన పరికరాలుగా, వాటి సమయంతో తిరిగి ప్లే చేస్తుంది.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>నడుస్తోంది.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>నడుస్తోంది, చేతితో.</value></data>
@@ -6813,15 +6813,15 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Web_Reach_Label" xml:space="preserve"><value>వెబ్ నుండి PadForge ను చేరుకోవడం</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>వెబ్‌సైట్‌లో నడిచే అసిస్టెంట్ ఈ PC లోని టన్నెల్ ప్రోగ్రామ్ ద్వారా PadForge ను చేరుతుంది. దీన్ని ఆన్ చేసే ముందు మిమ్మల్ని అడుగుతుంది.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>వెబ్ నుండి PadForge ను చేరుకోవాలా?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge నిర్వాహక హక్కులు లేని ఒక హెల్పర్‌ను ప్రారంభిస్తుంది, అది ఈ PC లో మాత్రమే వింటుంది, మీరు ఎంచుకునే టన్నెల్ ప్రోగ్రామ్ దానికి పబ్లిక్ చిరునామా ఇస్తుంది. వెబ్ అసిస్టెంట్ సైన్ ఇన్‌ను మీరు PadForge ప్రశ్న కార్డ్‌లో అనుమతించాకే లోపలికి వస్తుంది, పై స్థాయిలో పని చేస్తుంది.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge, PadForge తో సమాన హక్కులతో నడిచే ఒక హెల్పర్‌ను ప్రారంభిస్తుంది, అది ఈ PC లో మాత్రమే వింటుంది, మీరు ఎంచుకునే టన్నెల్ ప్రోగ్రామ్ దానికి పబ్లిక్ చిరునామా ఇస్తుంది. వెబ్ అసిస్టెంట్ సైన్ ఇన్‌ను మీరు PadForge ప్రశ్న కార్డ్‌లో అనుమతించాకే లోపలికి వస్తుంది, పై స్థాయిలో పని చేస్తుంది.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>ఆన్ చేయి</value></data>
   <data name="Web_Header" xml:space="preserve"><value>వెబ్‌లోని అసిస్టెంట్లు</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>టన్నెల్</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ఏదీ కాదు</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>నేను అతికించే చిరునామా</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ప్రారంభమవుతోంది, మీ హక్కులతో.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>నడుస్తోంది, మీ హక్కులతో. ప్రతిసారి ప్రారంభమైనప్పుడు దాని చిరునామా అదే ఉంటుంది.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>నడుస్తోంది, మీ హక్కులతో. త్వరిత టన్నెల్ ప్రతిసారి ప్రారంభమైనప్పుడు కొత్త చిరునామా తీసుకుంటుంది, కాబట్టి అసిస్టెంట్‌ను మళ్లీ జోడించాల్సి ఉంటుంది.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ప్రారంభమవుతోంది.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>నడుస్తోంది. ప్రతిసారి ప్రారంభమైనప్పుడు దాని చిరునామా అదే ఉంటుంది.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>నడుస్తోంది. త్వరిత టన్నెల్ ప్రతిసారి ప్రారంభమైనప్పుడు కొత్త చిరునామా తీసుకుంటుంది, కాబట్టి అసిస్టెంట్‌ను మళ్లీ జోడించాల్సి ఉంటుంది.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>ఆగింది.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>ఆగింది. దాని చివరి మాటలు: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>దాన్ని ప్రారంభించడం సాధ్యం కాలేదు.</value></data>
@@ -6887,7 +6887,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge లైబ్రరీ {0} కోసం తాజాగా ఉంది, {1} కోసం ఇన్‌స్టాల్ కాలేదు.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} కోసం PadForge లైబ్రరీ ఈ PadForge లోని కాపీకి భిన్నంగా ఉంది, {1} కోసం ఇన్‌స్టాల్ కాలేదు.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge లైబ్రరీ {0} కోసం తాజాగా ఉంది. {1} కోసం ఉన్న కాపీ ఈ PadForge లోని కాపీకి భిన్నంగా ఉంది, {2} కోసం ఇన్‌స్టాల్ కాలేదు.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>మీ సొంత హక్కులతో Windows దాన్ని ప్రారంభించలేదు.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows దాన్ని ప్రారంభించలేదు.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>అది {0} సెకన్లలో ముగియలేదు.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>అది {0} కోడ్‌తో ముగిసింది, ఏ కారణమూ ఇవ్వలేదు.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} లోని సెట్టింగులను చదవలేదు, కాబట్టి ఫైల్‌ను అలాగే వదిలేసింది.</value></data>
@@ -6909,7 +6909,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Net_Reach_Label" xml:space="preserve"><value>ఈ నెట్‌వర్క్ నుండి PadForge ను చేరుకోవడం</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>ఈ నెట్‌వర్క్‌లోని మరొక PC లో ఉన్న అసిస్టెంట్ మీరు ఇక్కడ చేసే కీతో PadForge ను చేరుతుంది, టన్నెల్ ప్రోగ్రామ్ లేదా బయటి ఖాతా అవసరం లేదు. దీన్ని ఆన్ చేసే ముందు మిమ్మల్ని అడుగుతుంది.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>ఈ నెట్‌వర్క్ నుండి PadForge ను చేరుకోవాలా?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>నిర్వాహక హక్కులు లేకుండా నడిచే PadForge హెల్పర్ ఈ PC యొక్క నెట్‌వర్క్ చిరునామాలలో వింటుంది, PadForge దాని పోర్ట్‌ను ప్రైవేట్ నెట్‌వర్క్‌లలో మాత్రమే అనుమతిస్తుంది. మరొక PC లోని అసిస్టెంట్ మీరు ఇక్కడ చేసే కీతో మాత్రమే లోపలికి వస్తుంది. కాల్స్, వాటి కీ నెట్‌వర్క్‌లో గుప్తీకరణ లేకుండా వెళ్తాయి.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge హెల్పర్ PadForge తో సమాన హక్కులతో నడుస్తుంది, ఈ PC యొక్క నెట్‌వర్క్ చిరునామాలలో వింటుంది. PadForge దాని పోర్ట్‌ను ప్రైవేట్ నెట్‌వర్క్‌లలో మాత్రమే అనుమతిస్తుంది. మరొక PC లోని అసిస్టెంట్ మీరు ఇక్కడ చేసే కీతో మాత్రమే లోపలికి వస్తుంది. కాల్స్, వాటి కీ నెట్‌వర్క్‌లో గుప్తీకరణ లేకుండా వెళ్తాయి.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>పోర్ట్</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>మార్చు…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>కాల్స్, వాటి కీ ఈ నెట్‌వర్క్ మీదుగా గుప్తీకరణ లేకుండా వెళ్తాయి. ఈ పోర్ట్ కోసం PadForge చేసే Windows ఫైర్‌వాల్ నియమం ప్రైవేట్ నెట్‌వర్క్‌లను మాత్రమే పేర్కొంటుంది.</value></data>
@@ -6960,8 +6960,8 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Reach_Pick_Title" xml:space="preserve"><value>పరికరాలను ఎంచుకో</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} తన సొంత పరికరాలను, మీరు టిక్ చేసిన వాటిని నడపవచ్చు. అయినా ప్రతి పరికరాన్ని చదువుతుంది.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>పరికరాల పేజీలో ఏ పరికరమూ లేదు.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>మీ హక్కులతో నడుస్తోంది, tunnel-client తాను సిద్ధంగా ఉన్నట్లు చెబుతోంది. ఇది PadForge తో మళ్లీ ప్రారంభమవుతుంది.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>మీ హక్కులతో నడుస్తోంది. tunnel-client ఇప్పుడు తాను సిద్ధంగా ఉన్నట్లు చెప్పడం లేదు.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>నడుస్తోంది, tunnel-client తాను సిద్ధంగా ఉన్నట్లు చెబుతోంది. ఇది PadForge తో మళ్లీ ప్రారంభమవుతుంది.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>నడుస్తోంది. tunnel-client ఇప్పుడు తాను సిద్ధంగా ఉన్నట్లు చెప్పడం లేదు.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI యొక్క tunnel-client ను డౌన్లోడ్ చేసి, దాని విడుదలలోని SHA-256 మొత్తాలతో సరిచూస్తోంది.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ను డౌన్లోడ్ చేయలేకపోయింది: {0}. మళ్లీ ప్రయత్నించడానికి టన్నెల్‌ను మళ్లీ ఎంచుకోండి.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>కింద రన్‌టైమ్ కీ, టన్నెల్ ID అతికించండి, టన్నెల్ ప్రారంభమవుతుంది.</value></data>

@@ -621,8 +621,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Atmestas jo raktas iš proceso {0}, kurio „PadForge“ nepaleido</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Pridėti įskiepį</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Patvirtinkite įskiepį iš naujo</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ši programa veiks su jūsų teisėmis, kai tik veiks variklis.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Failas pasikeitė po jūsų patvirtinimo. Ši programa veiks su jūsų teisėmis, kai tik veiks variklis.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ši programa veiks su „PadForge“ administratoriaus teisėmis, kai tik veiks variklis.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Failas pasikeitė po jūsų patvirtinimo. Ši programa veiks su „PadForge“ administratoriaus teisėmis, kai tik veiks variklis.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Failas: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Pasirašė: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Nepasirašyta</value></data>
@@ -656,7 +656,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pasirinkti</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Paspauskite valdiklį…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nepasirinkta</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Pridėkite įskiepį arba nutempkite jo failą į šį puslapį. „PadForge“ parodo jo kelią, pasirašiusį asmenį ir SHA-256 bei paklausia jūsų prieš jį paleisdama. Įskiepis veikia su jūsų, o ne „PadForge“ teisėmis.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Pridėkite įskiepį arba nutempkite jo failą į šį puslapį. „PadForge“ parodo jo kelią, pasirašiusį asmenį ir SHA-256 bei paklausia jūsų prieš jį paleisdama. Įskiepis veikia su „PadForge“ administratoriaus teisėmis.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Atkuria problemos įrašą kaip įrenginius, kurie jį sukūrė, su jų laiku.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Veikia.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Veikia, rankiniu būdu.</value></data>
@@ -6112,9 +6112,9 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunelis</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Joks</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adresas, kurį įklijuoju</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Paleidžiama su jūsų teisėmis.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Veikia su jūsų teisėmis. Jo adresas lieka tas pats kiekvieną kartą paleidus.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Veikia su jūsų teisėmis. Greitasis tunelis kiekvieną kartą paleistas gauna naują adresą, todėl asistentą reikėtų pridėti iš naujo.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Paleidžiama.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Veikia. Jo adresas lieka tas pats kiekvieną kartą paleidus.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Veikia. Greitasis tunelis kiekvieną kartą paleistas gauna naują adresą, todėl asistentą reikėtų pridėti iš naujo.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Sustabdyta.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Sustabdyta. Paskutiniai jo žodžiai: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Jo nepavyko paleisti.</value></data>
@@ -6213,7 +6213,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Garsai{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Piktogramos{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Eilučių kitoms sistemoms, kurios praleidžiamos: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>„Windows“ jos nepaleido jūsų pačių teisėmis.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>„Windows“ jos nepaleido.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ji nesibaigė per {0} sek.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ji baigėsi kodu {0} ir nenurodė priežasties.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>„PadForge“ negali perskaityti nustatymų: {0}, todėl paliko failą nepakeistą.</value></data>

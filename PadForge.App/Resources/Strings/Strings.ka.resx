@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>უარყო მისი გასაღები პროცესისგან {0}, რომელიც PadForge-მა არ გაუშვა</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>პლაგინის დამატება</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>პლაგინის ხელახლა დამტკიცება</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ეს პროგრამა თქვენი უფლებებით იმუშავებს, როცა ძრავა მუშაობს.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ფაილი შეიცვალა თქვენი დამტკიცების შემდეგ. ეს პროგრამა თქვენი უფლებებით იმუშავებს, როცა ძრავა მუშაობს.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ეს პროგრამა PadForge-ის ადმინისტრატორის უფლებებით იმუშავებს, როცა ძრავა მუშაობს.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ფაილი შეიცვალა თქვენი დამტკიცების შემდეგ. ეს პროგრამა PadForge-ის ადმინისტრატორის უფლებებით იმუშავებს, როცა ძრავა მუშაობს.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ფაილი: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>ხელმომწერი: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ხელმოუწერელია</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>არჩევა</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>დააჭირეთ კონტროლს…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>არჩეული არ არის</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>დაამატეთ პლაგინი ან გადმოაგდეთ მისი ფაილი ამ გვერდზე. PadForge აჩვენებს მის მისამართს, ხელმომწერს და SHA-256-ს და გეკითხებათ გაშვებამდე. პლაგინი მუშაობს თქვენი უფლებებით და არა PadForge-ის უფლებებით.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>დაამატეთ პლაგინი ან გადმოაგდეთ მისი ფაილი ამ გვერდზე. PadForge აჩვენებს მის მისამართს, ხელმომწერს და SHA-256-ს და გეკითხებათ გაშვებამდე. პლაგინი PadForge-ის ადმინისტრატორის უფლებებით მუშაობს.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>პრობლემის ჩანაწერს უკან უკრავს იმ მოწყობილობების სახით, რომლებმაც ის შექმნეს, მათივე დროებით.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>მუშაობს.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>მუშაობს, ხელით.</value></data>
@@ -6098,9 +6098,9 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>გვირაბი</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>არცერთი</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>მისამართი, რომელსაც ჩავსვამ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>იწყება, თქვენი უფლებებით.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>მუშაობს, თქვენი უფლებებით. მისი მისამართი ყოველ გაშვებაზე იგივე რჩება.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>მუშაობს, თქვენი უფლებებით. სწრაფი გვირაბი ყოველ გაშვებაზე ახალ მისამართს იღებს, ამიტომ ასისტენტი ხელახლა უნდა დაემატოს.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>იწყება.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>მუშაობს. მისი მისამართი ყოველ გაშვებაზე იგივე რჩება.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>მუშაობს. სწრაფი გვირაბი ყოველ გაშვებაზე ახალ მისამართს იღებს, ამიტომ ასისტენტი ხელახლა უნდა დაემატოს.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>გაჩერებულია.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>გაჩერებულია. მისი ბოლო სიტყვები: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>ვერ გაეშვა.</value></data>
@@ -6199,7 +6199,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ხმები{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ხატულები{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} რიგი სხვა სისტემებისთვის გამოტოვებულია.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-მა ის თქვენი საკუთარი უფლებებით არ გაუშვა.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-მა ის არ გაუშვა.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>{0} წამში არ დასრულდა.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>დასრულდა კოდით {0} და მიზეზი არ დაასახელა.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ვერ კითხულობს პარამეტრებს აქ: {0}, ამიტომ ფაილი უცვლელი დატოვა.</value></data>

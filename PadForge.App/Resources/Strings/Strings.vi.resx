@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Đã từ chối khóa của nó từ tiến trình {0}, tiến trình mà PadForge không khởi động</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Thêm một plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Chấp thuận lại plugin</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Chương trình này sẽ chạy với quyền của bạn mỗi khi bộ máy chạy.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Tệp đã thay đổi kể từ khi bạn chấp thuận. Chương trình này sẽ chạy với quyền của bạn mỗi khi bộ máy chạy.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Chương trình này sẽ chạy với quyền quản trị của PadForge mỗi khi bộ máy chạy.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Tệp đã thay đổi kể từ khi bạn chấp thuận. Chương trình này sẽ chạy với quyền quản trị của PadForge mỗi khi bộ máy chạy.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Tệp: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Được ký bởi: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Chưa được ký</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Chọn</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Nhấn một điều khiển…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Chưa chọn</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Thêm một plugin, hoặc thả tệp của nó vào trang này. PadForge hiện đường dẫn, người ký và SHA-256 của nó, và hỏi bạn trước khi chạy. Plugin chạy với quyền của bạn, không phải của PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Thêm một plugin, hoặc thả tệp của nó vào trang này. PadForge hiện đường dẫn, người ký và SHA-256 của nó, và hỏi bạn trước khi chạy. Plugin chạy với quyền quản trị của PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Phát lại bản ghi sự cố dưới dạng các thiết bị đã tạo ra nó, với nhịp thời gian của chúng.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Đang chạy.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Đang chạy, bằng tay.</value></data>
@@ -6813,15 +6813,15 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Web_Reach_Label" xml:space="preserve"><value>Truy cập PadForge từ web</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Một trợ lý chạy trên một trang web truy cập PadForge qua một chương trình đường hầm trên PC này. Bật mục này sẽ hỏi bạn trước.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Truy cập PadForge từ web?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge khởi động một trình hỗ trợ không có quyền quản trị, chỉ lắng nghe trên PC này, và chương trình đường hầm bạn chọn cấp cho nó một địa chỉ công khai. Một trợ lý web chỉ vào được sau khi bạn cho phép đăng nhập của nó trên thẻ câu hỏi của PadForge, và nó làm việc ở mức nêu trên.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge khởi động một trình hỗ trợ chạy với cùng quyền như PadForge và chỉ lắng nghe trên PC này, và chương trình đường hầm bạn chọn cấp cho nó một địa chỉ công khai. Một trợ lý web chỉ vào được sau khi bạn cho phép đăng nhập của nó trên thẻ câu hỏi của PadForge, và nó làm việc ở mức nêu trên.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Bật</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Trợ lý trên web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Đường hầm</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Không có</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Một địa chỉ tôi dán vào</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Đang khởi động, với quyền của bạn.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Đang chạy, với quyền của bạn. Địa chỉ của nó giữ nguyên mỗi lần khởi động.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Đang chạy, với quyền của bạn. Một đường hầm nhanh nhận địa chỉ mới mỗi lần khởi động, nên trợ lý sẽ phải được thêm lại.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Đang khởi động.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Đang chạy. Địa chỉ của nó giữ nguyên mỗi lần khởi động.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Đang chạy. Một đường hầm nhanh nhận địa chỉ mới mỗi lần khởi động, nên trợ lý sẽ phải được thêm lại.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Đã dừng.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Đã dừng. Những lời cuối của nó: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Không khởi động được.</value></data>
@@ -6887,7 +6887,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Thư viện của PadForge là bản mới nhất cho {0} và chưa được cài cho {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Thư viện của PadForge cho {0} khác với bản sao của PadForge này, và chưa được cài cho {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Thư viện của PadForge là bản mới nhất cho {0}. Bản sao cho {1} khác với bản của PadForge này, và chưa được cài cho {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows không khởi động nó bằng quyền của riêng bạn.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows không khởi động nó.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nó không kết thúc trong {0} giây.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Nó kết thúc với mã {0} và không đưa ra lý do.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge không đọc được thiết lập trong {0}, nên đã để nguyên tệp.</value></data>
@@ -6909,7 +6909,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Net_Reach_Label" xml:space="preserve"><value>Truy cập PadForge từ mạng này</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Một trợ lý trên PC khác trong mạng này truy cập PadForge bằng khóa bạn tạo ở đây, không cần chương trình đường hầm hay tài khoản bên ngoài. Bật mục này sẽ hỏi bạn trước.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Truy cập PadForge từ mạng này?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Trình hỗ trợ của PadForge, chạy không có quyền quản trị, lắng nghe trên các địa chỉ mạng của PC này, và PadForge chỉ cho cổng của nó vào trên mạng riêng. Một trợ lý trên PC khác chỉ vào được bằng khóa bạn tạo ở đây. Các cuộc gọi và khóa của chúng đi qua mạng không được mã hóa.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Trình hỗ trợ của PadForge chạy với cùng quyền như PadForge và lắng nghe trên các địa chỉ mạng của PC này. PadForge chỉ cho cổng của nó vào trên mạng riêng. Một trợ lý trên PC khác chỉ vào được bằng khóa bạn tạo ở đây. Các cuộc gọi và khóa của chúng đi qua mạng không được mã hóa.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Cổng</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Thay đổi…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Các lệnh gọi và khóa của chúng đi qua mạng này mà không được mã hóa. Quy tắc Tường lửa Windows mà PadForge tạo cho cổng này chỉ nêu các mạng riêng tư.</value></data>
@@ -6960,8 +6960,8 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Chọn thiết bị</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} được điều khiển thiết bị của chính nó và những thiết bị bạn đánh dấu. Nó vẫn đọc mọi thiết bị.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Không có thiết bị nào trên trang Thiết bị.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Đang chạy, với quyền của bạn, và tunnel-client báo là đã sẵn sàng. Nó sẽ khởi động lại cùng PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Đang chạy, với quyền của bạn. tunnel-client hiện không báo là đã sẵn sàng.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Đang chạy, và tunnel-client báo là đã sẵn sàng. Nó sẽ khởi động lại cùng PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Đang chạy. tunnel-client hiện không báo là đã sẵn sàng.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Đang tải tunnel-client của OpenAI và đối chiếu với tổng kiểm SHA-256 của bản phát hành.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Không tải được tunnel-client: {0}. Hãy chọn lại đường hầm để thử lại.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Hãy dán khóa chạy và ID đường hầm bên dưới, rồi đường hầm sẽ khởi động.</value></data>

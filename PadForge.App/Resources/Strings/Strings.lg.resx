@@ -1232,9 +1232,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Tewali</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Endagiriro Gye Nteekamu</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Etandika, n'obuyinza bwo.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ekola, n'obuyinza bwo. Endagiriro yaayo esigala y'emu buli lw'etandika.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ekola, n'obuyinza bwo. Tunnel ey'amangu efuna endagiriro empya buli lw'etandika, n'olwekyo omuyambi yandigattiddwako nate.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Etandika.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ekola. Endagiriro yaayo esigala y'emu buli lw'etandika.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ekola. Tunnel ey'amangu efuna endagiriro empya buli lw'etandika, n'olwekyo omuyambi yandigattiddwako nate.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Eyimiridde.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Eyimiridde. Ebigambo byayo ebisembayo: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Teyasobodde kutandika.</value></data>
@@ -1323,7 +1323,7 @@
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ebikoleddwa {0}.txt</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>library yaayo yazuuliddwa naye teyasobodde kukozesebwa, era diagnostics log eraga ensonga</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ennyiriri za sisitemu endala ezibuusiddwa: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tekyatandise n'eddembe lyo.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tekyatandise.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Tekyakoma mu sikonda {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Kyakoma ne koodi {0} era tekyawa nsonga.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge tesobola kusoma nsengeka eziri mu {0}, n'olwekyo yalese fayiro nga bw'eri.</value></data>

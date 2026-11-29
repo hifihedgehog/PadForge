@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Irrifjuta ċ-ċavetta tiegħu mill-proċess {0}, li PadForge ma bediex</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Żid plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Approva l-plugin mill-ġdid</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Dan il-programm se jaħdem bid-drittijiet tiegħek kull meta jaħdem l-engine.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Il-fajl inbidel minn mindu approvajtu. Dan il-programm se jaħdem bid-drittijiet tiegħek kull meta jaħdem l-engine.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Dan il-programm se jaħdem bid-drittijiet ta' amministratur ta' PadForge kull meta jaħdem l-engine.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Il-fajl inbidel minn mindu approvajtu. Dan il-programm se jaħdem bid-drittijiet ta' amministratur ta' PadForge kull meta jaħdem l-engine.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fajl: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Iffirmat minn: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Mhux iffirmat</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Agħżel</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Agħfas kontroll…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ma ntgħażel ebda kontroll</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Żid plugin, jew għaddi l-fajl tiegħu fuq din il-paġna. PadForge juri l-path tiegħu, min iffirmah u l-SHA-256 tiegħu, u jistaqsik qabel ma jitħaddem. Plugin jaħdem bid-drittijiet tiegħek, mhux ta' PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Żid plugin, jew għaddi l-fajl tiegħu fuq din il-paġna. PadForge juri l-path tiegħu, min iffirmah u l-SHA-256 tiegħu, u jistaqsik qabel ma jitħaddem. Plugin jaħdem bid-drittijiet ta' amministratur ta' PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Jerġa' jdoqq reġistrazzjoni ta' problema bħala l-apparati li għamluha, bit-timing tagħhom.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Qed jaħdem.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Qed jaħdem, bl-id.</value></data>
@@ -6046,9 +6046,9 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>L-ebda wieħed</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Indirizz li nwaħħal jien</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Qed jibda, bid-drittijiet tiegħek.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Qed jaħdem, bid-drittijiet tiegħek. L-indirizz tiegħu jibqa' l-istess kull darba li jibda.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Qed jaħdem, bid-drittijiet tiegħek. Tunnel mgħaġġel jieħu indirizz ġdid kull darba li jibda, għalhekk l-assistent jiżdied mill-ġdid.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Qed jibda.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Qed jaħdem. L-indirizz tiegħu jibqa' l-istess kull darba li jibda.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Qed jaħdem. Tunnel mgħaġġel jieħu indirizz ġdid kull darba li jibda, għalhekk l-assistent jiżdied mill-ġdid.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Waqaf.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Waqaf. L-aħħar kliem tiegħu: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ma setax jinbeda.</value></data>
@@ -6147,7 +6147,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Ħsejjes{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikoni{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Rows għal sistemi oħra li jingħaddew: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Il-Windows ma bediehx bid-drittijiet tiegħek stess.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Il-Windows ma bediehx.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ma intemmx fi {0} sekondi.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Intemm bil-kodiċi {0} u ma tax ebda raġuni.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ma jistax jaqra s-settings fi {0}, għalhekk ħalla l-fajl kif inhu.</value></data>

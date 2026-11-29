@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Het sy sleutel van proses {0} geweier, wat PadForge nie begin het nie</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Voeg 'n inpropprogram by</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Keur die inpropprogram weer goed</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Hierdie program sal met jou regte loop wanneer die enjin loop.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Die lêer het verander sedert jy dit goedgekeur het. Hierdie program sal met jou regte loop wanneer die enjin loop.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Hierdie program sal met PadForge se administrateurregte loop wanneer die enjin loop.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Die lêer het verander sedert jy dit goedgekeur het. Hierdie program sal met PadForge se administrateurregte loop wanneer die enjin loop.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Lêer: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Onderteken deur: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Nie onderteken nie</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Kies</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Druk 'n kontrole…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nie gekies nie</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Voeg 'n inpropprogram by, of sleep sy lêer na hierdie bladsy. PadForge wys sy pad, sy ondertekenaar en sy SHA-256 en vra jou voordat dit loop. 'n Inpropprogram loop met jou regte, nie met PadForge se regte nie.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Voeg 'n inpropprogram by, of sleep sy lêer na hierdie bladsy. PadForge wys sy pad, sy ondertekenaar en sy SHA-256 en vra jou voordat dit loop. 'n Inpropprogram loop met PadForge se administrateurregte.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Speel 'n probleemopname terug as die toestelle wat dit gemaak het, met hul tydsberekening.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Loop.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Loop, met die hand.</value></data>
@@ -5920,9 +5920,9 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tonnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Geen</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>'n Adres wat ek plak</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Begin, met jou regte.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Loop, met jou regte. Sy adres bly dieselfde elke keer as dit begin.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Loop, met jou regte. 'n Vinnige tonnel kry elke keer 'n nuwe adres as dit begin, so die assistent sou weer bygevoeg word.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Begin.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Loop. Sy adres bly dieselfde elke keer as dit begin.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Loop. 'n Vinnige tonnel kry elke keer 'n nuwe adres as dit begin, so die assistent sou weer bygevoeg word.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Gestop.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Gestop. Sy laaste woorde: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Dit kon nie begin word nie.</value></data>
@@ -6021,7 +6021,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Klanke{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikone{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} rye vir ander stelsels word oorgeslaan.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows het dit nie met jou eie regte begin nie.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows het dit nie begin nie.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Dit het nie binne {0} sekondes geëindig nie.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Dit het met kode {0} geëindig en geen rede gegee nie.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge kan nie die instellings in {0} lees nie, so dit het die lêer gelaat soos dit is.</value></data>

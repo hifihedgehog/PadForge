@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge தொடங்காத செயலி {0}-இலிருந்து வந்த அதன் விசையை மறுத்தது</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>செருகுநிரலைச் சேர்</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>செருகுநிரலை மீண்டும் அங்கீகரி</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>இன்ஜின் இயங்கும்போதெல்லாம் இந்த நிரல் உங்கள் உரிமைகளுடன் இயங்கும்.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>நீங்கள் அங்கீகரித்த பிறகு கோப்பு மாறிவிட்டது. இன்ஜின் இயங்கும்போதெல்லாம் இந்த நிரல் உங்கள் உரிமைகளுடன் இயங்கும்.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>இன்ஜின் இயங்கும்போதெல்லாம் இந்த நிரல் PadForge-இன் நிர்வாகி உரிமைகளுடன் இயங்கும்.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>நீங்கள் அங்கீகரித்த பிறகு கோப்பு மாறிவிட்டது. இன்ஜின் இயங்கும்போதெல்லாம் இந்த நிரல் PadForge-இன் நிர்வாகி உரிமைகளுடன் இயங்கும்.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>கோப்பு: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>கையொப்பமிட்டவர்: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>கையொப்பமிடப்படவில்லை</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>தேர்ந்தெடு</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ஒரு கட்டுப்பாட்டை அழுத்தவும்…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>தேர்ந்தெடுக்கப்படவில்லை</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ஒரு செருகுநிரலைச் சேர்க்கவும் அல்லது அதன் கோப்பை இந்தப் பக்கத்தில் இழுத்து விடவும். PadForge அதன் பாதை, கையொப்பமிட்டவர், SHA-256 ஆகியவற்றைக் காட்டி, இயக்கும் முன் உங்களிடம் கேட்கும். செருகுநிரல் PadForge-இன் உரிமைகளுடன் அல்ல, உங்கள் உரிமைகளுடன் இயங்கும்.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ஒரு செருகுநிரலைச் சேர்க்கவும் அல்லது அதன் கோப்பை இந்தப் பக்கத்தில் இழுத்து விடவும். PadForge அதன் பாதை, கையொப்பமிட்டவர், SHA-256 ஆகியவற்றைக் காட்டி, இயக்கும் முன் உங்களிடம் கேட்கும். செருகுநிரல் PadForge-இன் நிர்வாகி உரிமைகளுடன் இயங்கும்.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ஒரு சிக்கல் பதிவை, அதை உருவாக்கிய சாதனங்களாக, அவற்றின் நேரத்துடன் மீண்டும் இயக்கும்.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>இயங்குகிறது.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>இயங்குகிறது, கையால்.</value></data>
@@ -6813,15 +6813,15 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge-ஐ இணையத்திலிருந்து அடை</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>ஒரு வலைத்தளத்தில் இயங்கும் உதவியாளர், இந்த PC-யில் உள்ள ஒரு சுரங்க நிரல் வழியாக PadForge-ஐ அடைகிறது. இதை இயக்கும் முன் உங்களிடம் கேட்கும்.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge-ஐ இணையத்திலிருந்து அடையவா?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge நிர்வாகி உரிமைகள் இல்லாமல் ஒரு உதவி நிரலைத் தொடங்கும், அது இந்த PC-யில் மட்டுமே கேட்கும், நீங்கள் தேர்ந்தெடுக்கும் சுரங்க நிரல் அதற்கு ஒரு பொது முகவரியைத் தரும். PadForge-இன் கேள்வி அட்டையில் ஒரு இணைய உதவியாளரின் உள்நுழைவை நீங்கள் அனுமதித்த பிறகே அது உள்ளே வரும், மேலே உள்ள நிலையில் செயல்படும்.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ஒரு உதவி நிரலைத் தொடங்கும், அது PadForge-இன் அதே உரிமைகளுடன் இயங்கி இந்த PC-யில் மட்டுமே கேட்கும், நீங்கள் தேர்ந்தெடுக்கும் சுரங்க நிரல் அதற்கு ஒரு பொது முகவரியைத் தரும். PadForge-இன் கேள்வி அட்டையில் ஒரு இணைய உதவியாளரின் உள்நுழைவை நீங்கள் அனுமதித்த பிறகே அது உள்ளே வரும், மேலே உள்ள நிலையில் செயல்படும்.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>இயக்கு</value></data>
   <data name="Web_Header" xml:space="preserve"><value>இணையத்தில் உதவியாளர்கள்</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>சுரங்கம்</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>எதுவும் இல்லை</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>நான் ஒட்டும் முகவரி</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>தொடங்குகிறது, உங்கள் உரிமைகளுடன்.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>இயங்குகிறது, உங்கள் உரிமைகளுடன். ஒவ்வொரு முறை தொடங்கும்போதும் அதன் முகவரி மாறாது.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>இயங்குகிறது, உங்கள் உரிமைகளுடன். விரைவு சுரங்கம் ஒவ்வொரு முறை தொடங்கும்போதும் புதிய முகவரியை எடுக்கும், எனவே உதவியாளரை மீண்டும் சேர்க்க வேண்டியிருக்கும்.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>தொடங்குகிறது.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>இயங்குகிறது. ஒவ்வொரு முறை தொடங்கும்போதும் அதன் முகவரி மாறாது.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>இயங்குகிறது. விரைவு சுரங்கம் ஒவ்வொரு முறை தொடங்கும்போதும் புதிய முகவரியை எடுக்கும், எனவே உதவியாளரை மீண்டும் சேர்க்க வேண்டியிருக்கும்.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>நிறுத்தப்பட்டது.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>நிறுத்தப்பட்டது. அதன் கடைசி வார்த்தைகள்: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>அதைத் தொடங்க முடியவில்லை.</value></data>
@@ -6887,7 +6887,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-இன் நூலகம் {0} க்குப் புதியதாக உள்ளது, {1} க்கு நிறுவப்படவில்லை.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} க்கான PadForge-இன் நூலகம் இந்த PadForge-இன் நகலிலிருந்து வேறுபடுகிறது, {1} க்கு அது நிறுவப்படவில்லை.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-இன் நூலகம் {0} க்குப் புதியதாக உள்ளது. {1} க்கான நகல் இந்த PadForge-இன் நகலிலிருந்து வேறுபடுகிறது, {2} க்கு அது நிறுவப்படவில்லை.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>உங்கள் சொந்த உரிமைகளுடன் Windows அதைத் தொடங்கவில்லை.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows அதைத் தொடங்கவில்லை.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>இது {0} வினாடிகளில் முடியவில்லை.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>இது குறியீடு {0} உடன் முடிந்தது, எந்தக் காரணத்தையும் தரவில்லை.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge-ஆல் {0} இல் உள்ள அமைப்புகளைப் படிக்க முடியவில்லை, எனவே கோப்பை அப்படியே விட்டது.</value></data>
@@ -6909,7 +6909,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge-ஐ இந்த நெட்வொர்க்கிலிருந்து அடை</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>இந்த நெட்வொர்க்கில் உள்ள வேறொரு PC-யில் இயங்கும் உதவியாளர், சுரங்க நிரலோ வெளிக் கணக்கோ இல்லாமல், நீங்கள் இங்கே உருவாக்கும் விசையுடன் PadForge-ஐ அடைகிறது. இதை இயக்கும் முன் உங்களிடம் கேட்கும்.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge-ஐ இந்த நெட்வொர்க்கிலிருந்து அடையவா?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>நிர்வாகி உரிமைகள் இல்லாமல் இயங்கும் PadForge-இன் உதவி நிரல் இந்த PC-யின் நெட்வொர்க் முகவரிகளில் கேட்கும், PadForge அதன் போர்ட்டைத் தனியார் நெட்வொர்க்குகளில் மட்டுமே அனுமதிக்கும். வேறொரு PC-யில் உள்ள உதவியாளர் நீங்கள் இங்கே உருவாக்கும் விசையுடன் மட்டுமே உள்ளே வர முடியும். அழைப்புகளும் அவற்றின் விசையும் குறியாக்கம் இல்லாமல் நெட்வொர்க்கைக் கடக்கும்.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-இன் உதவி நிரல் PadForge-இன் அதே உரிமைகளுடன் இயங்கி, இந்த PC-யின் நெட்வொர்க் முகவரிகளில் கேட்கும். PadForge அதன் போர்ட்டைத் தனியார் நெட்வொர்க்குகளில் மட்டுமே அனுமதிக்கும். வேறொரு PC-யில் உள்ள உதவியாளர் நீங்கள் இங்கே உருவாக்கும் விசையுடன் மட்டுமே உள்ளே வர முடியும். அழைப்புகளும் அவற்றின் விசையும் குறியாக்கம் இல்லாமல் நெட்வொர்க்கைக் கடக்கும்.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>போர்ட்</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>மாற்று…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>அழைப்புகளும் அவற்றின் விசையும் இந்த நெட்வொர்க்கில் குறியாக்கம் இல்லாமல் செல்கின்றன. இந்தப் போர்ட்டுக்காக PadForge உருவாக்கும் Windows ஃபயர்வால் விதி தனியார் நெட்வொர்க்குகளை மட்டுமே குறிக்கிறது.</value></data>
@@ -6960,8 +6960,8 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Reach_Pick_Title" xml:space="preserve"><value>சாதனங்களைத் தேர்ந்தெடு</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} தன் சொந்தச் சாதனங்களையும் நீங்கள் குறியிடுபவற்றையும் இயக்கலாம். இது இன்னும் ஒவ்வொரு சாதனத்தையும் படிக்கும்.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>சாதனங்கள் பக்கத்தில் சாதனங்கள் எதுவும் இல்லை.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>உங்கள் உரிமைகளுடன் இயங்குகிறது, tunnel-client தான் தயார் என்று தெரிவிக்கிறது. PadForge-உடன் மீண்டும் தொடங்கும்.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>உங்கள் உரிமைகளுடன் இயங்குகிறது. tunnel-client தான் இப்போது தயார் என்று தெரிவிக்கவில்லை.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>இயங்குகிறது, tunnel-client தான் தயார் என்று தெரிவிக்கிறது. PadForge-உடன் மீண்டும் தொடங்கும்.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>இயங்குகிறது. tunnel-client தான் இப்போது தயார் என்று தெரிவிக்கவில்லை.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI-இன் tunnel-client ஐப் பதிவிறக்கி, அதன் வெளியீட்டின் SHA-256 கூடுதல்களுடன் சரிபார்க்கிறது.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ஐப் பதிவிறக்க முடியவில்லை: {0}. மீண்டும் முயல சுரங்கத்தை மீண்டும் தேர்ந்தெடுங்கள்.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>கீழே ஒரு இயக்கநேர விசையையும் ஒரு சுரங்க ID ஐயும் ஒட்டுங்கள், சுரங்கம் தொடங்கும்.</value></data>

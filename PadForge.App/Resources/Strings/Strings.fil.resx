@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Tinanggihan ang key nito mula sa process {0}, na hindi sinimulan ng PadForge</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Magdagdag ng Plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Aprubahan Muli ang Plugin</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Tatakbo ang program na ito gamit ang iyong mga karapatan tuwing tumatakbo ang engine.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Nagbago ang file mula nang aprubahan mo ito. Tatakbo ang program na ito gamit ang iyong mga karapatan tuwing tumatakbo ang engine.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Tatakbo ang program na ito gamit ang mga karapatan ng administrator ng PadForge tuwing tumatakbo ang engine.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Nagbago ang file mula nang aprubahan mo ito. Tatakbo ang program na ito gamit ang mga karapatan ng administrator ng PadForge tuwing tumatakbo ang engine.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>File: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Nilagdaan ng: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Hindi nilagdaan</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pumili</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Pumindot ng kontrol…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Walang napili</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Magdagdag ng plugin, o i-drop ang file nito sa page na ito. Ipinapakita ng PadForge ang path, ang lumagda at ang SHA-256 nito, at nagtatanong ito sa iyo bago ito tumakbo. Tumatakbo ang plugin sa mga karapatan mo, hindi sa mga karapatan ng PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Magdagdag ng plugin, o i-drop ang file nito sa page na ito. Ipinapakita ng PadForge ang path, ang lumagda at ang SHA-256 nito, at nagtatanong ito sa iyo bago ito tumakbo. Tumatakbo ang plugin gamit ang mga karapatan ng administrator ng PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Pinapatugtog muli ang recording ng problema bilang mga device na gumawa nito, sa timing nila.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Tumatakbo.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Tumatakbo, sa kamay.</value></data>
@@ -5923,9 +5923,9 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Wala</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Address na Ipa-paste Ko</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagsisimula, sa mga karapatan mo.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Tumatakbo, sa mga karapatan mo. Hindi nagbabago ang address nito sa bawat simula.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Tumatakbo, sa mga karapatan mo. Kumukuha ng bagong address ang quick tunnel sa bawat simula, kaya kailangang idagdag muli ang assistant.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagsisimula.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Tumatakbo. Hindi nagbabago ang address nito sa bawat simula.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Tumatakbo. Kumukuha ng bagong address ang quick tunnel sa bawat simula, kaya kailangang idagdag muli ang assistant.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Nakahinto.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Nakahinto. Ang huli nitong sinabi: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Hindi ito masimulan.</value></data>
@@ -6024,7 +6024,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Mga-Tunog{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Mga-Icon{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} row para sa ibang system ang nilaktawan.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Hindi ito sinimulan ng Windows gamit ang sarili mong mga karapatan.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Hindi ito sinimulan ng Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Hindi ito natapos sa loob ng {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Natapos ito na may code {0} at walang ibinigay na dahilan.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Hindi mabasa ng PadForge ang mga setting sa {0}, kaya iniwan nito ang file kung ano ito.</value></data>

@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ने सुरू न केलेल्या प्रोसेस {0} कडून आलेली की नाकारली</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>प्लगइन जोडा</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>प्लगइन पुन्हा मंजूर करा</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>इंजिन चालेल तेव्हा हा प्रोग्राम तुमच्या अधिकारांसह चालेल.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>तुम्ही मंजूर केल्यानंतर फाइल बदलली आहे. इंजिन चालेल तेव्हा हा प्रोग्राम तुमच्या अधिकारांसह चालेल.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>इंजिन चालेल तेव्हा हा प्रोग्राम PadForge च्या प्रशासक अधिकारांसह चालेल.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>तुम्ही मंजूर केल्यानंतर फाइल बदलली आहे. इंजिन चालेल तेव्हा हा प्रोग्राम PadForge च्या प्रशासक अधिकारांसह चालेल.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>फाइल: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>स्वाक्षरी करणारा: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>स्वाक्षरी नाही</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>निवडा</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>एखादे कंट्रोल दाबा…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>निवडलेले नाही</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>प्लगइन जोडा किंवा त्याची फाइल या पानावर टाका. PadForge त्याचा पाथ, त्यावर स्वाक्षरी करणारा आणि त्याचा SHA-256 दाखवते आणि तो चालण्यापूर्वी तुम्हाला विचारते. प्लगइन तुमच्या अधिकारांनी चालतो, PadForge च्या नाही.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>प्लगइन जोडा किंवा त्याची फाइल या पानावर टाका. PadForge त्याचा पाथ, त्यावर स्वाक्षरी करणारा आणि त्याचा SHA-256 दाखवते आणि तो चालण्यापूर्वी तुम्हाला विचारते. प्लगइन PadForge च्या प्रशासक अधिकारांसह चालतो.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>समस्येचे रेकॉर्डिंग ते बनवणाऱ्या डिव्हाइसेसप्रमाणे, त्यांच्या वेळेसह परत वाजवते.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>चालू आहे.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>चालू आहे, हाताने.</value></data>
@@ -6097,9 +6097,9 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>टनेल</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>काहीही नाही</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>मी पेस्ट करतो तो पत्ता</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>सुरू होत आहे, तुमच्या अधिकारांसह.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>चालू आहे, तुमच्या अधिकारांसह. प्रत्येक वेळी सुरू होताना त्याचा पत्ता तोच राहतो.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>चालू आहे, तुमच्या अधिकारांसह. क्विक टनेल प्रत्येक वेळी सुरू होताना नवीन पत्ता घेतो, म्हणून असिस्टंट पुन्हा जोडावा लागेल.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>सुरू होत आहे.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>चालू आहे. प्रत्येक वेळी सुरू होताना त्याचा पत्ता तोच राहतो.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>चालू आहे. क्विक टनेल प्रत्येक वेळी सुरू होताना नवीन पत्ता घेतो, म्हणून असिस्टंट पुन्हा जोडावा लागेल.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>थांबवले.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>थांबवले. त्याचे शेवटचे शब्द: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>ते सुरू होऊ शकले नाही.</value></data>
@@ -6198,7 +6198,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ध्वनी{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>आयकॉन{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>इतर सिस्टीमच्या {0:N0} ओळी वगळल्या आहेत.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ने ते तुमच्या स्वतःच्या अधिकारांसह सुरू केले नाही.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ने ते सुरू केले नाही.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>ते {0} सेकंदांत संपले नाही.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>ते कोड {0} सह संपले आणि कारण दिले नाही.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ला {0} मधील सेटिंग्ज वाचता येत नाहीत, म्हणून त्याने फाइल जशी आहे तशी ठेवली.</value></data>

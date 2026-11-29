@@ -3780,9 +3780,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Nenhun</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Un enderesu ki N kola</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ta inisia, ku bu direitus.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ta roda, ku bu direitus. Se enderesu ta fika mésmu kada bês ki e ta inisia.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ta roda, ku bu direitus. Un túnel rápidu ta toma un enderesu novu kada bês ki e ta inisia, pur isu asistenti ta tenba ki ser djuntadu otu bês.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ta inisia.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ta roda. Se enderesu ta fika mésmu kada bês ki e ta inisia.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ta roda. Un túnel rápidu ta toma un enderesu novu kada bês ki e ta inisia, pur isu asistenti ta tenba ki ser djuntadu otu bês.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Paradu.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Paradu. Se últimu palavras: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>E ka podi inisia.</value></data>
@@ -3890,7 +3890,7 @@
   <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Emparelhamentu para: lé o grava komandu o rádiu Bluetooth faia. Rejistu di diagnóstiku ten detalhis.</value></data>
   <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Emparelhamentu para ku un eru ki PadForge ka staba ta spera. Rejistu di diagnóstiku ten detalhis.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} linha pa otus sistema ta ignoradu.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ka inisia-l ku bu propi direitus.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ka inisia-l.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>E ka tirmina dentu di {0} sigundu.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>E kaba ku kódigu {0} i e ka da nenhun razon.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ka podi lé konfigurason na {0}, pur isu e dexa fixeru sima e sta.</value></data>

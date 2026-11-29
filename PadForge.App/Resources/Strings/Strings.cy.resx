@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Gwrthodwyd ei allwedd gan broses {0}, nad oedd PadForge wedi'i chychwyn</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Ychwanegu Ategyn</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Cymeradwyo'r Ategyn Eto</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Bydd y rhaglen hon yn rhedeg gyda'ch hawliau chi pryd bynnag y bydd yr injan yn rhedeg.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Mae'r ffeil wedi newid ers i chi ei chymeradwyo. Bydd y rhaglen hon yn rhedeg gyda'ch hawliau chi pryd bynnag y bydd yr injan yn rhedeg.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Bydd y rhaglen hon yn rhedeg gyda hawliau gweinyddwr PadForge pryd bynnag y bydd yr injan yn rhedeg.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Mae'r ffeil wedi newid ers i chi ei chymeradwyo. Bydd y rhaglen hon yn rhedeg gyda hawliau gweinyddwr PadForge pryd bynnag y bydd yr injan yn rhedeg.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Ffeil: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Wedi'i lofnodi gan: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Heb ei lofnodi</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Dewis</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Gwasgwch reolydd…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Heb ei ddewis</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ychwanegwch ategyn, neu gollyngwch ei ffeil ar y dudalen hon. Mae PadForge yn dangos ei lwybr, ei lofnodwr a'i SHA-256 ac yn gofyn i chi cyn iddo redeg. Mae ategyn yn rhedeg gyda'ch hawliau chi, nid rhai PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ychwanegwch ategyn, neu gollyngwch ei ffeil ar y dudalen hon. Mae PadForge yn dangos ei lwybr, ei lofnodwr a'i SHA-256 ac yn gofyn i chi cyn iddo redeg. Mae ategyn yn rhedeg gyda hawliau gweinyddwr PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Yn chwarae recordiad problem yn ôl fel y dyfeisiau a'i gwnaeth, gyda'u hamseru.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Yn rhedeg.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Yn rhedeg, â llaw.</value></data>
@@ -6080,9 +6080,9 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Twnnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Dim</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Cyfeiriad a Ludaf</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Yn cychwyn, gyda'ch hawliau chi.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Yn rhedeg, gyda'ch hawliau chi. Mae ei gyfeiriad yn aros yr un fath bob tro y mae'n cychwyn.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Yn rhedeg, gyda'ch hawliau chi. Mae twnnel cyflym yn cymryd cyfeiriad newydd bob tro y mae'n cychwyn, felly byddai'r cynorthwyydd yn cael ei ychwanegu eto.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Yn cychwyn.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Yn rhedeg. Mae ei gyfeiriad yn aros yr un fath bob tro y mae'n cychwyn.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Yn rhedeg. Mae twnnel cyflym yn cymryd cyfeiriad newydd bob tro y mae'n cychwyn, felly byddai'r cynorthwyydd yn cael ei ychwanegu eto.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Wedi stopio.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Wedi stopio. Ei eiriau olaf: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ni ellid ei gychwyn.</value></data>
@@ -6181,7 +6181,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Seiniau{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Eiconau{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Rhesi ar gyfer systemau eraill a hepgorir: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Ni chychwynnodd Windows ef gyda'ch hawliau eich hun.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Ni chychwynnodd Windows ef.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ni ddaeth i ben mewn {0} eiliad.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Daeth i ben gyda chod {0} heb roi rheswm.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Ni all PadForge ddarllen y gosodiadau yn {0}, felly gadawodd y ffeil fel y mae.</value></data>

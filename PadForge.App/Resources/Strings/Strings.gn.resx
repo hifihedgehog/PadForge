@@ -1736,9 +1736,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Mba'eve</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Dirección amboja</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Oñepyrũ, nde derecho reheve.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Omba'apo, nde derecho reheve. Idirección opyta peteĩchagua oñepyrũ jave.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Omba'apo, nde derecho reheve. Peteĩ túnel pya'e ohupyty dirección pyahu oñepyrũ jave, upévare pytyvõhára oñembojuajúta jey.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Oñepyrũ.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Omba'apo. Idirección opyta peteĩchagua oñepyrũ jave.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Omba'apo. Peteĩ túnel pya'e ohupyty dirección pyahu oñepyrũ jave, upévare pytyvõhára oñembojuajúta jey.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ojejoko.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ojejoko. Iñe'ẽ paha: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ndaikatúi oñepyrũ.</value></data>
@@ -1833,7 +1833,7 @@
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge omboyke GitHub mbohovái. Mba'eve noñemoambuéi.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge omboyke mbohovái {0} guive. Mba'eve noñemoambuéi.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} tysýi ambue sistema peg̃uarã oñeheja.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows nomoñepyrũi nde derecho tee reheve.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows nomoñepyrũi.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nopahái {0} segundo ryepýpe.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Opa código {0} reheve ha nome'ẽi mba'érepa.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ndaikatúi olee configuración {0}-pe, upévare oheja archivo oĩháicha.</value></data>

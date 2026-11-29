@@ -4319,8 +4319,8 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge が起動していないプロセス {0} からのキーを拒否しました</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>プラグインを追加</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>プラグインを再承認</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>このプログラムは、エンジンの実行中は常にあなたの権限で実行されます。</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>承認後にファイルが変更されました。このプログラムは、エンジンの実行中は常にあなたの権限で実行されます。</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>このプログラムは、エンジンの実行中は常に PadForge の管理者権限で実行されます。</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>承認後にファイルが変更されました。このプログラムは、エンジンの実行中は常に PadForge の管理者権限で実行されます。</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ファイル: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>署名者: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>署名なし</value></data>
@@ -4355,7 +4355,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>選択</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>コントロールを押してください…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>未選択</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>プラグインを追加するか、そのファイルをこのページにドロップします。PadForge はそのパス、署名者、SHA-256 を表示し、実行前に確認します。プラグインは PadForge の権限ではなく、あなたの権限で実行されます。</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>プラグインを追加するか、そのファイルをこのページにドロップします。PadForge はそのパス、署名者、SHA-256 を表示し、実行前に確認します。プラグインは PadForge の管理者権限で実行されます。</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>問題の記録を、それを作ったデバイスとして同じタイミングで再生します。</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>実行中。</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>実行中、手動。</value></data>
@@ -6768,15 +6768,15 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Web_Reach_Label" xml:space="preserve"><value>Web から PadForge にアクセス</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Web サイト上で動くアシスタントは、この PC のトンネルプログラムを通じて PadForge にアクセスします。オンにする前に確認します。</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Web から PadForge にアクセスしますか？</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge は管理者権限なしでヘルパーを起動します。ヘルパーはこの PC だけで待ち受け、選んだトンネルプログラムが公開アドレスを与えます。Web アシスタントは、PadForge の確認カードでサインインを許可した後にのみ接続でき、上のレベルで動作します。</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge は、PadForge と同じ権限で動作するヘルパーを起動します。ヘルパーはこの PC だけで待ち受け、選んだトンネルプログラムが公開アドレスを与えます。Web アシスタントは、PadForge の確認カードでサインインを許可した後にのみ接続でき、上のレベルで動作します。</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>オンにする</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Web 上のアシスタント</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>トンネル</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>なし</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>貼り付けるアドレス</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>起動中、あなたの権限で実行されます。</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>実行中、あなたの権限で実行されています。アドレスは起動するたびに同じです。</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>実行中、あなたの権限で実行されています。クイックトンネルは起動するたびに新しいアドレスになるため、アシスタントを追加し直す必要があります。</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>起動中です。</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>実行中です。アドレスは起動するたびに同じです。</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>実行中です。クイックトンネルは起動するたびに新しいアドレスになるため、アシスタントを追加し直す必要があります。</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>停止しました。</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>停止しました。最後のメッセージ: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>起動できませんでした。</value></data>
@@ -6842,7 +6842,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge のライブラリは {0} 向けが最新で、{1} 向けにはインストールされていません。</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} 向けの PadForge のライブラリは、この PadForge のコピーと異なり、{1} 向けにはインストールされていません。</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge のライブラリは {0} 向けが最新です。{1} 向けのコピーは、この PadForge のものと異なり、{2} 向けにはインストールされていません。</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows がユーザー自身の権限でそれを起動しませんでした。</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows が起動しませんでした。</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>{0} 秒以内に終了しませんでした。</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>理由を示さずにコード {0} で終了しました。</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge は {0} の設定を読み取れないため、ファイルをそのままにしました。</value></data>
@@ -6864,7 +6864,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Net_Reach_Label" xml:space="preserve"><value>このネットワークから PadForge にアクセス</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>このネットワーク上の別の PC にあるアシスタントは、ここで作るキーを使って PadForge にアクセスします。トンネルプログラムも外部アカウントも不要です。オンにする前に確認します。</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>このネットワークから PadForge にアクセスしますか？</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>管理者権限なしで動く PadForge のヘルパーがこの PC のネットワークアドレスで待ち受け、PadForge はそのポートをプライベートネットワークに限って許可します。別の PC にあるアシスタントは、ここで作るキーがあるときだけ接続できます。呼び出しとキーは暗号化されずにネットワークを通ります。</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge のヘルパーは PadForge と同じ権限で動作し、この PC のネットワークアドレスで待ち受けます。PadForge はそのポートをプライベートネットワークに限って許可します。別の PC にあるアシスタントは、ここで作るキーがあるときだけ接続できます。呼び出しとキーは暗号化されずにネットワークを通ります。</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>ポート</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>変更…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>呼び出しとそのキーは、暗号化されずにこのネットワークを通ります。PadForge がこのポート用に作成する Windows Defender ファイアウォールの規則は、プライベートネットワークだけを対象にしています。</value></data>
@@ -6915,8 +6915,8 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Reach_Pick_Title" xml:space="preserve"><value>デバイスを選択</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} は、自分が追加したデバイスと、チェックを付けたデバイスを操作できます。すべてのデバイスの読み取りはできます。</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>デバイスページにデバイスがありません。</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>ユーザー自身の権限で実行中で、tunnel-client が準備完了を報告しています。PadForge と一緒に再び起動します。</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>ユーザー自身の権限で実行中です。tunnel-client は現在、準備完了を報告していません。</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>実行中で、tunnel-client が準備完了を報告しています。PadForge と一緒に再び起動します。</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>実行中です。tunnel-client は現在、準備完了を報告していません。</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI の tunnel-client をダウンロードし、そのリリースの SHA-256 サムと照合しています。</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client をダウンロードできませんでした: {0}。もう一度試すには、トンネルを選び直してください。</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>下にランタイムキーとトンネル ID を貼り付けると、トンネルが起動します。</value></data>

@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Elutasította a kulcsát a(z) {0} folyamattól, amelyet nem a PadForge indított</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Bővítmény hozzáadása</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>A bővítmény újbóli jóváhagyása</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ez a program az Ön jogaival fut, valahányszor a motor fut.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>A fájl a jóváhagyás óta megváltozott. Ez a program az Ön jogaival fut, valahányszor a motor fut.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ez a program a PadForge rendszergazdai jogaival fut, valahányszor a motor fut.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>A fájl a jóváhagyás óta megváltozott. Ez a program a PadForge rendszergazdai jogaival fut, valahányszor a motor fut.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fájl: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Aláíró: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Aláíratlan</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Kiválasztás</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Nyomjon meg egy vezérlőelemet…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nincs kiválasztva</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Adjon hozzá egy bővítményt, vagy húzza a fájlját erre az oldalra. A PadForge megmutatja az elérési útját, az aláíróját és az SHA-256 értékét, és futtatás előtt megkérdezi Önt. A bővítmény az Ön jogosultságaival fut, nem a PadForge-éival.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Adjon hozzá egy bővítményt, vagy húzza a fájlját erre az oldalra. A PadForge megmutatja az elérési útját, az aláíróját és az SHA-256 értékét, és futtatás előtt megkérdezi Önt. A bővítmény a PadForge rendszergazdai jogaival fut.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Egy problémafelvételt játszik vissza az azt készítő eszközökként, azok időzítésével.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Fut.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Fut, kézi vezérléssel.</value></data>
@@ -6813,15 +6813,15 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Web_Reach_Label" xml:space="preserve"><value>A PadForge elérése a webről</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Egy weboldalon futó asszisztens egy alagútprogramon keresztül éri el a PadForge-ot ezen a számítógépen. A bekapcsolás előtt megkérdezi Önt.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Eléri a PadForge-ot a webről?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>A PadForge rendszergazdai jogok nélkül elindít egy segédprogramot, amely csak ezen a számítógépen figyel, és az Ön által választott alagútprogram nyilvános címet ad neki. Egy webes asszisztens csak azután jut be, hogy Ön engedélyezi a bejelentkezését a PadForge kérdéskártyáján, és a fenti szinten dolgozik.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>A PadForge elindít egy segédprogramot, amely a PadForge-gal azonos jogokkal fut, és csak ezen a számítógépen figyel, az Ön által választott alagútprogram pedig nyilvános címet ad neki. Egy webes asszisztens csak azután jut be, hogy Ön engedélyezi a bejelentkezését a PadForge kérdéskártyáján, és a fenti szinten dolgozik.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Bekapcsolás</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asszisztensek a weben</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Alagút</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Nincs</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Egy beillesztett cím</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Indul, az Ön jogaival.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Fut, az Ön jogaival. A címe minden indításnál ugyanaz marad.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Fut, az Ön jogaival. A gyors alagút minden indításnál új címet kap, ezért az asszisztenst újra hozzá kell adni.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Indul.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Fut. A címe minden indításnál ugyanaz marad.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Fut. A gyors alagút minden indításnál új címet kap, ezért az asszisztenst újra hozzá kell adni.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Leállt.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Leállt. Az utolsó szavai: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Nem sikerült elindítani.</value></data>
@@ -6887,7 +6887,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>A PadForge könyvtára naprakész ehhez: {0}, és nincs telepítve ehhez: {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>A PadForge könyvtára ehhez: {0} eltér a PadForge ezen verziójának másolatától, ehhez pedig nincs telepítve: {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>A PadForge könyvtára naprakész ehhez: {0}. A másolata ehhez: {1} eltér a PadForge ezen verziójának másolatától, ehhez pedig nincs telepítve: {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>A Windows nem indította el az Ön saját jogaival.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>A Windows nem indította el.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nem fejeződött be {0} másodperc alatt.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>A(z) {0} kóddal fejeződött be, és nem adott okot.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>A PadForge nem tudja beolvasni a beállításokat itt: {0}, ezért a fájlt úgy hagyta, ahogy van.</value></data>
@@ -6909,7 +6909,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Net_Reach_Label" xml:space="preserve"><value>A PadForge elérése erről a hálózatról</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Egy ezen a hálózaton lévő másik számítógépen futó asszisztens az Ön által itt készített kulccsal éri el a PadForge-ot, alagútprogram és külső fiók nélkül. A bekapcsolás előtt megkérdezi Önt.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Eléri a PadForge-ot erről a hálózatról?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>A PadForge rendszergazdai jogok nélkül futó segédprogramja ennek a számítógépnek a hálózati címein figyel, és a PadForge csak a privát hálózatokon engedi be a portját. Egy másik számítógépen futó asszisztens csak az Ön által itt készített kulccsal jut be. A hívások és a kulcsuk titkosítatlanul haladnak át a hálózaton.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>A PadForge segédprogramja a PadForge-gal azonos jogokkal fut, és ennek a számítógépnek a hálózati címein figyel. A PadForge csak a privát hálózatokon engedi be a portját. Egy másik számítógépen futó asszisztens csak az Ön által itt készített kulccsal jut be. A hívások és a kulcsuk titkosítatlanul haladnak át a hálózaton.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Módosítás…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>A hívások és kulcsuk titkosítatlanul haladnak át ezen a hálózaton. A Windows tűzfalban a PadForge által ehhez a porthoz létrehozott szabály csak a magánhálózatokra vonatkozik.</value></data>
@@ -6960,8 +6960,8 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Eszközök kiválasztása</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>A(z) {0} vezérelheti a saját eszközeit és azokat, amelyeket bejelöl. Továbbra is minden eszközt olvas.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Az Eszközök oldalon nincs eszköz.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Fut, az Ön jogaival, és a tunnel-client jelzi, hogy készen áll. A PadForge-gal együtt újra elindul.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Fut, az Ön jogaival. A tunnel-client most nem jelzi, hogy készen áll.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Fut, és a tunnel-client jelzi, hogy készen áll. A PadForge-gal együtt újra elindul.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Fut. A tunnel-client most nem jelzi, hogy készen áll.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Az OpenAI tunnel-client programjának letöltése és ellenőrzése a kiadás SHA-256 összegei alapján.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>A tunnel-client nem tölthető le: {0}. Az újrapróbálkozáshoz válassza ki újra az alagutat.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Illesszen be lent egy futásidejű kulcsot és egy alagútazonosítót, és az alagút elindul.</value></data>

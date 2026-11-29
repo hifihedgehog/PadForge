@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Відхилено його ключ від процесу {0}, який PadForge не запускав</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Додати плагін</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Схвалити плагін знову</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ця програма працюватиме з вашими правами щоразу, коли працює рушій.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Файл змінено після вашого схвалення. Ця програма працюватиме з вашими правами щоразу, коли працює рушій.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ця програма працюватиме з правами адміністратора PadForge щоразу, коли працює рушій.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Файл змінено після вашого схвалення. Ця програма працюватиме з правами адміністратора PadForge щоразу, коли працює рушій.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Підписано: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Не підписано</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Вибрати</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Натисніть елемент керування…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Не вибрано</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Додайте плагін або перетягніть його файл на цю сторінку. PadForge показує його шлях, підписувача та SHA-256 і питає вас, перш ніж запустити. Плагін працює з вашими правами, а не з правами PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Додайте плагін або перетягніть його файл на цю сторінку. PadForge показує його шлях, підписувача та SHA-256 і питає вас, перш ніж запустити. Плагін працює з правами адміністратора PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Відтворює запис проблеми так, як це робили пристрої, що його зробили, із їхнім темпом.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Працює.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Працює, вручну.</value></data>
@@ -6113,9 +6113,9 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Тунель</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Немає</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Адреса, яку я вставлю</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Запускається, з вашими правами.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Працює, з вашими правами. Його адреса лишається однаковою за кожного запуску.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Працює, з вашими правами. Швидкий тунель отримує нову адресу за кожного запуску, тож асистента довелося б додати знову.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Запускається.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Працює. Його адреса лишається однаковою за кожного запуску.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Працює. Швидкий тунель отримує нову адресу за кожного запуску, тож асистента довелося б додати знову.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Зупинено.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Зупинено. Його останні слова: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Його не вдалося запустити.</value></data>
@@ -6214,7 +6214,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Звуки{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Піктограми{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Рядків для інших систем, які пропущено: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows не запустила його з вашими правами.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows не запустила його.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Воно не завершилося за {0} с.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Воно завершилося з кодом {0} і не назвало причини.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge не може прочитати налаштування в {0}, тож залишив файл як є.</value></data>

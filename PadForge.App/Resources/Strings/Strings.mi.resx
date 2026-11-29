@@ -2650,9 +2650,9 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Kauhanga</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Kore</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>He wāhitau ka whakapirihia e au</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>E tīmata ana, me ōu mana.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>E rere ana, me ōu mana. Ka ōrite tonu tōna wāhitau i ia tīmatanga.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>E rere ana, me ōu mana. Ka tango tētahi kauhanga tere i tētahi wāhitau hou i ia tīmatanga, nō reira me tāpiri anō te kaiāwhina.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>E tīmata ana.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>E rere ana. Ka ōrite tonu tōna wāhitau i ia tīmatanga.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>E rere ana. Ka tango tētahi kauhanga tere i tētahi wāhitau hou i ia tīmatanga, nō reira me tāpiri anō te kaiāwhina.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Kua mutu.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Kua mutu. Ōna kupu whakamutunga: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Kāore i taea te tīmata.</value></data>
@@ -2748,7 +2748,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Kāore te whārangi tikiake o te Falcon SDK i tuwhera: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ka hipa ngā rārangi mō ētahi atu pūnaha: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Kāore a Windows i tīmata i a ia me ō ake mana.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Kāore a Windows i tīmata i a ia.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Kāore i mutu i roto i ngā hēkona {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>I mutu me te waehere {0}, kāore he take i hoatu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Kāore e taea e PadForge te pānui i ngā tautuhinga i {0}, nō reira i waiho e ia te kōnae kia pērā tonu.</value></data>

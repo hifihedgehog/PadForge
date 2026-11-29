@@ -2279,9 +2279,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Wala</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Address nga i-paste ko</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagasugod, upod ang imo mga kinamatarong.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nagadalagan, upod ang imo mga kinamatarong. Ang address sini amo gihapon kada sugod sini.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nagadalagan, upod ang imo mga kinamatarong. Ang quick tunnel nagabaton sang bag-o nga address kada sugod sini, gani kinahanglan idugang liwat ang assistant.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagasugod.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nagadalagan. Ang address sini amo gihapon kada sugod sini.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nagadalagan. Ang quick tunnel nagabaton sang bag-o nga address kada sugod sini, gani kinahanglan idugang liwat ang assistant.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Nag-untat.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Nag-untat. Ang katapusan nga ginsiling sini: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Indi ini masugdan.</value></data>
@@ -2378,7 +2378,7 @@
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>Ginsikway sang PadForge ang sabat sang GitHub. Wala sing nagbaylo.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>Ginsikway sang PadForge ang sabat halin sa {0}. Wala sing nagbaylo.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ginlaktawan ang mga row para sa iban nga sistema: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Wala ini ginsugdan sang Windows gamit ang imo kaugalingon nga rights.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Wala ini ginsugdan sang Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Wala ini natapos sa sulod sang {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Natapos ini sa code {0} kag wala sing ginhatag nga rason.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Indi mabasa sang PadForge ang mga setting sa {0}, gani ginbayaan niya ang file nga amo lang.</value></data>

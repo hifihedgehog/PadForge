@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Bere gakoa ukatu da {0} prozesutik, PadForge-k abiarazi ez duena</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Gehitu plugin bat</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Onartu plugina berriro</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Programa hau zure eskubideekin exekutatuko da motorra martxan dagoen bakoitzean.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fitxategia aldatu egin da onartu zenuenetik. Programa hau zure eskubideekin exekutatuko da motorra martxan dagoen bakoitzean.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Programa hau PadForge-ren administratzaile-eskubideekin exekutatuko da motorra martxan dagoen bakoitzean.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fitxategia aldatu egin da onartu zenuenetik. Programa hau PadForge-ren administratzaile-eskubideekin exekutatuko da motorra martxan dagoen bakoitzean.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fitxategia: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Sinatzailea: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Sinatu gabe</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Hautatu</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Sakatu kontrol bat…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Hautatu gabe</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Gehitu plugin bat, edo jaregin bere fitxategia orri honetan. PadForge-k bere bidea, bere sinatzailea eta bere SHA-256 erakusten ditu, eta galdetu egiten dizu exekutatu aurretik. Plugin batek zure eskubideekin exekutatzen du, ez PadForge-renekin.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Gehitu plugin bat, edo jaregin bere fitxategia orri honetan. PadForge-k bere bidea, bere sinatzailea eta bere SHA-256 erakusten ditu, eta galdetu egiten dizu exekutatu aurretik. Plugin bat PadForge-ren administratzaile-eskubideekin exekutatzen da.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Arazo baten grabaketa berriro erreproduzitzen du, hura egin zuten gailuak balira bezala, haien denborarekin.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Martxan.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Martxan, eskuz.</value></data>
@@ -6109,9 +6109,9 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunela</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Bat ere ez</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Nik itsasten dudan helbide bat</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Abiarazten, zure eskubideekin.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Martxan, zure eskubideekin. Bere helbidea berdina izaten da abiarazten den bakoitzean.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Martxan, zure eskubideekin. Tunel azkar batek helbide berria hartzen du abiarazten den bakoitzean, beraz laguntzailea berriro gehituko litzateke.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Abiarazten.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Martxan. Bere helbidea berdina izaten da abiarazten den bakoitzean.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Martxan. Tunel azkar batek helbide berria hartzen du abiarazten den bakoitzean, beraz laguntzailea berriro gehituko litzateke.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Geldituta.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Geldituta. Bere azken hitzak: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ezin izan da abiarazi.</value></data>
@@ -6210,7 +6210,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Soinuak{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikonoak{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Beste sistemetarako {0:N0} errenkada alde batera uzten dira.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ek ez du zure eskubideekin abiarazi.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ek ez du abiarazi.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ez da {0} segundotan amaitu.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>{0} kodearekin amaitu da eta ez du zergatirik eman.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge-k ezin ditu {0} fitxategiko ezarpenak irakurri, beraz fitxategia bere horretan utzi du.</value></data>

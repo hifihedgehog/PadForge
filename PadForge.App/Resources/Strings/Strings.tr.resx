@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge'un başlatmadığı {0} işleminden gelen anahtarı reddetti</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Eklenti ekle</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Eklentiyi yeniden onayla</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Bu program, motor her çalıştığında sizin haklarınızla çalışacak.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Dosya, onayladığınızdan beri değişti. Bu program, motor her çalıştığında sizin haklarınızla çalışacak.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Bu program, motor her çalıştığında PadForge'un yönetici haklarıyla çalışacak.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Dosya, onayladığınızdan beri değişti. Bu program, motor her çalıştığında PadForge'un yönetici haklarıyla çalışacak.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Dosya: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>İmzalayan: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>İmzasız</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Seç</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Bir kontrole basın…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Seçilmedi</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Bir eklenti ekleyin veya dosyasını bu sayfaya bırakın. PadForge yolunu, imzalayanını ve SHA-256 değerini gösterir ve çalıştırmadan önce size sorar. Eklenti, PadForge'un değil, sizin haklarınızla çalışır.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Bir eklenti ekleyin veya dosyasını bu sayfaya bırakın. PadForge yolunu, imzalayanını ve SHA-256 değerini gösterir ve çalıştırmadan önce size sorar. Eklenti, PadForge'un yönetici haklarıyla çalışır.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Bir sorun kaydını, onu oluşturan cihazlar olarak, zamanlamalarıyla geri oynatır.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Çalışıyor.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Çalışıyor, elle.</value></data>
@@ -6813,15 +6813,15 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge'a web'den ulaş</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Bir web sitesinde çalışan asistan, bu bilgisayardaki bir tünel programı üzerinden PadForge'a ulaşır. Bunu açmak önce size sorar.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge'a web'den ulaşılsın mı?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge, yönetici hakları olmadan çalışan ve yalnızca bu bilgisayarı dinleyen bir yardımcı başlatır, seçtiğiniz tünel programı ona genel bir adres verir. Bir web asistanı, ancak girişine PadForge'un soru kartında izin verdikten sonra içeri girer ve yukarıdaki düzeyde çalışır.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge, PadForge ile aynı haklarla çalışan ve yalnızca bu bilgisayarı dinleyen bir yardımcı başlatır, seçtiğiniz tünel programı ona genel bir adres verir. Bir web asistanı, ancak girişine PadForge'un soru kartında izin verdikten sonra içeri girer ve yukarıdaki düzeyde çalışır.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Aç</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Web'deki asistanlar</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tünel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Yok</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Yapıştırdığım bir adres</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Başlıyor, sizin haklarınızla.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Çalışıyor, sizin haklarınızla. Adresi her başlayışta aynı kalır.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Çalışıyor, sizin haklarınızla. Hızlı bir tünel her başlayışta yeni bir adres alır, bu yüzden asistan yeniden eklenmelidir.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Başlıyor.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Çalışıyor. Adresi her başlayışta aynı kalır.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Çalışıyor. Hızlı bir tünel her başlayışta yeni bir adres alır, bu yüzden asistan yeniden eklenmelidir.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Durdu.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Durdu. Son sözleri: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Başlatılamadı.</value></data>
@@ -6887,7 +6887,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge kitaplığı {0} için güncel ve {1} için yüklü değil.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} için PadForge kitaplığı bu PadForge'un kopyasından farklı ve {1} için yüklü değil.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge kitaplığı {0} için güncel. {1} için olan kopya bu PadForge'unkinden farklı ve {2} için yüklü değil.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows onu kendi haklarınızla başlatmadı.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows onu başlatmadı.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>{0} saniye içinde bitmedi.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>{0} koduyla sona erdi ve neden vermedi.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} içindeki ayarları okuyamıyor, bu yüzden dosyayı olduğu gibi bıraktı.</value></data>
@@ -6909,7 +6909,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge'a bu ağdan ulaş</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Bu ağdaki başka bir bilgisayarda çalışan asistan, burada oluşturduğunuz bir anahtarla, tünel programı ya da dış hesap olmadan PadForge'a ulaşır. Bunu açmak önce size sorar.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge'a bu ağdan ulaşılsın mı?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge'un yönetici hakları olmadan çalışan yardımcısı bu bilgisayarın ağ adreslerini dinler ve PadForge yalnızca özel ağlarda bağlantı noktasına izin verir. Başka bir bilgisayardaki asistan, ancak burada oluşturduğunuz bir anahtarla içeri girer. Çağrılar ve anahtarı ağdan şifresiz geçer.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge'un yardımcısı, PadForge ile aynı haklarla çalışır ve bu bilgisayarın ağ adreslerini dinler. PadForge yalnızca özel ağlarda bağlantı noktasına izin verir. Başka bir bilgisayardaki asistan, ancak burada oluşturduğunuz bir anahtarla içeri girer. Çağrılar ve anahtarı ağdan şifresiz geçer.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Bağlantı noktası</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Değiştir…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Çağrılar ve anahtarları bu ağdan şifrelenmeden geçer. PadForge'un bu bağlantı noktası için oluşturduğu Windows Güvenlik Duvarı kuralı yalnızca özel ağları kapsar.</value></data>
@@ -6960,8 +6960,8 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Cihazları seç</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0}, kendi cihazlarını ve işaretlediklerinizi sürebilir. Yine de her cihazı okur.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Cihazlar sayfasında hiç cihaz yok.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Kendi haklarınızla çalışıyor ve tunnel-client hazır olduğunu bildiriyor. PadForge ile birlikte yeniden başlar.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Kendi haklarınızla çalışıyor. tunnel-client şu anda hazır olduğunu bildirmiyor.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Çalışıyor ve tunnel-client hazır olduğunu bildiriyor. PadForge ile birlikte yeniden başlar.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Çalışıyor. tunnel-client şu anda hazır olduğunu bildirmiyor.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI'ın tunnel-client programı indiriliyor ve sürümünün SHA-256 toplamlarıyla denetleniyor.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client indirilemedi: {0}. Yeniden denemek için tüneli tekrar seçin.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Aşağıya bir çalışma anahtarı ve bir tünel kimliği yapıştırın, tünel başlar.</value></data>

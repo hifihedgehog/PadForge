@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ആരംഭിക്കാത്ത പ്രോസസ് {0}-ൽ നിന്നുള്ള അതിന്റെ കീ നിരസിച്ചു</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ഒരു പ്ലഗിൻ ചേർക്കുക</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>പ്ലഗിൻ വീണ്ടും അംഗീകരിക്കുക</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>എഞ്ചിൻ പ്രവർത്തിക്കുമ്പോഴെല്ലാം ഈ പ്രോഗ്രാം നിങ്ങളുടെ അവകാശങ്ങളോടെ പ്രവർത്തിക്കും.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>നിങ്ങൾ അംഗീകരിച്ചതിന് ശേഷം ഫയൽ മാറി. എഞ്ചിൻ പ്രവർത്തിക്കുമ്പോഴെല്ലാം ഈ പ്രോഗ്രാം നിങ്ങളുടെ അവകാശങ്ങളോടെ പ്രവർത്തിക്കും.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>എഞ്ചിൻ പ്രവർത്തിക്കുമ്പോഴെല്ലാം ഈ പ്രോഗ്രാം PadForge-ന്റെ അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങളോടെ പ്രവർത്തിക്കും.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>നിങ്ങൾ അംഗീകരിച്ചതിന് ശേഷം ഫയൽ മാറി. എഞ്ചിൻ പ്രവർത്തിക്കുമ്പോഴെല്ലാം ഈ പ്രോഗ്രാം PadForge-ന്റെ അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങളോടെ പ്രവർത്തിക്കും.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ഫയൽ: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>ഒപ്പിട്ടത്: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ഒപ്പിട്ടിട്ടില്ല</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>തിരഞ്ഞെടുക്കുക</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ഒരു നിയന്ത്രണം അമർത്തുക…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>തിരഞ്ഞെടുത്തിട്ടില്ല</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ഒരു പ്ലഗിൻ ചേർക്കുക, അല്ലെങ്കിൽ അതിന്റെ ഫയൽ ഈ പേജിലേക്ക് വലിച്ചിടുക. PadForge അതിന്റെ പാത്ത്, ഒപ്പിട്ടയാൾ, SHA-256 എന്നിവ കാണിക്കുകയും പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് നിങ്ങളോട് ചോദിക്കുകയും ചെയ്യും. ഒരു പ്ലഗിൻ പ്രവർത്തിക്കുന്നത് നിങ്ങളുടെ അവകാശങ്ങളോടെയാണ്, PadForge-ന്റേതോടെയല്ല.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ഒരു പ്ലഗിൻ ചേർക്കുക, അല്ലെങ്കിൽ അതിന്റെ ഫയൽ ഈ പേജിലേക്ക് വലിച്ചിടുക. PadForge അതിന്റെ പാത്ത്, ഒപ്പിട്ടയാൾ, SHA-256 എന്നിവ കാണിക്കുകയും പ്രവർത്തിപ്പിക്കുന്നതിന് മുമ്പ് നിങ്ങളോട് ചോദിക്കുകയും ചെയ്യും. ഒരു പ്ലഗിൻ PadForge-ന്റെ അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങളോടെ പ്രവർത്തിക്കുന്നു.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ഒരു പ്രശ്ന റെക്കോർഡിംഗ്, അത് ഉണ്ടാക്കിയ ഉപകരണങ്ങളായി, അവയുടെ സമയക്രമത്തോടെ തിരികെ പ്ലേ ചെയ്യുന്നു.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>പ്രവർത്തിക്കുന്നു.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>പ്രവർത്തിക്കുന്നു, കൈകൊണ്ട്.</value></data>
@@ -6082,9 +6082,9 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ടണൽ</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ഒന്നുമില്ല</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>ഞാൻ ഒട്ടിക്കുന്ന ഒരു വിലാസം</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ആരംഭിക്കുന്നു, നിങ്ങളുടെ അവകാശങ്ങളോടെ.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>പ്രവർത്തിക്കുന്നു, നിങ്ങളുടെ അവകാശങ്ങളോടെ. ഓരോ തവണ ആരംഭിക്കുമ്പോഴും അതിന്റെ വിലാസം അതുതന്നെയായിരിക്കും.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>പ്രവർത്തിക്കുന്നു, നിങ്ങളുടെ അവകാശങ്ങളോടെ. ക്വിക്ക് ടണൽ ഓരോ തവണ ആരംഭിക്കുമ്പോഴും പുതിയ വിലാസം എടുക്കുന്നു, അതിനാൽ അസിസ്റ്റന്റിനെ വീണ്ടും ചേർക്കേണ്ടി വരും.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ആരംഭിക്കുന്നു.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>പ്രവർത്തിക്കുന്നു. ഓരോ തവണ ആരംഭിക്കുമ്പോഴും അതിന്റെ വിലാസം അതുതന്നെയായിരിക്കും.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>പ്രവർത്തിക്കുന്നു. ക്വിക്ക് ടണൽ ഓരോ തവണ ആരംഭിക്കുമ്പോഴും പുതിയ വിലാസം എടുക്കുന്നു, അതിനാൽ അസിസ്റ്റന്റിനെ വീണ്ടും ചേർക്കേണ്ടി വരും.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>നിന്നു.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>നിന്നു. അതിന്റെ അവസാന വാക്കുകൾ: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>അത് ആരംഭിക്കാനായില്ല.</value></data>
@@ -6183,7 +6183,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ശബ്ദങ്ങൾ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ഐക്കണുകൾ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>മറ്റ് സിസ്റ്റങ്ങൾക്കുള്ള {0:N0} വരികൾ ഒഴിവാക്കി.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>നിങ്ങളുടെ സ്വന്തം അവകാശങ്ങളോടെ Windows അത് ആരംഭിച്ചില്ല.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows അത് ആരംഭിച്ചില്ല.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>അത് {0} സെക്കൻഡിനുള്ളിൽ അവസാനിച്ചില്ല.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>അത് കോഡ് {0} ഉപയോഗിച്ച് അവസാനിച്ചു, കാരണമൊന്നും നൽകിയില്ല.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>{0}-ലെ ക്രമീകരണങ്ങൾ PadForge-ന് വായിക്കാനാവില്ല, അതിനാൽ ഫയൽ അതേപടി വിട്ടു.</value></data>

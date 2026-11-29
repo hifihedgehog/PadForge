@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Menolak kuncinya daripada proses {0}, yang tidak dimulakan oleh PadForge</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Tambah Pemalam</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Luluskan Pemalam Semula</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Program ini akan berjalan dengan hak anda setiap kali enjin berjalan.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fail ini berubah sejak anda meluluskannya. Program ini akan berjalan dengan hak anda setiap kali enjin berjalan.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Program ini akan berjalan dengan hak pentadbir PadForge setiap kali enjin berjalan.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fail ini berubah sejak anda meluluskannya. Program ini akan berjalan dengan hak pentadbir PadForge setiap kali enjin berjalan.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fail: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Ditandatangani oleh: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Tidak ditandatangani</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pilih</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Tekan satu kawalan…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Belum dipilih</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tambah pemalam, atau lepaskan failnya pada halaman ini. PadForge menunjukkan lokasi, penandatangan dan SHA-256 pemalam itu, dan bertanya kepada anda sebelum ia dijalankan. Pemalam berjalan dengan hak anda, bukan hak PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tambah pemalam, atau lepaskan failnya pada halaman ini. PadForge menunjukkan lokasi, penandatangan dan SHA-256 pemalam itu, dan bertanya kepada anda sebelum ia dijalankan. Pemalam berjalan dengan hak pentadbir PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Memainkan semula rakaman masalah sebagai peranti yang menghasilkannya, dengan masa yang sama.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Berjalan.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Berjalan, dengan tangan.</value></data>
@@ -6113,9 +6113,9 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Terowong</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Tiada</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Alamat yang Saya Tampal</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Bermula, dengan hak anda.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Berjalan, dengan hak anda. Alamatnya kekal sama setiap kali ia bermula.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Berjalan, dengan hak anda. Terowong pantas mengambil alamat baharu setiap kali ia bermula, jadi pembantu itu perlu ditambah semula.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Bermula.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Berjalan. Alamatnya kekal sama setiap kali ia bermula.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Berjalan. Terowong pantas mengambil alamat baharu setiap kali ia bermula, jadi pembantu itu perlu ditambah semula.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Dihentikan.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Dihentikan. Kata terakhirnya: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ia tidak dapat dimulakan.</value></data>
@@ -6214,7 +6214,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Bunyi{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikon{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} baris untuk sistem lain dilangkau.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tidak memulakannya dengan hak anda sendiri.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tidak memulakannya.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ia tidak tamat dalam {0} saat.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ia tamat dengan kod {0} dan tidak memberi sebab.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge tidak dapat membaca tetapan dalam {0}, jadi ia membiarkan fail itu seperti sedia ada.</value></data>

@@ -4339,8 +4339,8 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Weigerde zijn sleutel van proces {0}, dat PadForge niet startte</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Een plugin toevoegen</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>De plugin opnieuw goedkeuren</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Dit programma draait met jouw rechten telkens wanneer de engine draait.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Het bestand is gewijzigd sinds je het goedkeurde. Dit programma draait met jouw rechten telkens wanneer de engine draait.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Dit programma draait met de beheerdersrechten van PadForge telkens wanneer de engine draait.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Het bestand is gewijzigd sinds je het goedkeurde. Dit programma draait met de beheerdersrechten van PadForge telkens wanneer de engine draait.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Bestand: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Ondertekend door: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Niet ondertekend</value></data>
@@ -4375,7 +4375,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Kiezen</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Druk op een besturingselement…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Niet gekozen</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Voeg een plugin toe of sleep het bestand naar deze pagina. PadForge toont het pad, de ondertekenaar en de SHA-256 en vraagt het je voordat de plugin start. Een plugin draait met jouw rechten, niet met die van PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Voeg een plugin toe of sleep het bestand naar deze pagina. PadForge toont het pad, de ondertekenaar en de SHA-256 en vraagt het je voordat de plugin start. Een plugin draait met de beheerdersrechten van PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Speelt een probleemopname af als de apparaten die haar maakten, met hun timing.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Actief.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Actief, met de hand.</value></data>
@@ -6788,15 +6788,15 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge bereiken via het web</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Een assistent die op een website draait, bereikt PadForge via een tunnelprogramma op deze pc. Aanzetten vraagt het je eerst.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge bereiken via het web?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge start een helper zonder beheerdersrechten die alleen op deze pc luistert, en het tunnelprogramma dat je kiest geeft hem een openbaar adres. Een webassistent komt pas binnen nadat je zijn aanmelding toestaat op de vraagkaart van PadForge, en hij werkt op het niveau hierboven.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge start een helper die met dezelfde rechten draait als PadForge en alleen op deze pc luistert, en het tunnelprogramma dat je kiest geeft hem een openbaar adres. Een webassistent komt pas binnen nadat je zijn aanmelding toestaat op de vraagkaart van PadForge, en hij werkt op het niveau hierboven.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Aanzetten</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Assistenten op het web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Geen</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Een adres dat ik plak</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Starten, met jouw rechten.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Actief, met jouw rechten. Het adres blijft elke keer hetzelfde als hij start.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Actief, met jouw rechten. Een snelle tunnel krijgt elke keer dat hij start een nieuw adres, dus de assistent zou opnieuw worden toegevoegd.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Starten.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Actief. Het adres blijft elke keer hetzelfde als hij start.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Actief. Een snelle tunnel krijgt elke keer dat hij start een nieuw adres, dus de assistent zou opnieuw worden toegevoegd.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Gestopt.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Gestopt. Zijn laatste woorden: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Hij kon niet worden gestart.</value></data>
@@ -6862,7 +6862,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>De bibliotheek van PadForge is actueel voor {0} en niet geïnstalleerd voor {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>De bibliotheek van PadForge voor {0} wijkt af van de kopie van dit PadForge, en is niet geïnstalleerd voor {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>De bibliotheek van PadForge is actueel voor {0}. De kopie voor {1} wijkt af van die van dit PadForge, en is niet geïnstalleerd voor {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows startte het niet met je eigen rechten.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows startte het niet.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Het was niet klaar binnen {0} seconden.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Het eindigde met code {0} en gaf geen reden.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge kan de instellingen in {0} niet lezen, dus het liet het bestand ongewijzigd.</value></data>
@@ -6884,7 +6884,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge bereiken via dit netwerk</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Een assistent op een andere pc op dit netwerk bereikt PadForge met een sleutel die je hier maakt, zonder tunnelprogramma of extern account. Aanzetten vraagt het je eerst.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge bereiken via dit netwerk?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>De helper van PadForge, die zonder beheerdersrechten draait, luistert op de netwerkadressen van deze pc, en PadForge laat zijn poort alleen toe op privénetwerken. Een assistent op een andere pc komt alleen binnen met een sleutel die je hier maakt. Aanroepen en hun sleutel gaan onversleuteld over het netwerk.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>De helper van PadForge draait met dezelfde rechten als PadForge en luistert op de netwerkadressen van deze pc. PadForge laat zijn poort alleen toe op privénetwerken. Een assistent op een andere pc komt alleen binnen met een sleutel die je hier maakt. Aanroepen en hun sleutel gaan onversleuteld over het netwerk.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Poort</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Wijzigen…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Aanroepen en hun sleutel gaan onversleuteld over dit netwerk. De Windows Firewall-regel die PadForge voor deze poort maakt, noemt alleen privénetwerken.</value></data>
@@ -6935,8 +6935,8 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Apparaten kiezen</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} mag zijn eigen apparaten besturen en de apparaten die je aanvinkt. Het leest nog steeds elk apparaat.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Er staan geen apparaten op de pagina Apparaten.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Draait, met je rechten, en tunnel-client meldt zichzelf gereed. Het start opnieuw met PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Draait, met je rechten. tunnel-client meldt zichzelf nu niet gereed.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Draait, en tunnel-client meldt zichzelf gereed. Het start opnieuw met PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Draait. tunnel-client meldt zichzelf nu niet gereed.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>De tunnel-client van OpenAI wordt gedownload en gecontroleerd aan de hand van de SHA-256-sommen van zijn release.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client kon niet worden gedownload: {0}. Kies de tunnel opnieuw om het nog eens te proberen.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Plak hieronder een runtimesleutel en een tunnel-ID, dan start de tunnel.</value></data>

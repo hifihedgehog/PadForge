@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ආරම්භ නොකළ ක්‍රියාවලිය {0} වෙතින් එහි යතුර ප්‍රතික්ෂේප කළේය</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ප්ලගිනයක් එක් කරන්න</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>ප්ලගිනය නැවත අනුමත කරන්න</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>එන්ජිම ධාවනය වන සෑම විටම මෙම වැඩසටහන ඔබේ අයිතිවාසිකම් සමඟ ධාවනය වේ.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ඔබ අනුමත කළ පසු ගොනුව වෙනස් වී ඇත. එන්ජිම ධාවනය වන සෑම විටම මෙම වැඩසටහන ඔබේ අයිතිවාසිකම් සමඟ ධාවනය වේ.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>එන්ජිම ධාවනය වන සෑම විටම මෙම වැඩසටහන PadForge හි පරිපාලක අයිතිවාසිකම් සමඟ ධාවනය වේ.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ඔබ අනුමත කළ පසු ගොනුව වෙනස් වී ඇත. එන්ජිම ධාවනය වන සෑම විටම මෙම වැඩසටහන PadForge හි පරිපාලක අයිතිවාසිකම් සමඟ ධාවනය වේ.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ගොනුව: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>අත්සන් කළේ: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>අත්සන් කර නැත</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>තෝරන්න</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>පාලනයක් ඔබන්න…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>තෝරා නැත</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ප්ලගිනයක් එක් කරන්න, නැතහොත් එහි ගොනුව මෙම පිටුවට දමන්න. PadForge එහි මාර්ගය, අත්සන්කරු සහ SHA-256 පෙන්වා, එය ධාවනය වීමට පෙර ඔබෙන් අසයි. ප්ලගිනයක් ධාවනය වන්නේ PadForge හි අයිතිවාසිකම්වලින් නොව ඔබේ අයිතිවාසිකම්වලිනි.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ප්ලගිනයක් එක් කරන්න, නැතහොත් එහි ගොනුව මෙම පිටුවට දමන්න. PadForge එහි මාර්ගය, අත්සන්කරු සහ SHA-256 පෙන්වා, එය ධාවනය වීමට පෙර ඔබෙන් අසයි. ප්ලගිනයක් PadForge හි පරිපාලක අයිතිවාසිකම් සමඟ ධාවනය වේ.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ගැටලු පටිගත කිරීමක් එය සෑදූ උපාංග ලෙස, ඒවායේ කාල නියමයෙන්ම නැවත වාදනය කරයි.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>ධාවනය වේ.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>අතින්, ධාවනය වේ.</value></data>
@@ -6073,9 +6073,9 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>උමග</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>කිසිවක් නැත</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>මා අලවන ලිපිනයක්</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ඔබේ අයිතිවාසිකම් සමඟ ආරම්භ වෙමින්.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ඔබේ අයිතිවාසිකම් සමඟ ධාවනය වේ. එය ආරම්භ වන සෑම විටම එහි ලිපිනය එලෙසම පවතී.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ඔබේ අයිතිවාසිකම් සමඟ ධාවනය වේ. ඉක්මන් උමගක් ආරම්භ වන සෑම විටම නව ලිපිනයක් ගන්නා බැවින්, සහායකයා නැවත එක් කළ යුතු වේ.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ආරම්භ වෙමින්.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ධාවනය වේ. එය ආරම්භ වන සෑම විටම එහි ලිපිනය එලෙසම පවතී.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ධාවනය වේ. ඉක්මන් උමගක් ආරම්භ වන සෑම විටම නව ලිපිනයක් ගන්නා බැවින්, සහායකයා නැවත එක් කළ යුතු වේ.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>නවතා ඇත.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>නවතා ඇත. එහි අවසන් වචන: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>එය ආරම්භ කළ නොහැකි විය.</value></data>
@@ -6174,7 +6174,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ශබ්ද{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>අයිකන{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>වෙනත් පද්ධති සඳහා වූ පේළි {0:N0}ක් මඟ හරිනු ලැබේ.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows එය ඔබේම අයිතිවාසිකම් සමඟ ආරම්භ කළේ නැත.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows එය ආරම්භ කළේ නැත.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>එය තත්පර {0}ක් තුළ අවසන් නොවීය.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>එය කේතය {0} සමඟ අවසන් වූ අතර කිසිදු හේතුවක් නොදුන්නේය.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge හට {0} හි සැකසීම් කියවිය නොහැකි බැවින්, එය ගොනුව තිබූ ලෙසම තැබුවේය.</value></data>

@@ -1626,9 +1626,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ʻAʻohe</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>He helu wahi aʻu e hoʻopili ai</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ke hoʻomaka nei, me kou mau kuleana.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>E holo ana, me kou mau kuleana. Noho like kona helu wahi i kēlā me kēia hoʻomaka ʻana.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>E holo ana, me kou mau kuleana. Lawe ka tunnel wikiwiki i kekahi helu wahi hou i kēlā me kēia hoʻomaka ʻana, no laila pono e hoʻohui hou ʻia ke kōkua AI.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ke hoʻomaka nei.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>E holo ana. Noho like kona helu wahi i kēlā me kēia hoʻomaka ʻana.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>E holo ana. Lawe ka tunnel wikiwiki i kekahi helu wahi hou i kēlā me kēia hoʻomaka ʻana, no laila pono e hoʻohui hou ʻia ke kōkua AI.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ua kū.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ua kū. Kāna mau ʻōlelo hope: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>ʻAʻole hiki ke hoʻomaka iā ia.</value></data>
@@ -1727,7 +1727,7 @@
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>ua loaʻa kona waihona a ʻaʻole hiki ke hoʻohana iā ia, a haʻi ka moʻolelo diagnostics i ke kumu</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>ʻAʻole i wehe ka ʻaoʻao hoʻoiho Falcon SDK: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ua haʻalele ʻia {0:N0} lālani no nā ʻōnaehana ʻē aʻe.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>ʻAʻole i hoʻomaka ʻo Windows iā ia me kou mau kuleana ponoʻī.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>ʻAʻole i hoʻomaka ʻo Windows iā ia.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>ʻAʻole i pau ia i loko o {0} kekona.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ua pau ia me ka helu {0} a ʻaʻohe kumu i hāʻawi ʻia.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>ʻAʻole hiki iā PadForge ke heluhelu i nā hoʻonohonoho ma {0}, no laila ua waiho ʻo ia i ka faila e like me ia.</value></data>

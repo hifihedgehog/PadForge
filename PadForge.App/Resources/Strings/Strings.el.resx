@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Απορρίφθηκε το κλειδί του από τη διεργασία {0}, που δεν την ξεκίνησε το PadForge</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Προσθήκη προσθέτου</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Νέα έγκριση του προσθέτου</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Αυτό το πρόγραμμα θα εκτελείται με τα δικαιώματά σας κάθε φορά που εκτελείται η μηχανή.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Το αρχείο άλλαξε από τότε που το εγκρίνατε. Αυτό το πρόγραμμα θα εκτελείται με τα δικαιώματά σας κάθε φορά που εκτελείται η μηχανή.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Αυτό το πρόγραμμα θα εκτελείται με τα δικαιώματα διαχειριστή του PadForge κάθε φορά που εκτελείται η μηχανή.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Το αρχείο άλλαξε από τότε που το εγκρίνατε. Αυτό το πρόγραμμα θα εκτελείται με τα δικαιώματα διαχειριστή του PadForge κάθε φορά που εκτελείται η μηχανή.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Αρχείο: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Υπογραφή από: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Χωρίς υπογραφή</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Επιλογή</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Πατήστε ένα χειριστήριο…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Δεν έχει επιλεγεί</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Προσθέστε ένα πρόσθετο ή σύρετε το αρχείο του σε αυτή τη σελίδα. Το PadForge δείχνει τη διαδρομή του, τον υπογράφοντα και το SHA-256 του και σας ρωτά πριν εκτελεστεί. Ένα πρόσθετο εκτελείται με τα δικά σας δικαιώματα, όχι του PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Προσθέστε ένα πρόσθετο ή σύρετε το αρχείο του σε αυτή τη σελίδα. Το PadForge δείχνει τη διαδρομή του, τον υπογράφοντα και το SHA-256 του και σας ρωτά πριν εκτελεστεί. Ένα πρόσθετο εκτελείται με τα δικαιώματα διαχειριστή του PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Αναπαράγει μια εγγραφή προβλήματος ως τις συσκευές που την έκαναν, με τον χρονισμό τους.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Εκτελείται.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Εκτελείται, με το χέρι.</value></data>
@@ -6813,15 +6813,15 @@
   <data name="Web_Reach_Label" xml:space="preserve"><value>Πρόσβαση στο PadForge από τον ιστό</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Ένας βοηθός που εκτελείται σε ιστότοπο φτάνει το PadForge μέσω ενός προγράμματος σήραγγας σε αυτόν τον υπολογιστή. Η ενεργοποίηση σας ρωτά πρώτα.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Πρόσβαση στο PadForge από τον ιστό?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>Το PadForge ξεκινά έναν βοηθητικό χωρίς δικαιώματα διαχειριστή που ακούει μόνο σε αυτόν τον υπολογιστή, και το πρόγραμμα σήραγγας που διαλέγετε του δίνει δημόσια διεύθυνση. Ένας βοηθός του ιστού μπαίνει μόνο αφού επιτρέψετε τη σύνδεσή του στην κάρτα ερωτήσεων του PadForge, και λειτουργεί στο παραπάνω επίπεδο.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>Το PadForge ξεκινά έναν βοηθητικό που εκτελείται με τα ίδια δικαιώματα με το PadForge και ακούει μόνο σε αυτόν τον υπολογιστή, και το πρόγραμμα σήραγγας που διαλέγετε του δίνει δημόσια διεύθυνση. Ένας βοηθός του ιστού μπαίνει μόνο αφού επιτρέψετε τη σύνδεσή του στην κάρτα ερωτήσεων του PadForge, και λειτουργεί στο παραπάνω επίπεδο.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Ενεργοποίηση</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Βοηθοί στον ιστό</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Σήραγγα</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Καμία</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Διεύθυνση που επικολλώ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ξεκινά, με τα δικαιώματά σας.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Εκτελείται, με τα δικαιώματά σας. Η διεύθυνσή της μένει ίδια κάθε φορά που ξεκινά.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Εκτελείται, με τα δικαιώματά σας. Μια γρήγορη σήραγγα παίρνει νέα διεύθυνση κάθε φορά που ξεκινά, οπότε ο βοηθός θα προστεθεί ξανά.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ξεκινά.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Εκτελείται. Η διεύθυνσή της μένει ίδια κάθε φορά που ξεκινά.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Εκτελείται. Μια γρήγορη σήραγγα παίρνει νέα διεύθυνση κάθε φορά που ξεκινά, οπότε ο βοηθός θα προστεθεί ξανά.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Σταμάτησε.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Σταμάτησε. Τα τελευταία της λόγια: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Δεν μπόρεσε να ξεκινήσει.</value></data>
@@ -6887,7 +6887,7 @@
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Η βιβλιοθήκη του PadForge είναι ενημερωμένη για {0} και δεν είναι εγκατεστημένη για {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Η βιβλιοθήκη του PadForge για {0} διαφέρει από το αντίγραφο αυτού του PadForge και δεν είναι εγκατεστημένη για {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Η βιβλιοθήκη του PadForge είναι ενημερωμένη για {0}. Το αντίγραφο για {1} διαφέρει από αυτό του PadForge και δεν είναι εγκατεστημένη για {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Τα Windows δεν το ξεκίνησαν με τα δικά σας δικαιώματα.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Τα Windows δεν το ξεκίνησαν.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Δεν ολοκληρώθηκε σε {0} δευτερόλεπτα.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Τερματίστηκε με κωδικό {0} και δεν έδωσε αιτία.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Το PadForge δεν μπορεί να διαβάσει τις ρυθμίσεις στο {0}, γι αυτό άφησε το αρχείο όπως είναι.</value></data>
@@ -6909,7 +6909,7 @@
   <data name="Net_Reach_Label" xml:space="preserve"><value>Πρόσβαση στο PadForge από αυτό το δίκτυο</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Ένας βοηθός σε άλλον υπολογιστή αυτού του δικτύου φτάνει το PadForge με κλειδί που φτιάχνετε εδώ, χωρίς πρόγραμμα σήραγγας ή εξωτερικό λογαριασμό. Η ενεργοποίηση σας ρωτά πρώτα.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Πρόσβαση στο PadForge από αυτό το δίκτυο?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Ο βοηθητικός του PadForge, που εκτελείται χωρίς δικαιώματα διαχειριστή, ακούει στις διευθύνσεις δικτύου αυτού του υπολογιστή, και το PadForge αφήνει τη θύρα του να περνά μόνο σε ιδιωτικά δίκτυα. Ένας βοηθός σε άλλον υπολογιστή μπαίνει μόνο με κλειδί που φτιάχνετε εδώ. Οι κλήσεις και το κλειδί τους διασχίζουν το δίκτυο χωρίς κρυπτογράφηση.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Ο βοηθητικός του PadForge εκτελείται με τα ίδια δικαιώματα με το PadForge και ακούει στις διευθύνσεις δικτύου αυτού του υπολογιστή. Το PadForge αφήνει τη θύρα του να περνά μόνο σε ιδιωτικά δίκτυα. Ένας βοηθός σε άλλον υπολογιστή μπαίνει μόνο με κλειδί που φτιάχνετε εδώ. Οι κλήσεις και το κλειδί τους διασχίζουν το δίκτυο χωρίς κρυπτογράφηση.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Θύρα</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Αλλαγή…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Οι κλήσεις και το κλειδί τους διασχίζουν αυτό το δίκτυο χωρίς κρυπτογράφηση. Ο κανόνας του Τείχους προστασίας των Windows που φτιάχνει το PadForge για αυτή τη θύρα αφορά μόνο ιδιωτικά δίκτυα.</value></data>
@@ -6960,8 +6960,8 @@
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Επιλογή συσκευών</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>Το {0} μπορεί να χειρίζεται τις δικές του συσκευές και όσες επιλέξετε. Εξακολουθεί να διαβάζει κάθε συσκευή.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Δεν υπάρχουν συσκευές στη σελίδα Συσκευές.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Εκτελείται, με τα δικαιώματά σας, και το tunnel-client αναφέρει ότι είναι έτοιμο. Ξεκινά ξανά μαζί με το PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Εκτελείται, με τα δικαιώματά σας. Το tunnel-client δεν αναφέρει τώρα ότι είναι έτοιμο.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Εκτελείται και το tunnel-client αναφέρει ότι είναι έτοιμο. Ξεκινά ξανά μαζί με το PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Εκτελείται. Το tunnel-client δεν αναφέρει τώρα ότι είναι έτοιμο.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Λήψη του tunnel-client του OpenAI και έλεγχός του με τα αθροίσματα SHA-256 της έκδοσής του.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Δεν ήταν δυνατή η λήψη του tunnel-client: {0}. Επιλέξτε ξανά τη σήραγγα για να δοκιμάσετε πάλι.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Επικολλήστε παρακάτω ένα κλειδί εκτέλεσης και ένα αναγνωριστικό σήραγγας, και η σήραγγα ξεκινά.</value></data>

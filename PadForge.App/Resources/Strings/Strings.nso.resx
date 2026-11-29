@@ -1807,9 +1807,9 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Thanele</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ga go na</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Aterese yeo ke e kgomaretšago</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>E a thoma, ka ditokelo tša gago.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>E a šoma, ka ditokelo tša gago. Aterese ya yona e dula e le yona yeo nako le nako ge e thoma.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>E a šoma, ka ditokelo tša gago. Thanele ya kapejana e tšea aterese ye mpsha nako le nako ge e thoma, ka gona mothuši o be a swanetše go okelwa gape.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>E a thoma.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>E a šoma. Aterese ya yona e dula e le yona yeo nako le nako ge e thoma.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>E a šoma. Thanele ya kapejana e tšea aterese ye mpsha nako le nako ge e thoma, ka gona mothuši o be a swanetše go okelwa gape.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>E emišitšwe.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>E emišitšwe. Mantšu a yona a mafelelo: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ga se ya kgona go thongwa.</value></data>
@@ -1908,7 +1908,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>e hweditše laeborari ya yona gomme ga se ya kgona go e šomiša, gomme rekoto ya tlhahlobo e bolela lebaka</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Letlakala la go laolla la Falcon SDK ga se la bulega: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Methaladi ye {0:N0} ya ditshepedišo tše dingwe e a tlogelwa.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ga se ya e thoma ka ditokelo tša gago.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ga se ya e thoma.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ga se ya fela mo metsotswaneng ye {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>E feditše ka khoutu {0} gomme ga se ya fa lebaka.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ga e kgone go bala dipeakanyo go {0}, ka gona e tlogetše faele bjalo ka ge e le.</value></data>

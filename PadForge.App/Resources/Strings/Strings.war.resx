@@ -2027,9 +2027,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Waray</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adres nga akon idikit</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagsisugod, upod an imo mga katungod.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nadalagan, upod an imo mga katungod. Pareho an adres niya kada sugod hini.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nadalagan, upod an imo mga katungod. Nagkukuha hin bag-o nga adres an quick tunnel kada sugod hini, salit kinahanglan idugang utro an assistant.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagsisugod.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nadalagan. Pareho an adres niya kada sugod hini.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nadalagan. Nagkukuha hin bag-o nga adres an quick tunnel kada sugod hini, salit kinahanglan idugang utro an assistant.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Naundang.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Naundang. An kataposan nga pulong niya: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Diri ini nasugdan.</value></data>
@@ -2123,7 +2123,7 @@
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ginlalaktawan an {0:N0} nga linya para ha iba nga mga sistema.</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} nga linya, an imo una ha ngatanan nga iba nga tinikangan.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Diri ini ginsugdan han Windows upod an imo kalugaringon nga katungod.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Diri ini ginsugdan han Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Diri ini natapos ha sulod han {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Natapos ini ha code {0} ngan waray hatag nga rason.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Diri mabasa han PadForge an mga setting ha {0}, salit ginpabilin niya an file sugad hit kahimtang.</value></data>

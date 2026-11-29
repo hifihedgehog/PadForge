@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>ปฏิเสธคีย์ของมันจากกระบวนการ {0} ซึ่ง PadForge ไม่ได้เริ่ม</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>เพิ่มปลั๊กอิน</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>อนุมัติปลั๊กอินอีกครั้ง</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>โปรแกรมนี้จะทำงานด้วยสิทธิ์ของคุณทุกครั้งที่เอนจินทำงาน</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ไฟล์เปลี่ยนไปหลังจากที่คุณอนุมัติ โปรแกรมนี้จะทำงานด้วยสิทธิ์ของคุณทุกครั้งที่เอนจินทำงาน</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>โปรแกรมนี้จะทำงานด้วยสิทธิ์ผู้ดูแลระบบของ PadForge ทุกครั้งที่เอนจินทำงาน</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ไฟล์เปลี่ยนไปหลังจากที่คุณอนุมัติ โปรแกรมนี้จะทำงานด้วยสิทธิ์ผู้ดูแลระบบของ PadForge ทุกครั้งที่เอนจินทำงาน</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ไฟล์: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>ลงนามโดย: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ไม่ได้ลงนาม</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>เลือก</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>กดตัวควบคุม…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>ยังไม่ได้เลือก</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>เพิ่มปลั๊กอิน หรือวางไฟล์ของปลั๊กอินลงในหน้านี้ PadForge จะแสดงพาธ ผู้ลงนาม และ SHA-256 ของไฟล์ แล้วถามคุณก่อนเรียกใช้ ปลั๊กอินทำงานด้วยสิทธิ์ของคุณ ไม่ใช่สิทธิ์ของ PadForge</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>เพิ่มปลั๊กอิน หรือวางไฟล์ของปลั๊กอินลงในหน้านี้ PadForge จะแสดงพาธ ผู้ลงนาม และ SHA-256 ของไฟล์ แล้วถามคุณก่อนเรียกใช้ ปลั๊กอินทำงานด้วยสิทธิ์ผู้ดูแลระบบของ PadForge</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>เล่นการบันทึกปัญหากลับเป็นอุปกรณ์ที่สร้างมันขึ้นมา ด้วยจังหวะเวลาเดิม</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>กำลังทำงาน</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>กำลังทำงาน ควบคุมด้วยมือ</value></data>
@@ -6813,15 +6813,15 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Web_Reach_Label" xml:space="preserve"><value>เข้าถึง PadForge จากเว็บ</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>ผู้ช่วยที่ทำงานบนเว็บไซต์เข้าถึง PadForge ผ่านโปรแกรมทันเนลบนพีซีเครื่องนี้ การเปิดตัวเลือกนี้จะถามคุณก่อน</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>เข้าถึง PadForge จากเว็บหรือไม่</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge เริ่มตัวช่วยที่ไม่มีสิทธิ์ผู้ดูแลระบบ ซึ่งรับฟังเฉพาะบนพีซีเครื่องนี้ และโปรแกรมทันเนลที่คุณเลือกจะให้ที่อยู่สาธารณะแก่มัน ผู้ช่วยบนเว็บจะเข้าได้ก็ต่อเมื่อคุณอนุญาตการลงชื่อเข้าใช้ของมันบนการ์ดคำถามของ PadForge และมันทำงานที่ระดับข้างต้น</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge เริ่มตัวช่วยที่ทำงานด้วยสิทธิ์เดียวกับ PadForge ซึ่งรับฟังเฉพาะบนพีซีเครื่องนี้ และโปรแกรมทันเนลที่คุณเลือกจะให้ที่อยู่สาธารณะแก่มัน ผู้ช่วยบนเว็บจะเข้าได้ก็ต่อเมื่อคุณอนุญาตการลงชื่อเข้าใช้ของมันบนการ์ดคำถามของ PadForge และมันทำงานที่ระดับข้างต้น</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>เปิด</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ผู้ช่วยบนเว็บ</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ทันเนล</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ไม่มี</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>ที่อยู่ที่ฉันวางเอง</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>กำลังเริ่มด้วยสิทธิ์ของคุณ</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ทำงานอยู่ด้วยสิทธิ์ของคุณ ที่อยู่คงเดิมทุกครั้งที่เริ่ม</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ทำงานอยู่ด้วยสิทธิ์ของคุณ ทันเนลด่วนจะได้ที่อยู่ใหม่ทุกครั้งที่เริ่ม จึงต้องเพิ่มผู้ช่วยอีกครั้ง</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>กำลังเริ่ม</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ทำงานอยู่ ที่อยู่คงเดิมทุกครั้งที่เริ่ม</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ทำงานอยู่ ทันเนลด่วนจะได้ที่อยู่ใหม่ทุกครั้งที่เริ่ม จึงต้องเพิ่มผู้ช่วยอีกครั้ง</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>หยุดแล้ว</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>หยุดแล้ว ข้อความสุดท้ายของมัน: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>เริ่มไม่ได้</value></data>
@@ -6887,7 +6887,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>ไลบรารีของ PadForge เป็นรุ่นล่าสุดสำหรับ {0} และไม่ได้ติดตั้งสำหรับ {1}</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>ไลบรารีของ PadForge สำหรับ {0} ต่างจากสำเนาของ PadForge ตัวนี้ และไม่ได้ติดตั้งสำหรับ {1}</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>ไลบรารีของ PadForge เป็นรุ่นล่าสุดสำหรับ {0} ส่วนสำเนาสำหรับ {1} ต่างจากของ PadForge ตัวนี้ และไม่ได้ติดตั้งสำหรับ {2}</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ไม่ได้เริ่มมันด้วยสิทธิ์ของคุณเอง</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ไม่ได้เริ่มมัน</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>มันไม่สิ้นสุดภายใน {0} วินาที</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>มันสิ้นสุดด้วยรหัส {0} และไม่ให้เหตุผล</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge อ่านการตั้งค่าใน {0} ไม่ได้ จึงปล่อยไฟล์ไว้ตามเดิม</value></data>
@@ -6909,7 +6909,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Net_Reach_Label" xml:space="preserve"><value>เข้าถึง PadForge จากเครือข่ายนี้</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>ผู้ช่วยบนพีซีเครื่องอื่นในเครือข่ายนี้เข้าถึง PadForge ด้วยคีย์ที่คุณสร้างที่นี่ โดยไม่ต้องใช้โปรแกรมทันเนลหรือบัญชีภายนอก การเปิดตัวเลือกนี้จะถามคุณก่อน</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>เข้าถึง PadForge จากเครือข่ายนี้หรือไม่</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>ตัวช่วยของ PadForge ซึ่งทำงานโดยไม่มีสิทธิ์ผู้ดูแลระบบ จะรับฟังบนที่อยู่เครือข่ายของพีซีเครื่องนี้ และ PadForge จะอนุญาตพอร์ตของมันเฉพาะบนเครือข่ายส่วนตัว ผู้ช่วยบนพีซีเครื่องอื่นจะเข้าได้ก็ต่อเมื่อใช้คีย์ที่คุณสร้างที่นี่ การเรียกใช้และคีย์จะข้ามเครือข่ายโดยไม่เข้ารหัส</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>ตัวช่วยของ PadForge ทำงานด้วยสิทธิ์เดียวกับ PadForge และรับฟังบนที่อยู่เครือข่ายของพีซีเครื่องนี้ PadForge จะอนุญาตพอร์ตของมันเฉพาะบนเครือข่ายส่วนตัว ผู้ช่วยบนพีซีเครื่องอื่นจะเข้าได้ก็ต่อเมื่อใช้คีย์ที่คุณสร้างที่นี่ การเรียกใช้และคีย์จะข้ามเครือข่ายโดยไม่เข้ารหัส</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>พอร์ต</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>เปลี่ยน…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>การเรียกและคีย์ของมันผ่านเครือข่ายนี้โดยไม่เข้ารหัส กฎ Windows Firewall ที่ PadForge สร้างสำหรับพอร์ตนี้ระบุเฉพาะเครือข่ายส่วนตัว</value></data>
@@ -6960,8 +6960,8 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Reach_Pick_Title" xml:space="preserve"><value>เลือกอุปกรณ์</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} ควบคุมอุปกรณ์ของมันเองและอุปกรณ์ที่คุณทำเครื่องหมายได้ แต่ยังอ่านได้ทุกอุปกรณ์</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>ไม่มีอุปกรณ์ในหน้าอุปกรณ์</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>กำลังทำงานด้วยสิทธิ์ของคุณ และ tunnel-client รายงานว่าพร้อมแล้ว มันจะเริ่มอีกครั้งพร้อมกับ PadForge</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>กำลังทำงานด้วยสิทธิ์ของคุณ tunnel-client ไม่ได้รายงานว่าพร้อมในตอนนี้</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>กำลังทำงาน และ tunnel-client รายงานว่าพร้อมแล้ว มันจะเริ่มอีกครั้งพร้อมกับ PadForge</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>กำลังทำงาน tunnel-client ไม่ได้รายงานว่าพร้อมในตอนนี้</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>กำลังดาวน์โหลด tunnel-client ของ OpenAI และตรวจกับผลรวม SHA-256 ของรุ่นนั้น</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>ดาวน์โหลด tunnel-client ไม่ได้: {0} เลือกทันเนลอีกครั้งเพื่อลองใหม่</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>วางคีย์รันไทม์และรหัสทันเนลด้านล่าง แล้วทันเนลจะเริ่มทำงาน</value></data>

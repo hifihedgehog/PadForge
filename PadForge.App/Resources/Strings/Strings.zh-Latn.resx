@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Yǐ jùjué jìnchéng {0} tígōng de mìyào, gāi jìnchéng bú shì PadForge qǐdòng de</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Tiānjiā chājiàn</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Zàicì pīzhǔn chājiàn</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Měi dāng yǐnqíng yùnxíng shí, cǐ chéngxù dōu huì yǐ nín de quánxiàn yùnxíng.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Zì nín pīzhǔn hòu, gāi wénjiàn yǐ gēnggǎi. Měi dāng yǐnqíng yùnxíng shí, cǐ chéngxù dōu huì yǐ nín de quánxiàn yùnxíng.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Měi dāng yǐnqíng yùnxíng shí, cǐ chéngxù dōu huì yǐ PadForge de guǎnlǐyuán quánxiàn yùnxíng.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Zì nín pīzhǔn hòu, gāi wénjiàn yǐ gēnggǎi. Měi dāng yǐnqíng yùnxíng shí, cǐ chéngxù dōu huì yǐ PadForge de guǎnlǐyuán quánxiàn yùnxíng.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Wénjiàn: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Qiānmíng zhě: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Wèi qiānmíng</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Xuǎnqǔ</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Qǐng àn xià yí gè kòngjiàn…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Wèi xuǎnqǔ</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tiānjiā chājiàn, huò jiāng qí wénjiàn tuōfàng dào cǐ yèmiàn. PadForge huì xiǎnshì qí lùjìng, qiānmíng zhě hé SHA-256, bìng zài yùnxíng qián xúnwèn nín. Chājiàn yǐ nín de quánxiàn yùnxíng, ér fēi PadForge de quánxiàn.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tiānjiā chājiàn, huò jiāng qí wénjiàn tuōfàng dào cǐ yèmiàn. PadForge huì xiǎnshì qí lùjìng, qiānmíng zhě hé SHA-256, bìng zài yùnxíng qián xúnwèn nín. Chājiàn yǐ PadForge de guǎnlǐyuán quánxiàn yùnxíng.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Àn yuánshǐ shíxù, yǐ zhìzuò gāi lùzhì de shèbèi huífàng wèntí lùzhì.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Yùnxíng zhōng.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Yùnxíng zhōng, shǒudòng kòngzhì.</value></data>
@@ -6012,9 +6012,9 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Suìdào</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Wú</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Wǒ zhāntiē de dìzhǐ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Zhèngzài yǐ nín de quánxiàn qǐdòng.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Zhèngzài yǐ nín de quánxiàn yùnxíng. Měi cì qǐdòng shí qí dìzhǐ bǎochí bú biàn.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Zhèngzài yǐ nín de quánxiàn yùnxíng. Kuàisù suìdào měi cì qǐdòng dōu huì shǐyòng xīn dìzhǐ, yīncǐ xū chóngxīn tiānjiā zhùshǒu.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Zhèngzài qǐdòng.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Zhèngzài yùnxíng. Měi cì qǐdòng shí qí dìzhǐ bǎochí bú biàn.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Zhèngzài yùnxíng. Kuàisù suìdào měi cì qǐdòng dōu huì shǐyòng xīn dìzhǐ, yīncǐ xū chóngxīn tiānjiā zhùshǒu.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Yǐ tíngzhǐ.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Yǐ tíngzhǐ. Qí zuìhòu de shūchū: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Wúfǎ qǐdòng.</value></data>
@@ -6113,7 +6113,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Shēngyīn{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Túbiāo{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Shìyòng yú qítā xìtǒng de {0:N0} gè tiáomù yǐ tiàoguò.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows wèi yǐ nín zìjǐ de quánxiàn qǐdòng tā.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows wèi qǐdòng tā.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Tā wèi zài {0} miǎo nèi jiéshù.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Tā yǐ tuìchū, dàimǎ {0}, wèi gěichū yuányīn.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge wúfǎ dúqǔ {0} zhōng de shèzhì, yīncǐ wèi gǎidòng gāi wénjiàn.</value></data>

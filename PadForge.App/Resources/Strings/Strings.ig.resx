@@ -1978,9 +1978,9 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ọ dịghị</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adreesị m na-amado</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Na-amalite, na ikike gị.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Na-agba, na ikike gị. Adreesị ya na-anọgide otu mgbe ọ bụla ọ malitere.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Na-agba, na ikike gị. Quick tunnel na-ewere adreesị ọhụrụ mgbe ọ bụla ọ malitere, ya mere a ga-etinye assistant ahụ ọzọ.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Na-amalite.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Na-agba. Adreesị ya na-anọgide otu mgbe ọ bụla ọ malitere.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Na-agba. Quick tunnel na-ewere adreesị ọhụrụ mgbe ọ bụla ọ malitere, ya mere a ga-etinye assistant ahụ ọzọ.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Akwụsịla.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Akwụsịla. Okwu ikpeazụ ya: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Enweghị ike ịmalite ya.</value></data>
@@ -2078,7 +2078,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge enweghị ike ịmepụta mkpọchi na-eme ka naanị otu oyiri ya na-agba, ya mere o maliteghị.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Ibe nbudata Falcon SDK emegheghị: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>A gafere ahịrị {0:N0} maka sistemụ ndị ọzọ.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows amaliteghị ya site n'ikike nke gị.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows amaliteghị ya.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ọ kwụsịghị n'ime sekọnd {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ọ kwụsịrị na koodu {0}, o nyeghịkwa ihe kpatara ya.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge enweghị ike ịgụ ntọala dị na {0}, ya mere ọ hapụrụ faịlụ ahụ otú ọ dị.</value></data>

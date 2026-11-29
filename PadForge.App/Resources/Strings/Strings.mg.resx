@@ -2819,9 +2819,9 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Tsy misy</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adiresy apetako</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Manomboka, miaraka amin'ny zonao.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Mandeha, miaraka amin'ny zonao. Mitovy foana ny adiresiny isaky ny manomboka izy.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Mandeha, miaraka amin'ny zonao. Ny quick tunnel dia maka adiresy vaovao isaky ny manomboka, ka tsy maintsy ampiana indray ny mpanampy.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Manomboka.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Mandeha. Mitovy foana ny adiresiny isaky ny manomboka izy.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Mandeha. Ny quick tunnel dia maka adiresy vaovao isaky ny manomboka, ka tsy maintsy ampiana indray ny mpanampy.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Najanona.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Najanona. Ny teny farany nolazainy: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Tsy afaka natomboka izy.</value></data>
@@ -2916,7 +2916,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Tsy afaka namorona ny hidy mitazona azy ho kopia iray mandeha ihany ny PadForge, ka tsy nanomboka izy.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Tsy raisina ny andalana {0:N0} ho an'ny rafitra hafa.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Tsy natombok'ny Windows tamin'ny zonao manokana izy.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Tsy natombok'ny Windows izy.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Tsy nifarana tao anatin'ny {0} segondra izy.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Nifarana tamin'ny kaody {0} izy ary tsy nanome antony.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Tsy afaka mamaky ny fikirakirana ao amin'ny {0} ny PadForge, ka navelany toy izay ny rakitra.</value></data>

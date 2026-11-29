@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Մերժուեցաւ իր բանալին {0} գործընթացէն, որ PadForge-ը չէր սկսած</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Աւելցնել փլակին մը</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Կրկին հաստատել փլակինը</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Այս ծրագիրը պիտի աշխատի ձեր իրաւունքներով, երբ շարժիչը աշխատի։</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Ֆայլը փոխուած է ձեր հաստատելէն ի վեր։ Այս ծրագիրը պիտի աշխատի ձեր իրաւունքներով, երբ շարժիչը աշխատի։</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Այս ծրագիրը պիտի աշխատի PadForge-ի վարիչի իրաւունքներով, երբ շարժիչը աշխատի։</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Ֆայլը փոխուած է ձեր հաստատելէն ի վեր։ Այս ծրագիրը պիտի աշխատի PadForge-ի վարիչի իրաւունքներով, երբ շարժիչը աշխատի։</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Ֆայլ՝ {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Ստորագրող՝ {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Ստորագրուած չէ</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Ընտրել</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Սեղմեցէք կառավարման տարր մը…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ընտրուած չէ</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Աւելցուցէք փլակին մը կամ անոր ֆայլը ձգեցէք այս էջին վրայ։ PadForge-ը կը ցուցադրէ անոր ուղին, ստորագրողը եւ SHA-256-ը եւ ձեզի կը հարցնէ, նախքան ան աշխատի։ Փլակինը կ՚աշխատի ձեր իրաւունքներով, ոչ թէ PadForge-ի։</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Աւելցուցէք փլակին մը կամ անոր ֆայլը ձգեցէք այս էջին վրայ։ PadForge-ը կը ցուցադրէ անոր ուղին, ստորագրողը եւ SHA-256-ը եւ ձեզի կը հարցնէ, նախքան ան աշխատի։ Փլակինը կ՚աշխատի PadForge-ի վարիչի իրաւունքներով։</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Խնդրի արձանագրումը կը վերարտադրէ իբրեւ զայն ստեղծած սարքերը, անոնց ժամանակաչափով։</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Կ՚աշխատի։</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Կ՚աշխատի, ձեռքով։</value></data>
@@ -6069,9 +6069,9 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Թունել</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ոչ մէկը</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Իմ փակցուցած հասցէս</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Կը սկսի, ձեր իրաւունքներով։</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Կ՚աշխատի, ձեր իրաւունքներով։ Անոր հասցէն նոյնը կը մնայ ամէն սկսելուն։</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Կ՚աշխատի, ձեր իրաւունքներով։ Արագ թունելը ամէն սկսելուն նոր հասցէ կ՚առնէ, ուստի օգնականը պէտք է նորէն աւելցուի։</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Կը սկսի։</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Կ՚աշխատի։ Անոր հասցէն նոյնը կը մնայ ամէն սկսելուն։</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Կ՚աշխատի։ Արագ թունելը ամէն սկսելուն նոր հասցէ կ՚առնէ, ուստի օգնականը պէտք է նորէն աւելցուի։</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Կեցած է։</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Կեցած է։ Անոր վերջին խօսքերը՝ {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Չկրցաւ սկսիլ։</value></data>
@@ -6170,7 +6170,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Ձայներ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Պատկերակներ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ուրիշ համակարգերու համար {0:N0} տող կը շրջանցուի։</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ը զայն չսկսաւ ձեր սեփական իրաւունքներով։</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ը զայն չսկսաւ։</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ան չաւարտեցաւ {0} վայրկեանի ընթացքին։</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ան աւարտեցաւ {0} կոդով եւ պատճառ չտուաւ։</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge-ը չի կրնար կարդալ {0}-ի կարգաւորումները, ուստի ֆայլը ձգեց ինչպէս որ է։</value></data>

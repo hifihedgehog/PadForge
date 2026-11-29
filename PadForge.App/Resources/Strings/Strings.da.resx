@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Afviste dets nøgle fra proces {0}, som PadForge ikke startede</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Tilføj et plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Godkend pluginet igen</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Dette program kører med dine rettigheder, hver gang motoren kører.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Filen er ændret, siden du godkendte den. Dette program kører med dine rettigheder, hver gang motoren kører.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Dette program kører med de administratorrettigheder, som PadForge har, hver gang motoren kører.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Filen er ændret, siden du godkendte den. Dette program kører med de administratorrettigheder, som PadForge har, hver gang motoren kører.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fil: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Underskrevet af: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Ikke underskrevet</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Vælg</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Tryk på en kontrol…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ikke valgt</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tilføj et plugin, eller slip dets fil på denne side. PadForge viser dets sti, dets underskriver og dets SHA-256 og spørger dig, før det kører. Et plugin kører med dine rettigheder, ikke med dem, PadForge har.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tilføj et plugin, eller slip dets fil på denne side. PadForge viser dets sti, dets underskriver og dets SHA-256 og spørger dig, før det kører. Et plugin kører med de administratorrettigheder, som PadForge har.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Afspiller en problemoptagelse igen som de enheder, der lavede den, med deres timing.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Kører.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Kører, i hånden.</value></data>
@@ -6813,15 +6813,15 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Web_Reach_Label" xml:space="preserve"><value>Nå PadForge fra nettet</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>En assistent, der kører på et websted, når PadForge gennem et tunnelprogram på denne pc. Du bliver spurgt først, når du slår dette til.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Nå PadForge fra nettet?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge starter en hjælper uden administratorrettigheder, som kun lytter på denne pc, og det tunnelprogram, du vælger, giver den en offentlig adresse. En webassistent kommer kun ind, når du tillader dens login på spørgsmålskortet i PadForge, og den arbejder på niveauet ovenfor.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge starter en hjælper, som kører med de samme rettigheder som PadForge og kun lytter på denne pc, og det tunnelprogram, du vælger, giver den en offentlig adresse. En webassistent kommer kun ind, når du tillader dens login på spørgsmålskortet i PadForge, og den arbejder på niveauet ovenfor.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Slå til</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Assistenter på nettet</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ingen</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>En adresse, jeg indsætter</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Starter, med dine rettigheder.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Kører, med dine rettigheder. Dens adresse er den samme, hver gang den starter.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Kører, med dine rettigheder. En hurtig tunnel får en ny adresse, hver gang den starter, så assistenten skulle tilføjes igen.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Starter.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Kører. Dens adresse er den samme, hver gang den starter.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Kører. En hurtig tunnel får en ny adresse, hver gang den starter, så assistenten skulle tilføjes igen.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Stoppet.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Stoppet. Dens sidste ord: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Den kunne ikke startes.</value></data>
@@ -6887,7 +6887,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-biblioteket er aktuelt til {0} og ikke installeret til {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge-biblioteket til {0} afviger fra kopien i denne PadForge, og det er ikke installeret til {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-biblioteket er aktuelt til {0}. Kopien til {1} afviger fra den i denne PadForge, og det er ikke installeret til {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows startede det ikke med dine egne rettigheder.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows startede det ikke.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Det sluttede ikke inden for {0} sekunder.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Det sluttede med kode {0} og gav ingen begrundelse.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge kan ikke læse indstillingerne i {0}, så det lod filen være, som den er.</value></data>
@@ -6909,7 +6909,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Net_Reach_Label" xml:space="preserve"><value>Nå PadForge fra dette netværk</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>En assistent på en anden pc på dette netværk når PadForge med en nøgle, du opretter her, uden tunnelprogram eller ekstern konto. Du bliver spurgt først, når du slår dette til.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Nå PadForge fra dette netværk?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Hjælperen til PadForge, som kører uden administratorrettigheder, lytter på denne pcs netværksadresser, og PadForge lukker kun sin port ind på private netværk. En assistent på en anden pc kommer kun ind med en nøgle, du opretter her. Kald og deres nøgle krydser netværket ukrypteret.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Hjælperen til PadForge kører med de samme rettigheder som PadForge og lytter på denne pcs netværksadresser. PadForge lukker kun sin port ind på private netværk. En assistent på en anden pc kommer kun ind med en nøgle, du opretter her. Kald og deres nøgle krydser netværket ukrypteret.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Skift…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Kald og deres nøgle krydser dette netværk ukrypteret. Den regel i Windows Firewall, som PadForge opretter til denne port, nævner kun private netværk.</value></data>
@@ -6960,8 +6960,8 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Vælg enheder</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} må styre sine egne enheder og dem, du sætter flueben ved. Det læser stadig hver enhed.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Ingen enheder er på siden Enheder.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Kører, med dine rettigheder, og tunnel-client melder sig klar. Den starter igen med PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Kører, med dine rettigheder. tunnel-client melder sig ikke klar nu.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Kører, og tunnel-client melder sig klar. Den starter igen med PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Kører. tunnel-client melder sig ikke klar nu.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Downloader OpenAI tunnel-client og kontrollerer den mod sin udgivelses SHA-256 summer.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client kunne ikke downloades: {0}. Vælg tunnelen igen for at prøve igen.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Indsæt en runtimenøgle og et tunnel ID herunder, så starter tunnelen.</value></data>

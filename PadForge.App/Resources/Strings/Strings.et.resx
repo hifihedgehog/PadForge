@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Keeldus võtmest protsessilt {0}, mida PadForge ei käivitanud</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Lisa pistikprogramm</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Kinnita pistikprogramm uuesti</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>See programm töötab teie õigustega alati, kui mootor töötab.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fail on pärast kinnitamist muutunud. See programm töötab teie õigustega alati, kui mootor töötab.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>See programm töötab programmi PadForge administraatoriõigustega alati, kui mootor töötab.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fail on pärast kinnitamist muutunud. See programm töötab programmi PadForge administraatoriõigustega alati, kui mootor töötab.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fail: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Allkirjastaja: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Allkirjastamata</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Vali</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Vajutage juhtelementi…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Valimata</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Lisage pistikprogramm või lohistage selle fail sellele lehele. PadForge näitab selle asukohta, allkirjastajat ja SHA-256 ning küsib teilt enne käivitamist. Pistikprogramm töötab teie õigustega, mitte programmi PadForge omadega.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Lisage pistikprogramm või lohistage selle fail sellele lehele. PadForge näitab selle asukohta, allkirjastajat ja SHA-256 ning küsib teilt enne käivitamist. Pistikprogramm töötab programmi PadForge administraatoriõigustega.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Esitab probleemisalvestise uuesti nende seadmetena, mis selle tegid, nende ajastusega.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Töötab.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Töötab, käsitsi.</value></data>
@@ -6115,9 +6115,9 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Puudub</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Aadress, mille kleebin</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Käivitub, teie õigustega.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Töötab, teie õigustega. Selle aadress jääb igal käivitamisel samaks.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Töötab, teie õigustega. Kiirtunnel saab igal käivitamisel uue aadressi, seega tuleks assistent uuesti lisada.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Käivitub.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Töötab. Selle aadress jääb igal käivitamisel samaks.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Töötab. Kiirtunnel saab igal käivitamisel uue aadressi, seega tuleks assistent uuesti lisada.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Peatatud.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Peatatud. Selle viimased sõnad: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Seda ei saanud käivitada.</value></data>
@@ -6216,7 +6216,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Helid{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikoonid{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ridu teiste süsteemide jaoks, mis jäetakse vahele: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ei käivitanud seda teie enda õigustega.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ei käivitanud seda.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>See ei lõppenud {0} sekundi jooksul.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>See lõppes koodiga {0} ja ei andnud põhjust.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ei saa lugeda sätteid failis {0}, seega jättis ta faili muutmata.</value></data>

@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Zavrnjen ključ iz procesa {0}, ki ga PadForge ni zagnal</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Dodaj vtičnik</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Ponovno odobrite vtičnik</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ta program se bo izvajal z vašimi pravicami, kadar deluje mehanizem.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Datoteka se je spremenila po vaši odobritvi. Ta program se bo izvajal z vašimi pravicami, kadar deluje mehanizem.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ta program se bo izvajal s skrbniškimi pravicami programa PadForge, kadar deluje mehanizem.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Datoteka se je spremenila po vaši odobritvi. Ta program se bo izvajal s skrbniškimi pravicami programa PadForge, kadar deluje mehanizem.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Datoteka: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Podpisnik: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Ni podpisano</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Izberi</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Pritisnite krmilni element …</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ni izbrano</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Dodajte vtičnik ali spustite njegovo datoteko na to stran. PadForge prikaže njegovo pot, podpisnika in SHA-256 ter vas vpraša, preden se zažene. Vtičnik deluje z vašimi pravicami, ne s pravicami programa PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Dodajte vtičnik ali spustite njegovo datoteko na to stran. PadForge prikaže njegovo pot, podpisnika in SHA-256 ter vas vpraša, preden se zažene. Vtičnik deluje s skrbniškimi pravicami programa PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Predvaja posnetek težave kot naprave, ki so ga ustvarile, z njihovim časovnim potekom.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Deluje.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Deluje, ročno.</value></data>
@@ -6813,15 +6813,15 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Web_Reach_Label" xml:space="preserve"><value>Dosezi PadForge iz spleta</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Pomočnik, ki deluje na spletnem mestu, doseže PadForge prek programa za tunel v tem računalniku. Ob vklopu vas najprej vpraša.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Dosezi PadForge iz spleta?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge zažene pomožni program brez skrbniških pravic, ki posluša samo v tem računalniku, program za tunel, ki ga izberete, pa mu da javni naslov. Spletni pomočnik pride noter šele, ko dovolite njegovo prijavo na kartici z vprašanjem programa PadForge, in deluje na zgornji ravni.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge zažene pomožni program, ki deluje z enakimi pravicami kot PadForge in posluša samo v tem računalniku, program za tunel, ki ga izberete, pa mu da javni naslov. Spletni pomočnik pride noter šele, ko dovolite njegovo prijavo na kartici z vprašanjem programa PadForge, in deluje na zgornji ravni.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Vklopi</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Pomočniki v spletu</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Brez</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Naslov, ki ga prilepim</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Zagon, z vašimi pravicami.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Deluje, z vašimi pravicami. Njegov naslov ostane enak ob vsakem zagonu.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Deluje, z vašimi pravicami. Hitri tunel ob vsakem zagonu dobi nov naslov, zato bi bilo treba pomočnika dodati znova.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Zagon.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Deluje. Njegov naslov ostane enak ob vsakem zagonu.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Deluje. Hitri tunel ob vsakem zagonu dobi nov naslov, zato bi bilo treba pomočnika dodati znova.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ustavljeno.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ustavljeno. Njegove zadnje besede: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ni ga bilo mogoče zagnati.</value></data>
@@ -6887,7 +6887,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Knjižnica PadForge je aktualna za {0} in ni nameščena za {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Knjižnica PadForge za {0} se razlikuje od kopije tega programa PadForge in ni nameščena za {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Knjižnica PadForge je aktualna za {0}. Kopija za {1} se razlikuje od kopije tega programa PadForge in ni nameščena za {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ga ni zagnal z vašimi lastnimi pravicami.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ga ni zagnal.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ni se končalo v omejenem času (sekunde: {0}).</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Končal se je s kodo {0} in ni dal razloga.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ne more prebrati nastavitev v {0}, zato je pustil datoteko, kakršna je.</value></data>
@@ -6909,7 +6909,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Net_Reach_Label" xml:space="preserve"><value>Dosezi PadForge iz tega omrežja</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Pomočnik v drugem računalniku v tem omrežju doseže PadForge s ključem, ki ga ustvarite tukaj, brez programa za tunel ali zunanjega računa. Ob vklopu vas najprej vpraša.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Dosezi PadForge iz tega omrežja?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pomožni program PadForge, ki deluje brez skrbniških pravic, posluša na omrežnih naslovih tega računalnika, PadForge pa spusti njegova vrata samo v zasebnih omrežjih. Pomočnik v drugem računalniku pride noter le s ključem, ki ga ustvarite tukaj. Klici in njihov ključ potujejo po omrežju nešifrirani.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pomožni program PadForge deluje z enakimi pravicami kot PadForge in posluša na omrežnih naslovih tega računalnika. PadForge spusti njegova vrata samo v zasebnih omrežjih. Pomočnik v drugem računalniku pride noter le s ključem, ki ga ustvarite tukaj. Klici in njihov ključ potujejo po omrežju nešifrirani.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Vrata</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Spremeni …</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Klici in njihov ključ potujejo po tem omrežju nešifrirani. Pravilo požarnega zidu sistema Windows, ki ga PadForge ustvari za ta vrata, velja samo za zasebna omrežja.</value></data>
@@ -6960,8 +6960,8 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Izberi naprave</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} sme upravljati svoje naprave in tiste, ki jih označite. Še vedno bere vse naprave.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Na strani Naprave ni nobene naprave.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Deluje z vašimi pravicami, tunnel-client pa sporoča, da je pripravljen. Zažene se znova skupaj s programom PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Deluje z vašimi pravicami. tunnel-client zdaj ne sporoča, da je pripravljen.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Deluje, tunnel-client pa sporoča, da je pripravljen. Zažene se znova skupaj s programom PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Deluje. tunnel-client zdaj ne sporoča, da je pripravljen.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Prenašanje programa tunnel-client družbe OpenAI in preverjanje po vsotah SHA-256 njegove izdaje.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Programa tunnel-client ni bilo mogoče prenesti: {0}. Znova izberite tunel, da poskusite znova.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Spodaj prilepite ključ izvajanja in ID tunela, pa se tunel zažene.</value></data>

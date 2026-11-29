@@ -4319,8 +4319,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>拒绝了来自进程 {0} 的密钥，该进程不是 PadForge 启动的</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>添加插件</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>重新批准插件</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>只要引擎在运行，此程序就会以你的权限运行。</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>此文件自你批准后已更改。只要引擎在运行，此程序就会以你的权限运行。</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>只要引擎在运行，此程序就会以 PadForge 的管理员权限运行。</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>此文件自你批准后已更改。只要引擎在运行，此程序就会以 PadForge 的管理员权限运行。</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>文件：{0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>签名者：{0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>未签名</value></data>
@@ -4355,7 +4355,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>选取</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>按下一个控件…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>未选取</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>添加一个插件，或把它的文件拖到此页面。PadForge 会显示它的路径、签名者和 SHA-256，并在运行前询问你。插件以你的权限运行，而不是 PadForge 的权限。</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>添加一个插件，或把它的文件拖到此页面。PadForge 会显示它的路径、签名者和 SHA-256，并在运行前询问你。插件以 PadForge 的管理员权限运行。</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>按原设备的时间节奏，把问题录制内容作为产生它的设备回放出来。</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>运行中。</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>运行中，手动。</value></data>
@@ -6768,15 +6768,15 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Web_Reach_Label" xml:space="preserve"><value>从网络访问 PadForge</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>运行在网站上的助手会通过这台电脑上的隧道程序访问 PadForge。开启前会先询问你。</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>从网络访问 PadForge？</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge 会启动一个不带管理员权限、仅在这台电脑上监听的辅助程序，你选择的隧道程序会为它提供一个公开地址。网络助手只有在你于 PadForge 的询问卡片上允许其登录后才能进入，并以上方的级别工作。</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge 会启动一个与 PadForge 权限相同、仅在这台电脑上监听的辅助程序，你选择的隧道程序会为它提供一个公开地址。网络助手只有在你于 PadForge 的询问卡片上允许其登录后才能进入，并以上方的级别工作。</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>开启</value></data>
   <data name="Web_Header" xml:space="preserve"><value>网络上的助手</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>隧道</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>无</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>我粘贴的地址</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>正在以你的权限启动。</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>正在以你的权限运行。它的地址每次启动都不变。</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>正在以你的权限运行。快速隧道每次启动都会换新地址，因此助手需要重新添加。</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>正在启动。</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>正在运行。它的地址每次启动都不变。</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>正在运行。快速隧道每次启动都会换新地址，因此助手需要重新添加。</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>已停止。</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>已停止。它最后的输出：{0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>无法启动。</value></data>
@@ -6842,7 +6842,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge 的库在 {0} 上是最新的，尚未为 {1} 安装。</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge 为 {0} 安装的库与这个 PadForge 中的副本不同，且尚未为 {1} 安装。</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge 的库在 {0} 上是最新的。{1} 的副本与这个 PadForge 中的不同，且尚未为 {2} 安装。</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows 没有以你自己的权限启动它。</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows 没有启动它。</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>它在 {0} 秒内没有结束。</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>它以代码 {0} 结束，且没有给出原因。</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge 无法读取 {0} 中的设置，因此没有改动该文件。</value></data>
@@ -6864,7 +6864,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Net_Reach_Label" xml:space="preserve"><value>从本网络访问 PadForge</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>这个网络上另一台电脑里的助手可以用你在此创建的密钥访问 PadForge，无需隧道程序或外部账户。开启前会先询问你。</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>从本网络访问 PadForge？</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge 的辅助程序不带管理员权限运行，会在这台电脑的网络地址上监听，PadForge 只在私有网络上放行它的端口。另一台电脑上的助手只有持有你在此创建的密钥才能进入。调用及其密钥在网络上以未加密方式传输。</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge 的辅助程序与 PadForge 权限相同，会在这台电脑的网络地址上监听。PadForge 只在私有网络上放行它的端口。另一台电脑上的助手只有持有你在此创建的密钥才能进入。调用及其密钥在网络上以未加密方式传输。</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>端口</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>更改…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>调用及其密钥在这个网络上以未加密方式传输。PadForge 为此端口创建的 Windows 防火墙规则只针对专用网络。</value></data>
@@ -6915,8 +6915,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Reach_Pick_Title" xml:space="preserve"><value>选择设备</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} 可以驱动它自己的设备和你勾选的设备。它仍会读取所有设备。</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>“设备”页面上没有设备。</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>正在以你的权限运行，tunnel-client 报告自己已就绪。它会随 PadForge 再次启动。</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>正在以你的权限运行。tunnel-client 现在没有报告自己已就绪。</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>正在运行，tunnel-client 报告自己已就绪。它会随 PadForge 再次启动。</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>正在运行。tunnel-client 现在没有报告自己已就绪。</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>正在下载 OpenAI 的 tunnel-client，并用其发行版的 SHA-256 校验和进行核对。</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>无法下载 tunnel-client：{0}。请重新选择该隧道以再试一次。</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>请在下方粘贴运行时密钥和隧道 ID，隧道随即启动。</value></data>

@@ -1135,9 +1135,9 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Esor</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Eu Address Ua Pacheei</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>A poputá, fiti om tufich.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>A angang, fiti om tufich. An address a chök ewe chök iteiten fán a poputá.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>A angang, fiti om tufich. Eu quick tunnel a angei eu address mi fö iteiten fán a poputá, ina minne ewe chón álillis epwe apachaatá sefál.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>A poputá.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>A angang. An address a chök ewe chök iteiten fán a poputá.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>A angang. Eu quick tunnel a angei eu address mi fö iteiten fán a poputá, ina minne ewe chón álillis epwe apachaatá sefál.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>A úkútiw.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>A úkútiw. An kapas mi le sópwólóón: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ese tongeni poputá.</value></data>
@@ -1225,7 +1225,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ese tongeni féri ewe lock mi efisi pwe eú chök kopi epwe angang, ina minne ese poputá.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>a kúna an library nge ese tongeni aea, me ewe diagnostics log a apasa popun</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} row ren pwal ekkoch system ra likitiniló.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ese poputá fiti pwisin om pwúng.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ese poputá.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ese muchuló lón {0} sekon.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>A muchuló fiti kóót {0} nge ese apasa popun.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ese tongeni álleani ewe settings lón {0}, ina minne a likitú ewe file usun a nóm.</value></data>

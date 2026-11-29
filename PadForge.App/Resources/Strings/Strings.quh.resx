@@ -2113,9 +2113,9 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Mana imapas</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Ch'aqtasqay huk dirección</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Qallarichkan, derechoykikunawan.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Llamk'achkan, derechoykikunawan. Direcciónninqa sapa qallariqtin kikillan.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Llamk'achkan, derechoykikunawan. Utqhay túnelqa sapa qallariqtin musuq direcciónta hap'in, chayrayku asistenteqa hukmanta yapakunan kanqa.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Qallarichkan.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Llamk'achkan. Direcciónninqa sapa qallariqtin kikillan.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Llamk'achkan. Utqhay túnelqa sapa qallariqtin musuq direcciónta hap'in, chayrayku asistenteqa hukmanta yapakunan kanqa.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Sayachisqa.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Sayachisqa. Qhipa siminkuna: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Mana qallarichiyta atikurqanchu.</value></data>
@@ -2206,7 +2206,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqamanta kutichiyta mana chaskirqanchu. Mana imapas t'ikrakurqanchu.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>bibliotecanta tarirqan, mana llamk'achiyta atirqanchu, diagnóstico logtaq imarayku kasqanta nin</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Huk sistemakunapaq {0:N0} filaqa saqisqa.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows mana kikiyki derechoykikunawan qallarichirqanchu.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows mana qallarichirqanchu.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>{0} segundopi mana tukukurqanchu.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>{0} códigowan tukukurqan, mana ima razóntapas qurqanchu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nisqaqa mana {0} nisqapi kaq configuraciónta ñawinchayta atinchu, chayrayku archivota imayna kasqanta saqirqan.</value></data>

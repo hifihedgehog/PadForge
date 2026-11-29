@@ -1748,9 +1748,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Mayo</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Address na idinikit ko</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagpopoon, gamit an saimong mga karapatan.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nagdadalagan, gamit an saimong mga karapatan. Pareho an address kaini sa kada pagpoon.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nagdadalagan, gamit an saimong mga karapatan. An quick tunnel nakakakua nin bagong address sa kada pagpoon, kaya kaipuhan idugang giraray an assistant.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagpopoon.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nagdadalagan. Pareho an address kaini sa kada pagpoon.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nagdadalagan. An quick tunnel nakakakua nin bagong address sa kada pagpoon, kaya kaipuhan idugang giraray an assistant.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Nakapondo.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Nakapondo. An huring sinabi kaini: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Dai ini napapoon.</value></data>
@@ -1848,7 +1848,7 @@
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>Dai inako kan PadForge an simbag hale sa {0}. Mayong nagbago.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>nahanap an library kaini alagad dai iyan nagamit, asin sinasabi kan diagnostics log kun taano</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Mga row para sa ibang sistema na nilaktawan: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Dai ini pinapoon kan Windows gamit an saimong sadiring mga karapatan.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Dai ini pinapoon kan Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Dai ini natapos sa laog nin {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Natapos ini na may code {0} asin mayong itinaong rason.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Dai mabasa kan PadForge an settings sa {0}, kaya pinabayaan kaini an file na siring sana.</value></data>

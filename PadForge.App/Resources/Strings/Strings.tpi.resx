@@ -2663,9 +2663,9 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tanel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Nogat</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adres mi pestim</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>I stat, wantaim rait bilong yu.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>I ran, wantaim rait bilong yu. Adres bilong en i stap wankain olgeta taim em i stat.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>I ran, wantaim rait bilong yu. Kwik tanel i kisim nupela adres olgeta taim em i stat, olsem na yu mas putim asistan gen.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>I stat.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>I ran. Adres bilong en i stap wankain olgeta taim em i stat.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>I ran. Kwik tanel i kisim nupela adres olgeta taim em i stat, olsem na yu mas putim asistan gen.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>I stop pinis.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>I stop pinis. Las tok bilong en: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Em i no inap stat.</value></data>
@@ -2760,7 +2760,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ol wok {0}.txt</value></data>
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} lain bilong ol narapela sistem i no go insait.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows i no statim wantaim rait bilong yu yet.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows i no statim.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Em i no pinis insait long {0} sekon.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Em i pinis wantaim kod {0} na i no givim as.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge i no inap ritim ol seting long {0}, olsem na em i lusim fail i stap olsem.</value></data>

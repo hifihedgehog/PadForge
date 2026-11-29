@@ -621,8 +621,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Ilikataa ufunguo wake kutoka mchakato {0}, ambao PadForge haikuuanzisha</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Ongeza Programu Jalizi</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Idhinisha Programu Jalizi Tena</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Programu hii itaendesha kwa haki zako kila injini inapoendesha.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Faili imebadilika tangu uliporuhusu. Programu hii itaendesha kwa haki zako kila injini inapoendesha.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Programu hii itaendesha kwa haki za msimamizi za PadForge kila injini inapoendesha.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Faili imebadilika tangu uliporuhusu. Programu hii itaendesha kwa haki za msimamizi za PadForge kila injini inapoendesha.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Faili: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Imesainiwa na: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Haijasainiwa</value></data>
@@ -656,7 +656,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Chagua</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Bonyeza kidhibiti…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Hakijachaguliwa</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ongeza programu jalizi, au dondosha faili yake kwenye ukurasa huu. PadForge huonyesha njia yake, mwenye saini wake na SHA-256 yake, kisha hukuuliza kabla haijaendeshwa. Programu jalizi huendeshwa kwa haki zako, si za PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ongeza programu jalizi, au dondosha faili yake kwenye ukurasa huu. PadForge huonyesha njia yake, mwenye saini wake na SHA-256 yake, kisha hukuuliza kabla haijaendeshwa. Programu jalizi huendeshwa kwa haki za msimamizi za PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Hucheza tena rekodi ya tatizo kama vifaa vilivyoitengeneza, kwa muda wake.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Inaendesha.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Inaendesha, kwa mkono.</value></data>
@@ -6047,9 +6047,9 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Handaki</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Hakuna</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Anwani Ninayobandika</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Inaanza, kwa haki zako.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Inaendesha, kwa haki zako. Anwani yake hubaki ileile kila inapoanza.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Inaendesha, kwa haki zako. Handaki la haraka hupata anwani mpya kila linapoanza, kwa hiyo msaidizi angeongezwa tena.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Inaanza.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Inaendesha. Anwani yake hubaki ileile kila inapoanza.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Inaendesha. Handaki la haraka hupata anwani mpya kila linapoanza, kwa hiyo msaidizi angeongezwa tena.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Imesimama.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Imesimama. Maneno yake ya mwisho: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Haikuweza kuanzishwa.</value></data>
@@ -6148,7 +6148,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Sauti{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Aikoni{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Safu za mifumo mingine zilizopitwa: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows haikuianzisha kwa haki zako mwenyewe.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows haikuianzisha.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Haikuisha ndani ya sekunde {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Iliisha kwa msimbo {0} na haikutoa sababu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge haiwezi kusoma mipangilio iliyo kwenye {0}, kwa hiyo iliiacha faili kama ilivyo.</value></data>

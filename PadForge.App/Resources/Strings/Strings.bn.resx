@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>প্রসেস {0} থেকে আসা কী প্রত্যাখ্যান করা হয়েছে, যেটি PadForge চালু করেনি</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>প্লাগইন যোগ করুন</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>প্লাগইন আবার অনুমোদন করুন</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ইঞ্জিন চললেই এই প্রোগ্রাম আপনার অধিকার নিয়ে চলবে।</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>আপনার অনুমোদনের পর ফাইলটি বদলেছে। ইঞ্জিন চললেই এই প্রোগ্রাম আপনার অধিকার নিয়ে চলবে।</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ইঞ্জিন চললেই এই প্রোগ্রাম PadForge-এর অ্যাডমিনিস্ট্রেটর অধিকার নিয়ে চলবে।</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>আপনার অনুমোদনের পর ফাইলটি বদলেছে। ইঞ্জিন চললেই এই প্রোগ্রাম PadForge-এর অ্যাডমিনিস্ট্রেটর অধিকার নিয়ে চলবে।</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ফাইল: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>স্বাক্ষরকারী: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>স্বাক্ষরহীন</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>বাছুন</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>একটি নিয়ন্ত্রণ চাপুন…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>বাছা হয়নি</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>একটি প্লাগইন যোগ করুন, অথবা এর ফাইল এই পাতায় ফেলে দিন। PadForge এর পথ, এর স্বাক্ষরকারী ও এর SHA-256 দেখায় এবং চালানোর আগে আপনাকে জিজ্ঞেস করে। প্লাগইন আপনার অধিকার নিয়ে চলে, PadForge-এর অধিকার নিয়ে নয়।</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>একটি প্লাগইন যোগ করুন, অথবা এর ফাইল এই পাতায় ফেলে দিন। PadForge এর পথ, এর স্বাক্ষরকারী ও এর SHA-256 দেখায় এবং চালানোর আগে আপনাকে জিজ্ঞেস করে। প্লাগইন PadForge-এর অ্যাডমিনিস্ট্রেটর অধিকার নিয়ে চলে।</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>সমস্যার রেকর্ডিং, যে ডিভাইসগুলো তৈরি করেছিল তাদের হয়ে, তাদের সময় ধরেই আবার চালায়।</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>চলছে।</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>চলছে, হাতে।</value></data>
@@ -6813,15 +6813,15 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Web_Reach_Label" xml:space="preserve"><value>ওয়েব থেকে PadForge-এ পৌঁছান</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>ওয়েবসাইটে চলা অ্যাসিস্ট্যান্ট এই পিসির একটি টানেল প্রোগ্রামের মধ্য দিয়ে PadForge-এ পৌঁছায়। এটি চালু করার আগে আপনাকে জিজ্ঞেস করা হয়।</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ওয়েব থেকে PadForge-এ পৌঁছানো হবে?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge অ্যাডমিনিস্ট্রেটর অধিকার ছাড়া একটি সহায়ক চালু করে যা শুধু এই পিসিতে শোনে, আর আপনার বাছা টানেল প্রোগ্রাম তাকে একটি সর্বজনীন ঠিকানা দেয়। ওয়েব অ্যাসিস্ট্যান্ট ঢুকতে পারে কেবল তখনই যখন আপনি PadForge-এর প্রশ্নের কার্ডে এর সাইন-ইন অনুমোদন করেন, আর সে ওপরের স্তরে কাজ করে।</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge একটি সহায়ক চালু করে যা PadForge-এর সমান অধিকার নিয়ে চলে ও শুধু এই পিসিতে শোনে, আর আপনার বাছা টানেল প্রোগ্রাম তাকে একটি সর্বজনীন ঠিকানা দেয়। ওয়েব অ্যাসিস্ট্যান্ট ঢুকতে পারে কেবল তখনই যখন আপনি PadForge-এর প্রশ্নের কার্ডে এর সাইন-ইন অনুমোদন করেন, আর সে ওপরের স্তরে কাজ করে।</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>চালু করুন</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ওয়েবের অ্যাসিস্ট্যান্ট</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>টানেল</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>কোনোটি নয়</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>আমার পেস্ট করা ঠিকানা</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>চালু হচ্ছে, আপনার অধিকার নিয়ে।</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>চলছে, আপনার অধিকার নিয়ে। প্রতিবার চালুর সময় এর ঠিকানা একই থাকে।</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>চলছে, আপনার অধিকার নিয়ে। কুইক টানেল প্রতিবার চালুর সময় নতুন ঠিকানা নেয়, তাই অ্যাসিস্ট্যান্টটি আবার যোগ করতে হবে।</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>চালু হচ্ছে।</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>চলছে। প্রতিবার চালুর সময় এর ঠিকানা একই থাকে।</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>চলছে। কুইক টানেল প্রতিবার চালুর সময় নতুন ঠিকানা নেয়, তাই অ্যাসিস্ট্যান্টটি আবার যোগ করতে হবে।</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>থেমে আছে।</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>থেমে আছে। এর শেষ কথা: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>এটি চালু করা যায়নি।</value></data>
@@ -6887,7 +6887,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-এর লাইব্রেরি {0}-এর জন্য হালনাগাদ এবং {1}-এর জন্য ইনস্টল করা নেই।</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0}-এর জন্য PadForge-এর লাইব্রেরি এই PadForge-এর কপি থেকে আলাদা, আর {1}-এর জন্য এটি ইনস্টল করা নেই।</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-এর লাইব্রেরি {0}-এর জন্য হালনাগাদ। {1}-এর কপি এই PadForge-এর কপি থেকে আলাদা, আর {2}-এর জন্য এটি ইনস্টল করা নেই।</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows এটিকে আপনার নিজের অধিকারে চালু করেনি।</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows এটিকে চালু করেনি।</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>এটি {0} সেকেন্ডের মধ্যে শেষ হয়নি।</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>এটি {0} কোডে শেষ হয়েছে এবং কোনো কারণ দেয়নি।</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0}-এর সেটিংস পড়তে পারে না, তাই ফাইলটি যেমন ছিল তেমনই রেখেছে।</value></data>
@@ -6909,7 +6909,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Net_Reach_Label" xml:space="preserve"><value>এই নেটওয়ার্ক থেকে PadForge-এ পৌঁছান</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>এই নেটওয়ার্কের অন্য পিসিতে চলা অ্যাসিস্ট্যান্ট আপনার এখানে বানানো একটি কী দিয়ে PadForge-এ পৌঁছায়, কোনো টানেল প্রোগ্রাম বা বাইরের অ্যাকাউন্ট ছাড়াই। এটি চালু করার আগে আপনাকে জিজ্ঞেস করা হয়।</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>এই নেটওয়ার্ক থেকে PadForge-এ পৌঁছানো হবে?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-এর সহায়ক, যা অ্যাডমিনিস্ট্রেটর অধিকার ছাড়া চলে, এই পিসির নেটওয়ার্ক ঠিকানায় শোনে, আর PadForge এর পোর্ট শুধু ব্যক্তিগত নেটওয়ার্কে ঢুকতে দেয়। অন্য পিসির অ্যাসিস্ট্যান্ট ঢুকতে পারে কেবল আপনার এখানে বানানো কী দিয়ে। কল ও তাদের কী নেটওয়ার্কে এনক্রিপ্ট ছাড়াই যায়।</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-এর সহায়ক PadForge-এর সমান অধিকার নিয়ে চলে এবং এই পিসির নেটওয়ার্ক ঠিকানায় শোনে। PadForge এর পোর্ট শুধু ব্যক্তিগত নেটওয়ার্কে ঢুকতে দেয়। অন্য পিসির অ্যাসিস্ট্যান্ট ঢুকতে পারে কেবল আপনার এখানে বানানো কী দিয়ে। কল ও তাদের কী নেটওয়ার্কে এনক্রিপ্ট ছাড়াই যায়।</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>পোর্ট</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>বদলান…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>কল ও তাদের কী এই নেটওয়ার্কে এনক্রিপ্ট ছাড়াই যায়। এই পোর্টের জন্য PadForge যে Windows ফায়ারওয়াল নিয়ম তৈরি করে, তা শুধু ব্যক্তিগত নেটওয়ার্কের নাম দেয়।</value></data>
@@ -6960,8 +6960,8 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Reach_Pick_Title" xml:space="preserve"><value>ডিভাইস বাছুন</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} নিজের ডিভাইস ও আপনার টিক দেওয়াগুলো চালাতে পারে। তবু প্রতিটি ডিভাইস পড়ে।</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>ডিভাইস পাতায় কোনো ডিভাইস নেই।</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>আপনার অধিকারে চলছে, আর tunnel-client নিজেকে প্রস্তুত বলে জানিয়েছে। এটি PadForge-এর সঙ্গে আবার চালু হয়।</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>আপনার অধিকারে চলছে। tunnel-client এখন নিজেকে প্রস্তুত বলে জানাচ্ছে না।</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>চলছে, আর tunnel-client নিজেকে প্রস্তুত বলে জানিয়েছে। এটি PadForge-এর সঙ্গে আবার চালু হয়।</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>চলছে। tunnel-client এখন নিজেকে প্রস্তুত বলে জানাচ্ছে না।</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI-এর tunnel-client ডাউনলোড করা হচ্ছে এবং এর রিলিজের SHA-256 যোগফলের সঙ্গে মিলিয়ে দেখা হচ্ছে।</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ডাউনলোড করা যায়নি: {0}। আবার চেষ্টা করতে টানেলটি আবার বেছে নিন।</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>নিচে একটি রানটাইম কী ও একটি টানেল আইডি পেস্ট করুন, তাহলে টানেল চালু হবে।</value></data>

@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Noraidīta tā atslēga no procesa {0}, ko PadForge nestartēja</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Pievienot spraudni</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Apstiprināt spraudni vēlreiz</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Šī programma darbosies ar jūsu tiesībām ikreiz, kad darbojas dzinējs.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fails ir mainīts kopš apstiprināšanas. Šī programma darbosies ar jūsu tiesībām ikreiz, kad darbojas dzinējs.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Šī programma darbosies ar PadForge administratora tiesībām ikreiz, kad darbojas dzinējs.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fails ir mainīts kopš apstiprināšanas. Šī programma darbosies ar PadForge administratora tiesībām ikreiz, kad darbojas dzinējs.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fails: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Parakstījis: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Nav parakstīts</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Izvēlēties</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Nospiediet vadīklu…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nav izvēlēts</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Pievienojiet spraudni vai velciet tā failu uz šo lapu. PadForge parāda tā ceļu, parakstītāju un SHA-256 un jautā jums, pirms tas tiek palaists. Spraudnis darbojas ar jūsu tiesībām, nevis PadForge tiesībām.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Pievienojiet spraudni vai velciet tā failu uz šo lapu. PadForge parāda tā ceļu, parakstītāju un SHA-256 un jautā jums, pirms tas tiek palaists. Spraudnis darbojas ar PadForge administratora tiesībām.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Atskaņo problēmas ierakstu atpakaļ kā ierīces, kas to izveidoja, ar to laiku.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Darbojas.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Darbojas, ar roku.</value></data>
@@ -6813,15 +6813,15 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Web_Reach_Label" xml:space="preserve"><value>Piekļūt PadForge no tīmekļa</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Asistents, kas darbojas tīmekļa vietnē, piekļūst PadForge, izmantojot tuneļa programmu šajā datorā. Ieslēdzot to, vispirms tiek jautāts jums.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Piekļūt PadForge no tīmekļa?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge startē palīgu bez administratora tiesībām, kas klausās tikai šajā datorā, un jūsu izvēlētā tuneļa programma tam dod publisku adresi. Tīmekļa asistents tiek iekšā tikai pēc tam, kad atļaujat tā pierakstīšanos PadForge jautājumu kartītē, un tas strādā augstāk norādītajā līmenī.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge startē palīgu, kas darbojas ar tādām pašām tiesībām kā PadForge un klausās tikai šajā datorā, un jūsu izvēlētā tuneļa programma tam dod publisku adresi. Tīmekļa asistents tiek iekšā tikai pēc tam, kad atļaujat tā pierakstīšanos PadForge jautājumu kartītē, un tas strādā augstāk norādītajā līmenī.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Ieslēgt</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asistenti tīmeklī</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunelis</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Nav</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adrese, ko ielīmēju</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Startē, ar jūsu tiesībām.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Darbojas, ar jūsu tiesībām. Tā adrese paliek tāda pati katru reizi, kad tas startē.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Darbojas, ar jūsu tiesībām. Ātrais tunelis katru reizi, kad startē, saņem jaunu adresi, tāpēc asistents būtu jāpievieno vēlreiz.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Startē.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Darbojas. Tā adrese paliek tāda pati katru reizi, kad tas startē.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Darbojas. Ātrais tunelis katru reizi, kad startē, saņem jaunu adresi, tāpēc asistents būtu jāpievieno vēlreiz.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Apturēts.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Apturēts. Tā pēdējie vārdi: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>To nevarēja startēt.</value></data>
@@ -6887,7 +6887,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge bibliotēka ir aktuāla (versijas: {0}) un nav instalēta (versijas: {1}).</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge bibliotēka (versijas: {0}) atšķiras no šī PadForge kopijas, un tā nav instalēta (versijas: {1}).</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge bibliotēka ir aktuāla (versijas: {0}). Kopija (versijas: {1}) atšķiras no šī PadForge kopijas, un tā nav instalēta (versijas: {2}).</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows to nestartēja ar jūsu pašu tiesībām.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows to nestartēja.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Tas nebeidzās {0} sekundēs.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Tas beidza darbu ar kodu {0} un neminēja iemeslu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nevar nolasīt iestatījumus vietā {0}, tāpēc atstāja failu tādu, kāds tas ir.</value></data>
@@ -6909,7 +6909,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Net_Reach_Label" xml:space="preserve"><value>Piekļūt PadForge no šī tīkla</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Asistents citā datorā šajā tīklā piekļūst PadForge ar atslēgu, ko izveidojat šeit, bez tuneļa programmas un ārēja konta. Ieslēdzot to, vispirms tiek jautāts jums.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Piekļūt PadForge no šī tīkla?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge palīgs, kas darbojas bez administratora tiesībām, klausās šī datora tīkla adreses, un PadForge atļauj tā portu tikai privātajos tīklos. Asistents citā datorā tiek iekšā tikai ar atslēgu, ko izveidojat šeit. Zvani un to atslēga šķērso tīklu nešifrēti.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge palīgs darbojas ar tādām pašām tiesībām kā PadForge un klausās šī datora tīkla adreses. PadForge atļauj tā portu tikai privātajos tīklos. Asistents citā datorā tiek iekšā tikai ar atslēgu, ko izveidojat šeit. Zvani un to atslēga šķērso tīklu nešifrēti.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Ports</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Mainīt…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Izsaukumi un to atslēga šajā tīklā tiek sūtīti nešifrēti. Windows ugunsmūra noteikums, ko PadForge izveido šim portam, nosauc tikai privātos tīklus.</value></data>
@@ -6960,8 +6960,8 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Izvēlēties ierīces</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} drīkst vadīt savas ierīces un tās, kuras atzīmējat. Tā joprojām lasa visas ierīces.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Lapā Ierīces nav neviena ierīce.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Darbojas ar jūsu tiesībām, un tunnel-client ziņo, ka ir gatavs. Tas startē atkal līdz ar PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Darbojas ar jūsu tiesībām. tunnel-client šobrīd neziņo, ka ir gatavs.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Darbojas, un tunnel-client ziņo, ka ir gatavs. Tas startē atkal līdz ar PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Darbojas. tunnel-client šobrīd neziņo, ka ir gatavs.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Lejupielādē OpenAI tunnel-client un pārbauda to pēc sava laidiena SHA-256 summām.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client nevarēja lejupielādēt: {0}. Izvēlieties tuneli vēlreiz, lai mēģinātu vēlreiz.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Tālāk ielīmējiet izpildlaika atslēgu un tuneļa ID, un tunelis startēs.</value></data>

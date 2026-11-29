@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Menolak kuncinya dari proses {0}, yang tidak dimulai oleh PadForge</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Tambahkan plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Setujui plugin lagi</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Program ini akan berjalan dengan hak akses Anda setiap kali mesin berjalan.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>File berubah sejak Anda menyetujuinya. Program ini akan berjalan dengan hak akses Anda setiap kali mesin berjalan.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Program ini akan berjalan dengan hak administrator PadForge setiap kali mesin berjalan.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>File berubah sejak Anda menyetujuinya. Program ini akan berjalan dengan hak administrator PadForge setiap kali mesin berjalan.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>File: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Ditandatangani oleh: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Tidak ditandatangani</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pilih</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Tekan sebuah kontrol…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Belum dipilih</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tambahkan plugin, atau seret filenya ke halaman ini. PadForge menampilkan lokasi, penanda tangan, dan SHA-256 file itu, lalu bertanya kepada Anda sebelum menjalankannya. Plugin berjalan dengan hak akses Anda, bukan hak akses PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Tambahkan plugin, atau seret filenya ke halaman ini. PadForge menampilkan lokasi, penanda tangan, dan SHA-256 file itu, lalu bertanya kepada Anda sebelum menjalankannya. Plugin berjalan dengan hak administrator PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Memutar ulang rekaman masalah sebagai perangkat yang membuatnya, dengan waktu yang sama.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Berjalan.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Berjalan, manual.</value></data>
@@ -6813,15 +6813,15 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Web_Reach_Label" xml:space="preserve"><value>Jangkau PadForge dari web</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Asisten yang berjalan di situs web menjangkau PadForge melalui program terowongan di PC ini. Menyalakannya akan bertanya kepada Anda lebih dulu.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Jangkau PadForge dari web?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge memulai helper tanpa hak administrator yang hanya mendengarkan di PC ini, dan program terowongan yang Anda pilih memberinya alamat publik. Asisten web masuk hanya setelah Anda mengizinkan proses masuknya pada kartu pertanyaan PadForge, dan ia bekerja pada tingkat di atas.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge memulai helper yang berjalan dengan hak yang sama seperti PadForge dan hanya mendengarkan di PC ini, dan program terowongan yang Anda pilih memberinya alamat publik. Asisten web masuk hanya setelah Anda mengizinkan proses masuknya pada kartu pertanyaan PadForge, dan ia bekerja pada tingkat di atas.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Nyalakan</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asisten di web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Terowongan</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Tidak ada</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Alamat yang saya tempel</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Memulai, dengan hak akses Anda.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Berjalan, dengan hak akses Anda. Alamatnya tetap sama setiap kali dimulai.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Berjalan, dengan hak akses Anda. Terowongan cepat mendapat alamat baru setiap kali dimulai, jadi asisten harus ditambahkan lagi.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Memulai.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Berjalan. Alamatnya tetap sama setiap kali dimulai.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Berjalan. Terowongan cepat mendapat alamat baru setiap kali dimulai, jadi asisten harus ditambahkan lagi.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Berhenti.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Berhenti. Kata terakhirnya: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Tidak dapat dimulai.</value></data>
@@ -6887,7 +6887,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Pustaka PadForge mutakhir untuk {0} dan belum terpasang untuk {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Pustaka PadForge untuk {0} berbeda dari salinan PadForge ini, dan belum terpasang untuk {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Pustaka PadForge mutakhir untuk {0}. Salinan untuk {1} berbeda dari salinan PadForge ini, dan belum terpasang untuk {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tidak memulainya dengan hak akses Anda sendiri.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tidak memulainya.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Tidak berakhir dalam {0} detik.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Berakhir dengan kode {0} dan tidak memberi alasan.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge tidak dapat membaca pengaturan di {0}, jadi PadForge membiarkan file apa adanya.</value></data>
@@ -6909,7 +6909,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Net_Reach_Label" xml:space="preserve"><value>Jangkau PadForge dari jaringan ini</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Asisten di PC lain pada jaringan ini menjangkau PadForge dengan kunci yang Anda buat di sini, tanpa program terowongan atau akun luar. Menyalakannya akan bertanya kepada Anda lebih dulu.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Jangkau PadForge dari jaringan ini?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Helper PadForge, yang berjalan tanpa hak administrator, mendengarkan di alamat jaringan PC ini, dan PadForge hanya mengizinkan port-nya masuk di jaringan privat. Asisten di PC lain masuk hanya dengan kunci yang Anda buat di sini. Panggilan dan kuncinya melintasi jaringan tanpa enkripsi.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Helper PadForge berjalan dengan hak yang sama seperti PadForge dan mendengarkan di alamat jaringan PC ini. PadForge hanya mengizinkan port-nya masuk di jaringan privat. Asisten di PC lain masuk hanya dengan kunci yang Anda buat di sini. Panggilan dan kuncinya melintasi jaringan tanpa enkripsi.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Ubah…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Panggilan dan kuncinya melintasi jaringan ini tanpa enkripsi. Aturan Firewall Windows yang dibuat PadForge untuk port ini hanya menyebut jaringan privat.</value></data>
@@ -6960,8 +6960,8 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Pilih perangkat</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} boleh menggerakkan perangkatnya sendiri dan yang Anda centang. Program tetap membaca setiap perangkat.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Tidak ada perangkat di halaman Perangkat.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Berjalan, dengan hak akses Anda, dan tunnel-client melaporkan dirinya siap. Program ini dimulai lagi bersama PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Berjalan, dengan hak akses Anda. tunnel-client tidak melaporkan dirinya siap saat ini.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Berjalan, dan tunnel-client melaporkan dirinya siap. Program ini dimulai lagi bersama PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Berjalan. tunnel-client tidak melaporkan dirinya siap saat ini.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Mengunduh tunnel-client dari OpenAI dan memeriksanya dengan jumlah SHA-256 rilisnya.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client tidak dapat diunduh: {0}. Pilih terowongan lagi untuk mencoba lagi.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Tempel kunci runtime dan ID terowongan di bawah, lalu terowongan dimulai.</value></data>

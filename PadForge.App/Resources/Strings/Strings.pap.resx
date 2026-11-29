@@ -3458,9 +3458,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tùnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ningun</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Un adrès ku mi ta pega</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ta kuminsá, ku bo derechonan.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ta kore, ku bo derechonan. Su adrès ta keda meskos kada biaha ku e kuminsá.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ta kore, ku bo derechonan. Un tùnel lihé ta tuma un adrès nobo kada biaha ku e kuminsá, p'esei e asistente lo mester wòrdu agregá atrobe.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ta kuminsá.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ta kore. Su adrès ta keda meskos kada biaha ku e kuminsá.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ta kore. Un tùnel lihé ta tuma un adrès nobo kada biaha ku e kuminsá, p'esei e asistente lo mester wòrdu agregá atrobe.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>A para.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>A para. Su último palabranan: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>E no por a kuminsá.</value></data>
@@ -3559,7 +3559,7 @@
   <data name="Settings_RecordProblem_NoTempFolder" xml:space="preserve"><value>PadForge no a haña ningun mapa temporal di e usuario ku a drenta, aden di e perfil di e usuario i alkansá sin ningun link, pa skirbi e grabashon aden.</value></data>
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>E mapa di grabashon ta un link na otro lugá, ku PadForge no ta sigui.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} fila pa otro sistema ta wòrdu pasá por haltu.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows no a kuminsá e ku bo mes derechinan.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows no a kuminsá e.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>E no a terminá den {0} sekonde.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>E a terminá ku kódigo {0} i no a duna ningun motibu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge no por lesa e konfigurashon den {0}, p'esei e a laga e archivo manera e ta.</value></data>

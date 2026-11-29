@@ -2623,9 +2623,9 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tọ́nẹ́ẹ̀lì</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Kò sí</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Àdírẹ́sì tí mo lẹ̀</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ó ń bẹ̀rẹ̀, pẹ̀lú àwọn ẹ̀tọ́ rẹ.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ó ń ṣiṣẹ́, pẹ̀lú àwọn ẹ̀tọ́ rẹ. Àdírẹ́sì rẹ̀ máa ń jẹ́ kan náà ní ìgbà kọ̀ọ̀kan tí ó bá bẹ̀rẹ̀.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ó ń ṣiṣẹ́, pẹ̀lú àwọn ẹ̀tọ́ rẹ. Tọ́nẹ́ẹ̀lì kíákíá máa ń gba àdírẹ́sì tuntun ní ìgbà kọ̀ọ̀kan tí ó bá bẹ̀rẹ̀, nítorí náà a ó tún ní láti fi olùrànlọ́wọ́ náà kún un.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ó ń bẹ̀rẹ̀.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ó ń ṣiṣẹ́. Àdírẹ́sì rẹ̀ máa ń jẹ́ kan náà ní ìgbà kọ̀ọ̀kan tí ó bá bẹ̀rẹ̀.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ó ń ṣiṣẹ́. Tọ́nẹ́ẹ̀lì kíákíá máa ń gba àdírẹ́sì tuntun ní ìgbà kọ̀ọ̀kan tí ó bá bẹ̀rẹ̀, nítorí náà a ó tún ní láti fi olùrànlọ́wọ́ náà kún un.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ti dúró.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ti dúró. Ọ̀rọ̀ rẹ̀ tó kẹ́yìn: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>A kò lè bẹ̀rẹ̀ rẹ̀.</value></data>
@@ -2722,7 +2722,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge kọ ìdáhùn láti {0}. Kò sí ohun tó yípadà.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Ojú ìwé ìgbàsílẹ̀ Falcon SDK kò ṣí: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>A fo ìlà {0:N0} fún àwọn sístẹ́mù míràn dá.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows kò bẹ̀rẹ̀ rẹ̀ pẹ̀lú ẹ̀tọ́ tìrẹ.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows kò bẹ̀rẹ̀ rẹ̀.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Kò dópin láàrín àáyá {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ó parí pẹ̀lú kóòdù {0} kò sì sọ ìdí kankan.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge kò lè ka àwọn ètò inú {0}, nítorí náà ó fi fáìlì náà sílẹ̀ bí ó ṣe wà.</value></data>

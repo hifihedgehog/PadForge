@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Hafnaði lykli frá ferli {0}, sem PadForge ræsti ekki</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Bæta við viðbót</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Samþykkja viðbótina aftur</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Þetta forrit keyrir með þínum réttindum í hvert sinn sem vélin keyrir.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Skránni var breytt eftir að þú samþykktir hana. Þetta forrit keyrir með þínum réttindum í hvert sinn sem vélin keyrir.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Þetta forrit keyrir með kerfisstjóraréttindum PadForge í hvert sinn sem vélin keyrir.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Skránni var breytt eftir að þú samþykktir hana. Þetta forrit keyrir með kerfisstjóraréttindum PadForge í hvert sinn sem vélin keyrir.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Skrá: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Undirritað af: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Óundirritað</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Velja</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Ýttu á stjórntæki…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ekkert valið</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Bættu við viðbót eða slepptu skrá hennar á þessa síðu. PadForge sýnir slóð hennar, undirritanda og SHA-256 og spyr þig áður en hún keyrir. Viðbót keyrir með þínum réttindum, ekki réttindum PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Bættu við viðbót eða slepptu skrá hennar á þessa síðu. PadForge sýnir slóð hennar, undirritanda og SHA-256 og spyr þig áður en hún keyrir. Viðbót keyrir með kerfisstjóraréttindum PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Spilar vandamálsupptöku aftur sem tækin sem bjuggu hana til, með sömu tímasetningu.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Í gangi.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Í gangi, í höndunum.</value></data>
@@ -6813,15 +6813,15 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Web_Reach_Label" xml:space="preserve"><value>Ná í PadForge af vefnum</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Aðstoðarforrit sem keyrir á vefsíðu nær í PadForge í gegnum göngaforrit á þessari tölvu. Þegar þú kveikir á þessu er fyrst spurt.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Ná í PadForge af vefnum?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ræsir hjálparforrit án stjórnandaréttinda sem hlustar aðeins á þessari tölvu, og göngaforritið sem þú velur gefur því opinbert vistfang. Vefaðstoðarforrit kemst aðeins inn eftir að þú leyfir innskráningu þess á spurningaspjaldi PadForge, og það vinnur á stiginu hér að ofan.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ræsir hjálparforrit sem keyrir með sömu réttindum og PadForge og hlustar aðeins á þessari tölvu, og göngaforritið sem þú velur gefur því opinbert vistfang. Vefaðstoðarforrit kemst aðeins inn eftir að þú leyfir innskráningu þess á spurningaspjaldi PadForge, og það vinnur á stiginu hér að ofan.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Kveikja</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Aðstoðarforrit á vefnum</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Göng</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Engin</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Vistfang sem ég líma</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ræsist, með þínum réttindum.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Í gangi, með þínum réttindum. Vistfang þess helst það sama í hvert sinn sem það ræsist.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Í gangi, með þínum réttindum. Skyndigöng fá nýtt vistfang í hvert sinn sem þau ræsast, svo aðstoðarforritinu þyrfti að bæta við aftur.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ræsist.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Í gangi. Vistfang þess helst það sama í hvert sinn sem það ræsist.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Í gangi. Skyndigöng fá nýtt vistfang í hvert sinn sem þau ræsast, svo aðstoðarforritinu þyrfti að bæta við aftur.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Stöðvað.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Stöðvað. Síðustu orð þess: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ekki tókst að ræsa það.</value></data>
@@ -6887,7 +6887,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Bókasafn PadForge er uppfært fyrir {0} og ekki uppsett fyrir {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Bókasafn PadForge fyrir {0} er frábrugðið afriti þessa PadForge og það er ekki uppsett fyrir {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Bókasafn PadForge er uppfært fyrir {0}. Afritið fyrir {1} er frábrugðið afriti þessa PadForge og það er ekki uppsett fyrir {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ræsti það ekki með þínum eigin réttindum.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ræsti það ekki.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Því lauk ekki á {0} sekúndum.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Því lauk með kóða {0} og gaf enga ástæðu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge getur ekki lesið stillingarnar í {0}, svo það skildi skrána eftir eins og hún er.</value></data>
@@ -6909,7 +6909,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Net_Reach_Label" xml:space="preserve"><value>Ná í PadForge af þessu neti</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Aðstoðarforrit á annarri tölvu á þessu neti nær í PadForge með lykli sem þú býrð til hér, án göngaforrits eða utanaðkomandi aðgangs. Þegar þú kveikir á þessu er fyrst spurt.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Ná í PadForge af þessu neti?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Hjálparforrit PadForge, sem keyrir án stjórnandaréttinda, hlustar á netföngum þessarar tölvu og PadForge hleypir tengi þess inn á einkanetum eingöngu. Aðstoðarforrit á annarri tölvu kemst aðeins inn með lykli sem þú býrð til hér. Köll og lykill þeirra fara yfir netið ódulkóðuð.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Hjálparforrit PadForge keyrir með sömu réttindum og PadForge og hlustar á netföngum þessarar tölvu. PadForge hleypir tengi þess inn á einkanetum eingöngu. Aðstoðarforrit á annarri tölvu kemst aðeins inn með lykli sem þú býrð til hér. Köll og lykill þeirra fara yfir netið ódulkóðuð.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Tengi</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Breyta…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Köll og lykill þeirra fara ódulkóðuð yfir þetta net. Reglan í Windows-eldveggnum sem PadForge býr til fyrir þetta tengi nær aðeins til einkaneta.</value></data>
@@ -6960,8 +6960,8 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Velja tæki</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} má stýra eigin tækjum sínum og þeim sem þú merkir. Það les samt öll tæki.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Engin tæki eru á síðunni Tæki.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Í gangi, með þínum réttindum, og tunnel-client tilkynnir að allt sé tilbúið. Það ræsist aftur með PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Í gangi, með þínum réttindum. tunnel-client tilkynnir ekki núna að allt sé tilbúið.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Í gangi, og tunnel-client tilkynnir að allt sé tilbúið. Það ræsist aftur með PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Í gangi. tunnel-client tilkynnir ekki núna að allt sé tilbúið.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Sæki tunnel-client frá OpenAI og ber það saman við SHA-256 summur útgáfunnar.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Ekki tókst að sækja tunnel-client: {0}. Veldu göngin aftur til að reyna á ný.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Límdu keyrslulykil og auðkenni ganga hér fyrir neðan og göngin ræsast.</value></data>

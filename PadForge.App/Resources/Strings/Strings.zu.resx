@@ -3253,8 +3253,8 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Kwenqatshwe ukhiye wayo ovela kunqubo {0}, i-PadForge engayiqalanga</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Engeza i-plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Gunyaza i-plugin futhi</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Lolu hlelo luzosebenza ngamalungelo akho noma nini lapho injini isebenza.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Ifayela lishintshile selokhu waligunyaza. Lolu hlelo luzosebenza ngamalungelo akho noma nini lapho injini isebenza.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Lolu hlelo luzosebenza ngamalungelo omlawuli e-PadForge noma nini lapho injini isebenza.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Ifayela lishintshile selokhu waligunyaza. Lolu hlelo luzosebenza ngamalungelo omlawuli e-PadForge noma nini lapho injini isebenza.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Ifayela: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Kusayinwe ngu: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Akusayinwe</value></data>
@@ -3288,7 +3288,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Khetha</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Cindezela isilawuli…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Akukhethiwe</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Engeza i-plugin, noma udonsele ifayela layo kuleli khasi. I-PadForge ibonisa indlela yayo, osayine kuyo kanye ne-SHA-256 yayo, futhi ikubuze ngaphambi kokuthi isebenze. I-plugin isebenza ngamalungelo akho, hhayi ngalawo e-PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Engeza i-plugin, noma udonsele ifayela layo kuleli khasi. I-PadForge ibonisa indlela yayo, osayine kuyo kanye ne-SHA-256 yayo, futhi ikubuze ngaphambi kokuthi isebenze. I-plugin isebenza ngamalungelo omlawuli e-PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Idlala futhi okuqoshiwe kwenkinga njengamadivayisi akwenzile, nesikhathi sawo.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Iyasebenza.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Iyasebenza, ngesandla.</value></data>
@@ -3504,9 +3504,9 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Umhubhe</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Lutho</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Ikheli engilinamathiselayo</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Kuyaqala, ngamalungelo akho.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Kuyasebenza, ngamalungelo akho. Ikheli lawo lihlala lifana njalo uma liqala.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Kuyasebenza, ngamalungelo akho. Umhubhe osheshayo uthatha ikheli elisha njalo uma uqala, ngakho umsizi kuzodingeka engezwe futhi.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Kuyaqala.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Kuyasebenza. Ikheli lawo lihlala lifana njalo uma liqala.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Kuyasebenza. Umhubhe osheshayo uthatha ikheli elisha njalo uma uqala, ngakho umsizi kuzodingeka engezwe futhi.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Kumisiwe.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Kumisiwe. Amazwi awo okugcina: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Awukwazanga ukuqaliswa.</value></data>
@@ -3607,7 +3607,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Imisindo{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Izithonjana{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Imigqa engu-{0:N0} yamanye amasistimu iyeqiwa.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>I-Windows ayizange ikuqale ngamalungelo akho.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>I-Windows ayizange ikuqale.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Akuphelanga ngesikhathi (imizuzwana: {0}).</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Kuphele ngekhodi {0} futhi akuzange kunikeze isizathu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>I-PadForge ayikwazi ukufunda izilungiselelo ku-{0}, ngakho ishiye ifayela linjalo.</value></data>

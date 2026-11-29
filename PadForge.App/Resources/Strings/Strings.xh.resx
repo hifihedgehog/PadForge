@@ -2396,9 +2396,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Itonela</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Akukho</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Idilesi endiyincamathelayo</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iyaqala, ngamalungelo akho.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Iyasebenza, ngamalungelo akho. Idilesi yayo ihlala ifana qho xa iqala.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Iyasebenza, ngamalungelo akho. Itonela ekhawulezayo ithatha idilesi entsha qho xa iqala, ngoko umncedisi kuya kufuneka ongezwe kwakhona.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iyaqala.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Iyasebenza. Idilesi yayo ihlala ifana qho xa iqala.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Iyasebenza. Itonela ekhawulezayo ithatha idilesi entsha qho xa iqala, ngoko umncedisi kuya kufuneka ongezwe kwakhona.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Imisiwe.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Imisiwe. Amazwi ayo okugqibela: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ayikwazanga ukuqaliswa.</value></data>
@@ -2492,7 +2492,7 @@
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>ifumene ilayibrari yayo kwaye ayikwazanga ukuyisebenzisa, kwaye ilog yokuxilonga ithi kutheni</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Imiqolo yezinye iisistim engahoywanga: {0:N0}.</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Imiqolo: {0:N0}, eyakho iphambili kunayo yonke eminye imithombo.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>I-Windows ayiyiqalisanga ngamalungelo akho.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>I-Windows ayiyiqalisanga.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ayiphelanga ngexesha. Imizuzwana: {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Iphele ngekhowudi {0} kwaye ayinikanga sizathu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>I-PadForge ayikwazi ukufunda iisetingi ezikwi-{0}, ngoko iyishiye ifayile injalo.</value></data>

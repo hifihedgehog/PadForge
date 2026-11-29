@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Bodant ledil în o curu {0}, i PadForge ú-iestant</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Goianno goiannas</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Davo i goiannas ad</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Curu hen cuia adh polodh lín ir i naur cuia.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>I parlas gwistant ab davad lín. Curu hen cuia adh polodh lín ir i naur cuia.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Curu hen cuia adh polodh herdir o PadForge ir i naur cuia.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>I parlas gwistant ab davad lín. Curu hen cuia adh polodh herdir o PadForge ir i naur cuia.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Parlas: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Ennais: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Alnad ennais</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Cilo</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Nisto sarn…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ú-cilannen</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Goianno goiannas, egor danto i barlas dîn mi palt hen. PadForge tana i râd, i ennais a i SHA-256 dîn, a ceth le nui iesta. Goiannas cuia gu tûr lín, ú gu tûr PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Goianno goiannas, egor danto i barlas dîn mi palt hen. PadForge tana i râd, i ennais a i SHA-256 dîn, a ceth le nui iesta. Goiannas cuia adh polodh herdir o PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Rina teithad press sui i cerf i teithant hon, adh i lû în.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Cuin.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Cuin, adh cam.</value></data>
@@ -6889,15 +6889,15 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Web_Reach_Label" xml:space="preserve"><value>Raetho PadForge o lhing</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Sadron i cuia bo palt lhing raetha PadForge adh curu fela mi PC hen. Echuidad hen ceth le minui.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Raetho PadForge o lhing?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge iesta curu grest pen tûr taer, i lasta mi PC hen ero, a i curu fela i le cil anna sad plant an hon. Sadron lhing minna ero ab le dava i fennas dîn bo sam ceth PadForge, a maetha vi i pâd or.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge iesta curu grest i cuia adh polodh ain sui PadForge a lasta mi PC hen ero, a i curu fela i le cil anna sad plant an hon. Sadron lhing minna ero ab le dava i fennas dîn bo sam ceth PadForge, a maetha vi i pâd or.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Echuido</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Sedryn bo lhing</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Fela</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Alnad</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Sad i hinion</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iestol, gu tûr lín.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Cuin, gu tûr lín. I sad dîn bâr ain ilphen lû i iesta.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Cuin, gu tûr lín. Fela lim ged sad cîr ilphen lû i iesta, sui i sadron boe goiannad ad.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iestol.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Cuin. I sad dîn bâr ain ilphen lû i iesta.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Cuin. Fela lim ged sad cîr ilphen lû i iesta, sui i sadron boe goiannad ad.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Postannen.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Postannen. Pethath medui dîn: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ú-iestannen.</value></data>
@@ -6963,7 +6963,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Partham PadForge cýren an {0} a ú-pannannen an {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Partham PadForge an {0} egelren o i lammad PadForge hen, a ú-pannannen an {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Partham PadForge cýren an {0}. I lammad an {1} egelren o i lammad PadForge hen, a ú-pannannen an {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ú-iestant hon adh polodh lín.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ú-iestant hon.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ú-telant mi {0} s.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Telant adh noth {0} a ú-annant caeth.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ú-pol henna i chilith vi {0}, sui ú-gwistant i parlas.</value></data>
@@ -6985,7 +6985,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Net_Reach_Label" xml:space="preserve"><value>Raetho PadForge o raew hen</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Sadron vi PC egel vi raew hen raetha PadForge adh ledil adabannen sí, pen curu fela egor fennas egel. Echuidad hen ceth le minui.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Raetho PadForge o raew hen?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Curu grest o PadForge, i cuia pen polodh herdir, lasta bo sad raew i PC hen, a PadForge dava fen dîn vi raew thurin ero. Sadron vi PC egel minna ero adh ledil adabannen sí. Pethath a ledil în athrar i raew ú-thurin.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Curu grest o PadForge cuia adh polodh ain sui PadForge a lasta bo sad raew i PC hen. PadForge dava fen dîn vi raew thurin ero. Sadron vi PC egel minna ero adh ledil adabannen sí. Pethath a ledil în athrar i raew ú-thurin.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Fen</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Gwisto…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Pethath a ledil în athrar raew hen pen toblad. Windows Firewall, sui PadForge sesta hon an fen hen, dava raew thurin ero.</value></data>
@@ -7036,8 +7036,8 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Cilo cerf</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} pol maetha i cerf dîn a i cerf i cilig. Henna ilphen carf eno.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Alnad carf mi palt Cerf.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Cuia, adh polodh lín, a tunnel-client ped i fuir hon. Iesta ad gu PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Cuia, adh polodh lín. tunnel-client ú-ped hí i fuir hon.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Cuia, a tunnel-client ped i fuir hon. Iesta ad gu PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Cuia. tunnel-client ú-ped hí i fuir hon.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Gedad tunnel-client o OpenAI a tastad hon adh noth SHA-256 o i cŷl dîn.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ú-gedannen: {0}. Cilo i fela ad an ritha ad.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Hinio ledil cuin a ID fela nu, a i fela iesta.</value></data>

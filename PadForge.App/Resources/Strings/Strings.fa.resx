@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>کلید آن از فرایند {0} که PadForge آن را شروع نکرده بود رد شد</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>افزودن پلاگین</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>تأیید دوباره پلاگین</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>این برنامه هر وقت موتور اجرا شود با دسترسی‌های شما اجرا می‌شود.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>فایل از زمان تأیید شما تغییر کرده است. این برنامه هر وقت موتور اجرا شود با دسترسی‌های شما اجرا می‌شود.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>این برنامه هر وقت موتور اجرا شود با حقوق مدیر PadForge اجرا می‌شود.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>فایل از زمان تأیید شما تغییر کرده است. این برنامه هر وقت موتور اجرا شود با حقوق مدیر PadForge اجرا می‌شود.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>فایل: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>امضاشده توسط: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>بدون امضا</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>انتخاب</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>یک کنترل را فشار دهید…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>انتخاب نشده</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>یک پلاگین اضافه کنید، یا فایل آن را روی این صفحه رها کنید. PadForge مسیر، امضاکننده و SHA-256 آن را نشان می‌دهد و پیش از اجرا از شما می‌پرسد. پلاگین با دسترسی‌های شما اجرا می‌شود، نه دسترسی‌های PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>یک پلاگین اضافه کنید، یا فایل آن را روی این صفحه رها کنید. PadForge مسیر، امضاکننده و SHA-256 آن را نشان می‌دهد و پیش از اجرا از شما می‌پرسد. پلاگین با حقوق مدیر PadForge اجرا می‌شود.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ضبط یک مشکل را با همان دستگاه‌هایی که آن را ساخته‌اند و با زمان‌بندی آن‌ها دوباره پخش می‌کند.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>در حال اجرا.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>در حال اجرا، دستی.</value></data>
@@ -6813,15 +6813,15 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Web_Reach_Label" xml:space="preserve"><value>رسیدن به PadForge از وب</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>دستیاری که روی یک وب‌سایت اجرا می‌شود از راه یک برنامه تونل روی این رایانه به PadForge می‌رسد. روشن کردن این گزینه ابتدا از شما می‌پرسد.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>از وب به PadForge برسد؟</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge یک کمک‌کار بدون حقوق مدیر را شروع می‌کند که فقط روی این رایانه گوش می‌دهد، و برنامه تونلی که انتخاب می‌کنید به آن یک نشانی عمومی می‌دهد. یک دستیار وب فقط پس از آنکه ورود آن را روی کارت پرسش PadForge اجازه دهید وارد می‌شود و در سطح بالا کار می‌کند.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge یک کمک‌کار را شروع می‌کند که با همان حقوق PadForge اجرا می‌شود و فقط روی این رایانه گوش می‌دهد، و برنامه تونلی که انتخاب می‌کنید به آن یک نشانی عمومی می‌دهد. یک دستیار وب فقط پس از آنکه ورود آن را روی کارت پرسش PadForge اجازه دهید وارد می‌شود و در سطح بالا کار می‌کند.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>روشن کردن</value></data>
   <data name="Web_Header" xml:space="preserve"><value>دستیاران روی وب</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>تونل</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>هیچ</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>نشانی که می‌چسبانم</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>در حال شروع، با حقوق شما.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>در حال اجرا، با حقوق شما. نشانی آن هر بار که شروع می‌شود همان می‌ماند.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>در حال اجرا، با حقوق شما. تونل سریع هر بار که شروع می‌شود نشانی تازه‌ای می‌گیرد، پس دستیار باید دوباره اضافه شود.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>در حال شروع.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>در حال اجرا. نشانی آن هر بار که شروع می‌شود همان می‌ماند.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>در حال اجرا. تونل سریع هر بار که شروع می‌شود نشانی تازه‌ای می‌گیرد، پس دستیار باید دوباره اضافه شود.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>متوقف.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>متوقف. آخرین کلمات آن: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>نتوانست شروع شود.</value></data>
@@ -6887,7 +6887,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>کتابخانه PadForge برای {0} به‌روز است و برای {1} نصب نشده است.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>کتابخانه PadForge برای {0} با نسخه این PadForge فرق دارد و برای {1} نصب نشده است.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>کتابخانه PadForge برای {0} به‌روز است. نسخه برای {1} با نسخه این PadForge فرق دارد و برای {2} نصب نشده است.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows آن را با دسترسی‌های خودتان شروع نکرد.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows آن را شروع نکرد.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>در {0} ثانیه پایان نیافت.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>با کد {0} پایان یافت و دلیلی نداد.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge نمی‌تواند تنظیمات {0} را بخواند، پس فایل را همان‌طور که بود گذاشت.</value></data>
@@ -6909,7 +6909,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Net_Reach_Label" xml:space="preserve"><value>رسیدن به PadForge از این شبکه</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>دستیاری روی رایانه دیگری در این شبکه با کلیدی که اینجا می‌سازید به PadForge می‌رسد، بدون برنامه تونل یا حساب بیرونی. روشن کردن این گزینه ابتدا از شما می‌پرسد.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>از این شبکه به PadForge برسد؟</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>کمک‌کار PadForge که بدون حقوق مدیر اجرا می‌شود روی نشانی‌های شبکه این رایانه گوش می‌دهد و PadForge درگاه آن را فقط روی شبکه‌های خصوصی راه می‌دهد. دستیاری روی رایانه دیگر فقط با کلیدی که اینجا می‌سازید وارد می‌شود. درخواست‌ها و کلیدشان بدون رمزگذاری از شبکه می‌گذرند.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>کمک‌کار PadForge با همان حقوق PadForge اجرا می‌شود و روی نشانی‌های شبکه این رایانه گوش می‌دهد. PadForge درگاه آن را فقط روی شبکه‌های خصوصی راه می‌دهد. دستیاری روی رایانه دیگر فقط با کلیدی که اینجا می‌سازید وارد می‌شود. درخواست‌ها و کلیدشان بدون رمزگذاری از شبکه می‌گذرند.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>درگاه</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>تغییر…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>فراخوانی‌ها و کلیدشان بدون رمزگذاری از این شبکه می‌گذرند. قاعده دیوار آتش Windows که PadForge برای این درگاه می‌سازد فقط شبکه‌های خصوصی را نام می‌برد.</value></data>
@@ -6960,8 +6960,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Reach_Pick_Title" xml:space="preserve"><value>انتخاب دستگاه‌ها</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} می‌تواند دستگاه‌های خودش و آن‌هایی را که تیک می‌زنید هدایت کند. همچنان هر دستگاهی را می‌خواند.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>هیچ دستگاهی در صفحه «دستگاه‌ها» نیست.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>در حال اجرا، با دسترسی‌های شما، و tunnel-client خود را آماده گزارش می‌کند. با PadForge دوباره شروع می‌شود.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>در حال اجرا، با دسترسی‌های شما. tunnel-client اکنون خود را آماده گزارش نمی‌کند.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>در حال اجرا، و tunnel-client خود را آماده گزارش می‌کند. با PadForge دوباره شروع می‌شود.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>در حال اجرا. tunnel-client اکنون خود را آماده گزارش نمی‌کند.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>tunnel-client از OpenAI در حال دانلود است و با مجموع‌های SHA-256 نسخه‌اش بررسی می‌شود.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>دانلود tunnel-client ممکن نشد: {0}. برای تلاش دوباره، تونل را دوباره انتخاب کنید.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>در زیر یک کلید زمان اجرا و یک شناسه تونل جای‌گذاری کنید تا تونل شروع شود.</value></data>

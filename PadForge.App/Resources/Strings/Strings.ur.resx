@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>پروسیس {0} سے اس کی کلید مسترد کر دی گئی، جسے PadForge نے شروع نہیں کیا تھا</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>پلگ اِن شامل کریں</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>پلگ اِن کو دوبارہ منظور کریں</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>یہ پروگرام جب بھی انجن چلے گا آپ کے حقوق کے ساتھ چلے گا۔</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>فائل آپ کی منظوری کے بعد بدل گئی ہے۔ یہ پروگرام جب بھی انجن چلے گا آپ کے حقوق کے ساتھ چلے گا۔</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>یہ پروگرام جب بھی انجن چلے گا PadForge کے ایڈمنسٹریٹر حقوق کے ساتھ چلے گا۔</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>فائل آپ کی منظوری کے بعد بدل گئی ہے۔ یہ پروگرام جب بھی انجن چلے گا PadForge کے ایڈمنسٹریٹر حقوق کے ساتھ چلے گا۔</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>فائل: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>دستخط کنندہ: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>دستخط شدہ نہیں</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>منتخب کریں</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>کوئی کنٹرول دبائیں…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>منتخب نہیں</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>پلگ اِن شامل کریں، یا اس کی فائل اس صفحے پر ڈراپ کریں۔ PadForge اس کا راستہ، اس کا دستخط کنندہ اور اس کا SHA-256 دکھاتا ہے اور چلانے سے پہلے آپ سے پوچھتا ہے۔ پلگ اِن آپ کے حقوق کے ساتھ چلتا ہے، PadForge کے حقوق کے ساتھ نہیں۔</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>پلگ اِن شامل کریں، یا اس کی فائل اس صفحے پر ڈراپ کریں۔ PadForge اس کا راستہ، اس کا دستخط کنندہ اور اس کا SHA-256 دکھاتا ہے اور چلانے سے پہلے آپ سے پوچھتا ہے۔ پلگ اِن PadForge کے ایڈمنسٹریٹر حقوق کے ساتھ چلتا ہے۔</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>مسئلے کی ریکارڈنگ کو انہی آلات کے طور پر ان کے وقت کے ساتھ دوبارہ چلاتا ہے جنہوں نے اسے بنایا تھا۔</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>چل رہا ہے۔</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>چل رہا ہے، ہاتھ سے۔</value></data>
@@ -6813,15 +6813,15 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Web_Reach_Label" xml:space="preserve"><value>ویب سے PadForge تک رسائی</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>ویب سائٹ پر چلنے والا اسسٹنٹ اس PC پر ایک ٹنل پروگرام کے ذریعے PadForge تک پہنچتا ہے۔ اسے آن کرنے سے پہلے آپ سے پوچھا جاتا ہے۔</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ویب سے PadForge تک رسائی دیں؟</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ایک ہیلپر بغیر ایڈمنسٹریٹر حقوق کے شروع کرتا ہے جو صرف اس PC پر سنتا ہے، اور آپ کا منتخب کردہ ٹنل پروگرام اسے عوامی پتہ دیتا ہے۔ ویب اسسٹنٹ تبھی اندر آتا ہے جب آپ PadForge کے سوالیہ کارڈ پر اس کے سائن اِن کی اجازت دیں، اور وہ اوپر والی سطح پر کام کرتا ہے۔</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ایک ہیلپر شروع کرتا ہے جو PadForge جیسے ہی حقوق کے ساتھ چلتا ہے اور صرف اس PC پر سنتا ہے، اور آپ کا منتخب کردہ ٹنل پروگرام اسے عوامی پتہ دیتا ہے۔ ویب اسسٹنٹ تبھی اندر آتا ہے جب آپ PadForge کے سوالیہ کارڈ پر اس کے سائن اِن کی اجازت دیں، اور وہ اوپر والی سطح پر کام کرتا ہے۔</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>آن کریں</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ویب پر اسسٹنٹس</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ٹنل</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>کوئی نہیں</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>میرا چسپاں کردہ پتہ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>شروع ہو رہا ہے، آپ کے حقوق کے ساتھ۔</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>چل رہا ہے، آپ کے حقوق کے ساتھ۔ ہر بار شروع ہونے پر اس کا پتہ وہی رہتا ہے۔</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>چل رہا ہے، آپ کے حقوق کے ساتھ۔ فوری ٹنل ہر بار شروع ہونے پر نیا پتہ لیتا ہے، اس لیے اسسٹنٹ کو دوبارہ شامل کرنا پڑے گا۔</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>شروع ہو رہا ہے۔</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>چل رہا ہے۔ ہر بار شروع ہونے پر اس کا پتہ وہی رہتا ہے۔</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>چل رہا ہے۔ فوری ٹنل ہر بار شروع ہونے پر نیا پتہ لیتا ہے، اس لیے اسسٹنٹ کو دوبارہ شامل کرنا پڑے گا۔</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>رکا ہوا۔</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>رکا ہوا۔ اس کے آخری الفاظ: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>یہ شروع نہیں ہو سکا۔</value></data>
@@ -6887,7 +6887,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge کی لائبریری {0} کے لیے تازہ ہے اور {1} کے لیے انسٹال نہیں ہے۔</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} کے لیے PadForge کی لائبریری اس PadForge کی کاپی سے مختلف ہے، اور {1} کے لیے انسٹال نہیں ہے۔</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge کی لائبریری {0} کے لیے تازہ ہے۔ {1} کی کاپی اس PadForge کی کاپی سے مختلف ہے، اور {2} کے لیے انسٹال نہیں ہے۔</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows نے اسے آپ کے اپنے حقوق کے ساتھ شروع نہیں کیا۔</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows نے اسے شروع نہیں کیا۔</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>یہ {0} سیکنڈ میں ختم نہیں ہوا۔</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>یہ کوڈ {0} کے ساتھ ختم ہوا اور کوئی وجہ نہیں بتائی۔</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} میں ترتیبات پڑھ نہیں سکتا، اس لیے اس نے فائل کو جوں کا توں چھوڑ دیا۔</value></data>
@@ -6909,7 +6909,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Net_Reach_Label" xml:space="preserve"><value>اس نیٹ ورک سے PadForge تک رسائی</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>اس نیٹ ورک پر دوسرے PC کا اسسٹنٹ اس کلید سے PadForge تک پہنچتا ہے جو آپ یہاں بناتے ہیں، کسی ٹنل پروگرام یا بیرونی اکاؤنٹ کے بغیر۔ اسے آن کرنے سے پہلے آپ سے پوچھا جاتا ہے۔</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>اس نیٹ ورک سے PadForge تک رسائی دیں؟</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge کا ہیلپر، جو ایڈمنسٹریٹر حقوق کے بغیر چلتا ہے، اس PC کے نیٹ ورک پتوں پر سنتا ہے، اور PadForge اس کے پورٹ کو صرف نجی نیٹ ورکس پر اندر آنے دیتا ہے۔ دوسرے PC کا اسسٹنٹ صرف اس کلید سے اندر آتا ہے جو آپ یہاں بناتے ہیں۔ کالز اور ان کی کلید نیٹ ورک پر بغیر خفیہ کاری کے جاتی ہیں۔</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge کا ہیلپر PadForge جیسے ہی حقوق کے ساتھ چلتا ہے اور اس PC کے نیٹ ورک پتوں پر سنتا ہے۔ PadForge اس کے پورٹ کو صرف نجی نیٹ ورکس پر اندر آنے دیتا ہے۔ دوسرے PC کا اسسٹنٹ صرف اس کلید سے اندر آتا ہے جو آپ یہاں بناتے ہیں۔ کالز اور ان کی کلید نیٹ ورک پر بغیر خفیہ کاری کے جاتی ہیں۔</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>پورٹ</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>تبدیل کریں…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>کالز اور ان کی کلید اس نیٹ ورک پر بغیر خفیہ کاری کے گزرتی ہیں۔ اس پورٹ کے لیے PadForge جو Windows فائر وال رول بناتا ہے وہ صرف نجی نیٹ ورکس کا نام لیتا ہے۔</value></data>
@@ -6960,8 +6960,8 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Reach_Pick_Title" xml:space="preserve"><value>آلات منتخب کریں</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} اپنے آلات اور ان آلات کو چلا سکتا ہے جن پر آپ نشان لگائیں۔ یہ پھر بھی ہر آلے کو پڑھتا ہے۔</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>آلات کے صفحے پر کوئی آلہ نہیں ہے۔</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>آپ کے حقوق کے ساتھ چل رہا ہے، اور tunnel-client خود کو تیار بتاتا ہے۔ یہ PadForge کے ساتھ دوبارہ شروع ہوتا ہے۔</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>آپ کے حقوق کے ساتھ چل رہا ہے۔ tunnel-client اس وقت خود کو تیار نہیں بتاتا۔</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>چل رہا ہے، اور tunnel-client خود کو تیار بتاتا ہے۔ یہ PadForge کے ساتھ دوبارہ شروع ہوتا ہے۔</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>چل رہا ہے۔ tunnel-client اس وقت خود کو تیار نہیں بتاتا۔</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI کا tunnel-client ڈاؤن لوڈ ہو رہا ہے اور اسے اس کی ریلیز کے SHA-256 مجموعوں سے جانچا جا رہا ہے۔</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ڈاؤن لوڈ نہیں ہو سکا: {0}۔ دوبارہ کوشش کے لیے ٹنل کو دوبارہ منتخب کریں۔</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>نیچے رن ٹائم کلید اور ٹنل ID پیسٹ کریں، تو ٹنل شروع ہو جاتا ہے۔</value></data>

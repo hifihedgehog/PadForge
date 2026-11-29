@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>បានបដិសេធសោរបស់វាពីដំណើរការ {0} ដែល PadForge មិនបានចាប់ផ្ដើម</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>បន្ថែមកម្មវិធីបន្ថែម</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>យល់ព្រមកម្មវិធីបន្ថែមម្ដងទៀត</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>កម្មវិធីនេះនឹងដំណើរការដោយសិទ្ធិរបស់អ្នក រាល់ពេលម៉ាស៊ីនដំណើរការ។</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ឯកសារបានផ្លាស់ប្ដូរតាំងពីអ្នកយល់ព្រមវា។ កម្មវិធីនេះនឹងដំណើរការដោយសិទ្ធិរបស់អ្នក រាល់ពេលម៉ាស៊ីនដំណើរការ។</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>កម្មវិធីនេះនឹងដំណើរការដោយសិទ្ធិអ្នកគ្រប់គ្រងរបស់ PadForge រាល់ពេលម៉ាស៊ីនដំណើរការ។</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ឯកសារបានផ្លាស់ប្ដូរតាំងពីអ្នកយល់ព្រមវា។ កម្មវិធីនេះនឹងដំណើរការដោយសិទ្ធិអ្នកគ្រប់គ្រងរបស់ PadForge រាល់ពេលម៉ាស៊ីនដំណើរការ។</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ឯកសារ៖ {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>ចុះហត្ថលេខាដោយ៖ {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>គ្មានហត្ថលេខា</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>ជ្រើស</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ចុចការបញ្ជាមួយ…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>មិនបានជ្រើស</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>បន្ថែមកម្មវិធីបន្ថែម ឬទម្លាក់ឯកសាររបស់វាលើទំព័រនេះ។ PadForge បង្ហាញផ្លូវ អ្នកចុះហត្ថលេខា និង SHA-256 របស់វា ហើយសួរអ្នកមុនពេលវាដំណើរការ។ កម្មវិធីបន្ថែមដំណើរការដោយសិទ្ធិរបស់អ្នក មិនមែនសិទ្ធិរបស់ PadForge ទេ។</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>បន្ថែមកម្មវិធីបន្ថែម ឬទម្លាក់ឯកសាររបស់វាលើទំព័រនេះ។ PadForge បង្ហាញផ្លូវ អ្នកចុះហត្ថលេខា និង SHA-256 របស់វា ហើយសួរអ្នកមុនពេលវាដំណើរការ។ កម្មវិធីបន្ថែមដំណើរការដោយសិទ្ធិអ្នកគ្រប់គ្រងរបស់ PadForge។</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ចាក់ការថតបញ្ហាឡើងវិញ ជាឧបករណ៍ដែលបានបង្កើតវា តាមពេលវេលារបស់ពួកវា។</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>កំពុងដំណើរការ។</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>កំពុងដំណើរការ ដោយដៃ។</value></data>
@@ -6112,9 +6112,9 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ទុនណែល</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>គ្មាន</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>អាសយដ្ឋានដែលខ្ញុំបិទភ្ជាប់</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>កំពុងចាប់ផ្ដើម ដោយសិទ្ធិរបស់អ្នក។</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>កំពុងដំណើរការ ដោយសិទ្ធិរបស់អ្នក។ អាសយដ្ឋានរបស់វានៅដដែលរាល់ពេលវាចាប់ផ្ដើម។</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>កំពុងដំណើរការ ដោយសិទ្ធិរបស់អ្នក។ ទុនណែលរហ័សយកអាសយដ្ឋានថ្មីរាល់ពេលវាចាប់ផ្ដើម ដូច្នេះជំនួយការនឹងត្រូវបន្ថែមម្ដងទៀត។</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>កំពុងចាប់ផ្ដើម។</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>កំពុងដំណើរការ។ អាសយដ្ឋានរបស់វានៅដដែលរាល់ពេលវាចាប់ផ្ដើម។</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>កំពុងដំណើរការ។ ទុនណែលរហ័សយកអាសយដ្ឋានថ្មីរាល់ពេលវាចាប់ផ្ដើម ដូច្នេះជំនួយការនឹងត្រូវបន្ថែមម្ដងទៀត។</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>បានឈប់។</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>បានឈប់។ ពាក្យចុងក្រោយរបស់វា៖ {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>វាមិនអាចចាប់ផ្ដើមបានទេ។</value></data>
@@ -6213,7 +6213,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>សំឡេង{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>រូបតំណាង{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} ជួរសម្រាប់ប្រព័ន្ធផ្សេង ត្រូវបានរំលង។</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows មិនបានចាប់ផ្ដើមវាដោយសិទ្ធិផ្ទាល់របស់អ្នកទេ។</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows មិនបានចាប់ផ្ដើមវាទេ។</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>វាមិនបានបញ្ចប់ក្នុងរយៈពេល {0} វិនាទីទេ។</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>វាបានបញ្ចប់ដោយកូដ {0} ហើយមិនបានផ្ដល់មូលហេតុទេ។</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge មិនអាចអានការកំណត់នៅក្នុង {0} បានទេ ដូច្នេះវាទុកឯកសារនោះដដែល។</value></data>

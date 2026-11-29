@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge іске қоспаған {0} процесінен келген кілт қабылданбады</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Плагин қосу</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Плагинді қайта бекіту</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Бұл бағдарлама қозғалтқыш жұмыс істеген сайын сіздің құқықтарыңызбен жұмыс істейді.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Файл сіз бекіткеннен кейін өзгерді. Бұл бағдарлама қозғалтқыш жұмыс істеген сайын сіздің құқықтарыңызбен жұмыс істейді.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Бұл бағдарлама қозғалтқыш жұмыс істеген сайын PadForge әкімші құқықтарымен жұмыс істейді.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Файл сіз бекіткеннен кейін өзгерді. Бұл бағдарлама қозғалтқыш жұмыс істеген сайын PadForge әкімші құқықтарымен жұмыс істейді.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Қол қойған: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Қол қойылмаған</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Таңдау</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Басқару элементін басыңыз…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Таңдалмаған</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Плагин қосыңыз немесе оның файлын осы бетке тастаңыз. PadForge оның жолын, қол қоюшысын және SHA-256 мәнін көрсетеді де, іске қосар алдында сізден сұрайды. Плагин PadForge құқықтарымен емес, сіздің құқықтарыңызбен жұмыс істейді.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Плагин қосыңыз немесе оның файлын осы бетке тастаңыз. PadForge оның жолын, қол қоюшысын және SHA-256 мәнін көрсетеді де, іске қосар алдында сізден сұрайды. Плагин PadForge әкімші құқықтарымен жұмыс істейді.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Ақау жазбасын оны жасаған құрылғылар ретінде, олардың уақытымен қайта ойнатады.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Жұмыс істеп тұр.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Жұмыс істеп тұр, қолмен.</value></data>
@@ -6112,9 +6112,9 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Туннель</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Жоқ</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Мен қоятын мекенжай</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Іске қосылуда, сіздің құқықтарыңызбен.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Жұмыс істеп тұр, сіздің құқықтарыңызбен. Оның мекенжайы әр іске қосылғанда өзгермейді.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Жұмыс істеп тұр, сіздің құқықтарыңызбен. Жылдам туннель әр іске қосылғанда жаңа мекенжай алады, сондықтан көмекшіні қайта қосу керек болады.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Іске қосылуда.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Жұмыс істеп тұр. Оның мекенжайы әр іске қосылғанда өзгермейді.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Жұмыс істеп тұр. Жылдам туннель әр іске қосылғанда жаңа мекенжай алады, сондықтан көмекшіні қайта қосу керек болады.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Тоқтатылды.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Тоқтатылды. Оның соңғы сөздері: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Оны іске қосу мүмкін болмады.</value></data>
@@ -6213,7 +6213,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Дыбыстар{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Белгішелер{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Басқа жүйелерге арналған {0:N0} жол өткізіліп жіберіледі.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows оны сіздің құқықтарыңызбен іске қоспады.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows оны іске қоспады.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ол {0} секундта аяқталмады.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ол {0} кодымен аяқталды және ешқандай себеп бермеді.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} ішіндегі параметрлерді оқи алмайды, сондықтан файлды өзгертпей қалдырды.</value></data>

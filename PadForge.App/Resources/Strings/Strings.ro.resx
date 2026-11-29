@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Cheia lui a fost refuzată de la procesul {0}, pe care PadForge nu l-a pornit</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Adăugare plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Aprobați din nou pluginul</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Acest program va rula cu drepturile dumneavoastră ori de câte ori rulează motorul.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fișierul s-a modificat după ce l-ați aprobat. Acest program va rula cu drepturile dumneavoastră ori de câte ori rulează motorul.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Acest program va rula cu drepturile de administrator ale PadForge ori de câte ori rulează motorul.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fișierul s-a modificat după ce l-ați aprobat. Acest program va rula cu drepturile de administrator ale PadForge ori de câte ori rulează motorul.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fișier: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Semnat de: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Nesemnat</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Alegere</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Apăsați un control…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nealeasă</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Adăugați un plugin sau trageți fișierul lui pe această pagină. PadForge arată calea lui, semnatarul și SHA-256 și vă întreabă înainte să ruleze. Un plugin rulează cu drepturile dumneavoastră, nu cu cele ale PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Adăugați un plugin sau trageți fișierul lui pe această pagină. PadForge arată calea lui, semnatarul și SHA-256 și vă întreabă înainte să ruleze. Un plugin rulează cu drepturile de administrator ale PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Redă o înregistrare de problemă ca dispozitivele care au făcut-o, cu sincronizarea lor.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>În execuție.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>În execuție, manual.</value></data>
@@ -6813,15 +6813,15 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Web_Reach_Label" xml:space="preserve"><value>Acces la PadForge de pe web</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Un asistent care rulează pe un site ajunge la PadForge printr-un program de tunel de pe acest PC. Activarea vă întreabă mai întâi.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Acces la PadForge de pe web?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge pornește un ajutor fără drepturi de administrator, care ascultă doar pe acest PC, iar programul de tunel ales îi dă o adresă publică. Un asistent web intră doar după ce permiteți autentificarea lui pe cardul de întrebare al PadForge și lucrează la nivelul de mai sus.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge pornește un ajutor care rulează cu aceleași drepturi ca PadForge și ascultă doar pe acest PC, iar programul de tunel ales îi dă o adresă publică. Un asistent web intră doar după ce permiteți autentificarea lui pe cardul de întrebare al PadForge și lucrează la nivelul de mai sus.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Activare</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asistenți pe web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Niciunul</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>O adresă pe care o lipesc</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Pornire, cu drepturile dumneavoastră.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>În execuție, cu drepturile dumneavoastră. Adresa sa rămâne aceeași la fiecare pornire.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>În execuție, cu drepturile dumneavoastră. Un tunel rapid primește o adresă nouă la fiecare pornire, deci asistentul ar trebui adăugat din nou.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Pornire.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>În execuție. Adresa sa rămâne aceeași la fiecare pornire.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>În execuție. Un tunel rapid primește o adresă nouă la fiecare pornire, deci asistentul ar trebui adăugat din nou.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Oprit.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Oprit. Ultimele sale cuvinte: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Nu a putut fi pornit.</value></data>
@@ -6887,7 +6887,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Biblioteca PadForge este la zi pentru {0} și neinstalată pentru {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Biblioteca PadForge pentru {0} diferă de copia acestui PadForge și nu este instalată pentru {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Biblioteca PadForge este la zi pentru {0}. Copia pentru {1} diferă de cea a acestui PadForge, iar pentru {2} biblioteca nu este instalată.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows nu l-a pornit cu drepturile dumneavoastră.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows nu l-a pornit.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nu s-a încheiat în timp util (secunde: {0}).</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>S-a încheiat cu codul {0} și nu a dat niciun motiv.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nu poate citi setările din {0}, deci a lăsat fișierul așa cum este.</value></data>
@@ -6909,7 +6909,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Net_Reach_Label" xml:space="preserve"><value>Acces la PadForge din această rețea</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Un asistent de pe alt PC din această rețea ajunge la PadForge cu o cheie pe care o creați aici, fără program de tunel sau cont din afară. Activarea vă întreabă mai întâi.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Acces la PadForge din această rețea?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Ajutorul PadForge, care rulează fără drepturi de administrator, ascultă pe adresele de rețea ale acestui PC, iar PadForge permite portul său doar în rețelele private. Un asistent de pe alt PC intră doar cu o cheie pe care o creați aici. Apelurile și cheia lor traversează rețeaua necriptate.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Ajutorul PadForge rulează cu aceleași drepturi ca PadForge și ascultă pe adresele de rețea ale acestui PC. PadForge permite portul său doar în rețelele private. Un asistent de pe alt PC intră doar cu o cheie pe care o creați aici. Apelurile și cheia lor traversează rețeaua necriptate.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Modificare…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Apelurile și cheia lor trec necriptate prin această rețea. Regula Paravanului de protecție Windows pe care o creează PadForge pentru acest port vizează doar rețelele private.</value></data>
@@ -6960,8 +6960,8 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Alegere dispozitive</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} poate controla propriile dispozitive și pe cele pe care le bifați. Citește în continuare fiecare dispozitiv.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Nu există dispozitive în pagina Dispozitive.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Rulează, cu drepturile dumneavoastră, iar tunnel-client se raportează pregătit. Pornește din nou odată cu PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Rulează, cu drepturile dumneavoastră. tunnel-client nu se raportează pregătit acum.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Rulează, iar tunnel-client se raportează pregătit. Pornește din nou odată cu PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Rulează. tunnel-client nu se raportează pregătit acum.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Se descarcă tunnel-client de la OpenAI și se verifică după sumele SHA-256 ale versiunii sale.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client nu a putut fi descărcat: {0}. Alegeți din nou tunelul ca să încercați iar.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Lipiți mai jos o cheie de execuție și un ID de tunel, iar tunelul pornește.</value></data>

@@ -621,8 +621,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>S'ha refusat la seva clau del procés {0}, que PadForge no ha iniciat</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Afegeix un complement</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Aprova el complement un altre cop</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Aquest programa s'executarà amb els teus drets sempre que el motor s'executi.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>El fitxer ha canviat des que el vas aprovar. Aquest programa s'executarà amb els teus drets sempre que el motor s'executi.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Aquest programa s'executarà amb els drets d'administrador de PadForge sempre que el motor s'executi.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>El fitxer ha canviat des que el vas aprovar. Aquest programa s'executarà amb els drets d'administrador de PadForge sempre que el motor s'executi.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fitxer: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Signat per: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Sense signar</value></data>
@@ -656,7 +656,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Tria</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Prem un control…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Cap triat</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Afegeix un complement o deixa'n anar el fitxer en aquesta pàgina. PadForge en mostra la ruta, el signant i el SHA-256, i et pregunta abans d'executar-lo. Un complement s'executa amb els teus permisos, no els de PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Afegeix un complement o deixa'n anar el fitxer en aquesta pàgina. PadForge en mostra la ruta, el signant i el SHA-256, i et pregunta abans d'executar-lo. Un complement s'executa amb els drets d'administrador de PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Reprodueix una gravació de problema com els dispositius que la van fer, amb el seu ritme.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>En execució.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>En execució, a mà.</value></data>
@@ -6124,9 +6124,9 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Cap</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Una adreça que enganxo</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iniciant-se, amb els teus permisos.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>En execució, amb els teus permisos. La seva adreça és la mateixa cada vegada que s'inicia.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>En execució, amb els teus permisos. Un túnel ràpid pren una adreça nova cada vegada que s'inicia, així que l'assistent s'hauria d'afegir de nou.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iniciant-se.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>En execució. La seva adreça és la mateixa cada vegada que s'inicia.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>En execució. Un túnel ràpid pren una adreça nova cada vegada que s'inicia, així que l'assistent s'hauria d'afegir de nou.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Aturat.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Aturat. Les seves últimes paraules: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>No s'ha pogut iniciar.</value></data>
@@ -6225,7 +6225,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Sons{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Icones{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} files per a altres sistemes s'ometen.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows no l'ha iniciat amb els teus propis drets.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows no l'ha iniciat.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>No ha acabat en {0} segons.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ha acabat amb el codi {0} i no ha donat cap motiu.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge no pot llegir la configuració a {0}, així que ha deixat el fitxer com és.</value></data>

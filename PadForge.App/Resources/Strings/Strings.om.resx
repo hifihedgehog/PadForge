@@ -2672,9 +2672,9 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunelii</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Homaa</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Teessoo ani maxxansu</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Jalqabaa jira, mirga kee wajjin.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Hojjechaa jira, mirga kee wajjin. Teessoon isaa yeroo jalqabu hunda tokkuma.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Hojjechaa jira, mirga kee wajjin. Tuneliin saffisaa yeroo jalqabu hunda teessoo haaraa fudhata, kanaaf gargaaraan irra deebi'ee dabalamuu qaba.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Jalqabaa jira.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Hojjechaa jira. Teessoon isaa yeroo jalqabu hunda tokkuma.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Hojjechaa jira. Tuneliin saffisaa yeroo jalqabu hunda teessoo haaraa fudhata, kanaaf gargaaraan irra deebi'ee dabalamuu qaba.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Dhaabbateera.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Dhaabbateera. Jechoota isaa dhumaa: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Jalqabuu hin dandeenye.</value></data>
@@ -2769,7 +2769,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge cufaa garagalcha isaa tokko qofa akka hojjetu godhu uumuu hin dandeenye, kanaaf hin jalqabne.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Fuulli buufannaa Falcon SDK hin banamne: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Tarree {0:N0} sirnoota biroof ta'e ni darbama.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows mirga kee mataa keetiin isa hin jalqabne.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows isa hin jalqabne.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Sekondii {0} keessatti hin xumuramne.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Koodii {0}n xumurame, sababas hin kennine.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge qindaa'ina {0} keessa jiru dubbisuu hin danda'u, kanaaf faayilicha akkuma jirutti dhiise.</value></data>

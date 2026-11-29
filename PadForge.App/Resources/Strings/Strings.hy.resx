@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Մերժեց իր բանալին {0} գործընթացից, որը PadForge-ը չի մեկնարկել</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Ավելացնել պլագին</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Նորից հաստատել պլագինը</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Այս ծրագիրը կաշխատի ձեր իրավունքներով, երբ մեխանիզմն աշխատում է։</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Ֆայլը փոխվել է ձեր հաստատումից հետո։ Այս ծրագիրը կաշխատի ձեր իրավունքներով, երբ մեխանիզմն աշխատում է։</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Այս ծրագիրը կաշխատի PadForge-ի ադմինիստրատորի իրավունքներով, երբ մեխանիզմն աշխատում է։</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Ֆայլը փոխվել է ձեր հաստատումից հետո։ Այս ծրագիրը կաշխատի PadForge-ի ադմինիստրատորի իրավունքներով, երբ մեխանիզմն աշխատում է։</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Ֆայլ՝ {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Ստորագրող՝ {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Չստորագրված</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Ընտրել</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Սեղմեք կառավարման տարր…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Չընտրված</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ավելացրեք պլագին կամ քաշեք նրա ֆայլն այս էջ։ PadForge-ը ցույց է տալիս նրա ուղին, ստորագրողին և SHA-256-ը և հարցնում է ձեզ նախքան գործարկելը։ Պլագինն աշխատում է ձեր իրավունքներով, ոչ թե PadForge-ի։</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ավելացրեք պլագին կամ քաշեք նրա ֆայլն այս էջ։ PadForge-ը ցույց է տալիս նրա ուղին, ստորագրողին և SHA-256-ը և հարցնում է ձեզ նախքան գործարկելը։ Պլագինն աշխատում է PadForge-ի ադմինիստրատորի իրավունքներով։</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Վերարտադրում է խնդրի գրառումը որպես այն ստեղծած սարքեր՝ նրանց ժամանակային ընթացքով։</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Աշխատում է։</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Աշխատում է, ձեռքով։</value></data>
@@ -6077,9 +6077,9 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Թունել</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ոչ մեկը</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Իմ տեղադրած հասցեն</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Մեկնարկում է՝ ձեր իրավունքներով։</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Աշխատում է՝ ձեր իրավունքներով։ Նրա հասցեն նույնն է մնում ամեն մեկնարկի ժամանակ։</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Աշխատում է՝ ձեր իրավունքներով։ Արագ թունելը ամեն մեկնարկի ժամանակ նոր հասցե է ստանում, ուստի օգնականը պետք է նորից ավելացվի։</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Մեկնարկում է։</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Աշխատում է։ Նրա հասցեն նույնն է մնում ամեն մեկնարկի ժամանակ։</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Աշխատում է։ Արագ թունելը ամեն մեկնարկի ժամանակ նոր հասցե է ստանում, ուստի օգնականը պետք է նորից ավելացվի։</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Կանգնած է։</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Կանգնած է։ Նրա վերջին խոսքերը՝ {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Այն չհաջողվեց մեկնարկել։</value></data>
@@ -6178,7 +6178,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Ձայներ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Պատկերակներ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} տող այլ համակարգերի համար բաց է թողնվում։</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ը այն չմեկնարկեց ձեր սեփական իրավունքներով։</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ը այն չմեկնարկեց։</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Այն չավարտվեց {0} վայրկյանում։</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Այն ավարտվեց {0} կոդով և պատճառ չտվեց։</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge-ը չի կարող կարդալ {0}-ի կարգավորումները, ուստի ֆայլը թողեց ինչպես կար։</value></data>

@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Refuzoi çelësin e tij nga procesi {0}, që PadForge nuk e nisi</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Shto një shtojcë</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Miratoje shtojcën sërish</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ky program do të punojë me të drejtat e tua sa herë që punon motori.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Skedari ka ndryshuar që kur e miratove. Ky program do të punojë me të drejtat e tua sa herë që punon motori.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ky program do të punojë me të drejtat e administratorit të PadForge sa herë që punon motori.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Skedari ka ndryshuar që kur e miratove. Ky program do të punojë me të drejtat e administratorit të PadForge sa herë që punon motori.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Skedari: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Nënshkruar nga: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>I panënshkruar</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Zgjidh</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Shtyp një kontroll…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Pa zgjedhje</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Shto një shtojcë, ose hidhe skedarin e saj në këtë faqe. PadForge shfaq shtegun e saj, nënshkruesin dhe SHA-256 e saj dhe të pyet para se të niset. Një shtojcë punon me të drejtat e tua, jo me ato të PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Shto një shtojcë, ose hidhe skedarin e saj në këtë faqe. PadForge shfaq shtegun e saj, nënshkruesin dhe SHA-256 e saj dhe të pyet para se të niset. Një shtojcë punon me të drejtat e administratorit të PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>E luan një regjistrim problemi si pajisjet që e bënë, me kohën e tyre.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Në punë.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Në punë, me dorë.</value></data>
@@ -6061,9 +6061,9 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tuneli</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Asnjë</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Një adresë që ngjit unë</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Po niset, me të drejtat e tua.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Në punë, me të drejtat e tua. Adresa e tij mbetet e njëjtë sa herë niset.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Në punë, me të drejtat e tua. Një tunel i shpejtë merr adresë të re sa herë niset, ndaj asistenti do të shtohej përsëri.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Po niset.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Në punë. Adresa e tij mbetet e njëjtë sa herë niset.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Në punë. Një tunel i shpejtë merr adresë të re sa herë niset, ndaj asistenti do të shtohej përsëri.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ndaluar.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ndaluar. Fjalët e tij të fundit: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Nuk mundi të niset.</value></data>
@@ -6162,7 +6162,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Tingujt{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikonat{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} rreshta për sisteme të tjera kapërcehen.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows nuk e nisi me të drejtat e tua.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows nuk e nisi.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nuk përfundoi brenda {0} sekondash.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Përfundoi me kodin {0} dhe nuk dha asnjë arsye.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nuk mund të lexojë cilësimet në {0}, ndaj e la skedarin siç është.</value></data>

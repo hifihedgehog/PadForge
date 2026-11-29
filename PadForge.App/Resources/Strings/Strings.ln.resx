@@ -2535,9 +2535,9 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Moko te</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adresse oyo ngai natii</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ezali kobanda, na ba droit na yo.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ezali kotambola, na ba droit na yo. Adresse na yango ebongwanaka te mbala nyonso ebandi.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ezali kotambola, na ba droit na yo. Quick tunnel ezwaka adresse ya sika mbala nyonso ebandi, yango wana esengeli kobakisa assistant lisusu.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ezali kobanda.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ezali kotambola. Adresse na yango ebongwanaka te mbala nyonso ebandi.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ezali kotambola. Quick tunnel ezwaka adresse ya sika mbala nyonso ebandi, yango wana esengeli kobakisa assistant lisusu.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Etelemi.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Etelemi. Maloba na yango ya suka: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ekokaki kobanda te.</value></data>
@@ -2632,7 +2632,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge eboyaki eyano uta na {0}. Eloko moko ebongwani te.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>emoni bibliothèque na yango mpe ekokaki kosalela yango te, mpe journal ya diagnostic elobi mpo na nini</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ba ligne mpo na ba système mosusu oyo etikami: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ebandisaki yango te na ba droit na yo moko.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ebandisaki yango te.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Esilaki te na {0} s.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Esilaki na code {0} mpe epesaki ntina moko te.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ekoki kotanga ba paramètre na {0} te, yango wana etikaki fichier ndenge ezali.</value></data>

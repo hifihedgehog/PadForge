@@ -2130,9 +2130,9 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Tsis muaj</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Ib qho chaw nyob uas kuv muab tso</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Tab tom pib, nrog koj txoj cai.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Tab tom khiav, nrog koj txoj cai. Nws qhov chaw nyob tseem zoo li qub txhua zaus nws pib.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Tab tom khiav, nrog koj txoj cai. Ib lub quick tunnel siv ib qho chaw nyob tshiab txhua zaus nws pib, yog li yuav tsum ntxiv lub assistant dua.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Tab tom pib.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Tab tom khiav. Nws qhov chaw nyob tseem zoo li qub txhua zaus nws pib.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Tab tom khiav. Ib lub quick tunnel siv ib qho chaw nyob tshiab txhua zaus nws pib, yog li yuav tsum ntxiv lub assistant dua.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Nres lawm.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Nres lawm. Nws cov lus kawg: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Nws pib tsis tau.</value></data>
@@ -2227,7 +2227,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ua tsis tau lub xauv uas cia nws khiav tsuas ib daim xwb, yog li nws tsis pib.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} kab rau lwm lub system raug hla dhau.</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} kab, koj cov siv ua ntej txhua lwm qhov chaw.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tsis pib nws nrog koj tus kheej txoj cai.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tsis pib nws.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nws tsis xaus hauv {0} vib nas this.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Nws xaus nrog code {0} thiab tsis qhia vim li cas.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nyeem tsis tau cov teeb tsa hauv {0}, yog li nws tso daim ntawv li qub.</value></data>

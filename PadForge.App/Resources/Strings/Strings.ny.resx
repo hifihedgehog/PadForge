@@ -2013,9 +2013,9 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Ngalande</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Palibe</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adilesi yomwe ndimata</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ikuyamba, ndi ufulu wanu.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ikuyenda, ndi ufulu wanu. Adilesi yake imakhala yomweyo nthawi iliyonse ikayamba.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ikuyenda, ndi ufulu wanu. Ngalande yachangu imatenga adilesi yatsopano nthawi iliyonse ikayamba, kotero wothandizira angafunike kuonjezedwanso.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ikuyamba.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ikuyenda. Adilesi yake imakhala yomweyo nthawi iliyonse ikayamba.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ikuyenda. Ngalande yachangu imatenga adilesi yatsopano nthawi iliyonse ikayamba, kotero wothandizira angafunike kuonjezedwanso.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Yaima.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Yaima. Mawu ake omaliza: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Sinathe kuyambitsidwa.</value></data>
@@ -2113,7 +2113,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge yakana yankho lochokera ku {0}. Palibe chomwe chasintha.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Tsamba lotsitsira la Falcon SDK silinatseguke: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Mizere {0:N0} ya makina ena yadumphidwa.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows sinaiyambitse ndi ufulu wanu.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows sinaiyambitse.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Sinathe mkati mwa masekondi {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Inatha ndi khodi {0} ndipo sinapereke chifukwa.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge siingathe kuwerenga zokonda mu {0}, kotero yasiya fayiloyo momwe ilili.</value></data>

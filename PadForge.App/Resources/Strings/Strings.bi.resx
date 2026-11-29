@@ -2327,9 +2327,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tanel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>I no gat</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Wan Adres we Mi Pestem</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>I stap stat, wetem ol raet blong yu.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>I stap ron, wetem ol raet blong yu. Adres blong hem i stap sem evri taem we i stat.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>I stap ron, wetem ol raet blong yu. Wan kwik tanel i tekem wan niu adres evri taem we i stat, ale yu mas putum asistan bakegen.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>I stap stat.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>I stap ron. Adres blong hem i stap sem evri taem we i stat.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>I stap ron. Wan kwik tanel i tekem wan niu adres evri taem we i stat, ale yu mas putum asistan bakegen.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>I stop.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>I stop. Laswan toktok blong hem: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>I no save stat.</value></data>
@@ -2427,7 +2427,7 @@
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge i no tekem ansa we i kam long {0}. I no gat samting i jenis.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Pej blong daonlod blong Falcon SDK i no open: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>I lego {0:N0} lae blong ol narafala sistem.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows i no statem hem wetem ol raet blong yu.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows i no statem hem.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>I no stop insaed long {0} sekon.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>I finis wetem kod {0} mo i no givim risen.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge i no save ridim ol seting long {0}, ale i lego fael olsem we i stap.</value></data>

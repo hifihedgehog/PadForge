@@ -4313,8 +4313,8 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Chave recusada, vinda do processo {0}, que o PadForge não iniciou</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Adicionar um Plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Aprovar o Plugin Novamente</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Este programa será executado com os seus direitos sempre que o motor estiver em execução.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>O arquivo foi alterado desde que você o aprovou. Este programa será executado com os seus direitos sempre que o motor estiver em execução.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Este programa será executado com os direitos de administrador do PadForge sempre que o motor estiver em execução.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>O arquivo foi alterado desde que você o aprovou. Este programa será executado com os direitos de administrador do PadForge sempre que o motor estiver em execução.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Arquivo: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Assinado por: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Sem assinatura</value></data>
@@ -4349,7 +4349,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Escolher</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Pressione um controle…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nada escolhido</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Adicione um plugin ou solte o arquivo dele nesta página. O PadForge mostra o caminho, o assinante e o SHA-256 dele e pergunta a você antes de executá-lo. Um plugin roda com os seus direitos, não com os do PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Adicione um plugin ou solte o arquivo dele nesta página. O PadForge mostra o caminho, o assinante e o SHA-256 dele e pergunta a você antes de executá-lo. Um plugin roda com os direitos de administrador do PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Reproduz uma gravação de problema como os dispositivos que a fizeram, com o tempo deles.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Em execução.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Em execução, à mão.</value></data>
@@ -6762,15 +6762,15 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Web_Reach_Label" xml:space="preserve"><value>Alcançar o PadForge pela Web</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Um assistente que roda em um site alcança o PadForge por um programa de túnel neste PC. Ativar isto pergunta a você primeiro.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Alcançar o PadForge pela web?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>O PadForge inicia um helper sem direitos de administrador que escuta somente neste PC, e o programa de túnel que você escolher dá a ele um endereço público. Um assistente da web só entra depois que você permite o login dele no cartão de perguntas do PadForge, e ele trabalha no nível acima.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>O PadForge inicia um helper que roda com os mesmos direitos do PadForge e escuta somente neste PC, e o programa de túnel que você escolher dá a ele um endereço público. Um assistente da web só entra depois que você permite o login dele no cartão de perguntas do PadForge, e ele trabalha no nível acima.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Ativar</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Assistentes na Web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Nenhum</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Um Endereço que Eu Colo</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iniciando, com os seus direitos.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Em execução, com os seus direitos. O endereço dele permanece o mesmo a cada início.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Em execução, com os seus direitos. Um túnel rápido recebe um endereço novo a cada início, então o assistente seria adicionado de novo.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iniciando.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Em execução. O endereço dele permanece o mesmo a cada início.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Em execução. Um túnel rápido recebe um endereço novo a cada início, então o assistente seria adicionado de novo.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Parado.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Parado. Suas últimas palavras: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Não foi possível iniciá-lo.</value></data>
@@ -6836,7 +6836,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>A biblioteca do PadForge está atualizada para {0} e não instalada para {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>A biblioteca do PadForge para {0} difere da cópia deste PadForge, e não está instalada para {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>A biblioteca do PadForge está atualizada para {0}. A cópia para {1} difere da deste PadForge, e não está instalada para {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>O Windows não o iniciou com seus próprios direitos.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>O Windows não o iniciou.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ele não terminou em {0} segundos.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ele terminou com o código {0} e não deu nenhum motivo.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>O PadForge não consegue ler as configurações em {0}, então deixou o arquivo como está.</value></data>
@@ -6858,7 +6858,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Net_Reach_Label" xml:space="preserve"><value>Alcançar o PadForge por Esta Rede</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Um assistente em outro PC desta rede alcança o PadForge com uma chave que você cria aqui, sem programa de túnel nem conta externa. Ativar isto pergunta a você primeiro.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Alcançar o PadForge por esta rede?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>O helper do PadForge, que roda sem direitos de administrador, escuta nos endereços de rede deste PC, e o PadForge libera a porta dele somente em redes privadas. Um assistente em outro PC só entra com uma chave que você cria aqui. As chamadas e a chave dele trafegam pela rede sem criptografia.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>O helper do PadForge roda com os mesmos direitos do PadForge e escuta nos endereços de rede deste PC. O PadForge libera a porta dele somente em redes privadas. Um assistente em outro PC só entra com uma chave que você cria aqui. As chamadas e a chave dele trafegam pela rede sem criptografia.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Porta</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Alterar…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>As chamadas e a chave delas cruzam esta rede sem criptografia. A regra do Firewall do Windows que o PadForge cria para esta porta vale só para redes privadas.</value></data>
@@ -6909,8 +6909,8 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Escolher Dispositivos</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} pode controlar os próprios dispositivos e os que você marcar. Ele ainda lê todos os dispositivos.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Não há dispositivos na página Dispositivos.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Executando, com seus direitos, e o tunnel-client informa que está pronto. Ele inicia de novo com o PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Executando, com seus direitos. O tunnel-client não informa que está pronto agora.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Executando, e o tunnel-client informa que está pronto. Ele inicia de novo com o PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Executando. O tunnel-client não informa que está pronto agora.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Baixando o tunnel-client da OpenAI e verificando-o com as somas SHA-256 da versão dele.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Não foi possível baixar o tunnel-client: {0}. Escolha o túnel de novo para tentar outra vez.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Cole abaixo uma chave de runtime e um ID de túnel, e o túnel inicia.</value></data>

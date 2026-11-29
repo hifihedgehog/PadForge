@@ -5175,8 +5175,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Li refize kle li soti nan pwosesis {0}, ke PadForge pa t demare</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Ajoute yon plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Apwouve plugin lan ankò</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Pwogram sa a ap mache ak dwa pa w chak fwa motè a ap mache.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fichye a chanje depi ou te apwouve l. Pwogram sa a ap mache ak dwa pa w chak fwa motè a ap mache.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Pwogram sa a ap mache ak dwa administratè PadForge chak fwa motè a ap mache.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Fichye a chanje depi ou te apwouve l. Pwogram sa a ap mache ak dwa administratè PadForge chak fwa motè a ap mache.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Fichye: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Siyen pa: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Pa siyen</value></data>
@@ -5210,7 +5210,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Chwazi</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Peze yon kontwòl…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Pa chwazi</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ajoute yon plugin, oswa lage fichye li sou paj sa a. PadForge montre chemen li, moun ki siyen l ak SHA-256 li, epi li mande w anvan li mache. Yon plugin mache ak dwa pa w, pa ak dwa PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Ajoute yon plugin, oswa lage fichye li sou paj sa a. PadForge montre chemen li, moun ki siyen l ak SHA-256 li, epi li mande w anvan li mache. Yon plugin mache ak dwa administratè PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Li rejwe yon anrejistreman pwoblèm kòm aparèy ki te fè l yo, ak menm tan yo.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>K ap mache.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>K ap mache, alamen.</value></data>
@@ -5428,9 +5428,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tinèl</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Okenn</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Yon adrès mwen kole</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ap demare, ak dwa pa w.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>K ap mache, ak dwa pa w. Adrès li rete menm jan chak fwa li demare.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>K ap mache, ak dwa pa w. Yon tinèl rapid pran yon nouvo adrès chak fwa li demare, kidonk fòk ou ta ajoute asistan an ankò.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Ap demare.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>K ap mache. Adrès li rete menm jan chak fwa li demare.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>K ap mache. Yon tinèl rapid pran yon nouvo adrès chak fwa li demare, kidonk fòk ou ta ajoute asistan an ankò.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Kanpe.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Kanpe. Dènye mo li: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Li pa t ka demare.</value></data>
@@ -5526,7 +5526,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Son{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikòn{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Yo sote {0:N0} liy pou lòt sistèm.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows pa t demare l ak pwòp dwa ou.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows pa t demare l.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Li pa t fini nan {0} segonn.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Li fini ak kòd {0} san bay okenn rezon.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge pa ka li paramèt ki nan {0}, kidonk li kite fichye a jan l ye a.</value></data>

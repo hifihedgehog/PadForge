@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Odmítl klíč od procesu {0}, který PadForge nespustil</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Přidat plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Znovu schválit plugin</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Tento program poběží s vašimi právy vždy, když běží jádro.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Soubor se od vašeho schválení změnil. Tento program poběží s vašimi právy vždy, když běží jádro.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Tento program poběží s právy správce programu PadForge vždy, když běží jádro.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Soubor se od vašeho schválení změnil. Tento program poběží s právy správce programu PadForge vždy, když běží jádro.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Soubor: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Podepsal: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Nepodepsáno</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Vybrat</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Stiskněte ovládací prvek…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Nevybráno</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Přidejte plugin nebo přetáhněte jeho soubor na tuto stránku. PadForge ukáže jeho cestu, podepisovatele a SHA-256 a před spuštěním se vás zeptá. Plugin běží s vašimi právy, ne s právy programu PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Přidejte plugin nebo přetáhněte jeho soubor na tuto stránku. PadForge ukáže jeho cestu, podepisovatele a SHA-256 a před spuštěním se vás zeptá. Plugin běží s právy správce programu PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Přehraje záznam problému jako zařízení, která ho vytvořila, s jejich časováním.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Běží.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Běží, ručně.</value></data>
@@ -6813,15 +6813,15 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Web_Reach_Label" xml:space="preserve"><value>Zpřístupnit PadForge z webu</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Asistent běžící na webu se k programu PadForge dostane přes tunelovací program na tomto PC. Zapnutí se vás nejdřív zeptá.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Zpřístupnit PadForge z webu?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge spustí pomocníka bez práv správce, který naslouchá jen na tomto PC, a tunelovací program, který vyberete, mu dá veřejnou adresu. Webový asistent se dostane dovnitř, až když povolíte jeho přihlášení na kartě otázky programu PadForge, a pracuje na úrovni uvedené výše.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge spustí pomocníka, který běží se stejnými právy jako PadForge a naslouchá jen na tomto PC, a tunelovací program, který vyberete, mu dá veřejnou adresu. Webový asistent se dostane dovnitř, až když povolíte jeho přihlášení na kartě otázky programu PadForge, a pracuje na úrovni uvedené výše.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Zapnout</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asistenti na webu</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Žádný</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Adresa, kterou vložím</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Spouští se s vašimi právy.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Běží s vašimi právy. Adresa zůstává při každém spuštění stejná.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Běží s vašimi právy. Rychlý tunel dostane při každém spuštění novou adresu, takže by se asistent musel přidat znovu.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Spouští se.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Běží. Adresa zůstává při každém spuštění stejná.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Běží. Rychlý tunel dostane při každém spuštění novou adresu, takže by se asistent musel přidat znovu.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Zastaveno.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Zastaveno. Jeho poslední slova: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Nepodařilo se ho spustit.</value></data>
@@ -6887,7 +6887,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Knihovna programu PadForge je aktuální pro {0} a není nainstalovaná pro {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Knihovna programu PadForge pro {0} se liší od kopie v tomto PadForge a pro {1} není nainstalovaná.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Knihovna programu PadForge je aktuální pro {0}. Kopie pro {1} se liší od kopie v tomto PadForge a pro {2} není nainstalovaná.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows to nespustil s vašimi vlastními právy.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows to nespustil.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Neskončilo do {0} s.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Skončilo kódem {0} a nedalo žádný důvod.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nemůže přečíst nastavení v {0}, proto soubor nechal beze změny.</value></data>
@@ -6909,7 +6909,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Net_Reach_Label" xml:space="preserve"><value>Zpřístupnit PadForge z této sítě</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Asistent na jiném PC v této síti se k programu PadForge dostane s klíčem, který zde vytvoříte, bez tunelovacího programu a cizího účtu. Zapnutí se vás nejdřív zeptá.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Zpřístupnit PadForge z této sítě?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pomocník programu PadForge, který běží bez práv správce, naslouchá na síťových adresách tohoto PC a PadForge pro jeho port otevře bránu jen v privátních sítích. Asistent na jiném PC se dostane dovnitř, jen když má klíč, který zde vytvoříte. Volání a jejich klíč procházejí sítí nešifrovaně.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pomocník programu PadForge běží se stejnými právy jako PadForge a naslouchá na síťových adresách tohoto PC. PadForge pro jeho port otevře bránu jen v privátních sítích. Asistent na jiném PC se dostane dovnitř, jen když má klíč, který zde vytvoříte. Volání a jejich klíč procházejí sítí nešifrovaně.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Změnit…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Volání a jejich klíč procházejí touto sítí nešifrovaně. Pravidlo brány Windows Firewall, které PadForge pro tento port vytvoří, se týká jen privátních sítí.</value></data>
@@ -6960,8 +6960,8 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Vybrat zařízení</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} smí ovládat svá zařízení a ta, která zaškrtnete. Stále čte každé zařízení.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Na stránce Zařízení nejsou žádná zařízení.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Běží s vašimi právy a tunnel-client hlásí, že je připraven. Spustí se znovu s programem PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Běží s vašimi právy. tunnel-client teď nehlásí, že je připraven.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Běží a tunnel-client hlásí, že je připraven. Spustí se znovu s programem PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Běží. tunnel-client teď nehlásí, že je připraven.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Stahuje se tunnel-client od OpenAI a kontroluje se podle součtů SHA-256 jeho vydání.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Program tunnel-client se nepodařilo stáhnout: {0}. Pro nový pokus znovu vyberte tunel.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Níže vložte klíč běhu a ID tunelu a tunel se spustí.</value></data>

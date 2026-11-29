@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ले सुरु नगरेको प्रोसेस {0} बाट आएको यसको कुञ्जी अस्वीकार गरियो</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>प्लगइन थप्नुहोस्</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>प्लगइनलाई फेरि स्वीकृत गर्नुहोस्</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>इन्जिन चल्दा यो प्रोग्राम तपाईंको अधिकारमा चल्नेछ।</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>तपाईंले स्वीकृत गरेपछि फाइल परिवर्तन भयो। इन्जिन चल्दा यो प्रोग्राम तपाईंको अधिकारमा चल्नेछ।</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>इन्जिन चल्दा यो प्रोग्राम PadForge को प्रशासक अधिकारमा चल्नेछ।</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>तपाईंले स्वीकृत गरेपछि फाइल परिवर्तन भयो। इन्जिन चल्दा यो प्रोग्राम PadForge को प्रशासक अधिकारमा चल्नेछ।</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>फाइल: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>हस्ताक्षरकर्ता: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>हस्ताक्षर नगरिएको</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>छान्नुहोस्</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>कुनै नियन्त्रण थिच्नुहोस्…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>छानिएको छैन</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>प्लगइन थप्नुहोस्, वा यसको फाइल यो पृष्ठमा खसाल्नुहोस्। PadForge ले यसको पथ, हस्ताक्षरकर्ता र SHA-256 देखाउँछ र चलाउनुअघि तपाईंलाई सोध्छ। प्लगइन PadForge को होइन, तपाईंकै अधिकारमा चल्छ।</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>प्लगइन थप्नुहोस्, वा यसको फाइल यो पृष्ठमा खसाल्नुहोस्। PadForge ले यसको पथ, हस्ताक्षरकर्ता र SHA-256 देखाउँछ र चलाउनुअघि तपाईंलाई सोध्छ। प्लगइन PadForge को प्रशासक अधिकारमा चल्छ।</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>समस्या रेकर्डिङलाई त्यसलाई बनाउने यन्त्रहरूकै रूपमा, तिनको समयसहित फेरि बजाउँछ।</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>चलिरहेको छ।</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>हातैले चलिरहेको छ।</value></data>
@@ -6813,15 +6813,15 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Web_Reach_Label" xml:space="preserve"><value>वेबबाट PadForge सम्म पुग्नुहोस्</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>वेबसाइटमा चल्ने सहायक यो PC मा रहेको टनेल प्रोग्रामबाट PadForge सम्म पुग्छ। यसलाई अन गर्दा पहिले तपाईंलाई सोधिन्छ।</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>वेबबाट PadForge सम्म पुग्ने हो?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ले प्रशासक अधिकारबिना एउटा सहायक प्रोग्राम सुरु गर्छ जसले यो PC मा मात्र सुन्छ, र तपाईंले छान्ने टनेल प्रोग्रामले यसलाई सार्वजनिक ठेगाना दिन्छ। तपाईंले PadForge को प्रश्न कार्डमा यसको साइन इनलाई अनुमति दिएपछि मात्र वेब सहायक भित्र आउँछ, र यसले माथिको स्तरमा काम गर्छ।</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ले एउटा सहायक प्रोग्राम सुरु गर्छ जुन PadForge जस्तै अधिकारमा चल्छ र यो PC मा मात्र सुन्छ, र तपाईंले छान्ने टनेल प्रोग्रामले यसलाई सार्वजनिक ठेगाना दिन्छ। तपाईंले PadForge को प्रश्न कार्डमा यसको साइन इनलाई अनुमति दिएपछि मात्र वेब सहायक भित्र आउँछ, र यसले माथिको स्तरमा काम गर्छ।</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>अन गर्नुहोस्</value></data>
   <data name="Web_Header" xml:space="preserve"><value>वेबमा सहायकहरू</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>टनेल</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>कुनै छैन</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>मैले टाँस्ने ठेगाना</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>तपाईंकै अधिकारमा सुरु हुँदैछ।</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>तपाईंकै अधिकारमा चलिरहेको छ। हरेक पटक सुरु हुँदा यसको ठेगाना उही रहन्छ।</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>तपाईंकै अधिकारमा चलिरहेको छ। क्विक टनेलले हरेक पटक सुरु हुँदा नयाँ ठेगाना लिन्छ, त्यसैले सहायकलाई फेरि थप्नुपर्छ।</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>सुरु हुँदैछ।</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>चलिरहेको छ। हरेक पटक सुरु हुँदा यसको ठेगाना उही रहन्छ।</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>चलिरहेको छ। क्विक टनेलले हरेक पटक सुरु हुँदा नयाँ ठेगाना लिन्छ, त्यसैले सहायकलाई फेरि थप्नुपर्छ।</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>रोकियो।</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>रोकियो। यसका अन्तिम शब्द: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>यसलाई सुरु गर्न सकिएन।</value></data>
@@ -6887,7 +6887,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge को लाइब्रेरी {0} का लागि अद्यावधिक छ र {1} का लागि स्थापित छैन।</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} का लागि PadForge को लाइब्रेरी यो PadForge को प्रतिलिपिभन्दा फरक छ, र {1} का लागि यो स्थापित छैन।</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge को लाइब्रेरी {0} का लागि अद्यावधिक छ। {1} का लागि भएको प्रतिलिपि यो PadForge को प्रतिलिपिभन्दा फरक छ, र {2} का लागि यो स्थापित छैन।</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ले यसलाई तपाईंकै अधिकारसहित सुरु गरेन।</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ले यसलाई सुरु गरेन।</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>यो {0} सेकेन्डभित्र सकिएन।</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>यो कोड {0} सहित सकियो र कुनै कारण दिएन।</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ले {0} मा भएका सेटिङहरू पढ्न सक्दैन, त्यसैले यसले फाइललाई जस्ताको तस्तै छोड्यो।</value></data>
@@ -6909,7 +6909,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Net_Reach_Label" xml:space="preserve"><value>यो नेटवर्कबाट PadForge सम्म पुग्नुहोस्</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>यो नेटवर्कको अर्को PC मा रहेको सहायक कुनै टनेल प्रोग्राम वा बाहिरी खाताबिना, तपाईंले यहाँ बनाउने कुञ्जीद्वारा PadForge सम्म पुग्छ। यसलाई अन गर्दा पहिले तपाईंलाई सोधिन्छ।</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>यो नेटवर्कबाट PadForge सम्म पुग्ने हो?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>प्रशासक अधिकारबिना चल्ने PadForge को सहायक प्रोग्रामले यो PC का नेटवर्क ठेगानाहरूमा सुन्छ, र PadForge ले यसको पोर्टलाई निजी नेटवर्कहरूमा मात्र भित्र आउन दिन्छ। अर्को PC मा रहेको सहायक तपाईंले यहाँ बनाउने कुञ्जीद्वारा मात्र भित्र आउँछ। कलहरू र तिनको कुञ्जी इन्क्रिप्ट नगरिकन नेटवर्क पार गर्छन्।</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge को सहायक प्रोग्राम PadForge जस्तै अधिकारमा चल्छ र यो PC का नेटवर्क ठेगानाहरूमा सुन्छ। PadForge ले यसको पोर्टलाई निजी नेटवर्कहरूमा मात्र भित्र आउन दिन्छ। अर्को PC मा रहेको सहायक तपाईंले यहाँ बनाउने कुञ्जीद्वारा मात्र भित्र आउँछ। कलहरू र तिनको कुञ्जी इन्क्रिप्ट नगरिकन नेटवर्क पार गर्छन्।</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>पोर्ट</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>परिवर्तन गर्नुहोस्…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>कलहरू र तिनको कुञ्जी यो नेटवर्कमा इन्क्रिप्ट नगरी जान्छन्। यो पोर्टका लागि PadForge ले बनाउने Windows फायरवाल नियमले निजी नेटवर्कहरू मात्र तोक्छ।</value></data>
@@ -6960,8 +6960,8 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Reach_Pick_Title" xml:space="preserve"><value>यन्त्रहरू छान्नुहोस्</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} ले आफ्नै यन्त्रहरू र तपाईंले चिन्ह लगाएका यन्त्रहरू चलाउन सक्छ। यसले अझै पनि हरेक यन्त्र पढ्छ।</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>यन्त्र पृष्ठमा कुनै यन्त्र छैन।</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>तपाईंको अधिकारसहित चलिरहेको छ, र tunnel-client ले आफू तयार भएको बताउँछ। यो PadForge सँगै फेरि सुरु हुन्छ।</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>तपाईंको अधिकारसहित चलिरहेको छ। tunnel-client ले अहिले आफू तयार भएको बताउँदैन।</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>चलिरहेको छ, र tunnel-client ले आफू तयार भएको बताउँछ। यो PadForge सँगै फेरि सुरु हुन्छ।</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>चलिरहेको छ। tunnel-client ले अहिले आफू तयार भएको बताउँदैन।</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI को tunnel-client डाउनलोड गर्दै र यसको रिलिजका SHA-256 योगफलसँग जाँच्दै।</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client डाउनलोड गर्न सकिएन: {0}। फेरि प्रयास गर्न टनेल फेरि छान्नुहोस्।</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>तल रनटाइम कुञ्जी र टनेल ID टाँस्नुहोस्, अनि टनेल सुरु हुन्छ।</value></data>

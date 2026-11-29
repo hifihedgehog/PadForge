@@ -1619,9 +1619,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Koi nai</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Hamaar paste karaa address</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Suru hoe rahaa, aap ke adhikar ke saathe.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Chale hai, aap ke adhikar ke saathe. Iske address har baar suru hoe pe wahi rahe hai.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Chale hai, aap ke adhikar ke saathe. Quick tunnel har baar suru hoe pe naya address le hai, to assistant ke phir se add kare ke pari.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Suru hoe rahaa.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Chale hai. Iske address har baar suru hoe pe wahi rahe hai.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Chale hai. Quick tunnel har baar suru hoe pe naya address le hai, to assistant ke phir se add kare ke pari.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ruk gais.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ruk gais. Iske aakhri baat: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Ii suru nai hoe sakaa.</value></data>
@@ -1719,7 +1719,7 @@
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge {0} se aawa jawaab nai lees. Kuch nai badla.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>iske library mila aur isse use nai kare sakis, aur diagnostics log me likha hai kaahe</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Dusra system ke liye row, jon chhod diya gais: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows isse aap ke apan rights se suru nai karis.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows isse suru nai karis.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ii {0} second me khatam nai bhais.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ii code {0} ke saathe khatam bhais aur koi kaaran nai dees.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} me settings nai padhe sake hai, to file ke jaisan rahaa waisan chhod dees.</value></data>

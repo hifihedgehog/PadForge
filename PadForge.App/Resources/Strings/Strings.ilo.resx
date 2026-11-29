@@ -1842,9 +1842,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Awan</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Address nga i-paste-ko</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Mangrugrugi, babaen dagiti karbengam.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Agtartaray, babaen dagiti karbengam. Agtalinaed a pada ti address-na iti tunggal panagrugina.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Agtartaray, babaen dagiti karbengam. Mangala ti quick tunnel iti baro nga address iti tunggal panagrugina, isu a masapul a mainayon manen ti assistant.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Mangrugrugi.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Agtartaray. Agtalinaed a pada ti address-na iti tunggal panagrugina.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Agtartaray. Mangala ti quick tunnel iti baro nga address iti tunggal panagrugina, isu a masapul a mainayon manen ti assistant.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Nagsardeng.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Nagsardeng. Maudi a sasaona: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Saan a mairugi.</value></data>
@@ -1942,7 +1942,7 @@
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>Linaksid ti PadForge ti sungbat manipud iti {0}. Awan ti nagbaliw.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Saan a nalukatan ti panid ti download ti Falcon SDK: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Nalabsan ti {0:N0} a linia para kadagiti sabali a sistema.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Saan a rinugian ti Windows daytoy babaen kadagiti bukodmo a karbengan.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Saan a rinugian ti Windows daytoy.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Saan a nalpas iti {0} a segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Nalpas iti code {0} ket awan ti inted a rason.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Saan a mabasa ti PadForge dagiti setting iti {0}, isu nga imbatina ti file a kas iti kasasaadna.</value></data>

@@ -1659,9 +1659,9 @@
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Leai</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Se Tuatusi Ou te Faʻapipiʻi</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>O loʻo amata, ma ou aia.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>O loʻo galue, ma ou aia. E tumau lona tuatusi i taimi uma e amata ai.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>O loʻo galue, ma ou aia. E maua e se tunnel vave se tuatusi fou i taimi uma e amata ai, o lea e toe faʻaopoopo ai le fesoasoani.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>O loʻo amata.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>O loʻo galue. E tumau lona tuatusi i taimi uma e amata ai.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>O loʻo galue. E maua e se tunnel vave se tuatusi fou i taimi uma e amata ai, o lea e toe faʻaopoopo ai le fesoasoani.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Ua taofi.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Ua taofi. Ana upu mulimuli: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Na le mafai ona amata.</value></data>
@@ -1756,7 +1756,7 @@
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>Na teena e PadForge le tali a GitHub. E leai se mea na suia.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>Na teena e PadForge le tali mai {0}. E leai se mea na suia.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} laina mo isi faiga o loʻo tuʻu ese.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>E leʻi amataina e Windows ma ou lava aia tatau.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>E leʻi amataina e Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>E leʻi uma i le {0} sekone.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Na uma ma le code {0} ma e leai se mafuaʻaga na tuʻuina mai.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>E le mafai e PadForge ona faitau faʻatulagaga i {0}, o lea na tuʻu ai le faila e pei ona i ai.</value></data>

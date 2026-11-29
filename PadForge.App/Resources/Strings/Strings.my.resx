@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge မစတင်ခဲ့သော လုပ်ငန်းစဉ် {0} မှ ၎င်း၏ ကီးကို ငြင်းပယ်ခဲ့သည်</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ပလပ်အင် ထည့်ရန်</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>ပလပ်အင်ကို ထပ်မံ အတည်ပြုရန်</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ဤပရိုဂရမ်သည် အင်ဂျင် လည်ပတ်တိုင်း သင့်အခွင့်အရေးဖြင့် လည်ပတ်မည်။</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>သင် အတည်ပြုပြီးနောက် ဖိုင် ပြောင်းလဲသွားသည်။ ဤပရိုဂရမ်သည် အင်ဂျင် လည်ပတ်တိုင်း သင့်အခွင့်အရေးဖြင့် လည်ပတ်မည်။</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ဤပရိုဂရမ်သည် အင်ဂျင် လည်ပတ်တိုင်း PadForge ၏ စီမံခန့်ခွဲသူ အခွင့်အရေးဖြင့် လည်ပတ်မည်။</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>သင် အတည်ပြုပြီးနောက် ဖိုင် ပြောင်းလဲသွားသည်။ ဤပရိုဂရမ်သည် အင်ဂျင် လည်ပတ်တိုင်း PadForge ၏ စီမံခန့်ခွဲသူ အခွင့်အရေးဖြင့် လည်ပတ်မည်။</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ဖိုင်: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>လက်မှတ်ထိုးသူ: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>လက်မှတ်မထိုးထားပါ</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>ရွေးရန်</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ထိန်းချုပ်ကိရိယာ တစ်ခုကို နှိပ်ပါ…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>မရွေးထားပါ</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ပလပ်အင်တစ်ခု ထည့်ပါ သို့မဟုတ် ၎င်း၏ ဖိုင်ကို ဤစာမျက်နှာပေါ် ချပါ။ PadForge သည် ၎င်း၏ လမ်းကြောင်း၊ လက်မှတ်ထိုးသူနှင့် SHA-256 ကို ပြပြီး မလည်ပတ်မီ သင့်ကို မေးသည်။ ပလပ်အင်သည် PadForge ၏ အခွင့်အရေးဖြင့် မဟုတ်ဘဲ သင့် အခွင့်အရေးဖြင့် လည်ပတ်သည်။</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ပလပ်အင်တစ်ခု ထည့်ပါ သို့မဟုတ် ၎င်း၏ ဖိုင်ကို ဤစာမျက်နှာပေါ် ချပါ။ PadForge သည် ၎င်း၏ လမ်းကြောင်း၊ လက်မှတ်ထိုးသူနှင့် SHA-256 ကို ပြပြီး မလည်ပတ်မီ သင့်ကို မေးသည်။ ပလပ်အင်သည် PadForge ၏ စီမံခန့်ခွဲသူ အခွင့်အရေးဖြင့် လည်ပတ်သည်။</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ပြဿနာ မှတ်တမ်းတင်ချက်ကို ၎င်းကို ပြုလုပ်ခဲ့သော စက်ပစ္စည်းများအဖြစ် ၎င်းတို့၏ အချိန်ကိုက်ဖြင့် ပြန်ဖွင့်သည်။</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>လည်ပတ်နေသည်။</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>လက်ဖြင့် လည်ပတ်နေသည်။</value></data>
@@ -6106,9 +6106,9 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>မရှိ</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>ကျွန်ုပ် ကူးထည့်သော လိပ်စာ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>သင့် အခွင့်အရေးဖြင့် စတင်နေသည်။</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>သင့် အခွင့်အရေးဖြင့် လည်ပတ်နေသည်။ စတင်တိုင်း ၎င်း၏ လိပ်စာ မပြောင်းပါ။</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>သင့် အခွင့်အရေးဖြင့် လည်ပတ်နေသည်။ quick tunnel သည် စတင်တိုင်း လိပ်စာအသစ် ယူသဖြင့် အကူအညီပေး ပရိုဂရမ်ကို ထပ်မံ ထည့်ရမည်။</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>စတင်နေသည်။</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>လည်ပတ်နေသည်။ စတင်တိုင်း ၎င်း၏ လိပ်စာ မပြောင်းပါ။</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>လည်ပတ်နေသည်။ quick tunnel သည် စတင်တိုင်း လိပ်စာအသစ် ယူသဖြင့် အကူအညီပေး ပရိုဂရမ်ကို ထပ်မံ ထည့်ရမည်။</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>ရပ်ထားသည်။</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>ရပ်ထားသည်။ ၎င်း၏ နောက်ဆုံး စာကြောင်း: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>၎င်းကို စတင်၍ မရပါ။</value></data>
@@ -6207,7 +6207,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>အသံများ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>အိုင်ကွန်များ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>အခြားစနစ်များအတွက် အတန်း {0:N0} ခုကို ကျော်ထားသည်။</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows က ၎င်းကို သင့်ကိုယ်ပိုင် အခွင့်အရေးဖြင့် မစတင်ခဲ့ပါ။</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows က ၎င်းကို မစတင်ခဲ့ပါ။</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>၎င်းသည် {0} စက္ကန့်အတွင်း မပြီးဆုံးခဲ့ပါ။</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>၎င်းသည် ကုဒ် {0} ဖြင့် အဆုံးသတ်ပြီး အကြောင်းရင်း မပေးခဲ့ပါ။</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge သည် {0} ရှိ ဆက်တင်များကို ဖတ်၍ မရသဖြင့် ဖိုင်ကို မူလအတိုင်း ထားခဲ့သည်။</value></data>

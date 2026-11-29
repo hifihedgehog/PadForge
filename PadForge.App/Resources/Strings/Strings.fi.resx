@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Hylkäsi avaimensa prosessista {0}, jota PadForge ei käynnistänyt</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Lisää laajennus</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Hyväksy laajennus uudelleen</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Tämä ohjelma suoritetaan oikeuksillasi aina, kun moottori on käynnissä.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Tiedosto on muuttunut hyväksymisesi jälkeen. Tämä ohjelma suoritetaan oikeuksillasi aina, kun moottori on käynnissä.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Tämä ohjelma suoritetaan PadForge-sovelluksen järjestelmänvalvojan oikeuksilla aina, kun moottori on käynnissä.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Tiedosto on muuttunut hyväksymisesi jälkeen. Tämä ohjelma suoritetaan PadForge-sovelluksen järjestelmänvalvojan oikeuksilla aina, kun moottori on käynnissä.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Tiedosto: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Allekirjoittaja: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Ei allekirjoitettu</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Valitse</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Paina ohjauselementtiä…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Ei valittu</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Lisää laajennus tai pudota sen tiedosto tälle sivulle. PadForge näyttää sen polun, allekirjoittajan ja SHA-256-tiivisteen ja kysyy sinulta ennen käynnistystä. Laajennus toimii sinun oikeuksillasi, ei PadForge-sovelluksen.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Lisää laajennus tai pudota sen tiedosto tälle sivulle. PadForge näyttää sen polun, allekirjoittajan ja SHA-256-tiivisteen ja kysyy sinulta ennen käynnistystä. Laajennus toimii PadForge-sovelluksen järjestelmänvalvojan oikeuksilla.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Toistaa ongelmatallenteen takaisin niinä laitteina, jotka sen tekivät, niiden omalla ajoituksella.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Käynnissä.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Käynnissä, käsin.</value></data>
@@ -6813,15 +6813,15 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Web_Reach_Label" xml:space="preserve"><value>Tavoita PadForge verkosta</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Verkkosivustolla toimiva avustaja tavoittaa PadForge-sovelluksen tässä tietokoneessa olevan tunneliohjelman kautta. Tämän kytkeminen päälle kysyy ensin sinulta.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Tavoitetaanko PadForge verkosta?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge käynnistää apuohjelman ilman järjestelmänvalvojan oikeuksia, joka kuuntelee vain tätä tietokonetta, ja valitsemasi tunneliohjelma antaa sille julkisen osoitteen. Verkkoavustaja pääsee sisään vasta, kun sallit sen kirjautumisen PadForge-sovelluksen kysymyskortilla, ja se toimii yllä olevalla tasolla.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge käynnistää apuohjelman, joka toimii samoilla oikeuksilla kuin PadForge ja kuuntelee vain tätä tietokonetta, ja valitsemasi tunneliohjelma antaa sille julkisen osoitteen. Verkkoavustaja pääsee sisään vasta, kun sallit sen kirjautumisen PadForge-sovelluksen kysymyskortilla, ja se toimii yllä olevalla tasolla.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Kytke päälle</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Avustajat verkossa</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunneli</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ei mitään</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Liittämäni osoite</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Käynnistyy, sinun oikeuksillasi.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Käynnissä, sinun oikeuksillasi. Sen osoite pysyy samana joka käynnistyksellä.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Käynnissä, sinun oikeuksillasi. Pikatunneli saa uuden osoitteen joka käynnistyksellä, joten avustaja olisi lisättävä uudelleen.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Käynnistyy.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Käynnissä. Sen osoite pysyy samana joka käynnistyksellä.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Käynnissä. Pikatunneli saa uuden osoitteen joka käynnistyksellä, joten avustaja olisi lisättävä uudelleen.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Pysäytetty.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Pysäytetty. Sen viimeiset sanat: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Sitä ei voitu käynnistää.</value></data>
@@ -6887,7 +6887,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-sovelluksen kirjasto on ajan tasalla kohteille {0}, eikä sitä ole asennettu kohteille {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge-sovelluksen kirjasto kohteille {0} poikkeaa tämän PadForge-version kopiosta, eikä sitä ole asennettu kohteille {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-sovelluksen kirjasto on ajan tasalla kohteille {0}. Kohteiden {1} kopio poikkeaa tämän PadForge-version kopiosta, eikä sitä ole asennettu kohteille {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ei käynnistänyt sitä omilla oikeuksillasi.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ei käynnistänyt sitä.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Se ei päättynyt {0} sekunnissa.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Se päättyi koodilla {0} eikä antanut syytä.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ei voi lukea asetuksia kohteessa {0}, joten se jätti tiedoston ennalleen.</value></data>
@@ -6909,7 +6909,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Net_Reach_Label" xml:space="preserve"><value>Tavoita PadForge tästä verkosta</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Toisen tietokoneen avustaja tässä verkossa tavoittaa PadForge-sovelluksen tässä luomallasi avaimella ilman tunneliohjelmaa tai ulkopuolista tiliä. Tämän kytkeminen päälle kysyy ensin sinulta.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Tavoitetaanko PadForge tästä verkosta?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-sovelluksen apuohjelma, joka toimii ilman järjestelmänvalvojan oikeuksia, kuuntelee tämän tietokoneen verkko-osoitteita, ja PadForge päästää sen portin läpi vain yksityisissä verkoissa. Toisen tietokoneen avustaja pääsee sisään vain tässä luomallasi avaimella. Kutsut ja niiden avain kulkevat verkossa salaamattomina.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-sovelluksen apuohjelma toimii samoilla oikeuksilla kuin PadForge ja kuuntelee tämän tietokoneen verkko-osoitteita. PadForge päästää sen portin läpi vain yksityisissä verkoissa. Toisen tietokoneen avustaja pääsee sisään vain tässä luomallasi avaimella. Kutsut ja niiden avain kulkevat verkossa salaamattomina.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Portti</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Muuta…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Kutsut ja niiden avain kulkevat tämän verkon yli salaamattomina. Windowsin palomuurisääntö, jonka PadForge tekee tälle portille, nimeää vain yksityiset verkot.</value></data>
@@ -6960,8 +6960,8 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Valitse laitteet</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} saa ohjata omia laitteitaan ja rastittamiasi laitteita. Se lukee silti kaikkia laitteita.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Laitteet-sivulla ei ole laitteita.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Käynnissä omilla oikeuksillasi, ja tunnel-client ilmoittaa olevansa valmis. Se käynnistyy uudelleen PadForge-sovelluksen mukana.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Käynnissä omilla oikeuksillasi. tunnel-client ei ilmoita olevansa valmis nyt.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Käynnissä, ja tunnel-client ilmoittaa olevansa valmis. Se käynnistyy uudelleen PadForge-sovelluksen mukana.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Käynnissä. tunnel-client ei ilmoita olevansa valmis nyt.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Ladataan OpenAI:n tunnel-client-ohjelmaa ja tarkistetaan se julkaisun SHA-256-summia vasten.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Ohjelmaa tunnel-client ei voitu ladata: {0}. Valitse tunneli uudelleen yrittääksesi uudelleen.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Liitä alle ajoavain ja tunnelin tunnus, niin tunneli käynnistyy.</value></data>

@@ -4514,8 +4514,8 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Gibalibaran ang key niini gikan sa process {0}, nga wala gisugdan sa PadForge</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Pagdugang og plugin</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Aprobahi pag-usab ang plugin</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Kini nga programa modagan gamit ang imong mga katungod matag dagan sa engine.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Nausab ang file sukad nimo kini giaprobahan. Kini nga programa modagan gamit ang imong mga katungod matag dagan sa engine.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Kini nga programa modagan gamit ang mga katungod sa administrator sa PadForge matag dagan sa engine.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Nausab ang file sukad nimo kini giaprobahan. Kini nga programa modagan gamit ang mga katungod sa administrator sa PadForge matag dagan sa engine.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>File: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Gipirmahan sa: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Walay pirma</value></data>
@@ -4549,7 +4549,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Pilia</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Pindota ang usa ka control…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Wala napili</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Pagdugang og plugin, o ihulog ang file niini niini nga panid. Ipakita sa PadForge ang path niini, ang nagpirma ug ang SHA-256 niini, ug mangutana kini kanimo sa dili pa kini modagan. Modagan ang plugin uban sa imong mga katungod, dili sa PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Pagdugang og plugin, o ihulog ang file niini niini nga panid. Ipakita sa PadForge ang path niini, ang nagpirma ug ang SHA-256 niini, ug mangutana kini kanimo sa dili pa kini modagan. Modagan ang plugin gamit ang mga katungod sa administrator sa PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Ipatokar pag-usab ang usa ka recording sa problema isip ang mga device nga naghimo niini, uban sa ilang timing.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Nagdagan.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Nagdagan, pinaagi sa kamot.</value></data>
@@ -4906,9 +4906,9 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Wala</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Address nga akong idikit</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagsugod, uban sa imong mga katungod.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nagdagan, uban sa imong mga katungod. Magpabilin ang address niini matag higayon nga magsugod kini.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nagdagan, uban sa imong mga katungod. Ang quick tunnel mokuha og bag-ong address matag higayon nga magsugod kini, busa kinahanglan idugang pag-usab ang assistant.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Nagsugod.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Nagdagan. Magpabilin ang address niini matag higayon nga magsugod kini.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Nagdagan. Ang quick tunnel mokuha og bag-ong address matag higayon nga magsugod kini, busa kinahanglan idugang pag-usab ang assistant.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Nahunong.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Nahunong. Ang katapusan niini nga mga pulong: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Dili kini masugdan.</value></data>
@@ -5007,7 +5007,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Tingog{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Icon{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} ka row para sa ubang mga sistema ang gilaktawan.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Wala kini gisugdan sa Windows gamit ang imong kaugalingong mga katungod.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Wala kini gisugdan sa Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Wala kini natapos sulod sa {0} ka segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Natapos kini uban sa code {0} ug walay gihatag nga rason.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>Dili mabasa sa PadForge ang mga setting sa {0}, busa gibiyaan niini ang file sama sa kahimtang niini.</value></data>

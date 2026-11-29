@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Адхілены яго ключ ад працэсу {0}, які PadForge не запускаў</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Дадаць плагін</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Ухваліць плагін яшчэ раз</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Гэта праграма будзе працаваць з вашымі правамі, пакуль працуе рухавік.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Файл змяніўся пасля вашага ўхвалення. Гэта праграма будзе працаваць з вашымі правамі, пакуль працуе рухавік.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Гэта праграма будзе працаваць з правамі адміністратара PadForge, пакуль працуе рухавік.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Файл змяніўся пасля вашага ўхвалення. Гэта праграма будзе працаваць з правамі адміністратара PadForge, пакуль працуе рухавік.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Падпісана: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Без подпісу</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Выбраць</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Націсніце элемент кіравання…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Не выбрана</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Дадайце плагін або перацягніце яго файл на гэтую старонку. PadForge паказвае яго шлях, падпісанта і SHA-256 і пытаецца ў вас перад запускам. Плагін працуе з вашымі правамі, а не з правамі PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Дадайце плагін або перацягніце яго файл на гэтую старонку. PadForge паказвае яго шлях, падпісанта і SHA-256 і пытаецца ў вас перад запускам. Плагін працуе з правамі адміністратара PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Прайгрывае запіс праблемы так, як быццам яго зрабілі прылады, якія яго запісалі, з іх часам.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Працуе.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Працуе, уручную.</value></data>
@@ -6813,15 +6813,15 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Web_Reach_Label" xml:space="preserve"><value>Дасягаць PadForge з вэба</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Памочнік, які працуе на вэбсайце, дасягае PadForge праз праграму тунэля на гэтым ПК. Уключэнне спачатку пытаецца ў вас.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Дасягаць PadForge з вэба?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge запускае памочную праграму без правоў адміністратара, якая слухае толькі на гэтым ПК, а абраная вамі праграма тунэля дае ёй публічны адрас. Вэб-памочнік трапляе ўнутр толькі пасля таго, як вы дазволіце яго ўваход на картцы пытанняў PadForge, і працуе на ўзроўні вышэй.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge запускае памочную праграму, якая працуе з тымі ж правамі, што і PadForge, і слухае толькі на гэтым ПК, а абраная вамі праграма тунэля дае ёй публічны адрас. Вэб-памочнік трапляе ўнутр толькі пасля таго, як вы дазволіце яго ўваход на картцы пытанняў PadForge, і працуе на ўзроўні вышэй.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Уключыць</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Памочнікі ў вэбе</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Тунэль</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Няма</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Адрас, які я ўстаўлю</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Запускаецца, з вашымі правамі.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Працуе, з вашымі правамі. Яго адрас застаецца той самы пры кожным запуску.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Працуе, з вашымі правамі. Хуткі тунэль атрымлівае новы адрас пры кожным запуску, таму памочніка давялося б дадаваць зноў.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Запускаецца.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Працуе. Яго адрас застаецца той самы пры кожным запуску.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Працуе. Хуткі тунэль атрымлівае новы адрас пры кожным запуску, таму памочніка давялося б дадаваць зноў.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Спынена.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Спынена. Яго апошнія словы: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Яго не ўдалося запусціць.</value></data>
@@ -6887,7 +6887,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Бібліятэка PadForge актуальная для {0} і не ўсталявана для {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Бібліятэка PadForge для {0} адрозніваецца ад копіі ў гэтым PadForge, а для {1} не ўсталявана.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Бібліятэка PadForge актуальная для {0}. Копія для {1} адрозніваецца ад копіі ў гэтым PadForge, а для {2} бібліятэка не ўсталявана.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows не запусціла яе з вашымі ўласнымі правамі.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows не запусціла яе.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Яна не завяршылася ў адведзены час (секунд: {0}).</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Яна завяршылася з кодам {0} і не назвала прычыны.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge не можа прачытаць налады ў {0}, таму пакінуў файл як ёсць.</value></data>
@@ -6909,7 +6909,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Net_Reach_Label" xml:space="preserve"><value>Дасягаць PadForge з гэтай сеткі</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Памочнік на іншым ПК у гэтай сетцы дасягае PadForge з ключом, які вы робіце тут, без праграмы тунэля і старонняга ўліковага запісу. Уключэнне спачатку пытаецца ў вас.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Дасягаць PadForge з гэтай сеткі?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Памочная праграма PadForge, якая працуе без правоў адміністратара, слухае на сеткавых адрасах гэтага ПК, а PadForge дазваляе яе порт толькі ў прыватных сетках. Памочнік на іншым ПК трапляе ўнутр толькі з ключом, які вы робіце тут. Выклікі і іх ключ ідуць па сетцы без шыфравання.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Памочная праграма PadForge працуе з тымі ж правамі, што і PadForge, і слухае на сеткавых адрасах гэтага ПК. PadForge дазваляе яе порт толькі ў прыватных сетках. Памочнік на іншым ПК трапляе ўнутр толькі з ключом, які вы робіце тут. Выклікі і іх ключ ідуць па сетцы без шыфравання.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Порт</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Змяніць…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Выклікі і іх ключ праходзяць праз гэтую сетку незашыфраванымі. Правіла брандмаўэра Windows, якое PadForge стварае для гэтага порта, называе толькі прыватныя сеткі.</value></data>
@@ -6960,8 +6960,8 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Выбар прылад</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} можа кіраваць сваімі прыладамі і тымі, што вы адзначыце. Усё роўна чытае кожную прыладу.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>На старонцы прылад няма ніводнай прылады.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Працуе, з вашымі правамі, і tunnel-client паведамляе, што гатовы. Запускаецца зноў разам з PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Працуе, з вашымі правамі. tunnel-client зараз не паведамляе, што гатовы.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Працуе, і tunnel-client паведамляе, што гатовы. Запускаецца зноў разам з PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Працуе. tunnel-client зараз не паведамляе, што гатовы.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Спампоўваецца tunnel-client ад OpenAI і правяраецца па сумах SHA-256 яго выпуску.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Не ўдалося спампаваць tunnel-client: {0}. Абярыце тунэль зноў, каб паспрабаваць яшчэ раз.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Устаўце ніжэй ключ працы і ID тунэля, і тунэль запусціцца.</value></data>

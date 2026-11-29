@@ -2001,9 +2001,9 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Hapana</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Kero yandinonamira</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iri kutanga, nemvumo dzako.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Iri kushanda, nemvumo dzako. Kero yayo inogara yakafanana nguva dzese painotanga.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Iri kushanda, nemvumo dzako. Tunnel yekukurumidza inotora kero itsva nguva dzese painotanga, saka mubatsiri aizofanira kuwedzerwa zvakare.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Iri kutanga.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Iri kushanda. Kero yayo inogara yakafanana nguva dzese painotanga.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Iri kushanda. Tunnel yekukurumidza inotora kero itsva nguva dzese painotanga, saka mubatsiri aizofanira kuwedzerwa zvakare.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Yamiswa.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Yamiswa. Mazwi ayo ekupedzisira: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Haina kukwanisa kutangiswa.</value></data>
@@ -2097,7 +2097,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge yaramba mhinduro ye-GitHub. Hapana chachinja.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge yaramba mhinduro kubva ku-{0}. Hapana chachinja.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Mitsara yemamwe masisitimu yasiyiwa: {0:N0}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows haina kuchitanga nekodzero dzako.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows haina kuchitanga.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Hazvina kupera mukati memasekondi {0}.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Zvakapera nekodhi {0} pasina chikonzero chakapihwa.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge haikwanisi kuverenga masetingi ari mu-{0}, saka yasiya faira sezvayakanga yakaita.</value></data>

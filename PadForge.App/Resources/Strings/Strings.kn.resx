@@ -621,8 +621,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ಪ್ರಾರಂಭಿಸದ ಪ್ರಕ್ರಿಯೆ {0} ನಿಂದ ಬಂದ ಅದರ ಕೀಲಿಯನ್ನು ನಿರಾಕರಿಸಲಾಯಿತು</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ಪ್ಲಗಿನ್ ಸೇರಿಸಿ</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>ಪ್ಲಗಿನ್ ಅನ್ನು ಮತ್ತೆ ಅನುಮೋದಿಸಿ</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ಎಂಜಿನ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗಲೆಲ್ಲ ಈ ಪ್ರೋಗ್ರಾಂ ನಿಮ್ಮ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ನೀವು ಅನುಮೋದಿಸಿದ ಮೇಲೆ ಫೈಲ್ ಬದಲಾಗಿದೆ. ಎಂಜಿನ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗಲೆಲ್ಲ ಈ ಪ್ರೋಗ್ರಾಂ ನಿಮ್ಮ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ಎಂಜಿನ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗಲೆಲ್ಲ ಈ ಪ್ರೋಗ್ರಾಂ PadForge ನ ನಿರ್ವಾಹಕ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ನೀವು ಅನುಮೋದಿಸಿದ ಮೇಲೆ ಫೈಲ್ ಬದಲಾಗಿದೆ. ಎಂಜಿನ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗಲೆಲ್ಲ ಈ ಪ್ರೋಗ್ರಾಂ PadForge ನ ನಿರ್ವಾಹಕ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ಫೈಲ್: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>ಸಹಿ ಮಾಡಿದವರು: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ಸಹಿ ಇಲ್ಲ</value></data>
@@ -656,7 +656,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>ಆರಿಸಿ</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ಒಂದು ನಿಯಂತ್ರಣವನ್ನು ಒತ್ತಿ…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>ಆರಿಸಿಲ್ಲ</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ಪ್ಲಗಿನ್ ಸೇರಿಸಿ, ಅಥವಾ ಅದರ ಫೈಲ್ ಅನ್ನು ಈ ಪುಟಕ್ಕೆ ಬಿಡಿ. PadForge ಅದರ ಮಾರ್ಗ, ಸಹಿ ಮಾಡಿದವರು ಮತ್ತು SHA-256 ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಅದು ಚಲಿಸುವ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ಪ್ಲಗಿನ್ ನಿಮ್ಮ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ, PadForge ನ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಅಲ್ಲ.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ಪ್ಲಗಿನ್ ಸೇರಿಸಿ, ಅಥವಾ ಅದರ ಫೈಲ್ ಅನ್ನು ಈ ಪುಟಕ್ಕೆ ಬಿಡಿ. PadForge ಅದರ ಮಾರ್ಗ, ಸಹಿ ಮಾಡಿದವರು ಮತ್ತು SHA-256 ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಅದು ಚಲಿಸುವ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ. ಪ್ಲಗಿನ್ PadForge ನ ನಿರ್ವಾಹಕ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ಸಮಸ್ಯೆಯ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಅದನ್ನು ಮಾಡಿದ ಸಾಧನಗಳಾಗಿ, ಅವುಗಳ ಸಮಯದೊಂದಿಗೆ ಮರಳಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>ಚಲಿಸುತ್ತಿದೆ.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>ಚಲಿಸುತ್ತಿದೆ, ಕೈಯಿಂದ.</value></data>
@@ -6080,9 +6080,9 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ಟನೆಲ್</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ಯಾವುದೂ ಇಲ್ಲ</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>ನಾನು ಅಂಟಿಸುವ ವಿಳಾಸ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ, ನಿಮ್ಮ ಹಕ್ಕುಗಳೊಂದಿಗೆ.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ಚಲಿಸುತ್ತಿದೆ, ನಿಮ್ಮ ಹಕ್ಕುಗಳೊಂದಿಗೆ. ಪ್ರತಿ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗಲೂ ಅದರ ವಿಳಾಸ ಅದೇ ಇರುತ್ತದೆ.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ಚಲಿಸುತ್ತಿದೆ, ನಿಮ್ಮ ಹಕ್ಕುಗಳೊಂದಿಗೆ. ಕ್ವಿಕ್ ಟನೆಲ್ ಪ್ರತಿ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗ ಹೊಸ ವಿಳಾಸ ಪಡೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಸಹಾಯಕವನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕಾಗುತ್ತದೆ.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ಚಲಿಸುತ್ತಿದೆ. ಪ್ರತಿ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗಲೂ ಅದರ ವಿಳಾಸ ಅದೇ ಇರುತ್ತದೆ.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ಚಲಿಸುತ್ತಿದೆ. ಕ್ವಿಕ್ ಟನೆಲ್ ಪ್ರತಿ ಬಾರಿ ಪ್ರಾರಂಭವಾದಾಗ ಹೊಸ ವಿಳಾಸ ಪಡೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ಸಹಾಯಕವನ್ನು ಮತ್ತೆ ಸೇರಿಸಬೇಕಾಗುತ್ತದೆ.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>ನಿಲ್ಲಿಸಲಾಗಿದೆ.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಅದರ ಕೊನೆಯ ಮಾತುಗಳು: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>ಅದನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
@@ -6181,7 +6181,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ಧ್ವನಿಗಳು{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ಐಕಾನ್‌ಗಳು{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>ಇತರ ಸಿಸ್ಟಮ್‌ಗಳ {0:N0} ಸಾಲುಗಳನ್ನು ಬಿಡಲಾಗಿದೆ.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>ನಿಮ್ಮ ಸ್ವಂತ ಹಕ್ಕುಗಳೊಂದಿಗೆ Windows ಅದನ್ನು ಪ್ರಾರಂಭಿಸಲಿಲ್ಲ.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ಅದನ್ನು ಪ್ರಾರಂಭಿಸಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>ಅದು {0} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಕೊನೆಗೊಳ್ಳಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>ಅದು ಕೋಡ್ {0} ನೊಂದಿಗೆ ಕೊನೆಗೊಂಡಿತು ಮತ್ತು ಯಾವ ಕಾರಣವನ್ನೂ ನೀಡಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} ನಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಫೈಲ್ ಅನ್ನು ಇದ್ದಂತೆಯೇ ಬಿಟ್ಟಿತು.</value></data>

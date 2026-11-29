@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>પ્રક્રિયા {0} તરફથી તેની કી નકારી, જેને PadForge એ શરૂ કરી નહોતી</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>પ્લગઇન ઉમેરો</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>પ્લગઇનને ફરી મંજૂર કરો</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>એન્જિન ચાલે ત્યારે આ પ્રોગ્રામ તમારા અધિકારોથી ચાલશે.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>તમે મંજૂર કર્યા પછી ફાઇલ બદલાઈ ગઈ છે. એન્જિન ચાલે ત્યારે આ પ્રોગ્રામ તમારા અધિકારોથી ચાલશે.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>એન્જિન ચાલે ત્યારે આ પ્રોગ્રામ PadForge ના એડમિનિસ્ટ્રેટર અધિકારો સાથે ચાલશે.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>તમે મંજૂર કર્યા પછી ફાઇલ બદલાઈ ગઈ છે. એન્જિન ચાલે ત્યારે આ પ્રોગ્રામ PadForge ના એડમિનિસ્ટ્રેટર અધિકારો સાથે ચાલશે.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ફાઇલ: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>સહી કરનાર: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>સહી વગરનું</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>પસંદ કરો</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>કોઈ કંટ્રોલ દબાવો…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>પસંદ નથી</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>પ્લગઇન ઉમેરો, અથવા તેની ફાઇલ આ પૃષ્ઠ પર મૂકો. PadForge તેનો પાથ, તેના સહી કરનાર અને તેનો SHA-256 બતાવે છે અને ચલાવતા પહેલાં તમને પૂછે છે. પ્લગઇન તમારા અધિકારો સાથે ચાલે છે, PadForge ના નહીં.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>પ્લગઇન ઉમેરો, અથવા તેની ફાઇલ આ પૃષ્ઠ પર મૂકો. PadForge તેનો પાથ, તેના સહી કરનાર અને તેનો SHA-256 બતાવે છે અને ચલાવતા પહેલાં તમને પૂછે છે. પ્લગઇન PadForge ના એડમિનિસ્ટ્રેટર અધિકારો સાથે ચાલે છે.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>સમસ્યાની રેકોર્ડિંગને તે બનાવનાર ઉપકરણો તરીકે, તેમના સમય સાથે પાછી વગાડે છે.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>ચાલે છે.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>ચાલે છે, હાથથી.</value></data>
@@ -6107,9 +6107,9 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ટનલ</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>કંઈ નહીં</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>હું પેસ્ટ કરું તે સરનામું</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>તમારા અધિકારો સાથે શરૂ થાય છે.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>તમારા અધિકારો સાથે ચાલે છે. દર વખતે શરૂ થાય ત્યારે તેનું સરનામું એ જ રહે છે.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>તમારા અધિકારો સાથે ચાલે છે. ઝડપી ટનલ દર વખતે શરૂ થાય ત્યારે નવું સરનામું લે છે, તેથી સહાયક ફરી ઉમેરવો પડશે.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>શરૂ થાય છે.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ચાલે છે. દર વખતે શરૂ થાય ત્યારે તેનું સરનામું એ જ રહે છે.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ચાલે છે. ઝડપી ટનલ દર વખતે શરૂ થાય ત્યારે નવું સરનામું લે છે, તેથી સહાયક ફરી ઉમેરવો પડશે.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>બંધ.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>બંધ. તેના છેલ્લા શબ્દો: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>તે શરૂ થઈ શક્યું નહીં.</value></data>
@@ -6208,7 +6208,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>સાઉન્ડ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>આઇકન{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>બીજી સિસ્ટમ માટેની {0:N0} પંક્તિઓ છોડી દેવાય છે.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows એ તેને તમારા પોતાના અધિકારો સાથે શરૂ કર્યું નહીં.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows એ તેને શરૂ કર્યું નહીં.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>તે {0} સેકન્ડમાં પૂરું થયું નહીં.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>તે કોડ {0} સાથે પૂરું થયું અને કોઈ કારણ આપ્યું નહીં.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} માંના સેટિંગ્સ વાંચી શકતું નથી, તેથી તેણે ફાઇલ જેમ છે તેમ રહેવા દીધી.</value></data>

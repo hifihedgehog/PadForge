@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>ປະຕິເສດກະແຈຂອງມັນຈາກໂປຣເຊສ {0}, ເຊິ່ງ PadForge ບໍ່ໄດ້ເລີ່ມ</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ເພີ່ມປລັກອິນ</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>ອະນຸມັດປລັກອິນອີກຄັ້ງ</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ໂປຣແກຣມນີ້ຈະເຮັດວຽກດ້ວຍສິດຂອງທ່ານທຸກຄັ້ງທີ່ເອັນຈິນເຮັດວຽກ.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ໄຟລ໌ປ່ຽນແປງຫຼັງຈາກທ່ານອະນຸມັດມັນ. ໂປຣແກຣມນີ້ຈະເຮັດວຽກດ້ວຍສິດຂອງທ່ານທຸກຄັ້ງທີ່ເອັນຈິນເຮັດວຽກ.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ໂປຣແກຣມນີ້ຈະເຮັດວຽກດ້ວຍສິດຜູ້ເບິ່ງແຍງລະບົບຂອງ PadForge ທຸກຄັ້ງທີ່ເອັນຈິນເຮັດວຽກ.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ໄຟລ໌ປ່ຽນແປງຫຼັງຈາກທ່ານອະນຸມັດມັນ. ໂປຣແກຣມນີ້ຈະເຮັດວຽກດ້ວຍສິດຜູ້ເບິ່ງແຍງລະບົບຂອງ PadForge ທຸກຄັ້ງທີ່ເອັນຈິນເຮັດວຽກ.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ໄຟລ໌: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>ລົງລາຍເຊັນໂດຍ: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ບໍ່ໄດ້ລົງລາຍເຊັນ</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>ເລືອກ</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>ກົດການຄວບຄຸມ…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>ບໍ່ໄດ້ເລືອກ</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ເພີ່ມປລັກອິນ, ຫຼື ລາກໄຟລ໌ຂອງມັນມາວາງໃສ່ໜ້ານີ້. PadForge ສະແດງເສັ້ນທາງ, ຜູ້ລົງລາຍເຊັນ ແລະ SHA-256 ຂອງມັນ ແລະ ຖາມທ່ານກ່ອນມັນເຮັດວຽກ. ປລັກອິນເຮັດວຽກດ້ວຍສິດຂອງທ່ານ, ບໍ່ແມ່ນສິດຂອງ PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ເພີ່ມປລັກອິນ, ຫຼື ລາກໄຟລ໌ຂອງມັນມາວາງໃສ່ໜ້ານີ້. PadForge ສະແດງເສັ້ນທາງ, ຜູ້ລົງລາຍເຊັນ ແລະ SHA-256 ຂອງມັນ ແລະ ຖາມທ່ານກ່ອນມັນເຮັດວຽກ. ປລັກອິນເຮັດວຽກດ້ວຍສິດຜູ້ເບິ່ງແຍງລະບົບຂອງ PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>ຫຼິ້ນການບັນທຶກບັນຫາຄືນເປັນອຸປະກອນທີ່ສ້າງມັນ, ດ້ວຍຈັງຫວະເວລາຂອງພວກມັນ.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ, ດ້ວຍມື.</value></data>
@@ -6097,9 +6097,9 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ອຸໂມງ</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ບໍ່ມີ</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>ທີ່ຢູ່ທີ່ຂ້ອຍວາງເອງ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ກຳລັງເລີ່ມ, ດ້ວຍສິດຂອງທ່ານ.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ, ດ້ວຍສິດຂອງທ່ານ. ທີ່ຢູ່ຂອງມັນຄືເກົ່າທຸກຄັ້ງທີ່ມັນເລີ່ມ.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ, ດ້ວຍສິດຂອງທ່ານ. ອຸໂມງດ່ວນໄດ້ທີ່ຢູ່ໃໝ່ທຸກຄັ້ງທີ່ມັນເລີ່ມ, ສະນັ້ນຕ້ອງເພີ່ມຜູ້ຊ່ວຍອີກຄັ້ງ.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ກຳລັງເລີ່ມ.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ. ທີ່ຢູ່ຂອງມັນຄືເກົ່າທຸກຄັ້ງທີ່ມັນເລີ່ມ.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ. ອຸໂມງດ່ວນໄດ້ທີ່ຢູ່ໃໝ່ທຸກຄັ້ງທີ່ມັນເລີ່ມ, ສະນັ້ນຕ້ອງເພີ່ມຜູ້ຊ່ວຍອີກຄັ້ງ.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>ຢຸດແລ້ວ.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>ຢຸດແລ້ວ. ຄຳສຸດທ້າຍຂອງມັນ: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>ມັນບໍ່ສາມາດເລີ່ມໄດ້.</value></data>
@@ -6198,7 +6198,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ສຽງ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ໄອຄອນ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} ແຖວສຳລັບລະບົບອື່ນຖືກຂ້າມໄປ.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ບໍ່ໄດ້ເລີ່ມມັນດ້ວຍສິດຂອງທ່ານເອງ.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ບໍ່ໄດ້ເລີ່ມມັນ.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>ມັນບໍ່ສິ້ນສຸດພາຍໃນ {0} ວິນາທີ.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>ມັນສິ້ນສຸດດ້ວຍລະຫັດ {0} ແລະ ບໍ່ໄດ້ໃຫ້ເຫດຜົນ.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ບໍ່ສາມາດອ່ານການຕັ້ງຄ່າໃນ {0} ໄດ້, ສະນັ້ນມັນຈຶ່ງປະໄຟລ໌ໄວ້ຕາມເດີມ.</value></data>

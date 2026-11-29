@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>کلیلەکەی لە پرۆسەی {0} ڕەت کرایەوە، کە PadForge دەستی پێنەکردبوو</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>زیادکردنی پلەگینێک</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>دووبارە پەسەندکردنەوەی پلەگینەکە</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ئەم بەرنامەیە هەر کاتێک بزوێنەر کار بکات بە مافەکانی تۆ کار دەکات.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>فایلەکە لەوەتەی پەسەندت کردووە گۆڕاوە. ئەم بەرنامەیە هەر کاتێک بزوێنەر کار بکات بە مافەکانی تۆ کار دەکات.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ئەم بەرنامەیە هەر کاتێک بزوێنەر کار بکات بە مافی بەڕێوەبەری PadForge کار دەکات.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>فایلەکە لەوەتەی پەسەندت کردووە گۆڕاوە. ئەم بەرنامەیە هەر کاتێک بزوێنەر کار بکات بە مافی بەڕێوەبەری PadForge کار دەکات.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>فایل: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>واژووکراو لەلایەن: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>واژوونەکراو</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>هەڵبژاردن</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>کۆنترۆڵێک دابگرە…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>هەڵنەبژێردراوە</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>پلەگینێک زیاد بکە، یان فایلەکەی بخەرە سەر ئەم پەڕەیە. PadForge ڕێڕەوەکەی، واژووکەرەکەی و SHA-256 ەکەی پیشان دەدات و پێش کارپێکردنی لە تۆ دەپرسێت. پلەگین بە مافەکانی تۆ کار دەکات، نەک بە هی PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>پلەگینێک زیاد بکە، یان فایلەکەی بخەرە سەر ئەم پەڕەیە. PadForge ڕێڕەوەکەی، واژووکەرەکەی و SHA-256 ەکەی پیشان دەدات و پێش کارپێکردنی لە تۆ دەپرسێت. پلەگین بە مافی بەڕێوەبەری PadForge کار دەکات.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>تۆماری کێشەیەک وەک ئەو ئامێرانەی دروستیان کردووە، بە کاتبەندییەکەیان، لێدەداتەوە.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>کار دەکات.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>کار دەکات، بە دەست.</value></data>
@@ -6109,9 +6109,9 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>تونێل</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>هیچ</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>ناونیشانێک کە دەیلکێنم</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>دەست پێدەکات، بە مافەکانی تۆ.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>کار دەکات، بە مافەکانی تۆ. ناونیشانەکەی هەر جارێک دەست پێدەکات وەک خۆی دەمێنێتەوە.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>کار دەکات، بە مافەکانی تۆ. تونێلی خێرا هەر جارێک دەست پێدەکات ناونیشانێکی نوێ وەردەگرێت، بۆیە دەبێت یاریدەدەرەکە دووبارە زیاد بکرێتەوە.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>دەست پێدەکات.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>کار دەکات. ناونیشانەکەی هەر جارێک دەست پێدەکات وەک خۆی دەمێنێتەوە.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>کار دەکات. تونێلی خێرا هەر جارێک دەست پێدەکات ناونیشانێکی نوێ وەردەگرێت، بۆیە دەبێت یاریدەدەرەکە دووبارە زیاد بکرێتەوە.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>وەستاوە.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>وەستاوە. دوایین قسەکانی: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>نەتوانرا دەست پێبکرێت.</value></data>
@@ -6210,7 +6210,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>دەنگەکان{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ئایکۆنەکان{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} ڕیز بۆ سیستەمەکانی تر پشتگوێ دەخرێن.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows بە مافەکانی خۆت دەستی پێنەکرد.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows دەستی پێنەکرد.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>لە {0} چرکەدا کۆتایی نەهات.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>بە کۆدی {0} کۆتایی هات و هیچ هۆکارێکی نەدا.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ناتوانێت ڕێکخستنەکانی ناو {0} بخوێنێتەوە، بۆیە فایلەکەی وەک خۆی هێشتەوە.</value></data>

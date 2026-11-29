@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>{0} nIqHom ngeHbogh ngoq lajQo'pu'. PadForge taghbe'pu' nIqHomvetlh</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>jan chelwI' yIchel</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>jan chelwI' yInaDqa'</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>QuQ QaptaHvIS, DIblIj lo'taH nIqHomvam.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>DanaDpu'DI' ghIq choHpu' 'a'baqa'. QuQ QaptaHvIS, DIblIj lo'taH nIqHomvam.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>QuQ QaptaHvIS, PadForge loHwI' DIb lo'taH nIqHomvam.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>DanaDpu'DI' ghIq choHpu' 'a'baqa'. QuQ QaptaHvIS, PadForge loHwI' DIb lo'taH nIqHomvam.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>'a'baqa': {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>tlhI'wI': {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>tlhI'lu'be'</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>yIwIv</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>SeHwI' yI'uy…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>wIvlu'be'</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>jan chelwI' yIchel, pagh tenwalvamDaq 'a'baqa'Daj yIchagh. 'a'baqa' He, tlhI'wI', SHA-256 je 'ang PadForge, 'ej Qappa' jan chelwI' Duyu'. DIblIj lo' jan chelwI', PadForge DIb lo'be'.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>jan chelwI' yIchel, pagh tenwalvamDaq 'a'baqa'Daj yIchagh. 'a'baqa' He, tlhI'wI', SHA-256 je 'ang PadForge, 'ej Qappa' jan chelwI' Duyu'. PadForge loHwI' DIb lo' jan chelwI'.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Qagh ta chu'qa', ta chenmoHbogh janmey rur, poHmeychaj lo'.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>QaptaH.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>QaptaH, ghop lo'lu'.</value></data>
@@ -6889,15 +6889,15 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Web_Reach_Label" xml:space="preserve"><value>SIr'o'vo' PadForge yInaw'</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>SIr'o' tenwalDaq QaptaHbogh QaHwI', De'wI'vamDaq 'och nIqHom vegh 'ej PadForge naw'. Dochvam Dachu'DI', wa'DIch Duyu'lu'.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>SIr'o'vo' PadForge naw'lu''a'?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>loH DIb ghajbe'bogh boQ nIqHom tagh PadForge, De'wI'vamDaq neH 'Ijbogh. DawIvbogh 'och nIqHom, Hoch naw'laHbogh Daq nob. PadForge yu'meH 'echletHomDaq 'elmeH mIwDaj Dachaw'DI' neH, 'el SIr'o' QaHwI', 'ej Dung patlhDaq Qap.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge DIb lo'bogh boQ nIqHom tagh PadForge, De'wI'vamDaq neH 'Ijbogh. DawIvbogh 'och nIqHom, Hoch naw'laHbogh Daq nob. PadForge yu'meH 'echletHomDaq 'elmeH mIwDaj Dachaw'DI' neH, 'el SIr'o' QaHwI', 'ej Dung patlhDaq Qap.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>yIchu'</value></data>
   <data name="Web_Header" xml:space="preserve"><value>SIr'o' QaHwI'pu'</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>'och</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>pagh</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>vIlanbogh Daq</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>taghtaH, DIblIj lo'.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>QaptaH, DIblIj lo'. reH taghDI', choHbe' DaqDaj.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>QaptaH, DIblIj lo'. reH taghDI', Daq chu' Suq 'och nom, vaj QaHwI' chellu'qa'nIS.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>taghtaH.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>QaptaH. reH taghDI', choHbe' DaqDaj.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>QaptaH. reH taghDI', Daq chu' Suq 'och nom, vaj QaHwI' chellu'qa'nIS.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>mevpu'.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>mevpu'. Qav mu'meyDaj: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>taghmoHlaHbe'lu'.</value></data>
@@ -6963,7 +6963,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>{0} lo'meH chu' PadForge paq, 'ej {1} lo'meH jomlu'be'.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} lo'meH PadForge paq rurbe' naDev PadForge velqa', 'ej {1} lo'meH jomlu'be'.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>{0} lo'meH chu' PadForge paq. {1} lo'meH velqa' rurbe' naDev PadForge velqa', 'ej {2} lo'meH jomlu'be'.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>DIblIj lo'taHvIS 'oH taghmoHbe' Windows.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>'oH taghmoHbe' Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>{0} lup poHDaq rInbe'.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>'elHa'pu', ngoq {0}, 'ej meq nobbe'.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>{0} Daq DuHmey laDlaHbe' PadForge, vaj 'a'baqa' choHbe'.</value></data>
@@ -6985,7 +6985,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Net_Reach_Label" xml:space="preserve"><value>SIr'o'vamvo' PadForge yInaw'</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>SIr'o'vamDaq latlh De'wI'Daq QaptaHbogh QaHwI', naDev DachenmoHbogh ngoq lo'taHvIS PadForge naw'. 'och nIqHom Hur 'elmeH mIw ghap poQbe'. Dochvam Dachu'DI', wa'DIch Duyu'lu'.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>SIr'o'vamvo' PadForge naw'lu''a'?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>loHwI' DIb ghajbe'bogh PadForge boQ, De'wI'vam SIr'o' Daqmey 'Ij, 'ej pegh SIr'o'meyDaq neH verghDaj poSmoH PadForge. naDev DachenmoHbogh ngoq lo'chugh neH, 'el latlh De'wI' QaHwI'. So'lu'be' chabalmey ngoqchaj je, SIr'o' veghtaHvIS.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge DIb lo'taH PadForge boQ, 'ej De'wI'vam SIr'o' Daqmey 'Ij. pegh SIr'o'meyDaq neH verghDaj poSmoH PadForge. naDev DachenmoHbogh ngoq lo'chugh neH, 'el latlh De'wI' QaHwI'. So'lu'be' chabalmey ngoqchaj je, SIr'o' veghtaHvIS.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>vergh</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>yIchoH…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>So'lu'be' chabalmey ngoqchaj je, SIr'o'vam veghtaHvIS. verghvamvaD PadForge chenmoHbogh Windows Firewall chut, pegh SIr'o'mey neH pong.</value></data>
@@ -7036,8 +7036,8 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Reach_Pick_Title" xml:space="preserve"><value>janmey tIwIv</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>janmeyDaj DawIvbogh janmey je SeHlaH {0}. Hoch jan laDtaH.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>janmey tenwalDaq jan tu'lu'be'.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>QaptaH, DIblIj lo', 'ej ghuS 'e' ja' tunnel-client. PadForge taghDI', taghqa'.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>QaptaH, DIblIj lo'. DaH ghuS 'e' ja'be' tunnel-client.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>QaptaH, 'ej ghuS 'e' ja' tunnel-client. PadForge taghDI', taghqa'.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>QaptaH. DaH ghuS 'e' ja'be' tunnel-client.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI tunnel-client SuqtaH, 'ej nobmeH SHA-256 mI'mey lo'taHvIS 'oltaH.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client SuqlaHbe' PadForge: {0}. DanIDqa'meH, 'och yIwIvqa'.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>bIngDaq QapmeH ngoq 'och ngu'meH mI' je yIlan, 'ej tagh 'och.</value></data>

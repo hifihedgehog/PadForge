@@ -648,8 +648,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>Одбијен кључ из процеса {0}, који PadForge није покренуо</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Додај плагин</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Поново одобрите плагин</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Овај програм ће радити са вашим правима кад год механизам ради.</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Датотека је промењена од вашег одобрења. Овај програм ће радити са вашим правима кад год механизам ради.</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Овај програм ће радити са администраторским правима програма PadForge кад год механизам ради.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Датотека је промењена од вашег одобрења. Овај програм ће радити са администраторским правима програма PadForge кад год механизам ради.</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Датотека: {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Потписник: {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Није потписан</value></data>
@@ -684,7 +684,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Изабери</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>Притисните контролу…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>Није изабрано</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>Додајте плагин или превуците његову датотеку на ову страницу. PadForge приказује његову путању, потписника и SHA-256 и пита вас пре него што се покрене. Плагин ради са вашим правима, а не са правима програма PadForge.</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>Додајте плагин или превуците његову датотеку на ову страницу. PadForge приказује његову путању, потписника и SHA-256 и пита вас пре него што се покрене. Плагин ради са администраторским правима програма PadForge.</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>Пушта снимак проблема као уређаји који су га направили, истим темпом.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Ради.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Ради, ручно.</value></data>
@@ -6813,15 +6813,15 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Web_Reach_Label" xml:space="preserve"><value>Приступ програму PadForge са веба</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Асистент који ради на веб сајту досеже PadForge преко програма за тунел на овом рачунару. Укључивање прво тражи ваше одобрење.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Приступ програму PadForge са веба?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge покреће помоћни програм без администраторских права који слуша само на овом рачунару, а програм за тунел који изаберете даје му јавну адресу. Веб асистент улази тек пошто дозволите његову пријаву на PadForge картици са питањем, и ради на нивоу изнад.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge покреће помоћни програм који ради са истим правима као PadForge и слуша само на овом рачунару, а програм за тунел који изаберете даје му јавну адресу. Веб асистент улази тек пошто дозволите његову пријаву на PadForge картици са питањем, и ради на нивоу изнад.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Укључи</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Асистенти на вебу</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Тунел</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Ниједан</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Адреса коју налепим</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Покреће се, са вашим правима.</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ради, са вашим правима. Његова адреса остаје иста сваки пут када се покрене.</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ради, са вашим правима. Брзи тунел добија нову адресу сваки пут када се покрене, па би асистент био додат поново.</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>Покреће се.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>Ради. Његова адреса остаје иста сваки пут када се покрене.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>Ради. Брзи тунел добија нову адресу сваки пут када се покрене, па би асистент био додат поново.</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Заустављено.</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Заустављено. Његове последње речи: {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Није могао да се покрене.</value></data>
@@ -6887,7 +6887,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Библиотека програма PadForge је актуелна за {0} и није инсталирана за {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Библиотека програма PadForge за {0} разликује се од копије у овом PadForge и није инсталирана за {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Библиотека програма PadForge је актуелна за {0}. Копија за {1} разликује се од оне у овом PadForge, а није инсталирана за {2}.</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows га није покренуо са вашим сопственим правима.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows га није покренуо.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Није завршено за {0} секунди.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Завршено је кодом {0} без навођења разлога.</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge не може да прочита подешавања у {0}, па је датотеку оставио какву јесте.</value></data>
@@ -6909,7 +6909,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Net_Reach_Label" xml:space="preserve"><value>Приступ програму PadForge са ове мреже</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Асистент на другом рачунару на овој мрежи досеже PadForge помоћу кључа који направите овде, без програма за тунел и спољашњег налога. Укључивање прво тражи ваше одобрење.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Приступ програму PadForge са ове мреже?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Помоћни програм програма PadForge, који ради без администраторских права, слуша на мрежним адресама овог рачунара, а PadForge пушта његов порт само на приватним мрежама. Асистент на другом рачунару улази само са кључем који направите овде. Позиви и њихов кључ путују мрежом без шифровања.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Помоћни програм програма PadForge ради са истим правима као PadForge и слуша на мрежним адресама овог рачунара. PadForge пушта његов порт само на приватним мрежама. Асистент на другом рачунару улази само са кључем који направите овде. Позиви и њихов кључ путују мрежом без шифровања.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Порт</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Промени…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Позиви и њихов кључ прелазе ову мрежу нешифровани. Правило Windows заштитног зида које PadForge прави за овај порт именује само приватне мреже.</value></data>
@@ -6960,8 +6960,8 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Избор уређаја</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} сме да управља својим уређајима и онима које означите. И даље чита сваки уређај.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>На страници Уређаји нема уређаја.</value></data>
-  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Ради, са вашим правима, а tunnel-client јавља да је спреман. Поново се покреће са програмом PadForge.</value></data>
-  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Ради, са вашим правима. tunnel-client сада не јавља да је спреман.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Ради, а tunnel-client јавља да је спреман. Поново се покреће са програмом PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Ради. tunnel-client сада не јавља да је спреман.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Преузима се OpenAI tunnel-client и проверава према SHA-256 збировима његовог издања.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client није могао да се преузме: {0}. Поново изаберите тунел да покушате опет.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Налепите кључ за извршавање и ID тунела испод и тунел се покреће.</value></data>

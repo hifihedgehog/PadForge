@@ -627,8 +627,8 @@
   <data name="Plugins_Log_ForeignKey_Format" xml:space="preserve"><value>PadForge ካላስጀመረው ሂደት {0} የመጣውን ቁልፉን አልተቀበለም</value></data>
   <data name="Plugins_Confirm_Title" xml:space="preserve"><value>ተሰኪ አክል</value></data>
   <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>ተሰኪውን እንደገና አጽድቅ</value></data>
-  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ይህ ፕሮግራም ሞተሩ በሚሄድ ቁጥር በእርስዎ መብቶች ይሄዳል።</value></data>
-  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ፋይሉ ካጸደቁት በኋላ ተቀይሯል። ይህ ፕሮግራም ሞተሩ በሚሄድ ቁጥር በእርስዎ መብቶች ይሄዳል።</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ይህ ፕሮግራም ሞተሩ በሚሄድ ቁጥር በPadForge የአስተዳዳሪ መብቶች ይሄዳል።</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>ፋይሉ ካጸደቁት በኋላ ተቀይሯል። ይህ ፕሮግራም ሞተሩ በሚሄድ ቁጥር በPadForge የአስተዳዳሪ መብቶች ይሄዳል።</value></data>
   <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>ፋይል፦ {0}</value></data>
   <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>የፈረመው፦ {0}</value></data>
   <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ያልተፈረመ</value></data>
@@ -662,7 +662,7 @@
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>ምረጥ</value></data>
   <data name="Plugins_Input_Press" xml:space="preserve"><value>መቆጣጠሪያ ክፍል ይጫኑ…</value></data>
   <data name="Plugins_Input_None" xml:space="preserve"><value>አልተመረጠም</value></data>
-  <data name="Plugins_Add_Note" xml:space="preserve"><value>ተሰኪ ያክሉ፣ ወይም ፋይሉን በዚህ ገጽ ላይ ይጣሉ። PadForge ዱካውን፣ ፈራሚውን እና SHA-256ን ያሳያል፣ ከመሄዱም በፊት እርስዎን ይጠይቃል። ተሰኪ የሚሄደው በእርስዎ መብቶች እንጂ በPadForge መብቶች አይደለም።</value></data>
+  <data name="Plugins_Add_Note" xml:space="preserve"><value>ተሰኪ ያክሉ፣ ወይም ፋይሉን በዚህ ገጽ ላይ ይጣሉ። PadForge ዱካውን፣ ፈራሚውን እና SHA-256ን ያሳያል፣ ከመሄዱም በፊት እርስዎን ይጠይቃል። ተሰኪ የሚሄደው በPadForge የአስተዳዳሪ መብቶች ነው።</value></data>
   <data name="Plugins_Replay_Line" xml:space="preserve"><value>የችግር ቀረጻን እንደሠሩት መሣሪያዎች፣ በጊዜ አጠባበቃቸው መልሶ ያጫውታል።</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>እየሄደ ነው።</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>እየሄደ ነው፣ በእጅ።</value></data>
@@ -6087,9 +6087,9 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ዋሻ</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>ምንም</value></data>
   <data name="Web_Tunnel_Paste" xml:space="preserve"><value>የምለጥፈው አድራሻ</value></data>
-  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>በመጀመር ላይ፣ በእርስዎ መብቶች።</value></data>
-  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>በመሄድ ላይ፣ በእርስዎ መብቶች። አድራሻው በጀመረ ቁጥር ተመሳሳይ ሆኖ ይቆያል።</value></data>
-  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>በመሄድ ላይ፣ በእርስዎ መብቶች። ፈጣን ዋሻ በጀመረ ቁጥር አዲስ አድራሻ ይወስዳል፣ ስለዚህ ረዳቱ እንደገና መታከል ይኖርበታል።</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>በመጀመር ላይ።</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>በመሄድ ላይ። አድራሻው በጀመረ ቁጥር ተመሳሳይ ሆኖ ይቆያል።</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>በመሄድ ላይ። ፈጣን ዋሻ በጀመረ ቁጥር አዲስ አድራሻ ይወስዳል፣ ስለዚህ ረዳቱ እንደገና መታከል ይኖርበታል።</value></data>
   <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>ቆሟል።</value></data>
   <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>ቆሟል። የመጨረሻ ቃላቱ፦ {0}</value></data>
   <data name="Web_Tunnel_Failed" xml:space="preserve"><value>ሊጀመር አልቻለም።</value></data>
@@ -6188,7 +6188,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ድምጾች{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>አዶዎች{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>ለሌሎች ስርዓቶች የሆኑ {0:N0} ረድፎች ታልፈዋል።</value></data>
-  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows በራስዎ መብቶች አላስጀመረውም።</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows አላስጀመረውም።</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>በ{0} ሰከንድ ውስጥ አላበቃም።</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>በኮድ {0} አብቅቷል፣ ምንም ምክንያትም አልሰጠም።</value></data>
   <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge በ{0} ውስጥ ያሉትን ቅንብሮች ማንበብ አይችልም፣ ስለዚህ ፋይሉን እንዳለ ተወው።</value></data>

@@ -463,8 +463,8 @@
   <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Միացրեք հեռաչափության ելքը խաղում և ուղղեք այն այս համակարգչին ու պորտին։</value></data>
   <data name="Extras_StatusHint_MotionServer" xml:space="preserve"><value>Այս համակարգչի էմուլյատորում ավելացրեք շարժման աղբյուր 127.0.0.1 հասցեով և այս պորտով։</value></data>
   <data name="Extras_StatusHint_GameMods" xml:space="preserve"><value>Մոդը հասնում է յուրաքանչյուր վիրտուալ կառավարիչի, որն ունի միացված DualSense կամ DualShock 4, և նրա էֆեկտները նվագարկվում են այդ վիրտուալ կառավարիչի բոլոր այն կառավարիչների վրա, որոնք ունեն դրանց համար սարքավորում։</value></data>
-  <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Գլխի դիրքը [Սարքեր] էջի Head Tracker տողն է։ Գլխի շրջումը կապակցեք ձողի առանցքին կառավարչի Կապակցումներ բաժնում։</value></data>
-  <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Արժեքները [Սարքեր] էջի Game Telemetry տողն են։ Կապակցեք դրանք կառավարչի Կապակցումներ բաժնում կամ օգտագործեք մակրոներ գործարկելու համար։</value></data>
+  <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Գլխի դիրքը [Սարքեր] էջի Գլխի հետևիչ տողն է։ Գլխի շրջումը կապակցեք ձողի առանցքին կառավարչի Կապակցումներ բաժնում։</value></data>
+  <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Արժեքները [Սարքեր] էջի Խաղի հեռաչափություն տողն են։ Կապակցեք դրանք կառավարչի Կապակցումներ բաժնում կամ օգտագործեք մակրոներ գործարկելու համար։</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Ընտրացանկի սեփական տեղը, չափը և թափանցիկությունը սահմանվում են հենց ընտրացանկում՝ կառավարչի [Մակրոներ և ընտրացանկեր] բաժնում։</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Աղբյուրներ</value></data>
   <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack և ցանկացած ծրագիր, որ ուղարկում է իր UDP ձևաչափը։</value></data>
@@ -1871,7 +1871,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Այս վիրտուալ կառավարիչը սարքը լուսավորում է նույն ռեժիմներով, ինչ DualSense-ի լուսաշերտը, միայն այս կառավարչի համար սահմանված։ PlayStation վիրտուալ կառավարչի վրա լուսաշերտը գրող խաղը վերցնում է վերահսկողությունը այնպես, ինչպես DualSense-ի վրա։</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Վերահսկել այս սարքի լուսավորությունը</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Լուսավորության կառավարում</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Անջատված վիճակում այս վիրտուալ կառավարիչը չի լուսավորում սարքը։ Մատակարարի տողը կամ նույն տեսակի մեկ այլ սարք, որը լուսավորվում է նույն ծրագրով, դեռ կարող է սահմանել դրա գույնը։ Այս վիրտուալ կառավարչի Set Chroma Color մակրոն դեռ ներկում է Razer սարքը։</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Անջատված վիճակում այս վիրտուալ կառավարիչը չի լուսավորում սարքը։ Մատակարարի տողը կամ նույն տեսակի մեկ այլ սարք, որը լուսավորվում է նույն ծրագրով, դեռ կարող է սահմանել դրա գույնը։ Այս վիրտուալ կառավարչի Սահմանել Chroma գույնը մակրոն դեռ ներկում է Razer սարքը։</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Լուսավորության պահում</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Միայն գույներ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Գույներ և լուսավորության սնուցում</value></data>
@@ -3328,6 +3328,7 @@
   <data name="DevObj_Guide" xml:space="preserve"><value>Ուղեցույց</value></data>
   <data name="DevObj_Select" xml:space="preserve"><value>Ընտրել</value></data>
   <data name="DevObj_Mode" xml:space="preserve"><value>Ռեժիմ</value></data>
+  <data name="DevObj_Option" xml:space="preserve"><value>Ընտրանք</value></data>
   <data name="DevObj_Run" xml:space="preserve"><value>Գործարկել</value></data>
   <data name="DevObj_Reset" xml:space="preserve"><value>Վերականգնել</value></data>
   <data name="DevObj_HomeButton" xml:space="preserve"><value>Գլխավոր կոճակ</value></data>
@@ -3363,6 +3364,7 @@
   <data name="DevObj_Button" xml:space="preserve"><value>Կոճակ {0}</value></data>
   <data name="Mapping_NfcAnyTag" xml:space="preserve"><value>Ցանկացած NFC պիտակ</value></data>
   <data name="DevObj_AxisN" xml:space="preserve"><value>Առանցք {0}</value></data>
+  <data name="DevObj_Misc1" xml:space="preserve"><value>Կիսվել</value></data>
   <data name="DevObj_Misc2" xml:space="preserve"><value>Այլ 2</value></data>
   <data name="DevObj_Misc3" xml:space="preserve"><value>Այլ 3</value></data>
   <data name="DevObj_Misc4" xml:space="preserve"><value>Այլ 4</value></data>
@@ -3664,6 +3666,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Btn_R1" xml:space="preserve"><value>R1</value></data>
   <data name="Btn_L3" xml:space="preserve"><value>L3</value></data>
   <data name="Btn_R3" xml:space="preserve"><value>R3</value></data>
+  <data name="Btn_Share" xml:space="preserve"><value>Կիսվել</value></data>
+  <data name="Btn_Options" xml:space="preserve"><value>Ընտրանքներ</value></data>
   <data name="Btn_PS" xml:space="preserve"><value>PS</value></data>
   <data name="Btn_Touchpad" xml:space="preserve"><value>Հպահարթակ</value></data>
   <data name="Btn_L" xml:space="preserve"><value>L</value></data>
@@ -3672,6 +3676,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Btn_ZR" xml:space="preserve"><value>ZR</value></data>
   <data name="Btn_Minus" xml:space="preserve"><value>Մինուս</value></data>
   <data name="Btn_Plus" xml:space="preserve"><value>Պլյուս</value></data>
+  <data name="Btn_Home" xml:space="preserve"><value>Գլխավոր</value></data>
   <data name="Btn_Capture" xml:space="preserve"><value>Նկարահանում</value></data>
   <data name="Btn_GL" xml:space="preserve"><value>GL</value></data>
   <data name="Btn_GR" xml:space="preserve"><value>GR</value></data>
@@ -5028,7 +5033,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Գործարկվում է մեկ անգամ, երբ բաց եք թողնում։ Բարձրացրեք մատը հարթակից կամ թողեք, որ ձողը վերադառնա կենտրոն, մինչ բջիջն ընդգծված է։</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Կապակցումը պահվում է այնքան ժամանակ, քանի դեռ բջիջը ընդգծված է։ Սեղմում պետք չէ։</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ավելացնում է կենտրոնական բջիջ, որն ընտրվում է, երբ ձողը կամ մատը գտնվում է «Ներգրավման մեռյալ գոտու» ներսում։</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ձողերի համար՝ որքան հեռու պետք է հրել, որ օղակի բջիջները ընդգծվեն, և որ ընտրացանկը բացվի, քանի դեռ «Opens With»-ը դատարկ է։ Շառավղային ընտրացանկերում սա նաև կենտրոնական տարածքն է ձողերի և հպահարթակների համար. դրա ներսում կենտրոնական բջիջն է ընտրվում, եթե այն կա։</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ձողերի համար՝ որքան հեռու պետք է հրել, որ օղակի բջիջները ընդգծվեն, և որ ընտրացանկը բացվի, քանի դեռ «Բացվում է»-ը դատարկ է։ Շառավղային ընտրացանկերում սա նաև կենտրոնական տարածքն է ձողերի և հպահարթակների համար. դրա ներսում կենտրոնական բջիջն է ընտրվում, եթե այն կա։</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Էկրանային վերադիրի վրա գծել յուրաքանչյուր բջջի պիտակը։</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ցուցադրել վեբ կառավարիչում</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Այս ընտրացանկը ցուցադրում է որպես վեբ կառավարիչի «Վեբ ընտրացանկեր» դասավորության էջ, որտեղ սալիկի վրա հպումը գործարկում է իր բջիջը։</value></data>
@@ -5623,7 +5628,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_IrohFlexInput" xml:space="preserve"><value>iroh / FlexInput</value></data>
   <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>Ռելեի արձանագրությունը Հեռակա կապի պահուստային գծի հիմքում, որը խոսում է n0.computer-ի անվճար հանրային ռելեների հետ այնպես, ինչպես FlexInput-ը։ iroh՝ MIT OR Apache-2.0։ FlexInput՝ MIT։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
   <data name="About_Jc2Mouse" xml:space="preserve"><value>jc2mouse / joycon2cpp / joycon2mouse</value></data>
-  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Joy-Con 2-ի օպտիկական մկնիկի հաշվիչները և շրջանցման դելտաները Mouse Motion X և Y-ի հիմքում՝ coffincolors, Frano և moutella։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
+  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Joy-Con 2-ի օպտիկական մկնիկի հաշվիչները և շրջանցման դելտաները Մկնիկի շարժում X և Y-ի հիմքում՝ coffincolors, Frano և moutella։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
   <data name="About_LinuxKernel" xml:space="preserve"><value>Linux-ի միջուկի դրայվերներ</value></data>
   <data name="About_LinuxKernelDesc" xml:space="preserve"><value>DualShock 3-ի, Move-ի, DualSense-ի, Steam Deck-ի և PID հետադարձ ուժի արձանագրության փաստերը, և ACPI WMI բլոկի դասավորությունը։ PadForge-ը ստեղնաշարերի և մկնիկների նկարագրիչները կարդում է hid-core-ի կանոններով։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_GameInput" xml:space="preserve"><value>Microsoft GameInput</value></data>
@@ -5661,7 +5666,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Ձողերի մեռյալ գոտիներ</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Վեց մեռյալ գոտու ձևերը՝ Minimuino։ GFDL-1.3-or-later և GPL-3.0-or-later, կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote-ի IR ցուցիչի վարքը՝ կետերի զույգի միջնակետ, լուսանցքներ, սենսորային գծի շեղում, հարթեցում և FPS Mouse կորը, Ryochan7, Suegrini և Trihy ճյուղերով։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote-ի IR ցուցիչի վարքը՝ կետերի զույգի միջնակետ, լուսանցքներ, սենսորային գծի շեղում, հարթեցում և FPS մկնիկի կորը, Ryochan7, Suegrini և Trihy ճյուղերով։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense-ի հարմարվող ձգանի էֆեկտների դասավորությունները և գոտիների փաթեթավորումը, վերարտադրված C#-ով՝ John "Nielk1" Klein։</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5714,8 +5719,12 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox-ի impulse-trigger-ի 9 բայթանոց ռեպորտը և նրա գրելու ուղին՝ araghon007։</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5-ի հապտիկ PCM ձևաչափը՝ նշանով 16-բիթանոց, 3 kHz, որը որոշեց նշանով 8-բիթանոց Bluetooth հապտիկ կոդավորումը։ Կարդացվել է միայն որպես փաստաթղթավորում, AGPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX խաղային մոդերի հղումներ</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>UDP հրահանգները, պատասխանները, պորտերի ֆայլերը և ձգանի էֆեկտի բայթերը, որոնք ընկած են Խաղի մոդեր բաժնի հիմքում, վերցված են Paliverse-ի պաշտոնական DSX v3.1 և DualSenseX v2 մոդի օրինակներից, DualSenseY-ից և DualSense4Rockstar-ից (լիցենզիա չի հրապարակվել), DualSenseY-v2-ից, DSZ-ից և pydualsense-ից (MIT), ինչպես նաև Wujek Dualsense API-ից և hbashton-ի DS4Windows ճյուղի DSX սերվերից (GPL-3.0)։ Միայն փաստաթղթեր, կոդ չի տրամադրվում։</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 ականջակալի հղումներ</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch չաթի հղումներ</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Չաթի ընթերցումը առանց մուտք գործելու և ! հրամանի կանոնը՝ կարդացված tmi.js-ից և ComfyJS-ից, և միայն ամենանոր 20 հրամանների պահպանումը՝ DougDoug-ի TwitchPlays կաղապարից։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Ստեղնաշարի էկրանների հղումներ</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ստեղնաշարի էկրաններ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Նկարում է Logitech-ի GamePanel ստեղնաշարերի և Mad Catz S.T.R.I.K.E. 7-ի ներկառուցված էկրաններին, ինչպես նաև հեռախոսին՝ Logitech Arx Control-ի միջոցով՝ պրոֆիլ, ժամացույց, խաղի ժամանակ, վայրկենաչափ, պատկեր կամ DualShock 4-ի կամ DualSense-ի լուսաշերտի գույն։ Յուրաքանչյուր էկրան Սարքեր էջում ունի իր շարքը, որտեղ սահմանվում է, թե ինչ է այն ցույց տալիս։ Էկրանի կողքի ստեղները նրա շարքի կոճակներն են։</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Կառավարել ստեղնաշարի էկրանները</value></data>
@@ -6281,6 +6290,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Import_Confirm" xml:space="preserve"><value>Ներմուծել</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Կլինգոնական և սինդարին լեզուների հղումներ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Կլինգոնական և սինդարին թարգմանությունների բառերը ստուգվել են klingon-assistant-data (Apache-2.0) նախագծի հետ, որը boQwI'-ի բառարանն է, և Eldamo (CC BY 4.0) նախագծի հետ, որը Paul Strack-ի էլֆական բառապաշարն է։ Միայն բառարանային տվյալներ, դրանցից ոչինչ չի տեղակայվում։</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon հղումներ</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Խաղացողի լույսերի բիթերի կարգը DualSense-ի մարտկոցի մակարդակը խաղացողի լույսերի վրա ցուցադրելու հիմքում՝ Ludwig Füchsl։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

@@ -3736,9 +3736,17 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Key_MButton" xml:space="preserve"><value>Shǔbiāo zhōngjiàn</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>Shǔbiāo X1 jiàn</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>Shǔbiāo X2 jiàn</value></data>
+  <data name="Key_Backspace" xml:space="preserve"><value>Tuìgé jiàn</value></data>
+  <data name="Key_Tab" xml:space="preserve"><value>Zhìbiǎo jiàn</value></data>
   <!-- Common keys -->
   <data name="Key_Clear" xml:space="preserve"><value>Qīngchú</value></data>
+  <data name="Key_Enter" xml:space="preserve"><value>Huíchē jiàn</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Pause" xml:space="preserve"><value>Zàntíng jiàn</value></data>
+  <data name="Key_CapsLock" xml:space="preserve"><value>Dàxiě suǒdìng jiàn</value></data>
   <data name="Key_Space" xml:space="preserve"><value>Kònggé jiàn</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>Xiàngshàng fānyè jiàn</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>Xiàngxià fānyè jiàn</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>← jiàntóu</value></data>
   <data name="Key_Up" xml:space="preserve"><value>↑ jiàntóu</value></data>
@@ -3747,6 +3755,9 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Key_Select" xml:space="preserve"><value>Xuǎnzé</value></data>
   <data name="Key_Print" xml:space="preserve"><value>Dǎyìn</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>Zhíxíng</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>Jiépíng jiàn</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>Chārù jiàn</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>Shānchú jiàn</value></data>
   <data name="Key_Help" xml:space="preserve"><value>Bāngzhù</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>Zuǒ Windows</value></data>
@@ -3760,15 +3771,24 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Key_NonConvert" xml:space="preserve"><value>Wú Biànhuàn</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>Biànhuàn</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Jiǎmíng</value></data>
+  <data name="AnalogKey_IntlHash" xml:space="preserve"><value>Guójì #</value></data>
+  <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>Guójì \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Fùjiā jiàn {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>Jiàn {0}</value></data>
+  <data name="AnalogKey_IntlRo" xml:space="preserve"><value>Guójì Ro</value></data>
+  <data name="AnalogKey_IntlYen" xml:space="preserve"><value>Guójì ¥</value></data>
   <data name="AnalogKey_KatakanaHiragana" xml:space="preserve"><value>Piànjiǎmíng/Píngjiǎmíng</value></data>
+  <data name="AnalogKey_Henkan" xml:space="preserve"><value>Zhuǎnhuàn</value></data>
+  <data name="AnalogKey_Muhenkan" xml:space="preserve"><value>Wú zhuǎnhuàn</value></data>
+  <data name="AnalogKey_Hanja" xml:space="preserve"><value>Hànzì</value></data>
   <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>Zuǒ kònggé</value></data>
   <data name="AnalogKey_RightSpace" xml:space="preserve"><value>Yòu kònggé</value></data>
   <data name="AnalogKey_CenterFn" xml:space="preserve"><value>Zhōngjiān Fn</value></data>
   <data name="AnalogKey_RightFn" xml:space="preserve"><value>Yòu Fn</value></data>
   <data name="AnalogKey_Position_Format" xml:space="preserve"><value>Jiàn wèizhì {0}</value></data>
   <data name="Key_Separator" xml:space="preserve"><value>Fēngéfú</value></data>
+  <data name="Key_NumLock" xml:space="preserve"><value>Shùzì suǒdìng jiàn</value></data>
+  <data name="Key_ScrollLock" xml:space="preserve"><value>Gǔndòng suǒdìng jiàn</value></data>
   <!-- Lock keys -->
   <!-- Left/Right modifiers -->
   <data name="Key_LeftShift" xml:space="preserve"><value>Zuǒ Shift</value></data>
@@ -4004,7 +4024,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Settings_FlickOnEngage_Tooltip" xml:space="preserve"><value>Dāng chéngzài Flick Stick de céng zài yáogǎn yǐ piānzhuǎn shí jīhuó, lìjí zhíxíng shuǎigǎn. Guānbì shí jìngtóu bǎochí bú dòng, bìng cóng dāngqián yáogǎn jiǎodù kāishǐ zhuīzōng xuánzhuǎn.</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>Zhuǎnxiàng jíxiàn fǎnkuì</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Zhuǎnxiàng dádào jíxiàn shí de tíshì</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Dāng zhuǎnxiàng móshì de yáogǎn, Motion Lean shūrù huò Shǔbiāo xíngchéng shūrù dádào jíxiàn shí, fāchū tíshì (zhèndòng, bānjī huò dēngtiáo), ràng nǐ gǎnshòu dào jíxiàn. Mòrèn quánbù guānbì.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Dāng zhuǎnxiàng móshì de yáogǎn, Tǐgǎn qīngxié shūrù huò Shǔbiāo xíngchéng shūrù dádào jíxiàn shí, fāchū tíshì (zhèndòng, bānjī huò dēngtiáo), ràng nǐ gǎnshòu dào jíxiàn. Mòrèn quánbù guānbì.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Dádào jíxiàn shí zhèndòng màichōng</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Dádào jíxiàn shí bānjī zhèndòng</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Dádào jíxiàn shí dēngtiáo màichōng</value></data>
@@ -4168,7 +4188,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Shìtīng</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Yīnliàng</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Xúnhuán zhídào tíngzhǐ</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Chóngfù bōfàng gāi shēngyīn, zhídào “Tíngzhǐ shēngyīn” dòngzuò yùnxíng. Duìyú “While Held” huò “Until Released” de hóng, zé bōfàng dào chùfā bèi sōngkāi wéizhǐ</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Chóngfù bōfàng gāi shēngyīn, zhídào “Tíngzhǐ shēngyīn” dòngzuò yùnxíng. Duìyú “Ànzhù shí” huò “Until Released” de hóng, zé bōfàng dào chùfā bèi sōngkāi wéizhǐ</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Jiāng xìtǒng yīnpín jìngxiàng dào kòngzhìqì yángshēngqì</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Bōfàng jìngxiàng yīnpín</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Chóngzhì chùfā móshì</value></data>
@@ -4506,7 +4526,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="VrCtl_Secondary" xml:space="preserve"><value>Fù ànniǔ</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>Càidān ànniǔ</value></data>
   <data name="Dashboard_HeadTracking" xml:space="preserve"><value>Tóubù zhuīzōng</value></data>
-  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Cóng OpenTrack de UDP shūchū, FreeTrack 2.0 gòngxiǎng nèicún, huò tōngguò OpenXR yùnxíngshí cóng VR tóudài xiǎnshìqì dúqǔ tóubù zītài, bìng zuòwéi Head Tracker shèbèi de liù gè zhóu tígōng: piānháng, fǔyǎng, gǔnzhuàn yǐjí sān gè píngyí. Jiāng tóubù piānháng yìngshè dào yáogǎn zhóu, jiù néng zài shuāng mǔzhǐ bù lí kāi ànniǔ de qíngkuàng xià huángù sìzhōu.</value></data>
+  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Cóng OpenTrack de UDP shūchū, FreeTrack 2.0 gòngxiǎng nèicún, huò tōngguò OpenXR yùnxíngshí cóng VR tóudài xiǎnshìqì dúqǔ tóubù zītài, bìng zuòwéi Tóubù zhuīzōngqì shèbèi de liù gè zhóu tígōng: piānháng, fǔyǎng, gǔnzhuàn yǐjí sān gè píngyí. Jiāng tóubù piānháng yìngshè dào yáogǎn zhóu, jiù néng zài shuāng mǔzhǐ bù lí kāi ànniǔ de qíngkuàng xià huángù sìzhōu.</value></data>
   <data name="Dashboard_HeadTrackingEnable" xml:space="preserve"><value>Qǐyòng UDP zhuīzōng shūrù</value></data>
   <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>Tōngguò UDP jiēshōu tóubù zhuīzōng shùjù. FreeTrack shūrù kě dāndú qǐyòng.</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack" xml:space="preserve"><value>Qǐyòng FreeTrack 2.0 gòngxiǎng nèicún shūrù</value></data>
@@ -4990,7 +5010,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>Xúnhuán</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Qiēhuàn jiàn {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Tuóluóyí chóngxīn jūzhōng</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Àn xià shí jiāng kòngzhìqì lěijī de tuóluóyí miáozhǔn jīzhǔn guī líng. Pínghuá lìshǐ bèi qīngchú, Motion Lean zhōnglì diǎn chóngxīn bǔhuò, zhònglì gūjì cóng kòngzhìqì dāngqián zītài chóngxīn chūshǐhuà, tǐgǎn fǔyǎng, piānháng hé gǔnzhuàn háng chǎnshēng de xuánzhuǎn bèi chèxiāo.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Àn xià shí jiāng kòngzhìqì lěijī de tuóluóyí miáozhǔn jīzhǔn guī líng. Pínghuá lìshǐ bèi qīngchú, Tǐgǎn qīngxié zhōnglì diǎn chóngxīn bǔhuò, zhònglì gūjì cóng kòngzhìqì dāngqián zītài chóngxīn chūshǐhuà, tǐgǎn fǔyǎng, piānháng hé gǔnzhuàn háng chǎnshēng de xuánzhuǎn bèi chèxiāo.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Shǔbiāo zhuǎnxiàng huízhōng</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Jiāng cǐ xūnǐ kòngzhìqì shàng suǒyǒu Shǔbiāo xíngchéng shūrù de fāngxiàngpán fàng huí zhōngwèi.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Rènyì shèbèi)</value></data>
@@ -5046,7 +5066,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Duì yáogǎn ér yán, juédìng tuīdòng duō yuǎn hòu gāoliàng huán shàng de dānyuángé, yǐjí zài “Dǎkāi fāngshì” wèi shèzhì shí tuīdòng duō yuǎn hòu càidān dǎkāi. Zài jìngxiàng càidān zhōng, tā tóngshí yě shì yáogǎn hé chùkòngbǎn de zhōngxīn qūyù: zài qí nèibù, ruò cúnzài zhōngxīn dānyuángé zé xuǎnzhōng tā.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Zài píngmù diéjiācéng shàng huìzhì měi gè dānyuángé de biāoqiān.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Zài wǎngyè kòngzhìqì shàng xiǎnshì</value></data>
-  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Jiāng cǐ càidān xiǎnshì wéi wǎngyè kòngzhìqì “Web Menus” bùjú zhōng de yí yè. Diǎn àn túkuài jí kě chùfā qí dānyuángé.</value></data>
+  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Jiāng cǐ càidān xiǎnshì wéi wǎngyè kòngzhìqì “Wǎngyè càidān” bùjú zhōng de yí yè. Diǎn àn túkuài jí kě chùfā qí dānyuángé.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Diéjiācéng zhōngxīn zài píngmù shàng de wèizhì (bǎifēnbǐ). 50 hé 50 wéi zhèngzhōng.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Diéjiācéng dàxiǎo (xiāngduì zhèngcháng dàxiǎo de bǎifēnbǐ).</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Diéjiācéng bù tòumíngdù. 100% wéi wánquán bù tòumíng.</value></data>
@@ -5056,7 +5076,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Zìdìngyì zhóu</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Cāokòng zhóu X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Cāokòng zhóu Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lùzhì rènyì liǎng gè zhóu lái cāokòng càidān, měi gè zhóu dōu xū tuī guò jīhuó sǐqū. “Opens With” wèi shèzhì shí, zhè yī tuīdòng yě huì dǎkāi càidān. Yáogǎn, fāngxiàngpán děng fēi kòngzhìqì shèbèi jiùshì tōngguò zhè zhǒng fāngshì chéngzài càidān de.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lùzhì rènyì liǎng gè zhóu lái cāokòng càidān, měi gè zhóu dōu xū tuī guò jīhuó sǐqū. “Dǎkāi fāngshì” wèi shèzhì shí, zhè yī tuīdòng yě huì dǎkāi càidān. Yáogǎn, fāngxiàngpán děng fēi kòngzhìqì shèbèi jiùshì tōngguò zhè zhǒng fāngshì chéngzài càidān de.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Diǎnjī shūrù</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“Diǎnjī shí” hé “Sōngkāi diǎnjī shí” chùfā móshì shǐyòng de ànniǔ, kě cóng rènhé yǐ fēnpèi shèbèi lùzhì. Liú kòng zé shǐyòng dǎkāi fāngshì de mòrènzhí: yáogǎn diǎnjī huò chùkòngbǎn diǎnjī. Zìdìngyì zhóu méiyǒu mòrènzhí, yào shǐyòng zhèxiē móshì qǐng lùzhì yí gè ànniǔ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(mòrèn)</value></data>
@@ -5148,6 +5168,10 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
 Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng quánxiàn, kěnéng xūyào yìdiǎn shíjiān.</value></data>
   <data name="LegacyCleanup_Failed_Format" xml:space="preserve"><value>Qīnglǐ shí fāshēng cuòwù: {0}</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Tuìchū</value></data>
+  <data name="About_Libinput" xml:space="preserve"><value>libinput</value></data>
+  <data name="About_HandheldCompanion" xml:space="preserve"><value>Handheld Companion</value></data>
+  <data name="About_GamepadAssetPack" xml:space="preserve"><value>Gamepad-Asset-Pack</value></data>
+  <data name="About_Ds4Mac" xml:space="preserve"><value>ds4mac</value></data>
   <data name="About_LibinputDesc" xml:space="preserve">
     <value>Yòngyú chùkòngbǎn zhuǎn shǔbiāo shūchū de chùkòngbǎn zhǐzhēn jiāsù qūxiàn. libinput chùkòngbǎn jiāsù pèizhì de C# yízhí bǎnběn.</value>
   </data>
@@ -5275,9 +5299,13 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Pad_Audio_OutputPath_SpeakerOnly" xml:space="preserve"><value>Jǐn yángshēngqì</value></data>
   <data name="Pad_ResetOutputPath" xml:space="preserve"><value>Chóngzhì shūchū lùjìng</value></data>
   <data name="Pad_Audio_OutputPath_FollowJack" xml:space="preserve"><value>Gēnsuí ěrjī jiēkǒu</value></data>
+  <data name="About_DuaLib" xml:space="preserve"><value>duaLib</value></data>
   <data name="About_DuaLibDesc" xml:space="preserve"><value>WujekFoliarz de DualSense shūchū bàogào zìjié duìzhàobiǎo yǔ Sony scePad yǔyì, shì PadForge xiàoguǒ hé yīnpín xiěrù de yījù.</value></data>
+  <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_Ds5BridgeDesc" xml:space="preserve"><value>SundayMoments de jiēkǒu jiǎncè yīnpín lùyóu móshì, “Gēnsuí ěrjī jiēkǒu” de cānkǎo láiyuán. Zuòwéi wéndàng yuèdú.</value></data>
+  <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_QrCodeGenDesc" xml:space="preserve"><value>Yòngyú wǎngyè kòngzhìqì dìzhǐ de zìjié móshì QR biānmǎqì, yízhí zì Nayuki de cānkǎo shíxiàn.</value></data>
+  <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="About_MouseArtDesc" xml:space="preserve"><value>Jiànpán + shǔbiāo kěshìhuà zhōng de shǔbiāo túxíng, yóu Igor Budzhak zhìzuò.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Yāgǎn liánfā sùlǜ</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Liánfā sùlǜ gēnsuí suǒ xuǎn mónǐ lái yuán de ànyā lìdù. Qīng àn shí yǐ mànsù jiàngé liánfā, quánlì ànxià shí yǐ shàng fāng de jiàngé liánfā, liǎng zhě zhījiān pínghuá guòdù.</value></data>
@@ -5347,7 +5375,9 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Yǔyīn hóng de ànjiàn shuōhuà: àn zhù cǐ hóng shí, shíbiéqì shōutīng. Qǐng zài “Guǎnlǐ yǔyīn hóng” zhōng bǎ “Shōutīng” shèwéi “Ànjiàn shuōhuà”.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Màikèfēng</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (wú cǐ hóng)</value></data>
+  <data name="About_Interhaptics" xml:space="preserve"><value>Interhaptics (Wyvrn)</value></data>
   <data name="About_InterhapticsDesc" xml:space="preserve"><value>Chùgǎn yǐnqíng hé Razer tígōng chéngxù, wèi Razer Sensa xíng de zhèndòng tígōng zhīchí. HAR.dll hé Interhaptics.RazerProvider.dll wèi jīng xiūgǎi, láizì gōngkāi de Core SDK, suí PadForge yīqǐ tígōng. Yóu Wyvrn chūpǐn.</value></data>
+  <data name="About_ValveCad" xml:space="preserve"><value>Valve Steam Controller CAD</value></data>
   <data name="About_ValveCadDesc" xml:space="preserve">
     <value>Steam Controller (2015) hé Steam Controller (2026) de 3D móxíng, yóu Valve gōngbù de STEP wénjiàn wǎnggé huà ér chéng. Copyright Valve Corporation. PadForge yǔ Valve wú guānlián, yě wèi huòdé Valve rènkě.</value>
   </data>
@@ -5363,20 +5393,25 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="About_TritonLibDesc" xml:space="preserve">
     <value>Steam Controller 2026 de PCM chùgǎn liú (bàogào 0x86, 0x88 hé 0x44), yóu Pixel1011 (Apache-2.0), FamBoy32-dev (MIT), iczero (MIT) hé ga2mer tígōng. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value>
   </data>
+  <data name="About_Colore" xml:space="preserve"><value>Colore</value></data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>Yòngyú Razer dēngguāng de Razer Chroma REST API zhēn géshì zhèngshí, yóu Adam Hellberg hé Brandon Scott tígōng. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_LogitechLedRefs" xml:space="preserve">
     <value>Logitech LED SDK cānkǎo zīliào</value>
   </data>
   <data name="About_LogitechLedRefsDesc" xml:space="preserve"><value>Tōngguò G HUB shíxiàn Logitech dēngguāng de yǐnqíng rùkǒudiǎn, diàoyòng yuēdìng yǔ qūyù bùjú, qǔ zì Artemis.Plugins (PolyForm Noncommercial), Aurora (MIT), LogiLed2Corsair (MIT), Logitech-LED (GPL-2.0), logitech-led-sdk-rs (MIT OR Apache-2.0) hé RGB.NET (LGPL-2.1). PadForge jiāzài G HUB zìshēn de yǐnqíng, bù suí fù rènhé Logitech dàimǎ.</value></data>
+  <data name="About_Opentrack" xml:space="preserve"><value>opentrack</value></data>
   <data name="About_OpentrackDesc" xml:space="preserve">
     <value>Yòngyú tóubù zhuīzōng de UDP zhuīzōngqì shùjùbào hé FreeTrack 2.0 gòngxiǎng nèicún bùjú. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value>
   </data>
+  <data name="About_LegionToolkit" xml:space="preserve"><value>Lenovo Legion Toolkit</value></data>
   <data name="About_LegionToolkitDesc" xml:space="preserve">
     <value>Zhǎngjī yǐncáng ànjiàn xuéxíqì dìngyuè de Lenovo WMI shíyòng shìjiàn lèi, yǐjí wàibù pèizhì wénjiàn kòngzhì bèihòu de tíshēng IPC fúwùqì móshì. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value>
   </data>
+  <data name="About_InputPlumber" xml:space="preserve"><value>InputPlumber</value></data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
     <value>Wèi yǐncáng ànjiàn xuéxíqì jiāochā héduì de zhǎngjī PC shíbié zìfúchuàn yǔ chǎngshāng bàogào shuōmíng. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value>
   </data>
+  <data name="About_Linuxmotehook" xml:space="preserve"><value>linuxmotehook hé WiimoteHook</value></data>
   <data name="About_LinuxmotehookDesc" xml:space="preserve">
     <value>Wòchí shèzhì suǒ duìyìng de Wii yáokòngqì wòchí fāngxiàng yùshè. linuxmotehook cǎiyòng Apache-2.0. WiimoteHook shì tōngguò qí wéndàng cānkǎo de bìyuán gōngjù. Bù suí fù rènhé dàimǎ.</value>
   </data>
@@ -5384,6 +5419,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="About_OpenXrRefsDesc" xml:space="preserve"><value>Tóuxiǎn hé tǐgǎn kòngzhìqì shūrù bèihòu de yùnxíngshí jiēkǒu, jiégòu bùjú hé zhùcèbiǎo xiàng, dú zì Khronos OpenXR-SDK tóuwénjiàn (Apache-2.0), bìng yǔ VirtualDesktop-OpenXR (MIT) bǐduì. PadForge yǔ nǐ zìjǐ ānzhuāng de yùnxíngshí tōngxìn, bù suí fù Khronos dàimǎ.</value></data>
   <data name="About_PeripheralOutputRefs" xml:space="preserve"><value>Wàishè shūchū cānkǎo láiyuán</value></data>
   <data name="About_PeripheralOutputRefsDesc" xml:space="preserve"><value>Logitech HID++ chùgǎn, dēngguāng, pèiduì hé diànchí zhēn, qǔ zì Solaar (GPL-2.0-or-later), libratbag (MIT), LiveHaptics, OpenLogi (0BSD hé MIT OR Apache-2.0), OpenLogi wéndàng, keyleds (GPL-3.0-or-later), g810-led hé g810-led-resources (GPL-3.0), rigdeck (GPL-3.0-or-later), OpenGHub (MIT) hé g915x-heatmap (MIT), bìng cānkǎo le OpenRGB-Fixed (GPL-2.0-or-later) hé HaloDaemon-plugins de jìlù. Razer chǎnpǐn ID hé dēngguāng bàogào qǔ zì OpenRazer (GPL-2.0-or-later) hé OpenRGB (GPL-2.0-or-later), bìng yǔ uncoil (GPL-3.0-or-later), OpenSynapse (AGPL-3.0-only, yuèdú shí wéi MIT), openrazer-win (GPL-2.0-or-later), sanshoku (MIT), razer_test (GPL-3.0-or-later) hé razer-life (GPL-2.0-or-later) héduì, zhèxiē gōngjù gòngyòng de suǒ qǔ zì Aurora (MIT) hé LibreHardwareMonitor (MPL-2.0). SteelSeries chǎnpǐn ID hé dēngguāng bàogào qǔ zì OpenRGB hé rivalcfg (WTFPL), bìng yǔ SignalRGB de chājiàn, Aerox_5 (MIT), apex-3-tkl (MIT), ApexCtl (LGPL-3.0), SteelSeriesControl (GPL-3.0), rival310-re (LGPL-3.0), Cricetus-Imperator (MIT) hé Wine (LGPL-2.1-or-later) héduì. HID LampArray bàogào qǔ zì USB-IF de HID Usage Tables, Microsoft de Dynamic Lighting wéndàng jí qí shìlì ArduinoHidForWindows hé RP2040MacropadHidSample (MIT), bìng yǔ lampctl (MIT OR Apache-2.0), hid-rgb-ctl, keybackcon, mistel-lights, CaYaLight, hp-omen-35l-rgb, mac-dynamic-lighting, aura-loq hé Apex3TklDynamicLighting (jūn wéi MIT), acer-predator-helios-rgb (GPL-2.0-only) hé crosrgbkblight héduì. iFeel zhèndòng bàogào qǔ zì iFeel, Linux iFeel qūdòng chéngxù (GPL-2.0-or-later) hé Logitech-iFeel-Vibration-POC, miáoshùfú guīzé qǔ zì Linux nèihé (GPL-2.0-or-later), qiángdù kèdù qǔ zì Logitech de MouseWare 9.80 qūdòng chéngxù. Chùjué hé yánsè chǔlǐ chéngxù qǔ zì GameSense SDK. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_PortMidiRtMidiDesc" xml:space="preserve"><value>Jiù bǎn MIDI API bèihòu de WinMM diàoyòng shùnxù: dǎkāi duānkǒu, xiàng qí fāsòng, guānbì. Dú zì PortMidi (MIT, yóu Ross Bencina, Phil Burk hé Roger B. Dannenberg tígōng) hé RtMidi (lèi MIT de RtMidi xǔkězhèng, yóu Gary P. Scavone tígōng). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_LogitechGKeyRefs" xml:space="preserve"><value>Logitech G-key SDK cānkǎo zīliào</value></data>
   <data name="About_LogitechGKeyRefsDesc" xml:space="preserve"><value>G-key shūrù bèihòu de shìjiàn zì bùjú láizì SDK zhōng de LogitechGkeyLib.h. Kù de sōusuǒ shùnxù hé guānbì liúchéng zūnxún Mumble de GKey.cpp. PadForge jiāzài běnjī shang de kù, bù suí fù Logitech dàimǎ.</value></data>
@@ -5391,6 +5427,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="About_AnalogKeyboardRefsDesc" xml:space="preserve"><value>Mónǐ jiànpán shūrù bǎ HallJoy de jiànpán lùyóu, ànjiàn biǎo hé xínghào mùlù yízhí dào C# (AGPL-3.0, PashOK7), bìng zūnxún Soup hé AnalogSense JavaScript SDK (MIT, Calamity, Inc.), yǔ Wooting Analog SDK (MPL-2.0) héduì. Qítā jiànpán zūnxún AnalogKeys (MIT, Nisayera), KeyAxis (MIT, RigZeeel), HallEffectAnalogMapper (MIT, Ricards Mironovs), libhmk hé hmkconf (GPL-3.0-or-later, peppapighs), yǐjí DenkiSuki, LeiterConsulting hé paysdelest de Soup fēnzhī (MIT). Bàogào géshì hé ànjiàn biǎo hái láizì Razer de Synapse Web yǔ NuPhy de NuPhyIO pèizhì gōngjù, OpenRazer (GPL-2.0-or-later), Abbytech de razer-analog-keyboard, TinyUSB (MIT) yǐjí Sainan de zhuābāo bǐjì.</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box cānkǎo láiyuán</value></data>
   <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>“Dúqǔ Bliss-Box shìpèiqì” suǒ yòng de Bliss-Box API qǔ zì Bliss-Box LLC de API Tool (lèi BSD xǔkě, miǎnfèi zàifāfā) hé DeviceBuddy (yuánmǎ kějiàn, Bliss-Box LLC), ànniǔ míngchēng qǔ zì SteveFox1620 de retroarch-joypad-autoconfig fēnzhī zhōng de Bliss-Box wénjiàn, Controller Pak jiǎoyànhé yǔ libdragon (Unlicense) héduì, PlayStation shǒubǐng yìngdá qǔ zì psx-spx hé Linux de psxpad-spi qūdòng chéngxù (GPL-2.0-or-later). Kòngzhìqì míngchēng hé zhīchí shuōmíng yě láizì Bliss-Box LLC de jiānróngxìng lièbiǎo, shìpèiqì de xíngwéi yǐ gēnjù qí gùjiàn héduì. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn kāifā de USB chuánshūcéng, yòngyú HIDMaestro zhōng zuòwéi USB shèbèi de kòngzhìqì: Windows on ARM shang de suǒyǒu xūnǐ kòngzhìqì, yǐjí x64 shang de fùhé kòngzhìqì, Steam Controller (2026), Xbox One S: Full pèizhì hé Joy-Con Charging Grip xíngshì. HIDMaestro zìdài qí USB zhǔjī kòngzhìqì qūdòng chéngxù, bìng zài shǒu cì chuàngjiàn zhèxiē kòngzhìqì zhī yī shí ānzhuāng.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
     <value>Xuǎnzé cǐ cáowèi qǐyòng nǎxiē bùfen. Guānbì de yī cè huì yǐncáng qí háng bìng tíngzhǐ fāsòng, dàn yìngshè huì bǎoliú, chóngxīn kāiqǐ hòu jí kě huīfù.</value>
@@ -5552,40 +5589,63 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Status_HidHideDriverDidNotStart" xml:space="preserve"><value>HidHide yǐ ānzhuāng, dàn qí kòngzhì shèbèi wèi néng dǎkāi, yīncǐ méiyǒu tiānjiā lèi guòlǜqì.</value></data>
   <data name="Status_HidHideFilterStillListed" xml:space="preserve"><value>HidHide réng bèi liè wéi lèi guòlǜqì, yīncǐ qūdòng chéngxù bèi bǎoliú.</value></data>
   <data name="Status_RemovingLegacyDrivers" xml:space="preserve"><value>Zhèngzài yíchú jiù qūdòng chéngxù…</value></data>
+  <data name="About_Nefcon" xml:space="preserve"><value>nefcon</value></data>
   <data name="About_NefconDesc" xml:space="preserve"><value>Nefarius de HidHide ānzhuāng gōngjù. Qí ARM64 bǎnběn zài Windows on ARM shang ānzhuāng HidHide qūdòng. Tā liànjiē le Argh!, colorwin, easyloggingpp, Microsoft Detours, scope_guard, Windows Implementation Libraries hé neflib. MIT.</value></data>
   <data name="About_Kaldi" xml:space="preserve"><value>Kaldi, OpenFst, OpenBLAS hé CLAPACK</value></data>
   <data name="About_KaldiDesc" xml:space="preserve"><value>libvosk.dll nèihán de yǔyīn jiěmǎqì, zhuǎnhuànqì kù hé xiànxìng dàishù kù. Kaldi hé OpenFst cǎiyòng Apache-2.0. OpenBLAS hé CLAPACK cǎiyòng BSD 3-Clause, OpenBLAS nèihán de GotoBLAS2 hé f2c yùnxíngshí gè fù yǒu zìjǐ de shēngmíng.</value></data>
+  <data name="About_AntiMicroX" xml:space="preserve"><value>AntiMicroX</value></data>
   <data name="About_AntiMicroXDesc" xml:space="preserve"><value>Cèlüè hé zhuōmiàn qǐshǐ pèizhì de bùjú, yǐjí yāgǎn liánfā suǒ bìmiǎn de liánfā xíngwéi. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_AudioEndPointLibrary" xml:space="preserve"><value>AudioEndPointLibrary</value></data>
   <data name="About_AudioEndPointLibraryDesc" xml:space="preserve"><value>Antoine Aflalo guānyú Windows wèi gōngkāi de IPolicyConfig jiēkǒu bùjú de cānkǎo zīliào, PadForge yòng tā chóngxīn qǐyòng kòngzhìqì de yīnpín duāndiǎn. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_AurebeshFont" xml:space="preserve"><value>Aurebesh zìtǐ</value></data>
   <data name="About_AurebeshFontDesc" xml:space="preserve"><value>SilvinoR de zìtǐ, wèi jīng xiūgǎi suí PadForge fùdài, dāng jièmiàn yǔyán wéi Galactic Basic shí yòng yú xiǎnshì jièmiàn.</value></data>
+  <data name="About_AutoEq" xml:space="preserve"><value>AutoEq</value></data>
   <data name="About_AutoEqDesc" xml:space="preserve"><value>Kòngzhìqì de “Cānshù jūnhéngqì” suǒ dǎorù de cānshù jūnhéngqì pèizhì géshì, yóu Jaakko Pasanen tígōng. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_AutoHotkey" xml:space="preserve"><value>AutoHotkey</value></data>
   <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Wénběn kuài hóng hé jiànpán héxián gōuzi bèihòu de SendInput jìshù: Unicode shūrù, pīliàng shàngxiàn, Win jiàn zhēdǎng jiàn yǐjí dài biāojì de zhùrù shūrù. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_CemuhookProtocol" xml:space="preserve"><value>cemuhook-protocol</value></data>
   <data name="About_CemuhookProtocolDesc" xml:space="preserve"><value>Tǐgǎn fúwùqì bèihòu de DSU xiéyì cānkǎo, yóu v1993 tígōng.</value></data>
+  <data name="About_Ds4Drv" xml:space="preserve"><value>ds4drv</value></data>
   <data name="About_Ds4DrvDesc" xml:space="preserve"><value>DualShock 4 Lányá shūchū bàogào zhēn géshì, yóu Christopher Rosell tígōng.</value></data>
+  <data name="About_Ds4MapperTest" xml:space="preserve"><value>DS4MapperTest</value></data>
   <data name="About_Ds4MapperTestDesc" xml:space="preserve"><value>DualShock 4 diànliàng fànwéi, chùkòngbǎn chùgǎn màichōng de shíxù yǔ qiángdù dàng, yǐjí chùkòngbǎn shuǎidòng xíngwéi. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
   <data name="About_Ds4WindowsHbashton" xml:space="preserve"><value>DS4Windows (hbashton fēnzhī)</value></data>
   <data name="About_Ds4WindowsHbashtonDesc" xml:space="preserve"><value>DualSense yīnpín yīnliàng fànwéi, yǒu fúhào 8 wèi chùgǎn cǎiyàng, yǐjí zǔhé shì Lányá chuánshū bùjú. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_Ds5Dongle" xml:space="preserve"><value>DS5Dongle</value></data>
   <data name="About_Ds5DongleDesc" xml:space="preserve"><value>DualSense Lányá yīnpín huǎnchōngqū chángdù de mòrènzhí yǔ xiàxiàn, yóu awalol tígōng.</value></data>
+  <data name="About_DualSenseSupport" xml:space="preserve"><value>DualSenseSupport</value></data>
   <data name="About_DualSenseSupportDesc" xml:space="preserve"><value>GameCube zìshìyìng bānjī yùshè de shùzhí, yóu Mxater tígōng. Jǐn yòng yú shìshí cānkǎo.</value></data>
+  <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
   <data name="About_EdenDesc" xml:space="preserve"><value>DSU tǐgǎn zhóu de zhèngfùhào, yǐ yǔ qí UDP jiěmǎqì héduì, yǐjí zìdìngyì wǎngyè shǒubǐng de kòngjiàn chǐcùn, xiàng qí Android fùgàicéng yíyàng àn píngmù duǎn biān cèliáng. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
   <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Tàikōng mónǐ qǐshǐ pèizhì suǒ yījù de Elite Dangerous mòrèn yùshè, yóu Richard Buckle tígōng.</value></data>
+  <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_FFmpegDesc" xml:space="preserve"><value>Wii yáokòngqì yángshēngqì de ADPCM bànzìjié shùnxù, yǐjí yòngyú jiǎoyàn DualShock 4 biānmǎqì de SBC jiěmǎqì. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé LGPL dàimǎ.</value></data>
+  <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
   <data name="About_FusionDesc" xml:space="preserve"><value>Yòngyú zhǐnánzhēn piānháng de qīngxié bǔcháng zhǐnánzhēn hángxiàng, yǐ yízhí wéi C#, yóu x-io Technologies tígōng.</value></data>
+  <data name="About_GamepadBatteryMonitor" xml:space="preserve"><value>Gamepad Battery Monitor</value></data>
   <data name="About_GamepadBatteryMonitorDesc" xml:space="preserve"><value>Dī diànliàng tōngzhī guīzé hé shìbié zhèndòng móshì, yóu Lukas Frühstück tígōng.</value></data>
+  <data name="About_Hado" xml:space="preserve"><value>hado</value></data>
   <data name="About_HadoDesc" xml:space="preserve"><value>DualShock 4, DualSense, DualSense Edge, Xbox Series hé Switch 2 Pro kòngzhìqì de 3D móxíng, gòu zì CGTrader.</value></data>
+  <data name="About_3doverstock" xml:space="preserve"><value>3doverstock</value></data>
   <data name="About_3doverstockDesc" xml:space="preserve"><value>DualShock 3 de 3D móxíng, gòu zì CGTrader, bìng chāifēn wéi ànbùjiàn huàfēn de wǎnggé.</value></data>
+  <data name="About_Hidapi" xml:space="preserve"><value>HIDAPI</value></data>
   <data name="About_HidapiDesc" xml:space="preserve"><value>Biānyì jìn suí fù SDL3.dll de HID céng, yóu Alan Ott (Signal 11 Software) tígōng.</value></data>
   <data name="About_IconSources" xml:space="preserve"><value>Túbiāo láiyuán</value></data>
   <data name="About_IconSourcesDesc" xml:space="preserve"><value>Huǒyàn túbiāo láizì Material Design Icons (Pictogrammers, Apache-2.0), kuòzhǎn lèixíng de yáogǎn túbiāo láizì Jam Icons (Michael Amprimo, MIT), Xbox hé PlayStation túbiāo láizì SVG Repo, àn gè túbiāo yèmiàn biāozhù de xǔkězhèng shǐyòng.</value></data>
+  <data name="About_IrohFlexInput" xml:space="preserve"><value>iroh / FlexInput</value></data>
   <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>Remote Link bèiyòng tōngdào bèihòu de zhōngjì xiéyì, yǔ FlexInput yīyàng liánjiē n0.computer de miǎnfèi gōnggòng zhōngjì. iroh: MIT OR Apache-2.0. FlexInput: MIT. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_Jc2Mouse" xml:space="preserve"><value>jc2mouse / joycon2cpp / joycon2mouse</value></data>
   <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Shǔbiāo yídòng X hé Y bèihòu de Joy-Con 2 guāngxué shǔbiāo jìshùqì yǔ huírào zēngliàng, yóu coffincolors, Frano hé moutella tígōng. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_LinuxKernel" xml:space="preserve"><value>Linux nèihé qūdòng chéngxù</value></data>
   <data name="About_LinuxKernelDesc" xml:space="preserve"><value>DualShock 3, Move, DualSense, Steam Deck hé PID lìfǎnkuì de xiéyì shìshí, yǐjí ACPI WMI kuài bùjú. PadForge ànzhào hid-core de guīzé dúqǔ jiànpán hé shǔbiāo de miáoshùfú. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_GameInput" xml:space="preserve"><value>Microsoft GameInput</value></data>
   <data name="About_GameInputDesc" xml:space="preserve"><value>Windows kòngzhìqì shūrù, bāokuò Xbox Elite bèijiàn. SDK jiāzàiqì liànjiē jìn SDL.</value></data>
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ yùnxíngshí</value></data>
   <data name="About_VcRuntimeDesc" xml:space="preserve"><value>SDL3.dll suǒxū de C++ yùnxíngshí (msvcp140.dll, vcruntime140.dll, x64 bǎnběn hái yǒu vcruntime140_1.dll), wèi jīng xiūgǎi de suí PadForge tígōng.</value></data>
+  <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con hé Pro kòngzhìqì de HID, HD zhèndòng yǔ HOME jiàn LED bǐjì, yóu dekuNukem zhěnglǐ. Switch 2 bùfen cānkǎo ndeadly de switch2_controller_research. Jǐn yòng yú xiéyì shìshí cānkǎo.</value></data>
+  <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
   <data name="About_OpenRgbDesc" xml:space="preserve"><value>PadForge zhíjiē qūdòng de dēngguāng xìliè de jiǎncè guīzé, bàogào zhēn, LED biǎo hé ànjiàn bùjú, yízhí bìng shēngchéng zì OpenRGB, yǐjí DualSense hé DualShock 4 dēngtiáo zìjié.</value></data>
   <data name="About_LightingRefs" xml:space="preserve"><value>Dēngguāng cānkǎo</value></data>
   <data name="About_LightingRefsDesc" xml:space="preserve"><value>Zhíjiē dēngguāng xìliè de bàogào zhēn, ànjiàn míngchēng hé chéngxù míngchēng, qǔ zì: SignalRGB chājiàn (jǐn shìshí), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
@@ -5593,22 +5653,31 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair de kù, suí PadForge fùdài, zài iCUE yùnxíng shí diǎnliàng Corsair shèbèi.</value></data>
   <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
   <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI de kù, suí PadForge fùdài, zài Mystic Light yùnxíng shí diǎnliàng MSI shèbèi.</value></data>
+  <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Yìngyòng nèi gēngxīn chéngxù fǔzhù jìnchéng bèihòu de tíshēng gēngxīn mìnglìng móshì. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé LGPL dàimǎ.</value></data>
+  <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
   <data name="About_PcscSharpDesc" xml:space="preserve"><value>NFC biāoqiān shūrù bèihòu de WinSCard hánshù qiānmíng yǔ dúkǎqì jiānshì diàoyòng shùnxù, yóu Daniel Mueller tígōng.</value></data>
+  <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
   <data name="About_PsmoveapiDesc" xml:space="preserve"><value>PlayStation Move bàogào bùjú, chuángǎnqì jiàozhǔn hé EXT pèijiàn wòshǒu, yóu Thomas Perl tígōng, bìng yǔ moveonpc wiki jiāochā héduì. PadForge de shíxiàn shì yuánchuàng de C# dàimǎ. BSD 2-Clause.</value></data>
   <data name="About_TelemetryRefs" xml:space="preserve"><value>Sàichē yáocè cānkǎo láiyuán</value></data>
   <data name="About_TelemetryRefsDesc" xml:space="preserve"><value>Yóuxì yáocè hé fāngxiàngpán zhuànsù huàndǎng LED dēng bèihòu de gòngxiǎng nèicún hé UDP bùjú, qǔ zì assettocorsasharedmemory (MIT), CMTelemetry, CrewChiefV4 (MIT), dirt-rally-telemetry-dashboard (MIT), ets2-telemetry-udp (MIT), f1-24-udp (MIT), fh6-tel (MIT), forza-data-web (Apache-2.0), forza-telemetry (MIT), Forza-Telemetry-Splitter (MIT), InSim.NET (LGPL-2.1), irsdkSharp (MIT), IRSDKSharper (GPL-3.0), out-gauge-cluster (Apache-2.0), PCars2UdpNet (MIT), project-cars-2-udp (MIT), pyirsdk (MIT), r3e-api (Unlicense), rF2SharedMemoryMapPlugin (GPL-3.0), rFactorSharedMemoryMap (GPL-2.0), rust_ams2_sharedmem, scs-sdk-plugin (MIT), simapi (LGPL-3.0), tm-bt-led (MIT) hé vAzhureRacingHub (GPL-3.0). Bù suí fù rènhé GPL huò LGPL dàimǎ.</value></data>
+  <data name="About_Ds3Research" xml:space="preserve"><value>ScpToolkit / sixad / transbt</value></data>
   <data name="About_Ds3ResearchDesc" xml:space="preserve"><value>DualShock 3 Lányá pèiduì yǔ bàogào wéndàng. GPL-2.0 hé GPL-3.0, jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_SipSorcery" xml:space="preserve"><value>SIPSorcery</value></data>
   <data name="About_SipSorceryDesc" xml:space="preserve"><value>Remote Link NAT chuāntòu bèihòu de STUN xiāoxi bùjú yǔ XOR-MAPPED-ADDRESS jiěmǎ, qǔ zì qí C# yuánmǎ, yóu Aaron Clauson tígōng. Qí xǔkězhèng dì 2 jié fùjiā le shǐyòng xiànzhì.</value></data>
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>SpaceMouse cānkǎo láiyuán</value></data>
   <data name="About_SpaceMouseRefsDesc" xml:space="preserve"><value>3Dconnexion de bàogào bùjú, shèbèi biǎo yǔ zhóu suōfàng, qǔ zì hid.spacemouse (MIT), PySpaceMouse (MIT), AndunHH de spacemouse (CC BY-NC-SA 4.0) hé spacenavd (GPL-3.0-or-later). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Tōngguò zhǔjī IOCTL duànkāi Lányá liánjiē, XInput yǐncáng de guānjī yǔ gōngnéng cháxún xùhào, yǐjí DualSense bānjī zhèndòng mòrènzhí. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Steam Controller xiéyì cānkǎo láiyuán</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Huádòng chùgǎn jiépāi, bàogào 0x42 de ànjiàn wèi, guānjī mìnglìng yǐjí jiēshōuqì zhōngjì, qǔ zì OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) hé SteamlessController (MIT). Jǐn wéndàng cānkǎo, bù suí fù rènhé GPL huò AGPL dàimǎ.</value></data>
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Yáogǎn sǐqū</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Liù zhǒng sǐqū xíngzhuàng, yóu Minimuino tígōng. GFDL-1.3-or-later hé GPL-3.0-or-later, jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
   <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii yáokòngqì IR zhǐzhēn xíngwéi: guāngdiǎn duì zhōngdiǎn, biānjù, gǎnyìngtiáo piānyí, pínghuá, yǐjí FPS shǔbiāo qūxiàn, bìng cānkǎo Ryochan7, Suegrini hé Trihy de fēnzhī. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
+  <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense zìshìyìng bānjī xiàoguǒ bùjú yǔ qūyù dǎbāo, yǐ C# chóngxiàn, yóu John "Nielk1" Klein tígōng.</value></data>
+  <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
   <data name="About_ViGEmClientDesc" xml:space="preserve"><value>Xūnǐ DualShock 4 shūrù bàogào bèihòu de DS4_REPORT_EX bùjú, yóu Benjamin Höglinger-Stelzer tígōng.</value></data>
   <data name="About_ViiperHbashton" xml:space="preserve"><value>VIIPER (hbashton fēnzhī)</value></data>
   <data name="About_ViiperHbashtonDesc" xml:space="preserve"><value>Xūnǐ DualSense màikèfēng 48 dB de shuāijiǎn fànwéi. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value></data>
@@ -5644,15 +5713,28 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="About_TrainControllerRefsDesc" xml:space="preserve"><value>SDL fēnzhī zhōng Densha de GO!, Multi Train, Train Mascon hé Master Controller lièchē kòngzhìqì qūdòng suǒ yījù de xiéyì, qǔ zì Takatani de amy.hi-ho.ne.jp, Mackoy de bvets.net, ConToJREts, ddgo-pnp-controller (GPL-3.0), OpenBVE (BSD-2-Clause), PCSX2 (GPL-3.0-or-later), kazuhidet de Qiita, RPCS3 (GPL-2.0), p4ken de Scrapbox hé Train Controller Database. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_XboxControllerRefs" xml:space="preserve"><value>Xbox kòngzhìqì cānkǎo láiyuán</value></data>
   <data name="About_XboxControllerRefsDesc" xml:space="preserve"><value>SDL fēnzhī zhōng chūdài Xbox, Steel Battalion, Xbox 360 liáotiān xiǎo jiànpán hé Xbox 360 uDraw qūdòng, yǐjí PadForge bǎngdìng dào Windows zìdài qūdòng de Xbox 360 jiēshōuqì suǒ yījù de xiéyì, qǔ zì brandonw.net, Chatpad Super Driver (MIT), Cxbx-Reloaded (GPL-2.0-or-later), ITO Takayuki de euc.jp, JoypadOS (Apache-2.0), libSteelBattalion, libsteelbat, Linux (GPL-2.0-or-later), ogx360 (GPL-3.0-or-later), s-config.com, SBC (MIT), Spivey's Corner, steel-battalion-net (LGPL-3.0), SteelBattalionController (Apache-2.0), SteelBattalionDriver (GPL-3.0), SteelBattalionMapper (GPL-3.0-or-later), tusb_xinput (MIT), uDrawTablet, Xb2XInput (GPL-3.0), xb360ChatpadToKM (GPL-3.0), xbox360wirelesschatpad, xboxdevwiki, xboxdrv (GPL-3.0-or-later) hé xemu (LGPL-2.0-or-later). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_Libwdi" xml:space="preserve"><value>libwdi</value></data>
   <data name="About_LibwdiDesc" xml:space="preserve"><value>Zìdòng WinUSB bǎngdìng bèihòu de měi shèbèi yī gè INF de dǎbāo fāngshì yǔ shèbèi méijǔ, yóu Pete Batard tígōng. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_Bluepad32" xml:space="preserve"><value>Bluepad32</value></data>
   <data name="About_Bluepad32Desc" xml:space="preserve"><value>PadForge fāsòng yòngyú shíbié PS Move pèijiàn de Lányá HID tèxìng bàogào qǐngqiú, yóu Ricardo Quesada tígōng. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_Monado" xml:space="preserve"><value>Monado</value></data>
   <data name="About_MonadoDesc" xml:space="preserve"><value>SDL fēnzhī zhōng de Windows Mixed Reality pèizhì mìyào láizì Monado. Copyright 2021 Jan Schmidt. Suí SDL3.dll tígōng.</value></data>
+  <data name="About_OpenHmd" xml:space="preserve"><value>OpenHMD</value></data>
   <data name="About_OpenHmdDesc" xml:space="preserve"><value>SDL fēnzhī zhōng de Rift DK1 chuángǎnqì rónghé yízhí zì OpenHMD. Copyright 2013 Fredrik Hultin, Jakob Bornecrantz. Suí SDL3.dll tígōng.</value></data>
+  <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_WiiBrewDesc" xml:space="preserve"><value>Wii yáokòngqì yángshēngqì xiéyì yǔ IR jiàozhǔn wéndàng. Jǐn yòng yú xiéyì shìshí cānkǎo.</value></data>
+  <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox chōngjī bānjī de 9 zìjié bàogào jí qí xiěrù lùjìng, yóu araghon007 tígōng.</value></data>
+  <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 chùgǎn PCM géshì, yǒu fúhào 16 wèi, 3 kHz, yóucǐ quèdìng le Lányá chùgǎn de yǒu fúhào 8 wèi biānmǎ. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé AGPL dàimǎ.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX yóuxì mózǔ cānkǎo láiyuán</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>“Yóuxì mózǔ” bèihòu de UDP zhǐlìng, huífù, duānkǒu wénjiàn hé bānjī xiàoguǒ zìjié, qǔ zì Paliverse guānfāng de DSX v3.1 hé DualSenseX v2 mózǔ shìlì, DualSenseY hé DualSense4Rockstar (wèi gōngbù xǔkězhèng), DualSenseY-v2, DSZ hé pydualsense (MIT), yǐjí Wujek Dualsense API hé hbashton de DS4Windows fēnzhī zhōng de DSX fúwùqì (GPL-3.0). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 ěrjī cānkǎo láiyuán</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4 Lányá yīnpín bèihòu de ěrjī yǔ yángshēngqì lùyóu, yīnliàng shàngxiàn, màikèfēng zhēn géshì hé bàogào móshì, qǔ zì DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) hé hbashton de DS4Windows fēnzhī (GPL-3.0), SBC jiěmǎqì de héchéng chuāngkǒu yǔ Google de libsbc (Apache-2.0) héduì, dì èr dài xínghào de USB ěrjī hé Sony shìpèiqì qǔ zì DJm00n de ControllersInfo miáoshùfú zhuǎnchǔ (wèi gōngbù xǔkězhèng) hé linux-hardware.org de LsUSB tàncè jiéguǒ (CC BY 4.0). Tōngguò xiànlǎn liánjiē de DualShock 4 de yángshēngqì lùyóu láizì Controllers Wiki (CC BY-SA) hé mihaits de NFSU2-SplitScreen (MIT). Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch liáotiān cānkǎo</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Wúxū dēnglù jí kě dúqǔ liáotiān de fāngfǎ hé ! mìnglìng guīzé, qǔ zì tmi.js hé ComfyJS, yǐjí jǐn bǎoliú zuìxīn 20 tiáo mìnglìng de zuòfǎ, qǔ zì DougDoug de TwitchPlays múbǎn. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Jiànpán píngmù cānkǎo láiyuán</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Jiànpán píngmù bèihòu de kù, zhēn hé ànjiàn, qǔ zì Logitech de LCD yǔ Arx Control SDK yǐjí Mad Catz de S.T.R.I.K.E. 7 SDK, bìng yǔ logitech-lcd (MIT huò Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff hé ArxWidgetManager (wèi gōngbù xǔkězhèng), Linux de hid-lg-g15 qūdòng chéngxù (GPL-2.0-or-later), libg15, G15Interface hé lcdproc (GPL-2.0), gnome15 (GPL-3.0) yǐjí G19USB (Apache-2.0) jiāochā héduì. PadForge jiāzài Logitech Gaming Software de kù yǐjí nǐ xiàzài huò xuǎnzé de Strike7API.dll, bù suí fù qízhōng rènhé yī fāng de dàimǎ.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Jiànpán píngmù</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Zài Logitech GamePanel jiànpán hé Mad Catz S.T.R.I.K.E. 7 nèizhì de píngmù shàng, yǐjí tōngguò Logitech Arx Control zài shǒujī shàng huìzhì: pèizhì wénjiàn, shízhōng, yóuxì shíjiān, miǎobiǎo, yī zhāng túpiàn, huò DualShock 4 huò DualSense dēngtiáo de yánsè. Měi gè píngmù zài “Shèbèi” yèmiàn shàng dōu yǒu zìjǐ de yī háng, nín zài nàli shèzhì tā xiǎnshì shénme. Píngmù pángbiān de jiàn shì gāi háng de ànniǔ.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Qūdòng jiànpán píngmù</value></data>
@@ -6219,6 +6301,8 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Import_Confirm" xml:space="preserve"><value>Dǎorù</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Kèlíngòngyǔ hé Xīndálínyǔ cānkǎo láiyuán</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Kèlíngòngyǔ hé Xīndálínyǔ yìwén zhōng de cíyǔ yǐ duìzhào klingon-assistant-data (Apache-2.0), jí boQwI' suǒ yòng de cídiǎn, yǐjí Eldamo (CC BY 4.0), jí Paul Strack de Jīnglíngyǔ cíhuìkù, jìnxíng héduì. Jǐn cídiǎn shùjù, bù suí fù rènhé shùjù.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon cānkǎo láiyuán</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon zhīchí bèihòu de kù diàoyòng, shǒugǎn hé yóuxì lìxiàoguǒ, qǔ zì Force Dimension de SDK tóuwénjiàn, wéndàng hé shìlì. Joystick shǒugǎn qǔ zì FalconJoystick, Aim shǒugǎn hé zhèndòng qǔ zì FalconJoyForce (jūn yóu Cyclops-11B kāifā, wèi gōngbù xǔkězhèng), bìng yǔ CHAI3D (BSD 3-Clause) hé libnifalcon (BSD) héduì. PadForge jiāzài nǐ ānzhuāng de Force Dimension kù, yīnwèi qí xǔkězhèng bù yǔnxǔ zàifēnfā, bìngqiě bù suí fù qízhōng rènhé yī fāng de dàimǎ.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense zài wánjiā zhǐshìdēng shàng xiǎnshì diànliàng shí suǒ yòng de zhǐshìdēng wèi shùnxù, zuòzhě Ludwig Füchsl. Jǐn wéndàng cānkǎo, bù suí fù dàimǎ.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

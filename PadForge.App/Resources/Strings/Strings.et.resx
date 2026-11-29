@@ -3767,6 +3767,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Key_Sleep" xml:space="preserve"><value>Uneklahv</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Numbriklahvistik {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Mitte-USA \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>No Convert</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>Convert</value></data>
@@ -5747,8 +5748,14 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xboxi impulsspäästiku 9-baidine aruanne ja selle kirjutustee, autor araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 haptiline PCM-vorming, märgiga 16-bitine sagedusel 3 kHz, mis selgitas välja märgiga 8-bitise Bluetoothi haptika kodeeringu. Kasutatud ainult dokumentatsioonina, AGPL-koodi ei levitata.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX-i mängumoodide viited</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>UDP-käsud, vastused, pordifailid ja päästikuefekti baidid, millele tuginevad Mängumodid, loetud allikatest Paliverse'i ametlikud DSX v3.1 ja DualSenseX v2 modinäited, DualSenseY ja DualSense4Rockstar (litsentsi pole avaldatud), DualSenseY-v2, DSZ ja pydualsense (MIT) ning Wujek Dualsense API ja DSX-server hbashtoni DS4Windows'i harus (GPL-3.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 peakomplekti viited</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Kõrvaklappide ja kõlari suunamine, helitugevuse ülempiirid, mikrofoni raamistus ja aruanderežiim, millele tugineb DualShock 4 Bluetoothi heli, loetud allikatest DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) ja hbashtoni DS4Windows'i haru (GPL-3.0), kusjuures SBC-dekooderi sünteesiaknaid on kontrollitud Google'i teegiga libsbc (Apache-2.0). Teise mudeli USB-peakomplektid ja Sony adapter on loetud DJm00n'i ControllersInfo deskriptoridumpidest (litsentsi pole avaldatud) ja linux-hardware.org LsUSB-uuringutest (CC BY 4.0). DualShock 4 kõlari marsruut kaabli korral pärineb saidilt Controllers Wiki (CC BY-SA) ja projektist NFSU2-SplitScreen (MIT, mihaits). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch'i vestluse viited</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Vestluse lugemine sisse logimata ja ! käsureegel, loetud projektidest tmi.js ja ComfyJS, ning ainult 20 uusima käsu säilitamine, DougDoug TwitchPlays malli põhjal. Ainult dokumentatsioon, koodi ei levitata.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Klaviatuuriekraanide viited</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Teegid, kaadrid ja klahvid, millele tuginevad klaviatuuriekraanid, loetud Logitechi LCD ja Arx Control SDK-dest ning Mad Catzi S.T.R.I.K.E. 7 SDK-st ja võrreldud projektidega logitech-lcd (MIT või Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff ja ArxWidgetManager (litsentsi pole avaldatud), Linux hid-lg-g15 draiver (GPL-2.0-or-later), libg15, G15Interface ja lcdproc (GPL-2.0), gnome15 (GPL-3.0) ning G19USB (Apache-2.0). PadForge laadib Logitech Gaming Softwarei teegid ja teie alla laaditud või valitud faili Strike7API.dll ning ei tarni ühegi neist koodi.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Klaviatuuri ekraanid</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Joonistab Logitechi GamePanel-klaviatuuride ja Mad Catz S.T.R.I.K.E. 7 sisseehitatud ekraanidele ning telefonis rakenduse Logitech Arx Control kaudu: profiili, kella, mänguaega, stopperit, pilti või DualShock 4 või DualSense'i valgusriba värvi. Igal ekraanil on seadmete lehel oma rida, kus saab määrata, mida see näitab. Ekraani kõrval olevad klahvid on selle rea nupud.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Juhi klaviatuuri ekraane</value></data>
@@ -6315,6 +6322,8 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_Confirm" xml:space="preserve"><value>Impordi</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Klingoni ja sindarini viited</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Klingoni ja sindarini tõlgete sõnu on kontrollitud allikatega klingon-assistant-data (Apache-2.0), boQwI' sõnastiku andmed, ja Eldamo (CC BY 4.0), elfi keelte leksikon, autor Paul Strack. Ainult sõnastikuandmed, midagi ei levitata.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falconi viited</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Teegikutsed, tunnetused ja mängujõud, millele tugineb Novint Falconi tugi, loetud Force Dimensioni SDK päisefailidest, dokumentatsioonist ja näidetest, kusjuures juhtkangi tunnetus pärineb projektist FalconJoystick ning sihtimistunnetus ja vibratsioon projektist FalconJoyForce (mõlema autor Cyclops-11B, litsentsi pole avaldatud), ja võrreldud projektidega CHAI3D (BSD 3-Clause) ja libnifalcon (BSD). PadForge laadib teie installitud Force Dimensioni teegi, sest selle litsents ei anna levitamisõigust, ega tarni ühegi neist koodi.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Mängija tulede bittide järjekord, millele tugineb DualSense'i aku taseme näitamine selle mängija tuledel, autor Ludwig Füchsl. Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

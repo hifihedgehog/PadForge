@@ -1870,7 +1870,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>මෙම අතථ්‍ය පාලකය DualSense ලයිට්බාර් එකක ඇති ප්‍රකාරම භාවිතයෙන් උපාංගය ආලෝකමත් කරයි. ඒවා මෙහි මෙම පාලකයට පමණක් සකසනු ලැබේ. PlayStation අතථ්‍ය පාලකයක් මත, ලයිට්බාර් එක ලියන ක්‍රීඩාවක් DualSense එකක මෙන්ම පාලනය ලබා ගනී.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>මෙම උපාංගයේ ආලෝකකරණය පාලනය කරන්න</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ආලෝක පාලනය</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>අක්‍රිය කළ විට මෙම අතථ්‍ය පාලකය උපාංගය ආලෝකමත් කිරීම නවත්වයි. වෙළෙන්දා පේළියකට, හෝ එම මෘදුකාංගය හරහාම ආලෝකමත් කරන එම වර්ගයේ වෙනත් උපාංගයකට, තවමත් එහි වර්ණය සැකසිය හැක. මෙම අතථ්‍ය පාලකයේ ඇති Set Chroma Color මැක්‍රෝවක් තවමත් Razer උපාංගයක් වර්ණ ගන්වයි.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>අක්‍රිය කළ විට මෙම අතථ්‍ය පාලකය උපාංගය ආලෝකමත් කිරීම නවත්වයි. වෙළෙන්දා පේළියකට, හෝ එම මෘදුකාංගය හරහාම ආලෝකමත් කරන එම වර්ගයේ වෙනත් උපාංගයකට, තවමත් එහි වර්ණය සැකසිය හැක. මෙම අතථ්‍ය පාලකයේ ඇති “Chroma වර්ණය සකසන්න” මැක්‍රෝවක් තවමත් Razer උපාංගයක් වර්ණ ගන්වයි.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ආලෝකකරණ රඳවා ගැනීම</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>වර්ණ පමණි</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>වර්ණ සහ ආලෝකකරණ බලය</value></data>
@@ -3329,6 +3329,7 @@
   <data name="DevObj_Option" xml:space="preserve"><value>විකල්පය</value></data>
   <data name="DevObj_Run" xml:space="preserve"><value>ධාවනය</value></data>
   <data name="DevObj_Reset" xml:space="preserve"><value>යළි සැකසීම</value></data>
+  <data name="DevObj_HomeButton" xml:space="preserve"><value>මුල් බොත්තම</value></data>
   <data name="DevObj_Fire" xml:space="preserve"><value>වෙඩි තැබීම</value></data>
   <data name="DevObj_Fire_Format" xml:space="preserve"><value>වෙඩි තැබීම {0}</value></data>
   <data name="DevObj_LeftFire" xml:space="preserve"><value>වම් වෙඩි තැබීම</value></data>
@@ -3385,7 +3386,9 @@
   <data name="Key_Comma" xml:space="preserve"><value>කොමාව</value></data>
   <data name="Key_Minus" xml:space="preserve"><value>අඩු ලකුණ</value></data>
   <data name="Key_Period" xml:space="preserve"><value>තිත</value></data>
+  <data name="Key_Slash" xml:space="preserve"><value>ඇල ඉර</value></data>
   <data name="Key_LeftBracket" xml:space="preserve"><value>වම් වරහන</value></data>
+  <data name="Key_Backslash" xml:space="preserve"><value>පසු ඇල ඉර</value></data>
   <data name="Key_RightBracket" xml:space="preserve"><value>දකුණු වරහන</value></data>
   <data name="Key_Apostrophe" xml:space="preserve"><value>උඩු කොමාව</value></data>
 
@@ -3679,6 +3682,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Btn_ZR" xml:space="preserve"><value>ZR</value></data>
   <data name="Btn_Minus" xml:space="preserve"><value>ඍණ</value></data>
   <data name="Btn_Plus" xml:space="preserve"><value>ධන</value></data>
+  <data name="Btn_Home" xml:space="preserve"><value>මුල</value></data>
   <data name="Btn_Capture" xml:space="preserve"><value>ග්‍රහණය</value></data>
   <data name="Btn_GL" xml:space="preserve"><value>GL</value></data>
   <data name="Btn_GR" xml:space="preserve"><value>GR</value></data>
@@ -3729,8 +3733,16 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Key_MButton" xml:space="preserve"><value>මැද මූසික බොත්තම</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>X1 මූසික බොත්තම</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>X2 මූසික බොත්තම</value></data>
+  <data name="Key_Clear" xml:space="preserve"><value>හිස් කරන්න</value></data>
+  <data name="Key_Enter" xml:space="preserve"><value>ඇතුළත් කරන්න</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Pause" xml:space="preserve"><value>විරාමය</value></data>
   <!-- Common keys -->
   <data name="Key_Space" xml:space="preserve"><value>හිස්තැන් යතුර</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>පිටුව ඉහළට</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>පිටුව පහළට</value></data>
+  <data name="Key_End" xml:space="preserve"><value>අවසානය</value></data>
+  <data name="Key_Home" xml:space="preserve"><value>මුල</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>වම් ඊතලය</value></data>
   <data name="Key_Up" xml:space="preserve"><value>ඉහළ ඊතලය</value></data>
@@ -3739,6 +3751,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Key_Select" xml:space="preserve"><value>තෝරන්න</value></data>
   <data name="Key_Print" xml:space="preserve"><value>මුද්‍රණය</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>ක්‍රියාත්මක කරන්න</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>තිරය මුද්‍රණය</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>ඇතුළු කරන්න</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>මකන්න</value></data>
   <data name="Key_Help" xml:space="preserve"><value>උදව්</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>වම් Windows</value></data>
@@ -3752,14 +3767,24 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Key_NonConvert" xml:space="preserve"><value>පරිවර්තනය නැත</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>පරිවර්තනය</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
+  <data name="AnalogKey_IntlHash" xml:space="preserve"><value>ජාත්‍යන්තර #</value></data>
+  <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>ජාත්‍යන්තර \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>අමතර යතුර {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>යතුර {0}</value></data>
+  <data name="AnalogKey_IntlRo" xml:space="preserve"><value>ජාත්‍යන්තර Ro</value></data>
+  <data name="AnalogKey_IntlYen" xml:space="preserve"><value>ජාත්‍යන්තර ¥</value></data>
   <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>වම් හිස්තැන</value></data>
   <data name="AnalogKey_RightSpace" xml:space="preserve"><value>දකුණු හිස්තැන</value></data>
   <data name="AnalogKey_CenterFn" xml:space="preserve"><value>මැද Fn</value></data>
   <data name="AnalogKey_RightFn" xml:space="preserve"><value>දකුණු Fn</value></data>
   <data name="AnalogKey_Position_Format" xml:space="preserve"><value>යතුරු පිහිටීම {0}</value></data>
   <data name="Key_Separator" xml:space="preserve"><value>වෙන්කරනය</value></data>
+  <data name="Key_LeftShift" xml:space="preserve"><value>වම් Shift</value></data>
+  <data name="Key_RightShift" xml:space="preserve"><value>දකුණු Shift</value></data>
+  <data name="Key_LeftCtrl" xml:space="preserve"><value>වම් Ctrl</value></data>
+  <data name="Key_RightCtrl" xml:space="preserve"><value>දකුණු Ctrl</value></data>
+  <data name="Key_LeftAlt" xml:space="preserve"><value>වම් Alt</value></data>
+  <data name="Key_RightAlt" xml:space="preserve"><value>දකුණු Alt</value></data>
   <!-- Lock keys -->
   <!-- Left/Right modifiers -->
   <!-- Browser keys -->
@@ -3814,6 +3839,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Preview_CCOutputs" xml:space="preserve"><value>CC ප්‍රතිදාන</value></data>
   <data name="Preview_NoteOutputs" xml:space="preserve"><value>ස්වර ප්‍රතිදාන</value></data>
   <data name="Preview_Stick_Format" xml:space="preserve"><value>ස්ටික් {0}</value></data>
+  <data name="Preview_Trigger_Format" xml:space="preserve"><value>ට්‍රිගර {0}</value></data>
   <data name="Preview_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Preview_Buttons" xml:space="preserve"><value>බොත්තම්</value></data>
   <data name="Preview_POV_Format" xml:space="preserve"><value>POV {0}</value></data>
@@ -4626,7 +4652,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>ස්ථරය මාරු කරන්න</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma වර්ණය සකසන්න</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>මෙම අතථ්‍ය පාලකයට පවරා ඇති Razer උපාංග සහ ඒවායේ වර්ගවල අනෙකුත් සෑම Razer උපාංගයක්ම, ක්‍රියාව ක්‍රියාත්මක වන අතරතුර එක් වර්ණයකින් වර්ණ ගන්වයි.</value></data>
-  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ඉහත කාලසීමාව සඳහා, මෙම අතථ්‍ය පාලකයට පවරා ඇති Razer උපාංග සහ ඒවායේ වර්ගවල අනෙකුත් සෑම Razer උපාංගයක් මතම, නැතහොත් Razer Chroma පේළිය පවරා ඇති විට සෑම Razer උපාංගයක් මතම මෙම වර්ණය යොදයි. එය ඕනෑම අතථ්‍ය පාලකයක් ආලෝකය සහ ශබ්දය යටතේ සකසන ආලෝකකරණය අභිබවා යන අතර, පසුව ආලෝකකරණය ආපසු භාර දෙයි. ට්‍රිගරය ඔබාගෙන සිටින තාක් වර්ණය රඳවා ගැනීමට, While Held සමඟ Until Release භාවිත කරන්න. මැක්‍රෝ දෙකක් එකවර වර්ණ යොදන විට, ලැයිස්තුවේ පහළින් ඇති එක ජය ගනී, එබැවින් සම්පූර්ණ එබීමේ මැක්‍රෝව එහි මෘදු එබීමේ නිවුන් මැක්‍රෝවට පහළින් තබන්න. අතථ්‍ය පාලක දෙකක මැක්‍රෝ එකම වර්ගයේ Razer උපාංගයක් වර්ණ ගන්වන විට, කුඩා ක්‍රීඩක අංකය ජය ගනී. Razer Synapse ක්‍රියාත්මක විය යුතුය.</value></data>
+  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ඉහත කාලසීමාව සඳහා, මෙම අතථ්‍ය පාලකයට පවරා ඇති Razer උපාංග සහ ඒවායේ වර්ගවල අනෙකුත් සෑම Razer උපාංගයක් මතම, නැතහොත් Razer Chroma පේළිය පවරා ඇති විට සෑම Razer උපාංගයක් මතම මෙම වර්ණය යොදයි. එය ඕනෑම අතථ්‍ය පාලකයක් ආලෝකය සහ ශබ්දය යටතේ සකසන ආලෝකකරණය අභිබවා යන අතර, පසුව ආලෝකකරණය ආපසු භාර දෙයි. ට්‍රිගරය ඔබාගෙන සිටින තාක් වර්ණය රඳවා ගැනීමට, “ඔබාගෙන සිටින අතරතුර” සමඟ “මුදා හරින තුරු” භාවිත කරන්න. මැක්‍රෝ දෙකක් එකවර වර්ණ යොදන විට, ලැයිස්තුවේ පහළින් ඇති එක ජය ගනී, එබැවින් සම්පූර්ණ එබීමේ මැක්‍රෝව එහි මෘදු එබීමේ නිවුන් මැක්‍රෝවට පහළින් තබන්න. අතථ්‍ය පාලක දෙකක මැක්‍රෝ එකම වර්ගයේ Razer උපාංගයක් වර්ණ ගන්වන විට, කුඩා ක්‍රීඩක අංකය ජය ගනී. Razer Synapse ක්‍රියාත්මක විය යුතුය.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Dreamcast තිරය පෙන්වන්න</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Tooltip" xml:space="preserve"><value>මෙම ස්ලොට් එකට ආදානය සපයන Bliss-Box තොටක ඇති සෑම Dreamcast පෑඩ් එකකම VMU මත පින්තූර වාදනය කර, පසුව සෑම තොටක්ම එහිම තිර සැකසුමට ආපසු ලබා දෙයි.</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Dreamcast පින්තූර පෙන්වන්න: {0} × {1} ms, පුනරාවර්තන ගණන {2}</value></data>
@@ -4926,7 +4952,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>යතුර ටොගල් කරන්න</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>සෑම ක්‍රියාත්මක වීමක්ම යතුර රඳවයි හෝ මුදා හරියි. රඳවා ඇති යතුරක් ඊළඟ ක්‍රියාත්මක වීම තෙක් හෝ මැක්‍රෝව අක්‍රිය කරන තෙක් ඔබා තබා ඇත.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>අක්ෂය රඳවන්න</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>කාලසීමාව පුරා සෑම රාමුවකම අක්ෂ අගය ලියයි. Until Release පුනරාවර්තනය සමඟ, ට්‍රිගරය මුදා හරින තෙක් අක්ෂය සක්‍රියව පවතී.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>කාලසීමාව පුරා සෑම රාමුවකම අක්ෂ අගය ලියයි. “මුදා හරින තුරු” පුනරාවර්තනය සමඟ, ට්‍රිගරය මුදා හරින තෙක් අක්ෂය සක්‍රියව පවතී.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>{0} = {1} රඳවන්න ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>මූසික රෝද පියවර</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>සෑම ක්‍රියාත්මක වීමකටම එක් වෙනම මූසික රෝද පියවරක් යවයි. අගය ලකුණ සහිත පියවර ගණනයි (ධන අගය ඉහළට හෝ දකුණට අනුචලනය කරයි).</value></data>
@@ -5040,7 +5066,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Menu_Host_Custom" xml:space="preserve"><value>අභිරුචි අක්ෂ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>හැසිරවීම X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>හැසිරවීම Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>මෙනුව හැසිරවීමට ඕනෑම අක්ෂ දෙකක් පටිගත කරන්න, එක එකක් සක්‍රිය කිරීමේ ඩෙඩ්සෝන් පසු කර තල්ලු කරමින්. Opens With හිස්ව ඇති අතරතුර, එම තල්ලුව මෙනුව ද විවෘත කරයි. ජොයිස්ටික්, සුක්කානම් සහ අනෙකුත් ගේම්පෑඩ් නොවන උපාංගවල මෙනු ක්‍රියාත්මක වන්නේ මේ ආකාරයටය.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>මෙනුව හැසිරවීමට ඕනෑම අක්ෂ දෙකක් පටිගත කරන්න, එක එකක් සක්‍රිය කිරීමේ ඩෙඩ්සෝන් පසු කර තල්ලු කරමින්. “විවෘත කරන්නේ” හිස්ව ඇති අතරතුර, එම තල්ලුව මෙනුව ද විවෘත කරයි. ජොයිස්ටික්, සුක්කානම් සහ අනෙකුත් ගේම්පෑඩ් නොවන උපාංගවල මෙනු ක්‍රියාත්මක වන්නේ මේ ආකාරයටය.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ක්ලික් ආදානය</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“ක්ලික් කළ විට” සහ “ක්ලික් මුදා හරින විට” ක්‍රියාත්මක ප්‍රකාර භාවිත කරන බොත්තම, පවරා ඇති ඕනෑම උපාංගයකින් පටිගත කළ හැක. හිස්ව තැබුවහොත් සත්කාරකයේ පෙරනිමිය තබා ගනී: ස්ටික් ක්ලික් හෝ ට්‍රැක්පෑඩ් ක්ලික්. අභිරුචි අක්ෂවලින් විවෘත වන මෙනුවලට පෙරනිමියක් නැත, එබැවින් එම ප්‍රකාර භාවිත කිරීමට එකක් පටිගත කරන්න.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(සත්කාරක පෙරනිමිය)</value></data>
@@ -5656,7 +5682,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ඩෙඩ්සෝන් හැඩ හය, Minimuino විසින්. GFDL-1.3-or-later සහ GPL-3.0-or-later, ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote IR දර්ශක හැසිරීම: තිත් යුගලයේ මධ්‍ය ලක්ෂ්‍යය, මායිම්, සංවේදක තීරුවේ ඕෆ්සෙට්, සුමට කිරීම, සහ FPS Mouse වක්‍රය, Ryochan7, Suegrini, සහ Trihy ෆෝක් සමඟ. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote IR දර්ශක හැසිරීම: තිත් යුගලයේ මධ්‍ය ලක්ෂ්‍යය, මායිම්, සංවේදක තීරුවේ ඕෆ්සෙට්, සුමට කිරීම, සහ FPS මූසික වක්‍රය, Ryochan7, Suegrini, සහ Trihy ෆෝක් සමඟ. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense අනුවර්තී ට්‍රිගර ප්‍රයෝග පිරිසැලසුම් සහ කලාප ඇසුරුම් කිරීම, C# තුළ ප්‍රතිනිෂ්පාදනය කරන ලදී, John "Nielk1" Klein විසින්.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5709,8 +5735,14 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox ආවේග ට්‍රිගර බයිට 9 වාර්තාව සහ එහි ලිවීමේ මාර්ගය, araghon007 විසින්.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 හැප්ටික් PCM ආකෘතිය, 3 kHz හි සලකුණු සහිත බිට් 16, එය සලකුණු සහිත බිට් 8 Bluetooth හැප්ටික් කේතනය නිරවුල් කළේය. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු AGPL කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX ක්‍රීඩා මොඩ් යොමු</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>ක්‍රීඩා මොඩ් පිටුපස ඇති UDP උපදෙස්, පිළිතුරු, තොට ගොනු සහ ට්‍රිගර ප්‍රයෝග බයිට, Paliverse හි නිල DSX v3.1 සහ DualSenseX v2 මොඩ් උදාහරණ, DualSenseY සහ DualSense4Rockstar (බලපත්‍රයක් ප්‍රකාශ කර නැත), DualSenseY-v2, DSZ සහ pydualsense (MIT), සහ Wujek Dualsense API සහ hbashton ගේ DS4Windows fork එකේ DSX සේවාදායකය (GPL-3.0) වෙතින් කියවා ඇත. ලේඛන පමණි, කේත කිසිවක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 හෙඩ්සෙට් යොමු</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4 Bluetooth ශ්‍රව්‍ය පිටුපස ඇති හෙඩ්ෆෝන් සහ ස්පීකර මාර්ගගත කිරීම, හඬ පරිමාවේ උපරිම සීමා, මයික්‍රෆෝන රාමුකරණය සහ වාර්තා ප්‍රකාරය DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) සහ hbashton ගේ DS4Windows fork එක (GPL-3.0) වෙතින් කියවා ඇත. SBC විකේතකයේ සංශ්ලේෂණ කවුළු Google හි libsbc (Apache-2.0) සමඟ සසඳා පරීක්ෂා කර ඇත. දෙවන මාදිලියේ USB හෙඩ්සෙට් සහ Sony හි ඇඩැප්ටරය DJm00n ගේ ControllersInfo විස්තරක ඩම්ප් (බලපත්‍රයක් ප්‍රකාශ කර නැත) සහ linux-hardware.org හි LsUSB පරීක්ෂණ (CC BY 4.0) වෙතින් කියවා ඇත. කේබලයකින් සම්බන්ධ DualShock 4 එකක ස්පීකර මාර්ගය Controllers Wiki (CC BY-SA) සහ mihaits ගේ NFSU2-SplitScreen (MIT) වෙතින් ලැබේ. ලේඛන පමණි, කේත කිසිවක් ඇතුළත් නොවේ.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch කතාබහ යොමු</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>පුරනය නොවී කතාබහ කියවීම සහ ! විධාන නීතිය, tmi.js සහ ComfyJS වෙතින් කියවන ලදී, සහ නවතම විධාන 20 පමණක් තබා ගැනීම, DougDoug හි TwitchPlays අච්චුවෙන්. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>යතුරුපුවරු තිර යොමු</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>යතුරුපුවරු තිර පිටුපස ඇති පුස්තකාල, රාමු සහ යතුරු Logitech හි LCD සහ Arx Control SDK සහ Mad Catz හි S.T.R.I.K.E. 7 SDK වෙතින් කියවා, logitech-lcd (MIT හෝ Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff සහ ArxWidgetManager (බලපත්‍රයක් ප්‍රකාශ කර නැත), Linux හි hid-lg-g15 ධාවකය (GPL-2.0-or-later), libg15, G15Interface සහ lcdproc (GPL-2.0), gnome15 (GPL-3.0) සහ G19USB (Apache-2.0) සමඟ හරස් පරීක්ෂා කර ඇත. PadForge, Logitech Gaming Software හි පුස්තකාල සහ ඔබ බාගත කරන හෝ තෝරන Strike7API.dll පූරණය කරන අතර, ඒ කිසිවකින් කේත කිසිවක් ඇතුළත් නොකරයි.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>යතුරුපුවරු තිර</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech හි GamePanel යතුරුපුවරු සහ Mad Catz S.T.R.I.K.E. 7 තුළ ඇති තිර මත ද, Logitech Arx Control හරහා දුරකථනයක් මත ද අඳියි: පැතිකඩ, ඔරලෝසුවක්, ක්‍රීඩා කාලය, විරාම ඔරලෝසුවක්, පින්තූරයක්, නැතහොත් DualShock 4 හෝ DualSense ලයිට්බාර් එකක වර්ණය. සෑම තිරයකටම උපාංග පිටුවේ එහිම පේළියක් ලැබේ, එහිදී එය පෙන්වන දේ ඔබ සකසයි. තිරයක් අසල ඇති යතුරු එහි පේළියේ බොත්තම් වේ.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>යතුරුපුවරු තිර පාලනය කරන්න</value></data>
@@ -6275,6 +6307,8 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Import_Confirm" xml:space="preserve"><value>ආනයනය කරන්න</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ක්ලින්ගොන් සහ සින්ඩරින් මූලාශ්‍ර</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ක්ලින්ගොන් සහ සින්ඩරින් පරිවර්තනවල වචන, boQwI' පිටුපස ඇති ශබ්දකෝෂය වන klingon-assistant-data (Apache-2.0) සහ Paul Strack ගේ එල්ෆ් ශබ්දකෝෂය වන Eldamo (CC BY 4.0) සමඟ සසඳා පරීක්ෂා කර ඇත. ශබ්දකෝෂ දත්ත පමණි, ඉන් කිසිවක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon යොමු</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon සහාය පිටුපස ඇති පුස්තකාල ඇමතුම්, හැඟීම් සහ ක්‍රීඩා බල Force Dimension හි SDK ශීර්ෂ, ලේඛන සහ උදාහරණ වෙතින් කියවා ඇත. Joystick හැඟීම FalconJoystick වෙතින් ද, Aim හැඟීම සහ කම්පනය FalconJoyForce වෙතින් ද ලැබේ (දෙකම Cyclops-11B විසිනි, බලපත්‍රයක් ප්‍රකාශ කර නැත). මේවා CHAI3D (BSD 3-Clause) සහ libnifalcon (BSD) සමඟ සසඳා පරීක්ෂා කර ඇත. Force Dimension පුස්තකාලයේ බලපත්‍රය එය නැවත බෙදා හැරීමට අයිතියක් ලබා නොදෙන බැවින්, PadForge ඔබ ස්ථාපනය කරන Force Dimension පුස්තකාලය පූරණය කරන අතර, ඒ කිසිවකින් කේත කිසිවක් ඇතුළත් නොකරයි.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense එකක බැටරි මට්ටම එහි ක්‍රීඩක ආලෝක මත පෙන්වීම පිටුපස ඇති ක්‍රීඩක ආලෝක බිට් අනුපිළිවෙළ, Ludwig Füchsl විසින්. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

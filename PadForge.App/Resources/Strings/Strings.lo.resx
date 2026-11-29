@@ -1870,7 +1870,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນນີ້ເປີດໄຟອຸປະກອນດ້ວຍໂໝດດຽວກັນກັບແຖບໄຟ DualSense ທີ່ຕັ້ງຢູ່ນີ້ສຳລັບຕົວຄວບຄຸມນີ້ເທົ່ານັ້ນ. ເທິງຕົວຄວບຄຸມສະເໝືອນ PlayStation, ເກມທີ່ຂຽນແຖບໄຟຈະຄວບຄຸມແທນ ຄືກັບທີ່ມັນເຮັດເທິງ DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ຄວບຄຸມແສງໄຟຂອງອຸປະກອນນີ້</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ການຄວບຄຸມແສງໄຟ</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ປິດ ຈະຢຸດຕົວຄວບຄຸມສະເໝືອນນີ້ບໍ່ໃຫ້ເປີດໄຟອຸປະກອນ. ແຖວຂອງຜູ້ຜະລິດ ຫຼື ອຸປະກອນອື່ນປະເພດດຽວກັນທີ່ເປີດໄຟຜ່ານຊອບແວດຽວກັນ ຍັງສາມາດຕັ້ງສີຂອງມັນໄດ້. ມາໂຄຣ Set Chroma Color ເທິງຕົວຄວບຄຸມສະເໝືອນນີ້ຍັງທາສີອຸປະກອນ Razer ໄດ້.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ປິດ ຈະຢຸດຕົວຄວບຄຸມສະເໝືອນນີ້ບໍ່ໃຫ້ເປີດໄຟອຸປະກອນ. ແຖວຂອງຜູ້ຜະລິດ ຫຼື ອຸປະກອນອື່ນປະເພດດຽວກັນທີ່ເປີດໄຟຜ່ານຊອບແວດຽວກັນ ຍັງສາມາດຕັ້ງສີຂອງມັນໄດ້. ມາໂຄຣ ຕັ້ງສີ Chroma ເທິງຕົວຄວບຄຸມສະເໝືອນນີ້ຍັງທາສີອຸປະກອນ Razer ໄດ້.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ລະດັບການຄວບຄຸມແສງໄຟ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>ສີເທົ່ານັ້ນ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>ສີ ແລະ ພະລັງງານແສງໄຟ</value></data>
@@ -3757,14 +3757,22 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Key_LWin" xml:space="preserve"><value>Windows ຊ້າຍ</value></data>
   <data name="Key_RWin" xml:space="preserve"><value>Windows ຂວາ</value></data>
   <data name="Key_Apps" xml:space="preserve"><value>ແອັບພລິເຄຊັນ</value></data>
+  <data name="Key_Sleep" xml:space="preserve"><value>ພັກເຄື່ອງ</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>ແປ້ນຕົວເລກ {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>\ | (ບໍ່ແມ່ນ US)</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>ບໍ່ແປງ</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>ແປງ</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
+  <data name="AnalogKey_IntlHash" xml:space="preserve"><value># ສາກົນ</value></data>
+  <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>\ ສາກົນ</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>ປຸ່ມເພີ່ມເຕີມ {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>ປຸ່ມ {0}</value></data>
+  <data name="AnalogKey_IntlRo" xml:space="preserve"><value>Ro ສາກົນ</value></data>
+  <data name="AnalogKey_IntlYen" xml:space="preserve"><value>¥ ສາກົນ</value></data>
+  <data name="AnalogKey_Henkan" xml:space="preserve"><value>ແປງ</value></data>
+  <data name="AnalogKey_Muhenkan" xml:space="preserve"><value>ບໍ່ແປງ</value></data>
   <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>ຍະຫວ່າງຊ້າຍ</value></data>
   <data name="AnalogKey_RightSpace" xml:space="preserve"><value>ຍະຫວ່າງຂວາ</value></data>
   <data name="AnalogKey_CenterFn" xml:space="preserve"><value>Fn ກາງ</value></data>
@@ -5674,7 +5682,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>ຮູບຮ່າງເດດໂຊນທັງຫົກແບບ ໂດຍ Minimuino GFDL-1.3-or-later ແລະ GPL-3.0-or-later, ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>ພຶດຕິກຳຕົວຊີ້ IR ຂອງ Wii Remote: ຈຸດກາງຂອງຄູ່ຈຸດ, ຂອບ, ການຊົດເຊີຍແຖບເຊັນເຊີ, ການເຮັດໃຫ້ລຽບ ແລະ ເສັ້ນໂຄ້ງ FPS Mouse ພ້ອມ fork ຂອງ Ryochan7, Suegrini ແລະ Trihy ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>ພຶດຕິກຳຕົວຊີ້ IR ຂອງ Wii Remote: ຈຸດກາງຂອງຄູ່ຈຸດ, ຂອບ, ການຊົດເຊີຍແຖບເຊັນເຊີ, ການເຮັດໃຫ້ລຽບ ແລະ ເສັ້ນໂຄ້ງ ເມົ້າ FPS ພ້ອມ fork ຂອງ Ryochan7, Suegrini ແລະ Trihy ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>ໂຄງສ້າງເອັບເຟັກທຣິກເກີປັບຕົວໄດ້ຂອງ DualSense ແລະ ການບັນຈຸໂຊນ ສ້າງຄືນໃນ C# ໂດຍ John "Nielk1" Klein</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5727,8 +5735,14 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_X1nputDesc" xml:space="preserve"><value>ລາຍງານ 9 ໄບຕ໌ຂອງທຣິກເກີ impulse ຂອງ Xbox ແລະ ເສັ້ນທາງການຂຽນຂອງມັນ ໂດຍ araghon007</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>ຮູບແບບ PCM ແຮັບຕິກຂອງ PS5 ແບບ 16 ບິດມີເຄື່ອງໝາຍທີ່ 3 kHz ເຊິ່ງໄດ້ຢືນຢັນການເຂົ້າລະຫັດແຮັບຕິກ Bluetooth ແບບ 8 ບິດມີເຄື່ອງໝາຍ ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ AGPL ຖືກລວມມາ</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງມອດເກມ DSX</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>ຄຳສັ່ງ UDP, ການຕອບກັບ, ໄຟລ໌ພອດ ແລະ ໄບຕ໌ເອັບເຟັກທຣິກເກີ ທີ່ຢູ່ເບື້ອງຫຼັງມອດເກມ, ອ່ານຈາກຕົວຢ່າງມອດທາງການ DSX v3.1 ແລະ DualSenseX v2 ຂອງ Paliverse, DualSenseY ແລະ DualSense4Rockstar (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ), DualSenseY-v2, DSZ ແລະ pydualsense (MIT), ແລະ Wujek Dualsense API ແລະ ເຊີບເວີ DSX ໃນ fork DS4Windows ຂອງ hbashton (GPL-3.0). ເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດແຈກຢາຍມານຳ.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງຊຸດຫູຟັງ DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>ການສົ່ງສຽງໄປຫາຫູຟັງ ແລະ ລຳໂພງ, ຂີດຈຳກັດລະດັບສຽງ, ໂຄງສ້າງຂໍ້ມູນໄມໂຄຣໂຟນ ແລະ ໂໝດລາຍງານ ທີ່ຢູ່ເບື້ອງຫຼັງສຽງ Bluetooth ຂອງ DualShock 4, ອ່ານຈາກ DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) ແລະ fork DS4Windows ຂອງ hbashton (GPL-3.0), ໂດຍກວດສອບໜ້າຕ່າງສັງເຄາະຂອງຕົວຖອດລະຫັດ SBC ທຽບກັບ libsbc ຂອງ Google (Apache-2.0), ແລະ ຊຸດຫູຟັງ USB ຂອງລຸ້ນທີສອງ ແລະ ອະແດັບເຕີຂອງ Sony ອ່ານຈາກຂໍ້ມູນ descriptor ໃນ ControllersInfo ຂອງ DJm00n (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ) ແລະ ການກວດ LsUSB ຂອງ linux-hardware.org (CC BY 4.0). ເສັ້ນທາງລຳໂພງຂອງ DualShock 4 ທີ່ຕໍ່ສາຍ ມາຈາກ Controllers Wiki (CC BY-SA) ແລະ NFSU2-SplitScreen ຂອງ mihaits (MIT). ເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດແຈກຢາຍມານຳ.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງແຊັດ Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ການອ່ານແຊັດໂດຍບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ ແລະ ກົດຄຳສັ່ງ ! ອ້າງອີງຈາກ tmi.js ແລະ ComfyJS ແລະ ການເກັບສະເພາະ 20 ຄຳສັ່ງລ່າສຸດ ຈາກແມ່ແບບ TwitchPlays ຂອງ DougDoug. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງໜ້າຈໍແປ້ນພິມ</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>ໄລບຣາຣີ, ເຟຣມ ແລະ ປຸ່ມ ທີ່ຢູ່ເບື້ອງຫຼັງໜ້າຈໍແປ້ນພິມ, ອ່ານຈາກ SDK LCD ແລະ Arx Control ຂອງ Logitech ແລະ SDK S.T.R.I.K.E. 7 ຂອງ Mad Catz, ກວດສອບທຽບກັບ logitech-lcd (MIT ຫຼື Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff ແລະ ArxWidgetManager (ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ), ໄດຣເວີ hid-lg-g15 ຂອງ Linux (GPL-2.0-or-later), libg15, G15Interface ແລະ lcdproc (GPL-2.0), gnome15 (GPL-3.0) ແລະ G19USB (Apache-2.0). PadForge ໂຫຼດໄລບຣາຣີຂອງ Logitech Gaming Software ແລະ Strike7API.dll ທີ່ທ່ານດາວໂຫຼດ ຫຼື ເລືອກ, ແລະ ບໍ່ແຈກຢາຍໂຄດຈາກອັນໃດເລີຍ.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>ໜ້າຈໍແປ້ນພິມ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>ແຕ້ມລົງເທິງໜ້າຈໍທີ່ມີໃນແປ້ນພິມ GamePanel ຂອງ Logitech ແລະ Mad Catz S.T.R.I.K.E. 7, ແລະ ເທິງໂທລະສັບຜ່ານ Logitech Arx Control: ໂປຣໄຟລ໌, ໂມງ, ເວລາຫຼິ້ນ, ໂມງຈັບເວລາ, ຮູບ, ຫຼື ສີແຖບໄຟຂອງ DualShock 4 ຫຼື DualSense. ແຕ່ລະໜ້າຈໍມີແຖວຂອງມັນເອງໃນໜ້າ ອຸປະກອນ, ບ່ອນທີ່ທ່ານກຳນົດສິ່ງທີ່ມັນສະແດງ. ປຸ່ມທີ່ຢູ່ຂ້າງໜ້າຈໍແມ່ນປຸ່ມຂອງແຖວນັ້ນ.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>ຄວບຄຸມໜ້າຈໍແປ້ນພິມ</value></data>
@@ -6292,6 +6306,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Import_Confirm" xml:space="preserve"><value>ນຳເຂົ້າ</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງພາສາຄລິງກອນ ແລະ ຊິນດາຣິນ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ຄຳສັບຂອງການແປພາສາຄລິງກອນ ແລະ ຊິນດາຣິນ, ກວດສອບກັບ klingon-assistant-data (Apache-2.0), ວັດຈະນານຸກົມເບື້ອງຫຼັງ boQwI', ແລະ Eldamo (CC BY 4.0), ພົດຈະນານຸກົມພາສາເອວຟ໌ຂອງ Paul Strack. ເປັນຂໍ້ມູນວັດຈະນານຸກົມເທົ່ານັ້ນ, ບໍ່ມີສ່ວນໃດຖືກລວມມາ.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງ Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>ການເອີ້ນໃຊ້ໄລບຣາຣີ, ຄວາມຮູ້ສຶກ ແລະ ແຮງໃນເກມ ທີ່ຢູ່ເບື້ອງຫຼັງການຮອງຮັບ Novint Falcon, ອ່ານຈາກໄຟລ໌ header ຂອງ SDK, ເອກະສານ ແລະ ຕົວຢ່າງຂອງ Force Dimension, ໂດຍຄວາມຮູ້ສຶກ Joystick ມາຈາກ FalconJoystick ແລະ ຄວາມຮູ້ສຶກ Aim ກັບການສັ່ນມາຈາກ FalconJoyForce (ທັງສອງໂດຍ Cyclops-11B, ບໍ່ໄດ້ເຜີຍແຜ່ໃບອະນຸຍາດ), ກວດສອບທຽບກັບ CHAI3D (BSD 3-Clause) ແລະ libnifalcon (BSD). PadForge ໂຫຼດໄລບຣາຣີ Force Dimension ທີ່ທ່ານຕິດຕັ້ງ ເພາະໃບອະນຸຍາດຂອງມັນບໍ່ໃຫ້ສິດແຈກຢາຍຕໍ່, ແລະ ບໍ່ແຈກຢາຍໂຄດຈາກອັນໃດເລີຍ.</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>ລຳດັບບິດຂອງໄຟຜູ້ຫຼິ້ນ ທີ່ຢູ່ເບື້ອງຫຼັງການສະແດງລະດັບແບັດເຕີຣີຂອງ DualSense ເທິງໄຟຜູ້ຫຼິ້ນ ໂດຍ Ludwig Füchsl. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
   <data name="About_KodiDesc" xml:space="preserve"><value>ການຄວບຄຸມວິດີໂອເຕັມຈໍໃນ keymap ຈອຍສະຕິກຂອງມັນ ທີ່ຢູ່ເບື້ອງຫຼັງໂປຣໄຟລ໌ເລີ່ມຕົ້ນ “ຣີໂໝດມີເດຍ”. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
   <data name="About_MenuRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງເມນູ</value></data>

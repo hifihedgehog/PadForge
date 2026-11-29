@@ -65,15 +65,30 @@
   <data name="Common_Add" xml:space="preserve"><value>Fa ka ho</value></data>
   <data name="Common_Remove" xml:space="preserve"><value>Yi fi mu</value></data>
   <data name="Common_OK" xml:space="preserve"><value>Yoo</value></data>
+  <data name="Common_Install" xml:space="preserve"><value>Fa gu so</value></data>
+  <data name="Common_Uninstall" xml:space="preserve"><value>Yi fi hɔ</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Yɛ no foforo</value></data>
   <data name="Common_Rename" xml:space="preserve"><value>Sesa din</value></data>
+  <data name="Common_Enabled" xml:space="preserve"><value>Ɛyɛ adwuma</value></data>
+  <data name="Common_Disabled" xml:space="preserve"><value>Ɛnyɛ adwuma</value></data>
   <data name="Common_SeeAll" xml:space="preserve"><value>Hwɛ ne nyinaa</value></data>
+  <data name="Common_Installed" xml:space="preserve"><value>Wɔde agu so</value></data>
+  <data name="Common_NotInstalled" xml:space="preserve"><value>Wɔmfaa ngu so</value></data>
+  <data name="Common_NotAvailableOnArm64" xml:space="preserve"><value>Ɛnni hɔ wɔ ARM64 so</value></data>
   <data name="Common_Ready" xml:space="preserve"><value>Ɛyɛ krado</value></data>
   <data name="Common_Stopped" xml:space="preserve"><value>Agyae</value></data>
   <data name="Common_Running" xml:space="preserve"><value>Ɛrekɔ so</value></data>
   <data name="Common_Stopping" xml:space="preserve"><value>Ɛregyae…</value></data>
+  <data name="Status_StoppingEngine" xml:space="preserve"><value>Engine no regyae…</value></data>
+  <data name="Server_RunningOn_Format" xml:space="preserve"><value>Ɛrekɔ so wɔ {0} so</value></data>
+  <data name="Server_RunningClients_Format" xml:space="preserve"><value>Ɛrekɔ so, {0} aka ho</value></data>
+  <data name="Server_ListeningOn_Format" xml:space="preserve"><value>Ɛretie wɔ port {0} so</value></data>
+  <data name="Server_FailedToStart" xml:space="preserve"><value>Antumi amfi ase</value></data>
+  <data name="Common_Browse" xml:space="preserve"><value>Hwehwɛ…</value></data>
   <data name="Common_Proceed" xml:space="preserve"><value>Kɔ so</value></data>
   <data name="Common_Stop" xml:space="preserve"><value>Gyae</value></data>
   <data name="Common_Start" xml:space="preserve"><value>Fi ase</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Popa</value></data>
   <data name="Common_Increase" xml:space="preserve"><value>Ma ɛnkɔ soro</value></data>
   <data name="Common_Decrease" xml:space="preserve"><value>Te so</value></data>
   <data name="Common_ScrollUp" xml:space="preserve"><value>Kɔ soro</value></data>
@@ -93,14 +108,22 @@
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
+  <data name="Main_ShuttingDown" xml:space="preserve"><value>Yɛreto PadForge mu…</value></data>
+  <data name="Main_StartingUp" xml:space="preserve"><value>PadForge refi ase…</value></data>
+  <data name="Main_CleaningPreviousSession" xml:space="preserve"><value>Yɛreyi virtual controllers a ɛkaa hɔ fi bere a atwam no mu.</value></data>
+  <data name="Main_AddController" xml:space="preserve"><value>Fa controller ka ho</value></data>
   <data name="AddController_Title" xml:space="preserve"><value>Fa controller bi ka ho</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>Yɛreyi HIDMaestro…</value></data>
   <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>Wɔayi HIDMaestro.</value></data>
+  <data name="Status_HIDMaestroRemovedRestart" xml:space="preserve"><value>Wɔayi HIDMaestro. Sɛ Windows fi ase bio a, ɛbɛwie yi no.</value></data>
   <data name="Status_HIDMaestroRemovalBlocked_Format" xml:space="preserve"><value>Wɔagyae HIDMaestro yi. To {0} mu, na san yi no bio.</value></data>
+  <data name="Status_HIDMaestroRemovalFailed" xml:space="preserve"><value>Wɔayi HIDMaestro fã bi. Nhyehyɛe no kyerɛ nea ɛkaa hɔ ne nea enti.</value></data>
   <data name="Status_RemovingBthPS3" xml:space="preserve"><value>Yɛreyi BthPS3…</value></data>
   <data name="Status_BthPS3Removed" xml:space="preserve"><value>Wɔayi BthPS3.</value></data>
   <data name="Status_BthPS3RemovedRestart" xml:space="preserve"><value>Wɔayi BthPS3. Sɛ Windows fi ase bio a, ɛbɛwie yi no.</value></data>
   <data name="Status_BthPS3RemovalBlocked_Format" xml:space="preserve"><value>Yɛagyae BthPS3 yi. {0}</value></data>
+  <data name="Status_BthPS3RemovalFailed" xml:space="preserve"><value>Wɔayi BthPS3 fã bi. Nhyehyɛe no kyerɛ nea ɛkaa hɔ ne nea enti.</value></data>
+  <data name="Status_DeviceListRefreshed" xml:space="preserve"><value>Wɔayɛ devices nhyehyɛe no foforo.</value></data>
 
   <!-- ═══ MainWindow ═══ -->
 
@@ -109,11 +132,24 @@
   <data name="Status_DirectionDown" xml:space="preserve"><value>(↓ fam)</value></data>
   <data name="Status_DirectionLeft" xml:space="preserve"><value>(← benkum)</value></data>
   <data name="Status_DirectionUp" xml:space="preserve"><value>(↑ soro)</value></data>
+  <data name="Status_SDL3NotFound" xml:space="preserve"><value>Wɔanhu SDL3.dll</value></data>
+  <data name="Status_ProfileCreatedEmpty_Format" xml:space="preserve"><value>Wɔayɛ profile “{0}” (hwee nni mu).</value></data>
+  <data name="Status_ProfileCreated_Format" xml:space="preserve"><value>Wɔayɛ profile “{0}”.</value></data>
+  <data name="Status_ProfileDeleted_Format" xml:space="preserve"><value>Wɔapepa profile “{0}”.</value></data>
+  <data name="Status_ProfileUpdated_Format" xml:space="preserve"><value>Wɔayɛ profile “{0}” foforo.</value></data>
+  <data name="Status_SettingsSaved_Format" xml:space="preserve"><value>Wɔakora nhyehyɛe no wɔ {0}.</value></data>
+  <data name="Status_EngineStarted" xml:space="preserve"><value>Engine no afi ase.</value></data>
+  <data name="Status_EngineStopped" xml:space="preserve"><value>Engine no agyae.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Mfomso: {0}</value></data>
+  <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Wɔantumi anyɛ {0}.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} hyiaa mfomso bi. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Input engine no hyiaa mfomso bi. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>SDL antumi amfi ase. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
   <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>Wɔantumi ansiesie HIDMaestro. Diagnostics log no kyerɛ nea ɛma ɛbaa saa.</value></data>
+  <data name="Profiles_ShortcutMode_Next" xml:space="preserve"><value>Profile a edi so</value></data>
+  <data name="Profiles_ShortcutMode_Previous" xml:space="preserve"><value>Profile a edi kan</value></data>
+  <data name="Profiles_ShortcutMode_ToggleWindow" xml:space="preserve"><value>Kyerɛ anaa fa PadForge sie</value></data>
+  <data name="Profiles_ShortcutDevice_Any" xml:space="preserve"><value>Device biara a aka ho</value></data>
   <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (ɛnkaa ho)</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
 
@@ -121,6 +157,7 @@
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Po</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fa sie</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Sesa pad</value></data>
+  <data name="Dashboard_NoDevice" xml:space="preserve"><value>Device biara nni hɔ</value></data>
 
   <!-- ═══ Settings ═══ -->
   <data name="Settings_Title" xml:space="preserve"><value>Nhyehyɛe</value></data>
@@ -131,6 +168,8 @@
   <data name="Settings_Group_Data" xml:space="preserve"><value>Data ne Kokoamsɛm</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Hwehwɛ nhyehyɛe</value></data>
   <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Nhyehyɛe biara ne “{0}” nhyia.</value></data>
+  <data name="Settings_AppearanceDesc" xml:space="preserve"><value>Paw ahosu nhyehyɛe a wopɛ.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Ahosu nhyehyɛe</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Hann</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Esum</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Ahosu nhyehyɛe foforo…</value></data>
@@ -138,6 +177,7 @@
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Yi HIDMaestro fi hɔ</value></data>
   <data name="HIDMaestroUninstall_Reading" xml:space="preserve"><value>Yɛrekenkan nea HIDMaestro gyaw wɔ PC yi so…</value></data>
   <data name="HIDMaestroUninstall_Nothing" xml:space="preserve"><value>HIDMaestro annyaw biribiara wɔ PC yi so a wobɛyi.</value></data>
+  <data name="HIDMaestroUninstall_Blocked" xml:space="preserve"><value>Programs yi de HIDMaestro di dwuma. To wɔn mu, na afei paw Yɛ no foforo.</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Aka hɔ: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Wɔantumi ankenkan: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Wɔanyi: {0}</value></data>
@@ -172,10 +212,19 @@
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Yi BthPS3 fi hɔ</value></data>
   <data name="BthPS3Uninstall_Reading" xml:space="preserve"><value>Yɛrekenkan nea BthPS3 gyaw wɔ PC yi so…</value></data>
   <data name="BthPS3Uninstall_Nothing" xml:space="preserve"><value>BthPS3 annyaw biribiara wɔ PC yi so a wobɛyi.</value></data>
+  <data name="BthPS3Uninstall_DsHidMini" xml:space="preserve"><value>DsHidMini de drivers yi di dwuma, enti wɔtena hɔ bere a wɔde agu so no.</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Ɛda so wɔ PC yi so.</value></data>
+  <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
   <data name="Settings_MidiLine" xml:space="preserve"><value>Virtual MIDI ports ne MIDI input.</value></data>
+  <data name="Settings_MidiStatusInBox" xml:space="preserve"><value>Ɛwɔ Windows mu dedaw</value></data>
+  <data name="Settings_MidiStatusUnavailable" xml:space="preserve"><value>Ɛnni hɔ</value></data>
+  <data name="Settings_MidiStatusNotRunning" xml:space="preserve"><value>Ɛnkɔ so</value></data>
   <data name="Settings_SteamVR" xml:space="preserve"><value>SteamVR</value></data>
+  <data name="Settings_SettingsFile" xml:space="preserve"><value>Nhyehyɛe fael</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Bue folder</value></data>
+  <data name="Settings_UnsavedChanges" xml:space="preserve"><value>Nsesa a wonkoraa</value></data>
+  <data name="Settings_DiagnosticsOpenFolder" xml:space="preserve"><value>Bue log folder</value></data>
   <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>Ɛrekyerɛw nsɛm tiawa no…</value></data>
   <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Wɔakora {0}</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Wɔda so rewie recording a etwa to no.</value></data>
@@ -211,6 +260,7 @@
   <!-- ═══ About ═══ -->
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
+  <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
   <data name="About_ModernWpf" xml:space="preserve"><value>WPF UI</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
@@ -250,23 +300,76 @@
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
   <data name="About_DualSenseY" xml:space="preserve"><value>DualSenseY-v2</value></data>
+  <data name="MacroAction_Type_DisconnectController" xml:space="preserve"><value>Twa controller no so</value></data>
+  <data name="MacroAction_DisconnectController_Tooltip" xml:space="preserve"><value>Ɛtwa controller no Bluetooth link no so na ama ada. Bluetooth nko ara.</value></data>
+  <data name="MacroAction_DisconnectController_Format" xml:space="preserve"><value>Twa controller no so: {0}</value></data>
+  <data name="MacroDisconnect_Target_Label" xml:space="preserve"><value>Botaeɛ</value></data>
+  <data name="MacroDisconnect_TriggeringDevice" xml:space="preserve"><value>Device a ɛkanyan no</value></data>
+  <data name="MacroDisconnect_SpecificDevice" xml:space="preserve"><value>Device pɔtee bi</value></data>
+  <data name="MacroDisconnect_SlotDevices" xml:space="preserve"><value>Devices nyinaa a ɛwɔ slot yi so</value></data>
+  <data name="MacroDisconnect_AllDevices" xml:space="preserve"><value>Bluetooth devices nyinaa</value></data>
+  <data name="MacroDisconnect_Caveat" xml:space="preserve"><value>Bluetooth nko ara. Sɛ link no twa a, controller no da.</value></data>
+  <data name="MacroAction_Type_RunProgram" xml:space="preserve"><value>Bue program</value></data>
+  <data name="MacroAction_RunProgram_Tooltip" xml:space="preserve"><value>Bue program anaa fael bi, na fa arguments ka ho sɛ wopɛ a. Wo na wopaw nea ɛbɛyɛ adwuma.</value></data>
+  <data name="MacroAction_RunProgram_Format" xml:space="preserve"><value>Bue {0}</value></data>
+  <data name="MacroAction_RunProgram_NoProgram" xml:space="preserve"><value>(program biara nni hɔ)</value></data>
+  <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>Nkyerɛwee</value></data>
+  <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>Kyerɛw “{0}”</value></data>
+  <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(nkyerɛwee biara nni hɔ)</value></data>
+  <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Nkyerɛwee</value></data>
+  <data name="MacroAction_TextBlock_Delay" xml:space="preserve"><value>Twɛn wɔ nkyerɛwde biara ntam</value></data>
+  <data name="MacroAction_TextBlock_Delay_Tooltip" xml:space="preserve"><value>Milliseconds a ɛda nkyerɛwde a wɔkyerɛw ntam, kosi 1000. 0 kyerɛw nkyerɛwee no nyinaa prɛko pɛ.</value></data>
+  <data name="Devices_Dossier" xml:space="preserve"><value>Nsɛm a ɛfa ho</value></data>
+  <data name="Devices_QuickCharge" xml:space="preserve"><value>Twa Bluetooth so bere a wɔde USB ahyɛ mu</value></data>
+  <data name="Devices_ReadAsICade" xml:space="preserve"><value>Kenkan no sɛ iCade controller</value></data>
+  <data name="Devices_ReadAsKeyboard" xml:space="preserve"><value>Kenkan no sɛ keyboard</value></data>
+  <data name="Devices_UsioTekken" xml:space="preserve"><value>Kenkan no sɛ Tekken sticks</value></data>
+  <data name="Devices_UsioTaiko" xml:space="preserve"><value>Kenkan no sɛ Taiko twene</value></data>
+  <data name="Devices_BlissBoxPlayer" xml:space="preserve"><value>Agodifoɔ nɔma…</value></data>
+  <data name="Devices_DreamcastScreen" xml:space="preserve"><value>Dreamcast screen…</value></data>
+  <data name="BlissBoxPlayer_Title" xml:space="preserve"><value>Agodifoɔ nɔma</value></data>
 
   <!-- ═══ Device Types ═══ -->
 
   <data name="BlissBoxPlayer_Label" xml:space="preserve"><value>Agodifoɔ</value></data>
+  <data name="DreamcastScreen_Title" xml:space="preserve"><value>Dreamcast screen</value></data>
   <data name="DreamcastScreen_Mode_Label" xml:space="preserve"><value>Kyerɛ</value></data>
+  <data name="DreamcastScreen_Mode_Adapter" xml:space="preserve"><value>Adapter no mfonini</value></data>
   <data name="DreamcastScreen_Mode_ProfileName" xml:space="preserve"><value>Profile din</value></data>
+  <data name="DreamcastScreen_Mode_ProfileNumber" xml:space="preserve"><value>Profile nɔma</value></data>
   <data name="DreamcastScreen_Mode_ProfilePicture" xml:space="preserve"><value>Profile mfonini</value></data>
   <data name="DreamcastScreen_Mode_Clock" xml:space="preserve"><value>Dɔnhwerew</value></data>
+  <data name="DreamcastScreen_Mode_PlayTime" xml:space="preserve"><value>Bere a woadi agorɔ</value></data>
   <data name="DreamcastScreen_Mode_Picture" xml:space="preserve"><value>Mfonini a woapaw</value></data>
+  <data name="DreamcastScreen_Hint_ProfileName" xml:space="preserve"><value>VMU no kyerɛ profile a ɛyɛ adwuma no din, na ɛdi profile nsesaeɛ biara akyi.</value></data>
+  <data name="DreamcastScreen_Hint_ProfileNumber" xml:space="preserve"><value>VMU no kyerɛ baabi a profile a ɛyɛ adwuma no wɔ profile list no mu. Default profile no yɛ 0.</value></data>
+  <data name="DreamcastScreen_Hint_ProfilePicture" xml:space="preserve"><value>VMU no kyerɛ profile a ɛyɛ adwuma no ankasa mfonini, anaa ne din sɛ onni mfonini a. Profile biara kora ne mfonini.</value></data>
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Paw mfonini…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>Paw mfonini ma {0}…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Yi profile mfonini no</value></data>
+  <data name="DreamcastScreen_PictureFilter" xml:space="preserve"><value>Mfonini (*.png, *.bmp, *.lcd, *.vms)|*.png;*.bmp;*.lcd;*.vms|Fael nyinaa (*.*)|*.*</value></data>
+  <data name="DreamcastScreen_ImportFailed" xml:space="preserve"><value>Mfonini biara nni fael no mu a PadForge betumi akenkan.</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Gyae</value></data>
+  <data name="DevObj_ConsumerVolumeUp" xml:space="preserve"><value>Nnyegyeɛ kɔ soro</value></data>
+  <data name="DevObj_ConsumerVolumeDown" xml:space="preserve"><value>Nnyegyeɛ kɔ fam</value></data>
+  <data name="DevObj_ConsumerQuit" xml:space="preserve"><value>Fi mu</value></data>
+  <data name="DevObj_ConsumerChannelUp" xml:space="preserve"><value>Channel soro</value></data>
+  <data name="DevObj_ConsumerChannelDown" xml:space="preserve"><value>Channel fam</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Hwehwɛ</value></data>
+  <data name="DevObj_ConsumerBrowserBack" xml:space="preserve"><value>Browser akyi</value></data>
+  <data name="DevObj_ConsumerBrowserForward" xml:space="preserve"><value>Browser anim</value></data>
+  <data name="DevObj_ConsumerBrowserStop" xml:space="preserve"><value>Gyae browser</value></data>
+  <data name="Devices_AllKeyboardsMerged" xml:space="preserve"><value>Keyboards nyinaa (Wɔaka abom)</value></data>
+  <data name="Devices_AllMiceMerged" xml:space="preserve"><value>Mouse nyinaa (Wɔaka abom)</value></data>
   <!-- ═══ Devices ═══ -->
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Yi device yi ne ne nhyehyɛe fi hɔ</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Yi device</value></data>
+  <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>Wɔbɛyi {0} ne ne nhyehyɛe a wɔakora afi device list no mu.</value></data>
+  <data name="Devices_HideFromGames" xml:space="preserve"><value>Sie fi games ho (HidHide)</value></data>
+  <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Install HidHide driver no na ama option yi ayɛ adwuma</value></data>
+  <data name="Devices_RawInputState" xml:space="preserve"><value>Sɔ inputs hwɛ</value></data>
+  <data name="Devices_EmptyHint" xml:space="preserve"><value>Paw device bi na hwɛ ne nhyehyɛe na sɔ ne inputs hwɛ.</value></data>
+  <data name="Devices_AnalogKeysHint" xml:space="preserve"><value>Mia key bi na hwɛ sɛnea ɛkɔ fam.</value></data>
   <data name="Devices_POV" xml:space="preserve"><value>POV </value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
 
@@ -274,13 +377,20 @@
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>Benkum trigger</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Nifa trigger</value></data>
+  <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Sesa benkum ne nifa trigger motors</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} rehyehyɛ nkanea yi. Sɛ ɛgyae a, nhyehyɛe a ɛwɔ ha no bɛsan aba.</value></data>
+  <data name="Pad_ImpulseTriggers_TestLeftTrigger" xml:space="preserve"><value>Sɔ benkum trigger hwɛ</value></data>
+  <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>Sɔ nifa trigger hwɛ</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Reset benkum trigger</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Reset nifa trigger</value></data>
   <data name="Pad_TriggerRouting_LeftTrigger" xml:space="preserve"><value>Benkum trigger</value></data>
   <data name="Pad_TriggerRouting_RightTrigger" xml:space="preserve"><value>Nifa trigger</value></data>
+  <data name="Pad_TriggerRouting_Source" xml:space="preserve"><value>Fibea</value></data>
+  <data name="Pad_TriggerRouting_Source_None" xml:space="preserve"><value>Hwee (Adum)</value></data>
   <data name="Pad_TriggerRouting_Source_MainLeft" xml:space="preserve"><value>Benkum motor</value></data>
   <data name="Pad_TriggerRouting_Source_MainRight" xml:space="preserve"><value>Nifa motor</value></data>
+  <data name="Pad_TriggerRouting_Mode_Off" xml:space="preserve"><value>Adum</value></data>
+  <data name="Pad_ResetTriggerRouteSource" xml:space="preserve"><value>Reset fibea</value></data>
   <data name="Pad_ConstantTriggerForce_Left" xml:space="preserve"><value>Benkum trigger</value></data>
   <data name="Pad_ConstantTriggerForce_Right" xml:space="preserve"><value>Nifa trigger</value></data>
   <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Reset benkum trigger</value></data>
@@ -292,21 +402,41 @@
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Device yi</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller no nyinaa</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Stick abien no</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>Ɛretwɛn SteelSeries GG. Sɛ GG fi ase a, rumble bɛbɔ.</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Benkum trigger</value></data>
   <data name="Pad_RightTrigger" xml:space="preserve"><value>Nifa trigger</value></data>
+  <data name="Pad_AT_Off" xml:space="preserve"><value>Adum</value></data>
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Akodeɛ</value></data>
+  <data name="Pad_AT_Vibration" xml:space="preserve"><value>Wosowosow</value></data>
   <data name="Pad_AT_Strength" xml:space="preserve"><value>Ahoɔden</value></data>
+  <data name="Pad_AT_Off_Tooltip" xml:space="preserve"><value>Ɛnsiw trigger no kwan. Ɛte sɛ daa.</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Kanea</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Kanea</value></data>
+  <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Ahosuo kɔ {0} so tẽẽ.</value></data>
+  <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Ahosuo fa {0} mu.</value></data>
+  <data name="Pad_Lighting_RouteOtherControllerOnly" xml:space="preserve"><value>Virtual Controller {0} na ɛhyerɛn device yi.</value></data>
+  <data name="Pad_Lighting_RouteWaiting" xml:space="preserve"><value>Ɛretwɛn {0}. Sɛ ɛfi ase a, ahosuo bɛda adi.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
+  <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Yi ahosuo yi fi palette no so</value></data>
+  <data name="Pad_Lighting_MicLed_Off" xml:space="preserve"><value>Adum</value></data>
+  <data name="Pad_Lighting_MicLed_FollowDevice_Picker" xml:space="preserve"><value>Nnyegyeɛ device</value></data>
   <data name="Pad_Lighting_LedBrightness" xml:space="preserve"><value>LED hann</value></data>
+  <data name="Pad_Lighting_PlayerLed_Off" xml:space="preserve"><value>Adum</value></data>
+  <data name="Pad_Lighting_PlayerLed_PlayerNumber" xml:space="preserve"><value>Agodifoɔ nɔma (Default)</value></data>
   <data name="Pad_Lighting_PlayerLed_P1" xml:space="preserve"><value>Agodifoɔ 1</value></data>
   <data name="Pad_Lighting_PlayerLed_P2" xml:space="preserve"><value>Agodifoɔ 2</value></data>
   <data name="Pad_Lighting_PlayerLed_P3" xml:space="preserve"><value>Agodifoɔ 3</value></data>
   <data name="Pad_Lighting_PlayerLed_P4" xml:space="preserve"><value>Agodifoɔ 4</value></data>
   <data name="Pad_Lighting_PlayerLed_All" xml:space="preserve"><value>Ne nyinaa</value></data>
+  <data name="Pad_Lighting_PlayerLed_Brightness_High" xml:space="preserve"><value>Soro</value></data>
+  <data name="Pad_Lighting_PlayerLed_Brightness_Medium" xml:space="preserve"><value>Mfinimfini</value></data>
+  <data name="Pad_Lighting_PlayerLed_Brightness_Low" xml:space="preserve"><value>Fam</value></data>
+  <data name="Pad_Lighting_Mode_Off" xml:space="preserve"><value>Adum</value></data>
+  <data name="Pad_Lighting_Mode_PlayerNumber" xml:space="preserve"><value>Agodifoɔ nɔma (Default)</value></data>
+  <data name="Pad_Lighting_Mode_Static" xml:space="preserve"><value>Ahosuo a ɛnsesa</value></data>
+  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Adum</value></data>
 
   <!-- v3.2+ Input Reactive overlay (separate dropdown layered on top of base mode) -->
 
@@ -329,6 +459,7 @@
   <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Reset soro ano</value></data>
   <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Reset ahosuo</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Fa ahosuo ka ho</value></data>
+  <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Fa ahosuo anan a ɛyɛ default (kɔkɔɔ, ahabammono, bruu, akokɔsrade) si palette a ɛwɔ hɔ seesei no anan mu.</value></data>
   <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Yi ahosuo no fi layer biara so.</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Adum</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Ahosuo baako</value></data>
@@ -347,26 +478,55 @@
   <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} fi {2}</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Wɔde aba</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Popa</value></data>
+  <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Popa preset no?</value></data>
+  <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Wɔapopa “{0}.”</value></data>
+  <data name="ManageProfiles_ImportFromFile" xml:space="preserve"><value>Fa fi file mu bra…</value></data>
+  <data name="ManageProfiles_StatusImportFileSucceeded_Format" xml:space="preserve"><value>Wɔde fi {0} aba.</value></data>
   <data name="ManageProfiles_ProblemRefused_Format" xml:space="preserve"><value>HIDMaestro ampene nhyehyɛe yi so wɔ {1}: {0}</value></data>
+  <data name="ManageProfiles_ProblemNoDescriptor" xml:space="preserve"><value>Preset yi nni HID descriptor, enti wɔrentumi mfi mu nyɛ controller biara.</value></data>
   <data name="ManageProfiles_ProblemNotChecked_Format" xml:space="preserve"><value>PadForge antumi anhwɛ preset yi: {0}</value></data>
   <data name="ManageProfiles_StatusChecking" xml:space="preserve"><value>Ɛrehwɛ preset no…</value></data>
   <data name="ManageProfiles_StatusImportRefused_Format" xml:space="preserve"><value>Wɔamfa biribiara amma. {0}</value></data>
+  <data name="ImportFromDevice_Import" xml:space="preserve"><value>Fa bra</value></data>
+  <data name="ImportFromDevice_UnnamedDevice" xml:space="preserve"><value>(HID device a enni din)</value></data>
   <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="ImportFromDevice_StatusFound_Format" xml:space="preserve"><value>Wɔahu HID interface {0}.</value></data>
   <data name="ImportFromDevice_StatusFoundOne" xml:space="preserve"><value>Wɔahu HID interface 1.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Hwee</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Dum</value></data>
+  <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>Ɔkwan</value></data>
+  <data name="Pad_Socd_ResetMode_Tooltip" xml:space="preserve"><value>Reset ɔkwan</value></data>
+  <data name="Pad_TestLeftMotor" xml:space="preserve"><value>Mia so na sɔ benkum motor no hwɛ</value></data>
+  <data name="Pad_TestRightMotor" xml:space="preserve"><value>Mia so na sɔ nifa motor no hwɛ</value></data>
+  <data name="Pad_ResetAll" xml:space="preserve"><value>Reset ne nyinaa</value></data>
+  <data name="Pad_ClearAll" xml:space="preserve"><value>Yi ne nyinaa fi hɔ</value></data>
   <data name="Pad_Invert" xml:space="preserve"><value>Dan no ani</value></data>
   <data name="Pad_Half" xml:space="preserve"><value>Fã</value></data>
   <!-- Merge-mapping UI (Issue #61): per-source Kind dropdown + Incremental / InvertOnHold controls. -->
   <!-- Combine UI (Issue #61): per-row CombineMode dropdown + Custom formula editor + starter presets. English placeholders pending translation. -->
   <data name="Pad_Combine_AND_Name" xml:space="preserve"><value>Mmienu nyinaa</value></data>
   <data name="Pad_Combine_XOR_Name" xml:space="preserve"><value>Biako pɛ</value></data>
+  <data name="Pad_Combine_Custom_Name" xml:space="preserve"><value>Wo ankasa deɛ</value></data>
   <data name="Pad_Formula_Status_And" xml:space="preserve"><value>ne</value></data>
+  <data name="Pad_Formula_Chip_Add" xml:space="preserve"><value>Ka ho</value></data>
+  <data name="Pad_Formula_Chip_Subtract" xml:space="preserve"><value>Yi fi mu</value></data>
+  <data name="Pad_Formula_Chip_Multiply" xml:space="preserve"><value>Bɔ ho</value></data>
+  <data name="Pad_Formula_Chip_Divide" xml:space="preserve"><value>Kyɛ mu</value></data>
+  <data name="Pad_Formula_Chip_LessThan" xml:space="preserve"><value>Ɛsua sen</value></data>
+  <data name="Pad_Formula_Chip_GreaterThan" xml:space="preserve"><value>Ɛsõ sen</value></data>
+  <data name="Pad_Formula_Chip_LessOrEqual" xml:space="preserve"><value>Ɛsua sen anaa ɛyɛ pɛ</value></data>
+  <data name="Pad_Formula_Chip_GreaterOrEqual" xml:space="preserve"><value>Ɛsõ sen anaa ɛyɛ pɛ</value></data>
+  <data name="Pad_Formula_Chip_Equal" xml:space="preserve"><value>Ɛyɛ pɛ</value></data>
+  <data name="Pad_Formula_Chip_NotEqual" xml:space="preserve"><value>Ɛnyɛ pɛ</value></data>
   <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>ne</value></data>
   <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>anaa</value></data>
+  <data name="Curve_Instant" xml:space="preserve"><value>Ntɛm ara</value></data>
+  <data name="Curve_Delay" xml:space="preserve"><value>Twɛn</value></data>
+  <data name="Curve_Custom" xml:space="preserve"><value>Wo ankasa deɛ</value></data>
+  <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Mfinimfini</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Mfinimfini</value></data>
   <data name="Pad_Stick_Speed" xml:space="preserve"><value>Ahoɔhare</value></data>
   <data name="Pad_ScrollUp" xml:space="preserve"><value>Soro</value></data>
@@ -376,53 +536,182 @@
 
   <!-- ═══ Macros ═══ -->
   <data name="Macro_Name" xml:space="preserve"><value>Din</value></data>
+  <data name="Macro_OnPress" xml:space="preserve"><value>Sɛ wo mia a</value></data>
+  <data name="Macro_OnRelease" xml:space="preserve"><value>Sɛ wogyae a</value></data>
+  <data name="Macro_WhileHeld" xml:space="preserve"><value>Berɛ a wokura mu</value></data>
   <data name="Macro_Always" xml:space="preserve"><value>Daa</value></data>
+  <data name="Macro_Expression_Recipe_Single" xml:space="preserve"><value>a nko ara</value></data>
+  <data name="Macro_Expression_Recipe_Both" xml:space="preserve"><value>a ne b</value></data>
+  <data name="Macro_Expression_Recipe_Either" xml:space="preserve"><value>a anaa b</value></data>
+  <data name="Macro_Expression_Recipe_AButNotB" xml:space="preserve"><value>a nanso ɛnyɛ b</value></data>
+  <data name="Macro_Layer" xml:space="preserve"><value>Layer</value></data>
+  <data name="Macro_Layer_Any" xml:space="preserve"><value>Layer biara</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Yɛ</value></data>
+  <data name="Macro_Cat_Keyboard" xml:space="preserve"><value>Keyboard ne nkyerɛwee</value></data>
+  <data name="Macro_Cat_Mouse" xml:space="preserve"><value>Mouse</value></data>
+  <data name="Macro_Cat_Rumble" xml:space="preserve"><value>Wosowosow</value></data>
+  <data name="Macro_ButtonPress" xml:space="preserve"><value>Mia button</value></data>
+  <data name="Macro_ButtonRelease" xml:space="preserve"><value>Gyae button</value></data>
+  <data name="Macro_KeyPress" xml:space="preserve"><value>Mia key</value></data>
+  <data name="Macro_KeyRelease" xml:space="preserve"><value>Gyae key</value></data>
   <data name="Macro_Delay" xml:space="preserve"><value>Twɛn</value></data>
+  <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Mia mouse button</value></data>
+  <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Gyae mouse button</value></data>
+  <data name="Macro_Buttons" xml:space="preserve"><value>Button ahorow</value></data>
+  <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Key combo a ɛwɔ {Key1}{Key2} nhyehyɛeɛ mu. Wobɛtumi asesa.</value></data>
+  <data name="Macro_KeyComboHint" xml:space="preserve"><value>Paw key bi na fa ka ho. Nhwɛsoɔ: {Control}{Alt}{Delete}</value></data>
+  <data name="Macro_Axis" xml:space="preserve"><value>Axis</value></data>
+  <data name="Macro_LeftStickX" xml:space="preserve"><value>Benkum stick X</value></data>
+  <data name="Macro_LeftStickY" xml:space="preserve"><value>Benkum stick Y</value></data>
+  <data name="Macro_RightStickX" xml:space="preserve"><value>Nifa stick X</value></data>
+  <data name="Macro_RightStickY" xml:space="preserve"><value>Nifa stick Y</value></data>
+  <data name="Macro_LeftTrigger" xml:space="preserve"><value>Benkum trigger</value></data>
+  <data name="Macro_RightTrigger" xml:space="preserve"><value>Nifa trigger</value></data>
+  <data name="Macro_Device" xml:space="preserve"><value>Device</value></data>
   <data name="Macro_MouseLeft" xml:space="preserve"><value>Benkum</value></data>
   <data name="Macro_MouseRight" xml:space="preserve"><value>Nifa</value></data>
   <data name="Macro_MouseMiddle" xml:space="preserve"><value>Mfinimfini</value></data>
   <data name="Macro_MouseX1" xml:space="preserve"><value>X1 (Akyi)</value></data>
   <data name="Macro_MouseX2" xml:space="preserve"><value>X2 (Anim)</value></data>
   <data name="Macro_Repeat" xml:space="preserve"><value>San yɛ</value></data>
+  <data name="Macro_RepeatMode" xml:space="preserve"><value>Ɔkwan</value></data>
   <data name="Macro_Once" xml:space="preserve"><value>Prɛko</value></data>
+  <data name="Macro_UntilRelease" xml:space="preserve"><value>Kosi sɛ wobɛgyae</value></data>
+  <data name="Macro_Count" xml:space="preserve"><value>Dodoɔ</value></data>
   <data name="Macro_DelayMs" xml:space="preserve"><value>Twɛn</value></data>
+  <data name="Macro_NewMacro" xml:space="preserve"><value>Macro foforɔ</value></data>
+  <data name="Macro_RecordTrigger" xml:space="preserve"><value>Kyerɛw trigger</value></data>
   <data name="Macro_None" xml:space="preserve"><value>(hwee)</value></data>
+  <data name="Macro_DeviceAxis_Format" xml:space="preserve"><value>Device axis {0}</value></data>
+  <data name="Macro_Button_Format" xml:space="preserve"><value>Button {0}</value></data>
 
   <!-- ═══ Macro Action Display ═══ -->
   <data name="MacroAction_Release_Format" xml:space="preserve"><value>Gyae {0}</value></data>
+  <data name="MacroAction_KeyRelease_Format" xml:space="preserve"><value>Gyae keys {0}</value></data>
   <data name="MacroAction_Wait_Format" xml:space="preserve"><value>Twɛn {0} ms</value></data>
+  <data name="MacroAction_MousePress_Format" xml:space="preserve"><value>Mia mouse {0}</value></data>
+  <data name="MacroAction_MouseRelease_Format" xml:space="preserve"><value>Gyae mouse {0}</value></data>
 
   <data name="Macro_LightbarHold_Label" xml:space="preserve"><value>Kura</value></data>
   <data name="Macro_LightbarColorSource_Label" xml:space="preserve"><value>Ahosu</value></data>
+  <data name="Macro_LightbarTargetMode_Label" xml:space="preserve"><value>Ɔkwan</value></data>
+  <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>Wosow</value></data>
   <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>benkum {0}%, nifa {1}%</value></data>
+  <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>Gyae wosow</value></data>
+  <data name="MacroAction_RumbleStop" xml:space="preserve"><value>Gyae wosow</value></data>
+  <data name="MacroAction_Type_RumbleTriggerStop" xml:space="preserve"><value>Gyae trigger wosow</value></data>
+  <data name="MacroAction_RumbleTriggerStop" xml:space="preserve"><value>Gyae trigger wosow</value></data>
+  <data name="Macro_SetGyroEngaged_Mode_Label" xml:space="preserve"><value>Ɔkwan</value></data>
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="Macro_SetGyroEngaged_On" xml:space="preserve"><value>Sɔ</value></data>
   <data name="Macro_SetGyroEngaged_Off" xml:space="preserve"><value>Dum</value></data>
+  <data name="MacroAction_Type_MouseRecenter" xml:space="preserve"><value>Fa mouse no san kɔ mfinimfini</value></data>
+  <data name="MacroAction_MouseRecenter_Tooltip" xml:space="preserve"><value>Ɛde desktop cursor no kɔ monitor titiriw no mfinimfini bere a macro yi yɛ adwuma. Paw axis ahorow a ɛsan kɔ mfinimfini.</value></data>
+  <data name="MacroAction_MouseRecenter_Format" xml:space="preserve"><value>Fa mouse no san kɔ mfinimfini: {0}</value></data>
+  <data name="Macro_CursorRecenterMode_Label" xml:space="preserve"><value>Ɔkwan</value></data>
+  <data name="Macro_CursorPinMode_Label" xml:space="preserve"><value>Ɔkwan</value></data>
+  <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Fa mouse no kɔ baabi pɔtee</value></data>
+  <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Fa mouse no kɔ {0}, {1}</value></data>
+  <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>San mia key no bere a wokura mu</value></data>
+  <data name="Macro_PickOnScreen" xml:space="preserve"><value>Paw wɔ screen no so</value></data>
+  <data name="Macro_CursorClampMode_Label" xml:space="preserve"><value>Ɔkwan</value></data>
   <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Kura</value></data>
+  <data name="Macro_RumbleStrengthLeft_Label" xml:space="preserve"><value>Motor benkum</value></data>
+  <data name="Macro_RumbleStrengthRight_Label" xml:space="preserve"><value>Motor nifa</value></data>
 
   <!-- ═══ POV Directions ═══ -->
   <data name="POV_Centered" xml:space="preserve"><value>Mfinimfini</value></data>
   <data name="POV_Up" xml:space="preserve"><value>Soro</value></data>
+  <data name="POV_UpRight" xml:space="preserve"><value>Soro nifa</value></data>
   <data name="POV_Right" xml:space="preserve"><value>Nifa</value></data>
+  <data name="POV_DownRight" xml:space="preserve"><value>Fam nifa</value></data>
   <data name="POV_Down" xml:space="preserve"><value>Fam</value></data>
+  <data name="POV_DownLeft" xml:space="preserve"><value>Fam benkum</value></data>
   <data name="POV_Left" xml:space="preserve"><value>Benkum</value></data>
+  <data name="POV_UpLeft" xml:space="preserve"><value>Soro benkum</value></data>
+  <data name="POV_Any" xml:space="preserve"><value>Kwan biara</value></data>
+  <data name="Mapping_Half" xml:space="preserve"><value>Fã</value></data>
+  <data name="Mapping_POV_Format" xml:space="preserve"><value>POV {0} {1}</value></data>
 
   <!-- ═══ Mapping ═══ -->
 
   <!-- ═══ Touchpad Mapping Labels ═══ -->
   <data name="Mapping_TouchpadWindow_Center" xml:space="preserve"><value>Mfinimfini</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeUp" xml:space="preserve"><value>Twitwiw kɔ soro</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeDown" xml:space="preserve"><value>Twitwiw kɔ fam</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeLeft" xml:space="preserve"><value>Twitwiw kɔ benkum</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeRight" xml:space="preserve"><value>Twitwiw kɔ nifa</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeNE" xml:space="preserve"><value>Twitwiw kɔ soro nifa</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeNW" xml:space="preserve"><value>Twitwiw kɔ soro benkum</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeSE" xml:space="preserve"><value>Twitwiw kɔ fam nifa</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeSW" xml:space="preserve"><value>Twitwiw kɔ fam benkum</value></data>
+  <data name="Mapping_TouchpadGesture_Tap" xml:space="preserve"><value>Bɔ so</value></data>
+  <data name="Mapping_TouchpadGesture_DoubleTap" xml:space="preserve"><value>Bɔ so mprenu</value></data>
+  <data name="Mapping_TouchpadGesture_TripleTap" xml:space="preserve"><value>Bɔ so mprɛnsa</value></data>
 
   <!-- ═══ Touchpad Gesture Mapping Labels ═══ -->
   <data name="Mapping_TouchpadGesture_LongPress" xml:space="preserve"><value>Mia kyɛ</value></data>
+  <data name="Mapping_TouchpadGesture_TouchLeft" xml:space="preserve"><value>Ka benkum</value></data>
+  <data name="Mapping_TouchpadGesture_TouchRight" xml:space="preserve"><value>Ka nifa</value></data>
+  <data name="Mapping_TouchpadGesture_TouchTop" xml:space="preserve"><value>Ka soro</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeUp" xml:space="preserve"><value>Twitwiw kɔ soro (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeDown" xml:space="preserve"><value>Twitwiw kɔ fam (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeLeft" xml:space="preserve"><value>Twitwiw kɔ benkum (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeRight" xml:space="preserve"><value>Twitwiw kɔ nifa (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerTap" xml:space="preserve"><value>Bɔ so (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>D-pad soro</value></data>
+  <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>D-pad nifa</value></data>
+  <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>D-pad fam</value></data>
+  <data name="Mapping_TouchpadGesture_DPadLeft" xml:space="preserve"><value>D-pad benkum</value></data>
+  <data name="Mapping_TouchpadGesture_Pinch" xml:space="preserve"><value>Kyim (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_Spread" xml:space="preserve"><value>Trɛw (nsateaa mmienu)</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeUp" xml:space="preserve"><value>Twitwiw kɔ soro (nsateaa mmiɛnsa)</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeDown" xml:space="preserve"><value>Twitwiw kɔ fam (nsateaa mmiɛnsa)</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeLeft" xml:space="preserve"><value>Twitwiw kɔ benkum (nsateaa mmiɛnsa)</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeRight" xml:space="preserve"><value>Twitwiw kɔ nifa (nsateaa mmiɛnsa)</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerTap" xml:space="preserve"><value>Bɔ so (nsateaa mmiɛnsa)</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeUp" xml:space="preserve"><value>Twitwiw kɔ soro (nsateaa anan)</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeDown" xml:space="preserve"><value>Twitwiw kɔ fam (nsateaa anan)</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeLeft" xml:space="preserve"><value>Twitwiw kɔ benkum (nsateaa anan)</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeRight" xml:space="preserve"><value>Twitwiw kɔ nifa (nsateaa anan)</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerTap" xml:space="preserve"><value>Bɔ so (nsateaa anan)</value></data>
+  <data name="Mapping_TouchpadGesture_FiveFingerTap" xml:space="preserve"><value>Bɔ so (nsateaa anum)</value></data>
+  <data name="Mapping_TouchpadGesture_Square" xml:space="preserve"><value>Ahinanan</value></data>
+  <data name="Mapping_TouchpadGesture_Triangle" xml:space="preserve"><value>Ahinasa</value></data>
 
   <!-- ═══ Pad Touchpad Tab ═══ -->
   <data name="Pad_Touchpad_Mode_Both" xml:space="preserve"><value>Mmienu nyinaa</value></data>
   <data name="Pad_Touchpad_LongPress" xml:space="preserve"><value>Mia kyɛ</value></data>
+  <data name="Pad_Touchpad_TwoFingerSwipes" xml:space="preserve"><value>Twitwiw (nsateaa mmienu)</value></data>
+  <data name="Pad_Touchpad_PinchSpread" xml:space="preserve"><value>Kyim / Trɛw</value></data>
+  <data name="Pad_Touchpad_Rotate" xml:space="preserve"><value>Dan</value></data>
+  <data name="Pad_Touchpad_ThreeFinger" xml:space="preserve"><value>Gestures (nsateaa mmiɛnsa)</value></data>
+  <data name="Pad_Touchpad_FourFinger" xml:space="preserve"><value>Gestures (nsateaa anan)</value></data>
+  <data name="Pad_Touchpad_FiveFinger" xml:space="preserve"><value>Bɔ so (nsateaa anum)</value></data>
   <data name="Pad_Touchpad_CustomGesture_OneFinger" xml:space="preserve"><value>nsateaa 1</value></data>
   <data name="Pad_Touchpad_CustomGesture_NFingers_Format" xml:space="preserve"><value>nsateaa {0}</value></data>
   <data name="Pad_TouchpadStick_FoldHint" xml:space="preserve"><value>Fa touchpad no yɛ stick anaa D-pad</value></data>
+  <data name="Pad_Touchpad_StickDPadMode_Off" xml:space="preserve"><value>Adum</value></data>
+  <data name="Pad_Touchpad_StickDPadMode_FourWay" xml:space="preserve"><value>Akwan 4</value></data>
+  <data name="Pad_Touchpad_StickDPadMode_EightWay" xml:space="preserve"><value>Akwan 8</value></data>
+  <data name="Pad_Touchpad_MouseInvertX_Tooltip" xml:space="preserve"><value>Dan nkyɛn kankyee no ani. Sɛ nsateaa no kɔ nifa a, cursor no kɔ benkum.</value></data>
+  <data name="Pad_Touchpad_MouseInvertY_Tooltip" xml:space="preserve"><value>Dan soro ne fam kankyee no ani. Sɛ nsateaa no kɔ fam a, cursor no kɔ soro.</value></data>
+  <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>Reset twitwiw akwan 4</value></data>
+  <data name="Pad_ResetTouchpadTaps" xml:space="preserve"><value>Reset Bɔ so / Bɔ so mprenu / Bɔ so mprɛnsa</value></data>
+  <data name="Pad_ResetTouchpadLongPress" xml:space="preserve"><value>Reset mia kyɛ</value></data>
+  <data name="Pad_ResetTouchpadTwoFingerSwipes" xml:space="preserve"><value>Reset twitwiw (nsateaa mmienu)</value></data>
+  <data name="Pad_ResetTouchpadPinchSpread" xml:space="preserve"><value>Reset kyim / trɛw</value></data>
+  <data name="Pad_ResetTouchpadRotate" xml:space="preserve"><value>Reset dan</value></data>
+  <data name="Pad_ResetTouchpadThreeFinger" xml:space="preserve"><value>Reset gestures (nsateaa mmiɛnsa)</value></data>
+  <data name="Pad_ResetTouchpadFourFinger" xml:space="preserve"><value>Reset gestures (nsateaa anan)</value></data>
+  <data name="Pad_ResetTouchpadFiveFinger" xml:space="preserve"><value>Reset bɔ so (nsateaa anum)</value></data>
+  <data name="Recorder_Title" xml:space="preserve"><value>Kyerɛw gesture bi</value></data>
+  <data name="Recorder_Waiting" xml:space="preserve"><value>Twa gesture no wɔ ha.</value></data>
+  <data name="Recorder_TargetDevice_Format" xml:space="preserve"><value>Ɛrekyerɛw fi {0} so, touchpad {1}</value></data>
+  <data name="Recorder_TargetDevice_UnknownName" xml:space="preserve"><value>touchpad yi</value></data>
+  <data name="Recorder_TargetDevice_None" xml:space="preserve"><value>Touchpad no nni hɔ. Fa mouse, pɛn anaa wo nsateaa twa wɔ ha.</value></data>
+  <data name="Recorder_Drawing" xml:space="preserve"><value>Ɛretwa…</value></data>
 
   <!-- Stick / D-pad output card -->
 
@@ -447,8 +736,15 @@
   <!-- ═══ Touchpad Gesture Recorder Dialog ═══ -->
   <data name="Recorder_NameLabel" xml:space="preserve"><value>Din</value></data>
   <data name="Recorder_NamePlaceholder" xml:space="preserve"><value>To gesture yi din</value></data>
+  <data name="Recorder_Error_NameEmpty" xml:space="preserve"><value>Ɛhia din</value></data>
+  <data name="Recorder_Error_NameTooLong" xml:space="preserve"><value>Din no ware dodo (nkyerɛwde 64 pɛ)</value></data>
+  <data name="Recorder_Error_NameInvalidChar" xml:space="preserve"><value>Din no wɔ nkyerɛwde a ɛmfata</value></data>
+  <data name="Recorder_Error_NoEngine" xml:space="preserve"><value>Engine no nnyɛ adwuma. Fi engine no ase ansa na woakyerɛw.</value></data>
 
   <data name="Settings_GyroAimEngageMode_Hold" xml:space="preserve"><value>Kura</value></data>
+  <data name="Settings_GyroEngageStickSide_Right" xml:space="preserve"><value>Stick nifa</value></data>
+  <data name="Settings_GyroEngageStickSide_Left" xml:space="preserve"><value>Stick benkum</value></data>
+  <data name="Settings_GyroEngageStickSide_Either" xml:space="preserve"><value>Stick biara</value></data>
   <data name="Settings_GyroEngageStickDirection_XNeg" xml:space="preserve"><value>Benkum (X-)</value></data>
   <data name="Settings_GyroEngageStickDirection_XPos" xml:space="preserve"><value>Nifa (X+)</value></data>
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>Fam (Y-)</value></data>
@@ -466,8 +762,14 @@
   <data name="DevObj_RightStickY" xml:space="preserve"><value>Stick nifa Y</value></data>
   <data name="DevObj_RightTrigger" xml:space="preserve"><value>Trigger nifa</value></data>
   <data name="DevObj_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="DevObj_Back" xml:space="preserve"><value>Akyi</value></data>
+  <data name="DevObj_Start" xml:space="preserve"><value>Hyɛ ase</value></data>
+  <data name="DevObj_Select" xml:space="preserve"><value>Paw</value></data>
+  <data name="DevObj_ZTrigger" xml:space="preserve"><value>Trigger Z</value></data>
   <data name="DevObj_RightDPad" xml:space="preserve"><value>D-pad nifa</value></data>
   <data name="DevObj_CButton_Format" xml:space="preserve"><value>C-{0}</value></data>
+  <data name="DevObj_LeftStickButton" xml:space="preserve"><value>Stick benkum button</value></data>
+  <data name="DevObj_RightStickButton" xml:space="preserve"><value>Stick nifa button</value></data>
 
   <!-- ═══ Device Object Names (raw joystick) ═══ -->
   <data name="DevObj_XAxis" xml:space="preserve"><value>Axis X</value></data>
@@ -479,7 +781,10 @@
   <data name="DevObj_RightPaddle2" xml:space="preserve"><value>Paddle nifa 2</value></data>
   <data name="DevObj_LeftPaddle1" xml:space="preserve"><value>Paddle benkum 1</value></data>
   <data name="DevObj_LeftPaddle2" xml:space="preserve"><value>Paddle benkum 2</value></data>
+  <data name="Key_LeftBracket" xml:space="preserve"><value>Bracket benkum</value></data>
+  <data name="Key_RightBracket" xml:space="preserve"><value>Bracket nifa</value></data>
   <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation abue: programs tumi sesa profiles</value></data>
+  <data name="Profiles_NoSlots" xml:space="preserve"><value>Controller biara nni hɔ</value></data>
 
   <!-- ═══ Keyboard Key Names (OEM/Numpad operators: not already in VirtualKey section) ═══ -->
 
@@ -510,6 +815,15 @@
   <!-- ═══ Pad: Constant Force ═══ -->
   <data name="Pad_ConstantForce_X" xml:space="preserve"><value>X</value></data>
   <data name="Pad_ConstantForce_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Pad_ResetLeftMotor" xml:space="preserve"><value>Reset motor benkum</value></data>
+  <data name="Pad_ResetRightMotor" xml:space="preserve"><value>Reset motor nifa</value></data>
+  <data name="Pad_ResetAudioLeftMotor" xml:space="preserve"><value>Reset motor benkum</value></data>
+  <data name="Pad_ResetAudioRightMotor" xml:space="preserve"><value>Reset motor nifa</value></data>
+  <data name="Pad_ResetLeftTrigger" xml:space="preserve"><value>Reset benkum trigger</value></data>
+  <data name="Pad_ResetRightTrigger" xml:space="preserve"><value>Reset nifa trigger</value></data>
+  <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Reset kɔkɔɔ</value></data>
+  <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Reset ahabammono</value></data>
+  <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Reset bruu</value></data>
 
   <!-- ═══ Pad: Reset Tooltips ═══ -->
 
@@ -519,6 +833,10 @@
 
   <!-- ═══ Pad: Macro Hints ═══ -->
   <data name="Macro_AxisDirection_Any" xml:space="preserve"><value>Biara</value></data>
+  <data name="Btn_Back" xml:space="preserve"><value>Akyi</value></data>
+  <data name="Btn_Start" xml:space="preserve"><value>Hyɛ ase</value></data>
+  <data name="Btn_LeftStickButton" xml:space="preserve"><value>Stick benkum button</value></data>
+  <data name="Btn_RightStickButton" xml:space="preserve"><value>Stick nifa button</value></data>
 
   <!-- ═══ 3D View ═══ -->
 
@@ -556,8 +874,12 @@
   <data name="Btn_RightFn" xml:space="preserve"><value>Fn nifa</value></data>
   <data name="Btn_VrLeftA" xml:space="preserve"><value>A benkum</value></data>
   <data name="Btn_VrLeftB" xml:space="preserve"><value>B benkum</value></data>
+  <data name="Btn_VrLeftATouch" xml:space="preserve"><value>A benkum (Touch)</value></data>
+  <data name="Btn_VrLeftBTouch" xml:space="preserve"><value>B benkum (Touch)</value></data>
   <data name="Btn_VrRightA" xml:space="preserve"><value>A nifa</value></data>
   <data name="Btn_VrRightB" xml:space="preserve"><value>B nifa</value></data>
+  <data name="Btn_VrRightATouch" xml:space="preserve"><value>A nifa (Touch)</value></data>
+  <data name="Btn_VrRightBTouch" xml:space="preserve"><value>B nifa (Touch)</value></data>
   <data name="Vr_LeftHand" xml:space="preserve"><value>Nsa benkum</value></data>
   <data name="Vr_RightHand" xml:space="preserve"><value>Nsa nifa</value></data>
 
@@ -565,16 +887,29 @@
   <!-- Mouse VK buttons -->
   <data name="Key_LButton" xml:space="preserve"><value>Mouse button benkum</value></data>
   <data name="Key_RButton" xml:space="preserve"><value>Mouse button nifa</value></data>
+  <data name="Key_MButton" xml:space="preserve"><value>Mouse button mfinimfini</value></data>
+  <data name="Key_XButton1" xml:space="preserve"><value>Mouse button X1</value></data>
+  <data name="Key_XButton2" xml:space="preserve"><value>Mouse button X2</value></data>
   <!-- Common keys -->
   <data name="Key_Tab" xml:space="preserve"><value>Tab</value></data>
   <data name="Key_Shift" xml:space="preserve"><value>Shift</value></data>
   <data name="Key_Control" xml:space="preserve"><value>Ctrl</value></data>
   <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
   <data name="Key_Escape" xml:space="preserve"><value>Esc</value></data>
+  <data name="Key_Left" xml:space="preserve"><value>Agyan benkum</value></data>
+  <data name="Key_Up" xml:space="preserve"><value>Agyan soro</value></data>
+  <data name="Key_Right" xml:space="preserve"><value>Agyan nifa</value></data>
+  <data name="Key_Down" xml:space="preserve"><value>Arrow fam</value></data>
+  <data name="Key_Select" xml:space="preserve"><value>Paw</value></data>
+  <data name="Key_Print" xml:space="preserve"><value>Tintim</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>Pepa</value></data>
   <!-- Navigation -->
   <data name="Key_Help" xml:space="preserve"><value>Mmoa</value></data>
+  <data name="Key_LWin" xml:space="preserve"><value>Windows benkum</value></data>
+  <data name="Key_RWin" xml:space="preserve"><value>Windows nifa</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
+  <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Key a ɛka ho {0}</value></data>
   <!-- Windows keys -->
   <!-- Numpad -->
   <data name="AnalogKey_KatakanaHiragana" xml:space="preserve"><value>Katakana/Hiragana</value></data>
@@ -582,6 +917,8 @@
   <data name="AnalogKey_Muhenkan" xml:space="preserve"><value>Muhenkan</value></data>
   <data name="AnalogKey_Hangul" xml:space="preserve"><value>Hangul</value></data>
   <data name="AnalogKey_Hanja" xml:space="preserve"><value>Hanja</value></data>
+  <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>Space benkum</value></data>
+  <data name="AnalogKey_RightSpace" xml:space="preserve"><value>Space nifa</value></data>
   <data name="AnalogKey_CenterFn" xml:space="preserve"><value>Fn mfinimfini</value></data>
   <data name="AnalogKey_RightFn" xml:space="preserve"><value>Fn nifa</value></data>
   <!-- Lock keys -->
@@ -592,6 +929,24 @@
   <data name="Key_RightCtrl" xml:space="preserve"><value>Ctrl nifa</value></data>
   <data name="Key_LeftAlt" xml:space="preserve"><value>Alt benkum</value></data>
   <data name="Key_RightAlt" xml:space="preserve"><value>Alt nifa</value></data>
+  <data name="Key_BrowserBack" xml:space="preserve"><value>Browser: san kɔ akyi</value></data>
+  <data name="Key_BrowserForward" xml:space="preserve"><value>Browser: kɔ anim</value></data>
+  <data name="Key_BrowserRefresh" xml:space="preserve"><value>Browser: yɛ no foforo</value></data>
+  <data name="Key_BrowserStop" xml:space="preserve"><value>Browser: gyae</value></data>
+  <data name="Key_BrowserSearch" xml:space="preserve"><value>Browser: hwehwɛ</value></data>
+  <data name="Key_BrowserHome" xml:space="preserve"><value>Browser: fie</value></data>
+  <data name="Key_VolumeMute" xml:space="preserve"><value>Volume dum</value></data>
+  <data name="Key_VolumeDown" xml:space="preserve"><value>Volume te so</value></data>
+  <data name="Key_VolumeUp" xml:space="preserve"><value>Volume kɔ soro</value></data>
+  <data name="Key_MediaNext" xml:space="preserve"><value>Track a edi hɔ</value></data>
+  <data name="Key_MediaPrev" xml:space="preserve"><value>Track a edi kan</value></data>
+  <data name="Key_MediaStop" xml:space="preserve"><value>Gyae media</value></data>
+  <data name="Key_LaunchMediaSelect" xml:space="preserve"><value>Paw media</value></data>
+  <data name="Key_LaunchApp1" xml:space="preserve"><value>Fi application 1 ase</value></data>
+  <data name="Key_LaunchApp2" xml:space="preserve"><value>Fi application 2 ase</value></data>
+  <data name="Mouse_LeftClick" xml:space="preserve"><value>Click benkum</value></data>
+  <data name="Mouse_RightClick" xml:space="preserve"><value>Click nifa</value></data>
+  <data name="Mouse_MiddleClick" xml:space="preserve"><value>Click mfinimfini</value></data>
   <!-- Browser keys -->
   <!-- Media keys -->
 
@@ -613,14 +968,33 @@
   <data name="Preview_Trigger_Format" xml:space="preserve"><value>Trigger {0}</value></data>
   <data name="Preview_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Preview_POV_Format" xml:space="preserve"><value>POV {0}</value></data>
+  <data name="Settings_AudioRumble" xml:space="preserve"><value>Rumble a efi nnyegyeɛ mu</value></data>
 
   <!-- ═══ Audio Bass Rumble ═══ -->
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Motor benkum</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Motor nifa</value></data>
+  <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Fa layer ka ho</value></data>
+  <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Fa shift layer bi ka ho. Mapping table foforo a ɛyɛ adwuma bere a wokura button bi mu anaa wosɔ no.</value></data>
+  <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Layer din</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Din</value></data>
   <data name="Pad_Shift_DoNothing" xml:space="preserve"><value>Nyɛ hwee</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_ModeHold" xml:space="preserve"><value>Kura</value></data>
+  <data name="Pad_Shift_ModePassive" xml:space="preserve"><value>Button biara nni hɔ</value></data>
+  <data name="Pad_Shift_HintNameRequired" xml:space="preserve"><value>Ɛsɛ sɛ layer no nya din.</value></data>
+  <data name="Pad_Shift_HintNameDuplicate" xml:space="preserve"><value>Layer a ne din te saa wɔ slot yi so dedaw.</value></data>
+  <data name="Pad_Shift_HintInputRequired" xml:space="preserve"><value>Paw activator input bi.</value></data>
+  <data name="Pad_Shift_Rename" xml:space="preserve"><value>Sesa layer din…</value></data>
+  <data name="Pad_Shift_Color" xml:space="preserve"><value>Layer ahosuo</value></data>
+  <data name="Pad_ResetLayerColor" xml:space="preserve"><value>Reset layer ahosuo</value></data>
+  <data name="Pad_Shift_Icon_Tooltip" xml:space="preserve"><value>Paw emoji anaa mfonini a ɛbɛda adi wɔ flyout no so bere a layer yi reyɛ adwuma.</value></data>
+  <data name="Pad_Shift_Copy" xml:space="preserve"><value>Kɔpi layer no rows</value></data>
+  <data name="Pad_Shift_Clear" xml:space="preserve"><value>Popa layer no rows</value></data>
+  <data name="Pad_Shift_Delete" xml:space="preserve"><value>Pepa layer</value></data>
+  <data name="Pad_Shift_DeleteConfirmTitle" xml:space="preserve"><value>Pepa shift layer</value></data>
+  <data name="Pad_Shift_DeleteConfirm_Format" xml:space="preserve"><value>Pepa layer “{0}” ne ne mapping rows nyinaa? Ɛrentumi nsan mma bio.</value></data>
+  <data name="Pad_Shift_HostLayerAny" xml:space="preserve"><value>Layer biara</value></data>
+  <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Adum</value></data>
 
   <data name="Pad_Steering_Orient_Forward" xml:space="preserve"><value>Anim</value></data>
   <data name="Pad_Steering_Orient_Left" xml:space="preserve"><value>Benkum</value></data>
@@ -628,10 +1002,26 @@
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Akyi</value></data>
   <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° kosi {1}°</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Nnyegyeɛ</value></data>
+  <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Mfinimfini</value></data>
+  <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Screen no soro</value></data>
+  <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Screen no ase</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Nnyegyeɛ</value></data>
+  <data name="Pad_Audio_SourceUnavailable" xml:space="preserve"><value>(Device a ɛnni hɔ)</value></data>
+  <data name="Pad_Audio_Test" xml:space="preserve"><value>Sɔ hwɛ</value></data>
+  <data name="Pad_Audio_Test_Tooltip" xml:space="preserve"><value>Bɔ beep tiawa bi wɔ output device a wopawee no so</value></data>
+  <data name="Pad_Audio_StopAll" xml:space="preserve"><value>Gyae nnyegyeɛ nyinaa</value></data>
+  <data name="Pad_Audio_StopAll_Tooltip" xml:space="preserve"><value>Gyae macro nnyegyeɛ biara wɔ pad yi so</value></data>
+  <data name="MacroAction_Type_PlaySound" xml:space="preserve"><value>Bɔ nnyegyeɛ</value></data>
+  <data name="MacroAction_Type_SoundStop" xml:space="preserve"><value>Gyae nnyegyeɛ</value></data>
+  <data name="MacroAction_PlaySound_Format" xml:space="preserve"><value>Bɔ {0} ({1}%)</value></data>
+  <data name="Macro_Sound_File_Label" xml:space="preserve"><value>Nnyegyeɛ fael</value></data>
+  <data name="Macro_Sound_Browse" xml:space="preserve"><value>Hwehwɛ…</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Daa</value></data>
+  <data name="Pad_Audio_ToneFilter_Off" xml:space="preserve"><value>Adum</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
   <data name="About_Ds4Audio" xml:space="preserve"><value>DS4AudioStreamer</value></data>
+  <data name="Profiles_Import" xml:space="preserve"><value>Fa bra…</value></data>
+  <data name="Status_ProfileImportFailed" xml:space="preserve"><value>Fael no nyɛ PadForge profile a wotumi kenkan.</value></data>
   <data name="Emoji_Category_Hands" xml:space="preserve"><value>Nsa</value></data>
   <data name="Emoji_Category_Animals" xml:space="preserve"><value>Mmoa</value></data>
   <data name="Emoji_Category_Food" xml:space="preserve"><value>Aduane</value></data>
@@ -643,6 +1033,13 @@
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge Touchpad</value>
   </data>
+  <data name="RemoteLink_PasswordEmpty" xml:space="preserve"><value>Kyerɛw password bi.</value></data>
+  <data name="RemoteLink_PasswordMismatch" xml:space="preserve"><value>Passwords no nhyia.</value></data>
+  <data name="RemoteLink_PeerConnectedSuffix" xml:space="preserve"><value>(aka ho)</value></data>
+  <data name="RemoteLink_StatusListening" xml:space="preserve"><value>Ɛretie wɔ {0} so</value></data>
+  <data name="RemoteLink_StatusStartFailed" xml:space="preserve"><value>Antumi amfi ase: {0}</value></data>
+  <data name="Macro_Sound_BrowseFiles" xml:space="preserve"><value>Hwehwɛ fael…</value></data>
+  <data name="PickSound_Title" xml:space="preserve"><value>Paw nnyegyeɛ bi</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
@@ -667,20 +1064,63 @@
   <data name="About_WiimoteLib" xml:space="preserve"><value>WiimoteLib</value></data>
   <data name="About_JoyconSinger" xml:space="preserve"><value>joycon-singer</value></data>
   <data name="WiiPair_FamilyWii" xml:space="preserve"><value>Nintendo Wii</value></data>
+  <data name="WiiPair_Pair" xml:space="preserve"><value>Ka bɔ mu</value></data>
+  <data name="WiiPair_Searching" xml:space="preserve"><value>Ɛrehwehwɛ remote bi.</value></data>
+  <data name="WiiPair_Found" xml:space="preserve"><value>Controller a wɔahu</value></data>
+  <data name="WiiPair_NothingYet" xml:space="preserve"><value>Wɔnhuu controller biara mprempren. Hwɛ hu sɛ kanea bruu no rebɔ.</value></data>
+  <data name="WiiPair_SuccessFormat" xml:space="preserve"><value>Wɔaka {0} abɔ mu. Ɛbɛda adi wɔ wo device list no mu.</value></data>
+  <data name="WiiPair_NoBluetooth" xml:space="preserve"><value>Wɔanhu Bluetooth radio biara. Fa Bluetooth adapter bɔ so na sɔ hwɛ bio.</value></data>
+  <data name="WiiPair_Failed" xml:space="preserve"><value>Wɔantumi anwie Wii nkabom no. Sɔ hwɛ bio.</value></data>
+  <data name="WiiPair_Done" xml:space="preserve"><value>Ɛawie</value></data>
   <data name="WiiPair_FamilyDs3" xml:space="preserve"><value>Sony DualShock 3</value></data>
+  <data name="Vr_Status_Running" xml:space="preserve"><value>Ɛreyɛ adwuma</value></data>
+  <data name="SerialPair_Added" xml:space="preserve"><value>Controller a wɔde aka ho</value></data>
+  <data name="SerialPair_AddedFormat" xml:space="preserve"><value>Wɔde {0} aka ho wɔ {1} so.</value></data>
+  <data name="SerialPair_NoPorts" xml:space="preserve"><value>COM port biara nni hɔ.</value></data>
+  <data name="SerialPair_Full" xml:space="preserve"><value>PadForge kenkan serial controller 16 pɛ. Yi baako fi hɔ na woatumi de foforɔ aka ho.</value></data>
+  <data name="DjiPair_Added" xml:space="preserve"><value>Remote a wɔde aka ho</value></data>
+  <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Wɔde remote a ɛwɔ {0} no aka ho.</value></data>
+  <data name="DjiPair_Full" xml:space="preserve"><value>PadForge kenkan remote 8 pɛ wɔ network so. Yi baako fi hɔ na woatumi de foforɔ aka ho.</value></data>
+  <data name="MovePair_NoUsb" xml:space="preserve"><value>Wɔanhu PlayStation Move anaa Navigation controller biara wɔ USB so. Fa USB cable de bɔ so na sɔ hwɛ bio.</value></data>
+  <data name="Ds3Pair_Working" xml:space="preserve"><value>Ɛresiesie controller no. Ma ɛnkɔ so nka USB ho.</value></data>
+  <data name="Ds3Pair_Success" xml:space="preserve"><value>Ayɛ krado. Yi controller no fi so na mia PS button no. Ɛbɛda adi wɔ wo device list no mu.</value></data>
+  <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Wɔanhu DualShock 3 biara wɔ USB so. Fa USB cable de bɔ so na sɔ hwɛ bio.</value></data>
+  <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Bluetooth radio biara nni hɔ. Bue Bluetooth na sɔ hwɛ bio. Wohia nkabom ma agodie a cable nni mu nkutoo. Controller a wɔde cable abɔ so no yɛ adwuma a ɛnhia saa.</value></data>
+  <data name="Ds3Pair_Failed" xml:space="preserve"><value>Nkabom no anwie. Anammɔn a ɛanyɛ yie no da adi wɔ soro hɔ.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>To mu</value></data>
+  <data name="Nfc_Title" xml:space="preserve"><value>NFC tag ahorow</value></data>
+  <data name="Nfc_TapPrompt" xml:space="preserve"><value>Fa tag bi ka reader no.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Din</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>To tag yi din</value></data>
+  <data name="Nfc_RegisterButton" xml:space="preserve"><value>Kyerɛw din</value></data>
+  <data name="Nfc_RegisteredTagsHeader" xml:space="preserve"><value>Nea wɔakyerɛw din</value></data>
+  <data name="Nfc_TagCaptured" xml:space="preserve"><value>Wɔakyere tag no. Kyerɛw din bi na mia Kyerɛw din. Fa tag foforɔ ka reader no na ɛnsi eyi ananmu.</value></data>
+  <data name="Nfc_RegisteredFormat" xml:space="preserve"><value>Wɔakyerɛw “{0}” din. Fa tag foforɔ ka reader no na fa bi ka ho.</value></data>
+  <data name="Nfc_ManageButton" xml:space="preserve"><value>Kyerɛw din / Hwɛ NFC tag ahorow so</value></data>
   <data name="DeviceType_PeripheralLighting" xml:space="preserve"><value>Kanea</value></data>
+  <data name="HeadTracker_X" xml:space="preserve"><value>Ti X</value></data>
+  <data name="HeadTracker_Y" xml:space="preserve"><value>Ti Y</value></data>
+  <data name="HeadTracker_Z" xml:space="preserve"><value>Ti Z</value></data>
+  <data name="VrCtl_Primary" xml:space="preserve"><value>Button a edi kan</value></data>
+  <data name="VrCtl_Secondary" xml:space="preserve"><value>Button a ɛto so abien</value></data>
   <data name="HeadTracker_StatusOpenXr_Format" xml:space="preserve"><value>Ɛrekenkan {0}</value></data>
+  <data name="HeadTracker_StatusWaiting_Format" xml:space="preserve"><value>Ɛretwɛn tracker bi wɔ UDP port {0} so.</value></data>
+  <data name="HeadTracker_StatusUdp_Format" xml:space="preserve"><value>Ɛregye afi {0} hɔ wɔ UDP so.</value></data>
+  <data name="HeadTracker_StatusPortInUse_Format" xml:space="preserve"><value>Dwumadi foforɔ de UDP port {0} reyɛ adwuma.</value></data>
   <data name="Handheld_Title" xml:space="preserve"><value>Button a ahintaw</value></data>
+  <data name="Handheld_Intro" xml:space="preserve"><value>Kyerɛkyerɛ PadForge button bi a Windows nkyerɛ no sɛ controller. Mia no bere a wɔbisa wo.</value></data>
+  <data name="Handheld_PhaseIdle" xml:space="preserve"><value>Mfa wo nsa nka. Ɛrekenkan sɛnea ɛte bere a ɛhome…</value></data>
   <data name="Handheld_PhasePress" xml:space="preserve"><value>Mia button no na kura mu seesei.</value></data>
   <data name="Handheld_PhaseRelease" xml:space="preserve"><value>Gyae button no mu.</value></data>
   <data name="Handheld_Step_Format" xml:space="preserve"><value>Anammɔn {0} wɔ {1} mu</value></data>
+  <data name="Handheld_NothingFound" xml:space="preserve"><value>Wɔanhu nsakrae biara. Paw Fi Ase Bio, na afei mia button no na kura mu bere a wɔbisa wo.</value></data>
+  <data name="Handheld_Captured" xml:space="preserve"><value>Wɔakyere button no. Kyerɛw din bi na mia Kyerɛw din.</value></data>
   <data name="Handheld_SourceLabel" xml:space="preserve"><value>Fibea</value></data>
   <data name="Handheld_NameLabel" xml:space="preserve"><value>Din</value></data>
   <data name="Handheld_NamePlaceholder" xml:space="preserve"><value>To button yi din</value></data>
+  <data name="Handheld_RegisterButton" xml:space="preserve"><value>Kyerɛw din</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Key ahorow: {0}</value></data>
+  <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} reyɛ adwuma. Ɛbɛkɔ so ayɛ biribi wɔ button yi so kosi sɛ wobɛgyae no.</value></data>
   <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge sɔ kanea baako baako. Mia key a ɛwɔ n'ase no.</value></data>
   <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Kanea {0} redɛw. Mia key a ɛwɔ n'ase no.</value></data>
   <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Kanea {0} redɛw, na ne din de {1}. Mia key a ɛwɔ n'ase no na to no din bio.</value></data>
@@ -703,10 +1143,16 @@
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Nea wɔsoma</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>Hwehwɛ agodie</value></data>
   <data name="Workshop_Games" xml:space="preserve"><value>Agodie</value></data>
+  <data name="Workshop_NoGamesFound" xml:space="preserve"><value>Wɔanhu agodie biara wɔ Steam store so.</value></data>
   <data name="Workshop_SearchingSteam" xml:space="preserve"><value>Ɛrehwehwɛ Steam so…</value></data>
+  <data name="Workshop_Sort_Newest" xml:space="preserve"><value>Nea ɛyɛ foforɔ paa</value></data>
+  <data name="Workshop_Found_Format" xml:space="preserve"><value>Wɔahu {0}</value></data>
+  <data name="Workshop_ShowingOf_Format" xml:space="preserve"><value>Ɛrekyerɛ {0} wɔ {1} mu</value></data>
   <data name="Workshop_BackToSearch" xml:space="preserve"><value>Hwehwɛ agodie</value></data>
   <data name="Workshop_TimeToday" xml:space="preserve"><value>nnɛ</value></data>
   <data name="Workshop_TagAll" xml:space="preserve"><value>Ne nyinaa</value></data>
+  <data name="Workshop_ErrorTitle" xml:space="preserve"><value>Wɔntumi nnu Steam</value></data>
+  <data name="Workshop_ErrorBody" xml:space="preserve"><value>Wɔantumi annu Steam. Hwɛ wo nkitahodi. Profiles a woade aba dedaw no bɛkɔ so ayɛ adwuma: ɛwɔ PC yi so.</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>Sɔ hwɛ bio</value></data>
   <data name="Workshop_LegacyOpenButton" xml:space="preserve"><value>Bue wɔ Steam Workshop mu</value></data>
   <data name="Workshop_LegacyTag" xml:space="preserve"><value>Dedaw</value></data>
@@ -717,15 +1163,22 @@
   <data name="Workshop_Command_QuitGame" xml:space="preserve"><value>Gyae agodie no</value></data>
   <data name="Workshop_HoldMacroName_Format" xml:space="preserve"><value>{0} (kura)</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Kora profile</value></data>
+  <data name="Workshop_SaveAndApply" xml:space="preserve"><value>Kora na fa di dwuma</value></data>
+  <data name="Status_WorkshopCheckingUpdates" xml:space="preserve"><value>Ɛrehwehwɛ nsakrae wɔ Steam Workshop so…</value></data>
   <data name="MacroAction_AllAxes" xml:space="preserve"><value>Axis nyinaa</value></data>
+  <data name="Macro_CycleSteps_Label" xml:space="preserve"><value>Anammɔn</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Device biara)</value></data>
+  <data name="Pad_Menus" xml:space="preserve"><value>Menu ahorow</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu foforɔ</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Menu din</value></data>
   <data name="Menu_Opens_Header" xml:space="preserve"><value>Ɛbue</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Benkum stick</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Nifa stick</value></data>
+  <data name="Menu_HostHalf" xml:space="preserve"><value>Pad fa</value></data>
+  <data name="Menu_Half_Whole" xml:space="preserve"><value>Pad no nyinaa</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Benkum fa</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Nifa fa</value></data>
+  <data name="Menu_Scale" xml:space="preserve"><value>Kɛseɛ</value></data>
   <data name="Menu_AddCell" xml:space="preserve"><value>Fa cell ka ho</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Mfinimfini</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Hwee</value></data>
@@ -742,6 +1195,10 @@
   <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Reset nifa trigger</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Sɔ shakers no hwɛ</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Gyae</value></data>
+  <data name="Mapping_AnyNfcTag" xml:space="preserve"><value>NFC tag biara</value></data>
+  <data name="Mapping_AnyVoicePhrase" xml:space="preserve"><value>Nne asɛm biara</value></data>
+  <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Nne asɛm: {0}</value></data>
+  <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Kora</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Fi mu</value></data>
   <data name="About_Libinput" xml:space="preserve">
     <value>libinput</value>
@@ -757,17 +1214,28 @@
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
+  <data name="Pad_Audio_EqAdd" xml:space="preserve"><value>Fa band ka ho</value></data>
+  <data name="Pad_Audio_EqRemove" xml:space="preserve"><value>Yi band no</value></data>
+  <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Popa</value></data>
+  <data name="Pad_Audio_OutputPath_SpeakerOnly" xml:space="preserve"><value>Speaker nko ara</value></data>
   <data name="About_DuaLib" xml:space="preserve"><value>duaLib</value></data>
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
+  <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: battery {1}% na aka</value></data>
+  <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Sɔ amanneɛbɔ hwɛ</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Sɔ Amanneɛbɔ No Hwɛ</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Ɛnyɛ seesei</value></data>
+  <data name="Voice_AnyPhrase" xml:space="preserve"><value>Asɛm biara</value></data>
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Daa</value></data>
+  <data name="Voice_ModePushToTalk" xml:space="preserve"><value>Mia na kasa</value></data>
+  <data name="Voice_PhraseLabel" xml:space="preserve"><value>Asɛm</value></data>
   <data name="Voice_PhrasePlaceholder" xml:space="preserve"><value>Asɛm a wobɛka</value></data>
   <data name="Voice_NameLabel" xml:space="preserve"><value>Din</value></data>
   <data name="Voice_NamePlaceholder" xml:space="preserve"><value>Button din</value></data>
+  <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Nsɛm</value></data>
+  <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (macro a ɛte saa nni hɔ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -804,6 +1272,7 @@
   <data name="Pad_Mapping_Scope_Mouse" xml:space="preserve">
     <value>Mouse</value>
   </data>
+  <data name="Menu_IconScale" xml:space="preserve"><value>Icon kɛseɛ</value></data>
   <data name="RemoteLink_ControllersOn_Format" xml:space="preserve"><value>Controllers wɔ {0} so</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Profile a ɛreyɛ adwuma: {0}</value>
@@ -872,14 +1341,18 @@
   <data name="KeyboardScreens_Kind_Arx" xml:space="preserve"><value>Arx Control</value></data>
   <data name="KeyboardScreens_Kind_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>denam Logitech Gaming Software so</value></data>
   <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Ɛrehwɛ PadForge PlayStation Bluetooth drivers no…</value></data>
+  <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>ɛhia Logitech Gaming Software 8.52 anaa nea ɛba akyire</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Adeyɛ</value></data>
   <data name="Macro_Pan_Step" xml:space="preserve"><value>Anammɔn</value></data>
   <data name="Common_Pixels" xml:space="preserve"><value>px</value></data>
   <data name="Common_To" xml:space="preserve"><value>kosi</value></data>
   <data name="DeviceType_NovintFalcon" xml:space="preserve"><value>Novint Falcon</value></data>
+  <data name="Devices_GameModTriggers_Format" xml:space="preserve"><value>{0} rehyehyɛ controller yi triggers.</value></data>
   <data name="Devices_GameModLights_Format" xml:space="preserve"><value>{0} rehyehyɛ controller yi nkanea.</value></data>
   <data name="Devices_GameModPeripheralLights_Format" xml:space="preserve"><value>{0} rehyehyɛ device yi nkanea.</value></data>
+  <data name="Devices_GameModTriggersAndLights_Format" xml:space="preserve"><value>{0} rehyehyɛ controller yi triggers ne ne kanea.</value></data>
   <data name="Falcon_Axis_LeftRight" xml:space="preserve"><value>Benkum/Nifa</value></data>
   <data name="Falcon_Axis_UpDown" xml:space="preserve"><value>Soro/Fam</value></data>
   <data name="Falcon_Axis_InOut" xml:space="preserve"><value>Mu/Abɔnten</value></data>
@@ -887,8 +1360,11 @@
   <data name="Falcon_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Falcon_Status_PickNotLoaded" xml:space="preserve"><value>dhd64.dll a wopaw no anyɛ adwuma, enti PadForge de nea ɛwɔ soro hɔ no na ɛredi dwuma.</value></data>
   <data name="Falcon_Status_Open" xml:space="preserve"><value>abue</value></data>
+  <data name="Falcon_Status_NotFound" xml:space="preserve"><value>Wɔanhu Falcon biara. Fa ne power ne ne USB cable hyɛ mu.</value></data>
   <data name="Falcon_PickLibrary" xml:space="preserve"><value>Paw dhd64.dll…</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
+  <data name="Status_InstallingFalconDriver" xml:space="preserve"><value>Ɛde Force Dimension Falcon driver no rehyɛ mu…</value></data>
+  <data name="Status_FalconNotPluggedIn" xml:space="preserve"><value>Wɔmfaa Falcon biara nhyɛɛ mu.</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>Bɔ, wosow, gyina, ahosiesie, asasetwe</value></data>
   <data name="Pad_Falcon_Feel_Joystick" xml:space="preserve"><value>Joystick</value></data>
@@ -921,18 +1397,38 @@
   <data name="Telemetry_Game_ProjectCars2" xml:space="preserve"><value>Project CARS 2 ne Automobilista 2</value></data>
   <data name="Telemetry_Game_AssettoCorsa" xml:space="preserve"><value>Assetto Corsa ne Assetto Corsa Competizione</value></data>
   <data name="Telemetry_Game_TruckSimulator" xml:space="preserve"><value>Euro Truck Simulator 2 ne American Truck Simulator</value></data>
+  <data name="Telemetry_Status_Waiting_Format" xml:space="preserve"><value>Ɛretwɛn agorɔ wɔ UDP port {0} so.</value></data>
+  <data name="Telemetry_Status_PortInUse_Format" xml:space="preserve"><value>Program foforo de UDP port {0} redi dwuma.</value></data>
+  <data name="Telemetry_Status_WaitingSharedMemory" xml:space="preserve"><value>Ɛretwɛn Assetto Corsa anaa Assetto Corsa Competizione.</value></data>
+  <data name="Telemetry_Status_Forwarding_Format" xml:space="preserve"><value>Ɛresoma kɔ port {0} so.</value></data>
+  <data name="Telemetry_Formats_Add" xml:space="preserve"><value>Fa Format ka ho</value></data>
   <data name="Telemetry_Formats_Name" xml:space="preserve"><value>Din</value></data>
   <data name="Telemetry_Formats_KindJson" xml:space="preserve"><value>JSON</value></data>
+  <data name="Telemetry_Formats_Length" xml:space="preserve"><value>Tenten (bytes)</value></data>
   <data name="Telemetry_Target_Speed" xml:space="preserve"><value>Ahoɔhare (km/h)</value></data>
   <data name="Telemetry_Channel_SpeedMph" xml:space="preserve"><value>Ahoɔhare (mph)</value></data>
   <data name="MacroAction_TriggerEffect_SideRight" xml:space="preserve"><value>Nifa (R2)</value></data>
   <data name="MacroAction_TriggerEffect_SideLeft" xml:space="preserve"><value>Benkum (L2)</value></data>
   <data name="MacroAction_TriggerEffect_SideBoth" xml:space="preserve"><value>Mmienu nyinaa (L2 ne R2)</value></data>
+  <data name="MacroAction_TriggerEffect_VerySoft" xml:space="preserve"><value>Mmerɛw yiye</value></data>
   <data name="MacroAction_TriggerEffect_Soft" xml:space="preserve"><value>Mmerɛw</value></data>
+  <data name="MacroAction_TriggerEffect_Medium" xml:space="preserve"><value>Mfinimfini</value></data>
   <data name="MacroAction_TriggerEffect_Hard" xml:space="preserve"><value>Den</value></data>
+  <data name="MacroAction_TriggerEffect_VeryHard" xml:space="preserve"><value>Den yiye</value></data>
+  <data name="MacroAction_TriggerEffect_Hardest" xml:space="preserve"><value>Den sen biara</value></data>
+  <data name="MacroAction_TriggerEffect_FirstFoot" xml:space="preserve"><value>Nan a edi kan</value></data>
+  <data name="MacroAction_TriggerEffect_SecondFoot" xml:space="preserve"><value>Nan a ɛtɔ so mmienu</value></data>
   <data name="MacroAction_TriggerEffect_StrengthA" xml:space="preserve"><value>Ahoɔden A</value></data>
   <data name="MacroAction_TriggerEffect_StrengthB" xml:space="preserve"><value>Ahoɔden B</value></data>
+  <data name="MacroAction_TriggerEffect_StartStrength" xml:space="preserve"><value>Mfiase Ahoɔden</value></data>
+  <data name="MacroAction_TriggerEffect_EndStrength" xml:space="preserve"><value>Awieɛ Ahoɔden</value></data>
+  <data name="MacroAction_TriggerEffect_Zone_Format" xml:space="preserve"><value>Zone {0} Ahoɔden</value></data>
+  <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Ma berɛ a wɔahyɛ</value></data>
+  <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kosi sɛ wɔbɛgyae</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Berɛ</value></data>
+  <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} wɔ {1} so ma {2} ms</value></data>
+  <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} wɔ {1} so berɛ a wɔkura mu</value></data>
+  <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} wɔ {1} so kosi sɛ wɔbɛgyae</value></data>
   <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Keys</value></data>
   <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Kanea Biara</value></data>
   <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Woanyi key biara, enti action no nsɔ kanea biara.</value></data>
@@ -946,19 +1442,33 @@
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Kanea ne Nnyegyeɛ</value></data>
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macros ne Menus</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Nkaebɔ bere a steering du n'awieeɛ</value></data>
+  <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Lightbar ahosuo</value></data>
   <data name="Pad_Centering_Speed" xml:space="preserve"><value>Ahoɔhare</value></data>
   <data name="Pad_Centering_FromGame" xml:space="preserve"><value>Fi agodie no mu</value></data>
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Rumble a efi system nnyegyeɛ bass mu</value></data>
+  <data name="Settings_AudioRumbleDesc" xml:space="preserve"><value>Fa system nnyegyeɛ no bass kanyan controller no rumble.</value></data>
+  <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Ma rumble a efi nnyegyeɛ mu nyɛ adwuma</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Ɛde motor akɛseɛ no rumble kɔ triggers no so</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble a efi system nnyegyeɛ bass mu</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Kyeakyea deadzones, Controller gyinabeaɛ</value></data>
+  <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Nifa Stick)</value></data>
+  <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (Benkum Stick)</value></data>
+  <data name="Settings_FlickSnapMode_Forward" xml:space="preserve"><value>Anim nko ara</value></data>
   <data name="Pad_GestureDetection_FoldHint" xml:space="preserve"><value>Ɛsɔ touchpad yi gestures so</value></data>
+  <data name="Pad_Touchpad_GesturesEnabled" xml:space="preserve"><value>Sɔ touchpad yi gestures so</value></data>
   <data name="Pad_InBoxGestures_FoldHint" xml:space="preserve"><value>Twitwiw, bobɔ, kyim, nsɛsoɔ</value></data>
+  <data name="Pad_Touchpad_FourWaySwipes" xml:space="preserve"><value>Twitwiw akwan 4 (Soro / Fam / Benkum / Nifa)</value></data>
+  <data name="Pad_Touchpad_Taps" xml:space="preserve"><value>Bɔ so / Bɔ so mprenu / Bɔ so mprɛnsa</value></data>
   <data name="Pad_CustomGestures_FoldHint" xml:space="preserve"><value>Kyerɛw wo ankasa deɛ</value></data>
-  <data name="Pad_IndicatorLeds_FoldHint" xml:space="preserve"><value>LED hann, Agodifoɔ nhyehyɛeɛ, Mute LED kwan</value></data>
+  <data name="Pad_Touchpad_RecordNew" xml:space="preserve"><value>+ Kyerɛw gesture foforo</value></data>
+  <data name="Pad_IndicatorLeds_FoldHint" xml:space="preserve"><value>LED hann, Player Pattern, Mute LED Mode</value></data>
+  <data name="Pad_ClearMappings" xml:space="preserve"><value>Yi nhyehyɛeɛ no nyinaa</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide anaa Home button no hann</value></data>
   <data name="Pad_SoundPackages_FoldHint" xml:space="preserve"><value>Nnyegyeɛ zip files ma nnyegyeɛ macros</value></data>
+  <data name="Pad_Audio_Packages_Remove_Tooltip" xml:space="preserve"><value>Yi package a wopawee no fi list no mu. Wɔmpepa fael no.</value></data>
+  <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Paw icon bi</value></data>
   <data name="Pad_IconPackages_FoldHint" xml:space="preserve"><value>Mfonini zip files ma menu cells</value></data>
+  <data name="Pad_Menus_IconPackages_Remove_Tooltip" xml:space="preserve"><value>Yi package a wopawee no fi list no mu. Wɔmpepa fael no.</value></data>
   <data name="Pad_More_ForceFeedback" xml:space="preserve"><value>Motor biara ahoɔden, trigger rumble, Steering Angle Rumble, Constant Force</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Trigger biara ahoɔden, motor nsesaeɛ, adaptive trigger wosowosow, Constant Trigger Force</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Yi cell a ɛtwa toɔ no</value></data>
@@ -974,7 +1484,19 @@
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Axis, button ne sensor biara</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Ne controls wɔ din a scripts de frɛ wɔn no so</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Wɔmia: {0}</value></data>
+  <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Kenkan Chatpad no</value></data>
+  <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Kenkan Chatpads ne uDraw Tablets</value></data>
+  <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Kenkan Gamepads no</value></data>
+  <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Kenkan music keys no</value></data>
+  <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Ma rumble nyɛ adwuma wɔ mouse yi so</value></data>
+  <data name="Devices_DriverRestore" xml:space="preserve"><value>San fa Windows driver no ba</value></data>
   <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>San de ma Windows</value></data>
+  <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Sesa kɔ PadForge driver so</value></data>
+  <data name="Devices_DriverSwitch" xml:space="preserve"><value>Sesa driver</value></data>
+  <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Ɛresesa driver no ma {0}…</value></data>
+  <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} wɔ PadForge driver so.</value></data>
+  <data name="Status_DriverBindFailed_Format" xml:space="preserve"><value>{0} antumi ankɔ PadForge driver so.</value></data>
+  <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} asan aba ne Windows driver so.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Fa di dwuma wɔ PadForge mu nko ara</value></data>
   <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Wopɛ sɛ wokora keyboard yi wɔ PadForge mu?</value></data>
   <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Wopɛ sɛ wokora mouse yi wɔ PadForge mu?</value></data>
@@ -994,9 +1516,13 @@
   <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Fi engine no ase na fa touchpad di dwuma wɔ PadForge mu nko ara.</value></data>
   <data name="Profiles_SaveHereConfirm_Action" xml:space="preserve"><value>Sesa</value></data>
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Profile Foforo</value></data>
+  <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Din</value></data>
+  <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profile Foforo</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Wɔanhu window foforo biara a abue.</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>sɛ</value></data>
   <data name="Profiles_Shortcut_On" xml:space="preserve"><value>wɔ</value></data>
+  <data name="Status_DeviceRemoved" xml:space="preserve"><value>Wɔayi device no.</value></data>
+  <data name="Status_VCDeleted_Format" xml:space="preserve"><value>Wɔapepa Virtual Controller {0}.</value></data>
   <data name="Home_Title" xml:space="preserve"><value>Fie</value></data>
   <data name="Home_Hero_Forging" xml:space="preserve"><value>Agodi hu controller biara a ɛreyɛ adwuma.</value></data>
   <data name="Home_Hero_Idle" xml:space="preserve"><value>Engine no abue na controller biara nyɛ adwuma.</value></data>
@@ -1027,12 +1553,18 @@
   <data name="Home_FirstRun_Battery_Format" xml:space="preserve"><value>Batri {0}</value></data>
   <data name="Home_FirstRun_NoDevice" xml:space="preserve"><value>Controller biara nkaa ho</value></data>
   <data name="Home_FirstRun_NoDeviceLine" xml:space="preserve"><value>Fa cable anaa Bluetooth ka baako ho.</value></data>
+  <data name="Dashboard_EngineFlame_Running" xml:space="preserve"><value>Engine no rekɔ so. Mia so na gyae.</value></data>
+  <data name="Dashboard_EngineFlame_Idle" xml:space="preserve"><value>Engine no da hɔ kwa. Mia so na gyae.</value></data>
+  <data name="Dashboard_EngineFlame_Stopped" xml:space="preserve"><value>Engine no agyae. Mia so na fi ase.</value></data>
+  <data name="Dashboard_SlotCard_Configure" xml:space="preserve"><value>Hyehyɛ controller yi</value></data>
   <data name="Pad_AddDevice" xml:space="preserve"><value>Fa device ka ho</value></data>
   <data name="GetProfiles_Title" xml:space="preserve"><value>Nya Profiles</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Sɛ wokora a, ɛde profile a wobɛtumi asesa ka ho.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ɛdan</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Hide Devices from Games, Keep Devices Cloaked Between Launches, Whitelisted Applications</value></data>
+  <data name="Settings_AddDots" xml:space="preserve"><value>Fa ka ho…</value></data>
+  <data name="Settings_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Ɛyɛ virtual controllers no.</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Hwehwɛ wɔn a wɔboaa</value></data>
@@ -1062,8 +1594,16 @@
   <data name="Search_WhereSeparator" xml:space="preserve"><value>, </value></data>
   <data name="Search_NoResults_Format" xml:space="preserve"><value>Biribiara nni PadForge mu a ɛne “{0}” hyia.</value></data>
   <data name="Search_Docs_Format" xml:space="preserve"><value>Hwehwɛ “{0}” wɔ nkyerɛkyerɛmu no mu</value></data>
+  <data name="Main_DeleteVC" xml:space="preserve"><value>Pepa virtual controller</value></data>
   <data name="Main_Minimize" xml:space="preserve"><value>Ma ɛnyɛ ketewa</value></data>
   <data name="Main_Maximize" xml:space="preserve"><value>Ma ɛnyɛ kɛse</value></data>
+  <data name="Main_ShowPadForge" xml:space="preserve"><value>Kyerɛ PadForge</value></data>
+  <data name="Main_EngineStopped" xml:space="preserve"><value>Engine no agyae</value></data>
+  <data name="Main_AwaitingDevices" xml:space="preserve"><value>Yɛretwɛn devices</value></data>
+  <data name="Main_VcFailed" xml:space="preserve"><value>Virtual controller no anyɛ adwuma</value></data>
+  <data name="Main_Initializing" xml:space="preserve"><value>Ɛrefi ase</value></data>
+  <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controllers no yɛ adwuma</value></data>
+  <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controllers no nyɛ adwuma</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} atew</value></data>
   <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} aka ho</value></data>
   <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} aka ho, batri {1}%</value></data>
@@ -1071,16 +1611,37 @@
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Devices {0} aka ho: {1}</value></data>
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} asan aba</value></data>
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Devices {0} asan aba: {1}</value></data>
+  <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (ɛnsen {0})</value></data>
+  <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (ɛnsen {0})</value></data>
+  <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (ɛnsen {0})</value></data>
+  <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (ɛnsen {0})</value></data>
+  <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (ɛhia SteamVR)</value></data>
+  <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (ɛnsen {0})</value></data>
+  <data name="Status_InstallingHidHide" xml:space="preserve"><value>Yɛde HidHide regu so…</value></data>
+  <data name="Status_UninstallingHidHide" xml:space="preserve"><value>Yɛreyi HidHide fi hɔ…</value></data>
+  <data name="Status_DownloadingSteamVR" xml:space="preserve"><value>Yɛretwe SteamVR…</value></data>
+  <data name="Status_UninstallingSteamVR" xml:space="preserve"><value>Yɛreyi SteamVR fi hɔ…</value></data>
+  <data name="Status_SteamVRRunningCloseFirst" xml:space="preserve"><value>SteamVR rekɔ so. To mu ansa na woayi afi hɔ.</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Pepa {0}?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Wɔayi profile no ne ne auto-switch mmara no. Ɛrentumi nsan mma bio.</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Wɔayi profile no. Ɛrentumi nsan mma bio.</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Fa Nnyigyei Yi</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Yi {0} fi mu</value></data>
   <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Agorɔ no mfonini nni PC yi so.</value></data>
+  <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Executables (*.exe)|*.exe|Fael nyinaa (*.*)|*.*</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Fael nyinaa (*.*)|*.*</value></data>
   <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Programs (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Fael nyinaa (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Audio fael ne sound package ahorow|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Sound package ahorow (*.pfsounds)|*.pfsounds|Fael nyinaa (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Audio fael ahorow|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Fael nyinaa (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge sound package ahorow (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge icon package ahorow (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq profile (*.txt)|*.txt|Fael nyinaa (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Mfoni ne icon package ahorow|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Icon package ahorow (*.pficons)|*.pficons</value></data>
+  <data name="App_FatalError" xml:space="preserve"><value>PadForge: Mfomso kɛse</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Fi Ase Bio</value></data>
+  <data name="Handheld_NoneLearned" xml:space="preserve"><value>Wɔnsuaa button biara mprempren.</value></data>
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>Wɔsuaa wɔ {0} so</value></data>
+  <data name="Handheld_RegisteredFormat" xml:space="preserve"><value>Wɔakyerɛw “{0}” din. Paw Fi Ase Bio na sua foforɔ.</value></data>
   <data name="WiiPair_Step1" xml:space="preserve"><value>Bue battery kata no na mia SYNC button kɔkɔɔ no.</value></data>
   <data name="WiiPair_Step2" xml:space="preserve"><value>Ma remote no nkɔ PC yi ho mmɛn bere a ne kanea rebɔ.</value></data>
   <data name="Ds3Pair_Title" xml:space="preserve"><value>Ka DualShock 3 Bɔ Mu</value></data>
@@ -1088,7 +1649,14 @@
   <data name="SerialPair_Title" xml:space="preserve"><value>Fa Serial Controller Ka Ho</value></data>
   <data name="DjiPair_Title" xml:space="preserve"><value>Fa DJI Remote Ka Ho</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
+  <data name="Telemetry_Formats_ColName" xml:space="preserve"><value>Variable Din</value></data>
+  <data name="Telemetry_Formats_AddField" xml:space="preserve"><value>Fa Field ka ho</value></data>
+  <data name="Telemetry_Formats_RemoveField" xml:space="preserve"><value>Yi Field no fi hɔ</value></data>
+  <data name="Telemetry_Formats_ErrorName_Format" xml:space="preserve"><value>Format {0} hia din a : anaa | nni mu.</value></data>
+  <data name="Telemetry_Formats_ErrorDuplicate_Format" xml:space="preserve"><value>Formats mmienu wɔ din {0}.</value></data>
+  <data name="Telemetry_Formats_ErrorVariable_Format" xml:space="preserve"><value>Variable bi a ɛwɔ {0} mu hia din a : anaa | nni mu.</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Paw nea ɛbɛkyerɛ. Biribiara nsesa kosi sɛ wobɛkora.</value></data>
+  <data name="Status_KeyboardScreen_Format" xml:space="preserve"><value>Wɔde {0} asi {1} so.</value></data>
   <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Mfonini no akɔ controller no screen so.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Biribiara nkɔ port no so kosi sɛ wobɛkora.</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Ɛrekɔ so: {0} wɔ {1} mu</value></data>
@@ -1140,6 +1708,7 @@
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad din</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} sɛso</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Profiles a wɔde aba yi wɔ nea ɛyɛ foforo wɔ Steam Workshop so. San fa wɔn bra bio fi Nya Profiles mu na nsakrae no nka ho.</value></data>
+  <data name="Macro_TriggerHoldMs_Label" xml:space="preserve"><value>Bere a wokura mu</value></data>
   <data name="Pad_Mappings" xml:space="preserve"><value>Nhyehyɛeɛ</value></data>
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Agodie hu</value></data>
   <data name="Pad_List_NotConnected_Format" xml:space="preserve"><value>{0} nni nkitahodi</value></data>
@@ -1197,6 +1766,14 @@
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="Common_Apply" xml:space="preserve"><value>Fa di dwuma</value></data>
   <data name="Mapping_UnknownDevice" xml:space="preserve"><value>Device a wonnim</value></data>
+  <data name="Mapping_TouchpadFingerX_Format" xml:space="preserve"><value>Touchpad {0} nsateaa {1} X</value></data>
+  <data name="Mapping_TouchpadFingerY_Format" xml:space="preserve"><value>Touchpad {0} nsateaa {1} Y</value></data>
+  <data name="Mapping_TouchpadFingerXLeft_Format" xml:space="preserve"><value>Touchpad {0} nsateaa {1} X (Benkum fa)</value></data>
+  <data name="Mapping_TouchpadFingerXRight_Format" xml:space="preserve"><value>Touchpad {0} nsateaa {1} X (Nifa fa)</value></data>
+  <data name="Mapping_TouchpadFingerYLeft_Format" xml:space="preserve"><value>Touchpad {0} nsateaa {1} Y (Benkum fa)</value></data>
+  <data name="Mapping_TouchpadFingerYRight_Format" xml:space="preserve"><value>Touchpad {0} nsateaa {1} Y (Nifa fa)</value></data>
+  <data name="Mapping_TouchpadWindow_Upper" xml:space="preserve"><value>Soro fa</value></data>
+  <data name="Mapping_TouchpadWindow_Lower" xml:space="preserve"><value>Fam fa</value></data>
   <data name="Mapping_Gate" xml:space="preserve"><value>Bere a wɔmia nko ara</value></data>
   <data name="Mapping_Gate_Tooltip" xml:space="preserve"><value>Source yi kan nko ara bere a wɔmia input yi nso wɔ controller koro no ara so. Zone sɔhwɛ a efi import mu kan sɛ stick anaa trigger kwan a ɛhwɛ no.</value></data>
   <data name="Mapping_Gate2" xml:space="preserve"><value>Ne bere a wɔmia</value></data>
@@ -1204,6 +1781,8 @@
   <data name="Mapping_Gate_Pick" xml:space="preserve"><value>Sesa input</value></data>
   <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>Paw input foforo a ɛbɛtwɛn no.</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Adum</value></data>
+  <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Mouse ntɛmpɛ X</value></data>
+  <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Mouse ntɛmpɛ Y</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad a wo ankasa ayɛ no ma kuw biara kura ne kwan ntam ne screen ano a ɛbɛn no wɔ screen a ɛtrɛw sen no so, sɛnea RetroArch overlays no twe wɔn fã abien no. Yɛkenkan no sɛ nkyerɛkyerɛmu nko ara, GPL code biara nni mu.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Kora sɛso bi…</value></data>
@@ -1242,10 +1821,45 @@
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Mfonini (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Fael nyinaa (*.*)|*.*</value></data>
   <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge ntumi nkenkan saa fael no sɛ mfonini.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge fi {0} reyɛ adwuma.</value></data>
+  <data name="Settings_CheckNow" xml:space="preserve"><value>Hwɛ seesei</value></data>
+  <data name="Settings_InstallAndRestart" xml:space="preserve"><value>Fa gu so na fi ase bio</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Ɛreyɛ no foforo…</value></data>
+  <data name="Update_UpToDate_Format" xml:space="preserve"><value>PadForge {0} yɛ foforo koraa.</value></data>
+  <data name="Update_Available_Format" xml:space="preserve"><value>PadForge {0} wɔ hɔ.</value></data>
+  <data name="Update_AvailableStatusBar_Format" xml:space="preserve"><value>PadForge {0} wɔ hɔ. Fa gu so fi Nhyehyɛe mu.</value></data>
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge ampene GitHub mmuae no so. Biribiara nsesae.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge ampene mmuae a efi {0} so. Biribiara nsesae.</value></data>
+  <data name="Settings_HidHide" xml:space="preserve"><value>HidHide</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Kɔ so soma</value></data>
+  <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Controller Pak fael (*.mpk)|*.mpk|Fael nyinaa (*.*)|*.*</value></data>
+  <data name="BlissBoxJob_Closed" xml:space="preserve"><value>Port no too mu ansa na transfer no wiei.</value></data>
+  <data name="BlissBoxJob_WrongController" xml:space="preserve"><value>Eyi hia N64 controller wɔ port no mu.</value></data>
+  <data name="BlissBoxJob_NoPak" xml:space="preserve"><value>Controller Pak biara nni controller no mu.</value></data>
+  <data name="BlissBoxJob_RumblePak" xml:space="preserve"><value>Ɛno yɛ Rumble Pak, na ɛnkora saves biara.</value></data>
+  <data name="BlissBoxJob_NoReply" xml:space="preserve"><value>Adapter no annye so. Hwɛ sɛ wɔde controller no ahyɛ mu, na san sɔ hwɛ.</value></data>
+  <data name="BlissBoxJob_PlayerUnchanged" xml:space="preserve"><value>Adapter no kora n'agodifoɔ nɔma dada no. San sɔ hwɛ.</value></data>
+  <data name="Status_PakReading_Format" xml:space="preserve"><value>Ɛrekenkan Controller Pak no: {0:P0}</value></data>
+  <data name="Status_PakWriting_Format" xml:space="preserve"><value>Ɛrekyerɛw Controller Pak no: {0:P0}</value></data>
+  <data name="Status_PakSaved_Format" xml:space="preserve"><value>Wɔakora Controller Pak no wɔ {0}.</value></data>
+  <data name="Status_PakFileFailed_Format" xml:space="preserve"><value>Wɔantumi amfa fael no anni dwuma: {0}</value></data>
+  <data name="Status_PakWrongSize_Format" xml:space="preserve"><value>Controller Pak fael yɛ bytes 32,768. Eyi yɛ {0:N0}.</value></data>
+  <data name="Status_UsioTekken" xml:space="preserve"><value>Ɛrekenkan Namco USIO no sɛ Tekken sticks anan.</value></data>
+  <data name="Status_UsioTaiko" xml:space="preserve"><value>Ɛrekenkan Namco USIO no sɛ Taiko twene abien.</value></data>
+  <data name="Status_ICadeOn_Format" xml:space="preserve"><value>Ɛrekenkan {0} sɛ iCade controller.</value></data>
+  <data name="Status_ICadeOff_Format" xml:space="preserve"><value>Ɛrekenkan {0} sɛ keyboard bio.</value></data>
+  <data name="GunCalibration_Instruction" xml:space="preserve"><value>Fa tuo no kyerɛ botaeɛ no so na twe trigger no.</value></data>
+  <data name="GunCalibration_Progress" xml:space="preserve"><value>Botaeɛ {0} wɔ {1} mu</value></data>
+  <data name="GunCalibration_OffScreen" xml:space="preserve"><value>Tuo no anhu screen no. Fa kyerɛ botaeɛ no so na san twe trigger no.</value></data>
+  <data name="GunCalibration_Cancel" xml:space="preserve"><value>Esc, A, anaa B ma ɛgyae.</value></data>
+  <data name="GunCalibration_WiiInstruction" xml:space="preserve"><value>Fa Wii Remote no kyerɛ botaeɛ no so na mia B.</value></data>
+  <data name="GunCalibration_WiiOffScreen" xml:space="preserve"><value>Wii Remote no anhu sensor bar no. Fa kyerɛ botaeɛ no so na san mia B.</value></data>
+  <data name="GunCalibration_WiiCancel" xml:space="preserve"><value>Esc anaa Home ma ɛgyae.</value></data>
+  <data name="DevObj_ConsumerMenuUp" xml:space="preserve"><value>Menu soro</value></data>
+  <data name="DevObj_ConsumerMenuDown" xml:space="preserve"><value>Menu fam</value></data>
+  <data name="DevObj_ConsumerMenuLeft" xml:space="preserve"><value>Menu benkum</value></data>
+  <data name="DevObj_ConsumerMenuRight" xml:space="preserve"><value>Menu nifa</value></data>
+  <data name="DevObj_ConsumerNextTrack" xml:space="preserve"><value>Track a edi hɔ</value></data>
+  <data name="DevObj_ConsumerPreviousTrack" xml:space="preserve"><value>Track a atwam</value></data>
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Ɛretwɛn Wo</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Dwumadi</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>San yi</value></data>
@@ -1453,8 +2067,11 @@
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Nea enti a agodie bi nhu me controller</value></data>
   <data name="Automation_Asked_Repeated_Format" xml:space="preserve"><value>{0}, mpɛn {1}</value></data>
   <data name="Automation_Library_AutoHotkey" xml:space="preserve"><value>AutoHotkey v2</value></data>
+  <data name="Automation_Library_AutoHotkey_Filter" xml:space="preserve"><value>AutoHotkey v2 script ahorow (*.ahk)|*.ahk</value></data>
   <data name="Automation_Library_Python" xml:space="preserve"><value>Python</value></data>
+  <data name="Automation_Library_Python_Filter" xml:space="preserve"><value>Python script ahorow (*.py)|*.py</value></data>
   <data name="Automation_Library_PowerShell" xml:space="preserve"><value>PowerShell</value></data>
+  <data name="Automation_Library_PowerShell_Filter" xml:space="preserve"><value>PowerShell module ahorow (*.psm1)|*.psm1</value></data>
   <data name="Automation_Request_Allow" xml:space="preserve"><value>Ma Kwan</value></data>
   <data name="Automation_Request_Deny" xml:space="preserve"><value>Mma Kwan</value></data>
   <data name="Automation_Request_NotNow" xml:space="preserve"><value>Ɛnyɛ Seesei</value></data>
@@ -1471,6 +2088,13 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ne {0} bio</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} wɔ {1} mu</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Sɛ mmuae biara amma wɔ {0} mu a, ɛyɛ daabi.</value></data>
+  <data name="Dashboard_WebDescription" xml:space="preserve"><value>Fa fon anaa tablet yɛ controller. Biribiara nni hɔ a wode bɛgu fon no so.</value></data>
+  <data name="Dashboard_WebPlainLocalOnly" xml:space="preserve"><value>PC yi nko ara</value></data>
+  <data name="Dashboard_WebNewAccessCode" xml:space="preserve"><value>Code foforo</value></data>
+  <data name="Devices_IdentifyTooltip" xml:space="preserve"><value>Ɛwosow device yi sɛnea ɛbɛyɛ a wubehu nea ɛyɛ.</value></data>
+  <data name="RemoteLink_Connect" xml:space="preserve"><value>Fa ka ho</value></data>
+  <data name="RemoteLink_Connected" xml:space="preserve"><value>Aka ho</value></data>
+  <data name="RemoteLink_PairPrompt" xml:space="preserve"><value>Hwɛ sɛ screen abien no nyinaa kyerɛ code koro no ara.</value></data>
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>counts</value></data>
   <data name="Mapping_MouseTravelCentering_Off" xml:space="preserve"><value>Adum</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Daa</value></data>
@@ -1622,7 +2246,7 @@
   <data name="SdlMapping_Find" xml:space="preserve"><value>Hwehwɛ Mapping Bi…</value></data>
   <data name="SdlMapping_FindTip" xml:space="preserve"><value>Ɛhwehwɛ row biara a PadForge kura wɔ din so, na ɛde nea wopaw no di dwuma wɔ device yi so, ma clone a ne IDs nyɛ pɛ.</value></data>
   <data name="SdlMapping_Guess" xml:space="preserve"><value>Susu Layout Bi</value></data>
-  <data name="SdlMapping_GuessTip" xml:space="preserve"><value>Ɛsusu gamepad layout bi fi device no axes, buttons ne hats mu, ma device a database biara nnim. Hwɛ no wɔ Test Inputs mu.</value></data>
+  <data name="SdlMapping_GuessTip" xml:space="preserve"><value>Ɛsusu gamepad layout bi fi device no axes, buttons ne hats mu, ma device a database biara nnim. Hwɛ no wɔ Sɔ inputs hwɛ mu.</value></data>
   <data name="SdlMapping_RemoveMine" xml:space="preserve"><value>Yi Me De</value></data>
   <data name="SdlMapping_RemoveMineNote" xml:space="preserve"><value>Yi Me De san de row no ne controller rows a na ɛwɔ hɔ kan no ba.</value></data>
   <data name="SdlMapping_MapAgain" xml:space="preserve"><value>San Hyehyɛ</value></data>
@@ -1681,13 +2305,13 @@
   <data name="SdlMappingDialog_Detail_SameProduct_Format" xml:space="preserve"><value>Windows, fields: {0}, efi vendor ne product koro no ara so wɔ bus anaa version foforo so. Wɔkora no wɔ device yi ankasa ID ase.</value></data>
   <data name="SdlMappingDialog_Detail_Other_Format" xml:space="preserve"><value>Windows, fields: {0}, device foforo row. Wɔkora no wɔ device yi ankasa ID ase.</value></data>
   <data name="SdlMappingDialog_Detail_PadForge_Format" xml:space="preserve"><value>Fields: {0}. SDL nkenkan device yi, enti PadForge de row no hyehyɛ ne inputs.</value></data>
-  <data name="SdlMappingDialog_Detail_Guess_Format" xml:space="preserve"><value>Fields: {0}, efi device no axes, buttons ne hats mu. Hwɛ no wɔ Test Inputs mu, na afei kora no anaa sesa no wɔ ha.</value></data>
+  <data name="SdlMappingDialog_Detail_Guess_Format" xml:space="preserve"><value>Fields: {0}, efi device no axes, buttons ne hats mu. Hwɛ no wɔ Sɔ inputs hwɛ mu, na afei kora no anaa sesa no wɔ ha.</value></data>
   <data name="SdlMappingDialog_Detail_ItsId_One_Format" xml:space="preserve"><value>Windows, field {0}, ne ID ne device yi hyia.</value></data>
   <data name="SdlMappingDialog_Detail_SameProduct_One_Format" xml:space="preserve"><value>Windows, field {0}, efi vendor ne product koro no ara so wɔ bus anaa version foforo so. Wɔkora no wɔ device yi ankasa ID ase.</value></data>
   <data name="SdlMappingDialog_Detail_Other_One_Format" xml:space="preserve"><value>Windows, field {0}, device foforo row. Wɔkora no wɔ device yi ankasa ID ase.</value></data>
   <data name="SdlMappingDialog_Detail_PadForge_One_Format" xml:space="preserve"><value>Field {0}. SDL nkenkan device yi, enti PadForge de row no hyehyɛ ne inputs.</value></data>
   <data name="SdlMappingDialog_Detail_LeftOut_Format" xml:space="preserve"><value>PadForge nni button anaa axis kɛkɛ ma fields yi, enti ɛgyaw wɔn: {0}.</value></data>
-  <data name="SdlMappingDialog_Detail_Guess_One_Format" xml:space="preserve"><value>Field {0}, efi device no axes, buttons ne hats mu. Hwɛ no wɔ Test Inputs mu, na afei kora no anaa sesa no wɔ ha.</value></data>
+  <data name="SdlMappingDialog_Detail_Guess_One_Format" xml:space="preserve"><value>Field {0}, efi device no axes, buttons ne hats mu. Hwɛ no wɔ Sɔ inputs hwɛ mu, na afei kora no anaa sesa no wɔ ha.</value></data>
   <data name="SdlMappingDialog_Remaps_Format" xml:space="preserve"><value>Eyi sesa sɛnea wɔkenkan {0}. Wɔsan hyehyɛ ne rows a ɛwɔ {1} mu fi layout foforo no mu.</value></data>
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Eyi sesa sɛnea wɔkenkan {0}. Ɛnni controller biara so, enti rows biara nsesa.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Profile shortcuts a ɛkenkan {0} kora inputs a wɔde hyehyɛɛ wɔn.</value></data>
@@ -1822,6 +2446,23 @@
   <data name="Plugins_State_NeverConnected_Format" xml:space="preserve"><value>Afi ase nanso ɛne PadForge nkaa abom da. Ɛbɛsan afi ase wɔ sɛkɛn {0} mu.</value></data>
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Afi ase nanso ɛne PadForge nkaa abom da. Ɛbɛsan afi ase wɔ sɛkɛn {0} mu.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>ahu ne library na antumi amfa anni dwuma, na diagnostics log no ka nea enti</value></data>
+  <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>hyɛ Logitech Gaming Software ase</value></data>
+  <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>ɛretwɛn phone a Arx Control wɔ so</value></data>
+  <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>wɔ phone so</value></data>
+  <data name="KeyboardScreens_Status_Strike7NeedsRuntime" xml:space="preserve"><value>ɛhia Microsoft Visual C++ 2008 runtime no</value></data>
+  <data name="KeyboardScreens_Status_Strike7LoadFailed" xml:space="preserve"><value>Strike7API.dll anyɛ adwuma</value></data>
+  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>hyɛ S.T.R.I.K.E. 7 software no ase</value></data>
+  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>paw PadForge wɔ V.E.N.O.M. screen no so</value></data>
+  <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>wɔ V.E.N.O.M. screen no so</value></data>
+  <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>wɔanhu screen biara</value></data>
+  <data name="KeyboardScreenKey_G19Left" xml:space="preserve"><value>Screen Benkum</value></data>
+  <data name="KeyboardScreenKey_G19Right" xml:space="preserve"><value>Screen Nifa</value></data>
+  <data name="KeyboardScreenKey_G19Up" xml:space="preserve"><value>Screen Soro</value></data>
+  <data name="KeyboardScreenKey_G19Down" xml:space="preserve"><value>Screen Fam</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName" xml:space="preserve"><value>Screen no kyerɛ profile a ɛreyɛ adwuma no din, na ɛdi profile nsakrae biara akyi.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>Screen no kyerɛ baabi a profile a ɛreyɛ adwuma no wɔ wɔ profile list no mu. Default profile no yɛ 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>Screen no kyerɛ profile a ɛreyɛ adwuma no ankasa mfonini, anaa ne din sɛ onni bi a. Profile biara kora n'ankasa mfonini.</value></data>
+  <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>Screen no kyerɛ seesei berɛ.</value></data>
   <data name="Extras_Automation_State_KeptBoth_Format" xml:space="preserve"><value>PadForge entry ne ne skill no tena hɔ, efisɛ {0} kenkan settings file ne skill folder koro no ara.</value></data>
   <data name="Extras_Automation_State_KeptEntry_Format" xml:space="preserve"><value>PadForge entry no tena hɔ, efisɛ {0} kenkan settings file koro no ara.</value></data>
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>Wɔayi PadForge afi program yi mu. Ne skill no tena hɔ, efisɛ {0} kenkan skills fi folder koro no ara mu.</value></data>

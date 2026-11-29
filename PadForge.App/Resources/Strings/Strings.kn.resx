@@ -421,6 +421,8 @@
   <data name="Engine_Forging" xml:space="preserve"><value>ರೂಪಿಸುತ್ತಿದೆ</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>ಲೈವ್: {1} ರಲ್ಲಿ {0}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>ಪಟ್ಟಿಯಲ್ಲಿ ಮ್ಯಾಕ್ರೋ ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸದನ್ನು ರಚಿಸಲು "ಮ್ಯಾಕ್ರೋಗಳು" ಪಕ್ಕದ + ಒತ್ತಿ.</value></data>
+  <data name="Instr_Raw" xml:space="preserve"><value>ಕಚ್ಚಾ</value></data>
+  <data name="Instr_Out" xml:space="preserve"><value>ಔಟ್‌ಪುಟ್</value></data>
   <data name="Dashboard_StatusCold" xml:space="preserve"><value>ತಣ್ಣಗಿದೆ</value></data>
   <data name="Pad_Tab_Preview" xml:space="preserve"><value>ಪೂರ್ವವೀಕ್ಷಣೆ</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>ಹೆಚ್ಚುವರಿ</value></data>
@@ -1862,7 +1864,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ DualSense ಲೈಟ್ ಬಾರ್ ಹೊಂದಿರುವ ಅದೇ ಮೋಡ್‌ಗಳಲ್ಲಿ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ, ಈ ಕಂಟ್ರೋಲರ್‌ಗೆ ಮಾತ್ರ ಇಲ್ಲಿ ಹೊಂದಿಸಲಾಗುತ್ತದೆ. PlayStation ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ, ಲೈಟ್ ಬಾರ್ ಬರೆಯುವ ಆಟವು DualSense ನಲ್ಲಿ ಮಾಡುವಂತೆಯೇ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ಈ ಸಾಧನದ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸಿ</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ಬೆಳಕಿನ ನಿಯಂತ್ರಣ</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ಆಫ್ ಮಾಡಿದರೆ ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುವುದು ನಿಲ್ಲುತ್ತದೆ. ತಯಾರಕರ ಸಾಲು, ಅಥವಾ ಅದೇ ಸಾಫ್ಟ್‌ವೇರ್ ಮೂಲಕ ಬೆಳಗುವ ಅದೇ ಬಗೆಯ ಮತ್ತೊಂದು ಸಾಧನ, ಇನ್ನೂ ಅದರ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸಬಹುದು. ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ Set Chroma Color ಮ್ಯಾಕ್ರೋ ಇನ್ನೂ Razer ಸಾಧನಕ್ಕೆ ಬಣ್ಣ ಹಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ಆಫ್ ಮಾಡಿದರೆ ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುವುದು ನಿಲ್ಲುತ್ತದೆ. ತಯಾರಕರ ಸಾಲು, ಅಥವಾ ಅದೇ ಸಾಫ್ಟ್‌ವೇರ್ ಮೂಲಕ ಬೆಳಗುವ ಅದೇ ಬಗೆಯ ಮತ್ತೊಂದು ಸಾಧನ, ಇನ್ನೂ ಅದರ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸಬಹುದು. ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಕ್ರೋಮಾ ಬಣ್ಣ ಹೊಂದಿಸಿ ಮ್ಯಾಕ್ರೋ ಇನ್ನೂ Razer ಸಾಧನಕ್ಕೆ ಬಣ್ಣ ಹಚ್ಚುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ಬೆಳಕಿನ ಹಿಡಿತ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>ಬಣ್ಣಗಳು ಮಾತ್ರ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>ಬಣ್ಣಗಳು ಮತ್ತು ಬೆಳಕಿನ ಪವರ್</value></data>
@@ -2423,6 +2425,7 @@
   <data name="Pad_More_Stick" xml:space="preserve"><value>ಕೇಂದ್ರ ಆಫ್‌ಸೆಟ್‌ಗಳು, ಡೆಡ್ ಜೋನ್ ಆಕಾರ ಮತ್ತು ಪ್ರತಿ ಅಕ್ಷದ ಮೌಲ್ಯಗಳು, ಪ್ರತಿ ಅಕ್ಷಕ್ಕೆ ವಕ್ರರೇಖೆ, ವ್ಯಾಪ್ತಿ, ಸ್ಟೀರಿಂಗ್</value></data>
   <data name="Pad_More_Trigger" xml:space="preserve"><value>ಸಂಖ್ಯೆಗಳಲ್ಲಿ ವ್ಯಾಪ್ತಿ, ರಾ ಮೌಲ್ಯಗಳು</value></data>
   <data name="Pad_Sticks_Section_Range" xml:space="preserve"><value>ವ್ಯಾಪ್ತಿ</value></data>
+  <data name="Pad_Sticks_Section_Range_Hint" xml:space="preserve"><value>ಗಡಿಯನ್ನು ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ ಸ್ಟಿಕ್ ತಲುಪಬಹುದಾದ ಅಂಚನ್ನು ಅಳೆದು ಅದನ್ನು ಪೂರ್ಣ ವೃತ್ತವಾಗಿ ಮರುರೂಪಿಸುತ್ತದೆ. ನಾಲ್ಕು ಸ್ಲೈಡರ್‌ಗಳು ಪ್ರತಿ ದಿಕ್ಕನ್ನು ಮಾತ್ರ ಮಿತಿಗೊಳಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_Sampling" xml:space="preserve"><value>ಮಾದರಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗುತ್ತಿದೆ…</value></data>
   <data name="Pad_CenterOffsetX" xml:space="preserve"><value>ಕೇಂದ್ರ ಆಫ್‌ಸೆಟ್ X</value></data>
   <data name="Pad_CenterOffsetY" xml:space="preserve"><value>ಕೇಂದ್ರ ಆಫ್‌ಸೆಟ್ Y</value></data>
@@ -3763,8 +3766,18 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>ನಂಬರ್ ಪ್ಯಾಡ್ {0}</value></data>
   <data name="Key_NonUsBackslash" xml:space="preserve"><value>ನಾನ್-ಯುಎಸ್ \ |</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>ಪರಿವರ್ತಿಸಬೇಡ</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>ಪರಿವರ್ತಿಸು</value></data>
+  <data name="Key_Kana" xml:space="preserve"><value>ಕಾನಾ</value></data>
+  <data name="AnalogKey_IntlHash" xml:space="preserve"><value>ಅಂತರರಾಷ್ಟ್ರೀಯ #</value></data>
+  <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>ಅಂತರರಾಷ್ಟ್ರೀಯ \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>ಹೆಚ್ಚುವರಿ ಕೀ {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>ಕೀ {0}</value></data>
+  <data name="AnalogKey_IntlRo" xml:space="preserve"><value>ಅಂತರರಾಷ್ಟ್ರೀಯ Ro</value></data>
+  <data name="AnalogKey_IntlYen" xml:space="preserve"><value>ಅಂತರರಾಷ್ಟ್ರೀಯ ¥</value></data>
+  <data name="AnalogKey_KatakanaHiragana" xml:space="preserve"><value>ಕಟಕಾನಾ/ಹಿರಾಗಾನಾ</value></data>
+  <data name="AnalogKey_Hangul" xml:space="preserve"><value>ಹಂಗುಲ್</value></data>
+  <data name="AnalogKey_Hanja" xml:space="preserve"><value>ಹಂಜಾ</value></data>
   <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>ಎಡ ಸ್ಪೇಸ್</value></data>
   <data name="AnalogKey_RightSpace" xml:space="preserve"><value>ಬಲ ಸ್ಪೇಸ್</value></data>
   <data name="AnalogKey_CenterFn" xml:space="preserve"><value>ಮಧ್ಯದ Fn</value></data>
@@ -5423,6 +5436,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   </data>
   <data name="About_OpenXrRefs" xml:space="preserve"><value>OpenXR ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_OpenXrRefsDesc" xml:space="preserve"><value>ಹೆಡ್‌ಸೆಟ್ ಮತ್ತು ಮೋಷನ್ ಕಂಟ್ರೋಲರ್ ಇನ್‌ಪುಟ್‌ನ ಹಿಂದಿನ ರನ್‌ಟೈಮ್ ಇಂಟರ್ಫೇಸ್, ರಚನೆ ವಿನ್ಯಾಸ ಮತ್ತು ರಿಜಿಸ್ಟ್ರಿ ಕೀಗಳು, Khronos OpenXR-SDK ಹೆಡರ್‌ಗಳಿಂದ (Apache-2.0) ಓದಲಾಗಿದೆ ಮತ್ತು VirtualDesktop-OpenXR (MIT) ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. PadForge ನಿಮ್ಮ ಸ್ವಂತ ಸ್ಥಾಪಿತ ರನ್‌ಟೈಮ್‌ನೊಂದಿಗೆ ಮಾತನಾಡುತ್ತದೆ ಮತ್ತು ಯಾವುದೇ Khronos ಕೋಡ್ ಸೇರಿಸಿಲ್ಲ.</value></data>
+  <data name="About_PeripheralOutputRefs" xml:space="preserve"><value>ಪೆರಿಫೆರಲ್ ಔಟ್‌ಪುಟ್ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_PeripheralOutputRefsDesc" xml:space="preserve"><value>Logitech HID++ ಹ್ಯಾಪ್ಟಿಕ್, ಬೆಳಕು, ಜೋಡಣೆ ಮತ್ತು ಬ್ಯಾಟರಿ ಫ್ರೇಮ್‌ಗಳು, Solaar (GPL-2.0-or-later), libratbag (MIT), LiveHaptics, OpenLogi (0BSD and MIT OR Apache-2.0), OpenLogi ದಾಖಲೆಗಳು, keyleds (GPL-3.0-or-later), g810-led ಮತ್ತು g810-led-resources (GPL-3.0), rigdeck (GPL-3.0-or-later), OpenGHub (MIT) ಮತ್ತು g915x-heatmap (MIT) ನಿಂದ ಓದಲಾಗಿದೆ, OpenRGB-Fixed (GPL-2.0-or-later) ಮತ್ತು HaloDaemon-plugins ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ. Razer ಉತ್ಪನ್ನ ID ಗಳು ಮತ್ತು ಬೆಳಕಿನ ರಿಪೋರ್ಟ್‌ಗಳು, OpenRazer (GPL-2.0-or-later) ಮತ್ತು OpenRGB (GPL-2.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ ಮತ್ತು uncoil (GPL-3.0-or-later), OpenSynapse (AGPL-3.0-only, ಓದಿದಾಗ MIT), openrazer-win (GPL-2.0-or-later), sanshoku (MIT), razer_test (GPL-3.0-or-later) ಮತ್ತು razer-life (GPL-2.0-or-later) ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ, ಆ ಸಾಧನಗಳು ಹಂಚಿಕೊಳ್ಳುವ ಲಾಕ್ Aurora (MIT) ಮತ್ತು LibreHardwareMonitor (MPL-2.0) ನಿಂದ. SteelSeries ಉತ್ಪನ್ನ ID ಗಳು ಮತ್ತು ಬೆಳಕಿನ ರಿಪೋರ್ಟ್‌ಗಳು, OpenRGB ಮತ್ತು rivalcfg (WTFPL) ನಿಂದ ಓದಲಾಗಿದೆ ಮತ್ತು SignalRGB ಪ್ಲಗಿನ್‌ಗಳು, Aerox_5 (MIT), apex-3-tkl (MIT), ApexCtl (LGPL-3.0), SteelSeriesControl (GPL-3.0), rival310-re (LGPL-3.0), Cricetus-Imperator (MIT) ಮತ್ತು Wine (LGPL-2.1-or-later) ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. HID LampArray ರಿಪೋರ್ಟ್‌ಗಳು, USB-IF HID Usage Tables, Microsoft ನ Dynamic Lighting ದಾಖಲೆ ಮತ್ತು ಅದರ ಮಾದರಿಗಳಾದ ArduinoHidForWindows ಮತ್ತು RP2040MacropadHidSample (MIT) ನಿಂದ ಓದಲಾಗಿದೆ, ಮತ್ತು lampctl (MIT OR Apache-2.0), hid-rgb-ctl, keybackcon, mistel-lights, CaYaLight, hp-omen-35l-rgb, mac-dynamic-lighting, aura-loq ಮತ್ತು Apex3TklDynamicLighting (ಎಲ್ಲವೂ MIT), acer-predator-helios-rgb (GPL-2.0-only) ಮತ್ತು crosrgbkblight ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. iFeel ಬಜ್ ರಿಪೋರ್ಟ್, iFeel, Linux iFeel ಡ್ರೈವರ್ (GPL-2.0-or-later) ಮತ್ತು Logitech-iFeel-Vibration-POC ನಿಂದ ಓದಲಾಗಿದೆ, ಡಿಸ್ಕ್ರಿಪ್ಟರ್ ನಿಯಮ Linux ಕರ್ನಲ್ (GPL-2.0-or-later) ನಿಂದ ಮತ್ತು ಶಕ್ತಿ ಮಾಪನ Logitech ನ MouseWare 9.80 ಡ್ರೈವರ್‌ನಿಂದ. ಸ್ಪರ್ಶ ಮತ್ತು ಬಣ್ಣ ಹ್ಯಾಂಡ್ಲರ್‌ಗಳು GameSense SDK ಯಿಂದ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_PortMidiRtMidiDesc" xml:space="preserve"><value>ಲೆಗಸಿ MIDI API ಹಿಂದಿನ WinMM ಕರೆ ಅನುಕ್ರಮಗಳು: ಪೋರ್ಟ್ ತೆರೆಯುವುದು, ಅದಕ್ಕೆ ಕಳುಹಿಸುವುದು ಮತ್ತು ಮುಚ್ಚುವುದು. PortMidi (MIT, Ross Bencina, Phil Burk ಮತ್ತು Roger B. Dannenberg ಅವರಿಂದ) ಮತ್ತು RtMidi (MIT-ಶೈಲಿಯ RtMidi ಪರವಾನಗಿ, Gary P. Scavone ಅವರಿಂದ) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
@@ -5540,6 +5554,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Tablet_InputFailed" xml:space="preserve"><value>ಟ್ಯಾಬ್ಲೆಟ್ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ</value></data>
   <data name="Touchpad_InputFailed" xml:space="preserve"><value>ಟಚ್‌ಪ್ಯಾಡ್ ಇನ್ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>{0} ಅನ್ನು ವಶಪಡಿಸಿಕೊಳ್ಳಲಾಗಲಿಲ್ಲ</value></data>
+  <data name="Tablet_HideHelp" xml:space="preserve"><value>ಎಂಜಿನ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗ, ಸಾಧನವನ್ನು ಮರೆಮಾಡಿ ಟ್ಯಾಬ್ಲೆಟ್‌ನ ಪೆನ್ ಇನ್‌ಪುಟ್ ಅನ್ನು ಮರುಪ್ರಾರಂಭಿಸಿ ಅದನ್ನು PadForge ನಲ್ಲಿ ಮಾತ್ರ ಓದುತ್ತದೆ. ಮರೆಮಾಡುವುದನ್ನು ಆಫ್ ಮಾಡಿದರೆ ಅದು Windows ಗೆ ಮರಳುತ್ತದೆ. ಉಳಿಸಿದ ಮರೆಮಾಚುವಿಕೆಗಳು PadForge ಮುಚ್ಚಿದ ನಂತರವೂ ಮೂಲ ಪಾಯಿಂಟರ್ ಅನ್ನು ನಿಷ್ಕ್ರಿಯವಾಗಿಡುತ್ತವೆ.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>ಪೆನ್ ಬ್ಯಾರೆಲ್ ಬಟನ್</value></data>
   <data name="Tablet_SecondaryBarrel" xml:space="preserve"><value>ಪೆನ್ ಎರಡನೇ ಬ್ಯಾರೆಲ್ ಬಟನ್</value></data>
   <data name="Tablet_Eraser" xml:space="preserve"><value>ಪೆನ್ ಎರೇಸರ್</value></data>
@@ -5640,7 +5655,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_IrohFlexInput" xml:space="preserve"><value>iroh / FlexInput</value></data>
   <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>ರಿಮೋಟ್ ಲಿಂಕ್‌ನ ಫಾಲ್‌ಬ್ಯಾಕ್ ಲೇನ್‌ನ ಹಿಂದಿನ ರಿಲೇ ಪ್ರೋಟೋಕಾಲ್, FlexInput ಮಾಡುವಂತೆ n0.computer ನ ಉಚಿತ ಸಾರ್ವಜನಿಕ ರಿಲೇಗಳೊಂದಿಗೆ ಮಾತನಾಡುತ್ತದೆ. iroh: MIT OR Apache-2.0. FlexInput: MIT. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_Jc2Mouse" xml:space="preserve"><value>jc2mouse / joycon2cpp / joycon2mouse</value></data>
-  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Mouse Motion X ಮತ್ತು Y ಹಿಂದಿನ Joy-Con 2 ಆಪ್ಟಿಕಲ್ ಮೌಸ್ ಕೌಂಟರ್‌ಗಳು ಮತ್ತು ವ್ರ್ಯಾಪ್‌ಅರೌಂಡ್ ಡೆಲ್ಟಾಗಳು, coffincolors, Frano ಮತ್ತು moutella ಅವರಿಂದ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>ಮೌಸ್ ಚಲನೆ X ಮತ್ತು Y ಹಿಂದಿನ Joy-Con 2 ಆಪ್ಟಿಕಲ್ ಮೌಸ್ ಕೌಂಟರ್‌ಗಳು ಮತ್ತು ವ್ರ್ಯಾಪ್‌ಅರೌಂಡ್ ಡೆಲ್ಟಾಗಳು, coffincolors, Frano ಮತ್ತು moutella ಅವರಿಂದ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_LinuxKernel" xml:space="preserve"><value>Linux ಕರ್ನಲ್ ಡ್ರೈವರ್‌ಗಳು</value></data>
   <data name="About_LinuxKernelDesc" xml:space="preserve"><value>DualShock 3, Move, DualSense, Steam Deck ಮತ್ತು PID ಫೋರ್ಸ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಪ್ರೋಟೋಕಾಲ್ ಸಂಗತಿಗಳು, ಮತ್ತು ACPI WMI ಬ್ಲಾಕ್ ವಿನ್ಯಾಸ. PadForge ಕೀಬೋರ್ಡ್ ಮತ್ತು ಮೌಸ್ ಡಿಸ್ಕ್ರಿಪ್ಟರ್‌ಗಳನ್ನು hid-core ನಿಯಮಗಳ ಪ್ರಕಾರ ಓದುತ್ತದೆ. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_GameInput" xml:space="preserve"><value>Microsoft GameInput</value></data>
@@ -5700,11 +5715,20 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_HidDeviceRefs" xml:space="preserve"><value>HID ಸಾಧನ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_IForceRefs" xml:space="preserve"><value>I-Force ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_IForceRefsDesc" xml:space="preserve"><value>USB ಮತ್ತು ಸೀರಿಯಲ್ I-Force ವೀಲ್‌ಗಳು ಹಾಗೂ ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳಿಗಾಗಿ SDL ಫೋರ್ಕ್‌ನ ಡ್ರೈವರ್‌ನ ಹಿಂದಿನ I-Force ಆದೇಶಗಳು ಮತ್ತು ರಿಪೋರ್ಟ್‌ಗಳು, forcers, iforce-binary-driver, iforce-feedback-wheel-driver-port (MIT/GPL-2.0-or-later), JUa9Win11Driver, linuxconsole (GPL-2.0-or-later) ಮತ್ತು Linux (GPL-2.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_InstrumentRefs" xml:space="preserve"><value>ವಾದ್ಯ ಮತ್ತು Wii ಎಕ್ಸ್‌ಟೆನ್ಶನ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_InstrumentRefsDesc" xml:space="preserve"><value>Wii Remote ವಾದ್ಯ ಮತ್ತು ಟ್ಯಾಬ್ಲೆಟ್ ಎಕ್ಸ್‌ಟೆನ್ಶನ್‌ಗಳು, Guitar Hero Live ಡಾಂಗಲ್‌ಗಳು, Rock Band 3 Pro ವಾದ್ಯಗಳು ಮತ್ತು PS3 ಪೆರಿಫೆರಲ್‌ಗಳಿಗಾಗಿ SDL ಫೋರ್ಕ್‌ನ ಡ್ರೈವರ್‌ಗಳ ಹಿಂದಿನ ಪ್ರೋಟೋಕಾಲ್‌ಗಳು, AutoCalibrationRB, brandonw.net, Dolphin (GPL-2.0-or-later), GHLtarUtility (GPL-3.0), Sera486 ಅವರ GHLtarUtility (GPL-3.0), hid-ghlive-dkms (GPL-3.0), JoypadOS (Apache-2.0), Linux (GPL-2.0), NintendoExtensionCtrl (LGPL-3.0-or-later), PlasticBand (CC BY-SA 4.0), raphnet.net, rb3_keytar (MIT), RB4InstrumentMapper (MIT), RPCS3 (GPL-2.0), Santroller (GPL-3.0), uDrawTablet, WiiBrew, WiitarThing (MIT) ಮತ್ತು paroj ಅವರ xpad (GPL-2.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_RingConRefs" xml:space="preserve"><value>Ring-Con ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_RingConRefsDesc" xml:space="preserve"><value>SDL ಫೋರ್ಕ್‌ನ Switch ಡ್ರೈವರ್‌ನ ಹಿಂದಿನ Ring-Con ಪ್ರಾರಂಭ ಮತ್ತು ನಿಲುಗಡೆ ಅನುಕ್ರಮಗಳು ಹಾಗೂ PadForge ಓದುವ ಒತ್ತಡ ಮಾಪನ, demo-of-ring-con-with-web-hid, Eden (GPL-3.0-or-later), Yamakaky ಅವರ joy (MIT), joy-con-webhid (Apache-2.0), Nintendo_Switch_Reverse_Engineering, osc-ringcon (MIT), Ringcon-Driver (MIT) ಮತ್ತು RingconProtocolDebug (Apache-2.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_SerialControllerRefs" xml:space="preserve"><value>ಸೀರಿಯಲ್ ಕಂಟ್ರೋಲರ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_SerialControllerRefsDesc" xml:space="preserve"><value>ಸಿಕ್ಸ್-ಆಕ್ಸಿಸ್ ಕಂಟ್ರೋಲರ್‌ಗಳು, ಗೇಮ್‌ಪ್ಯಾಡ್‌ಗಳು, ಫ್ಲೈಟ್ ಸ್ಟಿಕ್‌ಗಳು, RC ಟ್ರಾನ್ಸ್‌ಮಿಟರ್‌ಗಳು, ಫ್ಲೈಟ್ ಪ್ಯಾನೆಲ್‌ಗಳು ಮತ್ತು ಎರ್ಗೋಮೀಟರ್‌ಗಳಿಗಾಗಿ SDL ಫೋರ್ಕ್‌ನ ಸೀರಿಯಲ್ ಡ್ರೈವರ್‌ಗಳ ಹಿಂದಿನ ಪ್ರೋಟೋಕಾಲ್‌ಗಳು, Async.fi, hidsporb, JoypadOS (Apache-2.0), KettlerBLE (MIT), kettlerUSB2BLE (MIT), John E. Stone ಅವರ libsball (BSD ಶೈಲಿ), linuxconsole (GPL-2.0-or-later), Linux (GPL-2.0), spacenavd (GPL-3.0-or-later), vJoySerialFeeder (GPL-3.0), VRInsight-Xplane-Interface (MIT), vrinsight-cdu-ii-msfs-driver (MIT), VRPN (BSL-1.0), xf86-input-magellan (MIT/X11), xf86-input-spaceorb (MIT/X11) ಮತ್ತು XPComboTest (MIT) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_SInputRefs" xml:space="preserve"><value>SInput ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_SInputRefsDesc" xml:space="preserve"><value>SInput ಪ್ಯಾಡ್ ಬೆಂಬಲ ಮತ್ತು SInput ಪರ್ಸೋನಾದ ಹಿಂದಿನ ರಿಪೋರ್ಟ್‌ಗಳು, Hand Held Legend ನ SINPUT-LIB-HID (MIT-0) ಮತ್ತು HOJA-LIB-RP2040 (CC BY-NC-SA 3.0) ಹಾಗೂ OpenPuck ನ SInput ಮೋಡ್ (AGPL-3.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ AGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_SpecialtyUsbRefs" xml:space="preserve"><value>ವಿಶೇಷ USB ಸಾಧನ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_SpecialtyUsbRefsDesc" xml:space="preserve"><value>Intel Wireless Series ಬೇಸ್ ಸ್ಟೇಷನ್, Xbox 360 Big Button ರಿಸೀವರ್, CH Products Multi-Function Panel, Ergodex DX1, TrackIR 2 ಮತ್ತು 3, ಹಾಗೂ Tacx ಟ್ರೇನರ್ ಹೆಡ್ ಯೂನಿಟ್‌ಗಳಿಗಾಗಿ SDL ಫೋರ್ಕ್‌ನ ಡ್ರೈವರ್‌ಗಳ ಹಿಂದಿನ ಪ್ರೋಟೋಕಾಲ್‌ಗಳು, antifier (MIT), chmfp (GPL-3.0-or-later), dx1-studio (GPL-3.0), ergodex-dx1-linux (GPL-3.0), fortius_1942 (GPL-2.0-or-later), FortiusANT (GPL-3.0), intel-wings (GPL-2.0), JoypadOS (Apache-2.0), linuxtrack (MIT), t19xx_usb (GPL-3.0), ttyT1941 (GPL-3.0) ಮತ್ತು xbox360bb (GPL-2.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_TrainControllerRefs" xml:space="preserve"><value>ರೈಲು ಕಂಟ್ರೋಲರ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_TrainControllerRefsDesc" xml:space="preserve"><value>Densha de GO!, Multi Train, Train Mascon ಮತ್ತು Master Controller ರೈಲು ಕಂಟ್ರೋಲರ್‌ಗಳಿಗಾಗಿ SDL ಫೋರ್ಕ್‌ನ ಡ್ರೈವರ್‌ಗಳ ಹಿಂದಿನ ಪ್ರೋಟೋಕಾಲ್‌ಗಳು, Takatani ಅವರ amy.hi-ho.ne.jp, Mackoy ಅವರ bvets.net, ConToJREts, ddgo-pnp-controller (GPL-3.0), OpenBVE (BSD-2-Clause), PCSX2 (GPL-3.0-or-later), kazuhidet ಅವರ Qiita, RPCS3 (GPL-2.0), p4ken ಅವರ Scrapbox ಮತ್ತು Train Controller Database ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_XboxControllerRefs" xml:space="preserve"><value>Xbox ಕಂಟ್ರೋಲರ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_XboxControllerRefsDesc" xml:space="preserve"><value>SDL ಫೋರ್ಕ್‌ನ ಮೂಲ Xbox, Steel Battalion, Xbox 360 ಚಾಟ್‌ಪ್ಯಾಡ್ ಮತ್ತು Xbox 360 uDraw ಡ್ರೈವರ್‌ಗಳ ಹಿಂದಿನ ಪ್ರೋಟೋಕಾಲ್‌ಗಳು, ಹಾಗೂ PadForge Windows ನ ಸ್ವಂತ ಡ್ರೈವರ್‌ಗೆ ಬೈಂಡ್ ಮಾಡುವ Xbox 360 ರಿಸೀವರ್‌ಗಳು, brandonw.net, Chatpad Super Driver (MIT), Cxbx-Reloaded (GPL-2.0-or-later), ITO Takayuki ಅವರ euc.jp, JoypadOS (Apache-2.0), libSteelBattalion, libsteelbat, Linux (GPL-2.0-or-later), ogx360 (GPL-3.0-or-later), s-config.com, SBC (MIT), Spivey’s Corner, steel-battalion-net (LGPL-3.0), SteelBattalionController (Apache-2.0), SteelBattalionDriver (GPL-3.0), SteelBattalionMapper (GPL-3.0-or-later), tusb_xinput (MIT), uDrawTablet, Xb2XInput (GPL-3.0), xb360ChatpadToKM (GPL-3.0), xbox360wirelesschatpad, xboxdevwiki, xboxdrv (GPL-3.0-or-later) ಮತ್ತು xemu (LGPL-2.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_Libwdi" xml:space="preserve"><value>libwdi</value></data>
   <data name="About_LibwdiDesc" xml:space="preserve"><value>ಸ್ವಯಂಚಾಲಿತ WinUSB ಬೈಂಡಿಂಗ್‌ನ ಹಿಂದಿನ ಪ್ರತಿ-ಸಾಧನ-ಒಂದು-INF ಪ್ಯಾಕೇಜಿಂಗ್ ಮತ್ತು ಸಾಧನ ಪಟ್ಟಿ, Pete Batard ಅವರಿಂದ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_Bluepad32" xml:space="preserve"><value>Bluepad32</value></data>
@@ -5719,10 +5743,15 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox ಇಂಪಲ್ಸ್-ಟ್ರಿಗರ್ 9-ಬೈಟ್ ರಿಪೋರ್ಟ್ ಮತ್ತು ಅದರ ಬರವಣಿಗೆ ಮಾರ್ಗ, araghon007 ಅವರಿಂದ.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>3 kHz ನಲ್ಲಿ ಸಹಿ ಮಾಡಿದ 16-ಬಿಟ್ PS5 ಹ್ಯಾಪ್ಟಿಕ್ PCM ಸ್ವರೂಪ, ಇದು ಸಹಿ ಮಾಡಿದ 8-ಬಿಟ್ ಬ್ಲೂಟೂತ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಎನ್‌ಕೋಡಿಂಗ್ ಅನ್ನು ನಿರ್ಧರಿಸಿತು. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ AGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX ಗೇಮ್ ಮಾಡ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>ಗೇಮ್ ಮಾಡ್‌ಗಳ ಹಿಂದಿನ UDP ಸೂಚನೆಗಳು, ಉತ್ತರಗಳು, ಪೋರ್ಟ್ ಫೈಲ್‌ಗಳು ಮತ್ತು ಟ್ರಿಗರ್ ಎಫೆಕ್ಟ್ ಬೈಟ್‌ಗಳು, Paliverse ಅವರ ಅಧಿಕೃತ DSX v3.1 ಮತ್ತು DualSenseX v2 ಮಾಡ್ ಉದಾಹರಣೆಗಳು, DualSenseY ಮತ್ತು DualSense4Rockstar (ಪರವಾನಗಿ ಪ್ರಕಟಿಸಿಲ್ಲ), DualSenseY-v2, DSZ ಮತ್ತು pydualsense (MIT), ಹಾಗೂ Wujek Dualsense API ಮತ್ತು hbashton ಅವರ DS4Windows ಫೋರ್ಕ್‌ನಲ್ಲಿರುವ DSX ಸರ್ವರ್ (GPL-3.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 ಹೆಡ್‌ಸೆಟ್ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ಚಾಟ್ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ಸೈನ್ ಇನ್ ಮಾಡದೆ ಚಾಟ್ ಓದುವುದು ಮತ್ತು ! ಕಮಾಂಡ್ ನಿಯಮ, tmi.js ಮತ್ತು ComfyJS ನಿಂದ ಓದಲಾಗಿದೆ, ಹಾಗೂ ಹೊಸ 20 ಕಮಾಂಡ್‌ಗಳನ್ನು ಮಾತ್ರ ಉಳಿಸುವುದು, DougDoug ನ TwitchPlays ಟೆಂಪ್ಲೇಟ್‌ನಿಂದ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ಕ್ಲಿಂಗನ್ ಮತ್ತು ಸಿಂಡಾರಿನ್ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ಕ್ಲಿಂಗನ್ ಮತ್ತು ಸಿಂಡರಿನ್ ಅನುವಾದಗಳ ಪದಗಳನ್ನು, boQwI' ಹಿಂದಿನ ನಿಘಂಟು klingon-assistant-data (Apache-2.0) ಮತ್ತು Paul Strack ಅವರ ಎಲ್ವಿಶ್ ಪದಕೋಶ Eldamo (CC BY 4.0) ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ನಿಘಂಟು ಡೇಟಾ ಮಾತ್ರ, ಯಾವುದೂ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ನ ಪ್ಲೇಯರ್ ಲೈಟ್‌ಗಳ ಮೇಲೆ ಅದರ ಬ್ಯಾಟರಿ ಮಟ್ಟದ ಹಿಂದಿನ ಪ್ಲೇಯರ್ ಲೈಟ್ ಬಿಟ್ ಕ್ರಮ, Ludwig Füchsl ಅವರಿಂದ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

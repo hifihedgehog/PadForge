@@ -1755,8 +1755,8 @@
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_Header" xml:space="preserve"><value>ទ្រីហ្គឺ Impulse</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>កម្លាំងទ្រីហ្គឺនីមួយៗ, ការប្ដូរម៉ូទ័រ, ការញ័រទ្រីហ្គឺបន្សាំ, កម្លាំងទ្រីហ្គឺថេរ</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>បញ្ជូនពាក្យបញ្ជាម៉ូទ័រតាមទ្រីហ្គឺនីមួយៗ (Xbox Impulse Triggers) ពីឧបករណ៍បញ្ជានិម្មិតទៅឧបករណ៍បញ្ជា Xbox One, Elite ឬ Series ពិតដែលបានកំណត់។ ការញ័រទ្រីហ្គឺដែលហ្គេមបញ្ជា ឆ្លងកាត់ដោយស្វ័យប្រវត្តិ។ ការគ្រប់គ្រងខាងក្រោមកំណត់មាត្រដ្ឋានកម្លាំងតាមទ្រីហ្គឺនីមួយៗ។</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ចាក់ពាក្យបញ្ជាម៉ូទ័រតាមទ្រីហ្គឺនីមួយៗ (Xbox Impulse Triggers) ពីឧបករណ៍បញ្ជានិម្មិត ជាការញ័រនៅក្នុងទ្រីហ្គឺរបស់ឧបករណ៍បញ្ជានេះ។ ការញ័រទ្រីហ្គឺដែលហ្គេមបញ្ជា ឆ្លងកាត់ដោយស្វ័យប្រវត្តិ។ ការគ្រប់គ្រងខាងក្រោមកំណត់មាត្រដ្ឋានកម្លាំងតាមទ្រីហ្គឺនីមួយៗ។</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>បញ្ជូនពាក្យបញ្ជាម៉ូទ័រតាមទ្រីហ្គឺនីមួយៗ (ទ្រីហ្គឺ Impulse របស់ Xbox) ពីឧបករណ៍បញ្ជានិម្មិតទៅឧបករណ៍បញ្ជា Xbox One, Elite ឬ Series ពិតដែលបានកំណត់។ ការញ័រទ្រីហ្គឺដែលហ្គេមបញ្ជា ឆ្លងកាត់ដោយស្វ័យប្រវត្តិ។ ការគ្រប់គ្រងខាងក្រោមកំណត់មាត្រដ្ឋានកម្លាំងតាមទ្រីហ្គឺនីមួយៗ។</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ចាក់ពាក្យបញ្ជាម៉ូទ័រតាមទ្រីហ្គឺនីមួយៗ (ទ្រីហ្គឺ Impulse របស់ Xbox) ពីឧបករណ៍បញ្ជានិម្មិត ជាការញ័រនៅក្នុងទ្រីហ្គឺរបស់ឧបករណ៍បញ្ជានេះ។ ការញ័រទ្រីហ្គឺដែលហ្គេមបញ្ជា ឆ្លងកាត់ដោយស្វ័យប្រវត្តិ។ ការគ្រប់គ្រងខាងក្រោមកំណត់មាត្រដ្ឋានកម្លាំងតាមទ្រីហ្គឺនីមួយៗ។</value></data>
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>ទ្រីហ្គឺឆ្វេង</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ទ្រីហ្គឺស្ដាំ</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ប្ដូរម៉ូទ័រទ្រីហ្គឺឆ្វេង និងស្ដាំ</value></data>
@@ -1871,7 +1871,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ឧបករណ៍បញ្ជានិម្មិតនេះបំភ្លឺឧបករណ៍ ដោយរបៀបដូចគ្នានឹងរបារភ្លើង DualSense ដែលកំណត់នៅទីនេះសម្រាប់តែឧបករណ៍បញ្ជានេះ។ នៅលើឧបករណ៍បញ្ជានិម្មិត PlayStation ហ្គេមដែលសរសេររបារភ្លើង គ្រប់គ្រងជំនួស ដូចដែលវាធ្វើលើ DualSense។</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>គ្រប់គ្រងពន្លឺរបស់ឧបករណ៍នេះ</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ការគ្រប់គ្រងពន្លឺ</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>«បិទ» ធ្វើឱ្យឧបករណ៍បញ្ជានិម្មិតនេះឈប់បំភ្លឺឧបករណ៍។ ជួររបស់ក្រុមហ៊ុនផលិត ឬឧបករណ៍ផ្សេងទៀតប្រភេទដូចគ្នាដែលបំភ្លឺតាមរយៈកម្មវិធីដដែល នៅតែអាចកំណត់ពណ៌របស់វាបាន។ ម៉ាក្រូ Set Chroma Color នៅលើឧបករណ៍បញ្ជានិម្មិតនេះ នៅតែលាបពណ៌ឧបករណ៍ Razer។</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>«បិទ» ធ្វើឱ្យឧបករណ៍បញ្ជានិម្មិតនេះឈប់បំភ្លឺឧបករណ៍។ ជួររបស់ក្រុមហ៊ុនផលិត ឬឧបករណ៍ផ្សេងទៀតប្រភេទដូចគ្នាដែលបំភ្លឺតាមរយៈកម្មវិធីដដែល នៅតែអាចកំណត់ពណ៌របស់វាបាន។ ម៉ាក្រូ «កំណត់ពណ៌ Chroma» នៅលើឧបករណ៍បញ្ជានិម្មិតនេះ នៅតែលាបពណ៌ឧបករណ៍ Razer។</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ការកាន់កាប់ពន្លឺ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>តែពណ៌ប៉ុណ្ណោះ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>ពណ៌ និងថាមពលពន្លឺ</value></data>
@@ -3769,6 +3769,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Key_Sleep" xml:space="preserve"><value>គេង</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>ក្ដារលេខ {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>មិនមែន US \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>មិនបំប្លែង</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>បំប្លែង</value></data>
@@ -5697,7 +5698,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>រាងតំបន់ងាប់ទាំងប្រាំមួយ ដោយ Minimuino។ GFDL-1.3-or-later និង GPL-3.0-or-later អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>ឥរិយាបថទ្រនិច IR របស់ Wii Remote៖ ចំណុចកណ្ដាលនៃគូចំណុច រឹម គម្លាតរបារចាប់សញ្ញា ការធ្វើឱ្យរលូន និងខ្សែកោង FPS Mouse ជាមួយកំណែបំបែក Ryochan7, Suegrini និង Trihy។ អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>ឥរិយាបថទ្រនិច IR របស់ Wii Remote៖ ចំណុចកណ្ដាលនៃគូចំណុច រឹម គម្លាតរបារចាប់សញ្ញា ការធ្វើឱ្យរលូន និងខ្សែកោងកណ្ដុរ FPS ជាមួយកំណែបំបែក Ryochan7, Suegrini និង Trihy។ អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>ប្លង់បែបផែនទ្រីហ្គឺបត់បែន DualSense និងការវេចខ្ចប់តំបន់ ដែលបង្កើតឡើងវិញជា C# ដោយ John «Nielk1» Klein។</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5750,8 +5751,14 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_X1nputDesc" xml:space="preserve"><value>របាយការណ៍ 9 បៃនៃទ្រីហ្គឺញ័រ Xbox និងផ្លូវសរសេររបស់វា ដោយ araghon007។</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>ទម្រង់ PCM ការញ័រលម្អិត PS5 ដែលជា 16 ប៊ីតមានសញ្ញា នៅ 3 kHz ដែលបានដោះស្រាយការអ៊ិនកូដការញ័រលម្អិត Bluetooth 8 ប៊ីតមានសញ្ញា។ អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ AGPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>ឯកសារយោងម៉ូដហ្គេម DSX</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>ពាក្យបញ្ជា UDP ការឆ្លើយតប ឯកសារច្រក និងបៃបែបផែនទ្រីហ្គឺ នៅពីក្រោយ «ម៉ូដហ្គេម» ដែលអានពីគំរូម៉ូដផ្លូវការ DSX v3.1 និង DualSenseX v2 របស់ Paliverse, DualSenseY និង DualSense4Rockstar (មិនបានផ្សព្វផ្សាយអាជ្ញាប័ណ្ណ), DualSenseY-v2, DSZ និង pydualsense (MIT) និង Wujek Dualsense API ព្រមទាំងម៉ាស៊ីនមេ DSX ក្នុងកំណែបំបែក DS4Windows របស់ hbashton (GPL-3.0)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>ឯកសារយោងកាសស្ដាប់ DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>ផ្លូវបញ្ជូនសំឡេងទៅកាសស្ដាប់ និងឧបករណ៍បំពងសំឡេង កម្រិតសំឡេងអតិបរមា ការរៀបចំស៊ុមមីក្រូហ្វូន និងរបៀបរបាយការណ៍ នៅពីក្រោយសំឡេង Bluetooth របស់ DualShock 4 ដែលអានពី DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) និងកំណែបំបែក DS4Windows របស់ hbashton (GPL-3.0) ជាមួយបង្អួចសំយោគនៃកម្មវិធីឌិកូដ SBC ដែលផ្ទៀងផ្ទាត់ជាមួយ libsbc របស់ Google (Apache-2.0) ហើយកាសស្ដាប់ USB នៃម៉ូដែលទីពីរ និងអាដាប់ទ័ររបស់ Sony ដែលអានពីការចម្លងទិន្នន័យពិពណ៌នា ControllersInfo របស់ DJm00n (មិនបានផ្សព្វផ្សាយអាជ្ញាប័ណ្ណ) និងការត្រួតពិនិត្យ LsUSB របស់ linux-hardware.org (CC BY 4.0)។ ផ្លូវបញ្ជូនសំឡេងទៅឧបករណ៍បំពងសំឡេងរបស់ DualShock 4 ដែលភ្ជាប់ខ្សែ មកពី Controllers Wiki (CC BY-SA) និង NFSU2-SplitScreen របស់ mihaits (MIT)។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>ឯកសារយោងការជជែក Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ការអានការជជែកដោយមិនចូលគណនី និងច្បាប់ពាក្យបញ្ជា ! ដែលអានពី tmi.js និង ComfyJS ព្រមទាំងការរក្សាទុកតែពាក្យបញ្ជាថ្មីបំផុត 20 ពីគំរូ TwitchPlays របស់ DougDoug។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>ឯកសារយោងអេក្រង់ក្ដារចុច</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>បណ្ណាល័យ ស៊ុម និងគ្រាប់ចុច នៅពីក្រោយអេក្រង់ក្ដារចុច ដែលអានពី LCD SDK និង Arx Control SDK របស់ Logitech និង S.T.R.I.K.E. 7 SDK របស់ Mad Catz ហើយផ្ទៀងផ្ទាត់ជាមួយ logitech-lcd (MIT ឬ Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff និង ArxWidgetManager (មិនបានផ្សព្វផ្សាយអាជ្ញាប័ណ្ណ), ដ្រាយវ័រ hid-lg-g15 របស់ Linux (GPL-2.0-or-later), libg15, G15Interface និង lcdproc (GPL-2.0), gnome15 (GPL-3.0) និង G19USB (Apache-2.0)។ PadForge ផ្ទុកបណ្ណាល័យរបស់ Logitech Gaming Software និង Strike7API.dll ដែលអ្នកទាញយក ឬជ្រើសរើស ហើយមិនដាក់បញ្ចូលកូដពីណាមួយក្នុងចំណោមវាទេ។</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>អេក្រង់ក្ដារចុច</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>បង្ហាញលើអេក្រង់ដែលភ្ជាប់មកជាមួយក្ដារចុច GamePanel របស់ Logitech និង Mad Catz S.T.R.I.K.E. 7 ហើយលើទូរស័ព្ទតាមរយៈ Logitech Arx Control៖ ប្រូហ្វាល់ នាឡិកា រយៈពេលលេង នាឡិកាវាស់ពេល រូបភាព ឬពណ៌របារភ្លើងរបស់ DualShock 4 ឬ DualSense។ អេក្រង់នីមួយៗមានជួរផ្ទាល់ខ្លួននៅលើទំព័រ «ឧបករណ៍» ដែលអ្នកកំណត់អ្វីដែលវាបង្ហាញ។ គ្រាប់ចុចនៅក្បែរអេក្រង់មួយ គឺជាប៊ូតុងនៃជួររបស់អេក្រង់នោះ។</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>បញ្ជាអេក្រង់ក្ដារចុច</value></data>
@@ -6317,6 +6324,8 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Import_Confirm" xml:space="preserve"><value>នាំចូល</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ឯកសារយោងភាសាក្លីងហ្គុន និងស៊ីនដារីន</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ពាក្យនៃការបកប្រែជាភាសាក្លីងហ្គុន និងស៊ីនដារីន ត្រូវបានពិនិត្យធៀបនឹង klingon-assistant-data (Apache-2.0) ដែលជាវចនានុក្រមនៅពីក្រោយ boQwI' និង Eldamo (CC BY 4.0) ដែលជាសទ្ទានុក្រមភាសាអែលហ្វរបស់ Paul Strack។ ប្រើជាទិន្នន័យវចនានុក្រមតែប៉ុណ្ណោះ មិនមានទិន្នន័យណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>ឯកសារយោង Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>ការហៅបណ្ណាល័យ អារម្មណ៍ និងកម្លាំងហ្គេម នៅពីក្រោយការគាំទ្រ Novint Falcon ដែលអានពីឯកសារក្បាល SDK ឯកសារ និងឧទាហរណ៍របស់ Force Dimension ជាមួយអារម្មណ៍ Joystick ពី FalconJoystick និងអារម្មណ៍ Aim និងការញ័រពី FalconJoyForce (ទាំងពីរដោយ Cyclops-11B មិនបានផ្សព្វផ្សាយអាជ្ញាប័ណ្ណ) ដែលផ្ទៀងផ្ទាត់ជាមួយ CHAI3D (BSD 3-Clause) និង libnifalcon (BSD)។ PadForge ផ្ទុកបណ្ណាល័យ Force Dimension ដែលអ្នកដំឡើង ព្រោះអាជ្ញាប័ណ្ណរបស់វាមិនផ្ដល់សិទ្ធិចែកចាយវាឡើងវិញ ហើយមិនដាក់បញ្ចូលកូដពីណាមួយក្នុងចំណោមវាទេ។</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>លំដាប់ប៊ីតភ្លើងអ្នកលេង នៅពីក្រោយការបង្ហាញកម្រិតថ្មរបស់ DualSense នៅលើភ្លើងអ្នកលេងរបស់វា ដោយ Ludwig Füchsl។ ប្រើជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

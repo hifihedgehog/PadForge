@@ -1869,7 +1869,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Այս վիրթուալ կառավարիչը սարքը կը լուսաւորէ DualSense-ի լուսաշերտին ունեցած նոյն կերպերով, որոնք հոս կը սահմանուին միայն այս կառավարիչին համար։ PlayStation վիրթուալ կառավարիչի մը վրայ լուսաշերտին գրող խաղը կը ստանձնէ, ինչպէս DualSense-ի վրայ։</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Կառավարել այս սարքին լուսաւորումը</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Լուսաւորման կառավարում</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>«Անջատուած»-ը կ'արգիլէ, որ այս վիրթուալ կառավարիչը լուսաւորէ սարքը։ Արտադրողի տող մը, կամ նոյն ծրագիրով լուսաւորուող նոյն տեսակի ուրիշ սարք մը, տակաւին կրնայ անոր գոյնը սահմանել։ Այս վիրթուալ կառավարիչին վրայի Set Chroma Color մաքրօն տակաւին կը ներկէ Razer սարքը։</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>«Անջատուած»-ը կ'արգիլէ, որ այս վիրթուալ կառավարիչը լուսաւորէ սարքը։ Արտադրողի տող մը, կամ նոյն ծրագիրով լուսաւորուող նոյն տեսակի ուրիշ սարք մը, տակաւին կրնայ անոր գոյնը սահմանել։ Այս վիրթուալ կառավարիչին վրայի «Սահմանել Chroma գոյնը» մաքրօն տակաւին կը ներկէ Razer սարքը։</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Լուսաւորման վերահսկում</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Միայն գոյներ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Գոյներ եւ լուսաւորման սնուցում</value></data>
@@ -2368,6 +2368,8 @@
   <data name="Pad_Formula_Chip_Deadzone" xml:space="preserve"><value>Վերաչափել մեռեալ գօտիէն անդին՝ deadzone(value, inner, outer)։ inner-էն ներս 0 կը կարդայ, outer-ը՝ ամբողջական արժէք, նշանը կը պահուի։</value></data>
   <data name="Pad_Formula_Chip_Floor" xml:space="preserve"><value>Կլորացնել վար՝ floor(value)։</value></data>
   <data name="Pad_Formula_Chip_Ceil" xml:space="preserve"><value>Կլորացնել վեր՝ ceil(value)։</value></data>
+  <data name="Pad_Formula_Chip_Sin" xml:space="preserve"><value>Ռատիանով տրուած անկիւնի մը սինուսը՝ sin(angle)։</value></data>
+  <data name="Pad_Formula_Chip_Cos" xml:space="preserve"><value>Ռատիանով տրուած անկիւնի մը քոսինուսը՝ cos(angle)։</value></data>
   <data name="Pad_Formula_Chip_Atan2" xml:space="preserve"><value>Զոյգի անկիւնը ռատիանով՝ atan2(y, x)։ hypot-ի հետ կը գործածուի լծակի ուղղութեան համար։</value></data>
   <data name="Pad_Formula_Preset_HalfScale_Name" xml:space="preserve"><value>Կէս սանդղակ</value></data>
   <data name="Pad_Formula_Preset_HalfScale_Tooltip" xml:space="preserve"><value>A՝ կէս ուժով</value></data>
@@ -3726,6 +3728,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Key_XButton2" xml:space="preserve"><value>Մուկի X2 կոճակ</value></data>
   <!-- Common keys -->
   <data name="Key_Clear" xml:space="preserve"><value>Մաքրել</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
   <data name="Key_Pause" xml:space="preserve"><value>Դադար</value></data>
   <data name="Key_Space" xml:space="preserve"><value>Բացատ</value></data>
   <!-- Navigation -->
@@ -3747,6 +3750,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Key_Sleep" xml:space="preserve"><value>Քուն</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Թուային {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Ոչ ԱՄՆ \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>Չփոխակերպել</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>Փոխակերպել</value></data>
@@ -3771,6 +3775,13 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Key_RightCtrl" xml:space="preserve"><value>Աջ Ctrl</value></data>
   <data name="Key_LeftAlt" xml:space="preserve"><value>Ձախ Alt</value></data>
   <data name="Key_RightAlt" xml:space="preserve"><value>Աջ Alt</value></data>
+  <data name="Key_BrowserBack" xml:space="preserve"><value>Զննարկիչ՝ ետ</value></data>
+  <data name="Key_BrowserForward" xml:space="preserve"><value>Զննարկիչ՝ առաջ</value></data>
+  <data name="Key_BrowserRefresh" xml:space="preserve"><value>Զննարկիչ՝ թարմացնել</value></data>
+  <data name="Key_BrowserStop" xml:space="preserve"><value>Զննարկիչ՝ կանգնեցնել</value></data>
+  <data name="Key_BrowserSearch" xml:space="preserve"><value>Զննարկիչ՝ որոնել</value></data>
+  <data name="Key_BrowserFavorites" xml:space="preserve"><value>Զննարկիչ՝ նախընտրածներ</value></data>
+  <data name="Key_BrowserHome" xml:space="preserve"><value>Զննարկիչ՝ գլխաւոր էջ</value></data>
   <!-- Browser keys -->
   <!-- Media keys -->
   <data name="Key_VolumeMute" xml:space="preserve"><value>Լռեցնել ձայնը</value></data>
@@ -5030,7 +5041,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Մէկ անգամ կը գործարկուի, երբ ազատէք՝ ձեր մատը վերցուցէք վահանակէն, կամ թողէք, որ լծակը ետ դառնայ կեդրոն, մինչ բջիջ մը ընտրուած է։</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Կապը պահուած կը մնայ բջիջին ընտրուած ըլլալու ամբողջ ընթացքին։ Կտտոց պէտք չէ։</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Կ'աւելցնէ կեդրոնական բջիջ մը, որ կ'ընտրուի, երբ լծակը կամ մատը կը հանգչի «Միացման մեռեալ գօտի»-ին ներսը։</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Լծակներու համար՝ որքան պէտք է հրել, որպէսզի օղակի բջիջները ընտրուին, եւ ցանկը բացուի, երբ «Opens With»-ը պարապ է։ Շրջանաձեւ ցանկերու մէջ ան նաեւ կեդրոնական շրջանն է լծակներու եւ հպման վահանակներու համար՝ անոր ներսը կեդրոնական բջիջը կ'ընտրուի, եթէ գոյութիւն ունի։</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Լծակներու համար՝ որքան պէտք է հրել, որպէսզի օղակի բջիջները ընտրուին, եւ ցանկը բացուի, երբ «Կը բացուի»-ն պարապ է։ Շրջանաձեւ ցանկերու մէջ ան նաեւ կեդրոնական շրջանն է լծակներու եւ հպման վահանակներու համար՝ անոր ներսը կեդրոնական բջիջը կ'ընտրուի, եթէ գոյութիւն ունի։</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Իւրաքանչիւր բջիջի պիտակը ցուցադրել պաստառի վերադիրին վրայ։</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ցուցադրել ցանցային կառավարիչին վրայ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Այս ցանկը կը ցուցադրէ ցանցային կառավարիչի «Ցանցային ցանկեր» դասաւորութեան մէկ էջին մէջ, ուր սալիկի մը վրայ հպումը կը գործարկէ անոր բջիջը։</value></data>
@@ -5231,6 +5242,8 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Միացած</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Տեսակ</value></data>
   <data name="Pad_Audio_EqType_Peaking" xml:space="preserve"><value>Գագաթ</value></data>
+  <data name="Pad_Audio_EqType_HighPass" xml:space="preserve"><value>Բարձրանցիկ</value></data>
+  <data name="Pad_Audio_EqType_LowPass" xml:space="preserve"><value>Ցածրանցիկ</value></data>
   <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Յաճախականութիւն (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Gain" xml:space="preserve"><value>Ուժեղացում (dB)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
@@ -5654,7 +5667,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Մեռեալ գօտիի վեց ձեւերը, հեղինակ՝ Minimuino։ GFDL-1.3-or-later եւ GPL-3.0-or-later, կարդացուած միայն որպէս փաստաթղթաւորում, GPL կոդ չի ներառուիր։</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote IR նշորդի վարքը՝ կէտերու զոյգի միջնակէտ, լուսանցքներ, ցուցիչի ձողի շեղում, հարթեցում եւ FPS Mouse կորը, Ryochan7, Suegrini եւ Trihy ճիւղաւորումներով։ Կարդացուած միայն որպէս փաստաթղթաւորում, GPL կոդ չի ներառուիր։</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote IR նշորդի վարքը՝ կէտերու զոյգի միջնակէտ, լուսանցքներ, ցուցիչի ձողի շեղում, հարթեցում եւ FPS մուկի կորը, Ryochan7, Suegrini եւ Trihy ճիւղաւորումներով։ Կարդացուած միայն որպէս փաստաթղթաւորում, GPL կոդ չի ներառուիր։</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense յարմարողական ձգաններու ազդեցութիւններու դասաւորութիւններ եւ գօտիներու փաթեթաւորում, վերարտադրուած C#-ով, հեղինակ՝ John «Nielk1» Klein։</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5707,8 +5720,14 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox-ի թրթռացող ձգաններու 9-բայթանոց զեկոյցը եւ անոր գրառման ուղին, հեղինակ՝ araghon007։</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5-ի հպական PCM ձեւաչափը՝ նշանով 16-բիթ, 3 kHz, որ որոշեց նշանով 8-բիթ Bluetooth հպական կոդաւորումը։ Կարդացուած միայն որպէս փաստաթղթաւորում, AGPL կոդ չի ներառուիր։</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX խաղի յաւելուածներու աղբիւրներ</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>UDP հրահանգները, պատասխանները, փորթի ֆայլերը եւ ձգանի էֆեքթներու բայթերը, որոնց վրայ հիմնուած է «Խաղի յաւելուածներ» բաժինը, կարդացուած Paliverse-ի պաշտօնական DSX v3.1 եւ DualSenseX v2 յաւելուածներու օրինակներէն, DualSenseY-էն եւ DualSense4Rockstar-էն (հրատարակուած արտօնագիր չկայ), DualSenseY-v2-էն, DSZ-էն եւ pydualsense-էն (MIT), ինչպէս նաեւ Wujek Dualsense API-էն եւ hbashton-ի DS4Windows ճիւղին մէջի DSX սպասարկիչէն (GPL-3.0)։ Միայն փաստաթղթաւորում, կոդ չի տրամադրուիր։</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 ականջակալներու աղբիւրներ</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Ականջակալի եւ բարձրախօսի ուղղորդումը, ձայնի ուժգնութեան առաւելագոյն սահմանները, խօսափողի շրջանակաւորումը եւ զեկոյցի կերպը, որոնց վրայ հիմնուած է DualShock 4-ի Bluetooth ձայնը, կարդացուած DS4-Sound-Link-էն (MIT), ds4mac-էն (GPL-2.0), ds4drv-էն (MIT) եւ hbashton-ի DS4Windows ճիւղէն (GPL-3.0), SBC վերծանիչին սինթեզի պատուհանները ստուգուած Google-ի libsbc-ի (Apache-2.0) համեմատ, իսկ երկրորդ մոդելին USB ականջակալներն ու Sony-ի ադապտերը կարդացուած DJm00n-ի ControllersInfo նկարագրիչներու արտածումներէն (հրատարակուած արտօնագիր չկայ) եւ linux-hardware.org-ի LsUSB զննումներէն (CC BY 4.0)։ Մալուխով կապուած DualShock 4-ի բարձրախօսի ուղին կու գայ Controllers Wiki-էն (CC BY-SA) եւ mihaits-ի NFSU2-SplitScreen-էն (MIT)։ Միայն փաստաթղթաւորում, կոդ չի տրամադրուիր։</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch-ի զրուցարանի աղբիւրներ</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Զրուցարանը կարդալ առանց մուտք գործելու եւ ! հրամանի կանոնը, կարդացուած՝ tmi.js եւ ComfyJS, ինչպէս նաեւ միայն վերջին 20 հրամանները պահելը՝ DougDoug-ի TwitchPlays կաղապարէն։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Ստեղնաշարի պաստառներու աղբիւրներ</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Գրադարանները, շրջանակները եւ ստեղները, որոնց վրայ հիմնուած են ստեղնաշարի պաստառները, կարդացուած Logitech-ի LCD եւ Arx Control SDK-ներէն ու Mad Catz-ի S.T.R.I.K.E. 7 SDK-էն, եւ համեմատուած logitech-lcd-ի (MIT կամ Apache-2.0), dcspy-ի (MIT), foo_logitech_lcd-ի (LGPL-2.1), LogitechStuff-ի եւ ArxWidgetManager-ի (հրատարակուած արտօնագիր չկայ), Linux-ի hid-lg-g15 վարիչին (GPL-2.0-or-later), libg15-ի, G15Interface-ի եւ lcdproc-ի (GPL-2.0), gnome15-ի (GPL-3.0) եւ G19USB-ի (Apache-2.0) հետ։ PadForge-ը կը բեռնէ Logitech Gaming Software-ի գրադարանները եւ ձեր ներբեռնած կամ ընտրած Strike7API.dll-ը, ու անոնցմէ ոչ մէկուն կոդը չի պարունակեր։</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ստեղնաշարի պաստառներ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Կը գծէ Logitech-ի GamePanel ստեղնաշարերուն եւ Mad Catz S.T.R.I.K.E. 7-ի մէջ կառուցուած պաստառներուն վրայ, ինչպէս նաեւ հեռաձայնի մը վրայ՝ Logitech Arx Control-ի միջոցով։ Կը ցուցադրէ փրոֆիլը, ժամացոյց մը, խաղի ժամանակը, վայրկենաչափ մը, պատկեր մը կամ DualShock 4-ի կամ DualSense-ի լուսաշերտին գոյնը։ Իւրաքանչիւր պաստառ «Սարքեր» էջին վրայ իր սեփական շարքը ունի, ուր կ'որոշէք թէ ինչ պիտի ցուցադրէ։ Պաստառի մը քովի ստեղները անոր շարքին կոճակներն են։</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Կառավարել ստեղնաշարի պաստառները</value></data>
@@ -6270,6 +6289,8 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Import_Confirm" xml:space="preserve"><value>Ներածել</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Քլինկոներէնի եւ Սինտարիներէնի աղբիւրներ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Քլինկոներէն եւ Սինտարիներէն թարգմանութիւններուն բառերը ստուգուած են klingon-assistant-data (Apache-2.0) բառարանով, որ boQwI'-ի հիմքն է, եւ Eldamo (CC BY 4.0) բառագիրքով, որ Paul Strack-ի էլֆական լեզուներու բառագիրքն է։ Միայն բառարանային տուեալներ, անոնցմէ ոչինչ չի ներառուիր։</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon-ի աղբիւրներ</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Գրադարանի կանչերը, զգացողութիւնները եւ խաղի ուժերը, որոնց վրայ հիմնուած է Novint Falcon-ի աջակցութիւնը, կարդացուած Force Dimension-ի SDK-ի վերնագրային ֆայլերէն, փաստաթղթաւորումէն եւ օրինակներէն, Joystick զգացողութիւնը՝ FalconJoystick-էն, իսկ Aim զգացողութիւնն ու թրթռումը՝ FalconJoyForce-էն (երկուքն ալ Cyclops-11B-ի կողմէ, հրատարակուած արտօնագիր չկայ), ստուգուած CHAI3D-ի (BSD 3-Clause) եւ libnifalcon-ի (BSD) համեմատ։ PadForge-ը կը բեռնէ ձեր տեղադրած Force Dimension գրադարանը, քանի որ անոր արտօնագիրը վերատարածելու իրաւունք չի տար, ու անոնցմէ ոչ մէկուն կոդը չի պարունակեր։</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Խաղացողի լոյսերու բիթերու կարգը, որուն վրայ հիմնուած է DualSense-ի մարտկոցի մակարդակը իր խաղացողի լոյսերուն վրայ, հեղինակ՝ Ludwig Füchsl։ Միայն փաստաթղթաւորում, կոդ չի ներառուիր։</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

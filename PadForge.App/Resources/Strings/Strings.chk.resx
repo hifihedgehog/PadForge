@@ -133,6 +133,8 @@
   <data name="Settings_HidHide" xml:space="preserve"><value>HidHide</value></data>
   <data name="Settings_AddDots" xml:space="preserve"><value>Apachaatá…</value></data>
   <data name="Settings_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
+  <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Atoowu HIDMaestro</value></data>
+  <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Atoowu BthPS3</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
   <data name="Settings_MidiStatusUnavailable" xml:space="preserve"><value>Ese wor</value></data>
@@ -311,6 +313,8 @@
   <data name="Pad_MouseMovement" xml:space="preserve"><value>Mwékútúkútún mouse</value></data>
   <data name="Pad_ScrollUp" xml:space="preserve"><value>Feitá</value></data>
   <data name="Pad_ScrollDown" xml:space="preserve"><value>Feitiw</value></data>
+  <data name="Pad_ScrollLeft" xml:space="preserve"><value>Peliefefin</value></data>
+  <data name="Pad_ScrollRight" xml:space="preserve"><value>Peliemwán</value></data>
 
   <!-- ═══ Macros ═══ -->
   <data name="Macro_Name" xml:space="preserve"><value>Iit</value></data>
@@ -456,6 +460,7 @@
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Executables (*.exe)|*.exe|File meinisin (*.*)|*.*</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>File meinisin (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profile an PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
   <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Program (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|File meinisin (*.*)|*.*</value></data>
   <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Audio file me sound package|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Sound package (*.pfsounds)|*.pfsounds|File meinisin (*.*)|*.*</value></data>
   <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Audio file|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|File meinisin (*.*)|*.*</value></data>
@@ -463,7 +468,9 @@
   <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Icon package an PadForge (*{0})|*{0}</value></data>
   <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Profile an AutoEq (*.txt)|*.txt|File meinisin (*.*)|*.*</value></data>
   <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Sasing me icon package|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Icon package (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Handheld button an PadForge (*.json)|*.json</value></data>
   <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Profile an HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Key light an PadForge (*.json)|*.json</value></data>
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: Osukosuk mi watte</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
@@ -920,6 +927,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Pad_Kbm_Surfaces_KeyboardOnly_Name" xml:space="preserve">
     <value>Keyboard chék</value>
   </data>
+  <data name="Pad_Kbm_Caps_Buttons_Format" xml:space="preserve"><value>Ekkewe button: {0}</value></data>
   <data name="Pad_Mapping_Scope_All" xml:space="preserve">
     <value>Meinisin</value>
   </data>
@@ -983,18 +991,27 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
   <data name="KeyboardScreens_Configure_Arx" xml:space="preserve"><value>Arx Control…</value></data>
   <data name="KeyboardScreens_Configure_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7…</value></data>
+  <data name="KeyboardScreens_PickStrike7" xml:space="preserve"><value>Fili Strike7API.dll…</value></data>
+  <data name="KeyboardScreens_Strike7LibraryFilter" xml:space="preserve"><value>Strike7API.dll|Strike7API.dll|Ekkewe library (*.dll)|*.dll</value></data>
   <data name="KeyboardScreens_Kind_Arx" xml:space="preserve"><value>Arx Control</value></data>
   <data name="KeyboardScreens_Kind_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Mode_Lightbar" xml:space="preserve"><value>Ewe color an lightbar</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Status_KeyboardScreen_Format" xml:space="preserve"><value>{0} a siwil ngeni {1}.</value></data>
   <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Ewe sasing a tori ewe screen an ewe controller.</value></data>
+  <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Pwári ewe keyboard screen</value></data>
+  <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Liwinsefáli ewe stopwatch</value></data>
   <data name="Common_Pixels" xml:space="preserve"><value>px</value></data>
   <data name="DeviceType_NovintFalcon" xml:space="preserve"><value>Novint Falcon</value></data>
+  <data name="Falcon_Axis_LeftRight" xml:space="preserve"><value>Peliefefin/Peliemwán</value></data>
   <data name="Falcon_Name_Format" xml:space="preserve"><value>Falcon {0}</value></data>
   <data name="Falcon_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Falcon_PickLibrary" xml:space="preserve"><value>Fili dhd64.dll…</value></data>
+  <data name="Falcon_LibraryFilter" xml:space="preserve"><value>dhd64.dll|dhd64.dll|Ekkewe library (*.dll)|*.dll</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>Kick, chechchech, brace, preload, gravity</value></data>
+  <data name="Pad_Falcon_ResetAll" xml:space="preserve"><value>Liwinsefáli Novint Falcon</value></data>
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
   <data name="TwitchChat_AddButton" xml:space="preserve"><value>Apachaatá</value></data>
   <data name="TwitchChat_Added_Format" xml:space="preserve"><value>A apachaatá {0}.</value></data>
@@ -1004,6 +1021,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Telemetry_Game_ProjectCars2" xml:space="preserve"><value>Project CARS 2 me Automobilista 2</value></data>
   <data name="Telemetry_Game_AssettoCorsa" xml:space="preserve"><value>Assetto Corsa me Assetto Corsa Competizione</value></data>
   <data name="Telemetry_Game_TruckSimulator" xml:space="preserve"><value>Euro Truck Simulator 2 me American Truck Simulator</value></data>
+  <data name="Telemetry_Formats_Name" xml:space="preserve"><value>It</value></data>
   <data name="Telemetry_Formats_KindJson" xml:space="preserve"><value>JSON</value></data>
   <data name="Pad_AddDevice" xml:space="preserve"><value>Apachaatá eú device</value></data>
   <data name="Pad_Transport_Bluetooth" xml:space="preserve"><value>Bluetooth</value></data>
@@ -1073,8 +1091,8 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Workshop_Becomes" xml:space="preserve"><value>Epwe wiliti</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Ekkewe layer</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Kútta settings</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Pwal amúmúsúnú ewe controller, Áliwini ewe esinesin iteiten, Esinesin lupwen a unusen charge</value></data>
-  <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Ipeti device seni urumwot, Ipeti device lefilen poputá, Ekkewe application mi mwúmmwútá</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
+  <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Hide Devices from Games, Keep Devices Cloaked Between Launches, Whitelisted Applications</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Kútta credits</value></data>
   <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Esor credit a fich ngeni “{0}”.</value></data>
@@ -1119,6 +1137,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="DjiPair_Title" xml:space="preserve"><value>Apachaatá eú DJI remote</value></data>
   <data name="WiiPair_Family" xml:space="preserve"><value>Sókkun controller</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
+  <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Aúkú ewe trigger effect won {0}</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Fili met epwe pwáláló. Esor mettóch epwe siwil tori ka isoni.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Esor mettóch epwe tori ewe port tori ka isoni.</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} me lein {1}</value></data>
@@ -1230,12 +1249,15 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_ThemeArtHouseCrests" xml:space="preserve"><value>Sasingen theme: Ekkewe rúánú crest an ekkewe imw</value></data>
   <data name="About_ThemeArtEnterpriseModel" xml:space="preserve"><value>Sasingen theme: Ewe studio model an USS Enterprise</value></data>
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Sasingen theme: USS Enterprise-D</value></data>
+  <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ekkewe keyboard screen</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge ese tongeni álleani ewe sasing seni Steam ren ei urumwot.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Sópwelo le Tiinnóó</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} a mwúchútiw. Esor device a chuen nom ren {1}.</value></data>
   <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} a riri</value></data>
   <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} a riri, battery {1}%</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} device ra riri: {1}</value></data>
+  <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>A atoowu HIDMaestro…</value></data>
+  <data name="Status_RemovingBthPS3" xml:space="preserve"><value>A atoowu BthPS3…</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Chón Álillis</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Apachaatá a isóni PadForge, fiti an skill, non ena chón álillis. Mwirin, a angang won ewe level asan, me an kapas a pwá ünükün met a ewei ngeni, fán itan.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Script</value></data>
@@ -1248,6 +1270,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Esor plugin a angang.</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Poputá</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Áliwini</value></data>
+  <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Recording an problem|*.zip;*.log|File meinisin|*.*</value></data>
   <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>PadForge ese tongeni álleani {0}.</value></data>
   <data name="Plugins_Add" xml:space="preserve"><value>Apachaatá eú plugin…</value></data>
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Program me script|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|File meinisin|*.*</value></data>
@@ -1480,6 +1503,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="KeyboardScreens_Mode_OfflineDevices" xml:space="preserve"><value>Device mi Ese Riri</value></data>
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Meinisin a riri</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ewe screen a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Devices, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
+  <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Sasing (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|File meinisin (*.*)|*.*</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ewe overlay a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Devices, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>A unusoló</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
@@ -1695,7 +1719,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Ei sign in a muchuló. Sign in sefál seni ewe chón álillis.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows ese poputá</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>a muchuló fiti kóót {0}</value></data>
-  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation a off, ina minne esor web chón álillis a tori PadForge. Ewe web helper epwe poputá lupwen Automation a on.</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, ina minne esor web chón álillis a tori PadForge. Ewe web helper epwe poputá lupwen Automation a on.</value></data>
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Iei a etittina…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Iei a install…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge ese tongeni etittina: {0}</value></data>
@@ -1725,7 +1749,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows esor an reservation ren ewe helper an PadForge won port {0}. Akkota ei ngeni off me on, nge PadForge epwe pwal féri.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Ewe helper an PadForge ese tongeni áúselinga won port {0}. Siwili ewe port, ika akkota ei ngeni off me on.</value></data>
   <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>Ewe helper an PadForge a stop ({0}). PadForge a chök sótun poputááni.</value></data>
-  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation a off, ina minne esor chón álillis won ei network a tori PadForge. Ewe helper epwe poputá lupwen Automation a on.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, ina minne esor chón álillis won ei network a tori PadForge. Ewe helper epwe poputá lupwen Automation a on.</value></data>
   <data name="Net_NoAddress" xml:space="preserve"><value>Ei PC esor an address won eu private network iei.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Chón Álillis won Ei Network</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. An key a fóróló {1}, a aea le sópwólóón {2}.</value></data>
@@ -1756,6 +1780,11 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ese tongeni féri ewe lock mi efisi pwe eú chök kopi epwe angang, ina minne ese poputá.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>a kúna an library nge ese tongeni aea, me ewe diagnostics log a apasa popun</value></data>
+  <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>poputá Logitech Gaming Software</value></data>
+  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>poputá ewe software an S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>fili PadForge won ewe V.E.N.O.M. screen</value></data>
+  <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>won ewe V.E.N.O.M. screen</value></data>
+  <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>esor screen mi kúna</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} row ren pwal ekkoch system ra likitiniló.</value></data>
   <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} row ren pwal eu system a likitiniló.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ese poputá.</value></data>

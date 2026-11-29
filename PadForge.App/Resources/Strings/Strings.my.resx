@@ -1755,8 +1755,8 @@
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_Header" xml:space="preserve"><value>Impulse ထရီဂါများ</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>ထရီဂါအလိုက် ပြင်းအား၊ မော်တာ လဲလှယ်ခြင်း၊ အလိုက်သင့်ထရီဂါ တုန်ခါမှုများ၊ အမြဲတမ်း ထရီဂါ အား</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>ထရီဂါတစ်ခုချင်းစီ၏ မော်တာအမိန့်များ (Xbox Impulse Triggers) ကို ဗာချွယ်ကွန်ထရိုလာမှ သတ်မှတ်ထားသော ရုပ်ပိုင်း Xbox One၊ Elite သို့မဟုတ် Series ကွန်ထရိုလာသို့ ပို့ပေးသည်။ ဂိမ်းမှ မောင်းနှင်သော ထရီဂါ တုန်ခါမှုသည် အလိုအလျောက် ဖြတ်သန်းသည်။ အောက်ပါ ထိန်းချုပ်မှုများက ထရီဂါတစ်ခုချင်းစီ၏ ပြင်းအားကို ချိန်ညှိသည်။</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ထရီဂါတစ်ခုချင်းစီ၏ မော်တာအမိန့်များ (Xbox Impulse Triggers) ကို ဗာချွယ်ကွန်ထရိုလာမှ ဤကွန်ထရိုလာ၏ ထရီဂါများတွင် တုန်ခါမှုအဖြစ် ဖွင့်ပေးသည်။ ဂိမ်းမှ မောင်းနှင်သော ထရီဂါ တုန်ခါမှုသည် အလိုအလျောက် ဖြတ်သန်းသည်။ အောက်ပါ ထိန်းချုပ်မှုများက ထရီဂါတစ်ခုချင်းစီ၏ ပြင်းအားကို ချိန်ညှိသည်။</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>ထရီဂါတစ်ခုချင်းစီ၏ မော်တာအမိန့်များ (Xbox Impulse ထရီဂါများ) ကို ဗာချွယ်ကွန်ထရိုလာမှ သတ်မှတ်ထားသော ရုပ်ပိုင်း Xbox One၊ Elite သို့မဟုတ် Series ကွန်ထရိုလာသို့ ပို့ပေးသည်။ ဂိမ်းမှ မောင်းနှင်သော ထရီဂါ တုန်ခါမှုသည် အလိုအလျောက် ဖြတ်သန်းသည်။ အောက်ပါ ထိန်းချုပ်မှုများက ထရီဂါတစ်ခုချင်းစီ၏ ပြင်းအားကို ချိန်ညှိသည်။</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ထရီဂါတစ်ခုချင်းစီ၏ မော်တာအမိန့်များ (Xbox Impulse ထရီဂါများ) ကို ဗာချွယ်ကွန်ထရိုလာမှ ဤကွန်ထရိုလာ၏ ထရီဂါများတွင် တုန်ခါမှုအဖြစ် ဖွင့်ပေးသည်။ ဂိမ်းမှ မောင်းနှင်သော ထရီဂါ တုန်ခါမှုသည် အလိုအလျောက် ဖြတ်သန်းသည်။ အောက်ပါ ထိန်းချုပ်မှုများက ထရီဂါတစ်ခုချင်းစီ၏ ပြင်းအားကို ချိန်ညှိသည်။</value></data>
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>ဘယ် ထရီဂါ</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>ညာ ထရီဂါ</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>ဘယ်နှင့်ညာ ထရီဂါ မော်တာများကို လဲလှယ်ရန်</value></data>
@@ -3767,6 +3767,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Key_Apps" xml:space="preserve"><value>အပလီကေးရှင်းများ</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>ဂဏန်းကီးပက် {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>US မဟုတ်သော \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>မပြောင်းလဲ</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>ပြောင်းလဲ</value></data>
@@ -3848,6 +3849,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
 
   <!-- ═══ Preview Views ═══ -->
   <data name="Preview_CCOutputs" xml:space="preserve"><value>CC အထွက်များ</value></data>
+  <data name="Preview_NoteOutputs" xml:space="preserve"><value>နုတ် အထွက်များ</value></data>
   <data name="Preview_Stick_Format" xml:space="preserve"><value>စတစ် {0}</value></data>
   <data name="Preview_Trigger_Format" xml:space="preserve"><value>ထရီဂါ {0}</value></data>
   <data name="Preview_DPad" xml:space="preserve"><value>D-Pad</value></data>
@@ -5744,8 +5746,14 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox impulse-trigger 9-byte report နှင့် ၎င်း၏ ရေးသွင်းလမ်းကြောင်း၊ ရေးသားသူ araghon007။</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 ဟက်ပတစ် PCM ပုံစံ၊ 3 kHz တွင် signed 16-bit၊ ၎င်းက signed 8-bit Bluetooth ဟက်ပတစ် encoding ကို ဆုံးဖြတ်ပေးခဲ့သည်။ စာရွက်စာတမ်းအဖြစ်သာ ဖတ်ရှုထားပြီး AGPL ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX ဂိမ်းမော့ဒ် ကိုးကားချက်များ</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>“ဂိမ်းမော့ဒ်များ” နောက်ကွယ်ရှိ UDP ညွှန်ကြားချက်များ၊ အဖြေများ၊ ပေါ့တ်ဖိုင်များနှင့် ထရီဂါ အာနိသင် ဘိုက်များကို Paliverse ၏ တရားဝင် DSX v3.1 နှင့် DualSenseX v2 မော့ဒ် နမူနာများ၊ DualSenseY နှင့် DualSense4Rockstar (လိုင်စင် မထုတ်ပြန်ထား)၊ DualSenseY-v2၊ DSZ နှင့် pydualsense (MIT) နှင့် Wujek Dualsense API နှင့် hbashton ၏ DS4Windows fork (GPL-3.0) ရှိ DSX ဆာဗာမှ ဖတ်ရှုထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 နားကြပ် ကိုးကားချက်များ</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4 Bluetooth အသံနောက်ကွယ်ရှိ နားကြပ်နှင့် စပီကာ လမ်းကြောင်း၊ အသံအတိုးအကျယ် အမြင့်ဆုံးကန့်သတ်ချက်များ၊ မိုက်ခရိုဖုန်း framing နှင့် report မုဒ်ကို DS4-Sound-Link (MIT)၊ ds4mac (GPL-2.0)၊ ds4drv (MIT) နှင့် hbashton ၏ DS4Windows fork (GPL-3.0) မှ ဖတ်ရှုထားပြီး SBC decoder ၏ synthesis window များကို Google ၏ libsbc (Apache-2.0) နှင့် စစ်ဆေးထားသည်။ ဒုတိယမော်ဒယ်၏ USB နားကြပ်များနှင့် Sony ၏ အဒက်ပ်တာကို DJm00n ၏ ControllersInfo descriptor dump များ (လိုင်စင် မထုတ်ပြန်ထား) နှင့် linux-hardware.org ၏ LsUSB probe များ (CC BY 4.0) မှ ဖတ်ရှုထားသည်။ ကြိုးဖြင့်ချိတ်ထားသော DualShock 4 ၏ စပီကာလမ်းကြောင်းကို Controllers Wiki (CC BY-SA) နှင့် mihaits ၏ NFSU2-SplitScreen (MIT) မှ ယူထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ချတ် ကိုးကားချက်များ</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>အကောင့်ဝင်ခြင်းမရှိဘဲ ချတ်ကို ဖတ်ခြင်းနှင့် ! အမိန့် စည်းမျဉ်းကို tmi.js နှင့် ComfyJS မှ ဖတ်ရှုထားပြီး နောက်ဆုံး အမိန့် 20 ခုကိုသာ ထားခြင်းကို DougDoug ၏ TwitchPlays template မှ ယူထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင် ကိုးကားချက်များ</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင်များ နောက်ကွယ်ရှိ library များ၊ frame များနှင့် key များကို Logitech ၏ LCD နှင့် Arx Control SDK များနှင့် Mad Catz ၏ S.T.R.I.K.E. 7 SDK မှ ဖတ်ရှုထားပြီး logitech-lcd (MIT or Apache-2.0)၊ dcspy (MIT)၊ foo_logitech_lcd (LGPL-2.1)၊ LogitechStuff နှင့် ArxWidgetManager (လိုင်စင် မထုတ်ပြန်ထား)၊ Linux ၏ hid-lg-g15 ဒရိုက်ဗာ (GPL-2.0-or-later)၊ libg15၊ G15Interface နှင့် lcdproc (GPL-2.0)၊ gnome15 (GPL-3.0) နှင့် G19USB (Apache-2.0) တို့နှင့် အပြန်အလှန်စစ်ဆေးထားသည်။ PadForge သည် Logitech Gaming Software ၏ library များနှင့် သင် ဒေါင်းလုဒ်လုပ်ထားသော သို့မဟုတ် ရွေးချယ်ထားသော Strike7API.dll ကို ဖွင့်သုံးပြီး ၎င်းတို့ထဲမှ မည်သည့်ကုဒ်မျှ မပါဝင်ပါ။</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင်များ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech ၏ GamePanel ကီးဘုတ်များနှင့် Mad Catz S.T.R.I.K.E. 7 တွင် ပါဝင်သော မျက်နှာပြင်များပေါ်တွင်လည်းကောင်း၊ Logitech Arx Control မှတစ်ဆင့် ဖုန်းပေါ်တွင်လည်းကောင်း ပြသသည်- ပရိုဖိုင်၊ နာရီ၊ ကစားချိန်၊ စက္ကန့်တိုင်းနာရီ၊ ပုံ သို့မဟုတ် DualShock 4 သို့မဟုတ် DualSense ၏ အလင်းတန်း အရောင်။ မျက်နှာပြင်တစ်ခုစီသည် စက်ပစ္စည်းများ စာမျက်နှာတွင် ကိုယ်ပိုင် အတန်းတစ်ခု ရရှိပြီး ၎င်းပြသမည့်အရာကို ထိုနေရာတွင် သတ်မှတ်သည်။ မျက်နှာပြင်တစ်ခု၏ ဘေးရှိ ကီးများသည် ၎င်း၏ အတန်းရှိ ခလုတ်များ ဖြစ်သည်။</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင်များကို ထိန်းချုပ်ရန်</value></data>
@@ -6310,6 +6318,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Import_Confirm" xml:space="preserve"><value>တင်သွင်းရန်</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ကလင်ဂွန်နှင့် စင်ဒါရင် ကိုးကားချက်များ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ကလင်ဂွန်နှင့် စင်ဒါရင် ဘာသာပြန်ချက်များ၏ စကားလုံးများကို boQwI' ၏ နောက်ကွယ်ရှိ အဘိဓာန် klingon-assistant-data (Apache-2.0) နှင့် Paul Strack ၏ အဲလ်ဗ် ဝေါဟာရစာရင်း Eldamo (CC BY 4.0) တို့နှင့် တိုက်ဆိုင်စစ်ဆေးထားသည်။ အဘိဓာန်ဒေတာအဖြစ်သာ၊ မည်သည့်အပိုင်းမျှ မပါဝင်ပါ။</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon ကိုးကားချက်များ</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon ပံ့ပိုးမှု နောက်ကွယ်ရှိ library ခေါ်ဆိုမှုများ၊ ခံစားမှုပုံစံများနှင့် ဂိမ်း force များကို Force Dimension ၏ SDK header များ၊ စာရွက်စာတမ်းနှင့် နမူနာများမှ ဖတ်ရှုထားသည်။ Joystick ခံစားမှုပုံစံကို FalconJoystick မှ၊ Aim ခံစားမှုပုံစံနှင့် တုန်ခါမှုကို FalconJoyForce မှ ယူထားပြီး (နှစ်ခုလုံး Cyclops-11B ရေးသားသည်၊ လိုင်စင် မထုတ်ပြန်ထား) CHAI3D (BSD 3-Clause) နှင့် libnifalcon (BSD) တို့နှင့် စစ်ဆေးထားသည်။ Force Dimension library ၏ လိုင်စင်က ၎င်းကို ပြန်လည်ဖြန့်ဝေခွင့် မပေးသောကြောင့် PadForge သည် သင်ထည့်သွင်းထားသော library ကို ဖွင့်သုံးပြီး ၎င်းတို့ထဲမှ မည်သည့်ကုဒ်မျှ မပါဝင်ပါ။</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ၏ ကစားသမားမီးများပေါ်တွင် ဘက်ထရီအဆင့် ပြသမှုနောက်ကွယ်ရှိ ကစားသမားမီး bit အစီအစဉ်၊ ရေးသားသူ Ludwig Füchsl။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

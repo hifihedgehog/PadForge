@@ -3310,6 +3310,9 @@
   <data name="Mapping_IrPointerSensitivity_Tooltip" xml:space="preserve"><value>IR-wysersensitiwiteit per bron. 1.0 bereik volle stokkie-uitwyking by die rand van die kamera se gesigsveld. Waardes bo 1.0 bereik volle uitwyking met minder rigbeweging. Waardes onder 1.0 het meer nodig.</value></data>
   <data name="Mapping_Gamepad_Format" xml:space="preserve"><value>Gamepad {0}</value></data>
   <data name="Mapping_MouseMotionSensitivity_Tooltip" xml:space="preserve"><value>Sensitiwiteit van die muisbeweging per bron. 1.0 bereik volle uitwyking by dieselfde spoed as 'n regte muis, waardes bo 1.0 het minder beweging nodig, waardes daaronder meer.</value></data>
+  <data name="Mapping_BalanceTotalWeight" xml:space="preserve"><value>Balans totale gewig</value></data>
+  <data name="Mapping_BalanceLeanX" xml:space="preserve"><value>Balans leun X</value></data>
+  <data name="Mapping_BalanceLeanY" xml:space="preserve"><value>Balans leun Y</value></data>
 
   <!-- ═══ Device Object Names (gamepad) ═══ -->
   <data name="DevObj_LeftStickX" xml:space="preserve"><value>Linkerstokkie X</value></data>
@@ -3318,13 +3321,22 @@
   <data name="DevObj_RightStickX" xml:space="preserve"><value>Regterstokkie X</value></data>
   <data name="DevObj_RightStickY" xml:space="preserve"><value>Regterstokkie Y</value></data>
   <data name="DevObj_RightTrigger" xml:space="preserve"><value>Regtersneller</value></data>
+  <data name="DevObj_DPad" xml:space="preserve"><value>Rigtingkussinkie</value></data>
   <data name="DevObj_Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="DevObj_Start" xml:space="preserve"><value>Begin</value></data>
+  <data name="DevObj_Guide" xml:space="preserve"><value>Gids</value></data>
+  <data name="DevObj_Select" xml:space="preserve"><value>Kies</value></data>
+  <data name="DevObj_Mode" xml:space="preserve"><value>Modus</value></data>
+  <data name="DevObj_Option" xml:space="preserve"><value>Opsie</value></data>
+  <data name="DevObj_Reset" xml:space="preserve"><value>Stel terug</value></data>
   <data name="DevObj_HomeButton" xml:space="preserve"><value>Tuis-knoppie</value></data>
   <data name="DevObj_Fire" xml:space="preserve"><value>Vuur</value></data>
   <data name="DevObj_Fire_Format" xml:space="preserve"><value>Vuur {0}</value></data>
   <data name="DevObj_LeftFire" xml:space="preserve"><value>Vuur links</value></data>
   <data name="DevObj_RightFire" xml:space="preserve"><value>Vuur regs</value></data>
   <data name="DevObj_ZTrigger" xml:space="preserve"><value>Z-sneller</value></data>
+  <data name="DevObj_StickX" xml:space="preserve"><value>Stokkie X</value></data>
+  <data name="DevObj_StickY" xml:space="preserve"><value>Stokkie Y</value></data>
   <data name="DevObj_CStickX" xml:space="preserve"><value>C-stokkie X</value></data>
   <data name="DevObj_CStickY" xml:space="preserve"><value>C-stokkie Y</value></data>
   <data name="DevObj_Dial" xml:space="preserve"><value>Draaiknop</value></data>
@@ -3357,9 +3369,11 @@
 
   <!-- ═══ Keyboard Key Names (OEM/Numpad operators: not already in VirtualKey section) ═══ -->
   <data name="Key_Semicolon" xml:space="preserve"><value>Kommapunt</value></data>
+  <data name="Key_Equals" xml:space="preserve"><value>Is gelyk aan</value></data>
   <data name="Key_Comma" xml:space="preserve"><value>Komma</value></data>
   <data name="Key_Minus" xml:space="preserve"><value>Minus</value></data>
   <data name="Key_Period" xml:space="preserve"><value>Punt</value></data>
+  <data name="Key_Slash" xml:space="preserve"><value>Skuinsstreep</value></data>
   <data name="Key_LeftBracket" xml:space="preserve"><value>Linkerhakie</value></data>
   <data name="Key_Backslash" xml:space="preserve"><value>Truskuinsstreep</value></data>
   <data name="Key_RightBracket" xml:space="preserve"><value>Regterhakie</value></data>
@@ -3411,14 +3425,21 @@
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Nuwe profiel</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Naam</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Nuwe profiel</value></data>
+  <data name="ProfileDialog_Executables" xml:space="preserve"><value>Speletjies wat dit laai</value></data>
   <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Pollingfrekwensie</value></data>
+  <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Gebruik die globale tempo</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Oorskryf terwyl profiel “{0}” aktief is: {1} Hz</value></data>
+  <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Stoor elke controller se kaartings en instellings onder een naam. Dit laai vanself wanneer een van sy speletjies vooraan is.</value></data>
+  <data name="ProfileDialog_EditDescription" xml:space="preserve"><value>'n Profiel laai vanself wanneer een van sy speletjies vooraan is.</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
   <data name="CopyFrom_Title" xml:space="preserve"><value>Kopieer vanaf</value></data>
   <data name="CopyFrom_Subtitle_Format" xml:space="preserve"><value>Vervang die karteringe en per-toestel-instellings van {0} met dié van 'n ander controller.</value></data>
   <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Voeg 'n ander controller se makro's by {0}.</value></data>
   <data name="CopyFrom_Unassigned" xml:space="preserve"><value>Nie toegewys nie, hou karteringe van vroeër</value></data>
+  <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Kies toepassing om toe te laat</value></data>
+  <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Kies speletjie-uitvoerlêer</value></data>
+  <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Uitvoerbare lêers (*.exe)|*.exe|Alle lêers (*.*)|*.*</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle lêers (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profiel (*{0})|*{0}</value></data>
   <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
@@ -3536,36 +3557,65 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Stel ligbalkmodus terug</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Stel LED-helderheid terug</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Stel spelerpatroon terug</value></data>
+  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Stel demp-LED-modus terug</value></data>
+  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Stel tydperk terug</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Stel helderheid terug</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Stel pulshouduur terug</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Stel pulsverval terug</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Stel sensitiwiteit terug</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Stel laag-na-middel-grens terug</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Stel middel-na-hoog-grens terug</value></data>
+  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Stel kruisverloopwydte terug</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Stel rooi terug</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Stel groen terug</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Stel blou terug</value></data>
+  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>Stel laebandrooi terug</value></data>
+  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>Stel laebandgroen terug</value></data>
+  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>Stel laebandblou terug</value></data>
+  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>Stel middelbandrooi terug</value></data>
+  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>Stel middelbandgroen terug</value></data>
+  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>Stel middelbandblou terug</value></data>
+  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Stel hoëbandrooi terug</value></data>
+  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Stel hoëbandgroen terug</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Stel hoëbandblou terug</value></data>
 
   <!-- ═══ Pad: Macro Hints ═══ -->
   <data name="Macro_RecordHint" xml:space="preserve"><value>Druk knoppies of beweeg 'n as/sneller om op te neem. Asse word opgespoor wanneer hulle verder as 50% uitgewyk word.</value></data>
   <data name="Macro_AddTriggerFromList" xml:space="preserve"><value>Voeg by uit lys</value></data>
   <data name="Macro_ClearTrigger" xml:space="preserve"><value>Maak sneller skoon</value></data>
+  <data name="Macro_AddTriggerFromList_Tooltip" xml:space="preserve"><value>Kies 'n snellerinvoer uit die gleuf se toestelle in plaas daarvan om dit op te neem. Raakplaatgebare wat onder Beweging en raak aangeskakel is, verskyn hier.</value></data>
   <data name="Macro_RemoveTriggerInput" xml:space="preserve"><value>Verwyder invoer</value></data>
   <data name="Macro_LiveRecord_Placeholder" xml:space="preserve"><value>Druk enige invoer…</value></data>
   <data name="Macro_Axis_Inverted" xml:space="preserve"><value>omgekeer</value></data>
   <data name="Macro_Axis_Half" xml:space="preserve"><value>halwe as</value></data>
   <data name="Pad_Either" xml:space="preserve"><value>Tweerigting</value></data>
+  <data name="Pad_InvertOutput" xml:space="preserve"><value>Keer uitvoer om</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Versnelling</value></data>
+  <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Vinnige beweging op hierdie invoer word versterk, stadige beweging gaan onveranderd deur. 0 hou die reaksie plat. Invoere bring Steam se muisversnelling hierheen op rye wat op 'n stokkie gehuisves word.</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Keer hierdie invoer se resultaat om. By 'n halfas-bron kies die Keer om-blokkie watter helfte van die as gelees word, dus is dit hierdie kontrole wat die uitvoerrigting omkeer.</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Wanneer Half aan is, vuur by uitswaai verby die dooisone in enige rigting vanaf die middel (Keer om het geen effek nie).</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Kaart die gekose as aanhoudend (0 tot 100%) na die Windows-stelselvolume, geskaal tot die volumelimiet. Gebruik met die “Altyd”-sneller, of 'n knoppie- of as-sneller met “Terwyl vasgehou” + “Tot loslaat.”</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Beheer die volume van 'n spesifieke toepassing in die Windows-volumemenger, geskaal tot die volumelimiet. Voer die prosesnaam in (sigbaar in Taakbestuurder). Gebruik met die “Altyd”-sneller, of 'n knoppie- of as-sneller met “Terwyl vasgehou” + “Tot loslaat.”</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Kaart die gekose as aanhoudend na muisbeweging (of rol). Gebruik met die “Altyd”-sneller, of 'n knoppie- of as-sneller met “Terwyl vasgehou” + “Tot loslaat.” Vir stokkie-na-muis, skep twee aksies: een vir die X-as, een vir die Y-as.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Keer as om</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Wys volume-aanwyser</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Rigting</value></data>
   <data name="Macro_AxisDirection_Any" xml:space="preserve"><value>Enige</value></data>
   <data name="Macro_AxisDirection_Positive" xml:space="preserve"><value>Positief</value></data>
   <data name="Macro_AxisDirection_Negative" xml:space="preserve"><value>Negatief</value></data>
+  <data name="Pad_Colorway" xml:space="preserve"><value>Kleurstel</value></data>
 
   <!-- ═══ 3D View ═══ -->
   <data name="Pad_ResetView" xml:space="preserve"><value>Stel aansig terug</value></data>
+  <data name="Pad_ToggleAnnotations" xml:space="preserve"><value>Kaartingaantekeninge</value></data>
 
   <!-- ═══ Gamepad Button Labels ═══ -->
   <data name="Btn_LeftShoulder" xml:space="preserve"><value>Linkerskouerknoppie</value></data>
   <data name="Btn_RightShoulder" xml:space="preserve"><value>Regterskouerknoppie</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Terug</value></data>
+  <data name="Btn_Start" xml:space="preserve"><value>Begin</value></data>
+  <data name="Btn_Guide" xml:space="preserve"><value>Gids</value></data>
   <data name="Btn_LeftStickButton" xml:space="preserve"><value>Linkerstokkie-knoppie</value></data>
   <data name="Btn_RightStickButton" xml:space="preserve"><value>Regterstokkie-knoppie</value></data>
   <data name="Btn_DPadUp" xml:space="preserve"><value>D-pad op</value></data>
@@ -3641,9 +3691,13 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Key_MButton" xml:space="preserve"><value>Middelste muisknoppie</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>X1-muisknoppie</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>X2-muisknoppie</value></data>
+  <data name="Key_Backspace" xml:space="preserve"><value>Rugspasie</value></data>
   <!-- Common keys -->
   <data name="Key_Clear" xml:space="preserve"><value>Maak skoon</value></data>
   <data name="Key_Space" xml:space="preserve"><value>Spasiebalk</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>Bladsy op</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>Bladsy af</value></data>
+  <data name="Key_End" xml:space="preserve"><value>Einde</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>Linkerpyl</value></data>
   <data name="Key_Up" xml:space="preserve"><value>Oppyl</value></data>
@@ -3652,6 +3706,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Key_Select" xml:space="preserve"><value>Kies</value></data>
   <data name="Key_Print" xml:space="preserve"><value>Druk</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>Voer uit</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>Voeg in</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Vee uit</value></data>
   <data name="Key_Help" xml:space="preserve"><value>Hulp</value></data>
   <!-- Windows keys -->
@@ -3659,6 +3714,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Key_RWin" xml:space="preserve"><value>Regter Windows</value></data>
   <data name="Key_Apps" xml:space="preserve"><value>Toepassings</value></data>
   <data name="Key_Sleep" xml:space="preserve"><value>Slaap</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Nie-VSA \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>No Convert</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>Convert</value></data>
@@ -4124,6 +4180,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="IconPicker_Emoji" xml:space="preserve"><value>Emoji</value></data>
   <data name="IconPicker_Images" xml:space="preserve"><value>Beelde</value></data>
   <data name="IconPicker_NoPackages" xml:space="preserve"><value>Nog geen ikoonpakkette bygevoeg nie. Gebruik Blaai na lêers vir 'n beeld of 'n ikoonpakket.</value></data>
+  <data name="Emoji_Category_Smileys" xml:space="preserve"><value>Smilies</value></data>
   <data name="Emoji_Category_Hands" xml:space="preserve"><value>Hande</value></data>
   <data name="Emoji_Category_Animals" xml:space="preserve"><value>Diere</value></data>
   <data name="Emoji_Category_Food" xml:space="preserve"><value>Kos</value></data>
@@ -4944,7 +5001,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Vir stokkies, hoe ver om te druk voordat ringselle oplig, en voordat die kieslys oopgaan terwyl Maak oop met leeg is. By radiale kieslyste is dit ook die middelstreek vir beide stokkies en raakplate: daarbinne is die middelsel gekies as een bestaan.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Teken elke sel se etiket op die skermoverlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Wys op webcontroller</value></data>
-  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Wys hierdie kieslys as ’n bladsy van die webcontroller se Web Menus-uitleg, waar ’n tik op ’n teël sy sel vuur.</value></data>
+  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Wys hierdie kieslys as ’n bladsy van die webcontroller se Webkieslyste-uitleg, waar ’n tik op ’n teël sy sel vuur.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Waar die overlay se middel op die skerm sit, in persent. 50 en 50 is die middel.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlay-grootte, in persent van sy normale grootte.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlay-deursigtigheid. 100% is heeltemal vas.</value></data>
@@ -5071,6 +5128,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Starter_Fighting_Name" xml:space="preserve"><value>Vegspeletjies</value></data>
   <data name="Starter_Fighting_Description" xml:space="preserve"><value>Ses-knoppie-uitleg met toernooiwettige SOCD-skoonmaak op albei asse.</value></data>
   <data name="Starter_OutputKeyboardMouse" xml:space="preserve"><value>Sleutelbord + muis</value></data>
+  <data name="Starter_OutputGamepad" xml:space="preserve"><value>Speletjiebeheerder</value></data>
   <data name="Status_StarterImported_Format" xml:space="preserve"><value>Beginprofiel “{0}” bygevoeg.</value></data>
   <data name="Starter_PointClick_Name" xml:space="preserve"><value>Wys en klik</value></data>
   <data name="Starter_PointClick_Description" xml:space="preserve"><value>Avontuurspeletjies en enigiets wat deur 'n wyser en twee werkwoorde gedryf word.</value></data>
@@ -5496,6 +5554,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="About_SpecialKDesc" xml:space="preserve"><value>Bluetooth-ühenduse katkestamine hosti IOCTL-iga, XInput-liidese varjatud väljalülitamise ja võimekuste ordinaalid ning DualSense'i päästikuvibratsiooni vaikeväärtused. Kasutatud ainult dokumentatsioonina, GPL-koodi ei levitata.</value></data>
   <data name="About_SteamControllerRefs" xml:space="preserve"><value>Verwysings vir die Steam Controller-protokol</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Veeg-haptiese tikke, verslag 0x42-knoppiebisse, die afskakelopdrag en die dongel-relais, gelees uit OpenPuck (AGPL-3.0), sc2-research (MIT), steam_controller_tools (GPL-2.0) en SteamlessController (MIT). Slegs dokumentasie, geen GPL- of AGPL-kode word gelewer nie.</value></data>
+  <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Duimstokkie-dooisones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Die ses dooisone-vorme, deur Minimuino. GFDL-1.3-or-later en GPL-3.0-or-later, slegs as dokumentasie gelees, geen GPL-kode word gelewer nie.</value></data>
   <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote'i IR-osuti käitumine: punktipaari keskpunkt, veerised, andurriba nihe, silumine ja FPS-hiire kõver, koos harudega Ryochan7, Suegrini ja Trihy. Kasutatud ainult dokumentatsioonina, GPL-koodi ei levitata.</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense'i adaptiivsete päästikute efektide paigutused ja tsoonide pakkimine, taasloodud C#-is, autor John „Nielk1“ Klein.</value></data>
@@ -6816,7 +6875,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selfs die stadigste vlak neem meer op hierdie rekenaar, so dit kies die stadigste.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>'n Speletjie in eksklusiewe volskerm versteek “{0}” op {1}. Laat die speletjie in 'n venster of randloos loop.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Geen pad is gekies nie. Kies een onder Controllers, of maak een met Nuwe pad.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Die gekose skermbeheerder bestaan nie meer nie. Kies ’n ander onder Pads.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Die gekose skermbeheerder bestaan nie meer nie. Kies ’n ander onder Controllers.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Die enjin is gestop. Die skermbeheerder verskyn wanneer dit begin.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>die primêre skerm</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skerm {0}</value></data>

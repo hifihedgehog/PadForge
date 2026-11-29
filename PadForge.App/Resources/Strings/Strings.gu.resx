@@ -1868,7 +1868,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>આ વર્ચ્યુઅલ કંટ્રોલર ઉપકરણને DualSense લાઇટબાર જેવા જ મોડથી પ્રકાશિત કરે છે, જે અહીં ફક્ત આ કંટ્રોલર માટે સેટ થાય છે. PlayStation વર્ચ્યુઅલ કંટ્રોલર પર, લાઇટબાર લખતી રમત DualSense પર જેમ કરે છે તેમ કબજો લઈ લે છે.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>આ ઉપકરણની લાઇટિંગ નિયંત્રિત કરો</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>લાઇટિંગ નિયંત્રણ</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>બંધ હોય તો આ વર્ચ્યુઅલ કંટ્રોલર ઉપકરણને પ્રકાશિત કરતું અટકે છે. વેન્ડર પંક્તિ, અથવા એ જ સૉફ્ટવેરથી પ્રકાશિત થતું તે પ્રકારનું બીજું ઉપકરણ, હજી પણ તેનો રંગ સેટ કરી શકે છે. આ વર્ચ્યુઅલ કંટ્રોલર પરનો Set Chroma Color મેક્રો હજી પણ Razer ઉપકરણને રંગે છે.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>બંધ હોય તો આ વર્ચ્યુઅલ કંટ્રોલર ઉપકરણને પ્રકાશિત કરતું અટકે છે. વેન્ડર પંક્તિ, અથવા એ જ સૉફ્ટવેરથી પ્રકાશિત થતું તે પ્રકારનું બીજું ઉપકરણ, હજી પણ તેનો રંગ સેટ કરી શકે છે. આ વર્ચ્યુઅલ કંટ્રોલર પરનો Chroma રંગ સેટ કરો મેક્રો હજી પણ Razer ઉપકરણને રંગે છે.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>લાઇટિંગ પકડ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>ફક્ત રંગો</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>રંગો અને લાઇટિંગ પાવર</value></data>
@@ -3620,6 +3620,11 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_InvertOutput" xml:space="preserve"><value>આઉટપુટ ઉલટાવો</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>પ્રવેગ</value></data>
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>આ ઇનપુટ પરની ઝડપી ગતિ વધારવામાં આવે છે, ધીમી ગતિ યથાવત પસાર થાય છે. 0 પ્રતિભાવને સપાટ રાખે છે. સ્ટિક-હોસ્ટેડ પંક્તિઓ પર આયાતમાં Steam નું માઉસ પ્રવેગ અહીં આવે છે.</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>આ ઇનપુટનું પરિણામ ઉલટાવે છે. અર્ધ-અક્ષ સ્રોત પર, ઇન્વર્ટ બૉક્સ નક્કી કરે છે કે અક્ષનો કયો અડધો ભાગ વંચાય, તેથી આઉટપુટની દિશા પલટાવનાર નિયંત્રણ આ જ છે.</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>જ્યારે અર્ધ ચાલુ હોય, ત્યારે કેન્દ્રથી કોઈ પણ દિશામાં ડેડઝોનથી આગળ ખસે તો ફાયર કરે છે (ઇન્વર્ટની કોઈ અસર થતી નથી).</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>પસંદ કરેલા અક્ષ (0 થી 100%) ને Windows સિસ્ટમ વૉલ્યુમ સાથે સતત જોડે છે, વૉલ્યુમ મર્યાદા મુજબ માપીને. “હંમેશા” ટ્રિગર સાથે વાપરો, અથવા “પકડેલું હોય ત્યારે” + “છોડતાં સુધી” સાથે બટન અથવા અક્ષ ટ્રિગર સાથે</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows વૉલ્યુમ મિક્સરમાં કોઈ ચોક્કસ ઍપ્લિકેશનનું વૉલ્યુમ નિયંત્રિત કરે છે, વૉલ્યુમ મર્યાદા મુજબ માપીને. પ્રોસેસનું નામ લખો (ટાસ્ક મેનેજરમાં દેખાય છે). “હંમેશા” ટ્રિગર સાથે વાપરો, અથવા “પકડેલું હોય ત્યારે” + “છોડતાં સુધી” સાથે બટન અથવા અક્ષ ટ્રિગર સાથે</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>પસંદ કરેલા અક્ષને માઉસ હલનચલન (અથવા સ્ક્રોલ) સાથે સતત જોડે છે. “હંમેશા” ટ્રિગર સાથે વાપરો, અથવા “પકડેલું હોય ત્યારે” + “છોડતાં સુધી” સાથે બટન અથવા અક્ષ ટ્રિગર સાથે. સ્ટિકથી માઉસ માટે બે ક્રિયાઓ બનાવો: એક X અક્ષ માટે, એક Y અક્ષ માટે.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>અક્ષ ઉલટાવો</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>વૉલ્યુમ સૂચક બતાવો</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>દિશા</value></data>
@@ -3982,7 +3987,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_MotionSteer_Header" xml:space="preserve"><value>મોશન સ્ટીયરિંગ</value></data>
   <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° થી {1}°</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>ઝુકાવનો ડેડઝોન, કંટ્રોલરનું ઓરિએન્ટેશન</value></data>
-  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>મોશન લીન ઇનપુટ માટેના સેટિંગ્સ: કંટ્રોલરને વ્હીલની જેમ નમાવો. મેપિંગ વિભાગમાં “Motion Lean” ને સ્ટિક અક્ષ સાથે મેપ કરો.</value></data>
+  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>મોશન ઝુકાવ ઇનપુટ માટેના સેટિંગ્સ: કંટ્રોલરને વ્હીલની જેમ નમાવો. મેપિંગ વિભાગમાં “મોશન ઝુકાવ” ને સ્ટિક અક્ષ સાથે મેપ કરો.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>મોશન સ્ટીયરિંગ રીસેટ કરો</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>ફ્લિક સ્ટિક (જમણી સ્ટિક)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>ફ્લિક સ્ટિક (ડાબી સ્ટિક)</value></data>
@@ -3991,7 +3996,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Mapping_RightStickRing" xml:space="preserve"><value>જમણી સ્ટિકની રિંગ</value></data>
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>ફ્લિક સ્ટિક</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>ફ્લિક સ્ટિક ઇનપુટ માટેનું ગોઠવણ</value></data>
-  <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>ફ્લિક સ્ટિક ઇનપુટ માટેના સેટિંગ્સ: સ્ટિકને દિશામાં ચીંધો અને કૅમેરા તે પ્રમાણે ફરે છે, બારીક વળાંક માટે કિનારી પર સ્વીપ કરો. કી અને માઉસ વિભાગમાં “Flick Stick (Right Stick)” ને માઉસ X સાથે મેપ કરો, કોઈપણ લેયર પર.</value></data>
+  <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>ફ્લિક સ્ટિક ઇનપુટ માટેના સેટિંગ્સ: સ્ટિકને દિશામાં ચીંધો અને કૅમેરા તે પ્રમાણે ફરે છે, બારીક વળાંક માટે કિનારી પર સ્વીપ કરો. કી અને માઉસ વિભાગમાં “ફ્લિક સ્ટિક (જમણી સ્ટિક)” ને માઉસ X સાથે મેપ કરો, કોઈપણ લેયર પર.</value></data>
   <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>ફ્લિક સ્ટિક રીસેટ કરો</value></data>
   <data name="Settings_FlickCountsPer360" xml:space="preserve"><value>360° દીઠ ડૉટ્સ</value></data>
   <data name="Settings_FlickCountsPer360_Tooltip" xml:space="preserve"><value>એક પૂર્ણ 360° કૅમેરા વળાંક માટે માઉસ કાઉન્ટ. રમતની માઉસ સંવેદનશીલતા પર આધાર રાખે છે: ફ્લિક ઓછું ફરે તો વધારો, વધુ ફરે તો ઘટાડો.</value></data>
@@ -4019,7 +4024,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Settings_FlickOnEngage_Tooltip" xml:space="preserve"><value>ફ્લિક સ્ટિક ધરાવતું લેયર સ્ટિક પહેલેથી નમેલી હોય ત્યારે સક્રિય થાય, તો ફ્લિક તરત ચલાવો. બંધ હોય તો કૅમેરા સ્થિર રહે છે અને સ્ટિકના હાલના ખૂણાથી પરિભ્રમણ ટ્રૅક કરે છે.</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>સ્ટીયરિંગ લૉક ફીડબેક</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>સ્ટીયરિંગ પૂર્ણ લૉક પર પહોંચે ત્યારે સંકેત</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>સ્ટીયરિંગ મોડવાળી સ્ટિક, Motion Lean ઇનપુટ અથવા માઉસ ટ્રાવેલ ઇનપુટ પૂર્ણ લૉક પર પહોંચે ત્યારે સંકેત (રમ્બલ, ટ્રિગર અથવા લાઇટબાર) વગાડો જેથી મર્યાદા અનુભવાય. ડિફોલ્ટ રૂપે બધું બંધ.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>સ્ટીયરિંગ મોડવાળી સ્ટિક, મોશન ઝુકાવ ઇનપુટ અથવા માઉસ ટ્રાવેલ ઇનપુટ પૂર્ણ લૉક પર પહોંચે ત્યારે સંકેત (રમ્બલ, ટ્રિગર અથવા લાઇટબાર) વગાડો જેથી મર્યાદા અનુભવાય. ડિફોલ્ટ રૂપે બધું બંધ.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>લૉક પર રમ્બલ પલ્સ</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>લૉક પર ટ્રિગર કંપન</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>લૉક પર લાઇટબાર પલ્સ</value></data>
@@ -4183,7 +4188,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>પૂર્વદર્શન</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>વૉલ્યુમ</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>રોકાય ત્યાં સુધી લૂપ કરો</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>સ્ટોપ સાઉન્ડ્સ ક્રિયા ચાલે ત્યાં સુધી અવાજ ફરી વગાડો, અથવા While Held / Until Released મેક્રો માટે, ટ્રિગર છોડાય ત્યાં સુધી</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>સ્ટોપ સાઉન્ડ્સ ક્રિયા ચાલે ત્યાં સુધી અવાજ ફરી વગાડો, અથવા પકડેલું હોય ત્યારે / Until Released મેક્રો માટે, ટ્રિગર છોડાય ત્યાં સુધી</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>સિસ્ટમ ઑડિયો કંટ્રોલર સ્પીકર પર મિરર કરો</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>મિરર કરેલો ઑડિયો વગાડો</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>સક્રિય થવાનો મોડ રીસેટ કરો</value></data>
@@ -4657,7 +4662,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>લેયર બદલો</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma રંગ સેટ કરો</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>આ વર્ચ્યુઅલ કંટ્રોલરને સોંપેલા Razer ઉપકરણોને અને તેમના પ્રકારના બીજા દરેક Razer ઉપકરણને ક્રિયા ચાલે ત્યાં સુધી એક રંગથી રંગે છે.</value></data>
-  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ઉપરના સમયગાળા માટે, આ વર્ચ્યુઅલ કંટ્રોલરને સોંપેલા Razer ઉપકરણો પર અને તેમના પ્રકારના બીજા દરેક Razer ઉપકરણ પર આ રંગ લગાવે છે, અથવા Razer Chroma પંક્તિ સોંપેલી હોય ત્યારે દરેક Razer ઉપકરણ પર. કોઈપણ વર્ચ્યુઅલ કંટ્રોલર લાઇટિંગ અને ઑડિયો વિભાગમાં જે લાઇટિંગ સેટ કરે તેને તે ઓવરરાઇડ કરે છે, પછી લાઇટિંગ પાછું સોંપે છે. ટ્રિગર પકડી રાખો ત્યાં સુધી રંગ જાળવવા માટે, Until Release સાથે While Held વાપરો. બે મેક્રો એકસાથે રંગે ત્યારે યાદીમાં નીચેનો જીતે છે, તેથી પૂર્ણ-પ્રેસ મેક્રોને તેના સોફ્ટ-પ્રેસ જોડિયાની નીચે મૂકો. બે વર્ચ્યુઅલ કંટ્રોલરના મેક્રો એક જ પ્રકારના Razer ઉપકરણને રંગે ત્યારે નાનો પ્લેયર નંબર જીતે છે. Razer Synapse ચાલુ હોવું જરૂરી છે.</value></data>
+  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ઉપરના સમયગાળા માટે, આ વર્ચ્યુઅલ કંટ્રોલરને સોંપેલા Razer ઉપકરણો પર અને તેમના પ્રકારના બીજા દરેક Razer ઉપકરણ પર આ રંગ લગાવે છે, અથવા Razer Chroma પંક્તિ સોંપેલી હોય ત્યારે દરેક Razer ઉપકરણ પર. કોઈપણ વર્ચ્યુઅલ કંટ્રોલર લાઇટિંગ અને ઑડિયો વિભાગમાં જે લાઇટિંગ સેટ કરે તેને તે ઓવરરાઇડ કરે છે, પછી લાઇટિંગ પાછું સોંપે છે. ટ્રિગર પકડી રાખો ત્યાં સુધી રંગ જાળવવા માટે, છોડતાં સુધી સાથે પકડેલું હોય ત્યારે વાપરો. બે મેક્રો એકસાથે રંગે ત્યારે યાદીમાં નીચેનો જીતે છે, તેથી પૂર્ણ-પ્રેસ મેક્રોને તેના સોફ્ટ-પ્રેસ જોડિયાની નીચે મૂકો. બે વર્ચ્યુઅલ કંટ્રોલરના મેક્રો એક જ પ્રકારના Razer ઉપકરણને રંગે ત્યારે નાનો પ્લેયર નંબર જીતે છે. Razer Synapse ચાલુ હોવું જરૂરી છે.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Dreamcast સ્ક્રીન બતાવો</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Tooltip" xml:space="preserve"><value>આ સ્લોટને ફીડ કરતા Bliss-Box પોર્ટમાંના દરેક Dreamcast પેડના VMU પર ચિત્રો ચલાવે છે, પછી દરેક પોર્ટને તેની પોતાની સ્ક્રીન સેટિંગ પર પાછું લાવે છે.</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Dreamcast ચિત્રો બતાવો: {0} × {1} ms, પુનરાવર્તન સંખ્યા {2}</value></data>
@@ -4673,7 +4678,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>ગાઇડ બટન LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide અથવા Home બટનની ચમક</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ચમકતા Guide અથવા Home બટનની તેજ. Xbox One અને પછીના કંટ્રોલર USB પર તે સ્વીકારે છે. 2015 Steam Controller કોઈપણ કનેક્શન પર સ્વીકારે છે, અને બધા Steam Controller એક તેજ વહેંચે છે. Switch Pro Controller અને જમણા Joy-Con (એકલા, જોડેલા, અથવા ચાર્જિંગ ગ્રિપમાં) કોઈપણ કનેક્શન પર સ્વીકારે છે.</value></data>
-  <data name="Pad_Lighting_GuideLed_Mode_Tooltip" xml:space="preserve"><value>Device Default LED ને કંટ્રોલર ફર્મવેરે સેટ કર્યું હોય તેમ જ રાખે છે. Fixed Brightness નીચેનું સ્તર જાળવે છે. Battery Level વધુ ભરેલી બેટરીમાં વધુ તેજ આપે છે અને 10% થી નીચે જતું નથી. Xbox કંટ્રોલર Guide LED આદેશો ફક્ત USB પર સ્વીકારે છે, તેથી Bluetooth કનેક્શન પર આ સેટિંગની કોઈ અસર નથી. Switch કંટ્રોલર Home LED આદેશો કોઈપણ કનેક્શન પર સ્વીકારે છે.</value></data>
+  <data name="Pad_Lighting_GuideLed_Mode_Tooltip" xml:space="preserve"><value>ઉપકરણ ડિફોલ્ટ LED ને કંટ્રોલર ફર્મવેરે સેટ કર્યું હોય તેમ જ રાખે છે. નિશ્ચિત તેજ નીચેનું સ્તર જાળવે છે. બેટરી સ્તર વધુ ભરેલી બેટરીમાં વધુ તેજ આપે છે અને 10% થી નીચે જતું નથી. Xbox કંટ્રોલર Guide LED આદેશો ફક્ત USB પર સ્વીકારે છે, તેથી Bluetooth કનેક્શન પર આ સેટિંગની કોઈ અસર નથી. Switch કંટ્રોલર Home LED આદેશો કોઈપણ કનેક્શન પર સ્વીકારે છે.</value></data>
   <data name="Pad_Lighting_GuideLed_DeviceDefault" xml:space="preserve"><value>ઉપકરણ ડિફોલ્ટ</value></data>
   <data name="Pad_Lighting_GuideLed_Fixed" xml:space="preserve"><value>નિશ્ચિત તેજ</value></data>
   <data name="Pad_Lighting_GuideLed_Battery" xml:space="preserve"><value>બેટરી સ્તર</value></data>
@@ -4722,10 +4727,10 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_Mapping_MotionLeanAngle_Tooltip" xml:space="preserve"><value>પૂર્ણ ઝુકાવ વખતે નમવું, અંશમાં.</value></data>
   <data name="Pad_Mapping_MotionDeadzone" xml:space="preserve"><value>મોશન ડેડઝોન</value></data>
   <data name="Pad_Mapping_MotionDeadzone_Tooltip" xml:space="preserve"><value>આ ટકાવારીથી નીચેનો ઝુકાવ સ્થિર ગણાય છે, તેથી સ્ટિક ડ્રિફ્ટ કંટ્રોલરને ફેરવતો નથી.</value></data>
-  <data name="Pad_Mapping_MotionRowUnreadNote" xml:space="preserve"><value>આ પંક્તિ પર સ્ટિક અને બટનો વંચાતા નથી. તેમને Motion Pitch, Motion Yaw અથવા Motion Roll પર મેપ કરો, પછી અહીંથી દૂર કરો.</value></data>
-  <data name="Pad_Mapping_MotionSourceElsewhereNote" xml:space="preserve"><value>Motion Gyro અને Motion Accelerometer સ્રોતો ફક્ત Motion Gyro અને Motion Accelerometer પંક્તિઓ પર કામ કરે છે.</value></data>
+  <data name="Pad_Mapping_MotionRowUnreadNote" xml:space="preserve"><value>આ પંક્તિ પર સ્ટિક અને બટનો વંચાતા નથી. તેમને મોશન પિચ, મોશન યૉ અથવા મોશન રોલ પર મેપ કરો, પછી અહીંથી દૂર કરો.</value></data>
+  <data name="Pad_Mapping_MotionSourceElsewhereNote" xml:space="preserve"><value>મોશન જાયરો અને મોશન એક્સેલરોમીટર સ્રોતો ફક્ત મોશન જાયરો અને મોશન એક્સેલરોમીટર પંક્તિઓ પર કામ કરે છે.</value></data>
   <data name="Pad_Mapping_MotionPresetNote" xml:space="preserve"><value>આ પ્રીસેટના રિપોર્ટમાં મોશન નથી. મોશન સર્વર (DSU) ને સ્લોટ 1 થી 4 માટે તે હજી મળે છે.</value></data>
-  <data name="Pad_Mapping_MotionPitchRollRateNote" xml:space="preserve"><value>આ પ્રીસેટના રિપોર્ટમાં પિચ કે રોલ દર નથી. Speed મોડમાં આ પંક્તિ રમત સુધી ફક્ત ઝુકાવ તરીકે પહોંચે છે, અને ફક્ત ત્યારે જ જ્યારે કોઈ એક્સેલરોમીટર Motion Accelerometer પંક્તિને ફીડ ન કરતું હોય. મોશન સર્વર (DSU) ને સ્લોટ 1 થી 4 માટે તે હજી મળે છે.</value></data>
+  <data name="Pad_Mapping_MotionPitchRollRateNote" xml:space="preserve"><value>આ પ્રીસેટના રિપોર્ટમાં પિચ કે રોલ દર નથી. Speed મોડમાં આ પંક્તિ રમત સુધી ફક્ત ઝુકાવ તરીકે પહોંચે છે, અને ફક્ત ત્યારે જ જ્યારે કોઈ એક્સેલરોમીટર મોશન એક્સેલરોમીટર પંક્તિને ફીડ ન કરતું હોય. મોશન સર્વર (DSU) ને સ્લોટ 1 થી 4 માટે તે હજી મળે છે.</value></data>
   <data name="Pad_Mapping_TrimReset" xml:space="preserve">
     <value>છોડતાં રીસેટ કરો</value>
   </data>
@@ -4957,7 +4962,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>કી ટૉગલ કરો</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>દરેક ફાયર કીને લૅચ કે અનલૅચ કરે છે. લૅચ કરેલી કી આગલા ફાયર સુધી અથવા મેક્રો અક્ષમ થાય ત્યાં સુધી દબાયેલી રહે છે.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>અક્ષ પકડી રાખો</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>સમયગાળા દરમિયાન દરેક ફ્રેમે અક્ષનું મૂલ્ય લખે છે. Until Release પુનરાવર્તન સાથે ટ્રિગર છૂટે ત્યાં સુધી અક્ષ ગોઠવાયેલો રહે છે.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>સમયગાળા દરમિયાન દરેક ફ્રેમે અક્ષનું મૂલ્ય લખે છે. છોડતાં સુધી પુનરાવર્તન સાથે ટ્રિગર છૂટે ત્યાં સુધી અક્ષ ગોઠવાયેલો રહે છે.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>{0} = {1} પકડી રાખો ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>માઉસ વ્હીલ ટિક</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>દરેક ફાયરે માઉસ વ્હીલનો એક અલગ ક્લિક મોકલે છે. મૂલ્ય ચિહ્નવાળી ટિક સંખ્યા છે (ધન ઉપર અથવા જમણે સ્ક્રોલ કરે છે).</value></data>
@@ -5005,7 +5010,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>વ્રૅપ</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>કી {0} ટૉગલ કરો</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>જાયરો રીસેન્ટર</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>દબાવતી વખતે પેડના એકઠા થયેલા જાયરો એઇમ સંદર્ભોને શૂન્ય કરે છે. સ્મૂધિંગ ઇતિહાસ સાફ થાય છે, Motion Lean ન્યુટ્રલ ફરી મેળવાય છે, ગ્રેવિટી અંદાજ કંટ્રોલરની વર્તમાન સ્થિતિમાંથી ફરી બેસે છે, અને Motion Pitch, Yaw અને Roll પંક્તિઓએ બનાવેલું ફેરવણ પાછું વળે છે.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>દબાવતી વખતે પેડના એકઠા થયેલા જાયરો એઇમ સંદર્ભોને શૂન્ય કરે છે. સ્મૂધિંગ ઇતિહાસ સાફ થાય છે, મોશન ઝુકાવ ન્યુટ્રલ ફરી મેળવાય છે, ગ્રેવિટી અંદાજ કંટ્રોલરની વર્તમાન સ્થિતિમાંથી ફરી બેસે છે, અને મોશન પિચ, મોશન યૉ અને મોશન રોલ પંક્તિઓએ બનાવેલું ફેરવણ પાછું વળે છે.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>માઉસ સ્ટીયરિંગ સેન્ટર કરો</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>આ વર્ચ્યુઅલ કંટ્રોલર પરના દરેક માઉસ ટ્રાવેલ ઇનપુટના વ્હીલને પાછું કેન્દ્રમાં લાવે છે.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(કોઈપણ ઉપકરણ)</value></data>
@@ -5061,7 +5066,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>સ્ટિક માટે, રિંગ સેલ હાઇલાઇટ થાય તે પહેલાં અને આનાથી ખુલે છે ખાલી હોય ત્યારે મેનૂ ખુલે તે પહેલાં કેટલું ધકેલવું. રેડિયલ મેનૂ પર તે સ્ટિક અને ટચપેડ બંને માટે કેન્દ્ર ક્ષેત્ર પણ છે: તેની અંદર, કેન્દ્ર સેલ હોય તો તે પસંદ થાય છે.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ઑન-સ્ક્રીન ઓવરલે પર દરેક સેલનું લેબલ દોરો.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>વેબ કંટ્રોલર પર બતાવો</value></data>
-  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>આ મેનૂને વેબ કંટ્રોલરના Web Menus લેઆઉટના પાના તરીકે બતાવે છે, જ્યાં ટાઇલ પર ટૅપ તેના સેલને ચલાવે છે.</value></data>
+  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>આ મેનૂને વેબ કંટ્રોલરના વેબ મેનૂ લેઆઉટના પાના તરીકે બતાવે છે, જ્યાં ટાઇલ પર ટૅપ તેના સેલને ચલાવે છે.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>ઓવરલેનું કેન્દ્ર સ્ક્રીન પર ક્યાં રહે, ટકાવારીમાં. 50 અને 50 વચ્ચે છે.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ઓવરલેનું કદ, તેના સામાન્ય કદની ટકાવારીમાં.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ઓવરલેની અપારદર્શકતા. 100% સંપૂર્ણ ઘન છે.</value></data>
@@ -5105,7 +5110,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>બાસ શેકર</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>રમતના રમ્બલને બાસ શેકર અથવા સબવૂફર દ્વારા નીચા ટોન તરીકે વગાડે છે.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>આઉટપુટ ઉપકરણ, ચેનલ, ગેઇન, દરેક મોટર માટે એક ટોન</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense અને Nintendo Switch Pro વર્ચ્યુઅલ કંટ્રોલર સાથે, ઉપરાંત રેસિંગ વ્હીલ જેવા ફોર્સ ફીડબેક ધરાવતા Extended વર્ચ્યુઅલ કંટ્રોલર સાથે કામ કરે છે. તે Steam Deck Controller (Composite), SInput Gamepad અને Joypad-OS Steam Input Gamepad સાથે પણ કામ કરે છે. રમતનો ફીડબેક અને Test Rumble ઑડિયો આઉટપુટ દ્વારા વાગે છે. મેક્રો રમ્બલ કંટ્રોલર પર રહે છે.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense અને Nintendo Switch Pro વર્ચ્યુઅલ કંટ્રોલર સાથે, ઉપરાંત રેસિંગ વ્હીલ જેવા ફોર્સ ફીડબેક ધરાવતા Extended વર્ચ્યુઅલ કંટ્રોલર સાથે કામ કરે છે. તે Steam Deck Controller (Composite), SInput Gamepad અને Joypad-OS Steam Input Gamepad સાથે પણ કામ કરે છે. રમતનો ફીડબેક અને રમ્બલ ચકાસો ઑડિયો આઉટપુટ દ્વારા વાગે છે. મેક્રો રમ્બલ કંટ્રોલર પર રહે છે.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>રમ્બલ થી ઑડિયો રીસેટ કરો</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>રમ્બલને ઑડિયો આઉટપુટ પર મોકલો</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>આ વર્ચ્યુઅલ કંટ્રોલરને મળતા રમતના રમ્બલ અને ફોર્સ ફીડબેકને પસંદ કરેલા ઑડિયો આઉટપુટ પર નીચી-આવૃત્તિના ટોન તરીકે વગાડે છે. બંધ કરવાથી દરેક સેટિંગ જળવાઈ રહે છે.</value></data>
@@ -5118,7 +5123,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_RumbleAudio_Status_Missing" xml:space="preserve"><value>પસંદ કરેલું આઉટપુટ ઉપકરણ ઉપલબ્ધ નથી. તે પાછું આવે ત્યાં સુધી ઑડિયો બંધ રહે છે.</value></data>
   <data name="Pad_RumbleAudio_BluetoothHint" xml:space="preserve"><value>Bluetooth ઑડિયો ઉપકરણો નોંધપાત્ર વિલંબ ઉમેરે છે.</value></data>
   <data name="Pad_RumbleAudio_ChannelMode" xml:space="preserve"><value>ચેનલ મોડ</value></data>
-  <data name="Pad_RumbleAudio_ChannelMode_Tooltip" xml:space="preserve"><value>Mono દરેક અવાજને બધી સ્પીકર ચેનલો પર વગાડે છે. Controller Stereo તેમને કંટ્રોલરની જેમ વહેંચે છે: નીચી મોટર અને ડાબું ટ્રિગર ડાબી ચેનલ પર, ઊંચી મોટર અને જમણું ટ્રિગર જમણી ચેનલ પર.</value></data>
+  <data name="Pad_RumbleAudio_ChannelMode_Tooltip" xml:space="preserve"><value>Mono દરેક અવાજને બધી સ્પીકર ચેનલો પર વગાડે છે. કંટ્રોલર સ્ટીરિયો તેમને કંટ્રોલરની જેમ વહેંચે છે: નીચી મોટર અને ડાબું ટ્રિગર ડાબી ચેનલ પર, ઊંચી મોટર અને જમણું ટ્રિગર જમણી ચેનલ પર.</value></data>
   <data name="Pad_RumbleAudio_Mode_Mono" xml:space="preserve"><value>મોનો (બધી ચેનલ)</value></data>
   <data name="Pad_RumbleAudio_Mode_Stereo" xml:space="preserve"><value>કંટ્રોલર સ્ટીરિયો</value></data>
   <data name="Pad_RumbleAudio_ResetChannelMode" xml:space="preserve"><value>ચેનલ મોડ રીસેટ કરો</value></data>
@@ -5744,8 +5749,14 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="About_X1nputDesc" xml:space="preserve"><value>araghon007 દ્વારા Xbox ઇમ્પલ્સ-ટ્રિગર 9-બાઇટ રિપોર્ટ અને તેનો રાઇટ પાથ.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 હૅપ્ટિક PCM ફોર્મેટ, 3 kHz પર સાઇન્ડ 16-બિટ, જેણે સાઇન્ડ 8-બિટ Bluetooth હૅપ્ટિક્સ એન્કોડિંગ નક્કી કર્યું. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ AGPL કોડ આવતો નથી.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX ગેમ મોડ સંદર્ભો</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>ગેમ મોડ્સ પાછળના UDP સૂચનો, જવાબો, પોર્ટ ફાઇલો અને ટ્રિગર ઇફેક્ટ બાઇટ, Paliverse ના સત્તાવાર DSX v3.1 અને DualSenseX v2 મોડ ઉદાહરણો, DualSenseY અને DualSense4Rockstar (કોઈ લાઇસન્સ પ્રકાશિત નથી), DualSenseY-v2, DSZ અને pydualsense (MIT), અને Wujek Dualsense API તથા hbashton ના DS4Windows ફોર્કમાંના DSX સર્વર (GPL-3.0) માંથી વાંચ્યા. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 હેડસેટ સંદર્ભો</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4 Bluetooth ઑડિયો પાછળનું હેડફોન અને સ્પીકર રાઉટિંગ, વૉલ્યુમ મર્યાદા, માઇક્રોફોન ફ્રેમિંગ અને રિપોર્ટ મોડ, DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) અને hbashton ના DS4Windows ફોર્ક (GPL-3.0) માંથી વાંચ્યા, SBC ડીકોડરની સિન્થેસિસ વિન્ડો Google ના libsbc (Apache-2.0) સામે ચકાસેલ, અને બીજા મૉડલના USB હેડસેટ તથા Sony નું એડેપ્ટર DJm00n ના ControllersInfo ડિસ્ક્રિપ્ટર ડમ્પ (કોઈ લાઇસન્સ પ્રકાશિત નથી) અને linux-hardware.org ના LsUSB પ્રોબ (CC BY 4.0) માંથી વાંચ્યા. કેબલ પર DualShock 4 નો સ્પીકર માર્ગ Controllers Wiki (CC BY-SA) અને mihaits ના NFSU2-SplitScreen (MIT) માંથી આવે છે. માત્ર દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ચેટ સંદર્ભો</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>સાઇન ઇન કર્યા વિના ચેટ વાંચવું અને ! કમાન્ડ નિયમ, tmi.js અને ComfyJS પરથી વાંચ્યા, અને ફક્ત નવીનતમ 20 કમાન્ડ રાખવા, DougDoug ના TwitchPlays ટેમ્પ્લેટ પરથી. ફક્ત દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>કીબોર્ડ સ્ક્રીન સંદર્ભો</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>કીબોર્ડ સ્ક્રીન પાછળની લાઇબ્રેરીઓ, ફ્રેમ અને કી, Logitech ના LCD અને Arx Control SDK તથા Mad Catz ના S.T.R.I.K.E. 7 SDK માંથી વાંચ્યા, logitech-lcd (MIT અથવા Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff અને ArxWidgetManager (કોઈ લાઇસન્સ પ્રકાશિત નથી), Linux ના hid-lg-g15 ડ્રાઇવર (GPL-2.0-or-later), libg15, G15Interface અને lcdproc (GPL-2.0), gnome15 (GPL-3.0) અને G19USB (Apache-2.0) સામે ચકાસેલ. PadForge Logitech Gaming Software ની લાઇબ્રેરીઓ અને તમે ડાઉનલોડ કરેલ કે પસંદ કરેલ Strike7API.dll લોડ કરે છે, અને તેમાંથી કોઈનો કોડ સાથે મોકલતું નથી.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>કીબોર્ડ સ્ક્રીન</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech ના GamePanel કીબોર્ડ અને Mad Catz S.T.R.I.K.E. 7 માં બનેલી સ્ક્રીન પર, અને Logitech Arx Control દ્વારા ફોન પર દોરે છે: પ્રોફાઇલ, ઘડિયાળ, રમવાનો સમય, સ્ટોપવૉચ, ચિત્ર, અથવા DualShock 4 કે DualSense લાઇટબારનો રંગ. દરેક સ્ક્રીનને ઉપકરણો પૃષ્ઠ પર પોતાની હરોળ મળે છે, જ્યાં તમે તે શું બતાવે તે નક્કી કરો છો. સ્ક્રીનની બાજુની કી તેની હરોળના બટન છે.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>કીબોર્ડ સ્ક્રીન ચલાવો</value></data>
@@ -6312,6 +6323,8 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Import_Confirm" xml:space="preserve"><value>આયાત કરો</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ક્લિંગોન અને સિન્ડારિન સંદર્ભો</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ક્લિંગોન અને સિન્ડારિન અનુવાદોના શબ્દો klingon-assistant-data (Apache-2.0), boQwI' પાછળનો શબ્દકોશ, અને Eldamo (CC BY 4.0), Paul Strack નો એલ્વિશ શબ્દકોશ સાથે ચકાસેલા છે. માત્ર શબ્દકોશ ડેટા, તેમાંનું કંઈ આવતું નથી.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon સંદર્ભો</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon સપોર્ટ પાછળના લાઇબ્રેરી કૉલ, અનુભૂતિઓ અને ગેમ ફોર્સ, Force Dimension ના SDK હેડર, દસ્તાવેજીકરણ અને ઉદાહરણોમાંથી વાંચ્યા, જોયસ્ટિક અનુભૂતિ FalconJoystick માંથી અને ઍઇમ અનુભૂતિ તથા રમ્બલ FalconJoyForce માંથી (બંને Cyclops-11B દ્વારા, કોઈ લાઇસન્સ પ્રકાશિત નથી), CHAI3D (BSD 3-Clause) અને libnifalcon (BSD) સામે ચકાસેલ. PadForge તમે ઇન્સ્ટૉલ કરેલી Force Dimension લાઇબ્રેરી લોડ કરે છે, કારણ કે તેનું લાઇસન્સ તેને પુનઃવિતરિત કરવાનો અધિકાર આપતું નથી, અને તેમાંથી કોઈનો કોડ સાથે મોકલતું નથી.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ની પ્લેયર લાઇટ પર તેના બેટરી સ્તર પાછળનો પ્લેયર લાઇટ બિટ ક્રમ, Ludwig Füchsl દ્વારા. ફક્ત દસ્તાવેજીકરણ, કોઈ કોડ આવતો નથી.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

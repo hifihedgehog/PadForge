@@ -1755,8 +1755,8 @@
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_Header" xml:space="preserve"><value>الأزندة النبضية</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>كسب كل زناد، تبديل المحركين، اهتزازات الأزندة التكيفية، القوة الثابتة على الزناد</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>يمرر أوامر محرك كل زناد (Xbox Impulse Triggers) من وحدة التحكم الظاهرية إلى وحدة التحكم الفعلية المعينة من نوع Xbox One أو Elite أو Series. اهتزاز الأزندة الذي تشغّله اللعبة يمر تلقائيا. عناصر التحكم أدناه تضبط الشدة لكل زناد.</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>يشغّل أوامر محرك كل زناد (Xbox Impulse Triggers) من وحدة التحكم الظاهرية على هيئة اهتزاز في أزندة وحدة التحكم هذه. اهتزاز الأزندة الذي تشغّله اللعبة يمر تلقائيا. عناصر التحكم أدناه تضبط الشدة لكل زناد.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>يمرر أوامر محرك كل زناد (الأزندة النبضية) من وحدة التحكم الظاهرية إلى وحدة التحكم الفعلية المعينة من نوع Xbox One أو Elite أو Series. اهتزاز الأزندة الذي تشغّله اللعبة يمر تلقائيا. عناصر التحكم أدناه تضبط الشدة لكل زناد.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>يشغّل أوامر محرك كل زناد (الأزندة النبضية) من وحدة التحكم الظاهرية على هيئة اهتزاز في أزندة وحدة التحكم هذه. اهتزاز الأزندة الذي تشغّله اللعبة يمر تلقائيا. عناصر التحكم أدناه تضبط الشدة لكل زناد.</value></data>
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>الزناد الأيسر</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>الزناد الأيمن</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>تبديل محركي الزنادين الأيسر والأيمن</value></data>
@@ -4002,7 +4002,7 @@
   <data name="Mapping_RightStickRing" xml:space="preserve"><value>حلقة العصا اليمنى</value></data>
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>عصا الالتفات السريع</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>ضبط مدخلات عصا الالتفات السريع</value></data>
-  <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>إعدادات مدخلات عصا الالتفات السريع (Flick Stick): وجّه العصا فتلتفت الكاميرا إلى الاتجاه نفسه، وحرّكها على الحافة للالتفات الدقيق. عيّن «عصا الالتفات السريع (العصا اليمنى)» إلى «الماوس X» في قسم «المفاتيح والماوس»، في أي طبقة.</value></data>
+  <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>إعدادات مدخلات عصا الالتفات السريع: وجّه العصا فتلتفت الكاميرا إلى الاتجاه نفسه، وحرّكها على الحافة للالتفات الدقيق. عيّن «عصا الالتفات السريع (العصا اليمنى)» إلى «الماوس X» في قسم «المفاتيح والماوس»، في أي طبقة.</value></data>
   <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>إعادة ضبط عصا الالتفات السريع</value></data>
   <data name="Settings_FlickCountsPer360" xml:space="preserve"><value>نقاط لكل 360°</value></data>
   <data name="Settings_FlickCountsPer360_Tooltip" xml:space="preserve"><value>عدد نقاط الماوس لدورة كاملة للكاميرا 360°. يعتمد على حساسية الماوس في اللعبة: ارفعه إذا كان الالتفات أقل من المطلوب، واخفضه إذا كان أكثر.</value></data>

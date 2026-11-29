@@ -421,6 +421,8 @@
   <data name="Engine_Forging" xml:space="preserve"><value>Inaunda</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Hai: {0} kati ya {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Chagua makro kwenye orodha, au bonyeza + kando ya Makro ili kuunda mpya.</value></data>
+  <data name="Instr_Raw" xml:space="preserve"><value>Ghafi</value></data>
+  <data name="Instr_Out" xml:space="preserve"><value>Pato</value></data>
   <data name="Dashboard_StatusCold" xml:space="preserve"><value>Baridi</value></data>
   <data name="Pad_Tab_Preview" xml:space="preserve"><value>Hakikisho</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Vipengele vya ziada</value></data>
@@ -1203,7 +1205,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Settings_Diagnostics" xml:space="preserve"><value>Uchunguzi</value></data>
   <data name="Settings_DiagnosticsDesc" xml:space="preserve"><value>Taarifa za toleo, pamoja na kumbukumbu za matukio ya injini kwa utatuzi.</value></data>
   <data name="Settings_DiagnosticsLogging" xml:space="preserve"><value>Weka kumbukumbu ya uchunguzi</value></data>
-  <data name="Settings_DiagnosticsLoggingTooltip" xml:space="preserve"><value>Huandika matukio ya injini mfululizo kwenye diagnostics.log kwenye folda ya kumbukumbu, ambayo Open Log Folder huifungua. Hubaki imewashwa baada ya kuanzisha upya. Faili ikifikia MB 8 huhamia diagnostics.log.old.</value></data>
+  <data name="Settings_DiagnosticsLoggingTooltip" xml:space="preserve"><value>Huandika matukio ya injini mfululizo kwenye diagnostics.log kwenye folda ya kumbukumbu, ambayo Fungua folda ya kumbukumbu huifungua. Hubaki imewashwa baada ya kuanzisha upya. Faili ikifikia MB 8 huhamia diagnostics.log.old.</value></data>
   <data name="Settings_DiagnosticsSnapshot" xml:space="preserve"><value>Hifadhi Picha ya Hali…</value></data>
   <data name="Settings_DiagnosticsSnapshotTooltip" xml:space="preserve"><value>Huchukua programu, Windows, vifaa vyako na mipangilio kama ilivyo sasa, pamoja na matukio ya hivi karibuni ya injini, na kuvifungua ili uvisome kabla ya kuvihifadhi. Hufanya kazi hata kumbukumbu ya uchunguzi ikiwa imezimwa.</value></data>
   <data name="Settings_DiagnosticsOpenFolder" xml:space="preserve"><value>Fungua folda ya kumbukumbu</value></data>
@@ -1413,6 +1415,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Devices_AllTouchpadsMerged" xml:space="preserve"><value>Touchpad zote (zilizounganishwa)</value></data>
   <data name="DeviceType_Device" xml:space="preserve"><value>Kifaa</value></data>
   <data name="DeviceType_Nfc" xml:space="preserve"><value>Kisomaji cha NFC</value></data>
+  <data name="DeviceType_ConsumerControl" xml:space="preserve"><value>Kidhibiti cha Mtumiaji</value></data>
 
   <data name="DeviceType_HeadsetMotion" xml:space="preserve"><value>Kifuatiliaji cha headset</value></data>
   <data name="MacroAction_Type_DisconnectController" xml:space="preserve"><value>Tenganisha kidhibiti</value></data>
@@ -1864,7 +1867,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Kidhibiti pepe hiki huwasha kifaa kwa hali zilezile ambazo lightbar ya DualSense ina, zilizowekwa hapa kwa kidhibiti hiki peke yake. Kwenye kidhibiti pepe cha PlayStation, mchezo unaoandika lightbar huchukua udhibiti kama unavyofanya kwenye DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Dhibiti Taa za Kifaa Hiki</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Udhibiti wa Taa</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Imezimwa huzuia kidhibiti pepe hiki kuwasha kifaa. Mstari wa muuzaji, au kifaa kingine cha aina hiyo kinachowashwa kupitia programu ileile, bado kinaweza kuweka rangi yake. Makro ya Set Chroma Color kwenye kidhibiti pepe hiki bado hupaka kifaa cha Razer.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Imezimwa huzuia kidhibiti pepe hiki kuwasha kifaa. Mstari wa muuzaji, au kifaa kingine cha aina hiyo kinachowashwa kupitia programu ileile, bado kinaweza kuweka rangi yake. Makro ya Weka Rangi ya Chroma kwenye kidhibiti pepe hiki bado hupaka kifaa cha Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Ushikiliaji wa Taa</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Rangi Pekee</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Rangi na Nguvu ya Taa</value></data>
@@ -3203,7 +3206,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Mapping_GyroTiltY" xml:space="preserve"><value>Mwinamo wa gyro Y</value></data>
   <data name="Pad_GyroTilt_Header" xml:space="preserve"><value>Mwinamo wa gyro</value></data>
   <data name="Pad_GyroTilt_FoldHint" xml:space="preserve"><value>Masafa kamili ya mwinamo, Deadzone ya mwinamo</value></data>
-  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>Bahasha ya ingizo za Mwinamo wa gyro X / Mwinamo wa gyro Y: shikilia mwinamo na kijiti hushikilia mkengeuko wake, kama modi ya Joystick Deflection ya Steam. Mkengeuko kamili kwenye masafa unayoweka hapa. Gyro Recenter huweka upya shikio la kupumzika. Yaw (kugeuza kidhibiti kikiwa tambarare) haionekani kwa uvutano na haisogezi ingizo hizi.</value></data>
+  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>Bahasha ya ingizo za Mwinamo wa gyro X / Mwinamo wa gyro Y: shikilia mwinamo na kijiti hushikilia mkengeuko wake, kama modi ya Joystick Deflection ya Steam. Mkengeuko kamili kwenye masafa unayoweka hapa. Weka Gyro Katikati huweka upya shikio la kupumzika. Yaw (kugeuza kidhibiti kikiwa tambarare) haionekani kwa uvutano na haisogezi ingizo hizi.</value></data>
   <data name="Pad_GyroTilt_Range" xml:space="preserve"><value>Masafa kamili ya mwinamo</value></data>
   <data name="Pad_GyroTilt_Range_Tooltip" xml:space="preserve"><value>Digrii za mwinamo kutoka shikio la kupumzika zinazohesabiwa kama mkengeuko kamili wa kijiti. Ndogo = nyeti zaidi. 25° ndiyo thamani ya kawaida zaidi kwenye usanidi wa Steam.</value></data>
   <data name="Pad_GyroTilt_Deadzone" xml:space="preserve"><value>Deadzone ya mwinamo</value></data>
@@ -3358,17 +3361,33 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Mapping_NfcAnyTag" xml:space="preserve"><value>Lebo Yoyote ya NFC</value></data>
   <data name="DevObj_AxisN" xml:space="preserve"><value>Mhimili {0}</value></data>
   <data name="DevObj_Misc1" xml:space="preserve"><value>Shiriki</value></data>
+  <data name="DevObj_Misc2" xml:space="preserve"><value>Nyingine 2</value></data>
+  <data name="DevObj_Misc3" xml:space="preserve"><value>Nyingine 3</value></data>
+  <data name="DevObj_Misc4" xml:space="preserve"><value>Nyingine 4</value></data>
+  <data name="DevObj_Misc5" xml:space="preserve"><value>Nyingine 5</value></data>
+  <data name="DevObj_Misc6" xml:space="preserve"><value>Nyingine 6</value></data>
   <data name="DevObj_RightPaddle1" xml:space="preserve"><value>Paddle 1 ya Kulia</value></data>
   <data name="DevObj_RightPaddle2" xml:space="preserve"><value>Paddle 2 ya Kulia</value></data>
   <data name="DevObj_LeftPaddle1" xml:space="preserve"><value>Paddle 1 ya Kushoto</value></data>
   <data name="DevObj_LeftPaddle2" xml:space="preserve"><value>Paddle 2 ya Kushoto</value></data>
+  <data name="Key_NumpadMultiply" xml:space="preserve"><value>Numpad *</value></data>
+  <data name="Key_NumpadAdd" xml:space="preserve"><value>Numpad +</value></data>
+  <data name="Key_NumpadSubtract" xml:space="preserve"><value>Numpad -</value></data>
+  <data name="Key_NumpadDecimal" xml:space="preserve"><value>Numpad Nukta</value></data>
+  <data name="Key_NumpadDivide" xml:space="preserve"><value>Numpad /</value></data>
+  <data name="Key_Semicolon" xml:space="preserve"><value>Nukta koma</value></data>
+  <data name="Key_Equals" xml:space="preserve"><value>Sawa na</value></data>
 
   <!-- ═══ Keyboard Key Names (OEM/Numpad operators: not already in VirtualKey section) ═══ -->
   <data name="Key_Comma" xml:space="preserve"><value>Koma</value></data>
   <data name="Key_Minus" xml:space="preserve"><value>Toa</value></data>
   <data name="Key_Period" xml:space="preserve"><value>Nukta</value></data>
+  <data name="Key_Slash" xml:space="preserve"><value>Mkwaju</value></data>
+  <data name="Key_Grave" xml:space="preserve"><value>Grave</value></data>
   <data name="Key_LeftBracket" xml:space="preserve"><value>Mabano ya Kushoto</value></data>
+  <data name="Key_Backslash" xml:space="preserve"><value>Mkwaju wa Nyuma</value></data>
   <data name="Key_RightBracket" xml:space="preserve"><value>Mabano ya Kulia</value></data>
+  <data name="Key_Apostrophe" xml:space="preserve"><value>Apostrofi</value></data>
 
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_Title" xml:space="preserve"><value>Wasifu</value></data>
@@ -3445,6 +3464,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Faili za programu (*.exe)|*.exe|Faili Zote (*.*)|*.*</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Faili Zote (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Wasifu wa PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
   <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Programu (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Faili Zote (*.*)|*.*</value></data>
   <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Faili za sauti na vifurushi vya sauti|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Vifurushi vya sauti (*.pfsounds)|*.pfsounds|Faili Zote (*.*)|*.*</value></data>
   <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Faili za sauti|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Faili Zote (*.*)|*.*</value></data>
@@ -3707,29 +3727,69 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <!-- Mouse VK buttons -->
   <data name="Key_LButton" xml:space="preserve"><value>Kitufe cha Kushoto cha Kipanya</value></data>
   <data name="Key_RButton" xml:space="preserve"><value>Kitufe cha Kulia cha Kipanya</value></data>
+  <data name="Key_Cancel" xml:space="preserve"><value>Break</value></data>
   <data name="Key_MButton" xml:space="preserve"><value>Kitufe cha Kati cha Kipanya</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>Kitufe cha Kipanya X1</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>Kitufe cha Kipanya X2</value></data>
+  <data name="Key_Backspace" xml:space="preserve"><value>Backspace</value></data>
+  <data name="Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Key_Clear" xml:space="preserve"><value>Safisha</value></data>
+  <data name="Key_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Key_Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Key_Control" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Pause" xml:space="preserve"><value>Sitisha</value></data>
+  <data name="Key_CapsLock" xml:space="preserve"><value>Caps Lock</value></data>
+  <data name="Key_Escape" xml:space="preserve"><value>Esc</value></data>
   <!-- Common keys -->
   <data name="Key_Space" xml:space="preserve"><value>Upau wa Nafasi</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>Ukurasa Juu</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>Ukurasa Chini</value></data>
+  <data name="Key_End" xml:space="preserve"><value>Mwisho</value></data>
+  <data name="Key_Home" xml:space="preserve"><value>Mwanzo</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>Mshale wa Kushoto</value></data>
   <data name="Key_Up" xml:space="preserve"><value>Mshale wa Juu</value></data>
   <data name="Key_Right" xml:space="preserve"><value>Mshale wa Kulia</value></data>
   <data name="Key_Down" xml:space="preserve"><value>Mshale wa Chini</value></data>
   <data name="Key_Select" xml:space="preserve"><value>Chagua</value></data>
+  <data name="Key_Print" xml:space="preserve"><value>Chapisha</value></data>
+  <data name="Key_Execute" xml:space="preserve"><value>Tekeleza</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>Chapisha Skrini</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>Ingiza</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>Futa</value></data>
   <data name="Key_Help" xml:space="preserve"><value>Msaada</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>Windows ya Kushoto</value></data>
   <data name="Key_RWin" xml:space="preserve"><value>Windows ya Kulia</value></data>
   <data name="Key_Apps" xml:space="preserve"><value>Programu</value></data>
   <data name="Key_Sleep" xml:space="preserve"><value>Lala</value></data>
+  <data name="Key_Numpad" xml:space="preserve"><value>Numpad {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Isiyo ya Marekani \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>Bila Kubadilisha</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Badilisha</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
+  <data name="AnalogKey_IntlHash" xml:space="preserve"><value>Kimataifa #</value></data>
+  <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>Kimataifa \</value></data>
   <!-- Numpad -->
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Kitufe cha Ziada {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>Kitufe {0}</value></data>
+  <data name="AnalogKey_IntlRo" xml:space="preserve"><value>Kimataifa Ro</value></data>
+  <data name="AnalogKey_IntlYen" xml:space="preserve"><value>Kimataifa ¥</value></data>
+  <data name="AnalogKey_KatakanaHiragana" xml:space="preserve"><value>Katakana/Hiragana</value></data>
+  <data name="AnalogKey_Henkan" xml:space="preserve"><value>Henkan</value></data>
+  <data name="AnalogKey_Muhenkan" xml:space="preserve"><value>Muhenkan</value></data>
+  <data name="AnalogKey_Hangul" xml:space="preserve"><value>Hangul</value></data>
+  <data name="AnalogKey_Hanja" xml:space="preserve"><value>Hanja</value></data>
+  <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>Nafasi ya Kushoto</value></data>
+  <data name="AnalogKey_RightSpace" xml:space="preserve"><value>Nafasi ya Kulia</value></data>
+  <data name="AnalogKey_CenterFn" xml:space="preserve"><value>Fn ya Kati</value></data>
+  <data name="AnalogKey_RightFn" xml:space="preserve"><value>Fn ya Kulia</value></data>
   <data name="AnalogKey_Position_Format" xml:space="preserve"><value>Nafasi ya Kitufe {0}</value></data>
+  <data name="Key_Separator" xml:space="preserve"><value>Kitenganishi</value></data>
+  <data name="Key_NumLock" xml:space="preserve"><value>Num Lock</value></data>
+  <data name="Key_ScrollLock" xml:space="preserve"><value>Scroll Lock</value></data>
   <!-- Lock keys -->
   <!-- Left/Right modifiers -->
   <data name="Key_LeftShift" xml:space="preserve"><value>Shift ya Kushoto</value></data>
@@ -3814,8 +3874,8 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Msingi</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Tabaka la Shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Sanidi Msingi</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Jina, ikoni na rangi ya tabaka la Msingi kwenye Shift Layer Flyout na kwenye safu ya matabaka.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Jina, ikoni na rangi ya tabaka la Msingi kwenye Shift Layer Flyout na kwenye safu ya matabaka, na muda ambao dirisha huvionyesha.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Jina, ikoni na rangi ya tabaka la Msingi kwenye Dirisha la Tabaka la Shift na kwenye safu ya matabaka.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Jina, ikoni na rangi ya tabaka la Msingi kwenye Dirisha la Tabaka la Shift na kwenye safu ya matabaka, na muda ambao dirisha huvionyesha.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Jina la Tabaka</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Jina</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Hushikiliwa Kwa</value></data>
@@ -3928,6 +3988,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_MotionSteer_Header" xml:space="preserve"><value>Usukani wa Mwendo</value></data>
   <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° hadi {1}°</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone za Kuegemea, Mwelekeo wa Kidhibiti</value></data>
+  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Mipangilio ya ingizo la Mwegemeo wa mwendo: inamisha kidhibiti kama usukani. Ramanisha “Mwegemeo wa mwendo” kwenye mhimili wa kijiti chini ya Ramani.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Weka Upya Usukani wa Mwendo</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Kijiti cha Kulia)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (Kijiti cha Kushoto)</value></data>
@@ -3936,6 +3997,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Mapping_RightStickRing" xml:space="preserve"><value>Pete ya Kijiti cha Kulia</value></data>
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>Flick Stick</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Mipangilio ya ingizo za Flick Stick</value></data>
+  <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>Mipangilio ya ingizo za Flick Stick: elekeza kijiti na kamera hugeuka kulingana nacho, zungusha ukingo ili kugeuza kwa usahihi. Ramanisha “Flick Stick (Kijiti cha Kulia)” kwenye Kipanya X chini ya Kibodi na Kipanya, kwenye safu yoyote.</value></data>
   <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>Weka Upya Flick Stick</value></data>
   <data name="Settings_FlickCountsPer360" xml:space="preserve"><value>Nukta kwa kila 360°</value></data>
   <data name="Settings_FlickCountsPer360_Tooltip" xml:space="preserve"><value>Hesabu za kipanya kwa mgeuko mmoja kamili wa kamera wa 360°. Inategemea unyeti wa kipanya wa mchezo: ongeza ikiwa flick inazungusha pungufu, punguza ikiwa inazungusha kupita kiasi.</value></data>
@@ -5005,7 +5067,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kwa vijiti, umbali wa kusukuma kabla seli za pete kuangaziwa, na kabla menyu haijafunguka wakati Hufunguliwa Kwa ni tupu. Kwenye menyu za mviringo pia ni eneo la kati kwa vijiti na touchpad: ndani yake, seli ya kati huchaguliwa ikiwepo.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Chora lebo ya kila seli kwenye overlay ya skrini.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Onyesha kwenye Kidhibiti cha Wavuti</value></data>
-  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Huonyesha menyu hii kama ukurasa wa mpangilio wa Web Menus wa kidhibiti cha wavuti, ambapo mguso kwenye kigae hutekeleza seli yake.</value></data>
+  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Huonyesha menyu hii kama ukurasa wa mpangilio wa Menyu za Wavuti wa kidhibiti cha wavuti, ambapo mguso kwenye kigae hutekeleza seli yake.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Mahali kitovu cha overlay kinapokaa kwenye skrini, kwa asilimia. 50 na 50 ni katikati.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Ukubwa wa overlay, kwa asilimia ya ukubwa wake wa kawaida.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Uwazi wa overlay. 100% ni imara kabisa.</value></data>
@@ -5049,7 +5111,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Hucheza mtetemo wa mchezo kama toni za chini kupitia bass shakers au subwoofer.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Kifaa cha towe, chaneli, gain, toni kwa kila motor</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Hufanya kazi na vidhibiti pepe vya Xbox, DualShock 3, DualShock 4 / DualSense, na Nintendo Switch Pro, pamoja na vidhibiti pepe vya Extended vyenye force feedback, kama usukani wa mbio. Pia hufanya kazi na Steam Deck Controller (Composite), SInput Gamepad na Joypad-OS Steam Input Gamepad. Maoni ya mchezo na Test Rumble hucheza kupitia towe la sauti. Mtetemo wa makro hubaki kwenye kidhibiti.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Hufanya kazi na vidhibiti pepe vya Xbox, DualShock 3, DualShock 4 / DualSense, na Nintendo Switch Pro, pamoja na vidhibiti pepe vya Extended vyenye force feedback, kama usukani wa mbio. Pia hufanya kazi na Steam Deck Controller (Composite), SInput Gamepad na Joypad-OS Steam Input Gamepad. Maoni ya mchezo na Jaribu Mtetemo hucheza kupitia towe la sauti. Mtetemo wa makro hubaki kwenye kidhibiti.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Weka Upya Mtetemo hadi Sauti</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Elekeza Mtetemo kwenye Towe la Sauti</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Hucheza mtetemo wa mchezo na force feedback ambayo kidhibiti pepe hiki hupokea kama toni za masafa ya chini kwenye towe la sauti lililochaguliwa. Kuzima huhifadhi kila mpangilio.</value></data>
@@ -5378,12 +5440,15 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_OpenXrRefs" xml:space="preserve"><value>Marejeo ya OpenXR</value></data>
   <data name="About_OpenXrRefsDesc" xml:space="preserve"><value>Kiolesura cha runtime, mpangilio wa miundo, na funguo za rejista nyuma ya ingizo la headset na vidhibiti vya mwendo, vilivyosomwa kutoka vichwa vya Khronos OpenXR-SDK (Apache-2.0) na kukaguliwa mtambuka dhidi ya VirtualDesktop-OpenXR (MIT). PadForge huzungumza na runtime uliyosakinisha na haisafirishi msimbo wa Khronos.</value></data>
   <data name="About_PeripheralOutputRefs" xml:space="preserve"><value>Marejeo ya matokeo ya vifaa vya pembeni</value></data>
+  <data name="About_PeripheralOutputRefsDesc" xml:space="preserve"><value>Fremu za haptics, taa, uoanishaji na betri za Logitech HID++, zilizosomwa kutoka Solaar (GPL-2.0-or-later), libratbag (MIT), LiveHaptics, OpenLogi (0BSD and MIT OR Apache-2.0), nyaraka za OpenLogi, keyleds (GPL-3.0-or-later), g810-led na g810-led-resources (GPL-3.0), rigdeck (GPL-3.0-or-later), OpenGHub (MIT), na g915x-heatmap (MIT), pamoja na maelezo kutoka OpenRGB-Fixed (GPL-2.0-or-later) na HaloDaemon-plugins. Vitambulisho vya bidhaa vya Razer na ripoti za taa, zilizosomwa kutoka OpenRazer (GPL-2.0-or-later) na OpenRGB (GPL-2.0-or-later) na kukaguliwa dhidi ya uncoil (GPL-3.0-or-later), OpenSynapse (AGPL-3.0-only, MIT when read), openrazer-win (GPL-2.0-or-later), sanshoku (MIT), razer_test (GPL-3.0-or-later), na razer-life (GPL-2.0-or-later), pamoja na kufuli ambayo zana hizo hushiriki kutoka Aurora (MIT) na LibreHardwareMonitor (MPL-2.0). Vitambulisho vya bidhaa vya SteelSeries na ripoti za taa, zilizosomwa kutoka OpenRGB na rivalcfg (WTFPL) na kukaguliwa dhidi ya programu jalizi za SignalRGB, Aerox_5 (MIT), apex-3-tkl (MIT), ApexCtl (LGPL-3.0), SteelSeriesControl (GPL-3.0), rival310-re (LGPL-3.0), Cricetus-Imperator (MIT), na Wine (LGPL-2.1-or-later). Ripoti za HID LampArray, zilizosomwa kutoka USB-IF HID Usage Tables, nyaraka za Dynamic Lighting za Microsoft, na sampuli zake ArduinoHidForWindows na RP2040MacropadHidSample (MIT), na kukaguliwa dhidi ya lampctl (MIT OR Apache-2.0), hid-rgb-ctl, keybackcon, mistel-lights, CaYaLight, hp-omen-35l-rgb, mac-dynamic-lighting, aura-loq na Apex3TklDynamicLighting (zote MIT), acer-predator-helios-rgb (GPL-2.0-only), na crosrgbkblight. Ripoti ya mtetemo ya iFeel, iliyosomwa kutoka iFeel, kiendeshi cha Linux cha iFeel (GPL-2.0-or-later), na Logitech-iFeel-Vibration-POC, pamoja na kanuni ya kielezi kutoka kernel ya Linux (GPL-2.0-or-later) na kipimo cha nguvu kutoka kiendeshi cha MouseWare 9.80 cha Logitech. Vishughulikizi vya mguso na rangi kutoka GameSense SDK. Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_PortMidiRtMidi" xml:space="preserve"><value>PortMidi / RtMidi</value></data>
   <data name="About_PortMidiRtMidiDesc" xml:space="preserve"><value>Mfuatano wa miito ya WinMM nyuma ya API ya zamani ya MIDI: kufungua mlango, kutuma kwake, na kuufunga. Imesomwa kutoka PortMidi (MIT, na Ross Bencina, Phil Burk, na Roger B. Dannenberg) na RtMidi (leseni ya RtMidi ya mtindo wa MIT, na Gary P. Scavone). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_LogitechGKeyRefs" xml:space="preserve"><value>Marejeo ya Logitech G-key SDK</value></data>
   <data name="About_LogitechGKeyRefsDesc" xml:space="preserve"><value>Mpangilio wa neno la tukio nyuma ya ingizo la G-key unatoka LogitechGkeyLib.h kwenye SDK. Mpangilio wa utafutaji wa maktaba na kuzima hufuata GKey.cpp ya Mumble. PadForge hupakia nakala yoyote ya maktaba iliyo kwenye mashine na haisafirishi msimbo wa Logitech.</value></data>
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup, na AnalogSense</value></data>
+  <data name="About_AnalogKeyboardRefsDesc" xml:space="preserve"><value>Ingizo la kibodi ya analogi linahamishia kwenye C# njia za kibodi za HallJoy, majedwali ya vitufe na orodha za modeli (AGPL-3.0, PashOK7) na hufuata Soup na AnalogSense JavaScript SDK (MIT, Calamity, Inc.), zilizokaguliwa dhidi ya Wooting Analog SDK (MPL-2.0). Kibodi nyingine hufuata AnalogKeys (MIT, Nisayera), KeyAxis (MIT, RigZeeel), HallEffectAnalogMapper (MIT, Ricards Mironovs), libhmk na hmkconf (GPL-3.0-or-later, peppapighs), na matawi ya Soup ya DenkiSuki, LeiterConsulting, na paysdelest (MIT). Miundo ya ripoti na majedwali ya vitufe pia hutoka kwa visanidi vya Synapse Web ya Razer na NuPhyIO ya NuPhy, OpenRazer (GPL-2.0-or-later), razer-analog-keyboard ya Abbytech, TinyUSB (MIT), na maelezo ya unasaji ya Sainan.</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Marejeo ya Bliss-Box</value></data>
+  <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API ya Bliss-Box nyuma ya Soma adapta za Bliss-Box, iliyosomwa kutoka API Tool ya Bliss-Box LLC (mtindo wa BSD, usambazaji bila malipo) na DeviceBuddy (msimbo chanzo unapatikana, Bliss-Box LLC), na majina ya vitufe kutoka faili za Bliss-Box kwenye tawi la retroarch-joypad-autoconfig la SteveFox1620, hesabu za ukaguzi za Controller Pak zilizokaguliwa dhidi ya libdragon (Unlicense), na jibu la pedi ya PlayStation kutoka psx-spx na kiendeshi cha psxpad-spi cha Linux (GPL-2.0-or-later). Majina ya vidhibiti na maelezo ya usaidizi pia hutoka kwenye orodha ya uoanifu ya Bliss-Box LLC, na tabia ya adapta ilikaguliwa dhidi ya firmware yake. Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Usafirishaji wa USB na Vadym Hrynchyshyn kwa vidhibiti vya HIDMaestro ambavyo ni vifaa vya USB: kila kidhibiti pepe kwenye Windows on ARM, na kwenye x64 vidhibiti vya mchanganyiko, Steam Controller (2026), wasifu wa Xbox One S: Full na maumbo ya Joy-Con Charging Grip. HIDMaestro hubeba kiendeshi chake cha host controller na kukisakinisha mara ya kwanza kimoja cha vidhibiti hivi kinapoundwa.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
@@ -5434,11 +5499,11 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ingizo linaloelekeza menyu hii, linalosomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi. Hufunguliwa Kwa ikiwa tupu, linafungua menyu pia: kijiti kikisukumwa kupita Deadzone ya Kuanza, touchpad ikiguswa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ukubwa wa Ikoni</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ukubwa wa ikoni ukilinganishwa na ukubwa wa kawaida wa ikoni ya menyu, kutoka 25% hadi 200%. Kufuta ikoni huirejesha kuwa 100%.</value></data>
-  <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hushikilia kiambatisho cha kisanduku kilichoangaziwa Click Input inaposhikiliwa. Kituo cha radial kilichoangaziwa kinaweza kuwaka kijiti kikiwa kimetulia.</value></data>
-  <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Huwaka mara moja Click Input inapoachiliwa. Uso ukiachiliwa papo hapo, huwasha uteuzi uliotangulia.</value></data>
-  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Huwaka mara moja unapoinua kidole au kurudisha kijiti ndani ya Engage Deadzone, menyu ikibaki wazi. Kuondoka kwenye tabaka pia huthibitisha uteuzi unaoelekezwa bado.</value></data>
+  <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hushikilia kiambatisho cha kisanduku kilichoangaziwa Ingizo la Mbofyo linaposhikiliwa. Kituo cha radial kilichoangaziwa kinaweza kuwaka kijiti kikiwa kimetulia.</value></data>
+  <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Huwaka mara moja Ingizo la Mbofyo linapoachiliwa. Uso ukiachiliwa papo hapo, huwasha uteuzi uliotangulia.</value></data>
+  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Huwaka mara moja unapoinua kidole au kurudisha kijiti ndani ya Deadzone ya Kuanza, menyu ikibaki wazi. Kuondoka kwenye tabaka pia huthibitisha uteuzi unaoelekezwa bado.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Hushikilia kiambatisho kisanduku chake kinapoangaziwa. Kituo cha radial kinaweza kuwaka mara moja tabaka linapofunguka.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Mibofyo ya mwelekeo hupitia visanduku na kuwasha kila kisanduku kipya kilichochaguliwa. Tabia hii ya hotbar haitumii Fire Mode wala Click Input.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Mibofyo ya mwelekeo hupitia visanduku na kuwasha kila kisanduku kipya kilichochaguliwa. Tabia hii ya hotbar haitumii Hali ya Kutekeleza wala Ingizo la Mbofyo.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Itifaki Iliyoboreshwa ya Flydigi</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Huwasha vitufe vya ziada na vihisi mwendo kwenye vidhibiti vya Flydigi vinavyotumika.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Programu ya Flydigi inaendesha: {0}. Inawasiliana na kidhibiti kupitia kiolesura ambacho PadForge hutumia. Kidhibiti hiki kikikatika na kuunganishwa tena, simamisha programu hiyo unapotumia PadForge.</value></data>
@@ -5463,7 +5528,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
     <value>Wasifu unaotumika: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve">
-    <value>Kwenye PC nyingine, ruhusu mabadiliko ya maagizo ya mbali kwa PC hii chini ya Remote Link &gt; Paired PCs.</value>
+    <value>Kwenye PC nyingine, ruhusu mabadiliko ya maagizo ya mbali kwa PC hii chini ya Remote Link &gt; Kompyuta zilizooanishwa.</value>
   </data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve">
     <value>Kifaa au muunganisho haupatikani. Unganisha tena na ufungue dirisha hili upya.</value>
@@ -5559,7 +5624,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_AutoEq" xml:space="preserve"><value>AutoEq</value></data>
   <data name="About_AutoEqDesc" xml:space="preserve"><value>Muundo wa wasifu wa parametric EQ ambao Parametric EQ ya kidhibiti huingiza, na Jaakko Pasanen. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_AutoHotkey" xml:space="preserve"><value>AutoHotkey</value></data>
-  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Mbinu za SendInput nyuma ya makro za Text Block na ndoano ya mchanganyiko wa kibodi: uandishi wa Unicode, mipaka ya kundi, kitufe cha kuficha cha Win, na ingizo lililotiwa lebo. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
+  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Mbinu za SendInput nyuma ya makro za Kizuizi cha maandishi na ndoano ya mchanganyiko wa kibodi: uandishi wa Unicode, mipaka ya kundi, kitufe cha kuficha cha Win, na ingizo lililotiwa lebo. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_CemuhookProtocol" xml:space="preserve"><value>cemuhook-protocol</value></data>
   <data name="About_CemuhookProtocolDesc" xml:space="preserve"><value>Rejeo la itifaki ya DSU nyuma ya seva ya mwendo, na v1993.</value></data>
   <data name="About_Ds4Drv" xml:space="preserve"><value>ds4drv</value></data>
@@ -5593,7 +5658,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_IrohFlexInput" xml:space="preserve"><value>iroh / FlexInput</value></data>
   <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>Itifaki ya relay nyuma ya njia mbadala ya Remote Link, inayozungumzwa na relay za umma za bure za n0.computer kama FlexInput inavyofanya. iroh: MIT OR Apache-2.0. FlexInput: MIT. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_Jc2Mouse" xml:space="preserve"><value>jc2mouse / joycon2cpp / joycon2mouse</value></data>
-  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Vihesabu vya kipanya cha macho vya Joy-Con 2 na delta za kuzunguka nyuma ya Mouse Motion X na Y, na coffincolors, Frano, na moutella. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
+  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Vihesabu vya kipanya cha macho vya Joy-Con 2 na delta za kuzunguka nyuma ya Mwendo wa Kipanya X na Y, na coffincolors, Frano, na moutella. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_LinuxKernel" xml:space="preserve"><value>Viendeshi vya kernel ya Linux</value></data>
   <data name="About_LinuxKernelDesc" xml:space="preserve"><value>Ukweli wa itifaki za DualShock 3, Move, DualSense, Steam Deck na PID force-feedback, na mpangilio wa kizuizi cha ACPI WMI. PadForge husoma vielezi vya kibodi na kipanya kwa kanuni za hid-core. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_GameInput" xml:space="preserve"><value>Microsoft GameInput</value></data>
@@ -5629,7 +5694,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Deadzone za Kijiti</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Maumbo sita ya deadzone, na Minimuino. GFDL-1.3-or-later na GPL-3.0-or-later, imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Tabia ya kielekezi cha IR cha Wii Remote: kati ya jozi ya nukta, pambizo, kukabiliana kwa sensor-bar, ulainishaji, na mkunjo wa FPS Mouse, pamoja na fork za Ryochan7, Suegrini, na Trihy. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Tabia ya kielekezi cha IR cha Wii Remote: kati ya jozi ya nukta, pambizo, kukabiliana kwa sensor-bar, ulainishaji, na mkunjo wa Kipanya cha FPS, pamoja na fork za Ryochan7, Suegrini, na Trihy. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>Mipangilio ya athari za kichochezi badilifu cha DualSense na ufungashaji wa kanda, iliyozalishwa upya katika C#, na John "Nielk1" Klein.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5643,21 +5708,29 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_ArcadeIoRefs" xml:space="preserve"><value>Marejeo ya I/O ya arcade</value></data>
   <data name="About_ArcadeIoRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya fork ya SDL kwa bodi za I/O za arcade za Namco na Konami na bodi za JVS, zilizosomwa kutoka arcade-docs (WTFPL), bemanitools (Unlicense), Dolphin (GPL-2.0-or-later), ITAIKO-firmware (MIT), JoypadOS (Apache-2.0), jvsio (BSD-3-Clause), MAME (BSD-3-Clause), OpenITG (StepMania license), p4io-mdxfdrv (GPL-3.0), RPCS3 (GPL-2.0) na TaikoZucchini (MIT). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_BleControllerRefs" xml:space="preserve"><value>Marejeo ya vidhibiti vya Bluetooth LE</value></data>
+  <data name="About_BleControllerRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya Bluetooth LE vya tawi la SDL kwa vidhibiti vya Poke Ball Plus, Daydream, Gear VR, Oculus Go, Guitar Hero Live iOS, Zwift, na Myo, zilizosomwa kutoka Access-GearVR-Controller-from-PC (Apache-2.0), daydream-catcher, daydream-controller.js (MIT), daydream2hid (Apache-2.0), dl-myo (GPL-3.0), find-a-cig (MIT), gear_vr_controller (MIT), gearVRC (MIT), gearvr-controller (MIT), gearvr-controller-webbluetooth (GPL-3.0), GHLtarUtility (GPL-3.0), ghlioscon (MIT), hardfault.life, jsyang.ca, makinolo.com, myo-bluetooth (Apache-2.0), myo-raw (MIT), OculusGo-Air-Mouse-4-macOS (MIT), PlasticBand (CC BY-SA 4.0), pokeball-plus-4-windows, pokeball-plus-mouse (Apache-2.0), PokeBall-Plus-Controller-Driver-App-Mac, PokeballPlus-4-PC (MIT), pyomyo (MIT), qdomyos-zwift (GPL-3.0), Santroller (GPL-3.0), SwiftControl (noncommercial), Zephyr (Apache-2.0), na zwiftplay. Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_RfcommIcadeRefs" xml:space="preserve"><value>Marejeo ya Bluetooth RFCOMM na iCade</value></data>
   <data name="About_RfcommIcadeRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya fork ya SDL kwa pad za MOGA, Zeemote, BGP100, na Phonejoy na ION iCade, zilizosomwa kutoka android-bluez-ime (LGPL-2.1-or-later), flatlib.jp, iCade-iOS (MIT), Linux (GPL-2.0-or-later), MogaSerial (MIT), moga-uinput (MIT), ZeeClient (MIT), zeemoted (GPL-3.0-or-later), na zeemouse. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_DjiRemoteRefs" xml:space="preserve"><value>Marejeo ya vidhibiti vya DJI</value></data>
+  <data name="About_DjiRemoteRefsDesc" xml:space="preserve"><value>Ujumbe wa DUML nyuma ya viendeshi vya tawi la SDL kwa vidhibiti vya ndege zisizo na rubani vya DJI, vilivyosomwa kutoka dji-firmware-tools (GPL-3.0-or-later), dji-rc-joystick ya gregszero (GPL-3.0), dji-rc-joystick ya voluminor (LGPL-2.1), dji-rc-linux (MIT), dji-rc-windows, DJI_RC-N1_SIMULATOR_FLY_DCL (Apache-2.0), DJI_RC_Motion_Bridge (MIT), DJI_RCN1_for_drone_simulators, DJI_RCNx_for_drone_simulators, DJI-RC-Emulator (MIT), DjiMini2RCasJoystick (Apache-2.0), mDjiController ya Matsemann (Apache-2.0), mDjiController ya mishavoloshchuk (Apache-2.0), mDjiController ya slaterbbx (Apache-2.0) na miniDjiController (Apache-2.0). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_GunConRefs" xml:space="preserve"><value>Marejeo ya GunCon</value></data>
   <data name="About_GunConRefsDesc" xml:space="preserve"><value>Ripoti za GunCon 2 nyuma ya kiendeshi cha fork ya SDL na upimaji wa skrini wa PadForge, zilizosomwa kutoka guncon2 na beardypig (GPL-2.0), guncon2 na psakhis, GunconUSB (GPL-2.0), IR-Light-Gun (LGPL-2.1-or-later), PCSX2 (GPL-3.0-or-later) na topgun-linux-driver (GPL-3.0-or-later). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_HidDeviceRefs" xml:space="preserve"><value>Marejeo ya vifaa vya HID</value></data>
+  <data name="About_HidDeviceRefsDesc" xml:space="preserve"><value>Ripoti nyuma ya viendeshi vya tawi la SDL kwa Speed Force Wireless, adapta ya PhoenixRC, SideWinder Game Voice, P5 Glove, seti ya ngoma ya Dream Cheeky, OCZ NIA, Gametrak, Rift DK1, vidhibiti vya Windows Mixed Reality, SteelSeries Nimbus, na Prodikeys, zilizosomwa kutoka acassis.wordpress.com, drwho.virtadpt.net, Foculus Rift Tracker, GameTrak-Liberation (MIT), libgametrak (GPL-2.0-or-later), libp5glove (LGPL-2.1-or-later), Linux (GPL-2.0), wiki ya Linux VR Adventures, marcusfolkesson.se, MFIGamepadFeeder (MIT), ml-driver (GPL-2.0), Monado (BSL-1.0), new-lg4ff (GPL-2.0-or-later), nia_reaction_lab, nia4linux (GPL-2.0), Oculus SDK (Oculus VR SDK License 2.0), OpenHMD (BSL-1.0), P5 Glove USB Packet Format, PCSX2 (GPL-3.0-or-later), pynia (MIT), wiki ya Scratchpad (CC BY-SA), seewald.at, VRPN (BSL-1.0), weewx (GPL-3.0), na WiiBrew. Nyaraka pekee, isipokuwa msimbo wa OpenHMD na Monado ulioorodheshwa kando.</value></data>
   <data name="About_IForceRefs" xml:space="preserve"><value>Marejeo ya I-Force</value></data>
   <data name="About_IForceRefsDesc" xml:space="preserve"><value>Amri na ripoti za I-Force nyuma ya kiendeshi cha fork ya SDL kwa usukani na joystick za I-Force za USB na serial, zilizosomwa kutoka forcers, iforce-binary-driver, iforce-feedback-wheel-driver-port (MIT/GPL-2.0-or-later), JUa9Win11Driver, linuxconsole (GPL-2.0-or-later) na Linux (GPL-2.0-or-later). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_InstrumentRefs" xml:space="preserve"><value>Marejeo ya ala za muziki na viendelezi vya Wii</value></data>
+  <data name="About_InstrumentRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya tawi la SDL kwa viendelezi vya ala na kompyuta kibao vya Wii Remote, dongo za Guitar Hero Live, ala za Rock Band 3 Pro, na vifaa vya pembeni vya PS3, zilizosomwa kutoka AutoCalibrationRB, brandonw.net, Dolphin (GPL-2.0-or-later), GHLtarUtility (GPL-3.0), GHLtarUtility ya Sera486 (GPL-3.0), hid-ghlive-dkms (GPL-3.0), JoypadOS (Apache-2.0), Linux (GPL-2.0), NintendoExtensionCtrl (LGPL-3.0-or-later), PlasticBand (CC BY-SA 4.0), raphnet.net, rb3_keytar (MIT), RB4InstrumentMapper (MIT), RPCS3 (GPL-2.0), Santroller (GPL-3.0), uDrawTablet, WiiBrew, WiitarThing (MIT), na xpad ya paroj (GPL-2.0-or-later). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_RingConRefs" xml:space="preserve"><value>Marejeo ya Ring-Con</value></data>
   <data name="About_RingConRefsDesc" xml:space="preserve"><value>Mfuatano wa kuanza na kusimamisha wa Ring-Con nyuma ya kiendeshi cha Switch cha fork ya SDL na kipimo cha mkazo ambacho PadForge husoma, zilizosomwa kutoka demo-of-ring-con-with-web-hid, Eden (GPL-3.0-or-later), joy na Yamakaky (MIT), joy-con-webhid (Apache-2.0), Nintendo_Switch_Reverse_Engineering, osc-ringcon (MIT), Ringcon-Driver (MIT) na RingconProtocolDebug (Apache-2.0). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_SerialControllerRefs" xml:space="preserve"><value>Marejeo ya vidhibiti vya serial</value></data>
+  <data name="About_SerialControllerRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya serial vya tawi la SDL kwa vidhibiti vya mihimili sita, gamepad, vijiti vya ndege, visambazaji vya RC, paneli za ndege, na ergomita, zilizosomwa kutoka Async.fi, hidsporb, JoypadOS (Apache-2.0), KettlerBLE (MIT), kettlerUSB2BLE (MIT), libsball ya John E. Stone (mtindo wa BSD), linuxconsole (GPL-2.0-or-later), Linux (GPL-2.0), spacenavd (GPL-3.0-or-later), vJoySerialFeeder (GPL-3.0), VRInsight-Xplane-Interface (MIT), vrinsight-cdu-ii-msfs-driver (MIT), VRPN (BSL-1.0), xf86-input-magellan (MIT/X11), xf86-input-spaceorb (MIT/X11), na XPComboTest (MIT). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_SpecialtyUsbRefs" xml:space="preserve"><value>Marejeo ya vifaa maalum vya USB</value></data>
+  <data name="About_SpecialtyUsbRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya tawi la SDL kwa kituo cha msingi cha Intel Wireless Series, kipokezi cha Xbox 360 Big Button, CH Products Multi-Function Panel, Ergodex DX1, TrackIR 2 na 3, na vitengo vya kichwa vya vifaa vya mazoezi vya Tacx, zilizosomwa kutoka antifier (MIT), chmfp (GPL-3.0-or-later), dx1-studio (GPL-3.0), ergodex-dx1-linux (GPL-3.0), fortius_1942 (GPL-2.0-or-later), FortiusANT (GPL-3.0), intel-wings (GPL-2.0), JoypadOS (Apache-2.0), linuxtrack (MIT), t19xx_usb (GPL-3.0), ttyT1941 (GPL-3.0), na xbox360bb (GPL-2.0-or-later). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_TrainControllerRefs" xml:space="preserve"><value>Marejeo ya vidhibiti vya treni</value></data>
+  <data name="About_TrainControllerRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya tawi la SDL kwa vidhibiti vya treni vya Densha de GO!, Multi Train, Train Mascon, na Master Controller, zilizosomwa kutoka amy.hi-ho.ne.jp ya Takatani, bvets.net ya Mackoy, ConToJREts, ddgo-pnp-controller (GPL-3.0), OpenBVE (BSD-2-Clause), PCSX2 (GPL-3.0-or-later), Qiita ya kazuhidet, RPCS3 (GPL-2.0), Scrapbox ya p4ken, na Train Controller Database. Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_XboxControllerRefs" xml:space="preserve"><value>Marejeo ya vidhibiti vya Xbox</value></data>
+  <data name="About_XboxControllerRefsDesc" xml:space="preserve"><value>Itifaki nyuma ya viendeshi vya tawi la SDL kwa Xbox ya asili, Steel Battalion, chatpad ya Xbox 360 na uDraw ya Xbox 360, na vipokezi vya Xbox 360 ambavyo PadForge huviunganisha na kiendeshi asili cha Windows, zilizosomwa kutoka brandonw.net, Chatpad Super Driver (MIT), Cxbx-Reloaded (GPL-2.0-or-later), euc.jp ya ITO Takayuki, JoypadOS (Apache-2.0), libSteelBattalion, libsteelbat, Linux (GPL-2.0-or-later), ogx360 (GPL-3.0-or-later), s-config.com, SBC (MIT), Spivey’s Corner, steel-battalion-net (LGPL-3.0), SteelBattalionController (Apache-2.0), SteelBattalionDriver (GPL-3.0), SteelBattalionMapper (GPL-3.0-or-later), tusb_xinput (MIT), uDrawTablet, Xb2XInput (GPL-3.0), xb360ChatpadToKM (GPL-3.0), xbox360wirelesschatpad, xboxdevwiki, xboxdrv (GPL-3.0-or-later), na xemu (LGPL-2.0-or-later). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_Libwdi" xml:space="preserve"><value>libwdi</value></data>
   <data name="About_LibwdiDesc" xml:space="preserve"><value>Ufungashaji wa INF moja kwa kila kifaa na orodha ya vifaa nyuma ya muunganisho wa kiotomatiki wa WinUSB, na Pete Batard. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_Bluepad32" xml:space="preserve"><value>Bluepad32</value></data>
@@ -5672,8 +5745,14 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_X1nputDesc" xml:space="preserve"><value>Ripoti ya baiti 9 ya kichochezi cha msukumo cha Xbox na njia yake ya kuandika, na araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Muundo wa PCM ya haptic ya PS5, biti 16 zenye ishara kwa 3 kHz, ulioamua usimbaji wa haptics wa Bluetooth wa biti 8 zenye ishara. Imesomwa kama nyaraka pekee, hakuna msimbo wa AGPL unaosafirishwa.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>Marejeo ya mod za mchezo za DSX</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>Maagizo ya UDP, majibu, faili za milango na baiti za athari za kichochezi nyuma ya Mod za Michezo, zilizosomwa kutoka mifano rasmi ya mod ya DSX v3.1 na DualSenseX v2 ya Paliverse, DualSenseY na DualSense4Rockstar (hakuna leseni iliyochapishwa), DualSenseY-v2, DSZ na pydualsense (MIT), na API ya Wujek Dualsense na seva ya DSX kwenye tawi la DS4Windows la hbashton (GPL-3.0). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Marejeo ya headset ya DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Uelekezaji wa vipokea sauti na spika, viwango vya juu vya sauti, fremu za maikrofoni na hali ya ripoti nyuma ya sauti ya Bluetooth ya DualShock 4, zilizosomwa kutoka DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) na tawi la DS4Windows la hbashton (GPL-3.0), pamoja na madirisha ya usanisi ya kisimbuzi cha SBC yaliyokaguliwa dhidi ya libsbc ya Google (Apache-2.0), na headset za USB za modeli ya pili na adapta ya Sony zilizosomwa kutoka mimbo ya vielezi vya ControllersInfo ya DJm00n (hakuna leseni iliyochapishwa) na vipimo vya LsUSB vya linux-hardware.org (CC BY 4.0). Njia ya spika ya DualShock 4 kwenye kebo inatoka Controllers Wiki (CC BY-SA) na NFSU2-SplitScreen ya mihaits (MIT). Nyaraka pekee, hakuna msimbo unaojumuishwa.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Rejeo za gumzo la Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Kusoma gumzo bila kuingia na kanuni ya amri ya !, vilivyosomwa kutoka tmi.js na ComfyJS, na kuweka amri 20 mpya zaidi pekee, kutoka kiolezo cha TwitchPlays cha DougDoug. Nyaraka pekee, hakuna msimbo unaokuja nao.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Marejeo ya skrini za kibodi</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Maktaba, fremu na vitufe nyuma ya skrini za kibodi, zilizosomwa kutoka SDK za LCD na Arx Control za Logitech na SDK ya S.T.R.I.K.E. 7 ya Mad Catz, zikilinganishwa na logitech-lcd (MIT or Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff na ArxWidgetManager (hakuna leseni iliyochapishwa), kiendeshi cha hid-lg-g15 cha Linux (GPL-2.0-or-later), libg15, G15Interface na lcdproc (GPL-2.0), gnome15 (GPL-3.0) na G19USB (Apache-2.0). PadForge hupakia maktaba za Logitech Gaming Software na Strike7API.dll unayopakua au kuchagua, na haijumuishi msimbo wowote kutoka kwao.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Skrini za Kibodi</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Huchora kwenye skrini zilizojengewa ndani ya kibodi za GamePanel za Logitech na Mad Catz S.T.R.I.K.E. 7, na kwenye simu kupitia Logitech Arx Control: wasifu, saa, muda wa kucheza, stopwatch, picha, au rangi ya lightbar ya DualShock 4 au DualSense. Kila skrini ina safu yake kwenye ukurasa wa Vifaa, ambapo unaweka kinachoonyeshwa. Vitufe vilivyo kando ya skrini ni vitufe vya safu yake.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Endesha Skrini za Kibodi</value></data>
@@ -6245,6 +6324,8 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="About_SInputRefsDesc" xml:space="preserve"><value>Ripoti zilizo nyuma ya usaidizi wa pedi za SInput na persona ya SInput, zilizosomwa kutoka SINPUT-LIB-HID (MIT-0) na HOJA-LIB-RP2040 (CC BY-NC-SA 3.0) za Hand Held Legend na hali ya SInput ya OpenPuck (AGPL-3.0). Nyaraka pekee, hakuna msimbo wa AGPL unaosafirishwa.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Marejeo ya Kiklingon na Kisindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Maneno ya tafsiri za Kiklingon na Kisindarin, yaliyokaguliwa dhidi ya klingon-assistant-data (Apache-2.0), kamusi iliyo nyuma ya boQwI', na Eldamo (CC BY 4.0), leksikoni ya Kielfu ya Paul Strack. Data ya kamusi pekee, hakuna inayosafirishwa.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Marejeo ya Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Miito ya maktaba, hisia na nguvu za mchezo nyuma ya usaidizi wa Novint Falcon, zilizosomwa kutoka vichwa vya SDK vya Force Dimension, nyaraka na mifano, pamoja na hisia ya Joystick kutoka FalconJoystick na hisia ya Aim na mtetemo kutoka FalconJoyForce (zote za Cyclops-11B, hakuna leseni iliyochapishwa), zilizokaguliwa dhidi ya CHAI3D (BSD 3-Clause) na libnifalcon (BSD). PadForge hupakia maktaba ya Force Dimension unayosakinisha, kwa sababu leseni yake haitoi haki ya kuisambaza upya, na haijumuishi msimbo wowote kutoka kwao.</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Mpangilio wa biti za taa za mchezaji nyuma ya kiwango cha betri cha DualSense kwenye taa zake za mchezaji, na Ludwig Füchsl. Nyaraka pekee, hakuna msimbo unaokuja nao.</value></data>
   <data name="About_KodiDesc" xml:space="preserve"><value>Vidhibiti vya video ya skrini nzima kwenye keymap yake ya joystick, nyuma ya wasifu wa kuanzia wa Kidhibiti cha Midia. Isome kama nyaraka pekee, hakuna msimbo wa GPL unaokuja nao.</value></data>
   <data name="About_MenuRefs" xml:space="preserve"><value>Rejeo za menyu</value></data>

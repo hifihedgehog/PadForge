@@ -1752,8 +1752,8 @@
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_Header" xml:space="preserve"><value>تریگەرەکانی Impulse</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>هێزی هەر تریگەرێک، گۆڕینەوەی مۆتۆرەکان، لەرزینەکانی تریگەری ئەداپتیڤ، هێزی نەگۆڕی تریگەر</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>فەرمانەکانی مۆتۆری هەر تریگەرێک (Xbox Impulse Triggers) لە کۆنترۆڵەری مەجازییەوە دەگوازێتەوە بۆ کۆنترۆڵەری فیزیکیی دیاریکراوی Xbox One، Elite یان Series. ئەو لەرزینەی تریگەر کە یارییەکە دەینێرێت خۆکارانە تێدەپەڕێت. کۆنترۆڵەکانی خوارەوە بڕی لەرزینی هەر تریگەرێک ڕێک دەخەن.</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>فەرمانەکانی مۆتۆری هەر تریگەرێک (Xbox Impulse Triggers) لە کۆنترۆڵەری مەجازییەوە وەک لەرزین لە تریگەرەکانی ئەم کۆنترۆڵەرەدا لێدەدات. ئەو لەرزینەی تریگەر کە یارییەکە دەینێرێت خۆکارانە تێدەپەڕێت. کۆنترۆڵەکانی خوارەوە بڕی لەرزینی هەر تریگەرێک ڕێک دەخەن.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>فەرمانەکانی مۆتۆری هەر تریگەرێک (تریگەرەکانی Impulse ی Xbox) لە کۆنترۆڵەری مەجازییەوە دەگوازێتەوە بۆ کۆنترۆڵەری فیزیکیی دیاریکراوی Xbox One، Elite یان Series. ئەو لەرزینەی تریگەر کە یارییەکە دەینێرێت خۆکارانە تێدەپەڕێت. کۆنترۆڵەکانی خوارەوە بڕی لەرزینی هەر تریگەرێک ڕێک دەخەن.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>فەرمانەکانی مۆتۆری هەر تریگەرێک (تریگەرەکانی Impulse ی Xbox) لە کۆنترۆڵەری مەجازییەوە وەک لەرزین لە تریگەرەکانی ئەم کۆنترۆڵەرەدا لێدەدات. ئەو لەرزینەی تریگەر کە یارییەکە دەینێرێت خۆکارانە تێدەپەڕێت. کۆنترۆڵەکانی خوارەوە بڕی لەرزینی هەر تریگەرێک ڕێک دەخەن.</value></data>
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>تریگەری چەپ</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>تریگەری ڕاست</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>گۆڕینەوەی مۆتۆرەکانی تریگەری چەپ و ڕاست</value></data>
@@ -1868,7 +1868,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ئەم کۆنترۆڵەرە مەجازییە ئامێرەکە بە هەمان ئەو دۆخانە ڕووناک دەکاتەوە کە شریتی ڕووناکیی DualSense هەیەتی، و لێرە تەنها بۆ ئەم کۆنترۆڵەرە دادەنرێن. لەسەر کۆنترۆڵەرێکی مەجازیی PlayStation، یارییەک کە شریتی ڕووناکی بنووسێت بە هەمان شێوەی سەر DualSense دەستی پێدەگرێت.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>کۆنترۆڵکردنی ڕووناککردنەوەی ئەم ئامێرە</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>کۆنترۆڵی ڕووناککردنەوە</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>کوژاوە ئەم کۆنترۆڵەرە مەجازییە لە ڕووناککردنەوەی ئامێرەکە ڕادەگرێت. ڕیزێکی فرۆشیار، یان ئامێرێکی تری هەمان جۆر کە لە ڕێگەی هەمان نەرمەکاڵاوە ڕووناک دەکرێتەوە، هێشتا دەتوانێت ڕەنگەکەی دیاری بکات. ماکرۆیەکی Set Chroma Color لەسەر ئەم کۆنترۆڵەرە مەجازییە هێشتا ئامێرێکی Razer ڕەنگ دەکات.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>کوژاوە ئەم کۆنترۆڵەرە مەجازییە لە ڕووناککردنەوەی ئامێرەکە ڕادەگرێت. ڕیزێکی فرۆشیار، یان ئامێرێکی تری هەمان جۆر کە لە ڕێگەی هەمان نەرمەکاڵاوە ڕووناک دەکرێتەوە، هێشتا دەتوانێت ڕەنگەکەی دیاری بکات. ماکرۆیەکی دانانی ڕەنگی Chroma لەسەر ئەم کۆنترۆڵەرە مەجازییە هێشتا ئامێرێکی Razer ڕەنگ دەکات.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>دەستگرتن بە ڕووناکی</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>تەنها ڕەنگەکان</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>ڕەنگەکان و وزەی ڕووناکی</value></data>
@@ -3762,6 +3762,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Key_Sleep" xml:space="preserve"><value>خەوتن</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>تەختەی ژمارەکان {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>\ | ی نائەمریکی</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_NonConvert" xml:space="preserve"><value>بێ گۆڕینەوە</value></data>
   <data name="Key_Convert" xml:space="preserve"><value>گۆڕینەوە</value></data>
@@ -3770,6 +3771,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>نێودەوڵەتی \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>کلیلی زیادە {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>کلیل {0}</value></data>
+  <data name="AnalogKey_IntlRo" xml:space="preserve"><value>نێودەوڵەتی Ro</value></data>
   <data name="AnalogKey_IntlYen" xml:space="preserve"><value>نێودەوڵەتی ¥</value></data>
   <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>بۆشایی چەپ</value></data>
   <data name="AnalogKey_RightSpace" xml:space="preserve"><value>بۆشایی ڕاست</value></data>
@@ -5684,7 +5686,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>شەش شێوەی ناوچەی مردوو، لەلایەن Minimuino. GFDL-1.3-or-later و GPL-3.0-or-later، تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>ڕەفتاری نیشاندەری IR ی Wii Remote: خاڵی ناوەڕاستی جووتە خاڵ، پەراوێزەکان، لادانی شریتی هەستەوەر، نەرمکردن، و چەماوەی FPS Mouse، لەگەڵ لقەکانی Ryochan7، Suegrini و Trihy. تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>ڕەفتاری نیشاندەری IR ی Wii Remote: خاڵی ناوەڕاستی جووتە خاڵ، پەراوێزەکان، لادانی شریتی هەستەوەر، نەرمکردن، و چەماوەی ماوسی FPS، لەگەڵ لقەکانی Ryochan7، Suegrini و Trihy. تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>ڕیزبەندیی کاریگەرییەکانی تریگەری گونجاوی DualSense و پەستاندنی ناوچەکان، دووبارە دروستکراو بە C#، لەلایەن John "Nielk1" Klein.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -6219,7 +6221,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>GUID ی SDL</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>فێرموێر</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>پێداچوونەوە</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>هەروەها کۆنترۆڵەرەکە بلەرزێنە، دووبارەکردنەوەی ئاگادارکردنەوە هەموو، ئاگادارکردنەوە کاتێک بە تەواوی بارگاوی بوو</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>هەروەها کۆنترۆڵەرەکە بلەرزێنە، Repeat the Notice Every، ئاگادارکردنەوە کاتێک بە تەواوی بارگاوی بوو</value></data>
   <data name="Battery_FullTitle" xml:space="preserve"><value>کۆنترۆڵەر بە تەواوی بارگاوی بوو</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: بە تەواوی بارگاوی بوو</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>پێویستی بە سەیرکردنە</value></data>

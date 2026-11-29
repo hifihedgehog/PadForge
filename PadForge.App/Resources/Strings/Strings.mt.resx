@@ -218,11 +218,11 @@
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Qed jiddiżinstalla r-runtime ta' Windows MIDI Services…</value></data>
   <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} ma setax jibda għax MIDI ma jaħdimx. Ara Windows MIDI Services fis-Settings, taħt Drivers.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} ma setax jibda għax Windows MIDI Services ma ħalaqx il-port tiegħu.</value></data>
-  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} m'għandu l-ebda Output Port. Agħżel wieħed fil-paġna tiegħu.</value></data>
-  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>L-Output Port “{1}” ta' {0} mhuwiex imqabbad. Is-slot jibda hekk kif il-port jerġa' jkun disponibbli.</value></data>
-  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>L-Output Port “{1}” ta' {0} diġà qed jintuża.</value></data>
-  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} u {2} huma ssettjati fuq l-istess Output Port “{1}.” Agħżel port ieħor għal wieħed minnhom.</value></data>
-  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>L-Output Port “{1}” ta' {0} ma nfetaħx.</value></data>
+  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} m'għandu l-ebda Port tal-output. Agħżel wieħed fil-paġna tiegħu.</value></data>
+  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Il-Port tal-output “{1}” ta' {0} mhuwiex imqabbad. Is-slot jibda hekk kif il-port jerġa' jkun disponibbli.</value></data>
+  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>Il-Port tal-output “{1}” ta' {0} diġà qed jintuża.</value></data>
+  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} u {2} huma ssettjati fuq l-istess Port tal-output “{1}.” Agħżel port ieħor għal wieħed minnhom.</value></data>
+  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>Il-Port tal-output “{1}” ta' {0} ma nfetaħx.</value></data>
   <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Is-servizz Windows MIDI ma weġibx, għalhekk ir-runtime ma ġiex diżinstallat. Agħżel Diżinstalla mill-ġdid f'ħin ieħor.</value></data>
   <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Driver MIDI ma weġibx, għalhekk ir-runtime ma ġiex diżinstallat. Agħżel Diżinstalla mill-ġdid meta MIDI jibda jaħdem.</value></data>
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>Qed jitniżżel u jiġi installat ir-runtime ta' Windows MIDI Services, u qabel dan il-Visual C++ Redistributable ta' Microsoft jekk dan il-PC għandu bżonnu…</value></data>
@@ -1441,7 +1441,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="MacroAction_RunProgram_WorkingDir" xml:space="preserve"><value>Direttorju tax-xogħol</value></data>
   <data name="MacroAction_RunProgram_WorkingDir_Tooltip" xml:space="preserve"><value>Mhux obbligatorju. Il-folder li l-programm juża bħala d-direttorju attwali tiegħu. Mhux il-folder fejn jinsab il-fajl tal-programm. Ħallih vojt għad-default.</value></data>
   <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>Blokk tat-test</value></data>
-  <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>Jittajpja t-test bħala tasti meta jaħdem il-makro. Kull karattru jaħdem, inklużi l-aċċenti, CJK u l-emoji. Linja ġdida tagħfas Enter. Karattri tab imwaħħla jagħfsu Tab (jekk tittajpja Tab hawn tmur għall-qasam li jmiss). Uża Key Press għal kombinazzjonijiet ta' tasti.</value></data>
+  <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>Jittajpja t-test bħala tasti meta jaħdem il-makro. Kull karattru jaħdem, inklużi l-aċċenti, CJK u l-emoji. Linja ġdida tagħfas Enter. Karattri tab imwaħħla jagħfsu Tab (jekk tittajpja Tab hawn tmur għall-qasam li jmiss). Uża Għafsa ta' tast għal kombinazzjonijiet ta' tasti.</value></data>
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>Ittajpja "{0}"</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(l-ebda test)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Test</value></data>
@@ -1471,7 +1471,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Devices_PakRestore" xml:space="preserve"><value>Irrestawra l-Controller Pak…</value></data>
   <data name="Devices_PakRestoreTooltip" xml:space="preserve"><value>Jikteb fajl .mpk ta' 32 KB fil-Controller Pak ta' dan il-kontrollur N64, u jissostitwixxi d-data salvata kollha li fih.</value></data>
   <data name="Devices_NativeArrows" xml:space="preserve"><value>Aqra l-vleġeġ waħda waħda</value></data>
-  <data name="Devices_NativeArrowsTooltip" xml:space="preserve"><value>Jitlob lil dan il-pad tal-PlayStation id-direzzjonijiet tiegħu direttament, biex xellug u lemin, jew 'il fuq u 'l isfel, jiġu rreġistrati flimkien fuq tapit taż-żfin mill-ewwel pass. Jaslu bħala l-buttuni Up, Down, Left u Right Arrow, li l-firmware 3.34 jibgħat ukoll waħdu ladarba jkunu ntagħfsu direzzjonijiet opposti, u mbagħad PadForge jieqaf jitlob. Sa dak iż-żmien l-adapter jaqbeż il-biċċa l-kbira tal-qari tiegħu tal-pad.</value></data>
+  <data name="Devices_NativeArrowsTooltip" xml:space="preserve"><value>Jitlob lil dan il-pad tal-PlayStation id-direzzjonijiet tiegħu direttament, biex xellug u lemin, jew 'il fuq u 'l isfel, jiġu rreġistrati flimkien fuq tapit taż-żfin mill-ewwel pass. Jaslu bħala l-buttuni Vleġġa 'l fuq, Vleġġa 'l isfel, Vleġġa lejn ix-xellug u Vleġġa lejn il-lemin, li l-firmware 3.34 jibgħat ukoll waħdu ladarba jkunu ntagħfsu direzzjonijiet opposti, u mbagħad PadForge jieqaf jitlob. Sa dak iż-żmien l-adapter jaqbeż il-biċċa l-kbira tal-qari tiegħu tal-pad.</value></data>
   <data name="Devices_BlissBoxPressure" xml:space="preserve"><value>Pressjoni DualShock 2</value></data>
   <data name="BlissBoxPlayer_Title" xml:space="preserve"><value>Numru tal-plejer</value></data>
   <data name="BlissBoxPlayer_Message" xml:space="preserve"><value>L-adapter jaħżen in-numru u jerġa' jikkonnettja, u Windows jarah bħala apparat ġdid.</value></data>
@@ -1629,6 +1629,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="DevObj_ConsumerBrowserBookmarks" xml:space="preserve"><value>Favoriti</value></data>
   <!-- ═══ Devices ═══ -->
   <data name="Devices_AllKeyboardsMerged" xml:space="preserve"><value>It-tastieri kollha (magħquda)</value></data>
+  <data name="Devices_AllMiceMerged" xml:space="preserve"><value>Il-maws kollha (magħquda)</value></data>
   <data name="Devices_Title" xml:space="preserve"><value>Apparati</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} imqabbdin</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Fittex apparati</value></data>
@@ -1870,7 +1871,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Dan il-kontrollur virtwali jdawwal l-apparat bl-istess modalitajiet li għandu l-lightbar tad-DualSense, issettjati hawn għal dan il-kontrollur biss. Fuq kontrollur virtwali tal-PlayStation, logħba li tikteb il-lightbar tieħu l-kontroll bħalma tagħmel fuq DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Ikkontrolla d-dawl ta' dan l-apparat</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontroll tad-dawl</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Mitfi jwaqqaf lil dan il-kontrollur virtwali milli jdawwal l-apparat. Ringiela tal-manifattur, jew apparat ieħor tat-tip tiegħu mdawwal permezz tal-istess software, xorta jistgħu jissettjaw il-kulur tiegħu. Makro Set Chroma Color fuq dan il-kontrollur virtwali xorta jpinġi apparat Razer.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Mitfi jwaqqaf lil dan il-kontrollur virtwali milli jdawwal l-apparat. Ringiela tal-manifattur, jew apparat ieħor tat-tip tiegħu mdawwal permezz tal-istess software, xorta jistgħu jissettjaw il-kulur tiegħu. Makro Issettja l-kulur Chroma fuq dan il-kontrollur virtwali xorta jpinġi apparat Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Żamma tad-dawl</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Kuluri biss</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Kuluri u enerġija tad-dawl</value></data>
@@ -3316,7 +3317,18 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="DevObj_RightStickY" xml:space="preserve"><value>Stick tal-lemin Y</value></data>
   <data name="DevObj_RightTrigger" xml:space="preserve"><value>Trigger tal-lemin</value></data>
   <data name="DevObj_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="DevObj_Back" xml:space="preserve"><value>Lura</value></data>
+  <data name="DevObj_Start" xml:space="preserve"><value>Ibda</value></data>
+  <data name="DevObj_Guide" xml:space="preserve"><value>Gwida</value></data>
+  <data name="DevObj_Select" xml:space="preserve"><value>Agħżel</value></data>
+  <data name="DevObj_Mode" xml:space="preserve"><value>Mod</value></data>
+  <data name="DevObj_Option" xml:space="preserve"><value>Għażla</value></data>
+  <data name="DevObj_Reset" xml:space="preserve"><value>Irrisettja</value></data>
   <data name="DevObj_HomeButton" xml:space="preserve"><value>Buttuna Home</value></data>
+  <data name="DevObj_Fire" xml:space="preserve"><value>Spara</value></data>
+  <data name="DevObj_Fire_Format" xml:space="preserve"><value>Spara {0}</value></data>
+  <data name="DevObj_LeftFire" xml:space="preserve"><value>Spara tax-xellug</value></data>
+  <data name="DevObj_RightFire" xml:space="preserve"><value>Spara tal-lemin</value></data>
   <data name="DevObj_ZTrigger" xml:space="preserve"><value>Trigger Z</value></data>
   <data name="DevObj_StickX" xml:space="preserve"><value>Stick X</value></data>
   <data name="DevObj_StickY" xml:space="preserve"><value>Stick Y</value></data>
@@ -3345,6 +3357,12 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="DevObj_Button" xml:space="preserve"><value>Buttuna {0}</value></data>
   <data name="Mapping_NfcAnyTag" xml:space="preserve"><value>Kwalunkwe tag NFC</value></data>
   <data name="DevObj_AxisN" xml:space="preserve"><value>Assi {0}</value></data>
+  <data name="DevObj_Misc1" xml:space="preserve"><value>Aqsam</value></data>
+  <data name="DevObj_Misc2" xml:space="preserve"><value>Varji 2</value></data>
+  <data name="DevObj_Misc3" xml:space="preserve"><value>Varji 3</value></data>
+  <data name="DevObj_Misc4" xml:space="preserve"><value>Varji 4</value></data>
+  <data name="DevObj_Misc5" xml:space="preserve"><value>Varji 5</value></data>
+  <data name="DevObj_Misc6" xml:space="preserve"><value>Varji 6</value></data>
   <data name="DevObj_RightPaddle1" xml:space="preserve"><value>Paddle tal-lemin 1</value></data>
   <data name="DevObj_RightPaddle2" xml:space="preserve"><value>Paddle tal-lemin 2</value></data>
   <data name="DevObj_LeftPaddle1" xml:space="preserve"><value>Paddle tax-xellug 1</value></data>
@@ -3613,6 +3631,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <!-- ═══ Gamepad Button Labels ═══ -->
   <data name="Btn_LeftShoulder" xml:space="preserve"><value>Spalla tax-xellug</value></data>
   <data name="Btn_RightShoulder" xml:space="preserve"><value>Spalla tal-lemin</value></data>
+  <data name="Btn_Back" xml:space="preserve"><value>Lura</value></data>
+  <data name="Btn_Start" xml:space="preserve"><value>Ibda</value></data>
+  <data name="Btn_Guide" xml:space="preserve"><value>Gwida</value></data>
   <data name="Btn_LeftStickButton" xml:space="preserve"><value>Buttuna tal-istick tax-xellug</value></data>
   <data name="Btn_RightStickButton" xml:space="preserve"><value>Buttuna tal-istick tal-lemin</value></data>
   <data name="Btn_DPadUp" xml:space="preserve"><value>D-pad 'il fuq</value></data>
@@ -3642,6 +3663,8 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Btn_R1" xml:space="preserve"><value>R1</value></data>
   <data name="Btn_L3" xml:space="preserve"><value>L3</value></data>
   <data name="Btn_R3" xml:space="preserve"><value>R3</value></data>
+  <data name="Btn_Share" xml:space="preserve"><value>Aqsam</value></data>
+  <data name="Btn_Options" xml:space="preserve"><value>Għażliet</value></data>
   <data name="Btn_PS" xml:space="preserve"><value>PS</value></data>
   <data name="Btn_Touchpad" xml:space="preserve"><value>Touchpad</value></data>
   <data name="Btn_L" xml:space="preserve"><value>L</value></data>
@@ -3650,8 +3673,10 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Btn_ZR" xml:space="preserve"><value>ZR</value></data>
   <data name="Btn_Minus" xml:space="preserve"><value>Nieqes</value></data>
   <data name="Btn_Plus" xml:space="preserve"><value>Żejjed</value></data>
+  <data name="Btn_Capture" xml:space="preserve"><value>Aqbad</value></data>
   <data name="Btn_GL" xml:space="preserve"><value>GL</value></data>
   <data name="Btn_GR" xml:space="preserve"><value>GR</value></data>
+  <data name="Btn_View" xml:space="preserve"><value>Ara</value></data>
   <data name="Btn_Steam" xml:space="preserve"><value>Steam</value></data>
   <data name="Btn_QuickAccess" xml:space="preserve"><value>Aċċess rapidu</value></data>
   <data name="Btn_LeftGrip" xml:space="preserve"><value>Qabda tax-xellug</value></data>
@@ -3665,6 +3690,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Mapping_RightPadY" xml:space="preserve"><value>Pad tal-lemin Y</value></data>
   <data name="Mapping_RightPadTouch" xml:space="preserve"><value>Mess tal-pad tal-lemin</value></data>
   <data name="Btn_C" xml:space="preserve"><value>C</value></data>
+  <data name="Btn_MicMute" xml:space="preserve"><value>Itfi</value></data>
   <data name="Btn_LeftPaddle" xml:space="preserve"><value>Buttuna ta' wara tax-xellug</value></data>
   <data name="Btn_RightPaddle" xml:space="preserve"><value>Buttuna ta' wara tal-lemin</value></data>
   <data name="Btn_LeftFn" xml:space="preserve"><value>Fn tax-xellug</value></data>
@@ -3696,8 +3722,13 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Key_MButton" xml:space="preserve"><value>Buttuna tan-nofs tal-maws</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>Buttuna X1 tal-maws</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>Buttuna X2 tal-maws</value></data>
+  <data name="Key_Clear" xml:space="preserve"><value>Neħħi</value></data>
+  <data name="Key_Pause" xml:space="preserve"><value>Pawża</value></data>
   <!-- Common keys -->
   <data name="Key_Space" xml:space="preserve"><value>Spazju</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>Paġna 'l fuq</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>Paġna 'l isfel</value></data>
+  <data name="Key_End" xml:space="preserve"><value>Tmiem</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>Vleġġa lejn ix-xellug</value></data>
   <data name="Key_Up" xml:space="preserve"><value>Vleġġa 'l fuq</value></data>
@@ -3706,15 +3737,21 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Key_Select" xml:space="preserve"><value>Agħżel</value></data>
   <data name="Key_Print" xml:space="preserve"><value>Ipprintja</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>Esegwixxi</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>Ipprintja l-iskrin</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>Daħħal</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Ħassar</value></data>
   <data name="Key_Help" xml:space="preserve"><value>Għajnuna</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>Windows tax-xellug</value></data>
   <data name="Key_RWin" xml:space="preserve"><value>Windows tal-lemin</value></data>
   <data name="Key_Apps" xml:space="preserve"><value>Applikazzjonijiet</value></data>
+  <data name="Key_Sleep" xml:space="preserve"><value>Irqad</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Tastiera numerika {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Mhux US \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>L-ebda konverżjoni</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Ikkonverti</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Tast żejjed {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>Tast {0}</value></data>
@@ -4735,6 +4772,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Workshop_BackToSearch" xml:space="preserve"><value>Fittex logħob</value></data>
   <data name="Workshop_ByLine_Format" xml:space="preserve"><value>minn {0} · aġġornat {1}</value></data>
   <data name="Workshop_TimeToday" xml:space="preserve"><value>illum</value></data>
+  <data name="Workshop_TimeDays_Format" xml:space="preserve"><value>Jiem ilu: {0}</value></data>
+  <data name="Workshop_TimeMonths_Format" xml:space="preserve"><value>Xhur ilu: {0}</value></data>
+  <data name="Workshop_TimeYears_Format" xml:space="preserve"><value>Snin ilu: {0}</value></data>
   <data name="Workshop_Subs_Format" xml:space="preserve"><value>{0} abbonati</value></data>
   <data name="Workshop_Subs_One_Format" xml:space="preserve"><value>{0} abbonat</value></data>
   <data name="Workshop_Votes_Format" xml:space="preserve"><value>{0} voti</value></data>
@@ -5000,10 +5040,10 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Jattiva darba meta tħalli: erfa' subgħajk mill-pad, jew ħalli l-istick jerġa' lura għaċ-ċentru waqt li ċellola tkun enfasizzata.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ir-rabta tinżamm il-ħin kollu li ċ-ċellola tkun enfasizzata. M'hemmx bżonn ta' klikk.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Iżżid ċellola ċentrali, magħżula waqt li l-istick jew is-saba' jkun ġewwa ż-Żona mejta tal-attivazzjoni.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Għall-isticks, kemm trid timbotta qabel ma jiġu enfasizzati ċ-ċelloli taċ-ċirku, u qabel ma jinfetaħ il-menu waqt li Opens With ikun vojt. Fil-menus radjali hija wkoll ir-reġjun ċentrali kemm għall-isticks kif ukoll għat-touchpads: ġewwa fiha, tintgħażel iċ-ċellola ċentrali meta teżisti.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Għall-isticks, kemm trid timbotta qabel ma jiġu enfasizzati ċ-ċelloli taċ-ċirku, u qabel ma jinfetaħ il-menu waqt li Jinfetaħ b' ikun vojt. Fil-menus radjali hija wkoll ir-reġjun ċentrali kemm għall-isticks kif ukoll għat-touchpads: ġewwa fiha, tintgħażel iċ-ċellola ċentrali meta teżisti.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Uri t-tikketta ta' kull ċellola fuq l-overlay fuq l-iskrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Uri fuq il-web controller</value></data>
-  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Juri dan il-menu bħala paġna tal-layout Web Menus tal-web controller, fejn tap fuq kaxxa jattiva ċ-ċellola tagħha.</value></data>
+  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Juri dan il-menu bħala paġna tal-layout Menus tal-web tal-web controller, fejn tap fuq kaxxa jattiva ċ-ċellola tagħha.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Fejn jinsab iċ-ċentru tal-overlay fuq l-iskrin, f'perċentwal. 50 u 50 huwa n-nofs.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Id-daqs tal-overlay, f'perċentwal tad-daqs normali tiegħu.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>L-opaċità tal-overlay. 100% huwa solidu għalkollox.</value></data>
@@ -5013,7 +5053,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Assi personalizzati</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Mexxi X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Mexxi Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Irreġistra kwalunkwe żewġ assi biex tmexxi l-menu, kull waħda mbuttata lil hinn miż-Żona mejta tal-attivazzjoni. Waqt li Opens With ikun vojt, dik l-imbotta tiftaħ il-menu wkoll. Hekk il-joysticks, ir-roti tas-sewqan u apparati oħra li mhumiex gamepads jospitaw menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Irreġistra kwalunkwe żewġ assi biex tmexxi l-menu, kull waħda mbuttata lil hinn miż-Żona mejta tal-attivazzjoni. Waqt li Jinfetaħ b' ikun vojt, dik l-imbotta tiftaħ il-menu wkoll. Hekk il-joysticks, ir-roti tas-sewqan u apparati oħra li mhumiex gamepads jospitaw menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input tal-klikk</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Il-buttuna li jużaw il-modalitajiet Fuq klikk u Fuq il-ħelsien tal-klikk, li tista' tiġi rreġistrata minn kwalunkwe apparat assenjat. Vojt iżomm id-default tal-ospitant: il-klikk tal-istick jew il-klikk tat-trackpad. Il-menus li jinfetħu b'Assi personalizzati m'għandhomx default, għalhekk irreġistra waħda biex tuża dawk il-modalitajiet.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default tal-ospitant)</value></data>
@@ -5047,7 +5087,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Idoqq ir-rumble tal-logħba bħala toni baxxi permezz ta' bass shakers jew subwoofer.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Apparat tal-output, kanali, gain, ton għal kull mutur</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Jaħdem mal-kontrolluri virtwali Xbox, DualShock 3, DualShock 4 / DualSense u Nintendo Switch Pro, kif ukoll mal-kontrolluri virtwali Extended b'force feedback, bħal roti tas-sewqan. Jaħdem ukoll mas-Steam Deck Controller (Composite), mas-SInput Gamepad u mal-Joypad-OS Steam Input Gamepad. Il-feedback tal-logħba u Test Rumble jindaqqu permezz tal-output tal-awdjo. Ir-rumble tal-makros jibqa' fuq il-kontrollur.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Jaħdem mal-kontrolluri virtwali Xbox, DualShock 3, DualShock 4 / DualSense u Nintendo Switch Pro, kif ukoll mal-kontrolluri virtwali Extended b'force feedback, bħal roti tas-sewqan. Jaħdem ukoll mas-Steam Deck Controller (Composite), mas-SInput Gamepad u mal-Joypad-OS Steam Input Gamepad. Il-feedback tal-logħba u Ittestja r-rumble jindaqqu permezz tal-output tal-awdjo. Ir-rumble tal-makros jibqa' fuq il-kontrollur.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Irrisettja Rumble għall-awdjo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ibgħat ir-rumble lejn output tal-awdjo</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Idoqq ir-rumble u l-force feedback tal-logħba li jirċievi dan il-kontrollur virtwali bħala toni ta' frekwenza baxxa fuq l-output tal-awdjo magħżul. Meta jintefa, l-issettjar kollu jinżamm.</value></data>
@@ -5200,6 +5240,11 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Pad_Audio_EqPreamp_Tooltip" xml:space="preserve"><value>Il-livell ġenerali qabel il-bandi. Il-profili AutoEq jiġu b'preamp negattiv biex iż-żidiet tagħhom ma jagħmlux clipping, u meta timporta wieħed dan jiġi ssettjat għalik.</value></data>
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Mixgħul</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Tip</value></data>
+  <data name="Pad_Audio_EqType_Peaking" xml:space="preserve"><value>Quċċata</value></data>
+  <data name="Pad_Audio_EqType_LowShelf" xml:space="preserve"><value>Xelf baxx</value></data>
+  <data name="Pad_Audio_EqType_HighShelf" xml:space="preserve"><value>Xelf għoli</value></data>
+  <data name="Pad_Audio_EqType_HighPass" xml:space="preserve"><value>Pass għoli</value></data>
+  <data name="Pad_Audio_EqType_LowPass" xml:space="preserve"><value>Pass baxx</value></data>
   <data name="Pad_Audio_EqCol_Freq" xml:space="preserve"><value>Frekwenza (Hz)</value></data>
   <data name="Pad_Audio_EqCol_Gain" xml:space="preserve"><value>Gain (dB)</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
@@ -5426,7 +5471,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Mexxi bi</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L-input fiżiku li jmexxi ċ-ċellula enfasizzata waqt li s-saff iżomm dan il-menu miftuħ.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Jinqara mill-kontrolluri fiżiċi assenjati lil dan is-slot. Is-saff jiftaħ il-menu, u dan l-input imexxih. Iċ-ċelloli tiegħu jgħidu x'joħroġ.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L-input li jmexxi dan il-menu, moqri mill-kontrolluri fiżiċi assenjati lis-slot. Waqt li Opens With jkun vojt, jiftaħ il-menu wkoll: stick meta jiġi mbuttat lil hinn miż-Żona mejta tal-attivazzjoni, touchpad meta tmissu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L-input li jmexxi dan il-menu, moqri mill-kontrolluri fiżiċi assenjati lis-slot. Waqt li Jinfetaħ b' jkun vojt, jiftaħ il-menu wkoll: stick meta jiġi mbuttat lil hinn miż-Żona mejta tal-attivazzjoni, touchpad meta tmissu.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Daqs tal-ikona</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Id-daqs tal-ikona meta mqabbel mad-daqs normali tal-ikoni tal-menu, minn 25% sa 200%. Jekk tneħħi l-ikona, dan jerġa' lura għal 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Iżomm ir-rabta taċ-ċellula enfasizzata waqt li l-input tal-klikk ikun miżmum. Ċentru radjali enfasizzat jista' jattiva waqt li l-istick ikun mistrieħ.</value></data>
@@ -5570,7 +5615,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
   <data name="About_EdenDesc" xml:space="preserve"><value>Is-sinjali tal-assi tal-moviment DSU, iċċekkjati mad-decoder UDP tiegħu, u d-daqsijiet tal-kontrolli ta' web pad personalizzat, imkejla mal-ġenb iqsar tal-iskrin kif jikejjilhom l-overlay tiegħu għal Android. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
-  <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Il-presets default ta' Elite Dangerous wara l-profil tal-bidu Space Sim, minn Richard Buckle.</value></data>
+  <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Il-presets default ta' Elite Dangerous wara l-profil tal-bidu Simulazzjoni spazjali, minn Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_FFmpegDesc" xml:space="preserve"><value>L-ordni tan-nibbles ADPCM tal-ispeaker tal-Wii Remote, u d-decoder SBC li ċċekkja l-encoder tad-DualShock 4. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi LGPL ma jiġi inkluż.</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -5624,7 +5669,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Is-sitt forom taż-żona mejta, minn Minimuino. GFDL-1.3-or-later u GPL-3.0-or-later, moqrija biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>L-imġiba tal-pointer IR tal-Wii Remote: il-punt tan-nofs bejn il-par tikek, il-marġini, l-offset tas-sensor bar, l-illixxar u l-kurva FPS Mouse, bil-forks ta' Ryochan7, Suegrini u Trihy. Moqrija biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>L-imġiba tal-pointer IR tal-Wii Remote: il-punt tan-nofs bejn il-par tikek, il-marġini, l-offset tas-sensor bar, l-illixxar u l-kurva Maws FPS, bil-forks ta' Ryochan7, Suegrini u Trihy. Moqrija biss bħala dokumentazzjoni, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>It-tqassim tal-effetti tal-adaptive triggers tad-DualSense u l-ippakkjar taż-żoni, riprodotti f'C#, minn John “Nielk1” Klein.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5677,8 +5722,14 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_X1nputDesc" xml:space="preserve"><value>Ir-report ta' 9 bytes tal-impulse triggers tal-Xbox u t-triq tal-kitba tiegħu, minn araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Il-format PCM tal-haptics tal-PS5, 16-il bit b'sinjal f'3 kHz, li stabbilixxa l-kodifikazzjoni tal-haptics Bluetooth ta' 8 bits b'sinjal. Moqri biss bħala dokumentazzjoni, l-ebda kodiċi AGPL ma jiġi inkluż.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>Referenzi tal-mods tal-logħob ta' DSX</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>L-istruzzjonijiet UDP, ir-risposti, il-fajls tal-port u l-bytes tal-effetti tat-trigger wara Mods tal-logħob, moqrija mill-eżempji uffiċjali tal-mods DSX v3.1 u DualSenseX v2 ta' Paliverse, minn DualSenseY u DualSense4Rockstar (l-ebda liċenzja ma ġiet ippubblikata), DualSenseY-v2, DSZ u pydualsense (MIT), u mill-Wujek Dualsense API u mis-server DSX fil-fork ta' hbashton tad-DS4Windows (GPL-3.0). Dokumentazzjoni biss, ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Referenzi tal-headset tad-DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>L-instradar tal-headphones u tal-ispeaker, il-limiti tal-volum, il-framing tal-mikrofonu u l-modalità tar-reports wara l-awdjo Bluetooth tad-DualShock 4, moqrija minn DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) u mill-fork ta' hbashton tad-DS4Windows (GPL-3.0), bil-windows tas-sinteżi tad-decoder SBC ivverifikati kontra libsbc ta' Google (Apache-2.0), u bil-headsets USB tat-tieni mudell u l-adapter ta' Sony moqrija mid-dumps tad-deskrittur ControllersInfo ta' DJm00n (l-ebda liċenzja ma ġiet ippubblikata) u mill-probes LsUSB ta' linux-hardware.org (CC BY 4.0). Ir-rotta tal-ispeaker ta' DualShock 4 bil-kejbil tiġi mill-Controllers Wiki (CC BY-SA) u minn NFSU2-SplitScreen ta' mihaits (MIT). Dokumentazzjoni biss, ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referenzi tal-chat ta' Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Il-qari taċ-chat mingħajr sign-in u r-regola tal-kmand !, moqrija minn tmi.js u ComfyJS, u ż-żamma tal-aħħar 20 kmand biss, mit-template TwitchPlays ta' DougDoug. Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Referenzi tal-iskrins tat-tastiera</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Il-libreriji, il-frames u ċ-ċwievet wara l-iskrins tat-tastiera, moqrija mill-SDKs LCD u Arx Control ta' Logitech u mill-SDK S.T.R.I.K.E. 7 ta' Mad Catz, ivverifikati kontra logitech-lcd (MIT jew Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff u ArxWidgetManager (l-ebda liċenzja ma ġiet ippubblikata), id-driver hid-lg-g15 ta' Linux (GPL-2.0-or-later), libg15, G15Interface u lcdproc (GPL-2.0), gnome15 (GPL-3.0) u G19USB (Apache-2.0). PadForge jgħabbi l-libreriji tal-Logitech Gaming Software u l-Strike7API.dll li tniżżel jew tagħżel, u ma jinkludi l-ebda kodiċi minnhom.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Skrins tat-tastiera</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Ipinġi fuq l-iskrins mibnija fit-tastieri GamePanel ta' Logitech u fil-Mad Catz S.T.R.I.K.E. 7, u fuq telefon permezz ta' Logitech Arx Control: il-profil, arloġġ, il-ħin tal-logħob, kronometru, stampa, jew il-kulur tal-lightbar ta' DualShock 4 jew DualSense. Kull skrin għandu r-ringiela tiegħu fil-paġna Apparati, fejn tagħżel x'juri. It-tasti ħdejn skrin huma l-buttuni tar-ringiela tiegħu.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Ħaddem l-iskrins tat-tastiera</value></data>
@@ -6039,6 +6090,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="MacroAction_TriggerEffect_VibratePulse" xml:space="preserve"><value>Polz vibranti</value></data>
   <data name="MacroAction_TriggerEffect_StartZone" xml:space="preserve"><value>Żona tal-bidu</value></data>
   <data name="MacroAction_TriggerEffect_EndZone" xml:space="preserve"><value>Żona tat-tmiem</value></data>
+  <data name="MacroAction_TriggerEffect_SnapStrength" xml:space="preserve"><value>Qawwa tal-iskatt</value></data>
   <data name="MacroAction_TriggerEffect_FirstFoot" xml:space="preserve"><value>L-ewwel sieq</value></data>
   <data name="MacroAction_TriggerEffect_SecondFoot" xml:space="preserve"><value>It-tieni sieq</value></data>
   <data name="MacroAction_TriggerEffect_StrengthA" xml:space="preserve"><value>Saħħa A</value></data>
@@ -6240,6 +6292,8 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_Confirm" xml:space="preserve"><value>Importa</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referenzi tal-Klingon u tas-Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Il-kliem tat-traduzzjonijiet bil-Klingon u bis-Sindarin, ivverifikat ma' klingon-assistant-data (Apache-2.0), id-dizzjunarju wara boQwI', u Eldamo (CC BY 4.0), il-lessiku Elfiku ta' Paul Strack. Dejta tad-dizzjunarju biss, l-ebda waħda minnha ma tiġi inkluża.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Referenzi ta' Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Is-sejħiet tal-librerija, is-sensazzjonijiet u l-forzi tal-logħob wara l-appoġġ ta' Novint Falcon, moqrija mill-headers, mid-dokumentazzjoni u mill-eżempji tal-SDK ta' Force Dimension, bis-sensazzjoni Joystick minn FalconJoystick u s-sensazzjoni Aim u r-rumble minn FalconJoyForce (it-tnejn minn Cyclops-11B, l-ebda liċenzja ma ġiet ippubblikata), ivverifikati kontra CHAI3D (BSD 3-Clause) u libnifalcon (BSD). PadForge jgħabbi l-librerija ta' Force Dimension li tinstalla int, peress li l-liċenzja tagħha ma tagħti l-ebda dritt ta' redistribuzzjoni, u ma jinkludi l-ebda kodiċi minnhom.</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>L-ordni tal-bits tad-dawl tal-plejer wara l-livell tal-batterija ta' DualSense fuq id-dwal tal-plejer tiegħu, minn Ludwig Füchsl. Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_KodiDesc" xml:space="preserve"><value>Il-kontrolli tal-vidjo fuq l-iskrin sħiħ fil-keymap tal-joystick tiegħu, wara l-profil tal-bidu Kontroll remot tal-midja. Aqra bħala dokumentazzjoni biss, l-ebda kodiċi GPL ma jiġi inkluż.</value></data>
   <data name="About_MenuRefs" xml:space="preserve"><value>Referenzi tal-menus</value></data>

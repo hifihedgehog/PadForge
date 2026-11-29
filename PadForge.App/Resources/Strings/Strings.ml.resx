@@ -1869,7 +1869,7 @@
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ഈ വെർച്വൽ കൺട്രോളർ DualSense ലൈറ്റ്ബാറിനുള്ള അതേ മോഡുകൾ ഉപയോഗിച്ച് ഉപകരണം പ്രകാശിപ്പിക്കുന്നു, ഈ കൺട്രോളറിന് മാത്രമായി ഇവിടെ സജ്ജമാക്കുന്നു. PlayStation വെർച്വൽ കൺട്രോളറിൽ, ലൈറ്റ്ബാർ എഴുതുന്ന ഗെയിം DualSense-ലെ പോലെ നിയന്ത്രണം ഏറ്റെടുക്കും.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ഈ ഉപകരണത്തിന്റെ ലൈറ്റിംഗ് നിയന്ത്രിക്കുക</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ലൈറ്റിംഗ് നിയന്ത്രണം</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ഓഫ് ആക്കിയാൽ ഈ വെർച്വൽ കൺട്രോളർ ഉപകരണത്തെ പ്രകാശിപ്പിക്കില്ല. ഒരു വെണ്ടർ വരിക്കോ, അതേ സോഫ്റ്റ്വെയർ വഴി പ്രകാശിപ്പിക്കുന്ന ഇതേ തരത്തിലുള്ള മറ്റൊരു ഉപകരണത്തിനോ ഇപ്പോഴും അതിന്റെ നിറം സജ്ജമാക്കാം. ഈ വെർച്വൽ കൺട്രോളറിലെ Set Chroma Color മാക്രോ ഇപ്പോഴും Razer ഉപകരണത്തിന് നിറം നൽകും.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ഓഫ് ആക്കിയാൽ ഈ വെർച്വൽ കൺട്രോളർ ഉപകരണത്തെ പ്രകാശിപ്പിക്കില്ല. ഒരു വെണ്ടർ വരിക്കോ, അതേ സോഫ്റ്റ്വെയർ വഴി പ്രകാശിപ്പിക്കുന്ന ഇതേ തരത്തിലുള്ള മറ്റൊരു ഉപകരണത്തിനോ ഇപ്പോഴും അതിന്റെ നിറം സജ്ജമാക്കാം. ഈ വെർച്വൽ കൺട്രോളറിലെ ക്രോമ നിറം സജ്ജമാക്കുക മാക്രോ ഇപ്പോഴും Razer ഉപകരണത്തിന് നിറം നൽകും.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ലൈറ്റിംഗ് ഹോൾഡ്</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>നിറങ്ങൾ മാത്രം</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>നിറങ്ങളും ലൈറ്റിംഗ് പവറും</value></data>
@@ -3374,6 +3374,11 @@
   <data name="DevObj_RightPaddle2" xml:space="preserve"><value>വലത് പാഡിൽ 2</value></data>
   <data name="DevObj_LeftPaddle1" xml:space="preserve"><value>ഇടത് പാഡിൽ 1</value></data>
   <data name="DevObj_LeftPaddle2" xml:space="preserve"><value>ഇടത് പാഡിൽ 2</value></data>
+  <data name="Key_NumpadMultiply" xml:space="preserve"><value>നംപാഡ് *</value></data>
+  <data name="Key_NumpadAdd" xml:space="preserve"><value>നംപാഡ് +</value></data>
+  <data name="Key_NumpadSubtract" xml:space="preserve"><value>നംപാഡ് മൈനസ്</value></data>
+  <data name="Key_NumpadDecimal" xml:space="preserve"><value>നംപാഡ് .</value></data>
+  <data name="Key_NumpadDivide" xml:space="preserve"><value>നംപാഡ് /</value></data>
 
   <!-- ═══ Keyboard Key Names (OEM/Numpad operators: not already in VirtualKey section) ═══ -->
   <data name="Key_Semicolon" xml:space="preserve"><value>സെമികോളൺ</value></data>
@@ -3726,18 +3731,37 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <!-- Mouse VK buttons -->
   <data name="Key_LButton" xml:space="preserve"><value>ഇടത് മൗസ് ബട്ടൺ</value></data>
   <data name="Key_RButton" xml:space="preserve"><value>വലത് മൗസ് ബട്ടൺ</value></data>
+  <data name="Key_Cancel" xml:space="preserve"><value>ബ്രേക്ക്</value></data>
   <data name="Key_MButton" xml:space="preserve"><value>മധ്യ മൗസ് ബട്ടൺ</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>X1 മൗസ് ബട്ടൺ</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>X2 മൗസ് ബട്ടൺ</value></data>
+  <data name="Key_Backspace" xml:space="preserve"><value>ബാക്ക്സ്പേസ്</value></data>
+  <data name="Key_Tab" xml:space="preserve"><value>ടാബ്</value></data>
+  <data name="Key_Clear" xml:space="preserve"><value>ക്ലിയർ</value></data>
+  <data name="Key_Enter" xml:space="preserve"><value>എന്റർ</value></data>
+  <data name="Key_Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Key_Control" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Pause" xml:space="preserve"><value>പോസ്</value></data>
+  <data name="Key_CapsLock" xml:space="preserve"><value>ക്യാപ്സ് ലോക്ക്</value></data>
+  <data name="Key_Escape" xml:space="preserve"><value>Esc</value></data>
   <!-- Common keys -->
   <data name="Key_Space" xml:space="preserve"><value>സ്പേസ്ബാർ</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>പേജ് അപ്പ്</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>പേജ് ഡൗൺ</value></data>
+  <data name="Key_End" xml:space="preserve"><value>എൻഡ്</value></data>
+  <data name="Key_Home" xml:space="preserve"><value>ഹോം</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>ഇടത് ആരോ</value></data>
   <data name="Key_Up" xml:space="preserve"><value>മുകളിലെ ആരോ</value></data>
   <data name="Key_Right" xml:space="preserve"><value>വലത് ആരോ</value></data>
   <data name="Key_Down" xml:space="preserve"><value>താഴത്തെ ആരോ</value></data>
   <data name="Key_Select" xml:space="preserve"><value>സെലക്ട്</value></data>
+  <data name="Key_Print" xml:space="preserve"><value>പ്രിന്റ്</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>എക്സിക്യൂട്ട്</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>പ്രിന്റ് സ്ക്രീൻ</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>ഇൻസേർട്ട്</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>ഡിലീറ്റ്</value></data>
   <data name="Key_Help" xml:space="preserve"><value>സഹായം</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>ഇടത് Windows</value></data>
@@ -3759,6 +3783,8 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="AnalogKey_RightFn" xml:space="preserve"><value>വലത് Fn</value></data>
   <data name="AnalogKey_Position_Format" xml:space="preserve"><value>കീ സ്ഥാനം {0}</value></data>
   <data name="Key_Separator" xml:space="preserve"><value>സെപ്പറേറ്റർ</value></data>
+  <data name="Key_NumLock" xml:space="preserve"><value>നം ലോക്ക്</value></data>
+  <data name="Key_ScrollLock" xml:space="preserve"><value>സ്ക്രോൾ ലോക്ക്</value></data>
   <!-- Lock keys -->
   <!-- Left/Right modifiers -->
   <data name="Key_LeftShift" xml:space="preserve"><value>ഇടത് Shift</value></data>
@@ -4345,7 +4371,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_VoskDesc" xml:space="preserve"><value>വോയ്സ് മാക്രോ വാക്യങ്ങൾ കേൾക്കുന്ന ഓഫ്ലൈൻ സ്പീച്ച് റെക്കഗ്നൈസർ. Alpha Cephei നിർമ്മിച്ചത്. മോഡൽ PadForge-നുള്ളിൽ തന്നെ വരുന്നു.</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
-  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>Remote Link ജോടിയാക്കലിനും ട്രാൻസ്പോർട്ടിനുമുള്ള ക്രിപ്റ്റോഗ്രഫി (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
+  <data name="About_BouncyCastleDesc" xml:space="preserve"><value>റിമോട്ട് ലിങ്ക് ജോടിയാക്കലിനും ട്രാൻസ്പോർട്ടിനുമുള്ള ക്രിപ്റ്റോഗ്രഫി (X25519, Ed25519, ChaCha20-Poly1305).</value></data>
   <data name="About_BthPS3" xml:space="preserve"><value>BthPS3</value></data>
   <data name="About_BthPS3Desc" xml:space="preserve"><value>nefarius നിർമ്മിച്ച, DualShock 3-നെ പങ്കിട്ട റേഡിയോ വഴി കണക്റ്റ് ചെയ്യാൻ അനുവദിക്കുന്ന ബണ്ടിൽ ചെയ്ത ബ്ലൂടൂത്ത് പ്രൊഫൈൽ, PSM ഫിൽട്ടർ ഡ്രൈവറുകൾ. ജോടിയാക്കുമ്പോൾ ആപ്പിനുള്ളിൽ ഇൻസ്റ്റാൾ ചെയ്യുന്നു.</value></data>
   <data name="About_DsHidMini" xml:space="preserve"><value>DsHidMini</value></data>
@@ -5046,7 +5072,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ഇഷ്ടാനുസൃത ആക്സിസുകൾ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>സ്റ്റിയർ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>സ്റ്റിയർ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>മെനു നയിക്കാൻ ഏതെങ്കിലും രണ്ട് ആക്സിസുകൾ റെക്കോർഡ് ചെയ്യുക, ഓരോന്നും ഇടപഴകൽ ഡെഡ് സോൺ കടത്തി തള്ളണം. Opens With ശൂന്യമായിരിക്കുമ്പോൾ ആ തള്ളൽ മെനുവും തുറക്കുന്നു. ജോയ്സ്റ്റിക്കുകൾ, വീലുകൾ, മറ്റ് ഗെയിംപാഡ് അല്ലാത്ത ഉപകരണങ്ങൾ മെനുകൾ ഹോസ്റ്റ് ചെയ്യുന്നത് ഇങ്ങനെയാണ്.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>മെനു നയിക്കാൻ ഏതെങ്കിലും രണ്ട് ആക്സിസുകൾ റെക്കോർഡ് ചെയ്യുക, ഓരോന്നും ഇടപഴകൽ ഡെഡ് സോൺ കടത്തി തള്ളണം. തുറക്കുന്നത് ശൂന്യമായിരിക്കുമ്പോൾ ആ തള്ളൽ മെനുവും തുറക്കുന്നു. ജോയ്സ്റ്റിക്കുകൾ, വീലുകൾ, മറ്റ് ഗെയിംപാഡ് അല്ലാത്ത ഉപകരണങ്ങൾ മെനുകൾ ഹോസ്റ്റ് ചെയ്യുന്നത് ഇങ്ങനെയാണ്.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ക്ലിക്ക് ഇൻപുട്ട്</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ക്ലിക്ക് ചെയ്യുമ്പോൾ, ക്ലിക്ക് വിടുമ്പോൾ എന്നീ ഫയർ മോഡുകൾ ഉപയോഗിക്കുന്ന ബട്ടൺ, ഏതെങ്കിലും നൽകിയ ഉപകരണത്തിൽ നിന്ന് റെക്കോർഡ് ചെയ്യാം. ശൂന്യമെങ്കിൽ ഹോസ്റ്റിന്റെ സ്ഥിരസ്ഥിതി നിലനിർത്തും: സ്റ്റിക്ക് ക്ലിക്ക് അല്ലെങ്കിൽ ട്രാക്ക്പാഡ് ക്ലിക്ക്. ഇഷ്ടാനുസൃത ആക്സിസ് ഓപ്പണറുകൾക്ക് സ്ഥിരസ്ഥിതി ഇല്ല, അതിനാൽ ആ ഫയർ മോഡുകൾ ഉപയോഗിക്കാൻ ഒന്ന് റെക്കോർഡ് ചെയ്യുക.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ഹോസ്റ്റ് സ്ഥിരസ്ഥിതി)</value></data>
@@ -5719,8 +5745,14 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="About_X1nputDesc" xml:space="preserve"><value>araghon007-ന്റെ, Xbox ഇംപൾസ്-ട്രിഗർ 9-ബൈറ്റ് റിപ്പോർട്ടും അതിന്റെ റൈറ്റ് പാത്തും.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 ഹാപ്റ്റിക് PCM ഫോർമാറ്റ്, 3 kHz-ൽ സൈൻ ചെയ്ത 16-ബിറ്റ്, ഇത് സൈൻ ചെയ്ത 8-ബിറ്റ് ബ്ലൂടൂത്ത് ഹാപ്റ്റിക്സ് എൻകോഡിംഗിന് തീർപ്പുകൽപ്പിച്ചു. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, AGPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX ഗെയിം മോഡ് റഫറൻസുകൾ</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>ഗെയിം മോഡുകൾക്ക് പിന്നിലെ UDP നിർദേശങ്ങൾ, മറുപടികൾ, പോർട്ട് ഫയലുകൾ, ട്രിഗർ ഇഫക്റ്റ് ബൈറ്റുകൾ എന്നിവ Paliverse-ന്റെ ഔദ്യോഗിക DSX v3.1, DualSenseX v2 മോഡ് ഉദാഹരണങ്ങൾ, DualSenseY, DualSense4Rockstar (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല), DualSenseY-v2, DSZ, pydualsense (MIT), Wujek Dualsense API, hbashton-ന്റെ DS4Windows ഫോർക്കിലെ DSX സെർവർ (GPL-3.0) എന്നിവയിൽ നിന്ന് വായിച്ചത്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 ഹെഡ്സെറ്റ് റഫറൻസുകൾ</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4 ബ്ലൂടൂത്ത് ഓഡിയോയ്ക്ക് പിന്നിലെ ഹെഡ്ഫോൺ, സ്പീക്കർ റൂട്ടിംഗ്, വോളിയം പരിധികൾ, മൈക്രോഫോൺ ഫ്രെയിമിംഗ്, റിപ്പോർട്ട് മോഡ് എന്നിവ DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT), hbashton-ന്റെ DS4Windows ഫോർക്ക് (GPL-3.0) എന്നിവയിൽ നിന്ന് വായിച്ചത്. SBC ഡീകോഡറിന്റെ സിന്തസിസ് വിൻഡോകൾ Google-ന്റെ libsbc-യുമായി (Apache-2.0) ഒത്തുനോക്കി. രണ്ടാം മോഡലിന്റെ USB ഹെഡ്സെറ്റുകളും Sony-യുടെ അഡാപ്റ്ററും DJm00n-ന്റെ ControllersInfo ഡിസ്ക്രിപ്റ്റർ ഡമ്പുകളിൽ നിന്നും (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല) linux-hardware.org-ന്റെ LsUSB പ്രോബുകളിൽ നിന്നും (CC BY 4.0) വായിച്ചു. കേബിളിൽ ഘടിപ്പിച്ച DualShock 4-ന്റെ സ്പീക്കർ റൂട്ട് Controllers Wiki (CC BY-SA), mihaits-ന്റെ NFSU2-SplitScreen (MIT) എന്നിവയിൽ നിന്നാണ്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ചാറ്റ് റഫറൻസുകൾ</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>സൈൻ ഇൻ ചെയ്യാതെ ചാറ്റ് വായിക്കുന്നതും ! കമാൻഡ് നിയമവും tmi.js, ComfyJS എന്നിവയിൽ നിന്ന് വായിച്ചത്, ഏറ്റവും പുതിയ 20 കമാൻഡുകൾ മാത്രം സൂക്ഷിക്കുന്നത് DougDoug-ന്റെ TwitchPlays ടെംപ്ലേറ്റിൽ നിന്ന്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>കീബോർഡ് സ്ക്രീൻ റഫറൻസുകൾ</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>കീബോർഡ് സ്ക്രീനുകൾക്ക് പിന്നിലെ ലൈബ്രറികൾ, ഫ്രെയിമുകൾ, കീകൾ എന്നിവ Logitech-ന്റെ LCD, Arx Control SDK-കളിൽ നിന്നും Mad Catz-ന്റെ S.T.R.I.K.E. 7 SDK-യിൽ നിന്നും വായിച്ചത്. logitech-lcd (MIT or Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff, ArxWidgetManager (ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല), Linux-ന്റെ hid-lg-g15 ഡ്രൈവർ (GPL-2.0-or-later), libg15, G15Interface, lcdproc (GPL-2.0), gnome15 (GPL-3.0), G19USB (Apache-2.0) എന്നിവയുമായി ഒത്തുനോക്കി. PadForge Logitech Gaming Software-ന്റെ ലൈബ്രറികളും നിങ്ങൾ ഡൗൺലോഡ് ചെയ്യുന്നതോ തിരഞ്ഞെടുക്കുന്നതോ ആയ Strike7API.dll-ഉം ലോഡ് ചെയ്യുന്നു, ഇവയിൽ ഒന്നിൽ നിന്നും കോഡ് ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>കീബോർഡ് സ്ക്രീനുകൾ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech-ന്റെ GamePanel കീബോർഡുകളിലും Mad Catz S.T.R.I.K.E. 7-ലും ഉള്ള സ്ക്രീനുകളിലും, Logitech Arx Control വഴി ഒരു ഫോണിലും വരയ്ക്കുന്നു: പ്രൊഫൈൽ, ക്ലോക്ക്, കളിച്ച സമയം, സ്റ്റോപ്പ് വാച്ച്, ഒരു ചിത്രം, അല്ലെങ്കിൽ DualShock 4 അല്ലെങ്കിൽ DualSense ലൈറ്റ്ബാറിന്റെ നിറം. ഓരോ സ്ക്രീനിനും ഉപകരണങ്ങൾ പേജിൽ സ്വന്തം വരിയുണ്ട്, അവിടെ അത് എന്ത് കാണിക്കണമെന്ന് നിങ്ങൾ സജ്ജമാക്കുന്നു. ഒരു സ്ക്രീനിനരികിലെ കീകൾ അതിന്റെ വരിയുടെ ബട്ടണുകളാണ്.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>കീബോർഡ് സ്ക്രീനുകൾ നിയന്ത്രിക്കുക</value></data>
@@ -6287,6 +6319,8 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Import_Confirm" xml:space="preserve"><value>ഇമ്പോർട്ട്</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ക്ലിംഗൺ, സിൻഡാരിൻ റഫറൻസുകൾ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ക്ലിംഗൺ, സിൻഡാരിൻ വിവർത്തനങ്ങളിലെ വാക്കുകൾ boQwI'-യുടെ പിന്നിലെ നിഘണ്ടുവായ klingon-assistant-data (Apache-2.0), Paul Strack-ന്റെ എൽവിഷ് ലെക്സിക്കണായ Eldamo (CC BY 4.0) എന്നിവയുമായി ഒത്തുനോക്കി. നിഘണ്ടു ഡാറ്റ മാത്രം, അതിൽ ഒന്നും ഉൾപ്പെടുന്നില്ല.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon റഫറൻസുകൾ</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon പിന്തുണയ്ക്ക് പിന്നിലെ ലൈബ്രറി കോളുകൾ, ഫീലുകൾ, ഗെയിം ഫോഴ്സുകൾ എന്നിവ Force Dimension-ന്റെ SDK ഹെഡറുകൾ, ഡോക്യുമെന്റേഷൻ, ഉദാഹരണങ്ങൾ എന്നിവയിൽ നിന്ന് വായിച്ചത്. ജോയ്സ്റ്റിക്ക് ഫീൽ FalconJoystick-ൽ നിന്നും എയിം ഫീലും റംബിളും FalconJoyForce-ൽ നിന്നും (രണ്ടും Cyclops-11B നിർമ്മിച്ചത്, ലൈസൻസ് പ്രസിദ്ധീകരിച്ചിട്ടില്ല) എടുത്തു, CHAI3D (BSD 3-Clause), libnifalcon (BSD) എന്നിവയുമായി ഒത്തുനോക്കി. Force Dimension ലൈബ്രറിയുടെ ലൈസൻസ് അത് വീണ്ടും വിതരണം ചെയ്യാനുള്ള അവകാശം നൽകാത്തതിനാൽ, നിങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുന്ന ലൈബ്രറി PadForge ലോഡ് ചെയ്യുന്നു, ഇവയിൽ ഒന്നിൽ നിന്നും കോഡ് ഉൾപ്പെടുത്തുന്നില്ല.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense-ന്റെ പ്ലെയർ ലൈറ്റുകളിൽ ബാറ്ററി നിലയ്ക്ക് പിന്നിലെ പ്ലെയർ ലൈറ്റ് ബിറ്റ് ക്രമം, Ludwig Füchsl-ന്റേത്. ഡോക്യുമെന്റേഷൻ മാത്രം, കോഡ് ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

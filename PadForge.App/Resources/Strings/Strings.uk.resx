@@ -3767,6 +3767,10 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Key_Sleep" xml:space="preserve"><value>Сон</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Num {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Не США \ |</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>Без перетворення</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Перетворити</value></data>
+  <data name="Key_Kana" xml:space="preserve"><value>Кана</value></data>
   <data name="AnalogKey_IntlHash" xml:space="preserve"><value>Міжнар. #</value></data>
   <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>Міжнар. \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Додаткова клавіша {0}</value></data>
@@ -5745,8 +5749,14 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_X1nputDesc" xml:space="preserve"><value>9-байтовий звіт імпульсних тригерів Xbox і шлях його запису, від araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Формат тактильного PCM для PS5, знаковий 16-бітний на 3 kHz, який визначив знакове 8-бітне кодування тактильного відгуку через Bluetooth. Використано лише як документацію, код під AGPL не постачається.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>Джерела щодо ігрових модів DSX</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>Інструкції та відповіді UDP, файли портів і байти ефектів тригерів для функції «Ігрові моди» вивчено з офіційних прикладів модів DSX v3.1 і DualSenseX v2 від Paliverse, DualSenseY і DualSense4Rockstar (ліцензію не опубліковано), DualSenseY-v2, DSZ і pydualsense (MIT), а також з Wujek Dualsense API і сервера DSX у форку DS4Windows від hbashton (GPL-3.0). Лише документація, код не постачається.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Джерела щодо гарнітури DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Маршрутизацію навушників і динаміка, межі гучності, кадрування мікрофона та режим звітів для звуку DualShock 4 через Bluetooth вивчено з DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) і форка DS4Windows від hbashton (GPL-3.0), а вікна синтезу декодера SBC звірено з libsbc від Google (Apache-2.0). USB-гарнітури другої моделі та адаптер Sony вивчено з дампів дескрипторів ControllersInfo від DJm00n (ліцензію не опубліковано) і зондів LsUSB з linux-hardware.org (CC BY 4.0). Маршрут динаміка DualShock 4 на кабелі взято з Controllers Wiki (CC BY-SA) і NFSU2-SplitScreen від mihaits (MIT). Лише документація, код не постачається.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Довідкові матеріали про чат Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Зчитування чату без входу в обліковий запис і правило команд із !, вивчені з tmi.js і ComfyJS, а також збереження лише 20 найновіших команд, із шаблону TwitchPlays від DougDoug. Лише документація, код не постачається.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Джерела щодо екранів клавіатур</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Бібліотеки, кадри та клавіші для екранів клавіатур вивчено з Logitech LCD і Arx Control SDK та S.T.R.I.K.E. 7 SDK від Mad Catz, звірено з logitech-lcd (MIT або Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff і ArxWidgetManager (ліцензію не опубліковано), драйвером Linux hid-lg-g15 (GPL-2.0-or-later), libg15, G15Interface і lcdproc (GPL-2.0), gnome15 (GPL-3.0) і G19USB (Apache-2.0). PadForge завантажує бібліотеки Logitech Gaming Software і файл Strike7API.dll, який ви отримуєте або вибираєте, і не постачає коду жодної з них.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Екрани клавіатур</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Малює на екранах, вбудованих у клавіатури Logitech GamePanel і Mad Catz S.T.R.I.K.E. 7, а також на телефоні через Logitech Arx Control: профіль, годинник, час гри, секундомір, зображення або колір світлової панелі DualShock 4 чи DualSense. Кожен екран має власний рядок на сторінці «Пристрої», де можна налаштувати, що він показує. Клавіші поруч з екраном є кнопками його рядка.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Керувати екранами клавіатур</value></data>
@@ -6311,6 +6321,8 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Import_Confirm" xml:space="preserve"><value>Імпортувати</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Джерела щодо клінгонської та синдарина</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Слова клінгонського та синдаринського перекладів звірено з klingon-assistant-data (Apache-2.0), словником, на якому працює boQwI', і з Eldamo (CC BY 4.0), ельфійським лексиконом Paul Strack. Лише дані словників, жодні з них не постачаються.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Джерела щодо Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Виклики бібліотеки, відчуття та ігрові сили для підтримки Novint Falcon вивчено із заголовків, документації та прикладів SDK від Force Dimension, причому відчуття Joystick взято з FalconJoystick, а відчуття Aim і вібрацію з FalconJoyForce (обидва від Cyclops-11B, ліцензію не опубліковано), і звірено з CHAI3D (BSD 3-Clause) і libnifalcon (BSD). PadForge завантажує встановлену вами бібліотеку Force Dimension, бо її ліцензія не дає права на поширення, і не постачає коду жодної з них.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Порядок бітів індикаторів гравця, за яким рівень заряду DualSense показується на його індикаторах гравця, від Ludwig Füchsl. Лише документація, код не постачається.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

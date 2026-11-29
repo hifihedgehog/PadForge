@@ -3384,6 +3384,10 @@
   <data name="Key_Comma" xml:space="preserve"><value>ነጠላ ሰረዝ</value></data>
   <data name="Key_Minus" xml:space="preserve"><value>የመቀነስ ምልክት</value></data>
   <data name="Key_Period" xml:space="preserve"><value>ነጥብ</value></data>
+  <data name="Key_Slash" xml:space="preserve"><value>ገዳዳ ሰረዝ</value></data>
+  <data name="Key_LeftBracket" xml:space="preserve"><value>የግራ ቅንፍ</value></data>
+  <data name="Key_Backslash" xml:space="preserve"><value>የኋላ ገዳዳ ሰረዝ</value></data>
+  <data name="Key_RightBracket" xml:space="preserve"><value>የቀኝ ቅንፍ</value></data>
 
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_Title" xml:space="preserve"><value>መገለጫዎች</value></data>
@@ -3728,7 +3732,13 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Key_XButton2" xml:space="preserve"><value>X2 የመዳፊት አዝራር</value></data>
   <!-- Common keys -->
   <data name="Key_Clear" xml:space="preserve"><value>አጽዳ</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Key_Pause" xml:space="preserve"><value>ለአፍታ አቁም</value></data>
   <data name="Key_Space" xml:space="preserve"><value>የክፍተት አሞሌ</value></data>
+  <data name="Key_PageUp" xml:space="preserve"><value>ገጽ ወደ ላይ</value></data>
+  <data name="Key_PageDown" xml:space="preserve"><value>ገጽ ወደ ታች</value></data>
+  <data name="Key_End" xml:space="preserve"><value>መጨረሻ</value></data>
+  <data name="Key_Home" xml:space="preserve"><value>መነሻ</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>የግራ ቀስት</value></data>
   <data name="Key_Up" xml:space="preserve"><value>የላይ ቀስት</value></data>
@@ -3737,6 +3747,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Key_Select" xml:space="preserve"><value>ምረጥ</value></data>
   <data name="Key_Print" xml:space="preserve"><value>አትም</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>አስፈጽም</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>ማያ ገጽ አትም</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>አስገባ</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>ሰርዝ</value></data>
   <data name="Key_Help" xml:space="preserve"><value>እገዛ</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>የግራ Windows</value></data>
@@ -3745,7 +3758,10 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Key_Sleep" xml:space="preserve"><value>እንቅልፍ</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>የቁጥር ሰሌዳ {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>ከአሜሪካ ውጭ \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>አትቀይር</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>ቀይር</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>ተጨማሪ ቁልፍ {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>ቁልፍ {0}</value></data>
@@ -6197,7 +6213,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>ፈርምዌር</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>ክለሳ</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>መቆጣጠሪያውንም አንዝር፣ ማሳወቂያውን በየጊዜው ድገም፣ ሙሉ በሙሉ ሲሞላ አሳውቅ</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>መቆጣጠሪያውንም አንዝር፣ Repeat the Notice Every፣ ሙሉ በሙሉ ሲሞላ አሳውቅ</value></data>
   <data name="Battery_FullTitle" xml:space="preserve"><value>መቆጣጠሪያው ሙሉ በሙሉ ተሞልቷል</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}፦ ሙሉ በሙሉ ተሞልቷል</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>መታየት ያለባቸው</value></data>
@@ -6959,7 +6975,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>በዚህ ኮምፒውተር ላይ በጣም ቀርፋፋው ደረጃ እንኳ ከዚያ በላይ ይወስዳል፣ ስለዚህ በጣም ቀርፋፋውን ይመርጣል።</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ በ{1} ላይ “{0}” የተባለውን ፓድ ይደብቃል። ጨዋታውን በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ምንም ፓድ አልተመረጠም። በ«ፓዶች» ስር አንዱን ይምረጡ፣ ወይም በ«አዲስ ፓድ» አንዱን ይሥሩ።</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>የተመረጠው ፓድ የለም። በ«Pads» ስር ሌላ ይምረጡ።</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>የተመረጠው ፓድ የለም። በ«ፓዶች» ስር ሌላ ይምረጡ።</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ሞተሩ ቆሟል። ሲጀምር ፓዱ ይታያል።</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ዋናው ማሳያ</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ማሳያ {0}</value></data>

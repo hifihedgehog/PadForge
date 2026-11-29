@@ -1419,6 +1419,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Devices_AllTouchpadsMerged" xml:space="preserve"><value>Të gjitha touchpad-et (të bashkuara)</value></data>
   <data name="DeviceType_Device" xml:space="preserve"><value>Pajisje</value></data>
   <data name="DeviceType_Nfc" xml:space="preserve"><value>Lexues NFC</value></data>
+  <data name="DeviceType_ConsumerControl" xml:space="preserve"><value>Kontrolli i konsumatorit</value></data>
 
   <data name="DeviceType_HeadsetMotion" xml:space="preserve"><value>Gjurmues kufjesh</value></data>
   <data name="MacroAction_Type_DisconnectController" xml:space="preserve"><value>Shkëput kontrolluesin</value></data>
@@ -1754,8 +1755,8 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_Header" xml:space="preserve"><value>Këmbëza impulsi</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Forca për çdo këmbëz, këmbimi i motorëve, dridhjet e këmbëzave adaptive, Forca e vazhdueshme e këmbëzës</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>Përcjell komandat e motorit për çdo këmbëz (Xbox Impulse Triggers) nga kontrolluesi virtual te kontrolluesi fizik i caktuar Xbox One, Elite ose Series. Dridhja e këmbëzave e drejtuar nga loja kalon automatikisht. Kontrollet më poshtë shkallëzojnë madhësinë për çdo këmbëz.</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Luan komandat e motorit për çdo këmbëz (Xbox Impulse Triggers) nga kontrolluesi virtual si dridhje në këmbëzat e këtij kontrolluesi. Dridhja e këmbëzave e drejtuar nga loja kalon automatikisht. Kontrollet më poshtë shkallëzojnë madhësinë për çdo këmbëz.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>Përcjell komandat e motorit për çdo këmbëz („Këmbëza impulsi“ të Xbox) nga kontrolluesi virtual te kontrolluesi fizik i caktuar Xbox One, Elite ose Series. Dridhja e këmbëzave e drejtuar nga loja kalon automatikisht. Kontrollet më poshtë shkallëzojnë madhësinë për çdo këmbëz.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Luan komandat e motorit për çdo këmbëz („Këmbëza impulsi“ të Xbox) nga kontrolluesi virtual si dridhje në këmbëzat e këtij kontrolluesi. Dridhja e këmbëzave e drejtuar nga loja kalon automatikisht. Kontrollet më poshtë shkallëzojnë madhësinë për çdo këmbëz.</value></data>
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>Këmbëza e majtë</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Këmbëza e djathtë</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Shkëmbe motorët e këmbëzës së majtë dhe të djathtë</value></data>
@@ -1870,7 +1871,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ky kontrollues virtual ndriçon pajisjen me të njëjtat mënyra që ka një shirit drite DualSense, të caktuara këtu për këtë kontrollues vetëm. Në një kontrollues virtual PlayStation, një lojë që shkruan shiritin e dritës e merr kontrollin siç ndodh në një DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrollo ndriçimin e kësaj pajisjeje</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontrolli i ndriçimit</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Fikur e ndalon këtë kontrollues virtual të ndriçojë pajisjen. Një rresht i prodhuesit, ose një pajisje tjetër e të njëjtit lloj e ndriçuar përmes të njëjtit softuer, mund ta caktojë prapë ngjyrën e saj. Një makro Set Chroma Color në këtë kontrollues virtual prapë e ngjyros një pajisje Razer.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Fikur e ndalon këtë kontrollues virtual të ndriçojë pajisjen. Një rresht i prodhuesit, ose një pajisje tjetër e të njëjtit lloj e ndriçuar përmes të njëjtit softuer, mund ta caktojë prapë ngjyrën e saj. Një makro „Cakto ngjyrën Chroma“ në këtë kontrollues virtual prapë e ngjyros një pajisje Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Mbajtja e ndriçimit</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Vetëm ngjyrat</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Ngjyrat dhe energjia e ndriçimit</value></data>
@@ -3230,6 +3231,11 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Touchpad_MomentumMinLift_Tooltip" xml:space="preserve"><value>Sa shpejt duhet të lëvizë gishti në çastin e ngritjes që kursori të rrëshqasë, në gjerësi touchpad-i për sekondë. Nën të, kursori ndalon menjëherë.</value></data>
   <data name="Pad_ResetTouchpadMomentumMinLift" xml:space="preserve"><value>Rivendos pragun e hedhjes</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed" xml:space="preserve"><value>Shpejtësia maksimale e hedhjes</value></data>
+  <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Kufizon sa shpejt mund të nisë një hedhje, në gjerësi padi për sekondë. 0 e çaktivizon kufirin.</value></data>
+  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Rivendos shpejtësinë maksimale të hedhjes</value></data>
+  <data name="Pad_Touchpad_MomentumStacking" xml:space="preserve"><value>Grumbullimi i hedhjeve</value></data>
+  <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>Çdo rrëshqitje e re i shtohet vrullit që është tashmë në lëvizje, në vend që ta zëvendësojë. Një prekje ose një ngritje e palëvizshme e ndalon gjithçka. Shpejtësia kufizohet nga Shpejtësia maksimale e hedhjes, ose nga një tavan i brendshëm kur kufiri është i çaktivizuar.</value></data>
+  <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Rivendos grumbullimin e hedhjeve</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Shpejtësia e mausit X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Shpejtësia e mausit Y</value></data>
   <data name="Mapping_MouseScroll" xml:space="preserve"><value>Rrota e mausit</value></data>
@@ -3664,6 +3670,8 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Btn_R3" xml:space="preserve"><value>R3</value></data>
   <data name="Btn_PS" xml:space="preserve"><value>PS</value></data>
   <data name="Btn_Touchpad" xml:space="preserve"><value>Touchpad</value></data>
+  <data name="Btn_L" xml:space="preserve"><value>L</value></data>
+  <data name="Btn_R" xml:space="preserve"><value>R</value></data>
   <data name="Btn_ZL" xml:space="preserve"><value>ZL</value></data>
   <data name="Btn_ZR" xml:space="preserve"><value>ZR</value></data>
   <data name="Btn_GL" xml:space="preserve"><value>GL</value></data>
@@ -3715,14 +3723,17 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Key_XButton2" xml:space="preserve"><value>Butoni X2 i mausit</value></data>
   <!-- Common keys -->
   <data name="Key_Clear" xml:space="preserve"><value>Pastro</value></data>
+  <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
   <data name="Key_Space" xml:space="preserve"><value>Hapësira</value></data>
   <!-- Navigation -->
   <data name="Key_Left" xml:space="preserve"><value>Shigjeta majtas</value></data>
   <data name="Key_Up" xml:space="preserve"><value>Shigjeta lart</value></data>
   <data name="Key_Right" xml:space="preserve"><value>Shigjeta djathtas</value></data>
   <data name="Key_Down" xml:space="preserve"><value>Shigjeta poshtë</value></data>
+  <data name="Key_Select" xml:space="preserve"><value>Zgjidh</value></data>
   <data name="Key_Print" xml:space="preserve"><value>Printo</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>Ekzekuto</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>Fshi</value></data>
   <data name="Key_Help" xml:space="preserve"><value>Ndihmë</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>Windows majtas</value></data>
@@ -3731,7 +3742,10 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Key_Sleep" xml:space="preserve"><value>Gjumë</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Tastiera numerike {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Non-US \ |</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>Pa konvertim</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Konverto</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Tasti shtesë {0}</value></data>
   <data name="AnalogKey_Code_Format" xml:space="preserve"><value>Tasti {0}</value></data>
@@ -4478,7 +4492,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="VrCtl_Secondary" xml:space="preserve"><value>Butoni dytësor</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>Butoni i menysë</value></data>
   <data name="Dashboard_HeadTracking" xml:space="preserve"><value>Gjurmimi i kokës</value></data>
-  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Lexon pozën e kokës nga dalja UDP e OpenTrack, nga memoria e përbashkët FreeTrack 2.0, ose nga një kufje VR përmes një runtime-i OpenXR, dhe e shfaq si gjashtë boshte në një pajisje Head Tracker: kthim, anim, rrotullim dhe tri zhvendosjet. Hartëzo kthimin e kokës te një bosht i levës për të parë përreth ndërsa të dy gishtat e mëdhenj mbeten te butonat.</value></data>
+  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Lexon pozën e kokës nga dalja UDP e OpenTrack, nga memoria e përbashkët FreeTrack 2.0, ose nga një kufje VR përmes një runtime-i OpenXR, dhe e shfaq si gjashtë boshte në një pajisje „Gjurmues koke“: kthim, anim, rrotullim dhe tri zhvendosjet. Hartëzo kthimin e kokës te një bosht i levës për të parë përreth ndërsa të dy gishtat e mëdhenj mbeten te butonat.</value></data>
   <data name="Dashboard_HeadTrackingEnable" xml:space="preserve"><value>Aktivizo hyrjen e gjurmimit UDP</value></data>
   <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>Merr gjurmimin e kokës përmes UDP. Hyrja FreeTrack mund të aktivizohet veçmas.</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack" xml:space="preserve"><value>Aktivizo hyrjen nga memoria e përbashkët FreeTrack 2.0</value></data>
@@ -5015,7 +5029,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Niset një herë kur lëshoni: ngrini gishtin nga pad-i ose lëreni levën të kthehet në qendër ndërsa një qelizë është e theksuar.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Caktimi mbahet gjatë gjithë kohës që qeliza është e theksuar. Nuk nevojitet klikim.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Shton një qelizë qendrore, të zgjedhur ndërsa leva ose gishti qëndron brenda „Zonë e vdekur e aktivizimit“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Për levat, sa duhet shtyrë para se të theksohen qelizat e unazës dhe para se të hapet menyja kur „Opens With“ është bosh. Në menytë radiale është edhe zona qendrore për levat dhe touchpad-et: brenda saj zgjidhet qeliza qendrore kur ekziston.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Për levat, sa duhet shtyrë para se të theksohen qelizat e unazës dhe para se të hapet menyja kur „Hapet me“ është bosh. Në menytë radiale është edhe zona qendrore për levat dhe touchpad-et: brenda saj zgjidhet qeliza qendrore kur ekziston.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vizato etiketën e secilës qelizë në mbivendosjen në ekran.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Shfaq në kontrolluesin në web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Shfaq këtë meny si një faqe të paraqitjes „Menytë web“ të kontrolluesit në web, ku një prekje mbi një pllakë nis qelizën e saj.</value></data>
@@ -5028,7 +5042,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Boshte të personalizuara</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Drejto X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Drejto Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Regjistroni cilëtdo dy boshte për të drejtuar menynë, secilin të shtyrë përtej „Zonë e vdekur e aktivizimit“. Kur „Opens With“ është bosh, ajo shtytje e hap edhe menynë. Kështu xhojstikët, timonët dhe pajisjet e tjera që nuk janë gamepad mbajnë meny.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Regjistroni cilëtdo dy boshte për të drejtuar menynë, secilin të shtyrë përtej „Zonë e vdekur e aktivizimit“. Kur „Hapet me“ është bosh, ajo shtytje e hap edhe menynë. Kështu xhojstikët, timonët dhe pajisjet e tjera që nuk janë gamepad mbajnë meny.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Hyrja e klikut</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Butoni që përdorin mënyrat e nisjes „Në klik“ dhe „Në lëshim të klikimit“, i regjistrueshëm nga çdo pajisje e caktuar. Nëse lihet bosh, mbahet parazgjedhja e hostit: klikimi i levës ose klikimi i trackpad-it. Hapësit me „Boshte të personalizuara“ nuk kanë parazgjedhje, ndaj regjistroni një për të përdorur këto mënyra nisjeje.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(parazgjedhja e hostit)</value></data>
@@ -5400,7 +5414,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup dhe AnalogSense</value></data>
   <data name="About_AnalogKeyboardRefsDesc" xml:space="preserve"><value>Hyrja e tastierës analoge porton në C# rrugët e tastierës, tabelat e tasteve dhe katalogët e modeleve të HallJoy (AGPL-3.0, PashOK7) dhe ndjek Soup dhe SDK-në JavaScript të AnalogSense (MIT, Calamity, Inc.), kontrolluar me Wooting Analog SDK (MPL-2.0). Tastierat e tjera ndjekin AnalogKeys (MIT, Nisayera), KeyAxis (MIT, RigZeeel), HallEffectAnalogMapper (MIT, Ricards Mironovs), libhmk dhe hmkconf (GPL-3.0-or-later, peppapighs), dhe forket Soup të DenkiSuki, LeiterConsulting dhe paysdelest (MIT). Formatet e raporteve dhe tabelat e tasteve vijnë gjithashtu nga konfiguruesit Synapse Web të Razer dhe NuPhyIO të NuPhy, OpenRazer (GPL-2.0-or-later), razer-analog-keyboard i Abbytech, TinyUSB (MIT) dhe shënimet e kapjes së Sainan.</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Referencat Bliss-Box</value></data>
-  <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API-ja Bliss-Box pas «Read Bliss-Box Adapters», lexuar nga API Tool i Bliss-Box LLC (e llojit BSD, shpërndarje pa pagesë) dhe DeviceBuddy (burim i disponueshëm, Bliss-Box LLC), me emrat e butonave nga skedarët Bliss-Box në forkun retroarch-joypad-autoconfig të SteveFox1620, kontrollet e Controller Pak të kontrolluara me libdragon (Unlicense), dhe përgjigjja e padit PlayStation nga psx-spx dhe drajveri psxpad-spi i Linux (GPL-2.0-or-later). Emrat e kontrolluesve dhe shënimet e mbështetjes vijnë gjithashtu nga lista e përputhshmërisë e Bliss-Box LLC, dhe sjellja e përshtatësve u kontrollua me firmuerin e tyre. Vetëm dokumentim, nuk përfshihet kod.</value></data>
+  <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>API-ja Bliss-Box pas «Lexo përshtatësit Bliss-Box», lexuar nga API Tool i Bliss-Box LLC (e llojit BSD, shpërndarje pa pagesë) dhe DeviceBuddy (burim i disponueshëm, Bliss-Box LLC), me emrat e butonave nga skedarët Bliss-Box në forkun retroarch-joypad-autoconfig të SteveFox1620, kontrollet e Controller Pak të kontrolluara me libdragon (Unlicense), dhe përgjigjja e padit PlayStation nga psx-spx dhe drajveri psxpad-spi i Linux (GPL-2.0-or-later). Emrat e kontrolluesve dhe shënimet e mbështetjes vijnë gjithashtu nga lista e përputhshmërisë e Bliss-Box LLC, dhe sjellja e përshtatësve u kontrollua me firmuerin e tyre. Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Transporti USB nga Vadym Hrynchyshyn për kontrolluesit e HIDMaestro që janë pajisje USB: çdo kontrollues virtual në Windows on ARM, dhe në x64 kontrolluesit e përbërë, Steam Controller (2026), profili Xbox One S: Full dhe format Joy-Con Charging Grip. HIDMaestro mbart drajverin e kontrolluesit pritës dhe e instalon herën e parë që krijohet një nga këta kontrollues.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
@@ -5448,7 +5462,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Drejto me</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Hyrja fizike që drejton qelizën e theksuar ndërsa shtresa e mban këtë meny të hapur.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lexohet nga kontrolluesit fizikë të caktuar në këtë slot. Shtresa e hap menynë dhe kjo hyrje e drejton atë. Qelizat e saj tregojnë çfarë jep ajo.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Hyrja që drejton këtë meny, e lexuar nga kontrolluesit fizikë të caktuar për slotin. Kur „Opens With“ është bosh, ajo e hap menynë gjithashtu: një levë kur shtyhet përtej „Zonë e vdekur e aktivizimit“, një touchpad me prekje.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Hyrja që drejton këtë meny, e lexuar nga kontrolluesit fizikë të caktuar për slotin. Kur „Hapet me“ është bosh, ajo e hap menynë gjithashtu: një levë kur shtyhet përtej „Zonë e vdekur e aktivizimit“, një touchpad me prekje.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Madhësia e ikonës</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Madhësia e ikonës në raport me madhësinë normale të ikonës së menysë, nga 25% në 200%. Pastrimi i ikonës e rikthen në 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mban lidhjen e qelizës së theksuar ndërsa mbahet Hyrja e klikimit. Qendra e theksuar e një menyje radiale mund të aktivizohet ndërsa leva është në prehje.</value></data>
@@ -5576,7 +5590,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="About_AutoEq" xml:space="preserve"><value>AutoEq</value></data>
   <data name="About_AutoEqDesc" xml:space="preserve"><value>Formati i profilit EQ parametrik që importon „EQ parametrik“ i një kontrolluesi, nga Jaakko Pasanen. Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_AutoHotkey" xml:space="preserve"><value>AutoHotkey</value></data>
-  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Teknikat SendInput pas makrove Text Block dhe grepit të akordit të tastierës: shkrimi Unicode, kufijtë e grupeve, tasti maskues Win dhe hyrja e injektuar me etiketë. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
+  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Teknikat SendInput pas makrove „Bllok teksti“ dhe grepit të akordit të tastierës: shkrimi Unicode, kufijtë e grupeve, tasti maskues Win dhe hyrja e injektuar me etiketë. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
   <data name="About_CemuhookProtocol" xml:space="preserve"><value>cemuhook-protocol</value></data>
   <data name="About_CemuhookProtocolDesc" xml:space="preserve"><value>Referenca e protokollit DSU pas serverit të lëvizjes, nga v1993.</value></data>
   <data name="About_Ds4Drv" xml:space="preserve"><value>ds4drv</value></data>
@@ -5648,7 +5662,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Zonat e vdekura të levave</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Gjashtë format e zonës së vdekur, nga Minimuino. GFDL-1.3-or-later dhe GPL-3.0-or-later, lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Sjellja e treguesit IR të Wii Remote: pika e mesit të çiftit të pikave, kufijtë, zhvendosja e shiritit të sensorit, zbutja dhe kurba FPS Mouse, me forket e Ryochan7, Suegrini dhe Trihy. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Sjellja e treguesit IR të Wii Remote: pika e mesit të çiftit të pikave, kufijtë, zhvendosja e shiritit të sensorit, zbutja dhe kurba FPS Maus, me forket e Ryochan7, Suegrini dhe Trihy. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>Strukturat e efekteve të këmbëzës adaptive të DualSense dhe paketimi i zonave, riprodhuar në C#, nga John «Nielk1» Klein.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5701,8 +5715,14 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="About_X1nputDesc" xml:space="preserve"><value>Raporti 9-bajtësh i këmbëzave impulsive të Xbox dhe rruga e shkrimit të tij, nga araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Formati PCM haptik i PS5, 16-bit me shenjë në 3 kHz, që vendosi kodimin haptik Bluetooth 8-bit me shenjë. Lexuar vetëm si dokumentim, nuk përfshihet kod AGPL.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>Referenca DSX për modet e lojës</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>Instruksionet UDP, përgjigjet, skedarët e portave dhe bajtet e efektit të këmbëzës që qëndrojnë pas veçorisë Modet e lojës, të lexuara nga shembujt zyrtarë të modeve DSX v3.1 dhe DualSenseX v2 të Paliverse, DualSenseY dhe DualSense4Rockstar (pa licencë të publikuar), DualSenseY-v2, DSZ dhe pydualsense (MIT), si dhe nga Wujek Dualsense API dhe serveri DSX në fork-un e DS4Windows nga hbashton (GPL-3.0). Vetëm dokumentim, nuk dërgohet kod.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Referenca për kufjet e DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Rruga e kufjeve dhe e altoparlantit, kufijtë e volumit, kuadrimi i mikrofonit dhe mënyra e raportit që qëndrojnë pas audios Bluetooth të DualShock 4, të lexuara nga DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) dhe fork-u i DS4Windows nga hbashton (GPL-3.0), me dritaret e sintezës së dekoduesit SBC të kontrolluara kundrejt libsbc të Google (Apache-2.0), ndërsa kufjet USB të modelit të dytë dhe përshtatësi i Sony lexohen nga zbrazjet e përshkruesve ControllersInfo të DJm00n (pa licencë të publikuar) dhe sondat LsUSB të linux-hardware.org (CC BY 4.0). Rruga e altoparlantit të një DualShock 4 me kabllo vjen nga Controllers Wiki (CC BY-SA) dhe NFSU2-SplitScreen i mihaits (MIT). Vetëm dokumentim, nuk dërgohet kod.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referenca të bisedës Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Leximi i bisedës pa hyrë në llogari dhe rregulli i komandës me !, lexuar nga tmi.js dhe ComfyJS, dhe mbajtja e vetëm 20 komandave më të reja, nga shablloni TwitchPlays i DougDoug. Vetëm dokumentim, nuk përfshihet kod.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Referenca për ekranet e tastierës</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Bibliotekat, kuadrot dhe tastet që qëndrojnë pas ekraneve të tastierës, të lexuara nga SDK-të LCD dhe Arx Control të Logitech dhe SDK-ja S.T.R.I.K.E. 7 e Mad Catz, të kontrolluara kundrejt logitech-lcd (MIT ose Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff dhe ArxWidgetManager (pa licencë të publikuar), drajverit hid-lg-g15 të Linux (GPL-2.0-or-later), libg15, G15Interface dhe lcdproc (GPL-2.0), gnome15 (GPL-3.0) dhe G19USB (Apache-2.0). PadForge ngarkon bibliotekat e Logitech Gaming Software dhe Strike7API.dll që e shkarkoni ose e zgjidhni, dhe nuk dërgon kod nga asnjëra prej tyre.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ekranet e tastierës</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Vizaton në ekranet e integruara në tastierat GamePanel të Logitech dhe në Mad Catz S.T.R.I.K.E. 7, si dhe në një telefon përmes Logitech Arx Control: profilin, orën, kohën e lojës, një kronometër, një imazh ose ngjyrën e shiritit të dritës të një kontrolluesi DualShock 4 ose DualSense. Çdo ekran ka rreshtin e vet në faqen Pajisjet, ku caktoni çfarë shfaq. Tastet pranë një ekrani janë butonat e rreshtit të tij.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Drejto ekranet e tastierës</value></data>
@@ -6024,6 +6044,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Telemetry_Target_Gear" xml:space="preserve"><value>Marshi</value></data>
   <data name="Telemetry_Target_Throttle" xml:space="preserve"><value>Gazi (0 deri 1)</value></data>
   <data name="Telemetry_Target_Brake" xml:space="preserve"><value>Frena (0 deri 1)</value></data>
+  <data name="Telemetry_Target_Clutch" xml:space="preserve"><value>Debrejazhi (0 deri në 1)</value></data>
   <data name="Telemetry_Target_Handbrake" xml:space="preserve"><value>Frena e dorës (0 deri 1)</value></data>
   <data name="Telemetry_Target_Steering" xml:space="preserve"><value>Drejtimi (-1 deri 1)</value></data>
   <data name="Telemetry_Target_Driving" xml:space="preserve"><value>Duke drejtuar (jo 0)</value></data>
@@ -6035,6 +6056,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Telemetry_Channel_Gear" xml:space="preserve"><value>Marshi (-1 mbrapa, 0 neutral)</value></data>
   <data name="Telemetry_Channel_Throttle" xml:space="preserve"><value>Gazi (%)</value></data>
   <data name="Telemetry_Channel_Brake" xml:space="preserve"><value>Frena (%)</value></data>
+  <data name="Telemetry_Channel_Clutch" xml:space="preserve"><value>Debrejazhi (%)</value></data>
   <data name="Telemetry_Channel_Handbrake" xml:space="preserve"><value>Frena e dorës (%)</value></data>
   <data name="Telemetry_Channel_Steering" xml:space="preserve"><value>Drejtimi (-100 majtas deri 100 djathtas)</value></data>
   <data name="Telemetry_Channel_Driving" xml:space="preserve"><value>Duke drejtuar (1 ose 0)</value></data>
@@ -6266,6 +6288,8 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_Confirm" xml:space="preserve"><value>Importo</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referencat e klingonishtes dhe sindarinishtes</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Fjalët e përkthimeve në klingonisht dhe sindarinisht, të kontrolluara me klingon-assistant-data (Apache-2.0), fjalorin pas boQwI', dhe me Eldamo (CC BY 4.0), leksikun elfik të Paul Strack. Vetëm të dhëna fjalori, asnjë nuk përfshihet.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Referenca për Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Thirrjet e bibliotekës, ndjesitë dhe forcat e lojës që qëndrojnë pas mbështetjes për Novint Falcon, të lexuara nga titujt SDK, dokumentimi dhe shembujt e Force Dimension, me ndjesinë Joystick nga FalconJoystick dhe ndjesinë Aim dhe dridhjen nga FalconJoyForce (të dyja nga Cyclops-11B, pa licencë të publikuar), të kontrolluara kundrejt CHAI3D (BSD 3-Clause) dhe libnifalcon (BSD). PadForge ngarkon bibliotekën e Force Dimension që e instaloni, sepse licenca e saj nuk jep të drejtë shpërndarjeje, dhe nuk dërgon kod nga asnjëra prej tyre.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Rendi i biteve të dritës së lojtarit pas nivelit të baterisë së një DualSense në dritat e lojtarit të tij, nga Ludwig Füchsl. Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

@@ -5114,7 +5114,11 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Section_Motion" xml:space="preserve"><value>Хөдөлгөөн ба хүрэлт</value></data>
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Гэрэл ба дуу</value></data>
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макро ба цэсүүд</value></data>
+  <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Басс шейкерүүд</value></data>
+  <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Тоглоомын чичиргээг басс шейкер эсвэл сабвуфер ашиглан нам давтамжийн дуу болгон тоглуулна.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Гаралтын төхөөрөмж, суваг, өсгөлт, мотор бүрийн ая</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro виртуал контроллерууд, мөн жолооны хүрд зэрэг хүчний хариу үйлдэлтэй Extended виртуал контроллеруудтай ажиллана. Мөн Steam Deck Controller (Composite), SInput Gamepad болон Joypad-OS Steam Input Gamepad-тай ажиллана. Тоглоомын чичиргээ болон Чичиргээг турших нь аудио гаралтаар тоглогдоно. Макроны чичиргээ контроллер дээр үлдэнэ.</value></data>
+  <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Аудио чичиргээг дахин тохируулах</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Чичиргээг аудио гаралт руу чиглүүлэх</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Энэ виртуал контроллерын хүлээн авсан тоглоомын чичиргээ болон хүчний эргэх холбоог сонгосон аудио гаралтад бага давтамжийн дуу болгон тоглуулна. Унтраахад бүх тохиргоо хадгалагдана.</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Чичиргээний чиглүүлэлтийг дахин тохируулах</value></data>
@@ -5163,6 +5167,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Дуут хэллэг: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Switch контроллер дээрээ шошго хүргэнэ үү…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Калибровк хийж чадсангүй. Контроллерыг тавиад дахин оролдоно уу.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Үлдсэн “{0}” давхаргын бичилтийг устгах уу? Таны Base давхаргын оноолт болон макронууд өөрчлөгдөхгүй.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Үлдээх</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Хуучин драйвер цэвэрлэх</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge v3 нь HIDMaestro ашигладаг тул дараах хуучин драйвер(ууд) шаардлагагүй болсон: {0}.
@@ -5196,15 +5201,20 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4-ийн аудио протоколын баримт бичиг: SBC параметрүүд болон пакетын бүтэц, зохиогч khallmark. Зөвхөн баримт бичиг.</value>
   </data>
+  <data name="Starter_Desktop_Name" xml:space="preserve"><value>Ширээний компьютер</value></data>
   <data name="Starter_Desktop_Description" xml:space="preserve"><value>Windows-ийг буйдан дээрээс удирдаарай. Курсор, гүйлгэлт, гох дээрх товшилт.</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD ба хулгана</value></data>
   <data name="Starter_Wasd_Description" xml:space="preserve"><value>Гар, хулганаар тоглодог тоглоомыг контроллероор тоглох. Буудлагын болон экшн тоглоом.</value></data>
+  <data name="Starter_Hotbar_Name" xml:space="preserve"><value>Шуурхай самбар</value></data>
+  <data name="Starter_Hotbar_Description" xml:space="preserve"><value>Хоёр гохын ард гучин хоёр чадвар. MMO болон чадвар ихтэй тоглоомуудад зориулсан.</value></data>
   <data name="Starter_Emulation_Name" xml:space="preserve"><value>Эмуляци</value></data>
+  <data name="Starter_Emulation_Description" xml:space="preserve"><value>RetroArch болон түүний фронтендүүд. Back товчийг дарж барин төлөв хадгалах, ачаалах, хурдыг удирдана.</value></data>
   <data name="Starter_Fighting_Name" xml:space="preserve"><value>Тулааны тоглоом</value></data>
   <data name="Starter_Fighting_Description" xml:space="preserve"><value>Хоёр тэнхлэг дээр тэмцээнд зөвшөөрөгдсөн SOCD цэвэрлэгээтэй, зургаан товчтой байрлал.</value></data>
   <data name="Starter_OutputKeyboardMouse" xml:space="preserve"><value>Гар + хулгана</value></data>
   <data name="Starter_OutputGamepad" xml:space="preserve"><value>Геймпад</value></data>
   <data name="Status_StarterImported_Format" xml:space="preserve"><value>«{0}» эхлэлийн профайлыг нэмлээ.</value></data>
+  <data name="Starter_PointClick_Name" xml:space="preserve"><value>Заагаад дарах</value></data>
   <data name="Starter_PointClick_Description" xml:space="preserve"><value>Адал явдалт тоглоом болон курсор, хоёр үйлдлээр удирддаг бүх зүйл.</value></data>
   <data name="Starter_Strategy_Name" xml:space="preserve"><value>Стратеги</value></data>
   <data name="Starter_Strategy_Description" xml:space="preserve"><value>RTS, 4X болон хот байгуулах тоглоом. Камер нэг стик дээр, курсор нөгөө стик дээр.</value></data>
@@ -5213,6 +5223,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Starter_TwinStick_Name" xml:space="preserve"><value>Хоёр стик</value></data>
   <data name="Starter_TwinStick_Description" xml:space="preserve"><value>Дээрээс харагдах буудлагын тоглоом. Зүүн стикээр хөдөлж, баруунаар онил.</value></data>
   <data name="Starter_Media_Name" xml:space="preserve"><value>Медиа удирдлага</value></data>
+  <data name="Starter_Media_Description" xml:space="preserve"><value>Тоглуулалт, байрлал гүйлгэх, мөн зурагтын өмнө алсаас ашиглахад зориулсан курсор.</value></data>
   <data name="Starter_Racing_Name" xml:space="preserve"><value>Уралдаан</value></data>
   <data name="Starter_Racing_Description" xml:space="preserve"><value>Дурын контроллер дээр илүү тайван жолоодлого, төвийн орчимд илүү нарийн удирдлага.</value></data>
   <data name="Starter_SpaceSim_Name" xml:space="preserve"><value>Сансрын симулятор</value></data>
@@ -5220,7 +5231,12 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Starter_SpaceSim_PrecisionLayerName" xml:space="preserve"><value>Нарийвчлал (нарийн удирдлага)</value></data>
   <data name="Starter_GyroAim_Name" xml:space="preserve"><value>Гироскопоор онилох</value></data>
   <data name="Starter_GyroAim_Description" xml:space="preserve"><value>Нарийн онилгод хөдөлгөөн, зүүн гох дээр, стик идэвхтэй хэвээр.</value></data>
+  <data name="Starter_Layer_CrossHotbarL" xml:space="preserve"><value>Хөндлөн шуурхай самбар (зүүн)</value></data>
+  <data name="Starter_Layer_CrossHotbarR" xml:space="preserve"><value>Хөндлөн шуурхай самбар (баруун)</value></data>
+  <data name="Starter_Layer_DoubleCrossL" xml:space="preserve"><value>Давхар хөндлөн (зүүн)</value></data>
+  <data name="Starter_Layer_DoubleCrossR" xml:space="preserve"><value>Давхар хөндлөн (баруун)</value></data>
   <data name="Starter_Layer_Hotkeys" xml:space="preserve"><value>Шуурхай товчлуурууд</value></data>
+  <data name="Starter_Layer_Hotbar" xml:space="preserve"><value>Шуурхай самбар</value></data>
   <data name="Starter_Layer_Party" xml:space="preserve"><value>Баг</value></data>
   <data name="Starter_Layer_Shortcuts" xml:space="preserve"><value>Товчлолууд</value></data>
   <data name="Starter_QuietLayerName" xml:space="preserve"><value>Чимээгүй (юу ч илгээхгүй)</value></data>
@@ -5579,6 +5595,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="ResetLabel_HoldMode" xml:space="preserve"><value>Барих горим</value></data>
   <data name="ResetLabel_PositionX" xml:space="preserve"><value>Дэлгэцийн байрлал X</value></data>
   <data name="ResetLabel_PositionY" xml:space="preserve"><value>Дэлгэцийн байрлал Y</value></data>
+  <data name="Devices_AllConsumerControlsMerged" xml:space="preserve"><value>Бүх хэрэглээний удирдлага (нэгтгэсэн)</value></data>
   <data name="Status_InstallerExitCode_Format" xml:space="preserve"><value>Суулгагч {0} кодоор дууссан.</value></data>
   <data name="Status_InstallerTimedOut" xml:space="preserve"><value>Суулгагч гурван минутын дараа ч ажилласаар байсан.</value></data>
   <data name="Status_InstallerNotTracked" xml:space="preserve"><value>Windows суулгагчийг PadForge-д хянуулахгүйгээр эхлүүлсэн. Суулгалт дууссаны дараа карт үр дүнг харуулна.</value></data>
@@ -5683,7 +5700,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Thumbstick Deadzones</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Үхсэн бүсийн зургаан хэлбэр, Minimuino-гийн бүтээл. GFDL-1.3-or-later ба GPL-3.0-or-later, зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote-ийн IR заагчийн ажиллагаа: цэгийн хосын дундаж цэг, зах, мэдрэгч зурвасын шилжилт, тэгшитгэл, FPS Mouse муруй, Ryochan7, Suegrini, Trihy салаануудын хамт. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote-ийн IR заагчийн ажиллагаа: цэгийн хосын дундаж цэг, зах, мэдрэгч зурвасын шилжилт, тэгшитгэл, FPS хулганы муруй, Ryochan7, Suegrini, Trihy салаануудын хамт. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense-ийн дасан зохицох гохын эффектийн бүтэц ба бүсийн багцлалт, C#-д хуулбарласан, John "Nielk1" Klein-ийн бүтээл.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5736,8 +5753,14 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox импульс гохын 9 байтын тайлан ба түүнийг бичих зам, araghon007-ийн бүтээл.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5-ийн хаптик PCM формат, тэмдэгтэй 16 бит, 3 kHz, үүгээр тэмдэгтэй 8 битийн Bluetooth хаптик кодчлолыг тодорхойлсон. Зөвхөн баримт бичиг болгон уншсан, AGPL код багтаагүй.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX тоглоомын модын эх сурвалжууд</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>Тоглоомын модуудын ард байгаа UDP заавар, хариу, портын файлууд, гохын эффектийн байтуудыг Paliverse-ийн албан ёсны DSX v3.1 ба DualSenseX v2 модын жишээнүүд, DualSenseY ба DualSense4Rockstar (лиценз нийтлээгүй), DualSenseY-v2, DSZ ба pydualsense (MIT), мөн Wujek Dualsense API ба hbashton-ийн DS4Windows салаан дахь DSX серверээс (GPL-3.0) уншсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 чихэвчний эх сурвалжууд</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4-ийн Bluetooth аудиогийн ард байгаа чихэвч ба чанга яригчийн чиглүүлэлт, дууны түвшний дээд хязгаар, микрофоны фрейм, тайлангийн горимыг DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) болон hbashton-ийн DS4Windows салаанаас (GPL-3.0) уншиж, SBC декодлогчийн синтезийн цонхнуудыг Google-ийн libsbc (Apache-2.0)-тэй тулган шалгасан. Хоёр дахь загварын USB чихэвчүүд болон Sony-ийн адаптерыг DJm00n-ийн ControllersInfo дескрипторын хуулбаруудаас (лиценз нийтлээгүй) болон linux-hardware.org-ийн LsUSB шалгалтуудаас (CC BY 4.0) уншсан. Кабелиар холбосон DualShock 4-ийн чанга яригчийн чиглэлийг Controllers Wiki (CC BY-SA) болон mihaits-ийн NFSU2-SplitScreen (MIT)-ээс авсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch чатын лавлагаа</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Нэвтрэхгүйгээр чат унших ба ! командын дүрмийг tmi.js ба ComfyJS-ээс, зөвхөн хамгийн сүүлийн 20 командыг хадгалахыг DougDoug-ийн TwitchPlays загвараас уншсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Гарын дэлгэцийн эх сурвалжууд</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Гарын дэлгэцүүдийн ард байгаа сан, фрейм, товчлууруудыг Logitech-ийн LCD ба Arx Control SDK-ууд болон Mad Catz-ийн S.T.R.I.K.E. 7 SDK-аас уншиж, logitech-lcd (MIT эсвэл Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff ба ArxWidgetManager (лиценз нийтлээгүй), Linux-ийн hid-lg-g15 драйвер (GPL-2.0-or-later), libg15, G15Interface ба lcdproc (GPL-2.0), gnome15 (GPL-3.0) болон G19USB (Apache-2.0)-тэй тулган шалгасан. PadForge нь Logitech Gaming Software-ийн сангууд болон таны татаж авсан эсвэл сонгосон Strike7API.dll-ийг ачаалдаг бөгөөд тэдгээрийн алиных нь ч кодыг багтаагаагүй.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Гарын дэлгэцүүд</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech-ийн GamePanel гарууд болон Mad Catz S.T.R.I.K.E. 7-д суурилуулсан дэлгэц дээр, мөн Logitech Arx Control-оор дамжуулан утсан дээр зурна: профайл, цаг, тоглосон хугацаа, секундомер, зураг эсвэл DualShock 4 буюу DualSense-ийн гэрлийн зурвасын өнгө. Дэлгэц бүр "Төхөөрөмжүүд" хуудсанд өөрийн мөртэй бөгөөд тэнд юу харуулахыг нь тохируулна. Дэлгэцийн хажуугийн товчлуурууд нь түүний мөрийн товчнууд болно.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Гарын дэлгэцүүдийг удирдах</value></data>
@@ -6303,6 +6326,8 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Import_Confirm" xml:space="preserve"><value>Импортлох</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Клингон ба Синдарин хэлний эх сурвалжууд</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Клингон ба Синдарин орчуулгын үгсийг boQwI'-ийн суурь толь болох klingon-assistant-data (Apache-2.0) болон Paul Strack-ийн элф хэлний толь Eldamo (CC BY 4.0)-оор шалгасан. Зөвхөн толийн өгөгдөл, аль нь ч багтаагүй.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon эх сурвалжууд</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon-ы дэмжлэгийн ард байгаа сангийн дуудлага, мэдрэмж, тоглоомын хүчийг Force Dimension-ийн SDK толгой файл, баримт бичиг, жишээнүүдээс уншсан. Joystick мэдрэмжийг FalconJoystick-оос, Aim мэдрэмж ба чичиргээг FalconJoyForce-оос (хоёулаа Cyclops-11B-ийн бүтээл, лиценз нийтлээгүй) авч, CHAI3D (BSD 3-Clause) ба libnifalcon (BSD)-той тулган шалгасан. Force Dimension-ийн лиценз дахин түгээх эрх олгодоггүй тул PadForge нь таны суулгасан Force Dimension санг ачаалдаг бөгөөд тэдгээрийн алиных нь ч кодыг багтаагаагүй.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense-ийн батарейн түвшинг тоглогчийн гэрлүүд дээр харуулах гэрлийн битийн дараалал, Ludwig Füchsl-ийн бүтээл. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

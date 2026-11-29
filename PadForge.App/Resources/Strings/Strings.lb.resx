@@ -421,6 +421,7 @@
   <data name="Engine_Forging" xml:space="preserve"><value>Aktiv</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} vun {1}</value></data>
   <data name="Macro_EmptyHint" xml:space="preserve"><value>Wielt e Makro an der Lëscht aus, oder dréckt op + nieft Makroen, fir een unzeleeën.</value></data>
+  <data name="Instr_Out" xml:space="preserve"><value>Ausgab</value></data>
   <data name="Dashboard_StatusCold" xml:space="preserve"><value>Kal</value></data>
   <data name="Pad_Tab_Preview" xml:space="preserve"><value>Virschau</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Extraen</value></data>
@@ -1319,14 +1320,17 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="About_DotNetDesc" xml:space="preserve"><value>Runtime a WPF-Framework.</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
   <data name="About_SDL3Desc" xml:space="preserve"><value>Controller-Agab an -Erkennung.</value></data>
+  <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_RawInputDesc" xml:space="preserve"><value>Tastatur- a Mausagab pro Apparat</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>E personaliséierte Web-Pad hält den Ofstand vun all Grupp zum méi noe Rand vun engem méi breede Bildschierm, sou wéi d'Overlays vu RetroArch hir zwou Hälften verréckelen. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value></data>
   <data name="About_MidiServicesDesc" xml:space="preserve"><value>Virtuell MIDI-Apparatausgab (Windows MIDI Services).</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
   <data name="About_HelixToolkitDesc" xml:space="preserve"><value>3D-Visualiséierung vum Controller.</value></data>
+  <data name="About_ModernWpf" xml:space="preserve"><value>WPF UI</value></data>
   <data name="About_ModernWpfDesc" xml:space="preserve"><value>Fluent-2-Designsystem fir WPF. Wpf.Ui.dll enthält VirtualizingWrapPanel, d'Schrëfte vu fluentui-system-icons a Code aus WPF a microsoft-ui-xaml.</value></data>
   <data name="About_MvvmToolkitDesc" xml:space="preserve"><value>CommunityToolkit.Mvvm fir Datebindung.</value></data>
+  <data name="About_ZackslyIcons" xml:space="preserve"><value>Zacksly-Ikonepaket</value></data>
   <data name="About_ZackslyIconsDesc" xml:space="preserve"><value>Stick- an Trigger-Ikonen, ofgeleet vun „Xbox Series Button Icons and Controls“ vum Zacksly.</value></data>
   <data name="About_QDollarDesc" xml:space="preserve"><value>Erkennung vu Forme mat Virlagen um Touchpad (Krees / Quadrat / Dräieck / Z / Haken an eegen opgeholl Gesten). C#-Neiimplementéierung vun der JavaScript-Referenz vum Magrofuoco, Vatavu, Anthony a Wobbrock.</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
@@ -3199,7 +3203,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Mapping_GyroTiltY" xml:space="preserve"><value>Gyro-Kippwénkel Y</value></data>
   <data name="Pad_GyroTilt_Header" xml:space="preserve"><value>Gyro-Kippwénkel</value></data>
   <data name="Pad_GyroTilt_FoldHint" xml:space="preserve"><value>Ganze Kippberäich, Neigungs-Doudzon</value></data>
-  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>Beräich fir d'Agaben Gyro-Kippwénkel X / Gyro-Kippwénkel Y: haalt eng Neigung, an de Stick hält säin Ausschlag, wéi am Modus Joystick Deflection vu Steam. Vollen Ausschlag beim Beräich, deen Dir hei astellt. Gyro Recenter setzt d'Rouhaltung nees op null. Yaw (de Controller flaach dréien) gesäit d'Schwéierkraaft net a beweegt dës Agaben net.</value></data>
+  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>Beräich fir d'Agaben Gyro-Kippwénkel X / Gyro-Kippwénkel Y: haalt eng Neigung, an de Stick hält säin Ausschlag, wéi am Modus Joystick Deflection vu Steam. Vollen Ausschlag beim Beräich, deen Dir hei astellt. „Gyro zentréieren“ setzt d'Rouhaltung nees op null. Yaw (de Controller flaach dréien) gesäit d'Schwéierkraaft net a beweegt dës Agaben net.</value></data>
   <data name="Pad_GyroTilt_Range" xml:space="preserve"><value>Ganze Kippberäich</value></data>
   <data name="Pad_GyroTilt_Range_Tooltip" xml:space="preserve"><value>Grad Neigung vun der Rouhaltung aus, déi als vollen Ausschlag vum Stick zielen. Méi kleng = méi empfindlech. 25° ass de meescht benotzte Wäert a Steam-Konfiguratiounen.</value></data>
   <data name="Pad_GyroTilt_Deadzone" xml:space="preserve"><value>Neigungs-Doudzon</value></data>
@@ -3425,6 +3429,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Numm</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Neit Profil</value></data>
   <data name="ProfileDialog_Executables" xml:space="preserve"><value>Spiller, déi et lueden</value></data>
+  <data name="ProfileDialog_PollingRate" xml:space="preserve"><value>Ofrorat</value></data>
   <data name="ProfileDialog_PollingDefault" xml:space="preserve"><value>Déi global Frequenz benotzen</value></data>
   <data name="Settings_PollingOverriddenBy_Format" xml:space="preserve"><value>Wärend d'Profil „{0}“ aktiv ass, gëllt amplaz: {1} Hz</value></data>
   <data name="ProfileDialog_SaveAsDescription" xml:space="preserve"><value>Späichert d'Zouuerdnungen an d'Astellunge vun all Controller ënner engem Numm. Et lued sech vum selwen, wann ee vu senge Spiller am Virdergrond ass.</value></data>
@@ -3712,6 +3717,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <!-- Mouse VK buttons -->
   <data name="Key_LButton" xml:space="preserve"><value>Maustast lénks</value></data>
   <data name="Key_RButton" xml:space="preserve"><value>Maustast riets</value></data>
+  <data name="Key_Cancel" xml:space="preserve"><value>Ënnerbriechen</value></data>
   <data name="Key_MButton" xml:space="preserve"><value>Maustast an der Mëtt</value></data>
   <data name="Key_XButton1" xml:space="preserve"><value>X1-Maustast</value></data>
   <data name="Key_XButton2" xml:space="preserve"><value>X2-Maustast</value></data>
@@ -3731,6 +3737,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Key_PageUp" xml:space="preserve"><value>Säit erop</value></data>
   <data name="Key_PageDown" xml:space="preserve"><value>Säit erof</value></data>
   <data name="Key_End" xml:space="preserve"><value>Enn</value></data>
+  <data name="Key_Home" xml:space="preserve"><value>Ufank</value></data>
   <data name="Key_Left" xml:space="preserve"><value>Feil lénks</value></data>
   <data name="Key_Up" xml:space="preserve"><value>Feil erop</value></data>
   <data name="Key_Right" xml:space="preserve"><value>Feil riets</value></data>
@@ -3738,12 +3745,15 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Key_Select" xml:space="preserve"><value>Auswielen</value></data>
   <data name="Key_Print" xml:space="preserve"><value>Drécken</value></data>
   <data name="Key_Execute" xml:space="preserve"><value>Ausféieren</value></data>
+  <data name="Key_PrintScreen" xml:space="preserve"><value>Bildschierm drécken</value></data>
+  <data name="Key_Insert" xml:space="preserve"><value>Afügen</value></data>
   <data name="Key_Delete" xml:space="preserve"><value>Läschen</value></data>
   <data name="Key_Help" xml:space="preserve"><value>Hëllef</value></data>
   <!-- Windows keys -->
   <data name="Key_LWin" xml:space="preserve"><value>Windows-Tast lénks</value></data>
   <data name="Key_RWin" xml:space="preserve"><value>Windows-Tast riets</value></data>
   <data name="Key_Apps" xml:space="preserve"><value>Applikatiounen</value></data>
+  <data name="Key_Sleep" xml:space="preserve"><value>Schlofmodus</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Zifferblock {0}</value></data>
   <data name="Key_NonUsBackslash" xml:space="preserve"><value>Net-US-Tast \ |</value></data>
@@ -3974,7 +3984,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Mapping_LeftStickRing" xml:space="preserve"><value>Rank vum lénkse Stick</value></data>
   <data name="Mapping_RightStickRing" xml:space="preserve"><value>Rank vum rietse Stick</value></data>
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>Flick Stick</value></data>
-  <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Astellunge fir d'Flick-Stick-Agaben</value></data>
+  <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Astellunge fir d'Agabe vum Flick Stick</value></data>
   <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>Astellunge fir d'Flick-Stick-Agaben: weist mam Stick an eng Richtung an d'Kamera dréint sech mat, fuert laanscht de Rand fir fein ze dréien. Ordnet „Flick Stick (rietse Stick)“ der Ausgab Maus X ënner „Tasten a Maus“ zou, op all Schicht.</value></data>
   <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>Flick Stick zrécksetzen</value></data>
   <data name="Settings_FlickCountsPer360" xml:space="preserve"><value>Punkte pro 360°</value></data>
@@ -5041,7 +5051,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wéi wäit ee muss drécken, ier d'Zelle vum Rank markéiert ginn, an ier de Menü opgeet, soulaang „Geet op mat“ eidel ass. Bei Radialmenüen ass et och de Mëttelberäich fir Sticks an Touchpads: dobannen ass d'Zell an der Mëtt gewielt, wann et eng gëtt.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Weist d'Beschrëftung vun all Zell um Overlay um Bildschierm.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Am Web-Controller weisen</value></data>
-  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Weist dëst Menü als Säit vum Layout „Web Menus“ vum Web-Controller, wou en Tippen op eng Kachel hir Zell ausléist.</value></data>
+  <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Weist dëst Menü als Säit vum Layout „Web-Menüen“ vum Web-Controller, wou en Tippen op eng Kachel hir Zell ausléist.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Wou d'Mëtt vum Overlay um Bildschierm läit, a Prozent. 50 an 50 ass d'Mëtt.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Gréisst vum Overlay, a Prozent vu senger normaler Gréisst.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opazitéit vum Overlay. 100% ass komplett deckend.</value></data>
@@ -5723,8 +5733,11 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="About_X1nputDesc" xml:space="preserve"><value>Den 9-Byte-Report vun den Impulse-Trigger vun der Xbox a säi Schreifwee, vun araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>De PCM-Format vun der PS5-Haptik, signéiert 16 Bit bei 3 kHz, deen déi signéiert 8-Bit-Kodéierung vun der Bluetooth-Haptik gekläert huet. Nëmmen als Dokumentatioun gelies, et gëtt kee AGPL-Code matgeliwwert.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX-Referenze fir Spill-Mods</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Referenze fir DualShock-4-Headsets</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referenze fir den Twitch-Chat</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Chat liesen ouni sech unzemellen an d'Reegel fir !-Befeeler, gelies aus tmi.js a ComfyJS, an datt nëmmen déi 20 neiste Befeeler behale ginn, aus der TwitchPlays-Virlag vum DougDoug. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Referenze fir Tastaturbildschiermer</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Tastatur-Écranen</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Weist op den Écranen, déi an d'GamePanel-Tastature vu Logitech an an d'Mad Catz S.T.R.I.K.E. 7 agebaut sinn, an iwwer Logitech Arx Control op engem Handy: d'Profil, eng Auer, d'Spillzäit, eng Stoppauer, e Bild oder d'Faarf vum Liichtbalken vun engem DualShock 4 oder DualSense. All Écran kritt seng eege Zeil op der Säit „Apparater“, wou Dir astellt, wat en weist. D'Tasten nieft engem Écran sinn d'Knäppercher vu senger Zeil.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Tastatur-Écranen ustéieren</value></data>
@@ -6292,6 +6305,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="About_AurebeshFontDesc" xml:space="preserve"><value>D'Schrëft vum SilvinoR, déi onverännert a PadForge matgeliwwert gëtt an d'Interface zeechent, wann hir Sprooch Galactic Basic ass.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referenze fir Klingonesch a Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>D'Wierder vun der klingonescher an der Sindarin-Iwwersetzung, iwwerpréift mat klingon-assistant-data (Apache-2.0), dem Wierderbuch hannert boQwI', an Eldamo (CC BY 4.0), dem elbesche Lexikon vum Paul Strack. Nëmmen Wierderbuchdaten, näischt dovun gëtt matgeliwwert.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Referenze fir den Novint Falcon</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>D'Bit-Reiefolleg vun de Spillerluuchten hannert dem Batterieniveau vun engem DualSense op senge Spillerluuchten, vum Ludwig Füchsl. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

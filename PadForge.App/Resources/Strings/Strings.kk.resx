@@ -3772,6 +3772,10 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Key_Sleep" xml:space="preserve"><value>Ұйқы</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Сандық пернетақта {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>АҚШ емес \ |</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>Түрлендірмеу</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Түрлендіру</value></data>
+  <data name="Key_Kana" xml:space="preserve"><value>Кана</value></data>
   <data name="AnalogKey_IntlHash" xml:space="preserve"><value>Intl #</value></data>
   <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>Intl \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Қосымша перне {0}</value></data>
@@ -5448,7 +5452,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_AnalogKeyboardRefs" xml:space="preserve"><value>HallJoy, Soup және AnalogSense</value></data>
   <data name="About_AnalogKeyboardRefsDesc" xml:space="preserve"><value>Аналогтық пернетақта кірісі HallJoy-дың пернетақта маршруттарын, перне кестелерін және модель каталогтарын C# тіліне көшіреді (AGPL-3.0, PashOK7) және Soup пен AnalogSense JavaScript SDK (MIT, Calamity, Inc.) үлгісін ұстанады, Wooting Analog SDK (MPL-2.0) бойынша тексерілген. Басқа пернетақталар AnalogKeys (MIT, Nisayera), KeyAxis (MIT, RigZeeel), HallEffectAnalogMapper (MIT, Ricards Mironovs), libhmk және hmkconf (GPL-3.0-or-later, peppapighs) және DenkiSuki, LeiterConsulting, paysdelest Soup тармақтарын (MIT) ұстанады. Есеп пішімдері мен перне кестелері сондай-ақ Razer-дің Synapse Web және NuPhy-дің NuPhyIO конфигураторларынан, OpenRazer (GPL-2.0-or-later), Abbytech-тің razer-analog-keyboard, TinyUSB (MIT) және Sainan-ның жазба ескертпелерінен алынған.</value></data>
   <data name="About_BlissBoxRefs" xml:space="preserve"><value>Bliss-Box сілтемелері</value></data>
-  <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>Read Bliss-Box Adapters функциясының астарындағы Bliss-Box API Bliss-Box LLC-нің API Tool (BSD үлгісінде, тегін тарату) және DeviceBuddy (көзі қолжетімді, Bliss-Box LLC) көздерінен оқылған. Түйме атаулары SteveFox1620-ның retroarch-joypad-autoconfig тармағындағы Bliss-Box файлдарынан алынған, Controller Pak бақылау сомалары libdragon (Unlicense) бойынша тексерілген, ал PlayStation пад жауабы psx-spx пен Linux-тың psxpad-spi драйверінен (GPL-2.0-or-later) алынған. Контроллер атаулары мен қолдау ескертпелері сондай-ақ Bliss-Box LLC-нің үйлесімділік тізімінен алынған, ал адаптерлердің әрекеті олардың микробағдарламасы бойынша тексерілген. Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_BlissBoxRefsDesc" xml:space="preserve"><value>«Bliss-Box адаптерлерін оқу» функциясының астарындағы Bliss-Box API Bliss-Box LLC-нің API Tool (BSD үлгісінде, тегін тарату) және DeviceBuddy (көзі қолжетімді, Bliss-Box LLC) көздерінен оқылған. Түйме атаулары SteveFox1620-ның retroarch-joypad-autoconfig тармағындағы Bliss-Box файлдарынан алынған, Controller Pak бақылау сомалары libdragon (Unlicense) бойынша тексерілген, ал PlayStation пад жауабы psx-spx пен Linux-тың psxpad-spi драйверінен (GPL-2.0-or-later) алынған. Контроллер атаулары мен қолдау ескертпелері сондай-ақ Bliss-Box LLC-нің үйлесімділік тізімінен алынған, ал адаптерлердің әрекеті олардың микробағдарламасы бойынша тексерілген. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_UsbipWin2" xml:space="preserve"><value>usbip-win2</value></data>
   <data name="About_UsbipWin2Desc" xml:space="preserve"><value>Vadym Hrynchyshyn жасаған USB тасымалы, USB құрылғылары болып табылатын HIDMaestro контроллерлеріне арналған: Windows on ARM жүйесіндегі әрбір виртуалды контроллер, ал x64 жүйесінде құрама контроллерлер, Steam Controller (2026), Xbox One S: Full профилі және Joy-Con Charging Grip пішіндері. HIDMaestro өзінің хост-контроллер драйверін өзімен бірге жеткізеді және осы контроллерлердің бірі бірінші рет жасалғанда орнатады.</value></data>
   <data name="Pad_Kbm_Surfaces_Tooltip" xml:space="preserve">
@@ -5496,7 +5500,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Басқару құралы</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Қабат осы мәзірді ашық ұстап тұрғанда бөлектелген элементті басқаратын физикалық кіріс.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған физикалық контроллерлерден оқылады. Қабат мәзірді ашады, ал бұл кіріс оны басқарады. Мәзірдің не шығаратынын оның торкөздері көрсетеді.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Бұл мәзірді басқаратын, ұяшыққа тағайындалған физикалық контроллерлерден оқылатын кіріс. Opens With бос болса, ол мәзірді де ашады: стик «Іске қосылу өлі аймағынан» асыра итерілгенде, сенсорлық тақта жанасқанда.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Бұл мәзірді басқаратын, ұяшыққа тағайындалған физикалық контроллерлерден оқылатын кіріс. «Ашатын кіріс» бос болса, ол мәзірді де ашады: стик «Іске қосылу өлі аймағынан» асыра итерілгенде, сенсорлық тақта жанасқанда.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Белгіше өлшемі</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Белгішенің мәзірдің әдеттегі белгіше өлшеміне қатысты өлшемі, 25%-дан 200%-ға дейін. Белгішені тазалау оны 100%-ға қайтарады.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Басу кірісі басылып тұрғанда бөлектелген элементтің тағайындауын ұстап тұрады. Бөлектелген радиалды орталық стик тыныш тұрғанда да іске қосыла алады.</value></data>
@@ -5624,7 +5628,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_AutoEq" xml:space="preserve"><value>AutoEq</value></data>
   <data name="About_AutoEqDesc" xml:space="preserve"><value>Контроллердегі «Параметрлік эквалайзер» импорттайтын параметрлік EQ профилінің пішімі, автор Jaakko Pasanen. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_AutoHotkey" xml:space="preserve"><value>AutoHotkey</value></data>
-  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Text Block макростары мен пернетақта аккорд ілмегінің астарындағы SendInput әдістері: Unicode теру, пакет шектеулері, Win пернесін бүркемелеу перне және таңбаланған енгізілген кіріс. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
+  <data name="About_AutoHotkeyDesc" xml:space="preserve"><value>Мәтін блогы макростары мен пернетақта аккорд ілмегінің астарындағы SendInput әдістері: Unicode теру, пакет шектеулері, Win пернесін бүркемелеу перне және таңбаланған енгізілген кіріс. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_CemuhookProtocol" xml:space="preserve"><value>cemuhook-protocol</value></data>
   <data name="About_CemuhookProtocolDesc" xml:space="preserve"><value>Қозғалыс серверінің астарындағы DSU протоколының сілтемесі, автор v1993.</value></data>
   <data name="About_Ds4Drv" xml:space="preserve"><value>ds4drv</value></data>
@@ -5640,7 +5644,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_Eden" xml:space="preserve"><value>Eden</value></data>
   <data name="About_EdenDesc" xml:space="preserve"><value>DSU қозғалыс осьтерінің таңбалары, оның UDP декодерімен тексерілген, және реттелмелі веб-пэдтің басқару элементтерінің өлшемдері, экранның қысқа жағына қатысты өлшенген, оның Android оверлейі өлшейтіндей. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_EdRefCard2" xml:space="preserve"><value>EDRefCard2</value></data>
-  <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Space Sim бастапқы профилінің астарындағы Elite Dangerous әдепкі дайын баптаулары, автор Richard Buckle.</value></data>
+  <data name="About_EdRefCard2Desc" xml:space="preserve"><value>Ғарыш симуляторы бастапқы профилінің астарындағы Elite Dangerous әдепкі дайын баптаулары, автор Richard Buckle.</value></data>
   <data name="About_FFmpeg" xml:space="preserve"><value>FFmpeg</value></data>
   <data name="About_FFmpegDesc" xml:space="preserve"><value>Wii Remote динамигінің ADPCM нибл реті және DualShock 4 кодтаушысын тексерген SBC декодері. Тек құжаттама ретінде оқылған, LGPL коды жеткізілмейді.</value></data>
   <data name="About_Fusion" xml:space="preserve"><value>Fusion</value></data>
@@ -5656,9 +5660,9 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_IconSources" xml:space="preserve"><value>Белгіше көздері</value></data>
   <data name="About_IconSourcesDesc" xml:space="preserve"><value>Material Design Icons жалын белгісі (Pictogrammers, Apache-2.0), Jam Icons Extended джойстигі (Michael Amprimo, MIT) және SVG Repo сайтындағы Xbox және PlayStation белгішелері, әр белгішенің бетіндегі лицензия бойынша.</value></data>
   <data name="About_IrohFlexInput" xml:space="preserve"><value>iroh / FlexInput</value></data>
-  <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>Remote Link-тің қосалқы желісінің астарындағы ретрансляция протоколы, FlexInput сияқты n0.computer-дің тегін қоғамдық ретрансляторларымен сөйлесетін. iroh: MIT OR Apache-2.0. FlexInput: MIT. Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_IrohFlexInputDesc" xml:space="preserve"><value>Қашықтан байланыстың қосалқы желісінің астарындағы ретрансляция протоколы, FlexInput сияқты n0.computer-дің тегін қоғамдық ретрансляторларымен сөйлесетін. iroh: MIT OR Apache-2.0. FlexInput: MIT. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_Jc2Mouse" xml:space="preserve"><value>jc2mouse / joycon2cpp / joycon2mouse</value></data>
-  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Mouse Motion X және Y астарындағы Joy-Con 2 оптикалық тінтуір есептегіштері мен айналып өту дельталары, авторлары coffincolors, Frano және moutella. Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_Jc2MouseDesc" xml:space="preserve"><value>Тінтуір қозғалысы X және Y астарындағы Joy-Con 2 оптикалық тінтуір есептегіштері мен айналып өту дельталары, авторлары coffincolors, Frano және moutella. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_LinuxKernel" xml:space="preserve"><value>Linux ядросының драйверлері</value></data>
   <data name="About_LinuxKernelDesc" xml:space="preserve"><value>DualShock 3, Move, DualSense, Steam Deck және PID күштік кері байланыс протоколдарының деректері және ACPI WMI блогының орналасуы. PadForge пернетақта мен тінтуір дескрипторларын hid-core ережелері бойынша оқиды. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_GameInput" xml:space="preserve"><value>Microsoft GameInput</value></data>
@@ -5686,7 +5690,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_Ds3Research" xml:space="preserve"><value>ScpToolkit / sixad / transbt</value></data>
   <data name="About_Ds3ResearchDesc" xml:space="preserve"><value>DualShock 3 Bluetooth жұптастыруы және есеп құжаттамасы. GPL-2.0 және GPL-3.0, тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_SipSorcery" xml:space="preserve"><value>SIPSorcery</value></data>
-  <data name="About_SipSorceryDesc" xml:space="preserve"><value>Remote Link-тің NAT өту функциясының астарындағы STUN хабарламасының орналасуы және XOR-MAPPED-ADDRESS декодтауы, оның C# көзінен алынған, автор Aaron Clauson. Оның лицензиясы 2-бөлімде пайдалану шектеуін қосады.</value></data>
+  <data name="About_SipSorceryDesc" xml:space="preserve"><value>Қашықтан байланыстың NAT өту функциясының астарындағы STUN хабарламасының орналасуы және XOR-MAPPED-ADDRESS декодтауы, оның C# көзінен алынған, автор Aaron Clauson. Оның лицензиясы 2-бөлімде пайдалану шектеуін қосады.</value></data>
   <data name="About_SpaceMouseRefs" xml:space="preserve"><value>SpaceMouse сілтемелері</value></data>
   <data name="About_SpaceMouseRefsDesc" xml:space="preserve"><value>3Dconnexion есеп орналасуы, құрылғы кестесі және ось шкаласы. Оқылған көздер: hid.spacemouse (MIT), PySpaceMouse (MIT), AndunHH-тың spacemouse жобасы (CC BY-NC-SA 4.0) және spacenavd (GPL-3.0-or-later). Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_SpecialK" xml:space="preserve"><value>Special K</value></data>
@@ -5696,7 +5700,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_ThumbstickDeadzones" xml:space="preserve"><value>Стик өлі аймақтары</value></data>
   <data name="About_ThumbstickDeadzonesDesc" xml:space="preserve"><value>Алты өлі аймақ пішіні, автор Minimuino. GFDL-1.3-or-later және GPL-3.0-or-later, тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_Touchmote" xml:space="preserve"><value>Touchmote</value></data>
-  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote IR меңзерінің әрекеті: нүкте жұбының ортаңғы нүктесі, шеттер, сенсор жолағының ығысуы, тегістеу және FPS Mouse қисығы, Ryochan7, Suegrini және Trihy тармақтарымен. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
+  <data name="About_TouchmoteDesc" xml:space="preserve"><value>Wii Remote IR меңзерінің әрекеті: нүкте жұбының ортаңғы нүктесі, шеттер, сенсор жолағының ығысуы, тегістеу және FPS тінтуірі қисығы, Ryochan7, Suegrini және Trihy тармақтарымен. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
   <data name="About_TriggerEffectGenerator" xml:space="preserve"><value>TriggerEffectGenerator</value></data>
   <data name="About_TriggerEffectGeneratorDesc" xml:space="preserve"><value>DualSense адаптивті триггер әсерлерінің орналасуы және аймақтарды буып-түю, C# тілінде қайта жасалған, автор John "Nielk1" Klein.</value></data>
   <data name="About_ViGEmClient" xml:space="preserve"><value>ViGEmClient</value></data>
@@ -5749,8 +5753,14 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox импульстік триггерінің 9 байттық есебі және оның жазу жолы, автор araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 хаптикалық PCM пішімі, 3 kHz жиілігінде таңбалы 16 биттік, ол таңбалы 8 биттік Bluetooth хаптика кодтауын анықтады. Тек құжаттама ретінде оқылған, AGPL коды жеткізілмейді.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX ойын модтарының сілтемелері</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>Ойын модтары функциясының астарындағы UDP нұсқаулары, жауаптары, порт файлдары және триггер эффектісінің байттары. Олар Paliverse жасаған ресми DSX v3.1 және DualSenseX v2 мод мысалдарынан, DualSenseY және DualSense4Rockstar (лицензия жарияланбаған), DualSenseY-v2, DSZ және pydualsense (MIT) жобаларынан, сондай-ақ Wujek Dualsense API мен hbashton жасаған DS4Windows тармағындағы DSX серверінен (GPL-3.0) оқылған. Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>DualShock 4 гарнитурасының сілтемелері</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>DualShock 4 Bluetooth дыбысының астарындағы құлаққап пен динамикті бағыттау, дыбыс деңгейінің шектері, микрофон кадрлануы және есеп режимі. Олар DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) және hbashton жасаған DS4Windows тармағынан (GPL-3.0) оқылған, ал SBC декодерінің синтез терезелері Google компаниясының libsbc кітапханасымен (Apache-2.0) тексерілген. Екінші үлгінің USB гарнитуралары мен Sony адаптері DJm00n жасаған ControllersInfo дескриптор дампаларынан (лицензия жарияланбаған) және linux-hardware.org сайтының LsUSB зондтарынан (CC BY 4.0) оқылған. Кабельмен жалғанған DualShock 4 динамигінің бағыты Controllers Wiki (CC BY-SA) және mihaits жасаған NFSU2-SplitScreen (MIT) көздерінен алынған. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch чаты дереккөздері</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Чатты кірмей оқу және ! команда ережесі, tmi.js пен ComfyJS көздерінен оқылған, ал тек соңғы 20 команданы сақтау: DougDoug жасаған TwitchPlays үлгісінен. Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Пернетақта экрандарының сілтемелері</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Пернетақта экрандарының астарындағы кітапханалар, кадрлар және пернелер. Олар Logitech компаниясының LCD және Arx Control SDK жинақтарынан және Mad Catz компаниясының S.T.R.I.K.E. 7 SDK жинағынан оқылған, logitech-lcd (MIT немесе Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff және ArxWidgetManager (лицензия жарияланбаған), Linux-тың hid-lg-g15 драйвері (GPL-2.0-or-later), libg15, G15Interface және lcdproc (GPL-2.0), gnome15 (GPL-3.0) және G19USB (Apache-2.0) бойынша тексерілген. PadForge Logitech Gaming Software кітапханаларын және сіз жүктеген немесе таңдаған Strike7API.dll файлын жүктейді, олардың ешқайсысының кодын жеткізбейді.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Пернетақта экрандары</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech GamePanel пернетақталарына және Mad Catz S.T.R.I.K.E. 7 пернетақтасына орнатылған экрандарда, сондай-ақ Logitech Arx Control арқылы телефонда мыналарды көрсетеді: профиль, сағат, ойын уақыты, секундомер, сурет немесе DualShock 4 не DualSense жарық жолағының түсі. Әр экранның Құрылғылар бетінде өз қатары бар, онда оның нені көрсететінін таңдайсыз. Экранның жанындағы пернелер оның қатарының түймелері болады.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Пернетақта экрандарын басқару</value></data>
@@ -6317,6 +6327,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_Confirm" xml:space="preserve"><value>Импорттау</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Клингон және синдарин тілдерінің сілтемелері</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Клингон және синдарин аудармаларындағы сөздер klingon-assistant-data (Apache-2.0) жобасымен, яғни boQwI' сөздігінің деректерімен, және Paul Strack құрастырған эльф тілдерінің лексиконы Eldamo (CC BY 4.0) жобасымен салыстырылып тексерілді. Тек сөздік деректері, ешқайсысы жеткізілмейді.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Novint Falcon сілтемелері</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Novint Falcon қолдауының астарындағы кітапхана шақырулары, сезімдер және ойын күштері. Олар Force Dimension компаниясының SDK тақырыптарынан, құжаттамасынан және мысалдарынан оқылған. Joystick сезімі FalconJoystick жобасынан, ал Aim сезімі мен діріл FalconJoyForce жобасынан алынған (екеуінің авторы Cyclops-11B, лицензия жарияланбаған), CHAI3D (BSD 3-Clause) және libnifalcon (BSD) бойынша тексерілген. PadForge сіз орнататын Force Dimension кітапханасын жүктейді, себебі оның лицензиясы оны қайта тарату құқығын бермейді, және олардың ешқайсысының кодын жеткізбейді.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ойыншы шамдарындағы батарея деңгейінің артындағы ойыншы шамы биттерінің реті, авторы: Ludwig Füchsl. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

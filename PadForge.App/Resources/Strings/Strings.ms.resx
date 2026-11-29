@@ -1755,8 +1755,8 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_ImpulseTriggers_Header" xml:space="preserve"><value>Pencetus Impuls</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Gandaan setiap pencetus, tukar motor, getaran pencetus adaptif, Daya Pencetus Malar</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>Memajukan arahan motor bagi setiap pencetus (Xbox Impulse Triggers) daripada pengawal maya ke pengawal Xbox One, Elite atau Series fizikal yang ditetapkan. Getaran pencetus yang dipacu permainan lalu secara automatik. Kawalan di bawah menskala magnitud bagi setiap pencetus.</value></data>
-  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Memainkan arahan motor bagi setiap pencetus (Xbox Impulse Triggers) daripada pengawal maya sebagai getaran pada pencetus pengawal ini. Getaran pencetus yang dipacu permainan lalu secara automatik. Kawalan di bawah menskala magnitud bagi setiap pencetus.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>Memajukan arahan motor bagi setiap pencetus (Pencetus Impuls Xbox) daripada pengawal maya ke pengawal Xbox One, Elite atau Series fizikal yang ditetapkan. Getaran pencetus yang dipacu permainan lalu secara automatik. Kawalan di bawah menskala magnitud bagi setiap pencetus.</value></data>
+  <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Memainkan arahan motor bagi setiap pencetus (Pencetus Impuls Xbox) daripada pengawal maya sebagai getaran pada pencetus pengawal ini. Getaran pencetus yang dipacu permainan lalu secara automatik. Kawalan di bawah menskala magnitud bagi setiap pencetus.</value></data>
   <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>Pencetus Kiri</value></data>
   <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Pencetus Kanan</value></data>
   <data name="Pad_ImpulseTriggers_SwapTriggers" xml:space="preserve"><value>Tukar Motor Pencetus Kiri dan Kanan</value></data>
@@ -1871,7 +1871,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Pengawal maya ini menyalakan peranti dengan mod yang sama seperti bar cahaya DualSense, ditetapkan di sini untuk pengawal ini sahaja. Pada pengawal maya PlayStation, permainan yang menulis bar cahaya mengambil alih seperti pada DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kawal Pencahayaan Peranti Ini</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kawalan Pencahayaan</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Mati menghalang pengawal maya ini daripada menyalakan peranti. Baris vendor, atau peranti lain sejenis yang dinyalakan melalui perisian yang sama, masih boleh menetapkan warnanya. Makro Set Chroma Color pada pengawal maya ini masih mewarnai peranti Razer.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Mati menghalang pengawal maya ini daripada menyalakan peranti. Baris vendor, atau peranti lain sejenis yang dinyalakan melalui perisian yang sama, masih boleh menetapkan warnanya. Makro Tetapkan Warna Chroma pada pengawal maya ini masih mewarnai peranti Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Pegangan Pencahayaan</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Warna Sahaja</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Warna dan Kuasa Pencahayaan</value></data>
@@ -3329,6 +3329,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="DevObj_Select" xml:space="preserve"><value>Pilih</value></data>
   <data name="DevObj_Mode" xml:space="preserve"><value>Mod</value></data>
   <data name="DevObj_Option" xml:space="preserve"><value>Opsyen</value></data>
+  <data name="DevObj_Run" xml:space="preserve"><value>Jalankan</value></data>
   <data name="DevObj_Reset" xml:space="preserve"><value>Tetap Semula</value></data>
   <data name="DevObj_HomeButton" xml:space="preserve"><value>Butang Utama</value></data>
   <data name="DevObj_Fire" xml:space="preserve"><value>Tembak</value></data>
@@ -3771,6 +3772,9 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Key_Sleep" xml:space="preserve"><value>Tidur</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Numpad {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Bukan AS \ |</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>Tiada Penukaran</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Tukar</value></data>
   <data name="AnalogKey_IntlHash" xml:space="preserve"><value>Intl #</value></data>
   <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>Intl \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Kekunci Tambahan {0}</value></data>
@@ -5750,8 +5754,14 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="About_X1nputDesc" xml:space="preserve"><value>Laporan 9 bait pencetus impuls Xbox dan laluan tulisnya, oleh araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Format PCM haptik PS5, 16-bit bertanda pada 3 kHz, yang menyelesaikan pengekodan haptik Bluetooth 8-bit bertanda. Dibaca sebagai dokumentasi sahaja, tiada kod AGPL disertakan.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>Rujukan mod permainan DSX</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>Arahan UDP, balasan, fail port dan bait kesan pencetus di sebalik Mod Permainan, dibaca daripada contoh mod rasmi DSX v3.1 dan DualSenseX v2 oleh Paliverse, DualSenseY dan DualSense4Rockstar (tiada lesen diterbitkan), DualSenseY-v2, DSZ dan pydualsense (MIT), serta API Dualsense Wujek dan pelayan DSX dalam cabang DS4Windows hbashton (GPL-3.0). Dokumentasi sahaja, tiada kod disertakan.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>Rujukan set kepala DualShock 4</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Penghalaan fon kepala dan pembesar suara, siling kelantangan, pembingkaian mikrofon dan mod laporan di sebalik audio Bluetooth DualShock 4, dibaca daripada DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) dan cabang DS4Windows hbashton (GPL-3.0), dengan tetingkap sintesis penyahkod SBC disemak berbanding libsbc Google (Apache-2.0), dan set kepala USB model kedua serta penyesuai Sony dibaca daripada longgokan deskriptor ControllersInfo oleh DJm00n (tiada lesen diterbitkan) dan penyiasatan LsUSB linux-hardware.org (CC BY 4.0). Laluan pembesar suara DualShock 4 yang berkabel datang daripada Controllers Wiki (CC BY-SA) dan NFSU2-SplitScreen oleh mihaits (MIT). Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Rujukan sembang Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Membaca sembang tanpa log masuk dan peraturan arahan !, dibaca daripada tmi.js dan ComfyJS, serta hanya menyimpan 20 arahan terbaharu, daripada templat TwitchPlays DougDoug. Dokumentasi sahaja, tiada kod disertakan.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Rujukan skrin papan kekunci</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Pustaka, bingkai dan kekunci di sebalik skrin papan kekunci, dibaca daripada SDK LCD dan Arx Control Logitech serta SDK S.T.R.I.K.E. 7 Mad Catz, disemak silang dengan logitech-lcd (MIT atau Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff dan ArxWidgetManager (tiada lesen diterbitkan), pemacu hid-lg-g15 Linux (GPL-2.0-or-later), libg15, G15Interface dan lcdproc (GPL-2.0), gnome15 (GPL-3.0) dan G19USB (Apache-2.0). PadForge memuatkan pustaka Logitech Gaming Software dan Strike7API.dll yang anda muat turun atau pilih, dan tidak menyertakan kod daripada mana-mana daripadanya.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Skrin Papan Kekunci</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Melukis pada skrin terbina dalam papan kekunci GamePanel Logitech dan Mad Catz S.T.R.I.K.E. 7, dan pada telefon melalui Logitech Arx Control: profil, jam, masa bermain, jam randik, gambar, atau warna bar cahaya DualShock 4 atau DualSense. Setiap skrin mendapat barisnya sendiri pada halaman Peranti, tempat anda menetapkan apa yang dipaparkannya. Kekunci di sebelah skrin ialah butang baris tersebut.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kawal Skrin Papan Kekunci</value></data>
@@ -6318,6 +6328,8 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Import_Confirm" xml:space="preserve"><value>Import</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Rujukan bahasa Klingon dan Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Perkataan dalam terjemahan Klingon dan Sindarin disemak berdasarkan klingon-assistant-data (Apache-2.0), kamus di sebalik boQwI', dan Eldamo (CC BY 4.0), leksikon Elvish oleh Paul Strack. Data kamus sahaja, tiada yang disertakan.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>Rujukan Novint Falcon</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Panggilan pustaka, rasa dan daya permainan di sebalik sokongan Novint Falcon, dibaca daripada pengepala SDK, dokumentasi dan contoh Force Dimension, dengan rasa Joystick daripada FalconJoystick dan rasa Aim serta getaran daripada FalconJoyForce (kedua-duanya oleh Cyclops-11B, tiada lesen diterbitkan), disemak berbanding CHAI3D (BSD 3-Clause) dan libnifalcon (BSD). PadForge memuatkan pustaka Force Dimension yang anda pasang, kerana lesennya tidak memberi hak untuk mengedarkannya semula, dan tidak menyertakan kod daripada mana-mana daripadanya.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Tertib bit lampu pemain di sebalik tahap bateri DualSense pada lampu pemainnya, oleh Ludwig Füchsl. Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

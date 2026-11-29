@@ -65,14 +65,43 @@
   <data name="Common_Add" xml:space="preserve"><value>Gattako</value></data>
   <data name="Common_Remove" xml:space="preserve"><value>Ggyawo</value></data>
   <data name="Common_OK" xml:space="preserve"><value>Kale</value></data>
+  <data name="Common_Install" xml:space="preserve"><value>Teekamu</value></data>
+  <data name="Common_Uninstall" xml:space="preserve"><value>Ggyawo</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Zza buggya</value></data>
   <data name="Common_Copy" xml:space="preserve"><value>Koppa</value></data>
+  <data name="Common_Duplicate" xml:space="preserve"><value>Kola kkopi</value></data>
   <data name="Common_Rename" xml:space="preserve"><value>Kyusa erinnya</value></data>
+  <data name="Common_Enabled" xml:space="preserve"><value>Kiteekeddwako</value></data>
+  <data name="Common_Disabled" xml:space="preserve"><value>Kiggyiddwako</value></data>
   <data name="Common_More" xml:space="preserve"><value>Ebirala</value></data>
   <data name="Common_SeeAll" xml:space="preserve"><value>Laba byonna</value></data>
+  <data name="Common_Installed" xml:space="preserve"><value>Kiteekeddwamu</value></data>
+  <data name="Common_NotInstalled" xml:space="preserve"><value>Tekiteekeddwamu</value></data>
+  <data name="Common_NotAvailableOnArm64" xml:space="preserve"><value>Tekiriiwo ku ARM64</value></data>
+  <data name="Common_Ready" xml:space="preserve"><value>Kyetegese</value></data>
+  <data name="Common_Stopped" xml:space="preserve"><value>Kiyimiriziddwa</value></data>
+  <data name="Common_Running" xml:space="preserve"><value>Kikola</value></data>
+  <data name="Common_Stopping" xml:space="preserve"><value>Kiyimirizibwa…</value></data>
+  <data name="Status_StoppingEngine" xml:space="preserve"><value>Okuyimiriza yingini…</value></data>
+  <data name="Server_RunningOn_Format" xml:space="preserve"><value>Kikola ku {0}</value></data>
+  <data name="Server_RunningClients_Format" xml:space="preserve"><value>Kikola, ebiyungiddwa: {0}</value></data>
+  <data name="Server_ListeningOn_Format" xml:space="preserve"><value>Kiwuliriza ku port {0}</value></data>
+  <data name="Server_PortInUse_Format" xml:space="preserve"><value>Port {0} ekozesebwa</value></data>
+  <data name="Server_AccessDenied_Format" xml:space="preserve"><value>Olukusa ku port {0} lugaaniddwa (kiggule nga admin)</value></data>
+  <data name="Server_FailedToStart" xml:space="preserve"><value>Tekyasobodde kutandika</value></data>
+  <data name="Server_HttpsPortTaken_Format" xml:space="preserve"><value>Pulogulaamu endala erina satifikeeti ya HTTPS ku port {0}. Okutambula kw'essimu tekukola okutuusa lw'onoolonda port endala.</value></data>
+  <data name="Server_HttpsBindFailed" xml:space="preserve"><value>Windows teyayunga satifikeeti ya HTTPS eya PadForge, n'olwekyo okutambula kw'essimu tekukola.</value></data>
+  <data name="Server_HttpsListenerRejected_Format" xml:space="preserve"><value>Windows yagaanye HTTPS ku port {0}, n'olwekyo okutambula kw'essimu tekukola.</value></data>
+  <data name="Server_PlainSamePort" xml:space="preserve"><value>Port y'emu n'endagiriro enkulu</value></data>
+  <data name="Common_Idle" xml:space="preserve"><value>Kiwummudde</value></data>
   <data name="Common_Unknown" xml:space="preserve"><value>Tekimanyiddwa</value></data>
+  <data name="Common_Browse" xml:space="preserve"><value>Noonya…</value></data>
   <data name="Common_Proceed" xml:space="preserve"><value>Genda mu maaso</value></data>
   <data name="Common_Stop" xml:space="preserve"><value>Yimiriza</value></data>
   <data name="Common_Start" xml:space="preserve"><value>Tandika</value></data>
+  <data name="Common_Record" xml:space="preserve"><value>Kwata</value></data>
+  <data name="Common_Recording" xml:space="preserve"><value>Okukwata…</value></data>
+  <data name="Common_Clear" xml:space="preserve"><value>Siimuula</value></data>
   <data name="Common_Increase" xml:space="preserve"><value>Yongera</value></data>
   <data name="Common_Decrease" xml:space="preserve"><value>Kendeeza</value></data>
   <data name="Common_ScrollUp" xml:space="preserve"><value>Seetula waggulu</value></data>
@@ -84,6 +113,7 @@
   <data name="Common_Min" xml:space="preserve"><value>dak</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>sikonda</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
+  <data name="Common_Unassigned" xml:space="preserve"><value>Tekiweereddwa</value></data>
   <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
@@ -92,12 +122,26 @@
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
+  <data name="Main_ShuttingDown" xml:space="preserve"><value>PadForge eggalwa…</value></data>
+  <data name="Main_StartingUp" xml:space="preserve"><value>PadForge etandika…</value></data>
+  <data name="Main_CleaningPreviousSession" xml:space="preserve"><value>Okuggyawo virtual controller ezasigalawo okuva mu kiseera ekyayita.</value></data>
+  <data name="Main_AddController" xml:space="preserve"><value>Gattako controller</value></data>
   <data name="AddController_Title" xml:space="preserve"><value>Gattako controller</value></data>
   <data name="AddController_Subtitle" xml:space="preserve"><value>Londa emizannyo kye girina okulaba. Controller egattibwako amangu ddala bw'onyiga.</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>Okuggyawo HIDMaestro…</value></data>
+  <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>HIDMaestro eggyiddwawo.</value></data>
+  <data name="Status_HIDMaestroRemovedRestart" xml:space="preserve"><value>HIDMaestro eggyiddwawo. Windows emaliriza okugiggyawo bw'eddamu okutandika.</value></data>
+  <data name="Status_HIDMaestroRemovalBlocked_Format" xml:space="preserve"><value>Okuggyawo HIDMaestro kuyimiriziddwa. Ggala {0}, oluvannyuma ddamu ogiggyewo.</value></data>
+  <data name="Status_HIDMaestroRemovalFailed" xml:space="preserve"><value>HIDMaestro eggyiddwawo kitundu. Olukalala lulaga ebisigaddewo n'ensonga lwaki.</value></data>
   <data name="Status_RemovingBthPS3" xml:space="preserve"><value>Okuggyawo BthPS3…</value></data>
   <data name="Status_BthPS3Removed" xml:space="preserve"><value>BthPS3 eggyiddwawo.</value></data>
+  <data name="Status_BthPS3RemovedRestart" xml:space="preserve"><value>BthPS3 eggyiddwawo. Windows emaliriza okugiggyawo bw'eddamu okutandika.</value></data>
   <data name="Status_BthPS3RemovalBlocked_Format" xml:space="preserve"><value>Okuggyawo BthPS3 kuyimiriziddwa. {0}</value></data>
+  <data name="Status_BthPS3RemovalFailed" xml:space="preserve"><value>BthPS3 eggyiddwawo kitundu. Olukalala lulaga ebisigaddewo n'ensonga lwaki.</value></data>
+  <data name="Status_DeviceListRefreshed" xml:space="preserve"><value>Olukalala lw'ebyuma luzziddwa buggya.</value></data>
+  <data name="Status_Recorded_Format" xml:space="preserve"><value>Kikwatiddwa “{0}” ← {1}</value></data>
+  <data name="Status_NowMap_Format" xml:space="preserve"><value>Kaakano teekako: {0} {1}</value></data>
+  <data name="Status_MapPrompt_Format" xml:space="preserve"><value>Teekako: {0} {1}  ({2}/{3})</value></data>
 
   <!-- ═══ MainWindow ═══ -->
 
@@ -106,17 +150,62 @@
   <data name="Status_DirectionDown" xml:space="preserve"><value>(↓ wansi)</value></data>
   <data name="Status_DirectionLeft" xml:space="preserve"><value>(← kkono)</value></data>
   <data name="Status_DirectionUp" xml:space="preserve"><value>(↑ waggulu)</value></data>
+  <data name="Status_SDL3NotFound" xml:space="preserve"><value>SDL3.dll teyasangiddwa</value></data>
+  <data name="Status_DriverOperationFailed_Format" xml:space="preserve"><value>Omulimu gwa driver gulemeddwa: {0}</value></data>
+  <data name="Status_SettingsCopied" xml:space="preserve"><value>Ensengeka zikoppeddwa ku clipboard.</value></data>
+  <data name="Status_DossierCopied" xml:space="preserve"><value>Ebikwata ku kyuma bikoppeddwa ku clipboard.</value></data>
+  <data name="Status_CopyFailed_Format" xml:space="preserve"><value>Okukoppa kulemeddwa: {0}</value></data>
+  <data name="Status_InvalidClipboard" xml:space="preserve"><value>Clipboard terimu nsengeka za PadForge entuufu.</value></data>
+  <data name="Status_NoDeviceToCopyFrom" xml:space="preserve"><value>Tewali kyuma kirondeddwa okukoppako.</value></data>
+  <data name="Status_NoOtherDevices" xml:space="preserve"><value>Tewali virtual controller ndala ezitegekeddwa okukoppako.</value></data>
+  <data name="Status_SettingsCopiedFromDevice" xml:space="preserve"><value>Ensengeka zikoppeddwa okuva ku kyuma ekirondeddwa.</value></data>
+  <data name="Status_MacroCopied" xml:space="preserve"><value>Macro ekoppeddwa ku clipboard.</value></data>
+  <data name="Status_MacroClipboardInvalid" xml:space="preserve"><value>Clipboard terimu macro ekoppeddwa.</value></data>
+  <data name="Status_MacroCopiedFrom" xml:space="preserve"><value>Macro zikoppeddwa okuva ku virtual controller erondeddwa.</value></data>
+  <data name="Status_MacroNoSource" xml:space="preserve"><value>Tewali virtual controller ndala erina macro okukoppako.</value></data>
+  <data name="Status_ProfileCreatedEmpty_Format" xml:space="preserve"><value>Profile “{0}” ekoleddwa (njereere).</value></data>
+  <data name="Status_ProfileCreated_Format" xml:space="preserve"><value>Profile “{0}” ekoleddwa.</value></data>
+  <data name="Status_ProfileDeleted_Format" xml:space="preserve"><value>Profile “{0}” esanguddwa.</value></data>
+  <data name="Status_ProfileUpdated_Format" xml:space="preserve"><value>Profile “{0}” ezziddwa buggya.</value></data>
   <data name="Status_ProfileSetupSaved_Format" xml:space="preserve"><value>Pulofayiro “{0}” kati erimu ensengeka ez'akaseera kano.</value></data>
+  <data name="Status_ProfileLoaded_Format" xml:space="preserve"><value>Profile etikkiddwa: {0}</value></data>
+  <data name="Status_DeviceAssigned_Format" xml:space="preserve"><value>“{0}” kiweereddwa Virtual Controller {1}.</value></data>
+  <data name="Status_ErrorLoadingSettings_Format" xml:space="preserve"><value>Ensobi mu kutikka ensengeka: {0}</value></data>
+  <data name="Status_SettingsSaved_Format" xml:space="preserve"><value>Ensengeka ziterekeddwa mu {0}.</value></data>
+  <data name="Status_ErrorSavingSettings_Format" xml:space="preserve"><value>Ensobi mu kutereka ensengeka: {0}</value></data>
+  <data name="Status_SettingsResetDefaults" xml:space="preserve"><value>Ensengeka zizziddwa ku za bulijjo.</value></data>
+  <data name="Status_SettingsReloaded" xml:space="preserve"><value>Ensengeka ziddamu okutikkibwa okuva ku disk.</value></data>
+  <data name="Status_NoSettingsFile" xml:space="preserve"><value>Tewali fayiro ya nsengeka esangiddwa ku disk.</value></data>
+  <data name="Status_NoDeviceToRecord" xml:space="preserve"><value>Tewali kyuma kiyungiddwa okukwatako.</value></data>
+  <data name="Status_RecordingPrompt_Format" xml:space="preserve"><value>Okukwata: nyiga eppeesa oba tambuza axis ku “{0}”…</value></data>
+  <data name="Status_RecordingMotionPrompt_Format" xml:space="preserve"><value>Okukwata: kyusa oba nyeenya controller ku “{0}”…</value></data>
+  <data name="Status_NoMotionSensorToRecord_Format" xml:space="preserve"><value>Tewali controller ku slot eno erina sensa ya “{0}.”</value></data>
+  <data name="Status_RecordKindUp_Format" xml:space="preserve"><value>Okukwata “{0}”: nyiga ekiyingizibwa kya waggulu…</value></data>
+  <data name="Status_RecordKindDown_Format" xml:space="preserve"><value>Okukwata “{0}”: kaakano nyiga ekiyingizibwa kya wansi…</value></data>
+  <data name="Status_RecordingCanceled" xml:space="preserve"><value>Okukwata kusaziddwamu.</value></data>
+  <data name="Status_RecordingTimedOut_Format" xml:space="preserve"><value>Obudde bw'okukwata “{0}” buweddeko</value></data>
+  <data name="Status_EngineStarted" xml:space="preserve"><value>Yingini etandise.</value></data>
+  <data name="Status_EngineStopped" xml:space="preserve"><value>Yingini eyimiriziddwa.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Ensobi: {0}</value></data>
+  <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} teyasobodde kukolebwa.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>Ekyuma kimu tekyasobodde kuggulwawo, kusomebwa oba kutekebwako. Ebiwandiiko by'okukebera birimu erinnya lyakyo.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} efunye ensobi. Ensonga eri mu biwandiiko by'okukebera.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Yingini y'ebiyingizibwa efunye ensobi. Ensonga eri mu biwandiiko by'okukebera.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>SDL teyasobodde kutandika. Ensonga eri mu biwandiiko by'okukebera.</value></data>
   <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>HIDMaestro teyasobodde kuteekebwateekebwa. Ensonga eri mu biwandiiko by'okukebera.</value></data>
+  <data name="Status_ProfileSwitched_Format" xml:space="preserve"><value>Profile ekyusiddwa: {0}</value></data>
+  <data name="Profiles_ShortcutsDescription" xml:space="preserve"><value>Teekawo amapeesa agakwatibwa awamu okukyusa profile okuva ku controller yonna.</value></data>
+  <data name="Profiles_AddShortcut" xml:space="preserve"><value>Gattako shortcut</value></data>
+  <data name="Profiles_ShortcutMode_Next" xml:space="preserve"><value>Profile eddako</value></data>
+  <data name="Profiles_ShortcutMode_Previous" xml:space="preserve"><value>Profile ey'emabega</value></data>
+  <data name="Profiles_ShortcutMode_ToggleWindow" xml:space="preserve"><value>Laga oba kweka PadForge</value></data>
+  <data name="Profiles_ShortcutDevice_Any" xml:space="preserve"><value>Ekyuma kyonna ekiyungiddwa</value></data>
   <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (tekiyungiddwa)</value></data>
   <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Ekyuma ekitali ku lupapula lw'Ebyuma</value></data>
+  <data name="Profiles_ShortcutLearning" xml:space="preserve"><value>Okukwata…</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
   <data name="Status_DeviceRemoved" xml:space="preserve"><value>Ekyuma kiggyiddwawo.</value></data>
+  <data name="Status_VCDeleted_Format" xml:space="preserve"><value>Virtual Controller {0} esanguddwa.</value></data>
   <data name="Home_Title" xml:space="preserve"><value>Awaka</value></data>
   <data name="Home_Hero_Forging" xml:space="preserve"><value>Emizannyo giraba buli controller ekola.</value></data>
   <data name="Home_Hero_Idle" xml:space="preserve"><value>Yingini ekola era tewali controller ekola.</value></data>
@@ -130,6 +219,7 @@
   <data name="Common_MoreCount_Format" xml:space="preserve"><value>+{0}</value></data>
   <data name="Home_Battery_Low_Format" xml:space="preserve"><value>Bbaatule {0}, ntono</value></data>
   <data name="Home_Battery_Charging_Format" xml:space="preserve"><value>Bbaatule {0}, ecaajinga</value></data>
+  <data name="Dashboard_InputEngine" xml:space="preserve"><value>Yingini y'ebiyingizibwa</value></data>
   <data name="Home_ExtrasInUse" xml:space="preserve"><value>Ebyongerwako ebikozesebwa</value></data>
   <data name="Home_Stage_Defaults" xml:space="preserve"><value>Ensengeka ezisookerwako</value></data>
   <data name="Home_Stage_Value_Format" xml:space="preserve"><value>{0} {1}</value></data>
@@ -165,9 +255,20 @@
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, omukono ogwa kkono</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, omukono ogwa ddyo</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
+  <data name="Macro_EmptyHint" xml:space="preserve"><value>Londa macro mu lukalala, oba nyiga + ku mabbali ga Macros okukola emu.</value></data>
+  <data name="Instr_Out" xml:space="preserve"><value>Ebifuluma</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Yunga</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>Kiyungiddwa</value></data>
+  <data name="RemoteLink_PairTitle" xml:space="preserve"><value>Okwataganya ne kompyuta endala?</value></data>
+  <data name="RemoteLink_PairPrompt" xml:space="preserve"><value>Kakasa nti ssirini zombi ziraga koodi y'emu.</value></data>
+  <data name="RemoteLink_Pair" xml:space="preserve"><value>Kwataganya</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Gaana</value></data>
+  <data name="RemoteLink_GamepadOnly" xml:space="preserve"><value>Gamepad yokka</value></data>
+  <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>Kompyuta ezikwataganyiziddwa</value></data>
+  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Kompyuta z'okwataganyizza nazo ku Remote Link. Ggyako olukusa ku emu okugiziyiza okuyunga. Yandyetaaze okuddamu okukwataganya.</value></data>
+  <data name="RemoteLink_Revoke" xml:space="preserve"><value>Ggyako olukusa</value></data>
+  <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Zzaawo ekifo</value></data>
+  <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Nyiga eppeesa erya ddyo era onyweze okusika</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Kweka</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Kyusa pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Tewali kyuma</value></data>
@@ -181,26 +282,85 @@
   <data name="Settings_Group_Data" xml:space="preserve"><value>Data n'Ebyekyama</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Noonya mu nsengeka</value></data>
   <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Tewali nsengeka ekwatagana na “{0}”.</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>Okulabika</value></data>
+  <data name="Settings_AppearanceDesc" xml:space="preserve"><value>Londa endabika gy'oyagala.</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Endabika</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Ekitangaala</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Ekizikiza</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Endabika empya…</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Gattako endabika…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Eddirisa</value></data>
+  <data name="Settings_WindowDesc" xml:space="preserve"><value>Engeri gy'etandika n'engeri gy'ekendeezebwa.</value></data>
+  <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Eddirisa lisigale nga likwekeddwa PadForge bw'etandika. Ekola era eteekako nga bulijjo.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tandika PadForge yokka bw'oyingira mu Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ekola okuva mu {0}.</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Okukebera oba waliwo enkyusa empya…</value></data>
+  <data name="Update_UpToDate_Format" xml:space="preserve"><value>PadForge {0} ye nkyusa esembayo.</value></data>
+  <data name="Update_Available_Format" xml:space="preserve"><value>PadForge {0} eriwo.</value></data>
+  <data name="Update_AvailableStatusBar_Format" xml:space="preserve"><value>PadForge {0} eriwo. Giteekemu okuva mu Nsengeka.</value></data>
+  <data name="Update_Downloading_Format" xml:space="preserve"><value>Okuwanula enkyusa empya: {0}%</value></data>
+  <data name="Update_CheckFailed_Format" xml:space="preserve"><value>Tekisobose kukebera nkyusa mpya: {0}</value></data>
+  <data name="Update_InstallFailed_Format" xml:space="preserve"><value>PadForge tesobodde kuteekamu nkyusa mpya: {0}</value></data>
+  <data name="Update_RestartFailed_Format" xml:space="preserve"><value>PadForge tesobodde kuddamu kutandika: {0}</value></data>
+  <data name="Update_DownloadStalled" xml:space="preserve"><value>Okuwanula kulekedde awo okuddamu.</value></data>
+  <data name="Update_Updated_Format" xml:space="preserve"><value>PadForge ezziddwa buggya okutuuka ku {0}.</value></data>
   <data name="ControllerDatabase_NoNetwork_Format" xml:space="preserve"><value>Tekisobodde kutuuka ku GitHub: {0}</value></data>
   <data name="ControllerDatabase_NoNetworkAt_Format" xml:space="preserve"><value>Tekisobodde kutuuka ku {0}: {1}</value></data>
+  <data name="Settings_StartMinimized" xml:space="preserve"><value>Tandika nga kikendeezeddwa</value></data>
+  <data name="Settings_StartAtLogin" xml:space="preserve"><value>Tandika ng'oyingira</value></data>
+  <data name="Settings_HidHide" xml:space="preserve"><value>HidHide</value></data>
+  <data name="Settings_HidHideDesc" xml:space="preserve"><value>Ekweka ebyuma ebya ddala eri emizannyo okuziyiza ebiyingizibwa okubeera emirundi ebiri.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Ggyawo HIDMaestro</value></data>
+  <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Bino bye bigenda okuggyibwa ku kompyuta eno. PadForge eddamu okuteekamu HIDMaestro ne virtual controller yaayo eddako.</value></data>
+  <data name="HIDMaestroUninstall_IncludeUsbip" xml:space="preserve"><value>Era ggyawo usbip-win2</value></data>
+  <data name="HIDMaestroUninstall_Reading" xml:space="preserve"><value>Okusoma HIDMaestro by'erese ku kompyuta eno…</value></data>
+  <data name="HIDMaestroUninstall_Nothing" xml:space="preserve"><value>HIDMaestro terese kintu kyonna ku kompyuta eno eky'okuggyawo.</value></data>
+  <data name="HIDMaestroUninstall_Blocked" xml:space="preserve"><value>Pulogulaamu zino zikozesa HIDMaestro. Ziggale, oluvannyuma londa Zza buggya.</value></data>
+  <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Kisigala: {0}</value></data>
+  <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>Tekisobose kusomebwa: {0}</value></data>
+  <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Tekiggyiddwawo: {0}</value></data>
   <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kiggyiddwawo</value></data>
   <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kikuumiddwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>Tekisomeddwa</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Tekiggyiddwawo</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>Bluetooth eya BthPS3</value></data>
+  <data name="Settings_BthPS3Desc" xml:space="preserve"><value>Ekkiriza controller za PlayStation 3, PlayStation Move ne Navigation controller okuyunga ku Bluetooth. Eri munda mu PadForge era eteekebwamu omulundi ogusooka emu ku zo lw'ekwataganyizibwa.</value></data>
   <data name="Settings_BthPS3Line" xml:space="preserve"><value>Eyunga controller za PlayStation 3 ku Bluetooth.</value></data>
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Ggyawo BthPS3</value></data>
+  <data name="BthPS3Uninstall_Message" xml:space="preserve"><value>Bino bye bigenda okuggyibwa ku kompyuta eno. Controller za PlayStation 3, Move ne Navigation olwo zikola ku USB zokka, okutuusa ng'okwataganya emu kuddamu okuteekamu BthPS3.</value></data>
+  <data name="BthPS3Uninstall_Reading" xml:space="preserve"><value>Okusoma BthPS3 by'erese ku kompyuta eno…</value></data>
+  <data name="BthPS3Uninstall_Nothing" xml:space="preserve"><value>BthPS3 terese kintu kyonna ku kompyuta eno eky'okuggyawo.</value></data>
+  <data name="BthPS3Uninstall_DsHidMini" xml:space="preserve"><value>DsHidMini ekozesa driver zino, n'olwekyo zisigalawo nga ekyateekeddwamu.</value></data>
+  <data name="BthPS3Uninstall_Connected" xml:space="preserve"><value>Controller ya PlayStation eyungiddwa ku Bluetooth. Gizikize, oluvannyuma ddamu ogezeeko. Okuggyawo driver nga controller eyungiddwa kiyinza okugwisa Windows.</value></data>
+  <data name="BthPS3Uninstall_NotChecked" xml:space="preserve"><value>PadForge tesobodde kukebera controller za PlayStation eziyungiddwa ku Bluetooth. Ddamu ogezeeko oluvannyuma lw'akaseera.</value></data>
+  <data name="BthPS3Uninstall_KindFilter" xml:space="preserve"><value>Okuwandiisa kw'ekisengejja kya Bluetooth</value></data>
+  <data name="BthPS3Uninstall_KindService" xml:space="preserve"><value>Sevisi ya driver</value></data>
   <data name="BthPS3Uninstall_KindFile" xml:space="preserve"><value>Fayiro ya driver</value></data>
+  <data name="BthPS3Uninstall_KindPackage" xml:space="preserve"><value>Ppakeeji ya driver</value></data>
+  <data name="BthPS3Uninstall_KindWinUsb" xml:space="preserve"><value>Ppakeeji ya driver ya WinUSB eya PadForge</value></data>
+  <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Satifikeeti ya PadForge ey'okussa omukono ku driver</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Driver za WinUSB endala eza PadForge zissibwako omukono nayo.</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Kikyali ku kompyuta eno.</value></data>
+  <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth teyaddamu kwaka. Gyakize mu Nsengeka za Windows.</value></data>
+  <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
+  <data name="Settings_MidiStatusInBox" xml:space="preserve"><value>Kizimbiddwa mu Windows</value></data>
+  <data name="Settings_MidiStatusUnavailable" xml:space="preserve"><value>Tekiriiwo</value></data>
+  <data name="Settings_MidiStatusNotRunning" xml:space="preserve"><value>Tekikola</value></data>
+  <data name="Settings_MidiNotRunning" xml:space="preserve"><value>Sevisi ya Windows MIDI teyaddamu. PadForge eddamu okutandika sevisi era n'ekebera nate.</value></data>
+  <data name="Settings_MidiNotRunningDriver" xml:space="preserve"><value>Driver ya MIDI teyaddamu. PadForge eddamu okukebera ng'eddamu.</value></data>
   <data name="Settings_SteamVR" xml:space="preserve"><value>SteamVR</value></data>
+  <data name="Settings_SteamVRInstallDir" xml:space="preserve"><value>Ekifo w'eteekebwa</value></data>
+  <data name="Settings_SteamVRUninstall_Title" xml:space="preserve"><value>Ggyawo SteamVR</value></data>
+  <data name="Settings_SettingsFile" xml:space="preserve"><value>Fayiro y'ensengeka</value></data>
+  <data name="Settings_SettingsFileDesc" xml:space="preserve"><value>Tereka, ddamu otikke, oba zzaawo ensengeka zo.</value></data>
+  <data name="Settings_Reload" xml:space="preserve"><value>Ddamu otikke</value></data>
+  <data name="Settings_ResetToDefaults" xml:space="preserve"><value>Zzaawo eza bulijjo</value></data>
+  <data name="Settings_OpenFolder" xml:space="preserve"><value>Ggulawo folda</value></data>
+  <data name="Settings_UnsavedChanges" xml:space="preserve"><value>Enkyukakyuka ezitaterekeddwa</value></data>
+  <data name="Settings_Diagnostics" xml:space="preserve"><value>Okukebera</value></data>
+  <data name="Settings_DiagnosticsLogging" xml:space="preserve"><value>Kuuma ebiwandiiko by'okukebera</value></data>
+  <data name="Settings_DiagnosticsOpenFolder" xml:space="preserve"><value>Ggulawo folda y'ebiwandiiko</value></data>
   <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Mu bufunze</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Ensengeka n'ebyuma</value></data>
@@ -222,16 +382,24 @@
   <data name="Review_SaveNotWritten" xml:space="preserve"><value>Windows tekkirizza fayiro kuwandiikibwa awo.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Olulimi</value></data>
   <data name="Settings_LanguageDesc" xml:space="preserve"><value>Londa olulimi lw'oyagala.</value></data>
+  <data name="About_Title" xml:space="preserve"><value>Ebikwata ku PadForge</value></data>
+  <data name="About_Subtitle" xml:space="preserve"><value>Pulogulaamu y'okuteekateeka controller</value></data>
   <data name="About_SubtitleState_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="About_Documentation" xml:space="preserve"><value>Ebiwandiiko</value></data>
 
   <!-- ═══ About ═══ -->
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
+  <data name="About_SDL3Desc" xml:space="preserve"><value>Ebiyingizibwa bya controller n'okubizuula.</value></data>
+  <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
+  <data name="About_RawInputDesc" xml:space="preserve"><value>Ebiyingizibwa bya kiibodi ne mouse ku buli kyuma</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
+  <data name="About_HelixToolkitDesc" xml:space="preserve"><value>Okulaga controller mu 3D.</value></data>
+  <data name="About_ModernWpf" xml:space="preserve"><value>WPF UI</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
   <data name="About_QmkDesc" xml:space="preserve"><value>Ebifo bya key ne key ez'oku layer esooka ku kiibodi ezirabikira mu preview ya Keyboard + Mouse. Byaggyibwa mu data ya layout ya QMK ne mu fork ya QMK eya Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
+  <data name="About_License" xml:space="preserve"><value>Layisinsi</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
   <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
   <data name="About_License_Bsd3" xml:space="preserve"><value>BSD 3-Clause</value></data>
@@ -259,6 +427,7 @@
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
+  <data name="About_HidHideDesc" xml:space="preserve"><value>Driver ya kernel ey'okukweka ebyuma ebya ddala eri emizannyo.</value></data>
   <data name="About_Bs2b" xml:space="preserve"><value>bs2b</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
@@ -267,16 +436,46 @@
 
   <!-- ═══ Device Types ═══ -->
   <data name="DeviceType_Keyboard" xml:space="preserve"><value>Kiibodi</value></data>
+  <data name="Devices_AllTouchpadsMerged" xml:space="preserve"><value>Touchpad zonna (Zigattiddwa wamu)</value></data>
   <data name="DeviceType_Device" xml:space="preserve"><value>Ekyuma</value></data>
+  <data name="DeviceType_Nfc" xml:space="preserve"><value>Ekisoma NFC</value></data>
+  <data name="MacroAction_Type_DisconnectController" xml:space="preserve"><value>Salako controller</value></data>
+  <data name="MacroAction_DisconnectController_Tooltip" xml:space="preserve"><value>Esalako ekiyungo kya Bluetooth ekya controller, olwo n'egenda mu tulo. Ku biyungo bya Bluetooth byokka.</value></data>
+  <data name="MacroAction_DisconnectController_Format" xml:space="preserve"><value>Salako controller: {0}</value></data>
+  <data name="MacroDisconnect_Target_Label" xml:space="preserve"><value>Ekigendererwa</value></data>
+  <data name="MacroDisconnect_SlotDevices" xml:space="preserve"><value>Ebyuma byonna ku slot eno</value></data>
+  <data name="MacroDisconnect_AllDevices" xml:space="preserve"><value>Ebyuma byonna ebya Bluetooth</value></data>
 
   <data name="MacroDisconnect_Device_Label" xml:space="preserve"><value>Ekyuma</value></data>
+  <data name="MacroDisconnect_Caveat" xml:space="preserve"><value>Bluetooth yokka. Controller egenda mu tulo ekiyungo bwe kimala okusalibwako.</value></data>
+  <data name="MacroAction_Type_RunProgram" xml:space="preserve"><value>Tandika pulogulaamu</value></data>
+  <data name="MacroAction_RunProgram_Format" xml:space="preserve"><value>Tandika {0}</value></data>
+  <data name="MacroAction_RunProgram_NoProgram" xml:space="preserve"><value>(tewali pulogulaamu)</value></data>
+  <data name="MacroAction_RunProgram_Path" xml:space="preserve"><value>Pulogulaamu</value></data>
+  <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>Ekitundu ky'ebiwandiiko</value></data>
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>Wandiika "{0}"</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(tewali biwandiiko)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Ebiwandiiko</value></data>
+  <data name="MacroAction_TextBlock_Delay" xml:space="preserve"><value>Okulwawo wakati w'ennukuta</value></data>
+  <data name="MacroAction_TextBlock_Delay_Tooltip" xml:space="preserve"><value>Milliseconds wakati w'ennukuta eziwandiikibwa, okutuuka ku 1000. 0 ewandiika ebiwandiiko byonna omulundi gumu.</value></data>
+  <data name="Devices_Dossier" xml:space="preserve"><value>Ebikwatako</value></data>
+  <data name="Devices_QuickCharge" xml:space="preserve"><value>Salako Bluetooth nga kiyungiddwa ku USB</value></data>
+  <data name="Devices_ReadAsICade" xml:space="preserve"><value>Soma nga controller ya iCade</value></data>
+  <data name="Devices_ReadAsKeyboard" xml:space="preserve"><value>Soma nga kiibodi</value></data>
+  <data name="Devices_UsioTekken" xml:space="preserve"><value>Soma nga sticks za Tekken</value></data>
+  <data name="Devices_UsioTaiko" xml:space="preserve"><value>Soma nga ngoma za Taiko</value></data>
+  <data name="Devices_BlissBoxPlayer" xml:space="preserve"><value>Ennamba y'omuzannyi…</value></data>
+  <data name="Devices_BlissBoxPlayerTooltip" xml:space="preserve"><value>Eteekawo ennamba y'omuzannyi ku port eno, okuva ku 1 okutuuka ku 4. Adapter egitereka era n'eddamu okuyunga ng'omuzannyi oyo.</value></data>
+  <data name="Devices_DreamcastScreen" xml:space="preserve"><value>Ssirini ya Dreamcast…</value></data>
   <data name="Devices_FlydigiScreen" xml:space="preserve"><value>Ssirini ya controller…</value></data>
+  <data name="Devices_PakBackup" xml:space="preserve"><value>Tereka kopi ya Controller Pak…</value></data>
+  <data name="Devices_PakRestore" xml:space="preserve"><value>Zzaawo Controller Pak…</value></data>
+  <data name="Devices_PakRestoreTooltip" xml:space="preserve"><value>Ewandiika fayiro ya .mpk eya 32 KB ku Controller Pak eri mu controller eno eya N64, n'esangula buli kye watereka ku yo.</value></data>
   <data name="BlissBoxPlayer_Title" xml:space="preserve"><value>Ennamba y'omuzannyi</value></data>
+  <data name="BlissBoxPlayer_Message" xml:space="preserve"><value>Adapter etereka ennamba n'eddamu okuyunga, era Windows ekiraba ng'ekyuma ekipya.</value></data>
   <data name="BlissBoxPlayer_Label" xml:space="preserve"><value>Omuzannyi</value></data>
   <data name="BlissBoxPlayer_Action" xml:space="preserve"><value>Teekawo omuzannyi</value></data>
+  <data name="DreamcastScreen_Title" xml:space="preserve"><value>Ssirini ya Dreamcast</value></data>
   <data name="DreamcastScreen_Mode_Label" xml:space="preserve"><value>Laga</value></data>
   <data name="DreamcastScreen_Mode_Adapter" xml:space="preserve"><value>Ekifaananyi kya adapter</value></data>
   <data name="DreamcastScreen_Mode_ProfileName" xml:space="preserve"><value>Erinnya lya profile</value></data>
@@ -285,18 +484,41 @@
   <data name="DreamcastScreen_Mode_Clock" xml:space="preserve"><value>Essaawa</value></data>
   <data name="DreamcastScreen_Mode_PlayTime" xml:space="preserve"><value>Ebiseera by'okuzannya</value></data>
   <data name="DreamcastScreen_Mode_Picture" xml:space="preserve"><value>Ekifaananyi ekirondeddwa</value></data>
+  <data name="DreamcastScreen_Hint_ProfileName" xml:space="preserve"><value>VMU eraga erinnya lya profile ekola kati era ekyuka buli profile lw'ekyusibwa.</value></data>
+  <data name="DreamcastScreen_Hint_ProfilePicture" xml:space="preserve"><value>VMU eraga ekifaananyi kya profile ekola kati, oba erinnya lyayo bw'eba terina kifaananyi. Buli profile ekuuma ekifaananyi kyayo.</value></data>
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Londa ekifaananyi…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>Londa ekifaananyi kya {0}…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Ggyawo ekifaananyi kya profile</value></data>
+  <data name="DreamcastScreen_PictureFilter" xml:space="preserve"><value>Ebifaananyi (*.png, *.bmp, *.lcd, *.vms)|*.png;*.bmp;*.lcd;*.vms|Fayiro zonna (*.*)|*.*</value></data>
+  <data name="DreamcastScreen_ImportFailed" xml:space="preserve"><value>Fayiro eyo terimu kifaananyi PadForge ky'esobola okusoma.</value></data>
   <data name="FlydigiScreen_Title" xml:space="preserve"><value>Ssirini ya controller</value></data>
   <data name="DevObj_ConsumerPower" xml:space="preserve"><value>Amaanyi</value></data>
+  <data name="DevObj_ConsumerMenu" xml:space="preserve"><value>Menyu</value></data>
+  <data name="DevObj_ConsumerMenuUp" xml:space="preserve"><value>Menyu waggulu</value></data>
+  <data name="DevObj_ConsumerMenuDown" xml:space="preserve"><value>Menyu wansi</value></data>
+  <data name="DevObj_ConsumerMenuLeft" xml:space="preserve"><value>Menyu kkono</value></data>
+  <data name="DevObj_ConsumerMenuRight" xml:space="preserve"><value>Menyu ddyo</value></data>
+  <data name="DevObj_ConsumerPlay" xml:space="preserve"><value>Zannya</value></data>
+  <data name="DevObj_ConsumerNextTrack" xml:space="preserve"><value>Oluyimba oluddako</value></data>
+  <data name="DevObj_ConsumerPreviousTrack" xml:space="preserve"><value>Oluyimba oluvuddeko</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Yimiriza</value></data>
+  <data name="DevObj_ConsumerMute" xml:space="preserve"><value>Siriikiriza</value></data>
+  <data name="DevObj_ConsumerVolumeUp" xml:space="preserve"><value>Yongeza eddoboozi</value></data>
+  <data name="DevObj_ConsumerVolumeDown" xml:space="preserve"><value>Kendeeza eddoboozi</value></data>
   <data name="DevObj_ConsumerQuit" xml:space="preserve"><value>Fuluma</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Noonya</value></data>
+  <data name="DevObj_ConsumerBrowserRefresh" xml:space="preserve"><value>Zza buggya</value></data>
+  <data name="Devices_AllKeyboardsMerged" xml:space="preserve"><value>Kiibodi zonna (Zigattiddwa wamu)</value></data>
+  <data name="Devices_AllMiceMerged" xml:space="preserve"><value>Mouse zonna (Zigattiddwa wamu)</value></data>
   <!-- ═══ Devices ═══ -->
   <data name="Devices_Title" xml:space="preserve"><value>Ebyuma</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>Ebiyungiddwa: {0}</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Ggyawo ekyuma</value></data>
+  <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} kijja kuggibwa ku lukalala lw'ebyuma, era ensengeka zaakyo ezaaterekebwa zijja kwerabirwa.</value></data>
+  <data name="Devices_HideFromGames" xml:space="preserve"><value>Kweka eri emizannyo (HidHide)</value></data>
+  <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Teekamu driver ya HidHide okusobola okukozesa kino</value></data>
+  <data name="Devices_RawInputState" xml:space="preserve"><value>Gezesa ebiyingizibwa</value></data>
+  <data name="Devices_EmptyHint" xml:space="preserve"><value>Londa ekyuma olabe ensengeka zaakyo era ogezese ebiyingizibwa byakyo.</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>Amapeesa</value></data>
   <data name="Devices_Keyboard" xml:space="preserve"><value>Kiibodi</value></data>
   <data name="Devices_DPadPOV" xml:space="preserve"><value>D-Pad / POV</value></data>
@@ -306,12 +528,25 @@
   <data name="Devices_Rumble" xml:space="preserve"><value>Okukankana</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
   <data name="Devices_DeviceKind_Keyboard" xml:space="preserve"><value>kiibodi</value></data>
+  <data name="Pad_Macros" xml:space="preserve"><value>Macro</value></data>
+  <data name="Macro_CopyNameFormat" xml:space="preserve"><value>{0} (Kopi)</value></data>
 
   <!-- ═══ Pad Page ═══ -->
   <!-- Impulse Triggers tab (Xbox One+ family) -->
   <data name="Pad_TriggerRouting_Source" xml:space="preserve"><value>Ensibuko</value></data>
+  <data name="Pad_TriggerRouting_Source_MainLeft" xml:space="preserve"><value>Mmota ya kkono</value></data>
+  <data name="Pad_TriggerRouting_Source_MainRight" xml:space="preserve"><value>Mmota ya ddyo</value></data>
   <data name="Pad_TriggerRouting_Mode" xml:space="preserve"><value>Enkola</value></data>
+  <data name="Pad_TriggerRouting_ActivatorMode_AlwaysOn" xml:space="preserve"><value>Ekola bulijjo</value></data>
+  <data name="Pad_ResetTriggerRouteSource" xml:space="preserve"><value>Zzaawo ensibuko</value></data>
+  <data name="Pad_ResetTriggerRouteMode" xml:space="preserve"><value>Zzaawo enkola</value></data>
+  <data name="Pad_ConstantTriggerForce_Left" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="Pad_ConstantTriggerForce_Right" xml:space="preserve"><value>Trigger ya ddyo</value></data>
+  <data name="Pad_ResetConstantTriggerLeft" xml:space="preserve"><value>Zzaawo trigger ya kkono</value></data>
+  <data name="Pad_ResetConstantTriggerRight" xml:space="preserve"><value>Zzaawo trigger ya ddyo</value></data>
   <data name="Pad_AudioTriggerRumble_Level" xml:space="preserve"><value>Omutendera</value></data>
+  <data name="Pad_ResetAudioLeftTrigger" xml:space="preserve"><value>Zzaawo trigger ya kkono</value></data>
+  <data name="Pad_ResetAudioRightTrigger" xml:space="preserve"><value>Zzaawo trigger ya ddyo</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_TriggerMode" xml:space="preserve"><value>Enkola</value></data>
   <data name="Pad_AT_Weapon" xml:space="preserve"><value>Eky'okulwanyisa</value></data>
@@ -321,9 +556,13 @@
   <data name="Pad_Lighting" xml:space="preserve"><value>Ettaala</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ettaala</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Okufuga ettaala</value></data>
+  <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Langi zigenda butereevu ku {0}.</value></data>
   <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Ekyuma kya serial ku {0}</value></data>
   <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Ekyuma kino kiyungiddwa naye tekikkirizza langi za PadForge. PadForge eddamu okugezaako buli ddakiika.</value></data>
+  <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Ekyuma kino tekinnaddamu. Langi zaakyo zijja kulabika nga kizuukuse.</value></data>
+  <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Langi ziyita mu {0}.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
+  <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Ggyawo langi eno ku palette</value></data>
   <data name="Pad_Lighting_PlayerLed_P1" xml:space="preserve"><value>Omuzannyi 1</value></data>
   <data name="Pad_Lighting_PlayerLed_P2" xml:space="preserve"><value>Omuzannyi 2</value></data>
   <data name="Pad_Lighting_PlayerLed_P3" xml:space="preserve"><value>Omuzannyi 3</value></data>
@@ -333,6 +572,7 @@
   <data name="Pad_Lighting_PlayerLed_Brightness_Medium" xml:space="preserve"><value>Wakati</value></data>
   <data name="Pad_Lighting_PlayerLed_Brightness_Low" xml:space="preserve"><value>Wansi</value></data>
   <data name="Pad_Lighting_Mode" xml:space="preserve"><value>Enkola</value></data>
+  <data name="Pad_Lighting_Mode_Static" xml:space="preserve"><value>Langi etakyuka</value></data>
   <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Waggulu ku kkono</value></data>
   <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Waggulu</value></data>
   <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Waggulu ku ddyo</value></data>
@@ -352,6 +592,8 @@
   <!-- v3.2+ Input Reactive overlay (separate dropdown layered on top of base mode) -->
 
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Yongeramu langi</value></data>
+  <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Zzaawo palette</value></data>
+  <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Kyusa palette eriwo kati ogiteeke langi nnya eza bulijjo (emmyufu, kiragala, bbululu, kyenvu).</value></data>
   <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Ettaala endala</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Langi emu</value></data>
   <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Ebirondeddwa: {0}</value></data>
@@ -370,14 +612,35 @@
   <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} okuva ku {2}</value></data>
   <data name="Pad_Preset_UserGenerated_Format" xml:space="preserve"><value>{0} (Ekoleddwa omukozesa)</value></data>
   <data name="Pad_ExtendedButtons" xml:space="preserve"><value>Amapeesa</value></data>
+  <data name="Pad_ExtendedImportFromDevice" xml:space="preserve"><value>Presets za controller…</value></data>
+  <data name="Pad_ExtendedCloneDevice" xml:space="preserve"><value>Koppa ekyuma 1:1</value></data>
+  <data name="Pad_ExtendedClone_Title" xml:space="preserve"><value>Koppa ekyuma 1:1</value></data>
+  <data name="Pad_ExtendedClone_Apply" xml:space="preserve"><value>Koppa</value></data>
+  <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Londa ekyuma ku slot eno okukikoppa.</value></data>
+  <data name="ManageProfiles_Title" xml:space="preserve"><value>Presets za controller</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Ggyawo</value></data>
+  <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Ggyawo preset?</value></data>
+  <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Preset "{0}" eggyiddwawo</value></data>
+  <data name="ManageProfiles_ImportFromFile" xml:space="preserve"><value>Yingiza okuva mu fayiro…</value></data>
+  <data name="ManageProfiles_StatusImportFileSucceeded_Format" xml:space="preserve"><value>Biyingiziddwa okuva mu {0}.</value></data>
+  <data name="ManageProfiles_StatusImportFileFailed_Format" xml:space="preserve"><value>Okusoma kulemye: {0}</value></data>
+  <data name="ManageProfiles_StatusImportRefused_Format" xml:space="preserve"><value>Tewali kiyingiziddwa. {0}</value></data>
+  <data name="ImportFromDevice_Import" xml:space="preserve"><value>Yingiza</value></data>
+  <data name="ImportFromDevice_UnnamedDevice" xml:space="preserve"><value>(ekyuma kya HID ekitaliiko linnya)</value></data>
   <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Tewali</value></data>
+  <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>Enkola</value></data>
+  <data name="Pad_Socd_ResetMode_Tooltip" xml:space="preserve"><value>Zzaawo enkola</value></data>
+  <data name="Pad_Socd_Mode_Off_Description" xml:space="preserve"><value>Amapeesa gombi gayita nga tegakyusiddwa.</value></data>
+  <data name="Pad_SwitchTo2D" xml:space="preserve"><value>Kyusa olabe mu 2D</value></data>
+  <data name="Pad_SwitchTo3D" xml:space="preserve"><value>Kyusa olabe mu 3D</value></data>
   <data name="Pad_TestLeftMotor" xml:space="preserve"><value>Nyiga okugezesa motor ya kkono</value></data>
   <data name="Pad_TestRightMotor" xml:space="preserve"><value>Nyiga okugezesa motor ya ddyo</value></data>
+  <data name="Pad_ResetAll" xml:space="preserve"><value>Zzaawo byonna</value></data>
+  <data name="Pad_ClearAll" xml:space="preserve"><value>Sangula byonna</value></data>
   <data name="Pad_HeaderSource" xml:space="preserve"><value>Ensibuko</value></data>
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Emizannyo kye giraba</value></data>
   <data name="Pad_List_NotConnected_Format" xml:space="preserve"><value>{0} tebiyungiddwa</value></data>
@@ -396,19 +659,35 @@
   <!-- Merge-mapping UI (Issue #61): per-source Kind dropdown + Incremental / InvertOnHold controls. -->
   <data name="Pad_Mapping_RapidTrigger_Distance" xml:space="preserve"><value>Ebbanga</value></data>
   <data name="Pad_Mapping_AddSource" xml:space="preserve"><value>Gattako ensibuko</value></data>
+  <data name="Pad_Mapping_AddSource_Tooltip" xml:space="preserve"><value>Gattako ekiyingizibwa ekirala ku lunyiriri luno</value></data>
   <data name="Pad_Mapping_RemoveSource_Tooltip" xml:space="preserve"><value>Ggyawo ensibuko eno</value></data>
+  <data name="Pad_Combine_Label" xml:space="preserve"><value>Gatta wamu</value></data>
+  <data name="Pad_Combine_Tooltip" xml:space="preserve"><value>Engeri y'okugatta ensibuko ku lunyiriri luno.</value></data>
+  <data name="Pad_Combine_MaxAbs_Name" xml:space="preserve"><value>Esinga amaanyi</value></data>
+  <data name="Pad_Combine_MaxAbs_Description" xml:space="preserve"><value>Kozesa ensibuko esinga amaanyi</value></data>
   <!-- Combine UI (Issue #61): per-row CombineMode dropdown + Custom formula editor + starter presets. English placeholders pending translation. -->
   <data name="Pad_Combine_Sum_Description" xml:space="preserve"><value>Gatta ensibuko wamu</value></data>
+  <data name="Pad_Combine_Average_Description" xml:space="preserve"><value>Wakati w'ensibuko</value></data>
   <data name="Pad_Combine_AND_Name" xml:space="preserve"><value>Byombi</value></data>
+  <data name="Pad_Combine_XOR_Name" xml:space="preserve"><value>Emu yokka</value></data>
+  <data name="Pad_Formula_Insert" xml:space="preserve"><value>Teekamu</value></data>
+  <data name="Pad_Formula_Status_Valid" xml:space="preserve"><value>✓ kituufu</value></data>
   <data name="Pad_Formula_Status_And" xml:space="preserve"><value>ne</value></data>
   <data name="Pad_Formula_Chip_Add" xml:space="preserve"><value>Gatta</value></data>
   <data name="Pad_Formula_Chip_Subtract" xml:space="preserve"><value>Ggyako</value></data>
   <data name="Pad_Formula_Chip_Multiply" xml:space="preserve"><value>Kubisaamu</value></data>
   <data name="Pad_Formula_Chip_Divide" xml:space="preserve"><value>Gabanya</value></data>
+  <data name="Pad_Formula_Chip_OpenGroup" xml:space="preserve"><value>Ggulawo ekibinja</value></data>
+  <data name="Pad_Formula_Chip_CloseGroup" xml:space="preserve"><value>Ggalawo ekibinja</value></data>
+  <data name="Pad_Formula_Chip_Half" xml:space="preserve"><value>0.5: ekitundu</value></data>
   <data name="Pad_Formula_Chip_Equal" xml:space="preserve"><value>Kyenkana na</value></data>
   <data name="Pad_Formula_Chip_NotEqual" xml:space="preserve"><value>Tekyenkana na</value></data>
   <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>ne</value></data>
   <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>oba</value></data>
+  <data name="Pad_Formula_Chip_Min" xml:space="preserve"><value>Omutono mu miwendo ebiri</value></data>
+  <data name="Pad_Formula_Chip_Max" xml:space="preserve"><value>Omunene mu miwendo ebiri</value></data>
+  <data name="Pad_Formula_Preset_WeightedBlend_Tooltip" xml:space="preserve"><value>70% ku A + 30% ku B</value></data>
+  <data name="Pad_Formula_Preset_Difference_Name" xml:space="preserve"><value>Enjawulo</value></data>
   <data name="Pad_Formula_Preset_Difference_Tooltip" xml:space="preserve"><value>A ggyako B</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Ensibuko esooka</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Ensibuko eyokubiri</value></data>
@@ -417,6 +696,7 @@
   <data name="Curve_Delay" xml:space="preserve"><value>Okulwawo</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Wakati</value></data>
   <data name="Pad_Stick_Speed" xml:space="preserve"><value>Embiro</value></data>
+  <data name="Pad_MouseMovement" xml:space="preserve"><value>Entambula ya mouse</value></data>
   <data name="Pad_ScrollUp" xml:space="preserve"><value>Waggulu</value></data>
   <data name="Pad_ScrollDown" xml:space="preserve"><value>Wansi</value></data>
   <data name="Pad_ScrollLeft" xml:space="preserve"><value>Kkono</value></data>
@@ -431,15 +711,20 @@
   <data name="Macro_Expression_Recipe_AButNotB" xml:space="preserve"><value>a naye si b</value></data>
   <data name="Macro_Source" xml:space="preserve"><value>Ensibuko</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Kola</value></data>
+  <data name="Macro_AddAction" xml:space="preserve"><value>Yongerako ekikolwa</value></data>
   <data name="Macro_ActionType" xml:space="preserve"><value>Ekika</value></data>
   <data name="Macro_Cat_Keyboard" xml:space="preserve"><value>Kiibodi n'ebiwandiiko</value></data>
   <data name="Macro_Cat_Rumble" xml:space="preserve"><value>Okukankana</value></data>
   <data name="Macro_ButtonPress" xml:space="preserve"><value>Okunyiga eppeesa</value></data>
   <data name="Macro_ButtonRelease" xml:space="preserve"><value>Okuta eppeesa</value></data>
   <data name="Macro_Delay" xml:space="preserve"><value>Okulwawo</value></data>
+  <data name="Macro_MouseMove" xml:space="preserve"><value>Okutambuza mouse</value></data>
   <data name="Macro_MouseButtonPress" xml:space="preserve"><value>Okunyiga eppeesa lya mouse</value></data>
   <data name="Macro_MouseButtonRelease" xml:space="preserve"><value>Okuta eppeesa lya mouse</value></data>
+  <data name="Macro_MouseScroll" xml:space="preserve"><value>Okuseetula mouse</value></data>
   <data name="Macro_Buttons" xml:space="preserve"><value>Amapeesa</value></data>
+  <data name="Macro_KeyComboTooltip" xml:space="preserve"><value>Okugatta kw'amappeesa mu ngeri ya {Key1}{Key2}. Kisobola okukyusibwa.</value></data>
+  <data name="Macro_KeyComboHint" xml:space="preserve"><value>Londa eppeesa okuligattako. Ekyokulabirako: {Control}{Alt}{Delete}</value></data>
   <data name="Macro_LeftStickX" xml:space="preserve"><value>Stick ya kkono X</value></data>
   <data name="Macro_LeftStickY" xml:space="preserve"><value>Stick ya kkono Y</value></data>
   <data name="Macro_RightStickX" xml:space="preserve"><value>Stick ya ddyo X</value></data>
@@ -454,6 +739,7 @@
   <data name="Macro_MouseX1" xml:space="preserve"><value>X1 (Emabega)</value></data>
   <data name="Macro_MouseX2" xml:space="preserve"><value>X2 (Mu maaso)</value></data>
   <data name="Macro_Repeat" xml:space="preserve"><value>Ddamu</value></data>
+  <data name="Macro_RepeatMode" xml:space="preserve"><value>Enkola</value></data>
   <data name="Macro_Once" xml:space="preserve"><value>Omulundi gumu</value></data>
   <data name="Macro_Count" xml:space="preserve"><value>Omuwendo</value></data>
   <data name="Macro_DelayMs" xml:space="preserve"><value>Okulwawo</value></data>
@@ -462,14 +748,21 @@
   <data name="Macro_Btn_Format" xml:space="preserve"><value>Eppeesa {0}</value></data>
   <data name="Macro_None" xml:space="preserve"><value>(tewali)</value></data>
   <data name="Macro_UnknownAction" xml:space="preserve"><value>Ekikolwa ekitamanyiddwa</value></data>
+  <data name="Macro_POV_Format" xml:space="preserve"><value>POV {0} {1}</value></data>
   <data name="Macro_Button_Format" xml:space="preserve"><value>Eppeesa {0}</value></data>
 
   <!-- ═══ Macro Action Display ═══ -->
   <data name="MacroAction_Press_Format" xml:space="preserve"><value>Nyiga {0} okumala {1} ms</value></data>
   <data name="MacroAction_Release_Format" xml:space="preserve"><value>Ta {0}</value></data>
   <data name="MacroAction_Wait_Format" xml:space="preserve"><value>Linda {0} ms</value></data>
+  <data name="MacroAction_SetAxis_Format" xml:space="preserve"><value>Teeka {0} = {1}</value></data>
+  <data name="MacroAction_MouseMove_Format" xml:space="preserve"><value>Okutambuza mouse ← {0} (embiro {1:F0})</value></data>
+  <data name="MacroAction_Scroll_Format" xml:space="preserve"><value>Okuseetula mouse ← {0} (embiro {1:F0})</value></data>
+  <data name="MacroAction_MousePress_Format" xml:space="preserve"><value>Okunyiga mouse {0}</value></data>
+  <data name="MacroAction_MouseRelease_Format" xml:space="preserve"><value>Okuta mouse {0}</value></data>
 
   <data name="Macro_LightbarColorSource_Label" xml:space="preserve"><value>Langi</value></data>
+  <data name="Macro_LightbarTargetMode_Label" xml:space="preserve"><value>Enkola</value></data>
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>Okukankana</value></data>
@@ -478,7 +771,20 @@
   <data name="MacroAction_RumbleStop" xml:space="preserve"><value>Yimiriza okukankana</value></data>
   <data name="MacroAction_Type_RumbleTriggerStop" xml:space="preserve"><value>Yimiriza okukankana kwa trigger</value></data>
   <data name="MacroAction_RumbleTriggerStop" xml:space="preserve"><value>Yimiriza okukankana kwa trigger</value></data>
+  <data name="Macro_SetGyroEngaged_Mode_Label" xml:space="preserve"><value>Enkola</value></data>
+  <data name="MacroAction_Type_MouseRecenter" xml:space="preserve"><value>Zza mouse wakati</value></data>
+  <data name="MacroAction_MouseRecenter_Format" xml:space="preserve"><value>Zza mouse wakati: {0}</value></data>
+  <data name="Macro_CursorRecenterMode_Label" xml:space="preserve"><value>Enkola</value></data>
+  <data name="Macro_CursorPinMode_Label" xml:space="preserve"><value>Enkola</value></data>
+  <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Tambuza mouse ku kifo</value></data>
+  <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Tambuza mouse ku {0}, {1}</value></data>
+  <data name="MacroAction_RepeatKeyWhileHeld_Format" xml:space="preserve"><value>Ddamu {0} buli {1} ms</value></data>
+  <data name="Macro_RepeatInterval_Label" xml:space="preserve"><value>Ebbanga</value></data>
+  <data name="Macro_PickOnScreen" xml:space="preserve"><value>Londa ku ssirini</value></data>
+  <data name="Macro_CursorClampMode_Label" xml:space="preserve"><value>Enkola</value></data>
+  <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Kwata</value></data>
   <data name="Macro_RumbleStrengthLeft_Label" xml:space="preserve"><value>Motor ya kkono</value></data>
+  <data name="Macro_RumbleStrengthRight_Label" xml:space="preserve"><value>Motor ya ddyo</value></data>
 
   <!-- ═══ POV Directions ═══ -->
   <data name="POV_Centered" xml:space="preserve"><value>Wakati</value></data>
@@ -491,13 +797,60 @@
   <data name="POV_Left" xml:space="preserve"><value>Kkono</value></data>
   <data name="POV_UpLeft" xml:space="preserve"><value>Waggulu-Kkono</value></data>
   <data name="POV_Any" xml:space="preserve"><value>Oludda lwonna</value></data>
+  <data name="Mapping_Half" xml:space="preserve"><value>Ekitundu</value></data>
 
   <!-- ═══ Mapping ═══ -->
   <data name="Mapping_POV_Format" xml:space="preserve"><value>POV {0} {1}</value></data>
   <data name="Mapping_UnknownDevice" xml:space="preserve"><value>Ekyuma ekitamanyiddwa</value></data>
+  <data name="Mapping_TouchpadClick" xml:space="preserve"><value>Okunyiga touchpad</value></data>
+  <data name="Mapping_TouchpadFingerX_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} X</value></data>
+  <data name="Mapping_TouchpadFingerY_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} Y</value></data>
+  <data name="Mapping_TouchpadFingerTouch_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} okukwatako</value></data>
+  <data name="Mapping_TouchpadFingerXLeft_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} X (Ekitundu kya kkono)</value></data>
+  <data name="Mapping_TouchpadFingerXRight_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} X (Ekitundu kya ddyo)</value></data>
+  <data name="Mapping_TouchpadFingerYLeft_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} Y (Ekitundu kya kkono)</value></data>
+  <data name="Mapping_TouchpadFingerYRight_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} Y (Ekitundu kya ddyo)</value></data>
+  <data name="Mapping_TouchpadFingerTouchLeft_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} okukwatako (Ekitundu kya kkono)</value></data>
+  <data name="Mapping_TouchpadFingerTouchRight_Format" xml:space="preserve"><value>Touchpad {0} olugalo {1} okukwatako (Ekitundu kya ddyo)</value></data>
+  <data name="Mapping_TouchpadWindow_Upper" xml:space="preserve"><value>Ekitundu kya waggulu</value></data>
+  <data name="Mapping_TouchpadWindow_Lower" xml:space="preserve"><value>Ekitundu kya wansi</value></data>
 
   <!-- ═══ Touchpad Mapping Labels ═══ -->
   <data name="Mapping_TouchpadWindow_Center" xml:space="preserve"><value>Wakati</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeUp" xml:space="preserve"><value>Okusika waggulu</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeDown" xml:space="preserve"><value>Okusika wansi</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeLeft" xml:space="preserve"><value>Okusika kkono</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeRight" xml:space="preserve"><value>Okusika ddyo</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeNE" xml:space="preserve"><value>Okusika waggulu ku ddyo</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeNW" xml:space="preserve"><value>Okusika waggulu ku kkono</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeSE" xml:space="preserve"><value>Okusika wansi ku ddyo</value></data>
+  <data name="Mapping_TouchpadGesture_SwipeSW" xml:space="preserve"><value>Okusika wansi ku kkono</value></data>
+  <data name="Mapping_TouchpadGesture_Tap" xml:space="preserve"><value>Okukonya</value></data>
+  <data name="Mapping_TouchpadGesture_DoubleTap" xml:space="preserve"><value>Okukonya emirundi ebiri</value></data>
+  <data name="Mapping_TouchpadGesture_TripleTap" xml:space="preserve"><value>Okukonya emirundi esatu</value></data>
+  <data name="Mapping_TouchpadGesture_TouchLeft" xml:space="preserve"><value>Okukwatako ku kkono</value></data>
+  <data name="Mapping_TouchpadGesture_TouchRight" xml:space="preserve"><value>Okukwatako ku ddyo</value></data>
+  <data name="Mapping_TouchpadGesture_TouchTop" xml:space="preserve"><value>Okukwatako waggulu</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeUp" xml:space="preserve"><value>Okusika waggulu n'engalo bbiri</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeDown" xml:space="preserve"><value>Okusika wansi n'engalo bbiri</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeLeft" xml:space="preserve"><value>Okusika kkono n'engalo bbiri</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerSwipeRight" xml:space="preserve"><value>Okusika ddyo n'engalo bbiri</value></data>
+  <data name="Mapping_TouchpadGesture_TwoFingerTap" xml:space="preserve"><value>Okukonya n'engalo bbiri</value></data>
+  <data name="Mapping_TouchpadGesture_DPadUp" xml:space="preserve"><value>D-Pad waggulu</value></data>
+  <data name="Mapping_TouchpadGesture_DPadRight" xml:space="preserve"><value>D-Pad ddyo</value></data>
+  <data name="Mapping_TouchpadGesture_DPadDown" xml:space="preserve"><value>D-Pad wansi</value></data>
+  <data name="Mapping_TouchpadGesture_DPadLeft" xml:space="preserve"><value>D-Pad kkono</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeUp" xml:space="preserve"><value>Okusika waggulu n'engalo ssatu</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeDown" xml:space="preserve"><value>Okusika wansi n'engalo ssatu</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeLeft" xml:space="preserve"><value>Okusika kkono n'engalo ssatu</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerSwipeRight" xml:space="preserve"><value>Okusika ddyo n'engalo ssatu</value></data>
+  <data name="Mapping_TouchpadGesture_ThreeFingerTap" xml:space="preserve"><value>Okukonya n'engalo ssatu</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeUp" xml:space="preserve"><value>Okusika waggulu n'engalo nnya</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeDown" xml:space="preserve"><value>Okusika wansi n'engalo nnya</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeLeft" xml:space="preserve"><value>Okusika kkono n'engalo nnya</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerSwipeRight" xml:space="preserve"><value>Okusika ddyo n'engalo nnya</value></data>
+  <data name="Mapping_TouchpadGesture_FourFingerTap" xml:space="preserve"><value>Okukonya n'engalo nnya</value></data>
+  <data name="Mapping_TouchpadGesture_FiveFingerTap" xml:space="preserve"><value>Okukonya n'engalo ttaano</value></data>
 
   <!-- ═══ Touchpad Gesture Mapping Labels ═══ -->
 
@@ -505,6 +858,29 @@
   <data name="Pad_Touchpad_Mode_Both" xml:space="preserve"><value>Byombi</value></data>
   <data name="Pad_Touchpad_CustomGesture_OneFinger" xml:space="preserve"><value>Olugalo 1</value></data>
   <data name="Pad_Touchpad_CustomGesture_NFingers_Format" xml:space="preserve"><value>Engalo {0}</value></data>
+  <data name="Pad_Touchpad_StickDPadMode_Label" xml:space="preserve"><value>Enkola ya D-Pad</value></data>
+  <data name="Pad_Touchpad_StickDPadMode_FourWay" xml:space="preserve"><value>Enjuyi 4</value></data>
+  <data name="Pad_Touchpad_StickDPadMode_EightWay" xml:space="preserve"><value>Enjuyi 8</value></data>
+  <data name="Pad_Touchpad_PointerRegionSizeX" xml:space="preserve"><value>Obugazi bw'ekitundu</value></data>
+  <data name="Pad_Touchpad_PointerRegionSizeY" xml:space="preserve"><value>Obuwanvu bw'ekitundu</value></data>
+  <data name="Pad_Touchpad_PointerRegionCenterX" xml:space="preserve"><value>Wakati w'ekitundu X</value></data>
+  <data name="Pad_Touchpad_PointerRegionCenterY" xml:space="preserve"><value>Wakati w'ekitundu Y</value></data>
+  <data name="Pad_ResetTouchpadStickDPadMode" xml:space="preserve"><value>Zzaawo enkola ya D-Pad</value></data>
+  <data name="Pad_Touchpad_PointerResponse_Simple" xml:space="preserve"><value>Ennyangu</value></data>
+  <data name="Pad_Touchpad_TrackpadPadWidth" xml:space="preserve"><value>Obugazi bwa pad</value></data>
+  <data name="Pad_ResetTouchpadTrackpadPadWidth" xml:space="preserve"><value>Zzaawo obugazi bwa pad</value></data>
+  <data name="Pad_ResetTouchpadPointerRegionSizeX" xml:space="preserve"><value>Zzaawo obugazi bw'ekitundu</value></data>
+  <data name="Pad_ResetTouchpadPointerRegionSizeY" xml:space="preserve"><value>Zzaawo obuwanvu bw'ekitundu</value></data>
+  <data name="Pad_ResetTouchpadPointerRegionCenterX" xml:space="preserve"><value>Zzaawo wakati w'ekitundu X</value></data>
+  <data name="Pad_ResetTouchpadPointerRegionCenterY" xml:space="preserve"><value>Zzaawo wakati w'ekitundu Y</value></data>
+  <data name="Pad_ResetTouchpadFourWaySwipes" xml:space="preserve"><value>Zzaawo okusika mu njuyi 4</value></data>
+  <data name="Pad_ResetTouchpadTaps" xml:space="preserve"><value>Zzaawo okukonya / Okukonya emirundi ebiri / Okukonya emirundi esatu</value></data>
+  <data name="Pad_ResetTouchpadTwoFingerSwipes" xml:space="preserve"><value>Zzaawo okusika n'engalo bbiri</value></data>
+  <data name="Pad_ResetTouchpadThreeFinger" xml:space="preserve"><value>Zzaawo gestures z'engalo ssatu</value></data>
+  <data name="Pad_ResetTouchpadFourFinger" xml:space="preserve"><value>Zzaawo gestures z'engalo nnya</value></data>
+  <data name="Pad_ResetTouchpadFiveFinger" xml:space="preserve"><value>Zzaawo okukonya n'engalo ttaano</value></data>
+  <data name="Recorder_Title" xml:space="preserve"><value>Kwata gesture</value></data>
+  <data name="Recorder_TargetDevice_UnknownName" xml:space="preserve"><value>touchpad eno</value></data>
 
   <!-- Stick / D-pad output card -->
 
@@ -530,6 +906,9 @@
   <data name="Recorder_NameLabel" xml:space="preserve"><value>Erinnya</value></data>
   <data name="Recorder_NamePlaceholder" xml:space="preserve"><value>Tuuma gesture eno erinnya</value></data>
   <data name="Recorder_Error_NameEmpty" xml:space="preserve"><value>Erinnya lyetaagisa</value></data>
+  <data name="Recorder_Error_NoEngine" xml:space="preserve"><value>Yingini tekola. Tandika yingini nga tonnaba kukwata.</value></data>
+  <data name="Mapping_CapSenseLeftStickTouch" xml:space="preserve"><value>Okukwatako stick ya kkono</value></data>
+  <data name="Mapping_CapSenseRightStickTouch" xml:space="preserve"><value>Okukwatako stick ya ddyo</value></data>
 
   <data name="Settings_GyroAimEngageMode_Hold" xml:space="preserve"><value>Kwata</value></data>
   <data name="Settings_GyroEngageStickSide_Right" xml:space="preserve"><value>Stick ya ddyo</value></data>
@@ -540,20 +919,55 @@
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>Waggulu (Y+)</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>Omuzannyi</value></data>
   <data name="Pad_Gyro_Space_World" xml:space="preserve"><value>Ensi</value></data>
+  <data name="Pad_Gyro_Grip_Upright" xml:space="preserve"><value>Kiyimiridde</value></data>
+  <data name="Pad_Gyro_Grip_Header" xml:space="preserve"><value>Okukwata</value></data>
+  <data name="Pad_Gyro_ResetEngage_All_Tooltip" xml:space="preserve"><value>Zzaawo okutandika</value></data>
+  <data name="Pad_ResetMotionGrip" xml:space="preserve"><value>Zzaawo okukwata</value></data>
+  <data name="Pad_ResetGyroEasyAimThreshold" xml:space="preserve"><value>Zzaawo ekipimo kya Easy Aim</value></data>
+  <data name="Pad_ResetGyroAimEngageButton" xml:space="preserve"><value>Zzaawo eppeesa ly'okutandika aim</value></data>
+  <data name="Pad_ResetGyroAimEngageMode" xml:space="preserve"><value>Zzaawo enkola y'okutandika</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Ng'okutte</value></data>
   <data name="Pad_GyroActivation_Needs" xml:space="preserve"><value>Kyetaaga</value></data>
   <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Eppeesa lyonna</value></data>
   <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Buli ppeesa</value></data>
+  <data name="Pad_ResetGyroEngageStickSide" xml:space="preserve"><value>Zzaawo stick y'okutandika</value></data>
+  <data name="Pad_ResetGyroEngageStickDirection" xml:space="preserve"><value>Zzaawo oludda lw'okutandika</value></data>
+  <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Embiro za mouse X</value></data>
+  <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Embiro za mouse Y</value></data>
+  <data name="Mapping_MousePositionX" xml:space="preserve"><value>Ekifo kya mouse X</value></data>
+  <data name="Mapping_MousePositionY" xml:space="preserve"><value>Ekifo kya mouse Y</value></data>
 
   <!-- ═══ Device Object Names (gamepad) ═══ -->
   <data name="DevObj_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="DevObj_Back" xml:space="preserve"><value>Emabega</value></data>
+  <data name="DevObj_Start" xml:space="preserve"><value>Tandika</value></data>
+  <data name="DevObj_Select" xml:space="preserve"><value>Londa</value></data>
+  <data name="DevObj_Mode" xml:space="preserve"><value>Enkola</value></data>
+  <data name="DevObj_Reset" xml:space="preserve"><value>Zzaawo</value></data>
+  <data name="DevObj_ZTrigger" xml:space="preserve"><value>Trigger ya Z</value></data>
+  <data name="DevObj_RightDPad" xml:space="preserve"><value>D-pad ya ddyo</value></data>
+  <data name="DevObj_Arrow_Format" xml:space="preserve"><value>Akasaale ka {0}</value></data>
   <data name="DevObj_CButton_Format" xml:space="preserve"><value>C-{0}</value></data>
+  <data name="DevObj_LeftShoulder" xml:space="preserve"><value>Ekibegabega kya kkono</value></data>
+  <data name="DevObj_RightShoulder" xml:space="preserve"><value>Ekibegabega kya ddyo</value></data>
+  <data name="DevObj_LeftStickButton" xml:space="preserve"><value>Eppeesa lya stick ya kkono</value></data>
+  <data name="DevObj_RightStickButton" xml:space="preserve"><value>Eppeesa lya stick ya ddyo</value></data>
+  <data name="DevObj_XRotation" xml:space="preserve"><value>Okwetooloola X</value></data>
+  <data name="DevObj_YRotation" xml:space="preserve"><value>Okwetooloola Y</value></data>
+  <data name="DevObj_ZRotation" xml:space="preserve"><value>Okwetooloola Z</value></data>
 
   <!-- ═══ Device Object Names (raw joystick) ═══ -->
   <data name="DevObj_POV" xml:space="preserve"><value>POV</value></data>
   <data name="DevObj_POVN" xml:space="preserve"><value>POV {0}</value></data>
   <data name="DevObj_Button" xml:space="preserve"><value>Eppeesa {0}</value></data>
+  <data name="DevObj_Misc1" xml:space="preserve"><value>Gabana</value></data>
+  <data name="Key_Comma" xml:space="preserve"><value>Akakoma</value></data>
+  <data name="Key_Period" xml:space="preserve"><value>Akatonnyeze</value></data>
+  <data name="Profiles_ActiveProfile" xml:space="preserve"><value>Profile ekola:</value></data>
   <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows oba DSX</value></data>
+  <data name="Profiles_New" xml:space="preserve"><value>Profile empya</value></data>
+  <data name="Profiles_SaveAs" xml:space="preserve"><value>Tereka nga…</value></data>
+  <data name="Profiles_Edit" xml:space="preserve"><value>Kyusa…</value></data>
   <data name="Profiles_Card_NoGame" xml:space="preserve"><value>Tewali muzannyo gulondeddwa</value></data>
 
   <!-- ═══ Keyboard Key Names (OEM/Numpad operators: not already in VirtualKey section) ═══ -->
@@ -572,6 +986,9 @@
   <!-- ═══ Polling Frequency ═══ -->
   <data name="Dashboard_PollingHz_Format" xml:space="preserve"><value>{0:F0} Hz</value></data>
   <data name="Dashboard_PollingDash" xml:space="preserve"><value>–</value></data>
+  <data name="Pad_LeftMotorLabel" xml:space="preserve"><value>Motor ya kkono</value></data>
+  <data name="Pad_RightMotorLabel" xml:space="preserve"><value>Motor ya ddyo</value></data>
+  <data name="Pad_SwapMotors" xml:space="preserve"><value>Wanyisa motor ya kkono n'eya ddyo</value></data>
 
   <!-- ═══ Pad: Sticks/Triggers Settings ═══ -->
 
@@ -581,7 +998,20 @@
   <!-- ═══ Pad: Constant Force ═══ -->
   <data name="Pad_ConstantForce_X" xml:space="preserve"><value>X</value></data>
   <data name="Pad_ConstantForce_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Pad_ResetLeftMotor" xml:space="preserve"><value>Zzaawo motor ya kkono</value></data>
+  <data name="Pad_ResetRightMotor" xml:space="preserve"><value>Zzaawo motor ya ddyo</value></data>
+  <data name="Pad_ResetAudioLeftMotor" xml:space="preserve"><value>Zzaawo motor ya kkono</value></data>
+  <data name="Pad_ResetAudioRightMotor" xml:space="preserve"><value>Zzaawo motor ya ddyo</value></data>
+  <data name="Pad_ResetLeftTrigger" xml:space="preserve"><value>Zzaawo trigger ya kkono</value></data>
+  <data name="Pad_ResetRightTrigger" xml:space="preserve"><value>Zzaawo trigger ya ddyo</value></data>
+  <data name="Pad_ResetStrength" xml:space="preserve"><value>Zzaawo amaanyi</value></data>
+  <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Zzaawo langi emmyufu</value></data>
+  <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Zzaawo langi ya kiragala</value></data>
+  <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Zzaawo langi ya bbulu</value></data>
+  <data name="Macro_AddTriggerFromList" xml:space="preserve"><value>Gattako okuva ku lukalala</value></data>
   <data name="Macro_ClearTrigger" xml:space="preserve"><value>Ggyawo trigger</value></data>
+  <data name="Macro_RemoveTriggerInput" xml:space="preserve"><value>Ggyawo ekiyingizibwa</value></data>
+  <data name="Macro_LiveRecord_Placeholder" xml:space="preserve"><value>Nyiga ekiyingizibwa kyonna…</value></data>
 
   <!-- ═══ Pad: Reset Tooltips ═══ -->
 
@@ -591,6 +1021,25 @@
 
   <!-- ═══ Pad: Macro Hints ═══ -->
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Oludda</value></data>
+  <data name="Macro_AxisDirection_Any" xml:space="preserve"><value>Kyonna</value></data>
+  <data name="Btn_LeftShoulder" xml:space="preserve"><value>Ekibegabega kya kkono</value></data>
+  <data name="Btn_RightShoulder" xml:space="preserve"><value>Ekibegabega kya ddyo</value></data>
+  <data name="Btn_Back" xml:space="preserve"><value>Emabega</value></data>
+  <data name="Btn_Start" xml:space="preserve"><value>Tandika</value></data>
+  <data name="Btn_LeftStickButton" xml:space="preserve"><value>Eppeesa lya stick ya kkono</value></data>
+  <data name="Btn_RightStickButton" xml:space="preserve"><value>Eppeesa lya stick ya ddyo</value></data>
+  <data name="Btn_DPadUp" xml:space="preserve"><value>D-pad waggulu</value></data>
+  <data name="Btn_DPadDown" xml:space="preserve"><value>D-pad wansi</value></data>
+  <data name="Btn_DPadLeft" xml:space="preserve"><value>D-pad kkono</value></data>
+  <data name="Btn_DPadRight" xml:space="preserve"><value>D-pad ddyo</value></data>
+  <data name="Btn_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="Btn_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
+  <data name="Stick_LeftThumbstick" xml:space="preserve"><value>Stick ya kkono</value></data>
+  <data name="Stick_RightThumbstick" xml:space="preserve"><value>Stick ya ddyo</value></data>
+  <data name="Btn_LeftStickX" xml:space="preserve"><value>Stick ya kkono X</value></data>
+  <data name="Btn_LeftStickY" xml:space="preserve"><value>Stick ya kkono Y</value></data>
+  <data name="Btn_RightStickX" xml:space="preserve"><value>Stick ya ddyo X</value></data>
+  <data name="Btn_RightStickY" xml:space="preserve"><value>Stick ya ddyo Y</value></data>
 
   <!-- ═══ 3D View ═══ -->
 
@@ -599,10 +1048,13 @@
   <data name="Btn_Down" xml:space="preserve"><value>Wansi</value></data>
   <data name="Btn_Left" xml:space="preserve"><value>Kkono</value></data>
   <data name="Btn_Right" xml:space="preserve"><value>Ddyo</value></data>
+  <data name="Btn_Cross" xml:space="preserve"><value>Omusaalaba</value></data>
+  <data name="Btn_Circle" xml:space="preserve"><value>Enkulungo</value></data>
   <data name="Btn_L1" xml:space="preserve"><value>L1</value></data>
   <data name="Btn_R1" xml:space="preserve"><value>R1</value></data>
   <data name="Btn_L3" xml:space="preserve"><value>L3</value></data>
   <data name="Btn_R3" xml:space="preserve"><value>R3</value></data>
+  <data name="Btn_Share" xml:space="preserve"><value>Gabana</value></data>
   <data name="Btn_PS" xml:space="preserve"><value>PS</value></data>
   <data name="Btn_L" xml:space="preserve"><value>L</value></data>
   <data name="Btn_R" xml:space="preserve"><value>R</value></data>
@@ -612,8 +1064,21 @@
   <data name="Btn_GR" xml:space="preserve"><value>GR</value></data>
   <data name="Btn_Steam" xml:space="preserve"><value>Steam</value></data>
   <data name="Btn_C" xml:space="preserve"><value>C</value></data>
+  <data name="Btn_LeftPaddle" xml:space="preserve"><value>Eppeesa ery'emabega erya kkono</value></data>
+  <data name="Btn_RightPaddle" xml:space="preserve"><value>Eppeesa ery'emabega erya ddyo</value></data>
+  <data name="Btn_LeftFn" xml:space="preserve"><value>Fn ya kkono</value></data>
+  <data name="Btn_RightFn" xml:space="preserve"><value>Fn ya ddyo</value></data>
+  <data name="Btn_VrLeftA" xml:space="preserve"><value>A ya kkono</value></data>
+  <data name="Btn_VrLeftB" xml:space="preserve"><value>B ya kkono</value></data>
+  <data name="Btn_VrRightA" xml:space="preserve"><value>A ya ddyo</value></data>
+  <data name="Btn_VrRightB" xml:space="preserve"><value>B ya ddyo</value></data>
   <data name="Vr_LeftHand" xml:space="preserve"><value>Omukono ogwa kkono</value></data>
   <data name="Vr_RightHand" xml:space="preserve"><value>Omukono ogwa ddyo</value></data>
+  <data name="Key_LButton" xml:space="preserve"><value>Eppeesa lya mouse erya kkono</value></data>
+  <data name="Key_RButton" xml:space="preserve"><value>Eppeesa lya mouse erya ddyo</value></data>
+  <data name="Key_MButton" xml:space="preserve"><value>Eppeesa lya mouse erya wakati</value></data>
+  <data name="Key_XButton1" xml:space="preserve"><value>Eppeesa lya mouse X1</value></data>
+  <data name="Key_XButton2" xml:space="preserve"><value>Eppeesa lya mouse X2</value></data>
 
   <!-- ═══ Keyboard Key Labels ═══ -->
   <!-- Mouse VK buttons -->
@@ -621,10 +1086,30 @@
   <data name="Key_Control" xml:space="preserve"><value>Ctrl</value></data>
   <data name="Key_Alt" xml:space="preserve"><value>Alt</value></data>
   <data name="Key_Escape" xml:space="preserve"><value>Esc</value></data>
+  <data name="Key_Left" xml:space="preserve"><value>Akasaale ka kkono</value></data>
+  <data name="Key_Up" xml:space="preserve"><value>Akasaale ka waggulu</value></data>
+  <data name="Key_Right" xml:space="preserve"><value>Akasaale ka ddyo</value></data>
+  <data name="Key_Down" xml:space="preserve"><value>Akasaale ka wansi</value></data>
+  <data name="Key_Select" xml:space="preserve"><value>Londa</value></data>
+  <data name="Key_Delete" xml:space="preserve"><value>Sangula</value></data>
   <!-- Navigation -->
   <data name="Key_Help" xml:space="preserve"><value>Obuyambi</value></data>
+  <data name="Key_LWin" xml:space="preserve"><value>Windows ya kkono</value></data>
+  <data name="Key_RWin" xml:space="preserve"><value>Windows ya ddyo</value></data>
   <data name="Key_HankakuZenkaku" xml:space="preserve"><value>Hankaku/Zenkaku</value></data>
   <data name="Key_Kana" xml:space="preserve"><value>Kana</value></data>
+  <data name="AnalogKey_LeftSpace" xml:space="preserve"><value>Space ya kkono</value></data>
+  <data name="AnalogKey_RightSpace" xml:space="preserve"><value>Space ya ddyo</value></data>
+  <data name="AnalogKey_CenterFn" xml:space="preserve"><value>Fn ya wakati</value></data>
+  <data name="AnalogKey_RightFn" xml:space="preserve"><value>Fn ya ddyo</value></data>
+  <data name="Key_LeftShift" xml:space="preserve"><value>Shift ya kkono</value></data>
+  <data name="Key_RightShift" xml:space="preserve"><value>Shift ya ddyo</value></data>
+  <data name="Key_LeftCtrl" xml:space="preserve"><value>Ctrl ya kkono</value></data>
+  <data name="Key_RightCtrl" xml:space="preserve"><value>Ctrl ya ddyo</value></data>
+  <data name="Key_LeftAlt" xml:space="preserve"><value>Alt ya kkono</value></data>
+  <data name="Key_RightAlt" xml:space="preserve"><value>Alt ya ddyo</value></data>
+  <data name="Key_VolumeDown" xml:space="preserve"><value>Kendeeza eddoboozi</value></data>
+  <data name="Key_VolumeUp" xml:space="preserve"><value>Yongera eddoboozi</value></data>
   <!-- Windows keys -->
   <!-- Numpad -->
   <!-- Lock keys -->
@@ -638,6 +1123,8 @@
   <data name="Extended_Button_Format" xml:space="preserve"><value>Eppeesa {0}</value></data>
   <data name="Extended_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Extended_POV_Format" xml:space="preserve"><value>POV {0}</value></data>
+  <data name="MacroAxis_ZAxis" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="MacroAxis_ZRotation" xml:space="preserve"><value>Trigger ya ddyo</value></data>
 
   <!-- ═══ Macro Axis Target Labels ═══ -->
 
@@ -650,6 +1137,9 @@
   <!-- ═══ Audio Bass Rumble ═══ -->
   <data name="Settings_AudioRumble" xml:space="preserve"><value>Okukankana kw'eddoboozi</value></data>
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Okukankana okuva ku bass mu ddoboozi lya kompyuta</value></data>
+  <data name="Settings_AudioRumble_Enable" xml:space="preserve"><value>Kozesa okukankana kw'eddoboozi</value></data>
+  <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Motor ya kkono</value></data>
+  <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Motor ya ddyo</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Erinnya</value></data>
   <data name="Pad_Shift_DoNothing" xml:space="preserve"><value>Tokola kintu</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
@@ -663,16 +1153,25 @@
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Emabega</value></data>
   <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° okutuuka ku {1}°</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Eddoboozi</value></data>
+  <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Wakati</value></data>
+  <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Waggulu w'olutimbe</value></data>
+  <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Wansi w'olutimbe</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Eddoboozi</value></data>
+  <data name="Pad_Audio_SourceUnavailable" xml:space="preserve"><value>(Ekyuma ekitaliiwo)</value></data>
   <data name="Pad_Audio_Test" xml:space="preserve"><value>Gezesa</value></data>
+  <data name="Pad_Audio_StopAll" xml:space="preserve"><value>Yimiriza amaloboozi gonna</value></data>
+  <data name="MacroAction_Type_SoundStop" xml:space="preserve"><value>Yimiriza amaloboozi</value></data>
   <data name="Macro_Sound_File_Label" xml:space="preserve"><value>Fayiro y'eddoboozi</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Bulijjo</value></data>
+  <data name="Pad_Audio_Engage_Rumble" xml:space="preserve"><value>Ng'omuzannyo gukankana</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
   <data name="About_Ds4Audio" xml:space="preserve"><value>DS4AudioStreamer</value></data>
+  <data name="Status_ProfileImportFailed" xml:space="preserve"><value>Fayiro eno si profile ya PadForge esobola okusomebwa.</value></data>
   <data name="IconPicker_Images" xml:space="preserve"><value>Ebifaananyi</value></data>
   <data name="Emoji_Category_Hands" xml:space="preserve"><value>Emikono</value></data>
   <data name="Emoji_Category_Animals" xml:space="preserve"><value>Ebisolo</value></data>
   <data name="Emoji_Category_Food" xml:space="preserve"><value>Emmere</value></data>
+  <data name="Emoji_Category_Travel" xml:space="preserve"><value>Okutambula</value></data>
   <data name="Emoji_Category_Objects" xml:space="preserve"><value>Ebintu</value></data>
   <data name="Emoji_Category_Symbols" xml:space="preserve"><value>Obubonero</value></data>
   <data name="Mapping_MidiCc_Format" xml:space="preserve"><value>CC {0}</value></data>
@@ -683,6 +1182,10 @@
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge Touchpad</value>
   </data>
+  <data name="RemoteLink_PeerConnectedSuffix" xml:space="preserve"><value>(kiyungiddwa)</value></data>
+  <data name="RemoteLink_StatusConnecting" xml:space="preserve"><value>Tuyunga ku {0}:{1}…</value></data>
+  <data name="RemoteLink_StatusStartFailed" xml:space="preserve"><value>Okutandika kulemye: {0}</value></data>
+  <data name="RemoteLink_StatusConnectFailed" xml:space="preserve"><value>Okuyunga kulemye: {0}</value></data>
   <data name="PickSound_Title" xml:space="preserve"><value>Londa eddoboozi</value></data>
   <data name="PickSound_Subtitle" xml:space="preserve"><value>Eddoboozi livugira mu sipika ya controller, oba mu eya PC bw'eba nga tegirina.</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Kozesa Eddoboozi</value></data>
@@ -711,23 +1214,61 @@
   <data name="About_WiimoteLib" xml:space="preserve"><value>WiimoteLib</value></data>
   <data name="About_JoyconSinger" xml:space="preserve"><value>joycon-singer</value></data>
   <data name="WiiPair_FamilyWii" xml:space="preserve"><value>Nintendo Wii</value></data>
+  <data name="WiiPair_Searching" xml:space="preserve"><value>Tunoonya remote.</value></data>
+  <data name="WiiPair_NothingYet" xml:space="preserve"><value>Tewali controller ezuuliddwa kati. Kakasa nti ettaala eza bbulu zimyansa.</value></data>
+  <data name="WiiPair_SuccessFormat" xml:space="preserve"><value>{0} egattiddwa. Ejja kulabikira mu lukalala lw'ebyuma byo.</value></data>
+  <data name="WiiPair_NoBluetooth" xml:space="preserve"><value>Tewali Bluetooth radio ezuuliddwa. Yunga Bluetooth adapter ogezeeko nate.</value></data>
+  <data name="WiiPair_PsmUnavailable" xml:space="preserve"><value>Okugatta Wii tekusobodde kukuuma buyambi bwa PS3 Bluetooth nga buyimiriziddwa. Ggalawo ebikozesebwa ebirala ebya controller ogezeeko nate.</value></data>
+  <data name="WiiPair_Failed" xml:space="preserve"><value>Okugatta Wii tekusobodde kumalirizibwa. Gezaako nate.</value></data>
   <data name="WiiPair_Done" xml:space="preserve"><value>Kiwedde</value></data>
   <data name="WiiPair_FamilyDs3" xml:space="preserve"><value>Sony DualShock 3</value></data>
   <data name="About_OpenVR" xml:space="preserve"><value>OpenVR API</value></data>
+  <data name="Vr_Status_Running" xml:space="preserve"><value>Ekola</value></data>
+  <data name="Vr_Status_DriverConnected" xml:space="preserve"><value>Ekola, driver eyungiddwa</value></data>
   <data name="MovePair_Family" xml:space="preserve"><value>PlayStation Move / Navigation</value></data>
+  <data name="SerialPair_Added" xml:space="preserve"><value>Controller ezigattiddwako</value></data>
+  <data name="SerialPair_AddedFormat" xml:space="preserve"><value>{0} egattiddwako ku {1}.</value></data>
+  <data name="SerialPair_NoPorts" xml:space="preserve"><value>Tewali COM port esangiddwa.</value></data>
+  <data name="SerialPair_Full" xml:space="preserve"><value>PadForge esoma controller za serial okutuuka ku 16. Ggyawo emu osobole okugattako endala.</value></data>
   <data name="DjiPair_Address" xml:space="preserve"><value>Endagiriro</value></data>
+  <data name="DjiPair_Added" xml:space="preserve"><value>Remote ezigattiddwako</value></data>
+  <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Remote eri ku {0} egattiddwako.</value></data>
+  <data name="DjiPair_Full" xml:space="preserve"><value>PadForge esoma remote okutuuka ku 8 ku network. Ggyawo emu osobole okugattako endala.</value></data>
+  <data name="MovePair_NoUsb" xml:space="preserve"><value>Tewali PlayStation Move oba Navigation controller ezuuliddwa ku USB. Gyunge ne waya ya USB ogezeeko nate.</value></data>
+  <data name="Ds3Pair_Working" xml:space="preserve"><value>Controller etegekebwa. Gikuume ng'eyungiddwa ku USB.</value></data>
+  <data name="Ds3Pair_Success" xml:space="preserve"><value>Etegese. Ggyamu controller onyige button ya PS. Ejja kulabikira mu lukalala lw'ebyuma byo.</value></data>
+  <data name="Ds3Pair_NoUsb" xml:space="preserve"><value>Tewali DualShock 3 ezuuliddwa ku USB. Gyunge ne waya ya USB ogezeeko nate.</value></data>
+  <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Driver ya Bluetooth eya controller za PlayStation tesobodde kuteekebwamu.</value></data>
+  <data name="Ds3Pair_Failed" xml:space="preserve"><value>Okugatta tekuwedde. Omutendera ogulemye gulagiddwa waggulu.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Ggalawo</value></data>
+  <data name="Nfc_Title" xml:space="preserve"><value>Tag za NFC</value></data>
+  <data name="Nfc_TapPrompt" xml:space="preserve"><value>Kwasa tag ku reader.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Erinnya</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>Tuuma tag eno erinnya</value></data>
   <data name="Nfc_RegisterButton" xml:space="preserve"><value>Wandiisa</value></data>
+  <data name="Nfc_RegisteredTagsHeader" xml:space="preserve"><value>Ezawandiisiddwa</value></data>
+  <data name="Nfc_TagCaptured" xml:space="preserve"><value>Tag ekwatiddwa. Wandiika erinnya onyige Wandiisa. Kwasa tag endala okugiwaanyisa.</value></data>
+  <data name="Nfc_RegisteredFormat" xml:space="preserve"><value>“{0}” ewandiisiddwa. Kwasa tag endala okwongerako.</value></data>
+  <data name="Nfc_ManageButton" xml:space="preserve"><value>Wandiisa / Ddukanya tag za NFC</value></data>
+  <data name="DeviceType_HandheldButtons" xml:space="preserve"><value>Amapeesa ga Handheld</value></data>
+  <data name="DeviceType_VrController" xml:space="preserve"><value>Controller ya VR</value></data>
+  <data name="DeviceType_AnalogKeyboard" xml:space="preserve"><value>Kiibodi ya analog</value></data>
+  <data name="DeviceType_WebMenus" xml:space="preserve"><value>Menu za Web</value></data>
+  <data name="DeviceType_PeripheralLighting" xml:space="preserve"><value>Ettaala</value></data>
+  <data name="Handheld_ManageButton" xml:space="preserve"><value>Yiga / Ddukanya amapeesa agakwekeddwa</value></data>
   <data name="Handheld_Title" xml:space="preserve"><value>Amapeesa agakwekeddwa</value></data>
+  <data name="Handheld_Intro" xml:space="preserve"><value>Yigiriza PadForge button Windows gy'etalaga nga controller. Ginyige bw'osabibwa.</value></data>
+  <data name="Handheld_PhasePress" xml:space="preserve"><value>Nyiga button era ogikwate kaakano.</value></data>
   <data name="Handheld_PhaseRelease" xml:space="preserve"><value>Leka button.</value></data>
   <data name="Handheld_Step_Format" xml:space="preserve"><value>Omutendera {0} ku {1}</value></data>
+  <data name="Handheld_NothingFound" xml:space="preserve"><value>Tewali nkyukakyuka erabiddwa. Londa Tandika Buggya, oluvannyuma onyige button era ogikwate bw'osabibwa.</value></data>
+  <data name="Handheld_Captured" xml:space="preserve"><value>Button ekwatiddwa. Wandiika erinnya onyige Wandiisa.</value></data>
   <data name="Handheld_SourceLabel" xml:space="preserve"><value>Ensibuko</value></data>
   <data name="Handheld_NameLabel" xml:space="preserve"><value>Erinnya</value></data>
   <data name="Handheld_NamePlaceholder" xml:space="preserve"><value>Tuuma button eno erinnya</value></data>
   <data name="Handheld_RegisterButton" xml:space="preserve"><value>Wandiisa</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Tandika Buggya</value></data>
+  <data name="Handheld_NoneLearned" xml:space="preserve"><value>Tewali button eyigiddwa kati.</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Kkono</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Ddyo</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Waggulu</value></data>
@@ -735,13 +1276,28 @@
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Ebifaananyi</value></data>
   <data name="Macro_Dreamcast_AddPicture" xml:space="preserve"><value>Yongerako ekifaananyi…</value></data>
   <data name="Macro_Dreamcast_RemoveTooltip" xml:space="preserve"><value>Ggyawo ekifaananyi</value></data>
+  <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Emirundi gy'okuddiramu</value></data>
   <data name="Pad_Mapping_MotionSpeed_Name" xml:space="preserve"><value>Embiro</value></data>
+  <data name="Pad_Mapping_MotionAngle_Name" xml:space="preserve"><value>Enkoona</value></data>
+  <data name="Pad_Mapping_MotionTopSpeed" xml:space="preserve"><value>Embiro ezisinga</value></data>
+  <data name="Pad_Mapping_MotionStartSpeed" xml:space="preserve"><value>Embiro ez'okutandika</value></data>
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Ebisindikibwa</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>Noonya emizannyo</value></data>
   <data name="Workshop_Games" xml:space="preserve"><value>Emizannyo</value></data>
+  <data name="Workshop_NoGamesFound" xml:space="preserve"><value>Tewali mizannyo egizuuliddwa ku Steam store.</value></data>
+  <data name="Workshop_SearchingSteam" xml:space="preserve"><value>Enoonya ku Steam…</value></data>
+  <data name="Workshop_Sort_Newest" xml:space="preserve"><value>Ebisinga obupya</value></data>
+  <data name="Workshop_Sort_Votes" xml:space="preserve"><value>Ebisinga obululu</value></data>
+  <data name="Workshop_Found_Format" xml:space="preserve"><value>Ebizuuliddwa: {0}</value></data>
+  <data name="Workshop_ShowingOf_Format" xml:space="preserve"><value>Kiraga {0} ku {1}</value></data>
   <data name="Workshop_BackToSearch" xml:space="preserve"><value>Noonya emizannyo</value></data>
   <data name="Workshop_TimeToday" xml:space="preserve"><value>leero</value></data>
+  <data name="Workshop_Votes_Format" xml:space="preserve"><value>Obululu: {0}</value></data>
+  <data name="Workshop_TagAll" xml:space="preserve"><value>Byonna</value></data>
+  <data name="Workshop_ErrorTitle" xml:space="preserve"><value>Steam tesobola kutuukibwako</value></data>
+  <data name="Workshop_ErrorBody" xml:space="preserve"><value>Tetusobodde kutuuka ku Steam. Kebera okuyunga kwo. Profile z'omaze okuyingiza zikyakola: ziri ku PC eno.</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>Gezaako nate</value></data>
+  <data name="Workshop_LegacyOpenButton" xml:space="preserve"><value>Ggulawo mu Steam Workshop</value></data>
   <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>Profile ya Workshop</value></data>
   <data name="Workshop_DefaultMacroName" xml:space="preserve"><value>Macro ya Workshop</value></data>
   <data name="Workshop_Macro_Hold_Format" xml:space="preserve"><value>Kwata {0} ({1})</value></data>
@@ -751,20 +1307,38 @@
   <data name="Workshop_HoldMacroName_Format" xml:space="preserve"><value>{0} (okukwata)</value></data>
   <data name="Common_ReleaseMacroName_Format" xml:space="preserve"><value>{0} (okuta)</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Tereka profile</value></data>
+  <data name="Workshop_SaveAndApply" xml:space="preserve"><value>Tereka era okozese</value></data>
+  <data name="Workshop_Tr_RowEmitted" xml:space="preserve"><value>kivvuunuddwa</value></data>
+  <data name="Workshop_Tr_MacroEmitted" xml:space="preserve"><value>kivvuunuddwa nga macro</value></data>
+  <data name="Workshop_Tr_UnknownKey" xml:space="preserve"><value>ekisumuluzo ekitamanyiddwa {0}</value></data>
+  <data name="Status_WorkshopNoImportedProfiles" xml:space="preserve"><value>Tewali profile eyingiziddwa okuva mu Steam Workshop kati</value></data>
+  <data name="Status_WorkshopCheckingUpdates" xml:space="preserve"><value>Ekebera Steam Workshop oba waliwo ebipya…</value></data>
+  <data name="Workshop_UpdatesTitle" xml:space="preserve"><value>Ebipya mu Workshop</value></data>
+  <data name="Macro_TriggerHoldMs_Label" xml:space="preserve"><value>Ebbanga ly'okukwata</value></data>
+  <data name="Macro_CycleSteps_Label" xml:space="preserve"><value>Emitendera</value></data>
+  <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Ekyuma kyonna)</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Erinnya lya menu</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stick ya kkono</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Stick ya ddyo</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Ekitundu kya kkono</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Ekitundu kya ddyo</value></data>
+  <data name="Menu_Cells" xml:space="preserve"><value>Obusenge</value></data>
+  <data name="Menu_HasCenter" xml:space="preserve"><value>Akasenge ak'wakati</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Obunene</value></data>
+  <data name="Menu_CellIndex_Format" xml:space="preserve"><value>Akasenge {0}</value></data>
   <data name="Menu_AddCell" xml:space="preserve"><value>Yongerako akasenge</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Wakati</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Tewali</value></data>
+  <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menu {0} Akasenge {1}</value></data>
   <data name="Pad_Section_Hands" xml:space="preserve"><value>Emikono</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger ya kkono</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerRight" xml:space="preserve"><value>Trigger ya ddyo</value></data>
   <data name="Pad_RumbleAudio_Test" xml:space="preserve"><value>Gezesa</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Yimiriza</value></data>
+  <data name="Mapping_AnyNfcTag" xml:space="preserve"><value>Tag yonna eya NFC</value></data>
+  <data name="Mapping_NfcTagNamed" xml:space="preserve"><value>Tag ya NFC: {0}</value></data>
+  <data name="Mapping_AnyVoicePhrase" xml:space="preserve"><value>Ekigambo kyonna eky'eddoboozi</value></data>
+  <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Ekigambo ky'eddoboozi: {0}</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Fuluma</value></data>
   <data name="About_Libinput" xml:space="preserve">
     <value>libinput</value>
@@ -779,6 +1353,8 @@
     <value>ds4mac</value>
   </data>
   <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="Starter_Fighting_Name" xml:space="preserve"><value>Emizannyo gy'okulwana</value></data>
+  <data name="Starter_OutputKeyboardMouse" xml:space="preserve"><value>Kiibodi + Mouse</value></data>
   <data name="Pad_Audio_Crossfeed_Low" xml:space="preserve"><value>Wansi</value></data>
   <data name="Pad_Audio_Crossfeed_Middle" xml:space="preserve"><value>Wakati</value></data>
   <data name="Pad_Audio_Crossfeed_High" xml:space="preserve"><value>Waggulu</value></data>
@@ -795,11 +1371,15 @@
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: bbaatule esigaddeko {1}%</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: ejjudde</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Si kati</value></data>
+  <data name="Voice_AnyPhrase" xml:space="preserve"><value>Ekigambo kyonna</value></data>
+  <data name="Voice_ModeLabel" xml:space="preserve"><value>Okuwuliriza</value></data>
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Bulijjo</value></data>
+  <data name="Voice_PhraseLabel" xml:space="preserve"><value>Ekigambo</value></data>
   <data name="Voice_PhrasePlaceholder" xml:space="preserve"><value>Ekigambo eky'okwogera</value></data>
   <data name="Voice_NameLabel" xml:space="preserve"><value>Erinnya</value></data>
   <data name="Voice_NamePlaceholder" xml:space="preserve"><value>Erinnya ly'eppeesa</value></data>
   <data name="Voice_RegisterButton" xml:space="preserve"><value>Wandiisa</value></data>
+  <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Ebigambo</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Akazindaalo</value></data>
   <data name="About_Colore" xml:space="preserve">
     <value>Colore</value>
@@ -819,6 +1399,7 @@
     <value>Kiibodi yokka</value>
   </data>
   <data name="Pad_Kbm_Caps_Buttons_Format" xml:space="preserve"><value>Eppeesa: {0}</value></data>
+  <data name="Pad_Kbm_Caps_Wheel" xml:space="preserve"><value>Nnamuziga</value></data>
   <data name="Pad_Mapping_Scope_All" xml:space="preserve">
     <value>Byonna</value>
   </data>
@@ -831,6 +1412,13 @@
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>Tulindirira PC endala…</value>
   </data>
+  <data name="Pad_SteeringAngleRumble_LX" xml:space="preserve"><value>Stick ya kkono X</value></data>
+  <data name="Pad_SteeringAngleRumble_LY" xml:space="preserve"><value>Stick ya kkono Y</value></data>
+  <data name="Pad_SteeringAngleRumble_RX" xml:space="preserve"><value>Stick ya ddyo X</value></data>
+  <data name="Pad_SteeringAngleRumble_RY" xml:space="preserve"><value>Stick ya ddyo Y</value></data>
+  <data name="Status_SteamCmdTimedOut" xml:space="preserve"><value>steamcmd teyamaliriza mu ddakiika 60.</value></data>
+  <data name="Status_HidHideFilterStillListed" xml:space="preserve"><value>HidHide ekyali mu lukalala nga class filter, n'olwekyo driver yalekeddwa mu kifo kyayo.</value></data>
+  <data name="Status_RemovingLegacyDrivers" xml:space="preserve"><value>Eggyawo driver enkadde…</value></data>
   <data name="About_Nefcon" xml:space="preserve"><value>nefcon</value></data>
   <data name="About_AntiMicroX" xml:space="preserve"><value>AntiMicroX</value></data>
   <data name="About_AudioEndPointLibrary" xml:space="preserve"><value>AudioEndPointLibrary</value></data>
@@ -875,37 +1463,133 @@
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
   <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Endutimbe za kiibodi</value></data>
+  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Ewandiika ku ndutimbe eziri mu kiibodi za Logitech GamePanel ne ku Mad Catz S.T.R.I.K.E. 7, ne ku ssimu ng'eyita mu Logitech Arx Control: pulofayiro, essaawa, obudde bw'ozannye, stopwatch, ekifaananyi, oba langi ya lightbar ya DualShock 4 oba DualSense. Buli lutimbe lufuna olunyiriri lwalwo ku lupapula Ebyuma, w'olondera ky'eraga. Kiizi eziri ku mabbali g'olutimbe ge mapeesa g'olunyiriri lwalwo.</value></data>
+  <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kozesa endutimbe za kiibodi</value></data>
+  <data name="Settings_KeyboardScreensTooltip" xml:space="preserve"><value>Ewandiika ku ndutimbe za Logitech G15, G15 v2, G510, G13, Z-10, GamePanel ne G19, ku Arx Control, ne ku Mad Catz S.T.R.I.K.E. 7. Logitech Gaming Software bw'eba ekola, PadForge ewandiika ng'eyita mu yo. Awatali yo, PadForge ewandiika ku ndutimbe za langi emu ng'ekozesa HID, era eyunga WinUSB ku interface y'olutimbe lwa G19. Bw'okizikiza, olutimbe lwa G19 luddizibwa Windows.</value></data>
+  <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Olutimbe lwa langi emu…</value></data>
+  <data name="KeyboardScreens_Configure_Color" xml:space="preserve"><value>Olutimbe lwa langi…</value></data>
   <data name="KeyboardScreens_Configure_Arx" xml:space="preserve"><value>Arx Control…</value></data>
   <data name="KeyboardScreens_Configure_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7…</value></data>
+  <data name="KeyboardScreens_DownloadStrike7" xml:space="preserve"><value>Wanula Strike7API.dll</value></data>
+  <data name="KeyboardScreens_DownloadStrike7_Tooltip" xml:space="preserve"><value>Ewanula SDK ya Mad Catz S.T.R.I.K.E. 7 okuva ku seva ya AIDA64, egyekebejja ng'egigeraageranya ne SHA-256 yaayo emanyiddwa, era ekuuma Strike7API.dll eya 64-bit yokka mu folda ya PadForge ey'akaseera.</value></data>
   <data name="KeyboardScreens_PickStrike7" xml:space="preserve"><value>Londa Strike7API.dll…</value></data>
+  <data name="KeyboardScreens_InstallVc2008" xml:space="preserve"><value>Teekamu Visual C++ 2008 Runtime</value></data>
+  <data name="KeyboardScreens_InstallVc2008_Tooltip" xml:space="preserve"><value>Ewanula Visual C++ 2008 SP1 Redistributable ya Microsoft eya Windows 64-bit, Strike7API.dll gy'eetaaga, ekebera omukono gwa Microsoft ogugiriko, era egiteekamu.</value></data>
+  <data name="KeyboardScreens_Strike7LibraryFilter" xml:space="preserve"><value>Strike7API.dll|Strike7API.dll|Library (*.dll)|*.dll</value></data>
+  <data name="KeyboardScreens_Kind_Monochrome" xml:space="preserve"><value>Olutimbe lwa langi emu</value></data>
+  <data name="KeyboardScreens_Kind_Color" xml:space="preserve"><value>Olutimbe lwa langi</value></data>
   <data name="KeyboardScreens_Kind_Arx" xml:space="preserve"><value>Arx Control</value></data>
   <data name="KeyboardScreens_Kind_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Mode_Off" xml:space="preserve"><value>Kizikiddwa</value></data>
   <data name="KeyboardScreens_Mode_Lightbar" xml:space="preserve"><value>Langi ya lightbar</value></data>
   <data name="KeyboardScreens_Mode_OfflineDevices" xml:space="preserve"><value>Ebyuma Ebitayungiddwa</value></data>
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Byonna biyungiddwa</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="KeyboardScreens_Status_Off" xml:space="preserve"><value>kizikiddwa</value></data>
+  <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>ng'eyita mu Logitech Gaming Software</value></data>
+  <data name="KeyboardScreens_Status_Direct_Format" xml:space="preserve"><value>butereevu ku {0}</value></data>
+  <data name="KeyboardScreens_Status_G19Preparing" xml:space="preserve"><value>eyunga WinUSB ku lutimbe lwa G19</value></data>
+  <data name="KeyboardScreens_Status_G19OtherDriver_Format" xml:space="preserve"><value>olutimbe lwa G19 luli ku driver endala ({0}), n'olwekyo tandika Logitech Gaming Software</value></data>
+  <data name="KeyboardScreens_Status_G19ForeignDriver_Format" xml:space="preserve"><value>olutimbe lwa G19 luli ku driver ya pulogulaamu endala ({0}), PadForge gy'erekera awo</value></data>
+  <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>yeetaaga Logitech Gaming Software 8.52 oba empya okusingawo</value></data>
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>tandika Logitech Gaming Software</value></data>
+  <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>erindirira essimu erimu Arx Control</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>ku ssimu</value></data>
+  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>yeetaaga Strike7API.dll, n'olwekyo giwanule oba olonde kkopi</value></data>
+  <data name="KeyboardScreens_Status_Strike7Changed" xml:space="preserve"><value>Strike7API.dll eyawanulwa ekyuse, n'olwekyo ddamu ogiwanule</value></data>
+  <data name="KeyboardScreens_Status_Strike7NeedsRuntime" xml:space="preserve"><value>yeetaaga Visual C++ 2008 runtime ya Microsoft</value></data>
+  <data name="KeyboardScreens_Status_Strike7LoadFailed" xml:space="preserve"><value>Strike7API.dll tesobodde kutandika</value></data>
+  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>tandika pulogulaamu ya S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>londa PadForge ku ssirini ya V.E.N.O.M.</value></data>
+  <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>ku ssirini ya V.E.N.O.M.</value></data>
+  <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>tewali lutimbe luzuuliddwa</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, tewali langi ya lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, tewali kifaananyi kirondeddwa</value></data>
+  <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software bw'eba ekola, buli lutimbe lwa kika kino lulaga ekifaananyi ekyateekebwa ku {0}.</value></data>
+  <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Olutimbe lwa kiibodi</value></data>
+  <data name="KeyboardScreenKey_Mono_Format" xml:space="preserve"><value>Kiizi y'olutimbe {0}</value></data>
+  <data name="KeyboardScreenKey_Applet" xml:space="preserve"><value>Kiizi ya applet</value></data>
+  <data name="KeyboardScreenKey_G19Left" xml:space="preserve"><value>Olutimbe kkono</value></data>
+  <data name="KeyboardScreenKey_G19Right" xml:space="preserve"><value>Olutimbe ddyo</value></data>
+  <data name="KeyboardScreenKey_G19Ok" xml:space="preserve"><value>Olutimbe OK</value></data>
+  <data name="KeyboardScreenKey_G19Cancel" xml:space="preserve"><value>Olutimbe sazaamu</value></data>
+  <data name="KeyboardScreenKey_G19Up" xml:space="preserve"><value>Olutimbe waggulu</value></data>
+  <data name="KeyboardScreenKey_G19Down" xml:space="preserve"><value>Olutimbe wansi</value></data>
+  <data name="KeyboardScreenKey_G19Menu" xml:space="preserve"><value>Menu y'olutimbe</value></data>
+  <data name="KeyboardScreenKey_G19Settings" xml:space="preserve"><value>Ensengeka z'olutimbe</value></data>
+  <data name="KeyboardScreen_Hint_Off" xml:space="preserve"><value>PadForge teraga kintu kyonna, era applet yaayo eva ku lutimbe. Mu Logitech Gaming Software, kiizi z'olutimbe zituuka ku PadForge nga applet yaayo eri mu maaso kyokka, n'olwekyo zeetaaga enkola endala.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName" xml:space="preserve"><value>Olutimbe lulaga erinnya lya pulofayiro ekola era lugoberera buli pulofayiro lw'ekyusibwa.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>Olutimbe lulaga ekifo kya pulofayiro ekola mu lukalala lwa pulofayiro. Pulofayiro Default eri ku 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>Olutimbe lulaga ekifaananyi kya pulofayiro ekola, oba erinnya lyayo bw'eba terina kifaananyi. Buli pulofayiro ekuuma ekifaananyi kyayo.</value></data>
+  <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>Olutimbe lulaga essaawa.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch" xml:space="preserve"><value>Olutimbe lulaga stopwatch, macro Stopwatch gy'etandika, gy'eyimiriza era gy'ezzaayo ku zeero. Buli lutimbe lulaga stopwatch y'emu.</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Oludda</value></data>
+  <data name="Macro_Pan_Step" xml:space="preserve"><value>Eddaala</value></data>
   <data name="Common_Pixels" xml:space="preserve"><value>px</value></data>
   <data name="DeviceType_NovintFalcon" xml:space="preserve"><value>Novint Falcon</value></data>
+  <data name="Devices_FalconHandle" xml:space="preserve"><value>Omukonda</value></data>
+  <data name="Devices_GameModTriggers_Format" xml:space="preserve"><value>{0} etereeza triggers za controller eno.</value></data>
+  <data name="Devices_GameModLights_Format" xml:space="preserve"><value>{0} etereeza ettaala za controller eno.</value></data>
   <data name="Devices_GameModPeripheralLights_Format" xml:space="preserve"><value>{0} etereeza ettaala z'ekyuma kino.</value></data>
+  <data name="Devices_GameModTriggersAndLights_Format" xml:space="preserve"><value>{0} etereeza triggers n'ettaala za controller eno.</value></data>
+  <data name="Devices_GameModImpulse_Format" xml:space="preserve"><value>{0} ekankanya impulse triggers za controller eno.</value></data>
   <data name="Falcon_Axis_LeftRight" xml:space="preserve"><value>Kkono/Ddyo</value></data>
   <data name="Falcon_Axis_UpDown" xml:space="preserve"><value>Waggulu/Wansi</value></data>
   <data name="Falcon_Axis_InOut" xml:space="preserve"><value>Munda/Wabweru</value></data>
   <data name="Falcon_Name_Format" xml:space="preserve"><value>Falcon {0}</value></data>
   <data name="Falcon_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Falcon_Status_Library_Format" xml:space="preserve"><value>Force Dimension SDK {0}, eggyiddwa mu {1}</value></data>
+  <data name="Falcon_Status_PickNotLoaded" xml:space="preserve"><value>dhd64.dll gy'olonze tesobodde kutandika, n'olwekyo PadForge ekozesa kkopi eri waggulu.</value></data>
+  <data name="Falcon_Status_Arm64" xml:space="preserve"><value>Library ya Force Dimension ekola mu x64 ya PadForge yokka.</value></data>
+  <data name="Falcon_Status_LoadFailed" xml:space="preserve"><value>dhd64.dll ezuuliddwa naye tesobodde kutandika.</value></data>
+  <data name="Falcon_Status_NotLibrary" xml:space="preserve"><value>dhd64.dll eyo si ye library ya Force Dimension PadForge gy'esuubira.</value></data>
+  <data name="Falcon_Status_NoSdk" xml:space="preserve"><value>Tewali SDK ya Force Dimension ku PC eno. Gifune ku lupapula lwa Force Dimension olw'okuwanula, oba olonde dhd64.dll yaayo.</value></data>
+  <data name="Falcon_Status_Home" xml:space="preserve"><value>sika omukonda ookumalako ebweru, olwo ogusindike ookumalako munda, okuguzza mu kifo kyagwo</value></data>
+  <data name="Falcon_Status_Rate_Format" xml:space="preserve"><value>ekola ku {0:0.0} kHz</value></data>
+  <data name="Falcon_Status_Open" xml:space="preserve"><value>eggule</value></data>
+  <data name="Falcon_Status_InUse" xml:space="preserve"><value>Falcon eggule mu pulogulaamu endala, nga FalconJoyForce oba ebikozesebwa bya Force Dimension. Giggalire eyo.</value></data>
+  <data name="Falcon_Status_NoDriver" xml:space="preserve"><value>Falcon eyungiddwa naye terina driver. Teekamu driver ya Falcon egiwa eya Force Dimension.</value></data>
+  <data name="Falcon_Status_NotFound" xml:space="preserve"><value>Tewali Falcon ezuuliddwa. Yunga amasannyalaze gaayo ne waya yaayo eya USB.</value></data>
   <data name="Falcon_PickLibrary" xml:space="preserve"><value>Londa dhd64.dll…</value></data>
+  <data name="Falcon_LibraryFilter" xml:space="preserve"><value>dhd64.dll|dhd64.dll|Library (*.dll)|*.dll</value></data>
+  <data name="Falcon_InstallDriver" xml:space="preserve"><value>Teekamu driver ya Falcon</value></data>
+  <data name="Falcon_OpenDownload" xml:space="preserve"><value>Funa SDK ya Force Dimension</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Eggulawo olupapula lwa Force Dimension olw'okuwanula SDK mu browser yo. PadForge ekozesa SDK gy'oteekamu era tegiweereza na kitundu.</value></data>
+  <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Tambuza omukonda ku buli ludda okutuuka w'akoma…</value></data>
+  <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>Kiwedde. {0}</value></data>
+  <data name="Falcon_Calibrate_Closed" xml:space="preserve"><value>Falcon eggaddwa nga okupima tekunnaggwa.</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
+  <data name="Settings_Falcon" xml:space="preserve"><value>Kozesa Novint Falcon</value></data>
+  <data name="Status_InstallingFalconDriver" xml:space="preserve"><value>Eteekamu driver ya Falcon eya Force Dimension…</value></data>
+  <data name="Status_FalconNotPluggedIn" xml:space="preserve"><value>Tewali Falcon eyungiddwa.</value></data>
+  <data name="Status_FalconDriverNotBound" xml:space="preserve"><value>Driver eteekeddwamu, naye Falcon tennagikozesa. Ggyako Falcon oddemu ogiyunge.</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>Okusamba, okukankanya, okunyweza, okusooka, obuzito</value></data>
+  <data name="Pad_Falcon_ResetAll" xml:space="preserve"><value>Zzaawo Novint Falcon</value></data>
   <data name="Pad_Falcon_Button1" xml:space="preserve"><value>Eppeesa 1</value></data>
   <data name="Pad_Falcon_Button2" xml:space="preserve"><value>Eppeesa 2</value></data>
   <data name="Pad_Falcon_Button3" xml:space="preserve"><value>Eppeesa 3</value></data>
   <data name="Pad_Falcon_Button4" xml:space="preserve"><value>Eppeesa 4</value></data>
+  <data name="Pad_Falcon_Kick" xml:space="preserve"><value>Amaanyi g'okusamba</value></data>
+  <data name="Pad_Falcon_ResetKick" xml:space="preserve"><value>Zzaawo amaanyi g'okusamba</value></data>
+  <data name="Pad_Falcon_Shake" xml:space="preserve"><value>Amaanyi g'okukankana</value></data>
+  <data name="Pad_Falcon_ResetShake" xml:space="preserve"><value>Zzaawo amaanyi g'okukankana</value></data>
+  <data name="Pad_Falcon_BraceButton_Tooltip" xml:space="preserve"><value>Eppeesa lino bwe linyigibwa ne lisigala, okuyimirira kukendeera okutuuka ku bitundu 30 ku 100 olw'okutereeza okutono.</value></data>
+  <data name="Pad_Falcon_Gravity_Tooltip" xml:space="preserve"><value>Obuzito bw'omukonda Falcon bw'ewanirira, mu bitundu ku 100 eby'amaanyi ga gravity agaabulijjo.</value></data>
+  <data name="Pad_Falcon_ForceCap" xml:space="preserve"><value>Ekkomo ly'amaanyi</value></data>
+  <data name="Pad_Falcon_ForceCap_Tooltip" xml:space="preserve"><value>Amaanyi agasinga Falcon g'eteeka ku mukonda, okuva ku newton 1 okutuuka ku 8.</value></data>
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
+  <data name="Pad_Falcon_ResetForceCap" xml:space="preserve"><value>Zzaawo ekkomo ly'amaanyi</value></data>
+  <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Telemetry y'omuzannyo</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Pulogulaamu</value></data>
+  <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Telemetry y'omuzannyo</value></data>
+  <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Wuliriza Telemetry y'omuzannyo</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Omuzannyo</value></data>
+  <data name="Dashboard_GameTelemetryPort" xml:space="preserve"><value>Port ya Telemetry y'omuzannyo</value></data>
+  <data name="Dashboard_GameTelemetryForwardPort" xml:space="preserve"><value>Sindika ku port</value></data>
+  <data name="Dashboard_GameTelemetryForwardPort_Tooltip" xml:space="preserve"><value>Ekoppa buli packet n'egisindika ku port eno ku PC eno, pulogulaamu endala nga SimHub esobole okugenda mu maaso okugifuna. 0 tesindika kintu.</value></data>
+  <data name="Dashboard_GameTelemetryFullSpeed" xml:space="preserve"><value>Obwangu obujjuvu (km/h)</value></data>
   <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Omukutu</value></data>
   <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Ggwe wekka</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Yimiriza</value></data>
@@ -921,29 +1605,66 @@
   <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Zzaawo Ebigambo Ebya Bulijjo</value></data>
   <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Kyongeddwako: {0}.</value></data>
   <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} kiri dda ku lukalala.</value></data>
+  <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Zuula ku bwakyo</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport ne Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 okutuuka ku F1 25</value></data>
+  <data name="Telemetry_Game_Codemasters" xml:space="preserve"><value>DiRT Rally 2.0 n'emizannyo emirala egya Codemasters</value></data>
   <data name="Telemetry_Game_EaSportsWrc" xml:space="preserve"><value>EA SPORTS WRC</value></data>
   <data name="Telemetry_Game_OutGauge" xml:space="preserve"><value>BeamNG.drive ne Live for Speed</value></data>
   <data name="Telemetry_Game_ProjectCars2" xml:space="preserve"><value>Project CARS 2 ne Automobilista 2</value></data>
   <data name="Telemetry_Game_AssettoCorsa" xml:space="preserve"><value>Assetto Corsa ne Assetto Corsa Competizione</value></data>
   <data name="Telemetry_Game_TruckSimulator" xml:space="preserve"><value>Euro Truck Simulator 2 ne American Truck Simulator</value></data>
+  <data name="Telemetry_Game_Custom_Format" xml:space="preserve"><value>{0} (Eyiyo)</value></data>
+  <data name="Telemetry_Status_Waiting_Format" xml:space="preserve"><value>Erindirira omuzannyo ku UDP port {0}.</value></data>
+  <data name="Telemetry_Status_Receiving_Format" xml:space="preserve"><value>Ewuliriza ku UDP port {0}. {1} okuva ku {2}.</value></data>
+  <data name="Telemetry_Status_PortInUse_Format" xml:space="preserve"><value>UDP port {0} ekozesebwa pulogulaamu endala.</value></data>
+  <data name="Telemetry_Status_WaitingSharedMemory" xml:space="preserve"><value>Erindirira Assetto Corsa oba Assetto Corsa Competizione.</value></data>
+  <data name="Telemetry_Status_Forwarding_Format" xml:space="preserve"><value>Esindika ku port {0}.</value></data>
+  <data name="Telemetry_Formats_Add" xml:space="preserve"><value>Gattako format</value></data>
   <data name="Telemetry_Formats_Name" xml:space="preserve"><value>Erinnya</value></data>
   <data name="Telemetry_Formats_KindJson" xml:space="preserve"><value>JSON</value></data>
+  <data name="Telemetry_Formats_Length" xml:space="preserve"><value>Obuwanvu (bytes)</value></data>
+  <data name="Telemetry_Formats_Key" xml:space="preserve"><value>Kiizi eyeetaagibwa</value></data>
   <data name="Telemetry_Formats_ColType" xml:space="preserve"><value>Ekika</value></data>
+  <data name="Telemetry_Formats_ColKey" xml:space="preserve"><value>Kiizi ya JSON</value></data>
+  <data name="Telemetry_Formats_ErrorName_Format" xml:space="preserve"><value>Ensengeka {0} yeetaaga erinnya eritaliimu : oba |.</value></data>
+  <data name="Telemetry_Formats_ErrorDuplicate_Format" xml:space="preserve"><value>Formats bbiri zirina erinnya {0}.</value></data>
+  <data name="Telemetry_Formats_ErrorVariable_Format" xml:space="preserve"><value>Enkyukakyuka mu {0} yeetaaga erinnya eritaliimu : oba |.</value></data>
+  <data name="Telemetry_Formats_ErrorKey_Format" xml:space="preserve"><value>Field mu {0} yeetaaga kiizi ya JSON.</value></data>
   <data name="Telemetry_Target_Speed" xml:space="preserve"><value>Obwangu (km/h)</value></data>
   <data name="Telemetry_Target_Rpm" xml:space="preserve"><value>RPM</value></data>
   <data name="Telemetry_Target_Gear" xml:space="preserve"><value>Giya</value></data>
+  <data name="Telemetry_Target_Throttle" xml:space="preserve"><value>Throttle (0 okutuuka ku 1)</value></data>
   <data name="Telemetry_Target_Brake" xml:space="preserve"><value>Buleeki (0 okutuuka ku 1)</value></data>
+  <data name="Telemetry_Target_Clutch" xml:space="preserve"><value>Clutch (0 okutuuka ku 1)</value></data>
+  <data name="Telemetry_Target_Handbrake" xml:space="preserve"><value>Handbrake (0 okutuuka ku 1)</value></data>
+  <data name="Telemetry_Target_Steering" xml:space="preserve"><value>Sitiyaringi (-1 okutuuka ku 1)</value></data>
+  <data name="Macro_GameTelemetry" xml:space="preserve"><value>Telemetry y'omuzannyo</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Okuyunga kw'Ekyuma</value></data>
   <data name="Telemetry_Channel_SpeedMph" xml:space="preserve"><value>Obwangu (mph)</value></data>
+  <data name="Telemetry_Channel_RpmPercent" xml:space="preserve"><value>RPM (% ya Max)</value></data>
+  <data name="Telemetry_Channel_Gear" xml:space="preserve"><value>Giya (-1 Emabega, 0 Neutral)</value></data>
   <data name="Telemetry_Channel_Brake" xml:space="preserve"><value>Buleeki (%)</value></data>
+  <data name="Telemetry_Channel_Steering" xml:space="preserve"><value>Sitiyaringi (-100 Kkono okutuuka ku 100 Ddyo)</value></data>
   <data name="MacroAction_TriggerEffect_SideRight" xml:space="preserve"><value>Ddyo (R2)</value></data>
   <data name="MacroAction_TriggerEffect_SideLeft" xml:space="preserve"><value>Kkono (L2)</value></data>
+  <data name="MacroAction_TriggerEffect_SideBoth" xml:space="preserve"><value>Zombi (L2 ne R2)</value></data>
+  <data name="MacroAction_TriggerEffect_Off" xml:space="preserve"><value>Kizikiddwa</value></data>
   <data name="MacroAction_TriggerEffect_Machine" xml:space="preserve"><value>Ekyuma</value></data>
+  <data name="MacroAction_TriggerEffect_VerySoft" xml:space="preserve"><value>Kigonvu nnyo</value></data>
+  <data name="MacroAction_TriggerEffect_Soft" xml:space="preserve"><value>Kigonvu</value></data>
+  <data name="MacroAction_TriggerEffect_Medium" xml:space="preserve"><value>Wakati</value></data>
+  <data name="MacroAction_TriggerEffect_Hard" xml:space="preserve"><value>Kikakanyavu</value></data>
+  <data name="MacroAction_TriggerEffect_VeryHard" xml:space="preserve"><value>Kikakanyavu nnyo</value></data>
   <data name="MacroAction_TriggerEffect_StrengthA" xml:space="preserve"><value>Amaanyi A</value></data>
   <data name="MacroAction_TriggerEffect_StrengthB" xml:space="preserve"><value>Amaanyi B</value></data>
+  <data name="MacroAction_TriggerEffect_StartStrength" xml:space="preserve"><value>Amaanyi ag'okutandika</value></data>
+  <data name="MacroAction_TriggerEffect_EndStrength" xml:space="preserve"><value>Amaanyi ag'okumaliriza</value></data>
+  <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Okumala ekiseera ekiteereddwawo</value></data>
+  <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Okutuusa lwe kiyimirizibwa</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Ekiseera</value></data>
+  <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ku {1} okumala {2} ms</value></data>
+  <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ku {1} okutuusa lwe kiyimirizibwa</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Ekiseera</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Ebirala</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, namba {1}</value></data>
@@ -953,6 +1674,7 @@
   <data name="Extras_Subtitle" xml:space="preserve"><value>Ebintu by'olondako. Buli kimu tekikutaataaganya okutuusa lw'okikoleeza.</value></data>
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Ettaala n'Eddoboozi</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Akabonero ng'okuvuga kutuuka ku nkomerero</value></data>
+  <data name="Pad_Wheel" xml:space="preserve"><value>Nnamuziga</value></data>
   <data name="Pad_Centering_Mode" xml:space="preserve"><value>Enkola</value></data>
   <data name="Pad_Centering_Mode_Vehicle" xml:space="preserve"><value>Emmotoka</value></data>
   <data name="Pad_Centering_Vehicle" xml:space="preserve"><value>Emmotoka</value></data>
@@ -963,14 +1685,34 @@
   <data name="ReleaseTest_Stopped" xml:space="preserve"><value>Kiyimiriziddwa</value></data>
   <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Ddamu</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Esindika okukankana kwa mmota enkulu ku triggers</value></data>
+  <data name="Pad_TriggerRouting_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="Pad_TriggerRouting_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Okukankana kwa triggers okuva ku bass mu ddoboozi lya kompyuta</value></data>
+  <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzones z'okwekiika, Obulagirizi bwa controller</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Eppeesa ly'okutandika aim, Enkola y'okutandika, Gyro ekola, Okuddamu okuteeka wakati, Ekipimo kya Easy Aim</value></data>
+  <data name="Settings_FlickSnapMode_Half" xml:space="preserve"><value>Diguli 180</value></data>
+  <data name="Settings_FlickSnapMode_Four" xml:space="preserve"><value>Diguli 90</value></data>
+  <data name="Settings_FlickSnapMode_Sixths" xml:space="preserve"><value>Diguli 60</value></data>
+  <data name="Settings_FlickSnapMode_Eight" xml:space="preserve"><value>Diguli 45</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aim Engage Button, Engage Mode, Gyro On, Okuddamu okuteeka wakati, Easy Aim Threshold</value></data>
   <data name="Pad_GestureDetection_FoldHint" xml:space="preserve"><value>Etandika gestures za touchpad eno</value></data>
+  <data name="Pad_Touchpad_GesturesEnabled" xml:space="preserve"><value>Tandika gestures za touchpad eno</value></data>
   <data name="Pad_InBoxGestures_FoldHint" xml:space="preserve"><value>Okusika, okukonya, okunyiga, ebifaananyi</value></data>
+  <data name="Pad_Touchpad_FourWaySwipes" xml:space="preserve"><value>Okusika mu njuyi 4 (Waggulu / Wansi / Kkono / Ddyo)</value></data>
+  <data name="Pad_Touchpad_Taps" xml:space="preserve"><value>Okukonya / Okukonya emirundi ebiri / Okukonya emirundi esatu</value></data>
+  <data name="Pad_Touchpad_TwoFingerSwipes" xml:space="preserve"><value>Okusika n'engalo bbiri</value></data>
+  <data name="Pad_Touchpad_ThreeFinger" xml:space="preserve"><value>Gestures z'engalo ssatu</value></data>
+  <data name="Pad_Touchpad_FourFinger" xml:space="preserve"><value>Gestures z'engalo nnya</value></data>
+  <data name="Pad_Touchpad_FiveFinger" xml:space="preserve"><value>Okukonya n'engalo ttaano</value></data>
   <data name="Pad_CustomGestures_FoldHint" xml:space="preserve"><value>Kwata gestures zo</value></data>
-  <data name="Pad_IndicatorLeds_FoldHint" xml:space="preserve"><value>Okwaka kwa LED, Enkola y'Omuzannyi, Enkola ya LED ya Mute</value></data>
+  <data name="Pad_Touchpad_RecordNew" xml:space="preserve"><value>+ Kwata gesture empya</value></data>
+  <data name="Pad_IndicatorLeds_FoldHint" xml:space="preserve"><value>LED Brightness, Player Pattern, Mute LED Mode</value></data>
+  <data name="Pad_ResetAudioRumble" xml:space="preserve"><value>Zzaawo okukankana kw'eddoboozi</value></data>
+  <data name="Pad_ResetSection_Format" xml:space="preserve"><value>Zzaawo {0}</value></data>
+  <data name="Pad_ClearMappings" xml:space="preserve"><value>Ggyawo mappings</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ekitangaala ky'eppeesa lya Guide oba Home</value></data>
+  <data name="Pad_Lighting_GuideLed_Battery" xml:space="preserve"><value>Omutindo gwa bbaatule</value></data>
   <data name="Pad_SoundPackages_FoldHint" xml:space="preserve"><value>Fayiro za Zip ez'amaloboozi ga macro z'amaloboozi</value></data>
   <data name="Pad_IconPackages_FoldHint" xml:space="preserve"><value>Fayiro za Zip ez'ebifaananyi by'obusenge bwa menu</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu empya</value></data>
@@ -982,10 +1724,13 @@
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Ekyuma kino</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller yonna</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Stick zombi</value></data>
+  <data name="Pad_ForceFeedback_RouteHidppAsleep" xml:space="preserve"><value>Ekyuma kino tekinnaddamu. Okukankana kwakyo kujja kukola nga kizuukuse.</value></data>
+  <data name="Pad_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="Pad_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Kebera shakers</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Omuzannyi oba Ensi</value></data>
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Embeera y'omutwe ye lunyiriri lwa Head Tracker ku [Ebyuma]. Teeka okukyuka kw'omutwe ku axis ya stick mu kitundu kya Mappings ekya controller.</value></data>
-  <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Emiwendo gye lunyiriri lwa Game Telemetry ku [Ebyuma]. Gitekeko mu kitundu kya Mappings ekya controller oba gikozese okutandika macro.</value></data>
+  <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Emiwendo gye lunyiriri lwa Telemetry y'omuzannyo ku [Ebyuma]. Gitekeko mu kitundu kya Mappings ekya controller oba gikozese okutandika macro.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Ensibuko</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Emizannyo PadForge gy'etamanyi</value></data>
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Ebirabika</value></data>
@@ -1067,7 +1812,17 @@
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>GUID ya SDL</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Enkyusa</value></data>
+  <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Soma Chatpad</value></data>
+  <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Soma Chatpad ne tablet za uDraw</value></data>
+  <data name="Devices_DriverRestore" xml:space="preserve"><value>Zzaawo driver ya Windows</value></data>
   <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Ddiza Windows</value></data>
+  <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Kyusa odde ku driver ya PadForge</value></data>
+  <data name="Devices_DriverSwitch" xml:space="preserve"><value>Kyusa driver</value></data>
+  <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Driver ya {0} ekyusibwa…</value></data>
+  <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} kati ekozesa driver ya PadForge.</value></data>
+  <data name="Status_DriverBindFailed_Format" xml:space="preserve"><value>{0} teyasobodde kudda ku driver ya PadForge.</value></data>
+  <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ezzeeyo ku driver yaayo eya Windows.</value></data>
+  <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Driver ya Windows eya {0} teyasobodde kuzzibwawo.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Kozesa mu PadForge mwokka</value></data>
   <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>keyboard oba mouse</value></data>
   <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>mouse oba touchpad</value></data>
@@ -1091,14 +1846,27 @@
   <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge teyasobodde kusoma {0}, n'olwekyo Windows egizzizza.</value></data>
   <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Teekamu HidHide okukozesa touchpad mu PadForge yokka.</value></data>
   <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Tandika yingini okukozesa touchpad mu PadForge yokka.</value></data>
+  <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Ggyawo ekyuma kino n'ensengeka zaakyo</value></data>
   <data name="Profiles_SaveHereConfirm_Action" xml:space="preserve"><value>Zzaawo</value></data>
+  <data name="ProfileDialog_SaveAs" xml:space="preserve"><value>Tereka nga profile</value></data>
+  <data name="ProfileDialog_Edit" xml:space="preserve"><value>Kyusa profile</value></data>
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Profile empya</value></data>
+  <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Erinnya</value></data>
+  <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profile empya</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>nga</value></data>
   <data name="Profiles_Shortcut_On" xml:space="preserve"><value>ku</value></data>
+  <data name="Status_DeviceUnassignedSlot_Format" xml:space="preserve"><value>“{0}” kiggyiddwa ku Virtual Controller {1}.</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Okutereka kwongerako profile eya bulijjo gy'osobola okukyusa.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Kifuuka</value></data>
-  <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Kweka ebyuma eri emizannyo, Kuuma ebyuma nga bikwese wakati w'okutandika, Pulogulaamu ezikkirizibwa</value></data>
+  <data name="Workshop_StatSkipped" xml:space="preserve"><value>Ebibuukiddwa</value></data>
+  <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Kweka ebyuma eri emizannyo, Keep Devices Cloaked Between Launches, Apps ezikkirizibwa</value></data>
+  <data name="Settings_WhitelistedApps" xml:space="preserve"><value>Apps ezikkirizibwa</value></data>
+  <data name="Settings_WhitelistDesc" xml:space="preserve"><value>Apps zino zisobola okulaba ebyuma ebikwekeddwa. PadForge bulijjo ekkirizibwa yokka.</value></data>
+  <data name="Settings_AddDots" xml:space="preserve"><value>Gattako…</value></data>
+  <data name="Settings_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
+  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>PadForge eteekamu driver eno ne virtual controller esooka gy'okola. Ggyawo kiraga HIDMaestro by'erese ku kompyuta eno nga tennabiggyawo.</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="About_BuiltWith" xml:space="preserve"><value>Ezimbiddwa na</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Noonya ebisiimo</value></data>
   <data name="About_ShowAllCredits" xml:space="preserve"><value>Laga ebisiimo byonna</value></data>
   <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Tewali kisiimo kikwatagana na “{0}”.</value></data>
@@ -1123,6 +1891,10 @@
   <data name="Home_FirstRun_Battery_Format" xml:space="preserve"><value>Bbaatule {0}</value></data>
   <data name="Home_FirstRun_NoDevice" xml:space="preserve"><value>Tewali controller eyungiddwa</value></data>
   <data name="Home_FirstRun_NoDeviceLine" xml:space="preserve"><value>Giyunge ne waya oba ku Bluetooth.</value></data>
+  <data name="Dashboard_EngineFlame_Running" xml:space="preserve"><value>Yingini ekola. Nyiga okugiyimiriza.</value></data>
+  <data name="Dashboard_EngineFlame_Idle" xml:space="preserve"><value>Yingini ewummudde. Nyiga okugiyimiriza.</value></data>
+  <data name="Dashboard_EngineFlame_Stopped" xml:space="preserve"><value>Yingini eyimiriziddwa. Nyiga okugitandika.</value></data>
+  <data name="Dashboard_SlotCard_Configure" xml:space="preserve"><value>Tegeka controller eno</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Noonya ensengeka, ebyuma ne profile</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Noonya</value></data>
   <data name="Search_Results" xml:space="preserve"><value>Ebivuddemu</value></data>
@@ -1138,13 +1910,24 @@
   <data name="Search_WhereSeparator" xml:space="preserve"><value>, </value></data>
   <data name="Search_NoResults_Format" xml:space="preserve"><value>Tewali kintu mu PadForge kikwatagana na “{0}”.</value></data>
   <data name="Search_Docs_Format" xml:space="preserve"><value>Noonya “{0}” mu biwandiiko</value></data>
+  <data name="Main_DeleteVC" xml:space="preserve"><value>Sangula virtual controller</value></data>
+  <data name="Main_FullScreen" xml:space="preserve"><value>Ssirini yonna</value></data>
   <data name="Main_Minimize" xml:space="preserve"><value>Kendeeza</value></data>
   <data name="Main_Maximize" xml:space="preserve"><value>Gaziya</value></data>
   <data name="Main_Restore" xml:space="preserve"><value>Zzaawo</value></data>
+  <data name="Main_ShowPadForge" xml:space="preserve"><value>Laga PadForge</value></data>
+  <data name="Main_EngineStopped" xml:space="preserve"><value>Yingini eyimiriziddwa</value></data>
+  <data name="Main_AwaitingDevices" xml:space="preserve"><value>Kulindirira ebyuma</value></data>
+  <data name="Main_VcFailed" xml:space="preserve"><value>Virtual controller eremereddwa</value></data>
+  <data name="Main_Initializing" xml:space="preserve"><value>Kitandikibwa</value></data>
+  <data name="Main_VCsEnabled" xml:space="preserve"><value>Virtual controller ziteekeddwako</value></data>
+  <data name="Main_VCsDisabled" xml:space="preserve"><value>Virtual controller ziggyiddwako</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Sangula {0}?</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Profile eggyiddwawo. Kino tekisobola kuzzibwawo.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Ggyawo {0}</value></data>
   <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Ekifaananyi ky'omuzannyo tekiri ku PC eno.</value></data>
+  <data name="CopyFrom_Title" xml:space="preserve"><value>Koppa okuva</value></data>
+  <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Pulogulaamu (*.exe)|*.exe|Fayiro zonna (*.*)|*.*</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Fayiro zonna (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profile ya PadForge (*{0})|*{0}</value></data>
   <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
@@ -1158,7 +1941,12 @@
   <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Amapeesa g'ekyuma ekikwatibwa mu ngalo aga PadForge (*.json)|*.json</value></data>
   <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Profile ya HIDMaestro (*.json)|*.json</value></data>
   <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Amataala ga kiibodi aga PadForge (*.json)|*.json</value></data>
+  <data name="App_FatalError" xml:space="preserve"><value>PadForge: Ensobi ey'amaanyi</value></data>
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>Byayigibwa ku {0}</value></data>
+  <data name="Handheld_RegisteredFormat" xml:space="preserve"><value>“{0}” ewandiisiddwa. Londa Tandika Buggya okuyiga endala.</value></data>
+  <data name="Handheld_ChordFormat" xml:space="preserve"><value>Ebisumuluzo: {0}</value></data>
+  <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} ekola. Ekyakola ku mapeesa gano okutuusa lw'onoogiyimiriza.</value></data>
+  <data name="Handheld_Export" xml:space="preserve"><value>Fulumya…</value></data>
   <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Ekyuma:</value></data>
   <data name="MapKeyLights_Start" xml:space="preserve"><value>Tandika</value></data>
   <data name="MapKeyLights_Back" xml:space="preserve"><value>Emabega</value></data>
@@ -1166,6 +1954,11 @@
   <data name="MapKeyLights_Forget" xml:space="preserve"><value>Werabire</value></data>
   <data name="MapKeyLights_Stop" xml:space="preserve"><value>Yimiriza</value></data>
   <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Werabire byonna</value></data>
+  <data name="Handheld_Import" xml:space="preserve"><value>Yingiza…</value></data>
+  <data name="Handheld_ExportedFormat" xml:space="preserve"><value>Amapeesa agafulumiziddwa: {0}.</value></data>
+  <data name="Handheld_ImportedFormat" xml:space="preserve"><value>Amapeesa agayingiziddwa: {0}.</value></data>
+  <data name="Settings_Handheld" xml:space="preserve"><value>Amapeesa ga Handheld PC</value></data>
+  <data name="Settings_HandheldEnable" xml:space="preserve"><value>Kozesa amapeesa ga Handheld PC</value></data>
   <data name="WiiPair_Step1" xml:space="preserve"><value>Ggulawo ekisaanikira kya bbaatule onyige button emmyufu eya SYNC.</value></data>
   <data name="WiiPair_Step2" xml:space="preserve"><value>Kuuma remote kumpi ne PC eno ng'ettaala zaayo zimyansa.</value></data>
   <data name="Ds3Pair_Title" xml:space="preserve"><value>Gatta DualShock 3</value></data>
@@ -1173,7 +1966,26 @@
   <data name="SerialPair_Title" xml:space="preserve"><value>Gattako Controller ya Serial</value></data>
   <data name="DjiPair_Title" xml:space="preserve"><value>Gattako DJI Remote</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
+  <data name="Telemetry_Formats_GearReverse" xml:space="preserve"><value>Emabega</value></data>
+  <data name="Telemetry_Formats_ColName" xml:space="preserve"><value>Erinnya lya variable</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Londa ky'eraga. Tewali kikyuka okutuusa lw'otereka.</value></data>
+  <data name="Status_KeyboardScreen_Format" xml:space="preserve"><value>Enkola ya {0} kati: {1}.</value></data>
+  <data name="Status_DownloadingStrike7" xml:space="preserve"><value>Ewanula SDK ya Mad Catz S.T.R.I.K.E. 7…</value></data>
+  <data name="Status_Strike7LibraryPicked_Format" xml:space="preserve"><value>S.T.R.I.K.E. 7 kati ekozesa {0}.</value></data>
+  <data name="Status_InstallingVc2008" xml:space="preserve"><value>Ewanula era eteekamu Visual C++ 2008 runtime ya Microsoft…</value></data>
+  <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>SDK ya S.T.R.I.K.E. 7 ewanuddwa tekwatagana na SHA-256 yaayo emanyiddwa, n'olwekyo tewali kyakuumiddwa.</value></data>
+  <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Visual C++ 2008 runtime ekyabulawo ne bwe yamala okuteekebwamu.</value></data>
+  <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Laga ku lutimbe lwa kiibodi</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Laga ebifaananyi ku {0}: {1} × {2} ms, okuddamu: {3}</value></data>
+  <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Enkola y'olutimbe lwa kiibodi</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} eraga {1}</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Enkola esigalawo okutuusa macro endala oba ddirisa ly'olutimbe lw'ekikyusa.</value></data>
+  <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Tandika oba yimiriza stopwatch</value></data>
+  <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Zzaawo stopwatch</value></data>
+  <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Tambuza ekifaananyi ky'olutimbe lwa kiibodi</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Tambuza ebifaananyi, {0}, px {1}</value></data>
+  <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Olutimbe</value></data>
+  <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Ekikolwa</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Tewali kituuka ku port okutuusa lw'otereka.</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} ku {1} bikola</value></data>
   <data name="Extras_Group_Play" xml:space="preserve"><value>Engeri endala ez'okuzannya</value></data>
@@ -1189,6 +2001,14 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Leka launchers, sikulipiti n'abayambi okukola ne PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Gattako ebyuma pulogulaamu bye ziwa.</value></data>
   <data name="Pad_Mappings" xml:space="preserve"><value>Mappings</value></data>
+  <data name="Pad_ImpulseTriggers_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="Pad_ImpulseTriggers_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
+  <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} eteekawo triggers zino. Ensengeka eziri wano zikomawo bw'eyimirira.</value></data>
+  <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} eteekawo ettaala zino. Ensengeka eziri wano zikomawo bw'eyimirira.</value></data>
+  <data name="Pad_ImpulseTriggers_TestLeftTrigger" xml:space="preserve"><value>Gezesa trigger ya kkono</value></data>
+  <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>Gezesa trigger ya ddyo</value></data>
+  <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Zzaawo trigger ya kkono</value></data>
+  <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Zzaawo trigger ya ddyo</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Ekyuma</value></data>
   <data name="HIDMaestroUninstall_KindInterface" xml:space="preserve"><value>Okuwandiisa kwa interface</value></data>
   <data name="HIDMaestroUninstall_KindSharedKey" xml:space="preserve"><value>Ekisumuluzo kya registry ekigabane</value></data>
@@ -1275,7 +2095,37 @@
   <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Londa langi</value></data>
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Ebifaananyi (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Fayiro zonna (*.*)|*.*</value></data>
   <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge tesobola kusoma fayiro eyo ng'ekifaananyi.</value></data>
+  <data name="Settings_InputEngine" xml:space="preserve"><value>Yingini y'ebiyingizibwa</value></data>
+  <data name="Settings_HideDevices" xml:space="preserve"><value>Kweka ebyuma eri emizannyo</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Weyongere okusindika</value></data>
+  <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Fayiro za Controller Pak (*.mpk)|*.mpk|Fayiro zonna (*.*)|*.*</value></data>
+  <data name="BlissBoxPak_RestoreTitle" xml:space="preserve"><value>Zzaawo Controller Pak</value></data>
+  <data name="BlissBoxPak_RestoreMessage_Format" xml:space="preserve"><value>Buli kye watereka ku Controller Pak eri mu port {0} kizzibwamu ebiri mu fayiro.</value></data>
+  <data name="BlissBoxPak_RestoreAction" xml:space="preserve"><value>Zzaawo</value></data>
+  <data name="BlissBoxJob_Closed" xml:space="preserve"><value>Port yaggaddwa ng'okusindika tekunnaggwa.</value></data>
+  <data name="BlissBoxJob_WrongController" xml:space="preserve"><value>Kino kyetaaga controller ya N64 mu port.</value></data>
+  <data name="BlissBoxJob_NoPak" xml:space="preserve"><value>Tewali Controller Pak mu controller.</value></data>
+  <data name="BlissBoxJob_NoReply" xml:space="preserve"><value>Adapter teyaddamu. Kebera nti controller eyungiddwa, olwo ogezeeko nate.</value></data>
+  <data name="BlissBoxJob_OldFirmware" xml:space="preserve"><value>Okusindika kwa Controller Pak kwetaaga firmware ya adapter 3.0 oba empya.</value></data>
+  <data name="BlissBoxJob_PlayerUnchanged" xml:space="preserve"><value>Adapter ekuumye ennamba yaayo ey'omuzannyi. Gezaako nate.</value></data>
+  <data name="Status_BlissBoxPlayer_Format" xml:space="preserve"><value>Port kati ye muzannyi {0}. Eddamu okuyunga ng'ekyuma ekipya.</value></data>
+  <data name="Status_DreamcastScreen_Format" xml:space="preserve"><value>Ssirini ya Dreamcast eteekeddwa ku {0}.</value></data>
+  <data name="Status_PakReading_Format" xml:space="preserve"><value>Okusoma Controller Pak: {0:P0}</value></data>
+  <data name="Status_PakWriting_Format" xml:space="preserve"><value>Okuwandiika ku Controller Pak: {0:P0}</value></data>
+  <data name="Status_PakSaved_Format" xml:space="preserve"><value>Controller Pak eterekeddwa mu {0}.</value></data>
+  <data name="Status_PakRestored_Format" xml:space="preserve"><value>Controller Pak ezzeeddwawo okuva mu {0}.</value></data>
+  <data name="Status_PakFileFailed_Format" xml:space="preserve"><value>Fayiro teyasobodde kukozesebwa: {0}</value></data>
+  <data name="Status_UsioTekken" xml:space="preserve"><value>Namco USIO esomebwa nga sticks nnya eza Tekken.</value></data>
+  <data name="Status_UsioTaiko" xml:space="preserve"><value>Namco USIO esomebwa nga ngoma bbiri eza Taiko.</value></data>
+  <data name="Status_ICadeOn_Format" xml:space="preserve"><value>{0} esomebwa nga controller ya iCade.</value></data>
+  <data name="Status_ICadeOff_Format" xml:space="preserve"><value>{0} eddamu okusomebwa nga kiibodi.</value></data>
+  <data name="Devices_GunCalibration" xml:space="preserve"><value>Okutereeza emmundu</value></data>
+  <data name="Devices_GunCalibrate" xml:space="preserve"><value>Tereeza</value></data>
+  <data name="Devices_WiiAimCalibrated" xml:space="preserve"><value>Kitereezeddwa ku ssirini eno.</value></data>
+  <data name="GunCalibration_Title" xml:space="preserve"><value>Okutereeza emmundu</value></data>
+  <data name="GunCalibration_Progress" xml:space="preserve"><value>Ekigendererwa {0} mu {1}</value></data>
+  <data name="GunCalibration_Cancel" xml:space="preserve"><value>Esc, A, oba B esazaamu.</value></data>
+  <data name="GunCalibration_WiiCancel" xml:space="preserve"><value>Esc oba Home esazaamu.</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} kisaliddwako</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} kisaliddwako. {1} tekikyalina kyuma.</value></data>
   <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} kiyungiddwa</value></data>
@@ -1285,6 +2135,35 @@
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} kisaliddwako emirundi {1} mu ddakiika emu</value></data>
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} kikomyewo</value></data>
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Ebyuma {0} bikomyewo: {1}</value></data>
+  <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (okutuuka ku {0})</value></data>
+  <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (okutuuka ku {0})</value></data>
+  <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (okutuuka ku {0})</value></data>
+  <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (okutuuka ku {0})</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (tekikola, laba Windows MIDI Services mu Nsengeka, wansi wa Drivers)</value></data>
+  <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (okutuuka ku {0})</value></data>
+  <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (yeetaaga SteamVR)</value></data>
+  <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (okutuuka ku {0})</value></data>
+  <data name="Status_InstallingHidHide" xml:space="preserve"><value>Okuteekamu HidHide…</value></data>
+  <data name="Status_UninstallingHidHide" xml:space="preserve"><value>Okuggyawo HidHide…</value></data>
+  <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>HidHide yaziyiza PadForge okutuuka ku kyuma PadForge kye yali ekwese, n'olwekyo PadForge yalekedde awo okukweka ebyuma.</value></data>
+  <data name="Status_HidHideInverse" xml:space="preserve"><value>Inverse application cloak ya HidHide eteekeddwako, n'olwekyo PadForge tekweka kyuma kyonna.</value></data>
+  <data name="Status_UninstallingMidi" xml:space="preserve"><value>Okuggyawo runtime ya Windows MIDI Services…</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} teyasobodde kutandika kubanga MIDI tekola. Laba Windows MIDI Services mu Nsengeka, wansi wa Drivers.</value></data>
+  <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} teyasobodde kutandika kubanga Windows MIDI Services teyakola port yaayo.</value></data>
+  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} terina Output Port. Londa emu ku lupapula lwayo.</value></data>
+  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Output Port “{1}” eya {0} teyungiddwa. Slot etandika port bw'eneddamu okubaawo.</value></data>
+  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>Output Port “{1}” eya {0} ekozesebwa dda.</value></data>
+  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} ne {2} biteekeddwa ku Output Port y'emu “{1}.” Londa port endala ku kimu ku byo.</value></data>
+  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>Output Port “{1}” eya {0} teyaggulwawo.</value></data>
+  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Sevisi ya Windows MIDI teyaddamu, n'olwekyo runtime teyaggyibwawo. Londa Ggyawo nate oluvannyuma lw'akaseera.</value></data>
+  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Driver ya MIDI teyaddamu, n'olwekyo runtime teyaggyibwawo. Londa Ggyawo nate MIDI bw'eneeba ekola.</value></data>
+  <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>Okuwanula n'okuteekamu runtime ya Windows MIDI Services, ne Visual C++ Redistributable eya Microsoft okusooka singa kompyuta eno egyetaaga…</value></data>
+  <data name="Status_OperationCanceled" xml:space="preserve"><value>Omukozesa asazizzaamu omulimu.</value></data>
+  <data name="Status_DownloadingSteamVR" xml:space="preserve"><value>Okuwanula SteamVR…</value></data>
+  <data name="Status_DownloadingInstallingSteamVR" xml:space="preserve"><value>Okuwanula n'okuteekamu SteamVR okuva ku server za Valve… Kino kiri GB eziwerako era kiyinza okutwala akaseera.</value></data>
+  <data name="Status_SteamVRInstallFailed_Format" xml:space="preserve"><value>Okuteekamu SteamVR kulemeddwa: {0}</value></data>
+  <data name="Status_UninstallingSteamVR" xml:space="preserve"><value>Okuggyawo SteamVR…</value></data>
+  <data name="Status_SteamVRRunningCloseFirst" xml:space="preserve"><value>SteamVR ekola. Giggale nga tonnagiggyawo.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Abayambi</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Gattako eteeka PadForge, wamu ne skill yaayo, mu muyambi oyo. Olwo akola ku ddaala eriri waggulu, era ebigambo bye birabika okumpi n'ekyo ky'alaga, wansi w'erinnya lye.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Sikulipiti</value></data>
@@ -1310,6 +2189,19 @@
   <data name="Plugins_Log" xml:space="preserve"><value>Ebiwandiiko</value></data>
   <data name="Plugins_Log_Pick" xml:space="preserve"><value>Londa plugin olabe ebiwandiiko byayo.</value></data>
   <data name="Plugins_Log_Empty" xml:space="preserve"><value>Tewali kiri mu biwandiiko bya plugin eno kyali.</value></data>
+  <data name="Dashboard_WebControllerPort" xml:space="preserve"><value>Port ya controller ey'oku mukutu</value></data>
+  <data name="Dashboard_RemoteLinkPort" xml:space="preserve"><value>Port ya Remote Link</value></data>
+  <data name="Dashboard_DsuFooter" xml:space="preserve"><value>Ewa Cemu, Dolphin, Yuzu n'endala ebikwata ku gyro ne accelerometer.</value></data>
+  <data name="Dashboard_GameMods" xml:space="preserve"><value>Mod z'emizannyo</value></data>
+  <data name="Dashboard_GameModsDescription" xml:space="preserve"><value>Ekkiriza mod z'emizannyo ezaakolerwa DSX okuteekateeka adaptive triggers, lightbar, amataala g'omuzannyi n'ettaala ya mute ku DualSense oba DualShock 4.</value></data>
+  <data name="Dashboard_EnableGameMods" xml:space="preserve"><value>Kkiriza mod z'emizannyo eza DSX</value></data>
+  <data name="Dashboard_GameModPort" xml:space="preserve"><value>Port ya mod z'emizannyo</value></data>
+  <data name="Dashboard_GameModsFooter" xml:space="preserve"><value>Ekola ne mod ezaakolerwa DSX, nga ez'emizannyo GTA V, Red Dead Redemption 2, Skyrim ne Forza. Server bw'eba ewuliriza, PadForge ewandiika port yaayo awo mod ezo w'eziginoonyeza.</value></data>
+  <data name="GameMods_Sending_Format" xml:space="preserve"><value>Kiwuliriza ku :{0}. {1} esindika eri virtual controller {2}.</value></data>
+  <data name="GameMods_SendingNoController_Format" xml:space="preserve"><value>Kiwuliriza ku :{0}. {1} esindika, naye tewali virtual controller eriko DualSense oba DualShock 4.</value></data>
+  <data name="GameMods_SendingPastControllers_Format" xml:space="preserve"><value>Kiwuliriza ku :{0}. {1} esindika eri controller ey'ennamba {2}, era tewali virtual controller eriko DualSense oba DualShock 4 erina ennamba eyo.</value></data>
+  <data name="GameMods_PortInUse_Format" xml:space="preserve"><value>Port {0} ekozesebwa pulogulaamu endala, nga DSX. Giggale oba londa port endala.</value></data>
+  <data name="GameMods_UnknownSender" xml:space="preserve"><value>Mod y'omuzannyo</value></data>
   <data name="Automation_Status_NoPrograms" xml:space="preserve"><value>Ekola. Tewali pulogulaamu eyungiddwa.</value></data>
   <data name="Automation_Status_Connected_Format" xml:space="preserve"><value>Kiyungiddwa: {0}</value></data>
   <data name="Automation_Program_Unknown" xml:space="preserve"><value>Pulogulaamu etamanyiddwa</value></data>
@@ -1384,7 +2276,7 @@
   <data name="Automation_Asked_Devices" xml:space="preserve"><value>Laga olukalala lw'ebyuma</value></data>
   <data name="Automation_Asked_Caps_Format" xml:space="preserve"><value>Soma ebifuga by'ekyuma {0}</value></data>
   <data name="Automation_Asked_Read_Format" xml:space="preserve"><value>Soma embeera y'ekyuma {0}</value></data>
-  <data name="Automation_Asked_Outputs_Format" xml:space="preserve"><value>Soma Ekifuga kya Virtual {0} kye kisindika</value></data>
+  <data name="Automation_Asked_Outputs_Format" xml:space="preserve"><value>Soma Virtual Controller {0} kye kisindika</value></data>
   <data name="Automation_Asked_Subscribe_Format" xml:space="preserve"><value>Goberera {0}</value></data>
   <data name="Automation_Asked_Unsubscribe_Format" xml:space="preserve"><value>Lekera awo okugoberera {0}</value></data>
   <data name="Automation_Asked_Declare_Format" xml:space="preserve"><value>Yongerako ekyuma {0}</value></data>
@@ -1494,6 +2386,31 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>n'endala {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} ku {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Bw'otaddamu mu {0}, kitwalibwa nga nedda.</value></data>
+  <data name="Settings_GKeys" xml:space="preserve"><value>Soma G-Keys za Logitech</value></data>
+  <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Tewali Logitech G-key SDK ku kompyuta eno. Eteekebwamu wamu ne Logitech Gaming Software 8.55 oba empya.</value></data>
+  <data name="Settings_GKeysStatus_PathStale" xml:space="preserve"><value>G-key SDK ewandiisiddwa naye fayiro yaayo teriiwo. Ddamu oteekemu Logitech Gaming Software.</value></data>
+  <data name="Settings_GKeysStatus_LoadFailed" xml:space="preserve"><value>G-key SDK esangiddwa naye tesobodde kutikkibwa.</value></data>
+  <data name="Settings_GKeysStatus_InitRefused" xml:space="preserve"><value>G-key SDK egaanye okutandika. Emirundi mingi Logitech Gaming Software eba tekola.</value></data>
+  <data name="Settings_GKeysStatus_Running_Format" xml:space="preserve"><value>Kikola, ebikolwa bya key: {0}</value></data>
+  <data name="Settings_AnalogKeyboards" xml:space="preserve"><value>Soma kiibodi za analog</value></data>
+  <data name="Settings_AnalogKeyboardsStatus_None" xml:space="preserve"><value>Tewali kiibodi ya analog ewagirwa esangiddwa.</value></data>
+  <data name="AnalogKeyboard_Synapse_Format" xml:space="preserve"><value>Tandika Razer Synapse okusoma {0}.</value></data>
+  <data name="Settings_BlissBox" xml:space="preserve"><value>Soma adapter za Bliss-Box</value></data>
+  <data name="Settings_BlissBoxStatus_None" xml:space="preserve"><value>Tewali port ya Bliss-Box esangiddwa.</value></data>
+  <data name="BlissBox_NoController" xml:space="preserve"><value>tewali controller</value></data>
+  <data name="BlissBox_TypeNumber_Format" xml:space="preserve"><value>Ekika {0}</value></data>
+  <data name="Dashboard_WebController" xml:space="preserve"><value>Controller ey'oku mukutu</value></data>
+  <data name="Dashboard_WebDescription" xml:space="preserve"><value>Kozesa essimu oba tablet nga controller. Tewali kya kuteeka ku ssimu.</value></data>
+  <data name="Dashboard_EnableWeb" xml:space="preserve"><value>Ssaako server ya controller ey'oku mukutu</value></data>
+  <data name="Dashboard_WebPlainLocalOnly" xml:space="preserve"><value>Kompyuta eno yokka</value></data>
+  <data name="Dashboard_WebAccessCode" xml:space="preserve"><value>Koodi y'okuyingira</value></data>
+  <data name="Dashboard_WebNewAccessCode" xml:space="preserve"><value>Koodi empya</value></data>
+  <data name="Devices_IdentifyTooltip" xml:space="preserve"><value>Kikankanya ekyuma kino osobole okumanya kye kiri.</value></data>
+  <data name="Dashboard_RemoteLinkDescription" xml:space="preserve"><value>Fuga virtual controller ku kompyuta endala. Oluvannyuma lw'okukwataganya omulundi gumu, kompyuta eyeesigika eddamu okuyunga yokka.</value></data>
+  <data name="Dashboard_EnableRemoteLink" xml:space="preserve"><value>Ssaako server ya Remote Link</value></data>
+  <data name="Dashboard_RemoteLinkConnect" xml:space="preserve"><value>Yunga ng'okozesa endagiriro</value></data>
+  <data name="Dashboard_RemoteLinkConnectButton" xml:space="preserve"><value>Kwataganya / Yunga</value></data>
+  <data name="Dashboard_RemoteLinkPairButton" xml:space="preserve"><value>Kwataganya</value></data>
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>emitendera</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Bulijjo</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
@@ -1501,6 +2418,9 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, MCP C# SDK kw'ezimbiddwa, okuva eri Microsoft.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ssaako Akabonero mu Kukwata</value></data>
+  <data name="Settings_AppVersion" xml:space="preserve"><value>Enkyusa ya app</value></data>
+  <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime ya .NET</value></data>
+  <data name="Settings_SdlVersion" xml:space="preserve"><value>Enkyusa ya SDL</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Ng'Okutte era Kisigale</value></data>
   <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>Ddayo wakati</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
@@ -1511,7 +2431,19 @@
   <data name="Mapping_Preview_Down" xml:space="preserve"><value>{0}% wansi</value></data>
   <data name="Mapping_Preview_Center" xml:space="preserve"><value>wakati</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI ya mouse</value></data>
+  <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Entambula ya mouse X</value></data>
+  <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Entambula ya mouse Y</value></data>
+  <data name="DevObj_LeftStickX" xml:space="preserve"><value>Stick ya kkono X</value></data>
+  <data name="DevObj_LeftStickY" xml:space="preserve"><value>Stick ya kkono Y</value></data>
+  <data name="DevObj_LeftTrigger" xml:space="preserve"><value>Trigger ya kkono</value></data>
+  <data name="DevObj_RightStickX" xml:space="preserve"><value>Stick ya ddyo X</value></data>
+  <data name="DevObj_RightStickY" xml:space="preserve"><value>Stick ya ddyo Y</value></data>
+  <data name="DevObj_RightTrigger" xml:space="preserve"><value>Trigger ya ddyo</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Olutimbe lulaga ebyuma ebigattiddwa ebitayungiddwa, mu mannya agalabikira ku lupapula Ebyuma, era lugamba Byonna biyungiddwa nga tewali kibulamu.</value></data>
+  <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Ebifaananyi (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Fayiro zonna (*.*)|*.*</value></data>
+  <data name="KeyboardScreen_Pan_Label" xml:space="preserve"><value>Tambuza</value></data>
+  <data name="KeyboardScreen_PanX" xml:space="preserve"><value>Tambuza X</value></data>
+  <data name="KeyboardScreen_PanY" xml:space="preserve"><value>Tambuza Y</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay eraga ebyuma ebigattiddwa ebitayungiddwa, mu mannya agalabikira ku lupapula Ebyuma, era egamba Byonna biyungiddwa nga tewali kibulamu.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Tewali kifaananyi kirondeddwa.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Tegeka</value></data>
@@ -1629,7 +2561,7 @@
   <data name="SdlMapping_Find" xml:space="preserve"><value>Noonya Okugatta…</value></data>
   <data name="SdlMapping_FindTip" xml:space="preserve"><value>Enoonya mu mannya buli lunyiriri PadForge lw'erina, n'ekozesa lw'olonze ku kyuma kino, ku kyuma ekikoppe ekirina ID ez'enjawulo.</value></data>
   <data name="SdlMapping_Guess" xml:space="preserve"><value>Teebereza Entegeka</value></data>
-  <data name="SdlMapping_GuessTip" xml:space="preserve"><value>Eteebereza entegeka ya gamepad okuva mu axis, buttons ne hats z'ekyuma, ku kyuma ekitamanyiddwa tterekero lyonna. Kikebere mu Test Inputs.</value></data>
+  <data name="SdlMapping_GuessTip" xml:space="preserve"><value>Eteebereza entegeka ya gamepad okuva mu axis, buttons ne hats z'ekyuma, ku kyuma ekitamanyiddwa tterekero lyonna. Kikebere mu Gezesa ebiyingizibwa.</value></data>
   <data name="SdlMapping_RemoveMine" xml:space="preserve"><value>Ggyawo Olwange</value></data>
   <data name="SdlMapping_RemoveMineNote" xml:space="preserve"><value>Ggyawo Olwange ezzaawo olunyiriri n'ennyiriri za controller ezaaliwo edda.</value></data>
   <data name="SdlMapping_MapAgain" xml:space="preserve"><value>Gatta Nate</value></data>
@@ -1688,13 +2620,13 @@
   <data name="SdlMappingDialog_Detail_SameProduct_Format" xml:space="preserve"><value>Windows, ebitundu: {0}, okuva ku kampuni y'emu n'ekintu kye kimu ku bus oba version endala. Lukuumibwa wansi wa ID y'ekyuma kino yennyini.</value></data>
   <data name="SdlMappingDialog_Detail_Other_Format" xml:space="preserve"><value>Windows, ebitundu: {0}, olunyiriri lw'ekyuma ekirala. Lukuumibwa wansi wa ID y'ekyuma kino yennyini.</value></data>
   <data name="SdlMappingDialog_Detail_PadForge_Format" xml:space="preserve"><value>Ebitundu: {0}. SDL tesoma kyuma kino, n'olwekyo PadForge etegeka ebiyingizibwa byakyo okusinziira ku lunyiriri.</value></data>
-  <data name="SdlMappingDialog_Detail_Guess_Format" xml:space="preserve"><value>Ebitundu: {0}, okuva mu axis, buttons ne hats z'ekyuma. Kikebere mu Test Inputs, olwo okikuume oba okikyuse wano.</value></data>
+  <data name="SdlMappingDialog_Detail_Guess_Format" xml:space="preserve"><value>Ebitundu: {0}, okuva mu axis, buttons ne hats z'ekyuma. Kikebere mu Gezesa ebiyingizibwa, olwo okikuume oba okikyuse wano.</value></data>
   <data name="SdlMappingDialog_Detail_ItsId_One_Format" xml:space="preserve"><value>Windows, ekitundu {0}, ID yaalwo ekwatagana n'ekyuma kino.</value></data>
   <data name="SdlMappingDialog_Detail_SameProduct_One_Format" xml:space="preserve"><value>Windows, ekitundu {0}, okuva ku kampuni y'emu n'ekintu kye kimu ku bus oba version endala. Lukuumibwa wansi wa ID y'ekyuma kino yennyini.</value></data>
   <data name="SdlMappingDialog_Detail_Other_One_Format" xml:space="preserve"><value>Windows, ekitundu {0}, olunyiriri lw'ekyuma ekirala. Lukuumibwa wansi wa ID y'ekyuma kino yennyini.</value></data>
   <data name="SdlMappingDialog_Detail_PadForge_One_Format" xml:space="preserve"><value>Ekitundu {0}. SDL tesoma kyuma kino, n'olwekyo PadForge etegeka ebiyingizibwa byakyo okusinziira ku lunyiriri.</value></data>
   <data name="SdlMappingDialog_Detail_LeftOut_Format" xml:space="preserve"><value>PadForge terina button oba axis ya bulijjo ku bitundu bino era ebireka bweru: {0}.</value></data>
-  <data name="SdlMappingDialog_Detail_Guess_One_Format" xml:space="preserve"><value>Ekitundu {0}, okuva mu axis, buttons ne hats z'ekyuma. Kikebere mu Test Inputs, olwo okikuume oba okikyuse wano.</value></data>
+  <data name="SdlMappingDialog_Detail_Guess_One_Format" xml:space="preserve"><value>Ekitundu {0}, okuva mu axis, buttons ne hats z'ekyuma. Kikebere mu Gezesa ebiyingizibwa, olwo okikuume oba okikyuse wano.</value></data>
   <data name="SdlMappingDialog_Remaps_Format" xml:space="preserve"><value>Kino kikyusa engeri {0} gye kisomebwamu. Ennyiriri zaakyo mu {1} zigattibwa nate okuva mu ntegeka empya.</value></data>
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Kino kikyusa engeri {0} gye kisomebwamu. Tekiri ku controller yonna, n'olwekyo tewali lunyiriri lukyuka.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Shortcut za pulofayiro ezisoma {0} zikuuma ebiyingizibwa ze zaateekebwako.</value></data>

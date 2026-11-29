@@ -3760,6 +3760,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Key_Sleep" xml:space="preserve"><value>Miegas</value></data>
   <!-- Numpad -->
   <data name="Key_Numpad" xml:space="preserve"><value>Skaitmenų klaviatūra {0}</value></data>
+  <data name="Key_NonUsBackslash" xml:space="preserve"><value>Ne JAV \ |</value></data>
+  <data name="Key_NonConvert" xml:space="preserve"><value>Nekonvertuoti</value></data>
+  <data name="Key_Convert" xml:space="preserve"><value>Konvertuoti</value></data>
   <data name="AnalogKey_IntlHash" xml:space="preserve"><value>Tarpt. #</value></data>
   <data name="AnalogKey_IntlBackslash" xml:space="preserve"><value>Tarpt. \</value></data>
   <data name="AnalogKey_Extra_Format" xml:space="preserve"><value>Papildomas klavišas {0}</value></data>
@@ -5739,8 +5742,14 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox impulsinių gaidukų 9 baitų ataskaita ir jos įrašymo kelias, autorius araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 haptikos PCM formatas, 16 bitų su ženklu, 3 kHz, kuris padėjo nustatyti 8 bitų su ženklu Bluetooth haptikos kodavimą. Skaityta tik kaip dokumentacija, jokio AGPL kodo neįtraukiama.</value></data>
+  <data name="About_GameModRefs" xml:space="preserve"><value>DSX žaidimų modifikacijų šaltiniai</value></data>
+  <data name="About_GameModRefsDesc" xml:space="preserve"><value>UDP instrukcijos, atsakymai, prievadų failai ir gaidukų efektų baitai, kuriais grindžiamos „Žaidimų modifikacijos“, perskaityti iš Paliverse oficialių DSX v3.1 ir DualSenseX v2 modifikacijų pavyzdžių, DualSenseY ir DualSense4Rockstar (licencija nepaskelbta), DualSenseY-v2, DSZ ir pydualsense (MIT), taip pat Wujek Dualsense API ir DSX serverio hbashton „DS4Windows“ atšakoje (GPL-3.0). Tik dokumentacija, joks kodas neplatinamas.</value></data>
+  <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>„DualShock 4“ ausinių šaltiniai</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>Ausinių ir garsiakalbio nukreipimas, garsumo ribos, mikrofono kadrai ir ataskaitų režimas, kuriais grindžiamas „DualShock 4“ „Bluetooth“ garsas, perskaityti iš DS4-Sound-Link (MIT), ds4mac (GPL-2.0), ds4drv (MIT) ir hbashton „DS4Windows“ atšakos (GPL-3.0), o SBC dekoderio sintezės langai patikrinti pagal Google libsbc (Apache-2.0). Antrojo modelio USB ausinės ir „Sony“ adapteris perskaityti iš DJm00n ControllersInfo deskriptorių iškrovų (licencija nepaskelbta) ir linux-hardware.org LsUSB zondų (CC BY 4.0). Laidu prijungto „DualShock 4“ garsiakalbio maršrutas paimtas iš Controllers Wiki (CC BY-SA) ir mihaits NFSU2-SplitScreen (MIT). Tik dokumentacija, joks kodas neplatinamas.</value></data>
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>„Twitch“ pokalbio šaltiniai</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Pokalbio skaitymas neprisijungus ir komandos su ! taisyklė, skaityta iš tmi.js ir ComfyJS, o tik naujausių 20 komandų laikymas paimtas iš DougDoug „TwitchPlays“ šablono. Tik dokumentacija, joks kodas neplatinamas.</value></data>
+  <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Klaviatūrų ekranų šaltiniai</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Bibliotekos, kadrai ir klavišai, kuriais grindžiami klaviatūrų ekranai, perskaityti iš „Logitech“ LCD ir Arx Control SDK bei „Mad Catz“ S.T.R.I.K.E. 7 SDK, patikrinti pagal logitech-lcd (MIT arba Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff ir ArxWidgetManager (licencija nepaskelbta), „Linux“ hid-lg-g15 tvarkyklę (GPL-2.0-or-later), libg15, G15Interface ir lcdproc (GPL-2.0), gnome15 (GPL-3.0) bei G19USB (Apache-2.0). „PadForge“ įkelia „Logitech Gaming Software“ bibliotekas ir jūsų atsisiųstą ar pasirinktą Strike7API.dll ir neplatina jokio jų kodo.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Klaviatūros ekranai</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Piešia „Logitech“ GamePanel klaviatūrų ir „Mad Catz“ S.T.R.I.K.E. 7 įmontuotuose ekranuose bei telefone per Logitech Arx Control: profilį, laikrodį, žaidimo laiką, chronometrą, paveikslėlį arba „DualShock 4“ ar „DualSense“ šviesos juostos spalvą. Kiekvienas ekranas turi savo eilutę puslapyje „Įrenginiai“, kurioje nustatoma, ką jis rodo. Šalia ekrano esantys klavišai yra jo eilutės mygtukai.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Valdyti klaviatūros ekranus</value></data>
@@ -6306,6 +6315,8 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Pad_Curve_Peak" xml:space="preserve"><value>Viršūnė</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Klingonų ir sindarinų kalbų nuorodos</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Klingonų ir sindarinų kalbų vertimų žodžiai patikrinti pagal klingon-assistant-data (Apache-2.0), žodyną, kuriuo remiasi boQwI', ir Eldamo (CC BY 4.0), Paul Strack sudarytą elfų kalbų žodyną. Tik žodyno duomenys, nė vienas neįtraukiamas.</value></data>
+  <data name="About_FalconRefs" xml:space="preserve"><value>„Novint Falcon“ šaltiniai</value></data>
+  <data name="About_FalconRefsDesc" xml:space="preserve"><value>Bibliotekos iškvietimai, pojūčiai ir žaidimų jėgos, kuriais grindžiamas „Novint Falcon“ palaikymas, perskaityti iš Force Dimension SDK antraščių, dokumentacijos ir pavyzdžių, su „Joystick“ pojūčiu iš FalconJoystick ir „Aim“ pojūčiu bei vibracija iš FalconJoyForce (abu Cyclops-11B, licencija nepaskelbta), patikrinti pagal CHAI3D (BSD 3-Clause) ir libnifalcon (BSD). „PadForge“ įkelia jūsų įdiegtą Force Dimension biblioteką, nes jos licencija nesuteikia teisės jos platinti, ir neplatina jokio jų kodo.</value></data>
   <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
   <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Žaidėjo lempučių bitų tvarka, kuria „DualSense“ rodo akumuliatoriaus lygį žaidėjo lemputėse, autorius Ludwig Füchsl. Tik dokumentacija, joks kodas neplatinamas.</value></data>
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>

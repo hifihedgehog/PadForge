@@ -2322,6 +2322,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Atur ulang Tambahkan gerakan</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Atur ulang gaya</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Atur ulang Dibuka dengan</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Atur ulang Kendalikan dengan</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Atur ulang X kustom</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Atur ulang Y kustom</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Atur ulang klik</value></data>
@@ -5181,7 +5182,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Terpicu sekali saat Anda melepas: angkat jari dari panel, atau biarkan stik kembali ke tengah selagi sebuah sel disorot.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ikatan ditahan selama sel disorot. Tidak perlu klik.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Menambahkan sel tengah, yang dipilih selama stik atau jari berada di dalam Zona mati aktivasi.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Untuk stik, seberapa jauh harus didorong sebelum menu terbuka dan sel cincin disorot. Pada menu radial, ini juga menjadi wilayah tengah untuk stik maupun panel sentuh: di dalamnya, sel tengah dipilih jika ada.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Untuk stik, seberapa jauh harus didorong sebelum sel cincin disorot, dan sebelum menu terbuka selama Dibuka dengan kosong. Pada menu radial, ini juga menjadi wilayah tengah untuk stik maupun panel sentuh: di dalamnya, sel tengah dipilih jika ada.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Gambar label setiap sel pada overlay di layar.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tampilkan di kontroler web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Menampilkan menu ini sebagai satu halaman dalam tata letak Menu web milik kontroler web, tempat ketukan pada ubin memicu selnya.</value></data>
@@ -5194,7 +5195,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Sumbu kustom</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Kendali X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Kendali Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekam dua sumbu apa pun untuk mengendalikan menu: dorong melewati Zona mati aktivasi untuk membukanya. Beginilah joystick, setir, dan perangkat non-gamepad lainnya membuka menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekam dua sumbu apa pun untuk mengendalikan menu, masing-masing didorong melewati Zona mati aktivasi. Selama Dibuka dengan kosong, dorongan itu juga membuka menu. Beginilah joystick, setir, dan perangkat non-gamepad lainnya membuka menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Tombol yang dipakai mode pemicuan Saat diklik dan Saat klik dilepas, dapat direkam dari perangkat mana pun yang ditetapkan. Jika kosong, default pembuka dipakai: klik stik atau klik trackpad. Pembuka Sumbu kustom tidak memiliki default, jadi rekam satu tombol untuk memakai mode pemicuan tersebut.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default pembuka)</value></data>
@@ -5613,7 +5614,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Pilih lapisan yang mengizinkan menu ini. Lapisan mana pun dan Dasar sama-sama mengizinkannya di bawah lapisan aktif lainnya. Lapisan bernama harus cocok dengan lapisan yang sedang aktif.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (tidak terdaftar di slot ini)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Lapisan menahan menu tetap terbuka</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Menjaga menu ini tetap terbuka selama lapisan bernamanya aktif. Input fisik yang dipilih mengendalikan sorotan. Lapisan mana pun dan Dasar memakai pembukaan permukaan biasa.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Menjaga menu ini tetap terbuka selama lapisan bernamanya aktif. Input fisik yang dipilih mengendalikan sorotan. Lapisan mana pun dan Dasar membuka menu sesuai pengaturan baris Pembuka.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kendalikan dengan</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input fisik yang mengendalikan sel tersorot selama lapisan menjaga menu ini tetap terbuka.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Dibaca dari kontroler fisik yang ditetapkan ke slot ini. Lapisan membuka menu, dan input ini mengendalikannya. Sel menu menentukan outputnya.</value></data>

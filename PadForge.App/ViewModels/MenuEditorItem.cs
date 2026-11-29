@@ -221,6 +221,7 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(HostInputLabel));
             OnPropertyChanged(nameof(HostInputTip));
             OnPropertyChanged(nameof(HostInputCaption));
+            OnPropertyChanged(nameof(HostResetTip));
             RaiseRecordTexts();
             RefreshLayerChoices();
             RefreshInputChoices();
@@ -590,6 +591,11 @@ namespace PadForge.ViewModels
         public string HostInputLabel => IsRingOrGrid
             ? Strings.Instance.Menu_Host_SteerWith
             : Strings.Instance.Menu_HostInput;
+
+        /// <summary>The host row's reset, named as its row is (#603).</summary>
+        public string HostResetTip => IsRingOrGrid
+            ? Strings.Instance.Menu_Reset_SteerWith
+            : Strings.Instance.Menu_Reset_HostInput;
 
         public string HostInputTip => EffectiveLayerHoldsOpen
             ? Strings.Instance.Menu_Host_SteerWith_Tip

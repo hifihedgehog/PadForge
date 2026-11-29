@@ -2323,6 +2323,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Redhio Goianno Mîn</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Redhio Cruith</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Redhio Edra Ah</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Redhio Perno gu</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Redhio X Garnen</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Redhio Y Garnen</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Redhio Nistad</value></data>
@@ -5202,7 +5203,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Echuida erlu vi leithiad: ortho i leber lín o i blad, egor leithio i bang an dammen na enedh lo sad tanannen.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>I theinas mangannen an pân lû i sad tanannen. Ú aníra nistad.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Goianna sad enedh, cilen lo i bang egor i leber sedh ben Sad lost echuidad.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>An bang, i haered nui i narth edra a said rind tanar. Vi narth gu raith hen eno i ardh enedh an bang a plad aphas: ben hon, i sad enedh cilen ir ennas.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>An bang, i haered nui said rind tanar, a nui i narth edra ir Edra gu lost. Vi narth gu raith hen eno i ardh enedh an bang a plad aphas: ben hon, i sad enedh cilen ir ennas.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Teitho eneth ilphen sad bo i esgal.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tano bo Maethas lhing</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Tana narth hen sui palt vi Narth lhing o i maethas lhing, ir aphad bo sad echuida i sad în.</value></data>
@@ -5215,7 +5216,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Tholos cilen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Perno X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Perno Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Haudho tholos tâd an pernad i narth: nisto or Sad lost echuidad an edrad hon. Sí bang maethas, rind a cerf egel ú maethas telias edrar narth.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Haudho tholos tâd an pernad i narth, il tholos nistannen or Sad lost echuidad. Ir Edra gu lost, i nistad hen edra i narth sui. Sí bang maethas, rind a cerf egel ú maethas telias edrar narth.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Minnad nistad</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>I sarn i maethar Vi Nistad a Vi Leithiad nistad, haudhannen o carf annannen pân. Lost: senu, nistad bang egor nistad plad. Tholos cilen ú gar senu, a haudho min an maetha i men echuidad hen.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(senu)</value></data>
@@ -5660,7 +5661,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Cilo i dalan i dava hen narth. Talan Pân a Talath davar hon nu telain egel cui. Talan gu eneth baura i dalan cui sí.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ú mi narth hen rein)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>I dalan heb i narth edrannen</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hebo hen narth edrannen lo i dalan în cui. I minnad cilannen perna i calad. Talan Pân a Talath edrar sui senu.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hebo hen narth edrannen lo i dalan în cui. I minnad cilannen perna i calad. Talan Pân a Talath edrar i narth sui sesta Edrad.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Perno gu</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>I minnad i perna i sad sílannen lo i dalan heb hen narth edrannen.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Hennannen o i maethais annannen na hen rein. I dalan edra i narth, a hen minnad perna hon. I sad tanar i etholad în.</value></data>

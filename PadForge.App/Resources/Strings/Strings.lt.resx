@@ -2015,6 +2015,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Nustatyti „Pridėti judesį“ iš naujo</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Nustatyti stilių iš naujo</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Nustatyti „Atidaroma su“ iš naujo</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Nustatyti „Valdyti su“ iš naujo</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Nustatyti pasirinktinį X iš naujo</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Nustatyti pasirinktinį Y iš naujo</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Nustatyti spustelėjimą iš naujo</value></data>
@@ -4835,7 +4836,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Suveikia vieną kartą, kai paleidžiate: kai pakeliate pirštą nuo skydelio arba leidžiate svirtelei grįžti į centrą, kol pažymėtas langelis.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Priskyrimas laikomas visą laiką, kol langelis pažymėtas. Spustelėti nereikia.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Prideda centrinį langelį, kuris pasirenkamas, kol svirtelė ar pirštas yra įsijungimo nejautros zonoje.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirtelėms – kiek reikia pastumti, kol atsidarys meniu ir bus pažymėti žiedo langeliai. Radialiniuose meniu tai taip pat yra centrinė sritis ir svirtelėms, ir jutikliniams skydeliams: joje pasirenkamas centrinis langelis, jei jis yra.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirtelėms: kiek reikia pastumti, kol bus pažymėti žiedo langeliai, o kol „Opens With“ tuščia, ir kol atsidarys meniu. Radialiniuose meniu tai taip pat yra centrinė sritis ir svirtelėms, ir jutikliniams skydeliams: joje pasirenkamas centrinis langelis, jei jis yra.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Rodyti kiekvieno langelio užrašą ekrano perdangoje.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Rodyti žiniatinklio valdiklyje</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Rodo šį meniu kaip žiniatinklio valdiklio išdėstymo „Žiniatinklio meniu“ puslapį, kuriame bakstelėjus plytelę suveikia jos langelis.</value></data>
@@ -4848,7 +4849,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Pasirinktinės ašys</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Valdymas X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Valdymas Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Įrašykite bet kurias dvi ašis meniu valdyti: pastumkite už įsijungimo nejautros zonos, kad jį atidarytumėte. Taip meniu gali naudoti vairalazdės, vairai ir kiti įrenginiai, kurie nėra žaidimų pultai.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Įrašykite bet kurias dvi ašis meniu valdyti, kiekvieną pastumtą už įsijungimo nejautros zonos. Kol „Opens With“ tuščia, šis pastūmimas taip pat atidaro meniu. Taip meniu gali naudoti vairalazdės, vairai ir kiti įrenginiai, kurie nėra žaidimų pultai.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Spustelėjimo įvestis</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Mygtukas, kurį naudoja suveikimo režimai „Spustelėjus“ ir „Atleidus spustelėjimą“. Jį galima įrašyti iš bet kurio priskirto įrenginio. Tuščias lieka pagrindinės įvesties numatytasis: svirtelės arba jutiklinio kilimėlio paspaudimas. Pasirinktinės ašys numatytojo neturi, todėl, norėdami naudoti šiuos režimus, įrašykite mygtuką.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(numatytasis)</value></data>
@@ -5260,7 +5261,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Pasirinkite sluoksnį, kuriame leidžiamas šis meniu. „Bet kuris sluoksnis“ ir „Bazinis“ leidžia jį ir esant aktyviems kitiems sluoksniams. Pavadintas sluoksnis turi sutapti su šiuo metu aktyviu sluoksniu.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (šiame lizde nėra)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Sluoksnis laiko meniu atidarytą</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Laikyti šį meniu atidarytą, kol aktyvus jo pavadintas sluoksnis. Pažymėjimą valdo pasirinkta fizinė įvestis. „Bet kuris sluoksnis“ ir „Bazinis“ naudoja įprastą atidarymą paviršiumi.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Laikyti šį meniu atidarytą, kol aktyvus jo pavadintas sluoksnis. Pažymėjimą valdo pasirinkta fizinė įvestis. „Bet kuris sluoksnis“ ir „Bazinis“ atidaro meniu taip, kaip nustato jo eilutės skiltyje „Atidarymas“.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Valdyti su</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizinė įvestis, valdanti pažymėtą langelį, kol sluoksnis laiko šį meniu atidarytą.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Skaitoma iš šiam lizdui priskirtų fizinių valdiklių. Sluoksnis atidaro meniu, o ši įvestis jį valdo. Ką meniu išveda, nurodo jo langeliai.</value></data>

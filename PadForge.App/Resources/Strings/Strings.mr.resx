@@ -2018,6 +2018,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>मोशन जोडा रीसेट करा</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>शैली रीसेट करा</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>'यासह उघडते' रीसेट करा</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>'यावरून चालवा' रीसेट करा</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>कस्टम X रीसेट करा</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>कस्टम Y रीसेट करा</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>क्लिक रीसेट करा</value></data>
@@ -4834,7 +4835,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>तुम्ही सोडल्यावर एकदा चालते: सेल हायलाइट केलेला असताना पॅडवरून बोट उचला, किंवा स्टिकला मध्यावर परत येऊ द्या.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>सेल हायलाइट असेपर्यंत बाइंडिंग धरलेले राहते. क्लिकची गरज नाही.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>मध्य सेल जोडते, स्टिक किंवा बोट सक्रिय होण्याच्या डेडझोनमध्ये असताना निवडला जातो.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>स्टिकसाठी, मेनू उघडण्यापूर्वी आणि रिंग सेल हायलाइट होण्यापूर्वी किती ढकलायचे. रेडियल मेनूवर तो स्टिक आणि टचपॅड दोन्हींसाठी मध्य क्षेत्रही आहे: त्यात असताना, मध्य सेल असल्यास तो निवडला जातो.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>स्टिकसाठी, रिंग सेल हायलाइट होण्यापूर्वी आणि Opens With रिकामे असताना मेनू उघडण्यापूर्वी किती ढकलायचे. रेडियल मेनूवर तो स्टिक आणि टचपॅड दोन्हींसाठी मध्य क्षेत्रही आहे: त्यात असताना, मध्य सेल असल्यास तो निवडला जातो.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ऑन-स्क्रीन ओव्हरलेवर प्रत्येक सेलचे लेबल काढा.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>वेब कंट्रोलरवर दाखवा</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>हा मेनू वेब कंट्रोलरच्या वेब मेनू लेआउटचे एक पान म्हणून दाखवतो, जिथे टाइलवरील टॅप त्याचा सेल चालवतो.</value></data>
@@ -4847,7 +4848,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>कस्टम अक्ष</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>X स्टीअर करा</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Y स्टीअर करा</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>मेनू चालवण्यासाठी कोणतेही दोन अक्ष नोंदवा: तो उघडण्यासाठी सक्रिय होण्याच्या डेडझोनच्या पुढे ढकला. जॉयस्टिक, व्हील आणि इतर गेमपॅड-नसलेली डिव्हाइसेस अशा प्रकारे मेनू होस्ट करतात.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>मेनू चालवण्यासाठी कोणतेही दोन अक्ष नोंदवा, प्रत्येक सक्रिय होण्याच्या डेडझोनच्या पुढे ढकला. Opens With रिकामे असताना, तो धक्का मेनूही उघडतो. जॉयस्टिक, व्हील आणि इतर गेमपॅड-नसलेली डिव्हाइसेस अशा प्रकारे मेनू होस्ट करतात.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>क्लिक इनपुट</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>क्लिकवर आणि क्लिक सोडल्यावर फायर मोड वापरतात ते बटण, कोणत्याही नेमलेल्या डिव्हाइसवरून नोंदवता येते. रिकामे ठेवल्यास होस्टचा डिफॉल्ट: स्टिक क्लिक किंवा ट्रॅकपॅड क्लिक. कस्टम अक्ष ओपनरना डिफॉल्ट नसतो, म्हणून ते फायर मोड वापरण्यासाठी एक नोंदवा.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(होस्ट डिफॉल्ट)</value></data>
@@ -5256,7 +5257,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>हा मेनू परवानगी देणारा लेयर निवडा. कोणताही लेयर आणि बेस दोन्ही इतर सक्रिय लेयरखाली त्याला परवानगी देतात. नाव दिलेला लेयर सध्या सक्रिय लेयरशी जुळला पाहिजे.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (या स्लॉटवर सूचीत नाही)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>लेयर मेनू उघडा ठेवतो</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>नाव दिलेला लेयर सक्रिय असताना हा मेनू उघडा ठेवा. निवडलेले भौतिक इनपुट हायलाइट चालवते. कोणताही लेयर आणि बेस सामान्य पृष्ठभाग-उघडणे वापरतात.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>नाव दिलेला लेयर सक्रिय असताना हा मेनू उघडा ठेवा. निवडलेले भौतिक इनपुट हायलाइट चालवते. कोणताही लेयर आणि बेस मेनू त्याच्या उघडणे ओळींनी ठरवल्याप्रमाणे उघडतात.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>यावरून चालवा</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>लेयर हा मेनू उघडा ठेवत असताना हायलाइट केलेला सेल चालवणारे भौतिक इनपुट.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचले जाते. लेयर मेनू उघडतो आणि हे इनपुट तो चालवते. तो काय आउटपुट देतो ते त्याचे सेल सांगतात.</value></data>

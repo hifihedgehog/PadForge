@@ -2021,6 +2021,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Vrati na zadano: Dodaj kretanje</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Vrati stil na zadano</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Vrati na zadano: Otvara se s</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Vrati na zadano: Upravljaj pomoću</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Vrati prilagođeni X na zadano</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Vrati prilagođeni Y na zadano</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Vrati klik na zadano</value></data>
@@ -4845,7 +4846,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Aktivira se jednom kada otpustite: podignite prst s pločice ili pustite da se palica vrati u središte dok je ćelija istaknuta.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Povezivanje se drži cijelo vrijeme dok je ćelija istaknuta. Klik nije potreban.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Dodaje središnju ćeliju, odabranu dok palica ili prst miruju unutar mrtve zone za aktivaciju.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Za palice, koliko ih treba pomaknuti prije nego što se izbornik otvori i ćelije prstena istaknu. Kod radijalnih izbornika to je i središnje područje za palice i dodirne pločice: unutar njega odabrana je središnja ćelija ako postoji.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Za palice, koliko ih treba pomaknuti prije nego što se ćelije prstena istaknu i prije nego što se izbornik otvori dok je Opens With prazan. Kod radijalnih izbornika to je i središnje područje za palice i dodirne pločice: unutar njega odabrana je središnja ćelija ako postoji.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Iscrtaj oznaku svake ćelije na prekrivnom prikazu na zaslonu.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Prikaži na web-kontroleru</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Prikazuje ovaj izbornik kao stranicu rasporeda Web-izbornici na web-kontroleru, gdje dodir polja aktivira njegovu ćeliju.</value></data>
@@ -4858,7 +4859,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Prilagođene osi</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Upravljanje X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Upravljanje Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Snimite bilo koje dvije osi za upravljanje izbornikom: pomaknite ih preko mrtve zone za aktivaciju da biste ga otvorili. Tako džojstici, volani i drugi uređaji koji nisu gamepadi mogu imati izbornike.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Snimite bilo koje dvije osi za upravljanje izbornikom, svaku pomaknutu preko mrtve zone za aktivaciju. Dok je Opens With prazan, taj pomak ujedno otvara izbornik. Tako džojstici, volani i drugi uređaji koji nisu gamepadi mogu imati izbornike.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ulaz za klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Gumb koji koriste načini aktiviranja Pri kliku i Pri otpuštanju klika, a može se snimiti s bilo kojeg dodijeljenog uređaja. Prazno zadržava zadano za izvor: klik palice ili klik dodirne pločice. Prilagođene osi nemaju zadani gumb pa ga snimite da biste koristili te načine aktiviranja.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(zadano za izvor)</value></data>
@@ -5268,7 +5269,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Odaberite sloj koji dopušta ovaj izbornik. Bilo koji sloj i Osnovni dopuštaju ga i uz druge aktivne slojeve. Imenovani sloj mora odgovarati trenutačno aktivnom sloju.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (nije na popisu ovog utora)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Sloj drži izbornik otvorenim</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Ovaj izbornik ostaje otvoren dok je njegov imenovani sloj aktivan. Odabrani fizički ulaz upravlja isticanjem. Bilo koji sloj i Osnovni koriste uobičajeno otvaranje površinom.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Ovaj izbornik ostaje otvoren dok je njegov imenovani sloj aktivan. Odabrani fizički ulaz upravlja isticanjem. Bilo koji sloj i Osnovni otvaraju izbornik onako kako postavljaju retci bloka Otvaranje.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Upravljaj pomoću</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizički ulaz koji upravlja istaknutom ćelijom dok sloj drži ovaj izbornik otvorenim.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Čita se s fizičkih kontrolera dodijeljenih ovom utoru. Sloj otvara izbornik, a ovaj ulaz njime upravlja. Ćelije izbornika određuju njegov izlaz.</value></data>

@@ -2021,6 +2021,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>កំណត់ «បន្ថែមចលនា» ឡើងវិញ</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>កំណត់រចនាប័ទ្មឡើងវិញ</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>កំណត់ «បើកដោយ» ឡើងវិញ</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>កំណត់ «ដឹកនាំដោយ» ឡើងវិញ</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>កំណត់ X ផ្ទាល់ខ្លួនឡើងវិញ</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>កំណត់ Y ផ្ទាល់ខ្លួនឡើងវិញ</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>កំណត់ការចុចឡើងវិញ</value></data>
@@ -4841,7 +4842,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ដំណើរការម្ដងនៅពេលអ្នកលែង៖ លើកម្រាមដៃចេញពីផេដ ឬទុកឱ្យដងបញ្ជាត្រឡប់ទៅកណ្ដាលវិញ ខណៈក្រឡាមួយត្រូវបានបន្លិច។</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ការភ្ជាប់ត្រូវបានសង្កត់គ្រប់ពេលដែលក្រឡាត្រូវបានបន្លិច។ មិនចាំបាច់ចុចទេ។</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>បន្ថែមក្រឡាកណ្ដាល ដែលត្រូវបានជ្រើសខណៈដងបញ្ជា ឬម្រាមដៃនៅក្នុង «តំបន់ងាប់សម្រាប់បើក»។</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>សម្រាប់ដងបញ្ជា ចម្ងាយដែលត្រូវរុញមុនពេលម៉ឺនុយបើក និងក្រឡារង្វង់បន្លិច។ នៅលើម៉ឺនុយរង្វង់ វាក៏ជាតំបន់កណ្ដាលសម្រាប់ទាំងដងបញ្ជា និងផ្ទាំងប៉ះផងដែរ៖ នៅខាងក្នុងវា ក្រឡាកណ្ដាលត្រូវបានជ្រើសនៅពេលមាន។</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>សម្រាប់ដងបញ្ជា ចម្ងាយដែលត្រូវរុញមុនពេលក្រឡារង្វង់បន្លិច និងមុនពេលម៉ឺនុយបើក ខណៈ «Opens With» ទទេ។ នៅលើម៉ឺនុយរង្វង់ វាក៏ជាតំបន់កណ្ដាលសម្រាប់ទាំងដងបញ្ជា និងផ្ទាំងប៉ះផងដែរ៖ នៅខាងក្នុងវា ក្រឡាកណ្ដាលត្រូវបានជ្រើសនៅពេលមាន។</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>គូរស្លាករបស់ក្រឡានីមួយៗនៅលើផ្ទាំងត្រួតលើអេក្រង់។</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>បង្ហាញនៅលើឧបករណ៍បញ្ជាតាមវេប</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>បង្ហាញម៉ឺនុយនេះជាទំព័រមួយនៃប្លង់ «ម៉ឺនុយវេប» របស់ឧបករណ៍បញ្ជាតាមវេប ដែលការប៉ះលើប្រអប់មួយដំណើរការក្រឡារបស់វា។</value></data>
@@ -4854,7 +4855,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>អ័ក្សផ្ទាល់ខ្លួន</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>បញ្ជាទិស X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>បញ្ជាទិស Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ថតអ័ក្សពីរណាមួយដើម្បីបញ្ជាម៉ឺនុយ៖ រុញលើស «តំបន់ងាប់សម្រាប់បើក» ដើម្បីបើកវា។ នេះជារបៀបដែលយ៉យស្ទីក ចង្កូត និងឧបករណ៍ផ្សេងទៀតដែលមិនមែនហ្គេមផេដ ប្រើម៉ឺនុយ។</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ថតអ័ក្សពីរណាមួយដើម្បីបញ្ជាម៉ឺនុយ ដោយរុញអ័ក្សនីមួយៗលើស «តំបន់ងាប់សម្រាប់បើក»។ ខណៈ «Opens With» ទទេ ការរុញនោះក៏បើកម៉ឺនុយផងដែរ។ នេះជារបៀបដែលយ៉យស្ទីក ចង្កូត និងឧបករណ៍ផ្សេងទៀតដែលមិនមែនហ្គេមផេដ ប្រើម៉ឺនុយ។</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ការបញ្ចូលចុច</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ប៊ូតុងដែលរបៀប «ពេលចុចចូល» និង «ពេលលែងការចុចចូល» ប្រើ ដែលអាចថតពីឧបករណ៍ដែលបានកំណត់ណាមួយ។ ទុកទទេដើម្បីរក្សាលំនាំដើមនៃការបញ្ចូលដែលបើកម៉ឺនុយ៖ ការចុចដងបញ្ជា ឬការចុចផ្ទាំងប៉ះ។ ការបើកដោយ «អ័ក្សផ្ទាល់ខ្លួន» គ្មានលំនាំដើមទេ ដូច្នេះត្រូវថតមួយដើម្បីប្រើរបៀបទាំងនោះ។</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(លំនាំដើម)</value></data>
@@ -5265,7 +5266,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ជ្រើសរើសស្រទាប់ដែលអនុញ្ញាតម៉ឺនុយនេះ។ «ស្រទាប់ណាមួយ» និង «មូលដ្ឋាន» ទាំងពីរអនុញ្ញាតវានៅក្រោមស្រទាប់សកម្មផ្សេងទៀត។ ស្រទាប់ដែលមានឈ្មោះត្រូវតែត្រូវនឹងស្រទាប់ដែលកំពុងសកម្ម។</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (មិនមាននៅក្នុងបញ្ជីនៃរន្ធនេះទេ)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ស្រទាប់រក្សាម៉ឺនុយឱ្យបើក</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>រក្សាម៉ឺនុយនេះឱ្យបើក ខណៈស្រទាប់ដែលមានឈ្មោះរបស់វាសកម្ម។ ការបញ្ចូលរូបវន្តដែលបានជ្រើសរើសដឹកនាំការរំលេច។ «ស្រទាប់ណាមួយ» និង «មូលដ្ឋាន» ប្រើការបើកផ្ទៃធម្មតា។</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>រក្សាម៉ឺនុយនេះឱ្យបើក ខណៈស្រទាប់ដែលមានឈ្មោះរបស់វាសកម្ម។ ការបញ្ចូលរូបវន្តដែលបានជ្រើសរើសដឹកនាំការរំលេច។ «ស្រទាប់ណាមួយ» និង «មូលដ្ឋាន» បើកម៉ឺនុយតាមរបៀបដែលជួរ «ការបើក» របស់វាកំណត់។</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ដឹកនាំដោយ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ការបញ្ចូលរូបវន្តដែលដឹកនាំក្រឡាដែលបានរំលេច ខណៈស្រទាប់រក្សាម៉ឺនុយនេះឱ្យបើក។</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>អានពីឧបករណ៍បញ្ជារូបវន្តដែលបានចាត់តាំងទៅរន្ធនេះ។ ស្រទាប់បើកម៉ឺនុយ ហើយការបញ្ចូលនេះដឹកនាំវា។ ក្រឡារបស់ម៉ឺនុយប្រាប់ថាវាបញ្ចេញអ្វី។</value></data>

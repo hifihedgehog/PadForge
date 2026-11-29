@@ -2322,6 +2322,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Resetuj dodawanie ruchu</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Resetuj styl</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Resetuj „Otwierane przez”</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Resetuj „Steruj za pomocą”</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Resetuj niestandardowe X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Resetuj niestandardowe Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Resetuj kliknięcie</value></data>
@@ -5181,7 +5182,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Uruchamia się raz po puszczeniu: oderwij palec od panelu albo pozwól drążkowi wrócić do środka, gdy komórka jest podświetlona.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Powiązanie jest utrzymywane przez cały czas, gdy komórka jest podświetlona. Kliknięcie nie jest potrzebne.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Dodaje komórkę środkową, wybieraną, gdy drążek lub palec spoczywa w Martwej strefie aktywacji.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>W przypadku drążków określa, jak daleko trzeba je wychylić, zanim menu się otworzy, a komórki pierścienia zaczną się podświetlać. W menu promieniowych jest to także obszar środkowy zarówno dla drążków, jak i paneli dotykowych: w jego obrębie wybierana jest komórka środkowa, jeśli istnieje.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>W przypadku drążków określa, jak daleko trzeba je wychylić, zanim komórki pierścienia zaczną się podświetlać, a także zanim menu się otworzy, gdy „Otwierane przez” jest puste. W menu promieniowych jest to także obszar środkowy zarówno dla drążków, jak i paneli dotykowych: w jego obrębie wybierana jest komórka środkowa, jeśli istnieje.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Rysuje etykietę każdej komórki na nakładce ekranowej.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Pokaż w kontrolerze webowym</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Pokazuje to menu jako stronę układu Menu webowe kontrolera webowego, w którym stuknięcie kafelka uruchamia jego komórkę.</value></data>
@@ -5194,7 +5195,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Niestandardowe osie</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Sterowanie X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Sterowanie Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nagraj dowolne dwie osie do sterowania menu: wychyl je poza Martwą strefę aktywacji, aby je otworzyć. W ten sposób menu mogą obsługiwać joysticki, kierownice i inne urządzenia niebędące gamepadami.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nagraj dowolne dwie osie do sterowania menu, każdą wychyloną poza Martwą strefę aktywacji. Gdy „Otwierane przez” jest puste, to wychylenie otwiera też menu. W ten sposób menu mogą obsługiwać joysticki, kierownice i inne urządzenia niebędące gamepadami.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Wejście kliknięcia</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Przycisk używany przez tryby wyzwalania Przy kliknięciu i Przy zwolnieniu kliknięcia, który można nagrać z dowolnego przypisanego urządzenia. Puste pole zachowuje ustawienie domyślne źródła: kliknięcie drążka lub panelu dotykowego. Źródła typu Niestandardowe osie nie mają ustawienia domyślnego, więc nagraj przycisk, aby używać tych trybów wyzwalania.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(domyślne źródła)</value></data>
@@ -5613,7 +5614,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Wybierz warstwę, która zezwala na to menu. Dowolna warstwa i Bazowa pozwalają na nie również pod innymi aktywnymi warstwami. Warstwa nazwana musi być zgodna z aktualnie aktywną warstwą.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (brak na liście tego slotu)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Warstwa utrzymuje menu otwarte</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Utrzymuje to menu otwarte, gdy jego nazwana warstwa jest aktywna. Wybrane fizyczne wejście steruje zaznaczeniem. Dowolna warstwa i Bazowa używają zwykłego otwierania powierzchnią.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Utrzymuje to menu otwarte, gdy jego nazwana warstwa jest aktywna. Wybrane fizyczne wejście steruje zaznaczeniem. Dowolna warstwa i Bazowa otwierają menu tak, jak ustawiają to wiersze bloku „Otwieranie”.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steruj za pomocą</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizyczne wejście, które steruje podświetloną komórką, gdy warstwa utrzymuje to menu otwarte.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Odczytywane z fizycznych kontrolerów przypisanych do tego slotu. Warstwa otwiera menu, a to wejście nim steruje. O wyjściu decydują komórki menu.</value></data>

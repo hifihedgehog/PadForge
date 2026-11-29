@@ -2021,6 +2021,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Berrezarri «Gehitu mugimendua»</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Berrezarri estiloa</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Berrezarri «Honekin irekitzen da»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Berrezarri «Gidatu honekin»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Berrezarri X pertsonalizatua</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Berrezarri Y pertsonalizatua</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Berrezarri klika</value></data>
@@ -4836,7 +4837,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Behin abiarazten da askatzean: altxatu hatza paneletik, edo utzi palanka erdira itzultzen gelaxka bat nabarmenduta dagoen bitartean.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Esleipenari eusten zaio gelaxka nabarmenduta dagoen denbora osoan. Ez da klikik behar.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Erdiko gelaxka bat gehitzen du, palanka edo hatza aktibatze-gune hilaren barruan dagoen bitartean hautatzen dena.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palanketan, zenbat bultzatu behar den menua ireki eta eraztuneko gelaxkak nabarmendu aurretik. Menu erradialetan, palanketarako eta ukipen-paneletarako erdiko eremua ere bada: haren barruan, erdiko gelaxka hautatzen da, baldin badago.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palanketan, zenbat bultzatu behar den eraztuneko gelaxkak nabarmendu aurretik, eta menua ireki aurretik Opens With hutsik dagoen bitartean. Menu erradialetan, palanketarako eta ukipen-paneletarako erdiko eremua ere bada: haren barruan, erdiko gelaxka hautatzen da, baldin badago.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Marraztu gelaxka bakoitzaren etiketa pantailako gainjartzean.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Erakutsi web-kontrolagailuan</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Menu hau web-kontrolagailuaren Web-menuak diseinuko orri gisa erakusten du. Bertan, lauza bat ukitzeak haren gelaxka abiarazten du.</value></data>
@@ -4849,7 +4850,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ardatz pertsonalizatuak</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Gidatu X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Gidatu Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grabatu edozein bi ardatz menua gidatzeko: bultzatu aktibatze-gune hila gainditu arte irekitzeko. Horrela erabiltzen dituzte menuak joystickek, bolanteek eta gamepad ez diren beste gailuek.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grabatu edozein bi ardatz menua gidatzeko, bakoitza aktibatze-gune hila gainditu arte bultzatuta. Opens With hutsik dagoen bitartean, bultzada horrek menua ere irekitzen du. Horrela erabiltzen dituzte menuak joystickek, bolanteek eta gamepad ez diren beste gailuek.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klik-sarrera</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Klik egitean» eta «Klika askatzean» abiarazte-moduek erabiltzen duten botoia, esleitutako edozein gailutatik graba daitekeena. Hutsik utziz gero, ostalariaren lehenetsia mantentzen da: palankaren klika edo trackpad-aren klika. Ardatz pertsonalizatuekin irekitzen diren menuek ez dute lehenetsirik. Beraz, grabatu bat abiarazte-modu horiek erabiltzeko.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ostalariaren lehenetsia)</value></data>
@@ -5261,7 +5262,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Aukeratu menu hau baimentzen duen geruza. Edozein geruza eta Oinarria aukerek baimentzen dute beste geruza aktibo batzuen azpian ere. Izendun geruza batek unean aktibo dagoen geruzarekin bat etorri behar du.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ez dago zirrikitu honetan)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Geruzak menua irekita mantentzen du</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mantendu menu hau irekita bere izendun geruza aktibo dagoen bitartean. Hautatutako sarrera fisikoak nabarmendutakoa gidatzen du. Edozein geruza eta Oinarria aukerek ohiko irekiera erabiltzen dute.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mantendu menu hau irekita bere izendun geruza aktibo dagoen bitartean. Hautatutako sarrera fisikoak nabarmendutakoa gidatzen du. Edozein geruza eta Oinarria aukerekin, menua «Irekitzea» blokeko errenkadek ezarritako moduan irekitzen da.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Gidatu honekin</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Geruzak menu hau irekita mantentzen duen bitartean nabarmendutako gelaxka gidatzen duen sarrera fisikoa.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako kontrolagailu fisikoetatik irakurtzen da. Geruzak menua irekitzen du, eta sarrera honek gidatzen du. Menuaren gelaxkek adierazten dute zer igortzen duen.</value></data>

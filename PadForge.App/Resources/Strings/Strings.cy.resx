@@ -2017,6 +2017,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Ailosod Ychwanegu Symudiad</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Ailosod Arddull</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Ailosod Agor Gyda</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ailosod Llywio Gyda</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Ailosod X Personol</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Ailosod Y Personol</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Ailosod Clic</value></data>
@@ -4838,7 +4839,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Yn tanio unwaith pan fyddwch yn gollwng gafael: codwch eich bys oddi ar y pad, neu gadewch i'r ffon neidio'n ôl i'r canol tra bo cell wedi'i hamlygu.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Mae'r rhwymiad yn cael ei ddal drwy'r amser y mae'r gell wedi'i hamlygu. Nid oes angen clic.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Yn ychwanegu cell ganol, a ddewisir tra bo'r ffon neu'r bys yn gorffwys y tu mewn i'r Parth marw ymgysylltu.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ar gyfer ffyn, pa mor bell i wthio cyn i'r ddewislen agor a chelloedd y fodrwy amlygu. Ar ddewislenni radial dyma hefyd y rhanbarth canol ar gyfer ffyn a phadiau cyffwrdd: y tu mewn iddo, dewisir y gell ganol pan fydd un yn bodoli.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ar gyfer ffyn, pa mor bell i wthio cyn i gelloedd y fodrwy amlygu, a chyn i'r ddewislen agor tra bydd Opens With yn wag. Ar ddewislenni radial dyma hefyd y rhanbarth canol ar gyfer ffyn a phadiau cyffwrdd: y tu mewn iddo, dewisir y gell ganol pan fydd un yn bodoli.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Tynnu label pob cell ar y troshaen ar y sgrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Dangos ar y rheolydd gwe</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Yn dangos y ddewislen hon fel tudalen o gynllun Dewislenni Gwe y rheolydd gwe, lle mae tap ar deilsen yn tanio ei chell.</value></data>
@@ -4851,7 +4852,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Echelinau personol</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Llywio X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Llywio Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Recordiwch unrhyw ddwy echelin i lywio'r ddewislen: gwthiwch heibio'r Parth marw ymgysylltu i'w hagor. Dyma sut mae joysticks, olwynion llywio a dyfeisiau eraill nad ydynt yn gamepads yn cynnal dewislenni.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Recordiwch unrhyw ddwy echelin i lywio'r ddewislen, pob un wedi'i gwthio heibio'r Parth marw ymgysylltu. Tra bydd Opens With yn wag, mae'r gwthiad hwnnw'n agor y ddewislen hefyd. Dyma sut mae joysticks, olwynion llywio a dyfeisiau eraill nad ydynt yn gamepads yn cynnal dewislenni.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Mewnbwn clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Y botwm y mae'r dulliau tanio Ar glic ac Wrth ryddhau clic yn ei ddefnyddio, y gellir ei recordio o unrhyw ddyfais a neilltuwyd. Mae gadael yn wag yn cadw rhagosodiad y gwesteiwr: clic y ffon neu glic y pad cyffwrdd. Nid oes gan agorwyr Echelinau personol ragosodiad, felly recordiwch un i ddefnyddio'r dulliau tanio hynny.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(rhagosodiad y gwesteiwr)</value></data>
@@ -5254,7 +5255,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Dewiswch yr haen sy'n caniatáu'r ddewislen hon. Mae Unrhyw Haen a Sylfaen ill dau yn ei chaniatáu o dan haenau gweithredol eraill. Rhaid i haen a enwir gyfateb i'r haen sy'n weithredol ar hyn o bryd.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (heb ei restru ar y slot hwn)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Mae'r Haen yn Cadw'r Ddewislen ar Agor</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Cadwch y ddewislen hon ar agor tra bydd ei haen a enwir yn weithredol. Mae'r mewnbwn ffisegol dethol yn llywio'r amlygu. Mae Unrhyw Haen a Sylfaen yn defnyddio agor arwyneb arferol.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Cadwch y ddewislen hon ar agor tra bydd ei haen a enwir yn weithredol. Mae'r mewnbwn ffisegol dethol yn llywio'r amlygu. Mae Unrhyw Haen a Sylfaen yn agor y ddewislen yn y ffordd a osodir gan ei rhesi Agor.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Llywio Gyda</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Y mewnbwn ffisegol sy'n llywio'r gell amlygedig tra bydd yr haen yn cadw'r ddewislen hon ar agor.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Wedi'i ddarllen o'r rheolyddion ffisegol a neilltuwyd i'r slot hwn. Mae'r haen yn agor y ddewislen, ac mae'r mewnbwn hwn yn ei llywio. Mae ei chelloedd yn dweud beth y mae'n ei allbynnu.</value></data>

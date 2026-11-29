@@ -4595,6 +4595,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Restablecer Añadir movimiento</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Restablecer Estilo</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Restablecer Se abre con</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Restablecer Dirigir con</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Restablecer X personalizado</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Restablecer Y personalizado</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Restablecer Clic</value></data>
@@ -5125,7 +5126,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Dispara una vez al soltar: levanta el dedo del panel o deja que el stick vuelva al centro mientras hay una celda resaltada.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>La asignación se mantiene todo el tiempo que la celda esté resaltada. No hace falta clic.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Añade una celda central, seleccionada mientras el stick o el dedo descansa dentro de la zona muerta de activación.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>En sticks, cuánto hay que empujar antes de que el menú se abra y se resalten las celdas del anillo. En menús radiales también es la región central para sticks y paneles táctiles: dentro de ella se selecciona la celda central, si existe.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>En sticks, cuánto hay que empujar antes de que se resalten las celdas del anillo, y antes de que el menú se abra mientras Se abre con esté vacío. En menús radiales también es la región central para sticks y paneles táctiles: dentro de ella se selecciona la celda central, si existe.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Dibuja la etiqueta de cada celda en la superposición en pantalla.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostrar en el control web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Muestra este menú como una página del diseño “Web Menus” en el control web. Tocar una ficha activa su celda.</value></data>
@@ -5138,7 +5139,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ejes personalizados</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Dirección X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Dirección Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Graba dos ejes cualesquiera para dirigir el menú: empuja más allá de la zona muerta de activación para abrirlo. Así alojan menús los joysticks, volantes y otros dispositivos que no son gamepads.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Graba dos ejes cualesquiera para dirigir el menú, cada uno empujado más allá de la zona muerta de activación. Mientras Se abre con esté vacío, ese empuje también abre el menú. Así alojan menús los joysticks, volantes y otros dispositivos que no son gamepads.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada de clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>El botón que usan los modos Al hacer clic y Al soltar el clic, grabable desde cualquier dispositivo asignado. Vacío mantiene el predeterminado: el clic del stick o del panel táctil. Los ejes personalizados no tienen predeterminado, así que graba uno para usar esos modos.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(predeterminado del host)</value></data>
@@ -5568,7 +5569,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Elige la capa que permite este menú. «Cualquier capa» y «Base» lo permiten también bajo otras capas activas. Una capa con nombre debe coincidir con la capa activa.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (no está en esta ranura)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>La capa mantiene el menú abierto</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mantiene este menú abierto mientras su capa con nombre esté activa. La entrada física seleccionada dirige el resaltado. «Cualquier capa» y «Base» abren de la forma habitual.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mantiene este menú abierto mientras su capa con nombre esté activa. La entrada física seleccionada dirige el resaltado. «Cualquier capa» y «Base» abren el menú como establecen sus filas de Apertura.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirigir con</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>La entrada física que dirige la celda resaltada mientras la capa mantiene el menú abierto.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Se lee de los mandos físicos asignados a esta ranura. La capa abre el menú y esta entrada lo dirige. Sus celdas indican lo que emite.</value></data>

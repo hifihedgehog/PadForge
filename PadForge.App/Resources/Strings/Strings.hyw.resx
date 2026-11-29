@@ -2019,6 +2019,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Վերակայել շարժման յաւելումը</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Վերակայել ոճը</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Վերակայել բացող մուտքը</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Վերակայել ուղղորդիչ մուտքը</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Վերակայել անհատական X-ը</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Վերակայել անհատական Y-ը</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Վերակայել կտտոցը</value></data>
@@ -4808,7 +4809,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Մէկ անգամ կը գործարկուի, երբ ազատէք՝ ձեր մատը վերցուցէք վահանակէն, կամ թողէք, որ լծակը ետ դառնայ կեդրոն, մինչ բջիջ մը ընտրուած է։</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Կապը պահուած կը մնայ բջիջին ընտրուած ըլլալու ամբողջ ընթացքին։ Կտտոց պէտք չէ։</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Կ'աւելցնէ կեդրոնական բջիջ մը, որ կ'ընտրուի, երբ լծակը կամ մատը կը հանգչի «Միացման մեռեալ գօտի»-ին ներսը։</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Լծակներու համար՝ որքան պէտք է հրել, որպէսզի ցանկը բացուի եւ օղակի բջիջները ընտրուին։ Շրջանաձեւ ցանկերու մէջ ան նաեւ կեդրոնական շրջանն է լծակներու եւ հպման վահանակներու համար՝ անոր ներսը կեդրոնական բջիջը կ'ընտրուի, եթէ գոյութիւն ունի։</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Լծակներու համար՝ որքան պէտք է հրել, որպէսզի օղակի բջիջները ընտրուին, եւ ցանկը բացուի, երբ «Opens With»-ը պարապ է։ Շրջանաձեւ ցանկերու մէջ ան նաեւ կեդրոնական շրջանն է լծակներու եւ հպման վահանակներու համար՝ անոր ներսը կեդրոնական բջիջը կ'ընտրուի, եթէ գոյութիւն ունի։</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Իւրաքանչիւր բջիջի պիտակը ցուցադրել պաստառի վերադիրին վրայ։</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ցուցադրել ցանցային կառավարիչին վրայ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Այս ցանկը կը ցուցադրէ ցանցային կառավարիչի «Ցանցային ցանկեր» դասաւորութեան մէկ էջին մէջ, ուր սալիկի մը վրայ հպումը կը գործարկէ անոր բջիջը։</value></data>
@@ -4821,7 +4822,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Յատուկ առանցքներ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ուղղորդում X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ուղղորդում Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Արձանագրեցէք որեւէ երկու առանցք՝ ցանկը ուղղորդելու համար։ Զայն բանալու համար հրեցէք «Միացման մեռեալ գօտի»-էն անդին։ Այսպէս ջոյսթիքները, ղեկերը եւ խաղակառավարիչ չեղող այլ սարքերը կրնան ցանկեր բանալ։</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Արձանագրեցէք որեւէ երկու առանցք՝ ցանկը ուղղորդելու համար, իւրաքանչիւրը հրելով «Միացման մեռեալ գօտի»-էն անդին։ Երբ «Opens With»-ը պարապ է, այդ հրումը նաեւ կը բանայ ցանկը։ Այսպէս ջոյսթիքները, ղեկերը եւ խաղակառավարիչ չեղող այլ սարքերը կրնան ցանկեր բանալ։</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Կտտոցի մուտք</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Այն կոճակը, որ «Կտտոցով» եւ «Կտտոցի ազատումով» գործարկման կերպերը կը գործածեն, արձանագրելի որեւէ յատկացուած սարքէ։ Դատարկ ըլլալու պարագային կը պահուի բացողին լռելեայնը՝ լծակի կտտոցը կամ հպման վահանակի կտտոցը։ «Յատուկ առանցքներ» բացողները լռելեայն չունին, ուստի այդ գործարկման կերպերը գործածելու համար մէկը արձանագրեցէք։</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(բացողին լռելեայնը)</value></data>
@@ -5225,7 +5226,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Ընտրեցէք շերտը, որ կը թոյլատրէ այս ցանկը։ «Որեւէ շերտ» եւ «Հիմնական» երկուքն ալ կը թոյլատրեն զայն այլ գործօն շերտերու տակ։ Անուանուած շերտ մը պէտք է համապատասխանէ ներկայիս գործօն շերտին։</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (այս խցիկին վրայ նշուած չէ)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Շերտը ցանկը բաց կը պահէ</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Այս ցանկը բաց պահել, մինչ անոր անուանուած շերտը գործօն է։ Ընտրուած ֆիզիքական մուտքը կը շարժէ ընդգծումը։ «Որեւէ շերտ» եւ «Հիմնական» կը գործածեն մակերեսի սովորական բացումը։</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Այս ցանկը բաց պահել, մինչ անոր անուանուած շերտը գործօն է։ Ընտրուած ֆիզիքական մուտքը կը շարժէ ընդգծումը։ «Որեւէ շերտ» եւ «Հիմնական» ցանկը կը բանան այնպէս, ինչպէս կը սահմանեն անոր «Բացում» տողերը։</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ուղղորդիչ մուտք</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ֆիզիքական մուտքը, որ կ'ուղղորդէ ընդգծուած բջիջը, մինչ շերտը այս ցանկը բաց կը պահէ։</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Կը կարդացուի այս խցիկին նշանակուած ֆիզիքական կառավարիչներէն։ Շերտը կը բանայ ցանկը, եւ այս մուտքը կ'ուղղորդէ զայն։ Ցանկին բջիջները կ'որոշեն անոր ելքը։</value></data>

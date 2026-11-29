@@ -2020,6 +2020,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>እንቅስቃሴ አክልን ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>ቅጥን ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>የመክፈቻ ግብዓትን ዳግም አስጀምር</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>የመምሪያ ግብዓትን ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>ብጁ X ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>ብጁ Y ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ጠቅታን ዳግም አስጀምር</value></data>
@@ -4808,7 +4809,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ሲለቁ አንድ ጊዜ ይፈጸማል፦ ጣትዎን ከሰሌዳው ያንሱ፣ ወይም ሕዋስ ደምቆ እያለ ስቲኩ ወደ መሃል እንዲመለስ ይተዉት።</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ሕዋሱ ደምቆ እስካለ ድረስ ማሰሪያው ተይዞ ይቆያል። ጠቅታ አያስፈልግም።</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ስቲኩ ወይም ጣቱ በመክፈቻ የሞተ ቀጠናው ውስጥ ሲያርፍ የሚመረጥ የመሃል ሕዋስ ያክላል።</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ለስቲኮች፣ ምናሌው ከመከፈቱና የቀለበት ሕዋሶች ከመድመቃቸው በፊት ምን ያህል መግፋት እንዳለበት። በክብ ምናሌዎች ላይ ለስቲኮችም ለመዳሰሻ ሰሌዳዎችም የመሃል አካባቢ ነው፦ በውስጡ የመሃል ሕዋስ ካለ ይመረጣል።</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ለስቲኮች፣ የቀለበት ሕዋሶች ከመድመቃቸው በፊት፣ እንዲሁም «Opens With» ባዶ ሆኖ ሳለ ምናሌው ከመከፈቱ በፊት ምን ያህል መግፋት እንዳለበት። በክብ ምናሌዎች ላይ ለስቲኮችም ለመዳሰሻ ሰሌዳዎችም የመሃል አካባቢ ነው፦ በውስጡ የመሃል ሕዋስ ካለ ይመረጣል።</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>በማያ ላይ ባለው ተደራቢ ላይ የእያንዳንዱን ሕዋስ መለያ ያሳያል።</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>በድር መቆጣጠሪያ ላይ አሳይ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ይህን ምናሌ በየድር መቆጣጠሪያው «የድር ምናሌዎች» አቀማመጥ ውስጥ እንደ ገጽ ያሳያል፣ በዚያም ሰድርን መታ ማድረግ ሕዋሱን ይፈጽማል።</value></data>
@@ -4821,7 +4822,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ብጁ ዘንጎች</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>መምሪያ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>መምሪያ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ምናሌውን ለመምራት ማንኛቸውንም ሁለት ዘንጎች ይቅዱ፦ ለመክፈት ከመክፈቻ የሞተ ቀጠናው በላይ ይግፉ። ጆይስቲኮች፣ መሪዎች እና ሌሎች ጌምፓድ ያልሆኑ መሣሪያዎች ምናሌዎችን የሚያስተናግዱት በዚህ መንገድ ነው።</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ምናሌውን ለመምራት ማንኛቸውንም ሁለት ዘንጎች ይቅዱ፣ እያንዳንዳቸው ከመክፈቻ የሞተ ቀጠናው በላይ ይገፋሉ። «Opens With» ባዶ ሆኖ ሳለ ያ መግፋት ምናሌውንም ይከፍታል። ጆይስቲኮች፣ መሪዎች እና ሌሎች ጌምፓድ ያልሆኑ መሣሪያዎች ምናሌዎችን የሚያስተናግዱት በዚህ መንገድ ነው።</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>የጠቅታ ግብዓት</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«በጠቅታ» እና «ጠቅታ ሲለቀቅ» የመፈጸሚያ ሁነታዎች የሚጠቀሙበት አዝራር፣ ከማንኛውም የተመደበ መሣሪያ ሊቀዳ ይችላል። ባዶ ከሆነ የአስተናጋጁን ነባሪ ይጠቀማል፦ የስቲክ ጠቅታ ወይም የመዳሰሻ ሰሌዳ ጠቅታ። በብጁ ዘንጎች የሚከፈቱ ምናሌዎች ነባሪ የላቸውም፣ ስለዚህ እነዚያን የመፈጸሚያ ሁነታዎች ለመጠቀም አንድ ይቅዱ።</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(የአስተናጋጅ ነባሪ)</value></data>
@@ -5233,7 +5234,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ይህን ምናሌ የሚፈቅደውን ንብርብር ይምረጡ። «ማንኛውም ንብርብር» እና «መሠረት» ሁለቱም በሌሎች ንቁ ንብርብሮች ስር ይፈቅዱታል። የተሰየመ ንብርብር አሁን ካለው ንቁ ንብርብር ጋር መመሳሰል አለበት።</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (በዚህ ቦታ ላይ አልተዘረዘረም)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ንብርብሩ ምናሌውን ክፍት ያቆያል</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>የተሰየመው ንብርብሩ ንቁ ሆኖ ሳለ ይህን ምናሌ ክፍት ያቆያል። የተመረጠው አካላዊ ግብዓት ማድመቂያውን ይመራል። «ማንኛውም ንብርብር» እና «መሠረት» መደበኛውን የገጽ መክፈቻ ይጠቀማሉ።</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>የተሰየመው ንብርብሩ ንቁ ሆኖ ሳለ ይህን ምናሌ ክፍት ያቆያል። የተመረጠው አካላዊ ግብዓት ማድመቂያውን ይመራል። «ማንኛውም ንብርብር» እና «መሠረት» ምናሌውን የ«መክፈቻ» ረድፎቹ በሚያዘጋጁት መንገድ ይከፍቱታል።</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>መምሪያ ግብዓት</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ንብርብሩ ይህን ምናሌ ክፍት በሚያቆይበት ጊዜ የደመቀውን ሕዋስ የሚመራው አካላዊ ግብዓት።</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ ከተመደቡት አካላዊ መቆጣጠሪያዎች ይነበባል። ንብርብሩ ምናሌውን ይከፍታል፣ ይህ ግብዓት ደግሞ ይመራዋል። የምናሌው ሕዋሶች ምን እንደሚያወጣ ይገልጻሉ።</value></data>

@@ -2008,6 +2008,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>„Beweegung derbäisetzen“ zrécksetzen</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Stil zrécksetzen</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>„Mécht op mat“ zrécksetzen</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>„Steiere mat“ zrécksetzen</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Benotzerdefinéiert X zrécksetzen</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Benotzerdefinéiert Y zrécksetzen</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Klick zrécksetzen</value></data>
@@ -4809,7 +4810,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Léist eemol aus, wann Dir lassloosst: huelt de Fanger vum Pad, oder loosst de Stick an d'Mëtt zréckspréngen, wärend eng Zell markéiert ass.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>D'Belegung gëtt déi ganz Zäit gehalen, wou d'Zell markéiert ass. Kee Klick néideg.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Setzt eng Zell an der Mëtt derbäi, déi gewielt ass, soulaang de Stick oder de Fanger bannent der Aktivéierungs-Doudzon bleift.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wéi wäit ee muss drécken, ier d'Menü opgeet an d'Zelle vum Rank markéiert ginn. Bei Radialmenüen ass et och de Mëttelberäich fir Sticks an Touchpads: dobannen ass d'Zell an der Mëtt gewielt, wann et eng gëtt.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wéi wäit ee muss drécken, ier d'Zelle vum Rank markéiert ginn, an ier de Menü opgeet, soulaang „Opens With“ eidel ass. Bei Radialmenüen ass et och de Mëttelberäich fir Sticks an Touchpads: dobannen ass d'Zell an der Mëtt gewielt, wann et eng gëtt.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Weist d'Beschrëftung vun all Zell um Overlay um Bildschierm.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Am Web-Controller weisen</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Weist dëst Menü als Säit vum Layout „Web Menus“ vum Web-Controller, wou en Tippen op eng Kachel hir Zell ausléist.</value></data>
@@ -4822,7 +4823,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eegen Achsen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steierung X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steierung Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Huelt zwou beléiweg Achsen op, fir d'Menü ze steieren: dréckt iwwer d'Aktivéierungs-Doudzon eraus, fir et opzemaachen. Sou kënnen Joysticks, Steierrieder an aner Apparater, déi kee Gamepad sinn, Menüe benotzen.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Huelt zwou beléiweg Achsen op, fir de Menü ze steieren, all eng iwwer d'Aktivéierungs-Doudzon eraus gedréckt. Soulaang „Opens With“ eidel ass, mécht deen Drock de Menü och op. Sou kënnen Joysticks, Steierrieder an aner Apparater, déi kee Gamepad sinn, Menüe benotzen.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klick-Agab</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>De Knäppchen, deen d'Ausléismodi „Beim Klick“ a „Beim Lassloosse vum Klick“ benotzen, ophuelbar vun all zougewisenen Apparat. Eidel behält de Standard vum Host: de Stick-Klick oder den Trackpad-Klick. Menüe mat „Eegen Achsen“ hu kee Standard, huelt also een op, fir dës Ausléismodi ze benotzen.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(Standard vum Host)</value></data>
@@ -5234,7 +5235,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Wielt d'Schicht, déi dëse Menü erlaabt. „Beléiweg Schicht“ a „Basis“ erlaben en och ënner aneren aktive Schichten. Eng benannt Schicht muss mat der aktuell aktiver Schicht iwwereneestëmmen.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (op dësem Slot net opgelëscht)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Schicht hält de Menü op</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hält dëse Menü op, soulaang seng benannt Schicht aktiv ass. Déi gewielte physesch Agab steiert d'Markéierung. „Beléiweg Schicht“ a „Basis“ maachen normal iwwer d'Uewerfläch op.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hält dëse Menü op, soulaang seng benannt Schicht aktiv ass. Déi gewielte physesch Agab steiert d'Markéierung. „Beléiweg Schicht“ a „Basis“ maachen de Menü op, wéi d'Zeilen ënner „Opmaachen“ et festleeën.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steiere mat</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Déi physesch Agab, déi déi markéiert Zell steiert, wärend d'Schicht dëse Menü ophält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gëtt vun de physesche Controller gelies, déi dësem Slot zougewise sinn. D'Schicht mécht de Menü op, an dës Agab steiert en. Seng Zelle soen, wat en ausgëtt.</value></data>

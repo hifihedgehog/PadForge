@@ -2020,6 +2020,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>ຄືນຄ່າເພີ່ມການເຄື່ອນໄຫວ</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>ຄືນຄ່າຮູບແບບ</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>ຄືນຄ່າ “ເປີດດ້ວຍ”</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>ຄືນຄ່າ “ບັງຄັບດ້ວຍ”</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>ຄືນຄ່າ X ກຳນົດເອງ</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>ຄືນຄ່າ Y ກຳນົດເອງ</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ຄືນຄ່າການຄລິກ</value></data>
@@ -4825,7 +4826,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ທຳງານໜຶ່ງເທື່ອເມື່ອທ່ານປ່ອຍ: ຍົກນິ້ວອອກຈາກແພດ, ຫຼື ປ່ອຍໃຫ້ສະຕິກດີດກັບຈຸດກາງໃນຂະນະທີ່ເຊວຖືກເນັ້ນຢູ່.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ການຜູກຈະຖືກກົດຄ້າງຕະຫຼອດເວລາທີ່ເຊວຖືກເນັ້ນ. ບໍ່ຕ້ອງຄລິກ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ເພີ່ມເຊວກາງ, ເຊິ່ງຖືກເລືອກເມື່ອສະຕິກ ຫຼື ນິ້ວຢູ່ພາຍໃນ ເດດໂຊນເປີດ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ສຳລັບສະຕິກ, ຕ້ອງດັນໄກເທົ່າໃດກ່ອນເມນູຈະເປີດ ແລະ ເຊວໃນວົງຈະຖືກເນັ້ນ. ໃນເມນູວົງມົນ ມັນຍັງເປັນພື້ນທີ່ກາງສຳລັບທັງສະຕິກ ແລະ ທັດແພດ: ພາຍໃນພື້ນທີ່ນັ້ນ, ເຊວກາງຈະຖືກເລືອກຖ້າມີ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ສຳລັບສະຕິກ, ຕ້ອງດັນໄກເທົ່າໃດກ່ອນເຊວໃນວົງຈະຖືກເນັ້ນ ແລະ ກ່ອນເມນູຈະເປີດ ໃນຂະນະທີ່ Opens With ຫວ່າງຢູ່. ໃນເມນູວົງມົນ ມັນຍັງເປັນພື້ນທີ່ກາງສຳລັບທັງສະຕິກ ແລະ ທັດແພດ: ພາຍໃນພື້ນທີ່ນັ້ນ, ເຊວກາງຈະຖືກເລືອກຖ້າມີ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ສະແດງປ້າຍຂອງແຕ່ລະເຊວໃນໂອເວີເລເທິງໜ້າຈໍ.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ສະແດງໃນຕົວຄວບຄຸມເວັບ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ສະແດງເມນູນີ້ເປັນໜ້າໜຶ່ງໃນໂຄງຮ່າງ ເມນູເວັບ ຂອງຕົວຄວບຄຸມເວັບ, ເຊິ່ງການແຕະທີ່ແຜ່ນໃດໜຶ່ງຈະທຳງານເຊວຂອງມັນ.</value></data>
@@ -4838,7 +4839,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ແກນກຳນົດເອງ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ບັງຄັບ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ບັງຄັບ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ບັນທຶກແກນສອງອັນໃດກໍໄດ້ເພື່ອບັງຄັບເມນູ: ດັນເກີນ ເດດໂຊນເປີດ ເພື່ອເປີດມັນ. ນີ້ແມ່ນວິທີທີ່ຈອຍສະຕິກ, ພວງມາໄລ ແລະ ອຸປະກອນອື່ນທີ່ບໍ່ແມ່ນເກມແພດໃຊ້ເປີດເມນູ.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ບັນທຶກແກນສອງອັນໃດກໍໄດ້ເພື່ອບັງຄັບເມນູ, ແຕ່ລະອັນດັນເກີນ ເດດໂຊນເປີດ. ໃນຂະນະທີ່ Opens With ຫວ່າງຢູ່, ການດັນນັ້ນກໍເປີດເມນູນຳ. ນີ້ແມ່ນວິທີທີ່ຈອຍສະຕິກ, ພວງມາໄລ ແລະ ອຸປະກອນອື່ນທີ່ບໍ່ແມ່ນເກມແພດໃຊ້ເປີດເມນູ.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ອິນພຸດຄລິກ</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ປຸ່ມທີ່ໂໝດ ເມື່ອຄລິກ ແລະ ເມື່ອປ່ອຍຄລິກ ໃຊ້, ບັນທຶກໄດ້ຈາກອຸປະກອນໃດກໍໄດ້ທີ່ກຳນົດໄວ້. ຖ້າວ່າງ ຈະໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງຕົວເປີດ: ຄລິກສະຕິກ ຫຼື ຄລິກແທຣັກແພດ. ຕົວເປີດແບບ ແກນກຳນົດເອງ ບໍ່ມີຄ່າເລີ່ມຕົ້ນ, ສະນັ້ນໃຫ້ບັນທຶກປຸ່ມໜຶ່ງເພື່ອໃຊ້ໂໝດເຫຼົ່ານັ້ນ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ຄ່າເລີ່ມຕົ້ນຂອງຕົວເປີດ)</value></data>
@@ -5250,7 +5251,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ເລືອກຊັ້ນທີ່ອະນຸຍາດເມນູນີ້ “ຊັ້ນໃດກໍໄດ້” ແລະ “ພື້ນຖານ” ຕ່າງກໍອະນຸຍາດມັນພາຍໃຕ້ຊັ້ນອື່ນທີ່ເປີດໃຊ້ຢູ່ ຊັ້ນທີ່ມີຊື່ຕ້ອງກົງກັບຊັ້ນທີ່ເປີດໃຊ້ຢູ່ໃນປັດຈຸບັນ</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ບໍ່ມີໃນລາຍການຂອງຊ່ອງນີ້)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ຊັ້ນເປີດເມນູຄ້າງໄວ້</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ເປີດເມນູນີ້ຄ້າງໄວ້ໃນຂະນະທີ່ຊັ້ນທີ່ມີຊື່ຂອງມັນເປີດໃຊ້ຢູ່ ອິນພຸດທາງກາຍະພາບທີ່ເລືອກຈະບັງຄັບການເນັ້ນ “ຊັ້ນໃດກໍໄດ້” ແລະ “ພື້ນຖານ” ໃຊ້ການເປີດທາງພື້ນຜິວແບບປົກກະຕິ</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ເປີດເມນູນີ້ຄ້າງໄວ້ໃນຂະນະທີ່ຊັ້ນທີ່ມີຊື່ຂອງມັນເປີດໃຊ້ຢູ່. ອິນພຸດທາງກາຍະພາບທີ່ເລືອກຈະບັງຄັບການເນັ້ນ. “ຊັ້ນໃດກໍໄດ້” ແລະ “ພື້ນຖານ” ເປີດເມນູຕາມທີ່ແຖວຕ່າງໆໃນ “ການເປີດ” ຂອງມັນຕັ້ງໄວ້.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ບັງຄັບດ້ວຍ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ອິນພຸດທາງກາຍະພາບທີ່ບັງຄັບເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ຊັ້ນເປີດເມນູນີ້ຄ້າງໄວ້</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຊັ້ນເປັນຕົວເປີດເມນູ ແລະ ອິນພຸດນີ້ເປັນຕົວບັງຄັບມັນ. ເຊວຂອງມັນບອກວ່າມັນສົ່ງອອກຫຍັງ.</value></data>

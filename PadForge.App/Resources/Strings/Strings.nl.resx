@@ -4615,6 +4615,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Beweging toevoegen herstellen</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Stijl herstellen</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Opent met herstellen</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Sturen met herstellen</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Aangepast X herstellen</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Aangepast Y herstellen</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Klik herstellen</value></data>
@@ -5145,7 +5146,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Activeert één keer wanneer je loslaat: til je vinger van het pad, of laat de stick terugveren naar het midden terwijl een cel gemarkeerd is.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>De toewijzing blijft vastgehouden zolang de cel gemarkeerd is. Geen klik nodig.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Voegt een middencel toe, geselecteerd zolang de stick of vinger binnen de activeringsdeadzone rust.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Voor sticks: hoe ver je moet duwen voordat het menu opent en ringcellen oplichten. Bij radiale menu's is het ook het middengebied voor sticks en touchpads: daarbinnen is de middencel geselecteerd, als die bestaat.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Voor sticks: hoe ver je moet duwen voordat ringcellen oplichten, en voordat het menu opent zolang Opent met leeg is. Bij radiale menu's is het ook het middengebied voor sticks en touchpads: daarbinnen is de middencel geselecteerd, als die bestaat.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Tekent het label van elke cel op de schermoverlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tonen op de webcontroller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Toont dit menu als pagina van de indeling “Web Menus” op de webcontroller. Een tik op een tegel activeert de cel.</value></data>
@@ -5158,7 +5159,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Aangepaste assen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Besturing X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Besturing Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Neem twee willekeurige assen op om het menu te besturen: duw voorbij de activeringsdeadzone om het te openen. Zo hosten joysticks, sturen en andere niet-gamepadapparaten menu's.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Neem twee willekeurige assen op om het menu te besturen, elk voorbij de activeringsdeadzone geduwd. Zolang Opent met leeg is, opent die duw ook het menu. Zo hosten joysticks, sturen en andere niet-gamepadapparaten menu's.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klikinvoer</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>De knop die de modi Bij klik en Bij loslaten van klik gebruiken, op te nemen van elk toegewezen apparaat. Leeg behoudt de standaard van de opener: de stick-klik of trackpad-klik. Aangepaste assen hebben geen standaard, dus neem er een op om die modi te gebruiken.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(standaard van opener)</value></data>
@@ -5588,7 +5589,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Kies de laag die dit menu toestaat. ‘Elke laag’ en ‘Basis’ staan het ook toe onder andere actieve lagen. Een benoemde laag moet overeenkomen met de actieve laag.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (niet aanwezig in deze sleuf)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Laag houdt het menu open</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Houdt dit menu open zolang de benoemde laag actief is. De gekozen fysieke invoer stuurt de markering. ‘Elke laag’ en ‘Basis’ openen op de gewone manier.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Houdt dit menu open zolang de benoemde laag actief is. De gekozen fysieke invoer stuurt de markering. ‘Elke laag’ en ‘Basis’ openen het menu zoals de rijen van Openen het instellen.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Sturen met</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>De fysieke invoer die de gemarkeerde cel stuurt zolang de laag het menu openhoudt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gelezen van de fysieke controllers die aan dit slot zijn toegewezen. De laag opent het menu en deze invoer stuurt het. De cellen van het menu bepalen wat het uitvoert.</value></data>

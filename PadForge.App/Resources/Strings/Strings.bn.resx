@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>“নড়াচড়া যোগ করুন” রিসেট করুন</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>স্টাইল রিসেট করুন</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>“যা দিয়ে খোলে” রিসেট করুন</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>“যা দিয়ে চালানো হয়” রিসেট করুন</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>কাস্টম X রিসেট করুন</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>কাস্টম Y রিসেট করুন</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ক্লিক রিসেট করুন</value></data>
@@ -5181,7 +5182,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ছেড়ে দিলে একবার চালু হয়: একটি সেল হাইলাইট থাকা অবস্থায় প্যাড থেকে আঙুল তুলুন, অথবা স্টিককে কেন্দ্রে ফিরে যেতে দিন।</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>সেল যতক্ষণ হাইলাইট থাকে ততক্ষণ বাইন্ডিং ধরে রাখা থাকে। ক্লিক লাগে না।</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>একটি কেন্দ্রের সেল যোগ করে, যা স্টিক বা আঙুল “সক্রিয় হওয়ার ডেডজোন”-এর ভেতরে থাকলে নির্বাচিত হয়।</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>স্টিকের ক্ষেত্রে, মেনু খোলা ও রিংয়ের সেল হাইলাইট হওয়ার আগে কতটা ঠেলতে হবে। রেডিয়াল মেনুতে এটি স্টিক ও টাচপ্যাড, দুটির জন্যই কেন্দ্রের এলাকা: এর ভেতরে থাকলে কেন্দ্রের সেল থাকলে সেটি নির্বাচিত হয়।</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>স্টিকের ক্ষেত্রে, রিংয়ের সেল হাইলাইট হওয়ার আগে এবং “যা দিয়ে খোলে” খালি থাকলে মেনু খোলার আগে কতটা ঠেলতে হবে। রেডিয়াল মেনুতে এটি স্টিক ও টাচপ্যাড, দুটির জন্যই কেন্দ্রের এলাকা: এর ভেতরে থাকলে কেন্দ্রের সেল থাকলে সেটি নির্বাচিত হয়।</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>অন-স্ক্রিন ওভারলেতে প্রতিটি সেলের লেবেল দেখায়।</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ওয়েব কন্ট্রোলারে দেখান</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>এই মেনুকে ওয়েব কন্ট্রোলারের “ওয়েব মেনু” লেআউটের একটি পৃষ্ঠা হিসেবে দেখায়, যেখানে একটি টাইলে ট্যাপ করলে তার সেল চালু হয়।</value></data>
@@ -5194,7 +5195,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Menu_Host_Custom" xml:space="preserve"><value>কাস্টম অক্ষ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>চালনা X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>চালনা Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>মেনু চালাতে যেকোনো দুটি অক্ষ রেকর্ড করুন: খুলতে “সক্রিয় হওয়ার ডেডজোন” পেরিয়ে ঠেলুন। জয়স্টিক, হুইল ও গেমপ্যাড নয় এমন অন্য ডিভাইস এভাবেই মেনু চালায়।</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>মেনু চালাতে যেকোনো দুটি অক্ষ রেকর্ড করুন, প্রতিটি “সক্রিয় হওয়ার ডেডজোন” পেরিয়ে ঠেলতে হবে। “যা দিয়ে খোলে” খালি থাকলে সেই ঠেলাই মেনু খোলে। জয়স্টিক, হুইল ও গেমপ্যাড নয় এমন অন্য ডিভাইস এভাবেই মেনু চালায়।</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ক্লিক ইনপুট</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“ক্লিকে” ও “ক্লিক ছাড়লে” ফায়ার মোড যে বোতাম ব্যবহার করে, যা বরাদ্দ করা যেকোনো ডিভাইস থেকে রেকর্ড করা যায়। ফাঁকা রাখলে হোস্টের ডিফল্ট থাকে: স্টিক ক্লিক বা ট্র্যাকপ্যাড ক্লিক। “কাস্টম অক্ষ” দিয়ে খোলা মেনুর কোনো ডিফল্ট নেই, তাই ওই ফায়ার মোডগুলো ব্যবহার করতে একটি রেকর্ড করুন।</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(হোস্টের ডিফল্ট)</value></data>
@@ -5613,7 +5614,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>যে লেয়ারে এই মেনু চলবে তা বেছে নিন। “যেকোনো লেয়ার” ও “বেস”, দুটিই অন্য সক্রিয় লেয়ারের অধীনেও এটি চলতে দেয়। নাম দেওয়া লেয়ার হলে সেটি বর্তমান সক্রিয় লেয়ারের সঙ্গে মিলতে হবে।</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (এই স্লটে তালিকাভুক্ত নয়)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>লেয়ার মেনু খোলা রাখে</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>এর নাম দেওয়া লেয়ার সক্রিয় থাকা অবস্থায় এই মেনু খোলা রাখুন। নির্বাচিত ফিজিক্যাল ইনপুট হাইলাইট চালায়। “যেকোনো লেয়ার” ও “বেস” সারফেসের স্বাভাবিক খোলার নিয়ম ব্যবহার করে।</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>এর নাম দেওয়া লেয়ার সক্রিয় থাকা অবস্থায় এই মেনু খোলা রাখুন। নির্বাচিত ফিজিক্যাল ইনপুট হাইলাইট চালায়। “যেকোনো লেয়ার” ও “বেস” “খোলার উপায়” অংশের সারিগুলোর নির্ধারিত নিয়মে মেনু খোলে।</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>যা দিয়ে চালানো হয়</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>লেয়ার এই মেনু খোলা রাখা অবস্থায় যে ফিজিক্যাল ইনপুট হাইলাইট করা সেল চালায়।</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>এই স্লটে বরাদ্দ করা ফিজিক্যাল কন্ট্রোলার থেকে পড়া হয়। লেয়ার মেনু খোলে, আর এই ইনপুট সেটি চালায়। মেনু কী আউটপুট দেবে, তা এর সেলগুলো ঠিক করে।</value></data>

@@ -2014,6 +2014,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Weka Upya Ongeza Mwendo</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Weka Upya Mtindo</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Weka Upya Hufunguka Kwa</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Weka Upya Elekeza Kwa</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Weka Upya X Maalum</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Weka Upya Y Maalum</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Weka Upya Mbofyo</value></data>
@@ -4781,7 +4782,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Hutekelezwa mara moja ukiachilia: inua kidole chako kutoka kwenye touchpad, au acha kijiti kirudi katikati wakati seli imeangaziwa.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ramani hushikiliwa muda wote seli imeangaziwa. Hakuna mbofyo unaohitajika.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Huongeza seli ya kati, inayochaguliwa kijiti au kidole kikiwa ndani ya Deadzone ya Kuanza.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kwa vijiti, umbali wa kusukuma kabla menyu haijafunguka na seli za pete kuangaziwa. Kwenye menyu za mviringo pia ni eneo la kati kwa vijiti na touchpad: ndani yake, seli ya kati huchaguliwa ikiwepo.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kwa vijiti, umbali wa kusukuma kabla seli za pete kuangaziwa, na kabla menyu haijafunguka wakati Opens With ni tupu. Kwenye menyu za mviringo pia ni eneo la kati kwa vijiti na touchpad: ndani yake, seli ya kati huchaguliwa ikiwepo.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Chora lebo ya kila seli kwenye overlay ya skrini.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Onyesha kwenye Kidhibiti cha Wavuti</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Huonyesha menyu hii kama ukurasa wa mpangilio wa Web Menus wa kidhibiti cha wavuti, ambapo mguso kwenye kigae hutekeleza seli yake.</value></data>
@@ -4794,7 +4795,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Mihimili Maalum</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Elekeza X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Elekeza Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodi mihimili miwili yoyote ya kuongoza menyu: sukuma kupita Deadzone ya Kuanza ili kuifungua. Hivi ndivyo joystick, usukani, na vifaa vingine visivyo vidhibiti huendesha menyu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodi mihimili miwili yoyote ya kuongoza menyu, kila mmoja ukisukumwa kupita Deadzone ya Kuanza. Wakati Opens With ni tupu, msukumo huo hufungua menyu pia. Hivi ndivyo joystick, usukani, na vifaa vingine visivyo vidhibiti huendesha menyu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ingizo la Mbofyo</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Kitufe ambacho hali za Kwa Mbofyo na Kwa Kuachilia Mbofyo hutumia, kinachoweza kurekodiwa kutoka kifaa chochote kilichokabidhiwa. Tupu hudumisha chaguomsingi la mwenyeji: mbofyo wa kijiti au wa touchpad. Vifungua vya Mihimili Maalum havina chaguomsingi, kwa hivyo rekodi kimoja ili kutumia hali hizo.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(chaguomsingi la mwenyeji)</value></data>
@@ -5203,7 +5204,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Chagua tabaka linaloruhusu menyu hii. Tabaka Lolote na Msingi zote huiruhusu chini ya matabaka mengine yanayotumika. Tabaka lenye jina lazima lilingane na tabaka linalotumika sasa.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (haijaorodheshwa kwenye nafasi hii)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Tabaka Hushikilia Menyu Wazi</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Weka menyu hii wazi tabaka lake lenye jina linapotumika. Ingizo halisi lililochaguliwa huongoza mwangaza. Tabaka Lolote na Msingi hutumia ufunguzi wa kawaida wa uso.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Weka menyu hii wazi tabaka lake lenye jina linapotumika. Ingizo halisi lililochaguliwa huongoza mwangaza. Tabaka Lolote na Msingi hufungua menyu kama safu za Ufunguzi zinavyoweka.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Elekeza Kwa</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ingizo halisi linaloelekeza kisanduku kilichoangaziwa tabaka linaposhikilia menyu hii wazi.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Husomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi hii. Tabaka hufungua menyu, na ingizo hili huielekeza. Seli zake huonyesha kile inachotoa.</value></data>

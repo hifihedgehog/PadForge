@@ -16480,15 +16480,15 @@
                             </controls:FlexLinePanel>
                             <!-- Host input row (Reset + Record per canon). A keyboard
                                  menu steers from its Keyboard Controls rows (#566). Its
-                                 label's tooltip says that "Opens With" is the PHYSICAL
-                                 side: menus are the one tab where input and output meet,
-                                 so users read the stick / touchpad options as the virtual
+                                 label's tooltip says that the row is the PHYSICAL side:
+                                 menus are the one tab where input and output meet, so
+                                 users read the stick / touchpad options as the virtual
                                  controller's layout without it (owner report 2026-07-16).
                                  The Macros board draws the row with no caption (#574). -->
                             <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}" Visibility="{Binding IsCellMenu, Converter={StaticResource BoolToVisibilityConverter}}">
-                                <!-- "Opens With" in surface mode. "Steer With" when the
-                                     layer holds the menu open (#413), because then the
-                                     surface no longer opens anything. -->
+                                <!-- "Steer With" on a ring or grid, whose Opens With row
+                                     above opens it (#603). "Opens With" on a hotbar, whose
+                                     host fills its empty controls. -->
                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding HostInputLabel}">
                                     <TextBlock.ToolTip>
                                         <ToolTip>
@@ -16507,7 +16507,7 @@
                                               SelectedItem="{Binding SelectedHost, Mode=TwoWay}"/>
                                     <ui:Button Style="{StaticResource RecordButton}" Content="{Binding HostRecordIcon}" AutomationProperties.Name="{Binding HostRecordText, TargetNullValue=''}"
                                                Command="{Binding DataContext.MenuHostRecordCommand, RelativeSource={RelativeSource AncestorType=TabItem}}"/>
-                                <ui:Button controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetHostCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Menu_Reset_HostInput, Source={x:Static strings:Strings.Instance}}"/>
+                                <ui:Button controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetHostCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding HostResetTip}"/>
                             </controls:FlexLinePanel>
                             <!-- Custom opener steer axes (Custom host only): any
                                  recorded axis on any device, which is how joysticks,

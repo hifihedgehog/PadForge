@@ -2021,6 +2021,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>إعادة ضبط إضافة الحركة</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>إعادة ضبط النمط</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>إعادة ضبط «الفتح بواسطة»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>إعادة ضبط «التوجيه بواسطة»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>إعادة ضبط X المخصص</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>إعادة ضبط Y المخصص</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>إعادة ضبط الضغطة</value></data>
@@ -4845,7 +4846,7 @@
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ينطلق مرة واحدة عند الترك: ارفع إصبعك عن اللوحة، أو اترك العصا ترتد إلى المركز وهناك خلية مميزة.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>يبقى الارتباط مضغوطا طوال تمييز الخلية. لا حاجة إلى ضغطة.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>يضيف خلية مركز، يتم تحديدها ما دامت العصا أو الإصبع داخل «المنطقة الميتة للتفعيل».</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>للعصي، مقدار الدفع قبل أن تفتح القائمة وتتميز خلايا الحلقة. في القوائم الشعاعية هي كذلك منطقة المركز للعصي ولوحات اللمس معا: داخلها يتم تحديد خلية المركز إن وجدت.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>للعصي، مقدار الدفع قبل أن تتميز خلايا الحلقة، وقبل أن تفتح القائمة ما دام Opens With فارغا. في القوائم الشعاعية هي كذلك منطقة المركز للعصي ولوحات اللمس معا: داخلها يتم تحديد خلية المركز إن وجدت.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>رسم تسمية كل خلية على التراكب المعروض على الشاشة.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>العرض على وحدة تحكم الويب</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>يعرض هذه القائمة كصفحة في تخطيط «قوائم الويب» في وحدة تحكم الويب، حيث نقرة على مربع تطلق خليته.</value></data>
@@ -4858,7 +4859,7 @@
   <data name="Menu_Host_Custom" xml:space="preserve"><value>محاور مخصصة</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>التوجيه X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>التوجيه Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>سجّل أي محورين لتوجيه القائمة: ادفع إلى ما بعد «المنطقة الميتة للتفعيل» لفتحها. بهذه الطريقة تستضيف عصي التحكم وعجلات القيادة والأجهزة الأخرى غير أذرع التحكم القوائم.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>سجّل أي محورين لتوجيه القائمة، مع دفع كل منهما إلى ما بعد «المنطقة الميتة للتفعيل». ما دام Opens With فارغا، يفتح هذا الدفع القائمة أيضا. بهذه الطريقة تستضيف عصي التحكم وعجلات القيادة والأجهزة الأخرى غير أذرع التحكم القوائم.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>مدخل الضغطة</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>الزر الذي يستخدمه وضعا الإطلاق «عند الضغطة» و«عند تحرير الضغطة»، ويمكن تسجيله من أي جهاز معين. تركه فارغا يبقي الافتراضي: ضغطة العصا أو ضغطة لوحة التتبع. الفتح بمحاور مخصصة ليس له افتراضي، لذا سجّل زرا لاستخدام هذين الوضعين.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(افتراضي مدخل الفتح)</value></data>
@@ -5270,7 +5271,7 @@
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>اختر الطبقة التي تسمح بهذه القائمة. «أي طبقة» و«الأساسية» كلتاهما تسمحان بها تحت طبقات نشطة أخرى. الطبقة المسماة يجب أن تطابق الطبقة النشطة حاليا.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (غير مدرجة في هذه الخانة)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>الطبقة تبقي القائمة مفتوحة</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>إبقاء هذه القائمة مفتوحة ما دامت طبقتها المسماة نشطة. المدخل الفعلي المحدد يوجه التمييز. «أي طبقة» و«الأساسية» تستخدمان الفتح العادي بالسطح.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>إبقاء هذه القائمة مفتوحة ما دامت طبقتها المسماة نشطة. المدخل الفعلي المحدد يوجه التمييز. «أي طبقة» و«الأساسية» تفتحان القائمة بالطريقة التي تحددها صفوف «الفتح».</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>التوجيه بواسطة</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>المدخل الفعلي الذي يوجه الخلية المميزة ما دامت الطبقة تبقي هذه القائمة مفتوحة.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>يقرأ من وحدات التحكم الفعلية المعينة لهذه الخانة. الطبقة تفتح القائمة، وهذا المدخل يوجهها. خلاياها تحدد ما تخرجه.</value></data>

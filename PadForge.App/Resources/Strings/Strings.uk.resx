@@ -2021,6 +2021,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Скинути «Додати рух»</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Скинути стиль</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Скинути «Відкривається через»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Скинути «Керувати через»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Скинути власний X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Скинути власний Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Скинути клацання</value></data>
@@ -4841,7 +4842,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Спрацьовує один раз, коли ви відпускаєте: приберіть палець із панелі або дайте стіку повернутися в центр, поки комірку виділено.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Прив'язка утримується весь час, поки комірку виділено. Клацати не потрібно.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Додає центральну комірку, яка вибирається, поки стік або палець перебуває в межах мертвої зони активації.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стіків: наскільки треба відхилити стік, щоб меню відкрилося й почали виділятися комірки кільця. У радіальних меню це також центральна область і для стіків, і для сенсорних панелей: у її межах вибирається центральна комірка, якщо вона є.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стіків: наскільки треба відхилити стік, щоб почали виділятися комірки кільця, а також щоб меню відкрилося, поки Opens With порожнє. У радіальних меню це також центральна область і для стіків, і для сенсорних панелей: у її межах вибирається центральна комірка, якщо вона є.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Показувати підпис кожної комірки на екранному оверлеї.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Показувати на вебконтролері</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Показує це меню як сторінку розкладки «Вебменю» вебконтролера, де дотик до плитки запускає її комірку.</value></data>
@@ -4854,7 +4855,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Власні осі</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Керування X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Керування Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишіть будь-які дві осі для керування меню: відхиліть їх за мертву зону активації, щоб відкрити його. Так меню працюють на джойстиках, кермах та інших пристроях, що не є геймпадами.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишіть будь-які дві осі для керування меню, кожну з яких відхиляють за мертву зону активації. Поки Opens With порожнє, таке відхилення також відкриває меню. Так меню працюють на джойстиках, кермах та інших пристроях, що не є геймпадами.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Вхід клацання</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка, яку використовують режими спрацьовування «Після клацання» та «Після відпускання клацання»; її можна записати з будь-якого призначеного пристрою. Якщо порожньо, діє типова для входу: клацання стіком або трекпадом. «Власні осі» не мають типової кнопки, тому запишіть її, щоб користуватися цими режимами.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(типово для входу)</value></data>
@@ -5265,7 +5266,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Виберіть шар, який дозволяє це меню. «Будь-який шар» і «Базовий» дозволяють його й під іншими активними шарами. Іменований шар має збігатися з поточним активним шаром.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (немає в цьому слоті)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Шар тримає меню відкритим</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Тримати це меню відкритим, поки активний його іменований шар. Вибраний фізичний вхід керує виділенням. «Будь-який шар» і «Базовий» відкривають меню звичайним способом, із поверхні.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Тримати це меню відкритим, поки активний його іменований шар. Вибраний фізичний вхід керує виділенням. «Будь-який шар» і «Базовий» відкривають меню так, як задано рядками блоку «Відкриття».</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Керувати через</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізичний вхід, що керує виділеною коміркою, поки шар тримає це меню відкритим.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Зчитується з фізичних контролерів, призначених цьому слоту. Шар відкриває меню, а цей вхід керує ним. Що меню видає, визначають його комірки.</value></data>

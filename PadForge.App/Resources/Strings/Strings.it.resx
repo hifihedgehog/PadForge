@@ -4617,6 +4617,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Reimposta Aggiungi movimento</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Reimposta Stile</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Reimposta Si apre con</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Reimposta Guida con</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Reimposta X personalizzato</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Reimposta Y personalizzato</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Reimposta Clic</value></data>
@@ -5147,7 +5148,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Si attiva una volta quando lasci andare: solleva il dito dal pad o lascia che lo stick torni al centro mentre una cella è evidenziata.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>L'assegnazione resta tenuta per tutto il tempo in cui la cella è evidenziata. Nessun clic necessario.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Aggiunge una cella centrale, selezionata mentre lo stick o il dito riposa dentro la zona morta di attivazione.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Per gli stick, quanto spingere prima che il menu si apra e le celle dell'anello si evidenzino. Nei menu radiali è anche la regione centrale per stick e touchpad: al suo interno è selezionata la cella centrale, se esiste.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Per gli stick, quanto spingere prima che le celle dell'anello si evidenzino e, finché «Si apre con» è vuoto, prima che il menu si apra. Nei menu radiali è anche la regione centrale per stick e touchpad: al suo interno è selezionata la cella centrale, se esiste.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Disegna l'etichetta di ogni cella sull'overlay a schermo.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostra nel controller Web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Mostra questo menu come pagina del layout “Web Menus” nel controller Web. Un tocco su una tessera attiva la sua cella.</value></data>
@@ -5160,7 +5161,7 @@ PadForge non è riuscito a scrivere i dettagli in crash.log accanto a PadForge.e
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Assi personalizzati</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Direzione X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Direzione Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Registra due assi qualsiasi per guidare il menu: spingi oltre la zona morta di attivazione per aprirlo. È così che joystick, volanti e altri dispositivi non gamepad ospitano i menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Registra due assi qualsiasi per guidare il menu, ciascuno spinto oltre la zona morta di attivazione. Finché «Si apre con» è vuoto, quella spinta apre anche il menu. È così che joystick, volanti e altri dispositivi non gamepad ospitano i menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input di clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Il pulsante usato dalle modalità Al clic e Al rilascio del clic, registrabile da qualsiasi dispositivo assegnato. Vuoto mantiene il predefinito dell'opener: il clic dello stick o del trackpad. Gli assi personalizzati non hanno un predefinito, quindi registrane uno per usare quelle modalità.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(predefinito dell'opener)</value></data>
@@ -5590,7 +5591,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Scegli il livello che consente questo menu. «Qualsiasi livello» e «Base» lo consentono anche sotto altri livelli attivi. Un livello con nome deve corrispondere al livello attivo.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (non presente in questo slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Il livello tiene aperto il menu</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Tiene aperto questo menu mentre il suo livello con nome è attivo. L'input fisico selezionato guida l'evidenziazione. «Qualsiasi livello» e «Base» aprono nel modo consueto.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Tiene aperto questo menu mentre il suo livello con nome è attivo. L'input fisico selezionato guida l'evidenziazione. «Qualsiasi livello» e «Base» aprono il menu nel modo stabilito dalle righe di Apertura.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Guida con</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L'input fisico che guida la cella evidenziata mentre il livello tiene aperto il menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Letto dai controller fisici assegnati a questo slot. Il livello apre il menu e questo input lo guida. Le sue celle indicano cosa emette.</value></data>

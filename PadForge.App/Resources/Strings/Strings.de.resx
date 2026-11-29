@@ -4595,6 +4595,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Bewegung hinzufügen zurücksetzen</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Stil zurücksetzen</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Öffnet mit zurücksetzen</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Steuern mit zurücksetzen</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Benutzerdefiniert X zurücksetzen</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Benutzerdefiniert Y zurücksetzen</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Klick zurücksetzen</value></data>
@@ -5125,7 +5126,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Löst einmal beim Loslassen aus: den Finger vom Pad heben oder den Stick in die Mitte zurückschnappen lassen, während eine Zelle hervorgehoben ist.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Die Belegung bleibt gehalten, solange die Zelle hervorgehoben ist. Kein Klick nötig.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Fügt eine mittlere Zelle hinzu, die ausgewählt ist, solange Stick oder Finger innerhalb der Aktivierungs-Deadzone ruht.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wie weit ausgelenkt werden muss, bevor das Menü öffnet und Ringzellen hervorgehoben werden. Bei Radialmenüs ist sie zugleich der Mittelbereich für Sticks und Touchpads: innerhalb davon ist die mittlere Zelle ausgewählt, sofern vorhanden.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wie weit ausgelenkt werden muss, bevor Ringzellen hervorgehoben werden und, solange „Öffnet mit“ leer ist, bevor das Menü öffnet. Bei Radialmenüs ist sie zugleich der Mittelbereich für Sticks und Touchpads: innerhalb davon ist die mittlere Zelle ausgewählt, sofern vorhanden.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Zeichnet die Beschriftung jeder Zelle auf dem Bildschirm-Overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Im Web-Controller anzeigen</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Zeigt dieses Menü als Seite des Layouts „Web Menus“ im Web-Controller an. Ein Tippen auf eine Kachel löst deren Zelle aus.</value></data>
@@ -5138,7 +5139,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eigene Achsen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steuerung X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steuerung Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nehmen Sie zwei beliebige Achsen auf, um das Menü zu steuern: über die Aktivierungs-Deadzone hinaus auslenken, um es zu öffnen. So hosten Joysticks, Lenkräder und andere Nicht-Gamepad-Geräte Menüs.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nehmen Sie zwei beliebige Achsen auf, um das Menü zu steuern, jeweils über die Aktivierungs-Deadzone hinaus ausgelenkt. Solange „Öffnet mit“ leer ist, öffnet diese Auslenkung auch das Menü. So hosten Joysticks, Lenkräder und andere Nicht-Gamepad-Geräte Menüs.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klick-Eingabe</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Die Taste, die die Auslösearten Beim Klick und Beim Loslassen des Klicks verwenden, aufnehmbar von jedem zugewiesenen Gerät. Leer behält den Standard des Openers bei: Stick-Klick oder Trackpad-Klick. Eigene-Achsen-Opener haben keinen Standard, nehmen Sie also eine Taste auf, um diese Auslösearten zu nutzen.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(Standard des Openers)</value></data>
@@ -5568,7 +5569,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Wählt die Ebene, die dieses Menü zulässt. „Jede Ebene“ und „Basis“ erlauben es auch unter anderen aktiven Ebenen. Eine benannte Ebene muss der gerade aktiven Ebene entsprechen.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (auf diesem Slot nicht vorhanden)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Ebene hält das Menü offen</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hält dieses Menü offen, solange seine benannte Ebene aktiv ist. Die gewählte physische Eingabe steuert die Hervorhebung. „Jede Ebene“ und „Basis“ öffnen wie gewohnt über die Oberfläche.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hält dieses Menü offen, solange seine benannte Ebene aktiv ist. Die gewählte physische Eingabe steuert die Hervorhebung. „Jede Ebene“ und „Basis“ öffnen das Menü so, wie es die Zeilen des Blocks „Öffnen“ festlegen.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steuern mit</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Die physische Eingabe, die die hervorgehobene Zelle steuert, während die Ebene das Menü offen hält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Wird von den diesem Slot zugewiesenen physischen Controllern gelesen. Die Ebene öffnet das Menü, und diese Eingabe steuert es. Seine Felder legen fest, was es ausgibt.</value></data>

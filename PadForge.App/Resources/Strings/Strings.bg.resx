@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Нулиране на „Добавяне на движение“</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Нулиране на стила</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Нулиране на „Отваря се с“</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Нулиране на „Управление с“</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Нулиране на персонализирано X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Нулиране на персонализирано Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Нулиране на щракването</value></data>
@@ -5181,7 +5182,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Изпълнява се веднъж, когато пуснете: вдигнете пръста си от тъчпада или оставете стика да се върне в центъра, докато е маркирана клетка.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Присвояването се задържа през цялото време, докато клетката е маркирана. Не е нужно щракване.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Добавя централна клетка, която е избрана, докато стикът или пръстът е в „Мъртва зона за активиране“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>За стиковете – колко трябва да се отклонят, преди менюто да се отвори и клетките на пръстена да се маркират. При радиалните менюта това е и централната област както за стиковете, така и за тъчпадовете: в нея се избира централната клетка, ако има такава.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>За стиковете, колко трябва да се отклонят, преди клетките на пръстена да се маркират, а когато „Отваря се с“ е празно, и преди менюто да се отвори. При радиалните менюта това е и централната област както за стиковете, така и за тъчпадовете: в нея се избира централната клетка, ако има такава.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Показва етикета на всяка клетка в екранното наслагване.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Показване в уеб контролера</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Показва това меню като страница от изгледа „Уеб менюта“ на уеб контролера, където докосването на плочка изпълнява нейната клетка.</value></data>
@@ -5194,7 +5195,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Персонализирани оси</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Управление X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Управление Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишете кои да е две оси за управление на менюто: отклонете извън „Мъртва зона за активиране“, за да го отворите. Така джойстиците, воланите и другите устройства, които не са геймпади, могат да имат менюта.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишете кои да е две оси за управление на менюто, като всяка се отклонява извън „Мъртва зона за активиране“. Докато „Отваря се с“ е празно, това отклонение отваря и менюто. Така джойстиците, воланите и другите устройства, които не са геймпади, могат да имат менюта.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Вход за щракване</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Бутонът, който използват режимите на задействане „При щракване“ и „При отпускане на щракването“, може да се запише от всяко назначено устройство. Ако е празно, се използва стойността по подразбиране на входа: щракването на стика или на тъчпада. При „Персонализирани оси“ няма стойност по подразбиране, затова запишете бутон, за да използвате тези режими.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(по подразбиране за входа)</value></data>
@@ -5613,7 +5614,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Изберете слоя, който разрешава това меню. „Всеки слой“ и „Основен“ го разрешават и при други активни слоеве. Именуваният слой трябва да съвпада с текущо активния слой.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (не е в списъка на този слот)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Слоят държи менюто отворено</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Държи това меню отворено, докато неговият именуван слой е активен. Избраният физически вход управлява маркирането. „Всеки слой“ и „Основен“ използват обичайното отваряне от повърхността.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Държи това меню отворено, докато неговият именуван слой е активен. Избраният физически вход управлява маркирането. „Всеки слой“ и „Основен“ отварят менюто така, както са зададени редовете в „Отваряне“.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Управление с</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физическият вход, който управлява маркираната клетка, докато слоят държи това меню отворено.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Чете се от физическите контролери, назначени към този слот. Слоят отваря менюто, а този вход го управлява. Клетките на менюто определят изхода му.</value></data>

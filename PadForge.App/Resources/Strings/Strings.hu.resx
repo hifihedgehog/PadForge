@@ -2322,6 +2322,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Mozgás hozzáadásának visszaállítása</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Stílus visszaállítása</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>A „Megnyitás ezzel” visszaállítása</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Az „Irányítás ezzel” visszaállítása</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Egyéni X visszaállítása</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Egyéni Y visszaállítása</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Kattintás visszaállítása</value></data>
@@ -5181,7 +5182,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Egyszer aktiválódik, amikor elenged: emelje fel az ujját az érintőpadról, vagy hagyja, hogy a kar visszaugorjon középre, miközben egy cella ki van jelölve.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>A hozzárendelés végig nyomva marad, amíg a cella ki van jelölve. Nincs szükség kattintásra.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Középső cellát ad hozzá, amely akkor van kijelölve, amikor a kar vagy az ujj az Aktiválási holtzónán belül nyugszik.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Karoknál azt adja meg, mennyire kell kitolni a kart, mielőtt a menü megnyílik, és a gyűrű cellái kijelölődnek. Radiális menüknél egyben a karok és az érintőpadok középső területe is: ezen belül a középső cella van kijelölve, ha létezik.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Karoknál azt adja meg, mennyire kell kitolni a kart, mielőtt a gyűrű cellái kijelölődnek, illetve mielőtt a menü megnyílik, amíg a Megnyitás ezzel üres. Radiális menüknél egyben a karok és az érintőpadok középső területe is: ezen belül a középső cella van kijelölve, ha létezik.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Minden cella feliratának megjelenítése a képernyőn megjelenő átfedésen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Megjelenítés a webes kontrolleren</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>A menüt a webes kontroller Webes menük elrendezésének egyik oldalaként jeleníti meg, ahol egy csempére koppintva aktiválódik a hozzá tartozó cella.</value></data>
@@ -5194,7 +5195,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Egyéni tengelyek</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Irányítás X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Irányítás Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rögzítsen bármely két tengelyt a menü irányításához: az Aktiválási holtzónán túl tolva nyílik meg. Így tudnak a joystickok, a kormányok és más, nem gamepad típusú eszközök menüt kezelni.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rögzítsen bármely két tengelyt a menü irányításához, mindkettőt az Aktiválási holtzónán túl tolva. Amíg a Megnyitás ezzel üres, ez a kitolás megnyitja a menüt is. Így tudnak a joystickok, a kormányok és más, nem gamepad típusú eszközök menüt kezelni.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Kattintási bemenet</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Az a gomb, amelyet a Kattintáskor és a Kattintás felengedésekor kiváltási mód használ. Bármely hozzárendelt eszközről rögzíthető. Üresen a megnyitó eszköz alapértelmezése marad érvényben: a karkattintás vagy az érintőpad-kattintás. Az Egyéni tengelyek megnyitónak nincs alapértelmezése, ezért ezekhez a kiváltási módokhoz rögzítsen egyet.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(megnyitó alapértelmezése)</value></data>
@@ -5613,7 +5614,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Válassza ki azt a réteget, amely engedélyezi ezt a menüt. A Bármely réteg és az Alap egyaránt engedélyezi más aktív rétegek mellett is. Az elnevezett rétegnek egyeznie kell a jelenleg aktív réteggel.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (nem szerepel ezen a foglalaton)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>A réteg nyitva tartja a menüt</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>A menü nyitva tartása, amíg az elnevezett rétege aktív. A kiválasztott fizikai bemenet irányítja a kijelölést. A Bármely réteg és az Alap a szokásos, felületről történő megnyitást használja.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>A menü nyitva tartása, amíg az elnevezett rétege aktív. A kiválasztott fizikai bemenet irányítja a kijelölést. A Bármely réteg és az Alap úgy nyitja meg a menüt, ahogyan a Megnyitás blokk sorai beállítják.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Irányítás ezzel</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Az a fizikai bemenet, amely a kijelölt cellát irányítja, amíg a réteg nyitva tartja a menüt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>A foglalathoz rendelt fizikai kontrollerekről olvasva. A réteg megnyitja a menüt, és ez a bemenet irányítja. A kimenetét a cellái határozzák meg.</value></data>

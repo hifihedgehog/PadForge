@@ -4293,7 +4293,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Chwazi kouch ki pèmèt meni sa a. « Nenpòt kouch » ak « Base » toude pèmèt li anba lòt kouch aktif. Yon kouch ki gen non dwe koresponn ak kouch ki aktif kounye a.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (pa nan lis plas sa a)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Kouch la kenbe meni an louvri</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Kenbe meni sa a louvri pandan kouch li a aktif. Antre fizik ou chwazi a dirije seleksyon an. « Nenpòt kouch » ak « Base » louvri meni an nòmalman.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Kenbe meni sa a louvri pandan kouch li a aktif. Antre fizik ou chwazi a dirije seleksyon an. « Nenpòt kouch » ak « Base » louvri meni an jan ranje « Louvri » li yo regle l.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirije ak</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Antre fizik ki dirije selil ki an evidans lan pandan kouch la kenbe meni sa a louvri.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Li soti nan kontwolè fizik ki atribiye ak plas sa a. Kouch la louvri meni an, epi antre sa a dirije l. Se selil li yo ki di sa li voye.</value></data>
@@ -5597,4 +5597,5 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Si ou pouse {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Si ou peze {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Si ou manyen {0}, meni an louvri</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Reyinisyalize Dirije ak</value></data>
 </root>

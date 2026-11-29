@@ -257,6 +257,19 @@ namespace PadForge.Tests
                             Picture(cell, () => menu.SelectedCell = menu.Cells[0]);
                             Lookups(cell);
                             menu.SelectedCell = null;
+                            // Opens With set (#603): Opens On shows, and the
+                            // stick row steers. Put back after, as the rest of
+                            // the run reads the ring with none.
+                            string opener = file.Replace(".png", "-opener.png");
+                            Picture(opener, () =>
+                            {
+                                menu.TryApplyKeyboardPress(menu.OpenRow, new PadForge.Services.RecorderService.RecordedPress(
+                                    "Gamepad LeftShoulder", "", "Gamepad RightShoulder", ""));
+                                menu.OpenPressIndex = (int)PadForge.Engine.Menus.KeyboardOpenPress.WhileHeld;
+                            });
+                            Lookups(opener);
+                            menu.OpenRow.ResetInputCommand.Execute(null);
+                            menu.OpenPressIndex = (int)PadForge.Engine.Menus.KeyboardOpenPress.Press;
                         }
                     }
 

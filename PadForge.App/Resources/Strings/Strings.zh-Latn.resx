@@ -2018,6 +2018,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Chóngzhì jiārù bǎidòng</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Chóngzhì yàngshì</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Chóngzhì dǎkāi fāngshì</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Chóngzhì cāokòng shūrù</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Chóngzhì zìdìngyì X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Chóngzhì zìdìngyì Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Chóngzhì diǎnjī</value></data>
@@ -4817,7 +4818,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Sōngshǒu shí chùfā yí cì: zài dānyuángé gāoliàng shí, tái qǐ shǒuzhǐ lí kāi chùkòngbǎn, huò ràng yáogǎn tán huí zhōngxīn.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Dānyuángé gāoliàng qījiān yìngshè yìzhí bǎochí ànxià. Wúxū ànyā.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Tiānjiā yí gè zhōngxīn dānyuángé, yáogǎn huò shǒuzhǐ tíng zài jīhuó sǐqū nèi shí xuǎnzhōng tā.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Duì yáogǎn ér yán, juédìng tuīdòng duō yuǎn hòu càidān dǎkāi bìng gāoliàng huán shàng de dānyuángé. Zài jìngxiàng càidān zhōng, tā tóngshí yě shì yáogǎn hé chùkòngbǎn de zhōngxīn qūyù: zài qí nèibù, ruò cúnzài zhōngxīn dānyuángé zé xuǎnzhōng tā.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Duì yáogǎn ér yán, juédìng tuīdòng duō yuǎn hòu gāoliàng huán shàng de dānyuángé, yǐjí zài “Opens With” wèi shèzhì shí tuīdòng duō yuǎn hòu càidān dǎkāi. Zài jìngxiàng càidān zhōng, tā tóngshí yě shì yáogǎn hé chùkòngbǎn de zhōngxīn qūyù: zài qí nèibù, ruò cúnzài zhōngxīn dānyuángé zé xuǎnzhōng tā.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Zài píngmù diéjiācéng shàng huìzhì měi gè dānyuángé de biāoqiān.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Zài wǎngyè kòngzhìqì shàng xiǎnshì</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Jiāng cǐ càidān xiǎnshì wéi wǎngyè kòngzhìqì “Web Menus” bùjú zhōng de yí yè. Diǎn àn túkuài jí kě chùfā qí dānyuángé.</value></data>
@@ -4830,7 +4831,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Zìdìngyì zhóu</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Cāokòng zhóu X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Cāokòng zhóu Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lùzhì rènyì liǎng gè zhóu lái cāokòng càidān: tuī guò jīhuó sǐqū jí kě dǎkāi. Yáogǎn, fāngxiàngpán děng fēi kòngzhìqì shèbèi jiùshì tōngguò zhè zhǒng fāngshì chéngzài càidān de.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lùzhì rènyì liǎng gè zhóu lái cāokòng càidān, měi gè zhóu dōu xū tuī guò jīhuó sǐqū. “Opens With” wèi shèzhì shí, zhè yī tuīdòng yě huì dǎkāi càidān. Yáogǎn, fāngxiàngpán děng fēi kòngzhìqì shèbèi jiùshì tōngguò zhè zhǒng fāngshì chéngzài càidān de.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Diǎnjī shūrù</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“Diǎnjī shí” hé “Sōngkāi diǎnjī shí” chùfā móshì shǐyòng de ànniǔ, kě cóng rènhé yǐ fēnpèi shèbèi lùzhì. Liú kòng zé shǐyòng dǎkāi fāngshì de mòrènzhí: yáogǎn diǎnjī huò chùkòngbǎn diǎnjī. Zìdìngyì zhóu méiyǒu mòrènzhí, yào shǐyòng zhèxiē móshì qǐng lùzhì yí gè ànniǔ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(mòrèn)</value></data>
@@ -5203,7 +5204,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Xuǎnzé yǔnxǔ cǐ càidān de céng. “Rènyì céng” hé “Jīchǔ céng” zài qítā céng jīhuó shí tóngyàng yǔnxǔ. Mìngmíng céng bìxū yǔ dāngqián jīhuó de céng yīzhì.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (cǐ cáowèi zhōng bù cúnzài)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Yóu céng bǎochí càidān dǎkāi</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Zài mìngmíng céng jīhuó qījiān bǎochí cǐ càidān dǎkāi. Suǒ xuǎn de wùlǐ shūrù yòngyú yídòng gāoliàng. “Rènyì céng” hé “Jīchǔ céng” ànchǎngguī fāngshì dǎkāi.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Zài mìngmíng céng jīhuó qījiān bǎochí cǐ càidān dǎkāi. Suǒ xuǎn de wùlǐ shūrù yòngyú yídòng gāoliàng. “Rènyì céng” hé “Jīchǔ céng” àn “Dǎkāi” zhōng gè háng de shèzhì dǎkāi càidān.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Cāokòng shūrù</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Zài céng bǎochí càidān dǎkāi qījiān, yòngyú yídòng gāoliàng dānyuángé de wùlǐ shūrù.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Cóng fēnpèi gěi cǐ cáowèi de wùlǐ kòngzhìqì dúqǔ. Céng dǎkāi càidān, cǐ shūrù jìnxíng cāokòng. Shūchū yóu qí dānyuángé juédìng.</value></data>

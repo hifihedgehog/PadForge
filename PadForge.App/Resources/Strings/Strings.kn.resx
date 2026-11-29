@@ -2010,6 +2010,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>ಚಲನೆ ಸೇರಿಸುವುದನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>ಶೈಲಿಯನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>ತೆರೆಯುವ ವಿಧಾನವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಅನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>ಕಸ್ಟಮ್ X ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>ಕಸ್ಟಮ್ Y ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಮರುಹೊಂದಿಸಿ</value></data>
@@ -4821,7 +4822,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ನೀವು ಬಿಟ್ಟಾಗ ಒಮ್ಮೆ ನಡೆಯುತ್ತದೆ: ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವಾಗ ಬೆರಳನ್ನು ಪ್ಯಾಡ್‌ನಿಂದ ಎತ್ತಿ, ಅಥವಾ ಸ್ಟಿಕ್ ಅನ್ನು ಕೇಂದ್ರಕ್ಕೆ ಮರಳಲು ಬಿಡಿ.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವ ಎಲ್ಲಾ ಸಮಯ ಬೈಂಡಿಂಗ್ ಹಿಡಿದಿರುತ್ತದೆ. ಕ್ಲಿಕ್ ಅಗತ್ಯವಿಲ್ಲ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ಕೇಂದ್ರ ಕೋಶವನ್ನು ಸೇರಿಸುತ್ತದೆ, ಸ್ಟಿಕ್ ಅಥವಾ ಬೆರಳು ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ಒಳಗೆ ಇರುವಾಗ ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳಿಗೆ, ಮೆನು ತೆರೆಯುವ ಮೊದಲು ಮತ್ತು ರಿಂಗ್ ಕೋಶಗಳು ಹೈಲೈಟ್ ಆಗುವ ಮೊದಲು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ರೇಡಿಯಲ್ ಮೆನುಗಳಲ್ಲಿ ಇದು ಸ್ಟಿಕ್‌ಗಳು ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳೆರಡಕ್ಕೂ ಕೇಂದ್ರ ಪ್ರದೇಶವೂ ಆಗಿದೆ: ಅದರೊಳಗೆ, ಕೇಂದ್ರ ಕೋಶ ಇದ್ದರೆ ಅದು ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳಿಗೆ, ರಿಂಗ್ ಕೋಶಗಳು ಹೈಲೈಟ್ ಆಗುವ ಮೊದಲು ಮತ್ತು Opens With ಖಾಲಿಯಾಗಿರುವಾಗ ಮೆನು ತೆರೆಯುವ ಮೊದಲು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ರೇಡಿಯಲ್ ಮೆನುಗಳಲ್ಲಿ ಇದು ಸ್ಟಿಕ್‌ಗಳು ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳೆರಡಕ್ಕೂ ಕೇಂದ್ರ ಪ್ರದೇಶವೂ ಆಗಿದೆ: ಅದರೊಳಗೆ, ಕೇಂದ್ರ ಕೋಶ ಇದ್ದರೆ ಅದು ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಓವರ್‌ಲೇಯಲ್ಲಿ ಪ್ರತಿ ಕೋಶದ ಲೇಬಲ್ ಬರೆಯಿರಿ.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ತೋರಿಸಿ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ ವೆಬ್ ಮೆನುಗಳ ಲೇಔಟ್‌ನ ಒಂದು ಪುಟವಾಗಿ ತೋರಿಸುತ್ತದೆ, ಅಲ್ಲಿ ಟೈಲ್ ಮೇಲಿನ ಟ್ಯಾಪ್ ಅದರ ಕೋಶವನ್ನು ನಡೆಸುತ್ತದೆ.</value></data>
@@ -4834,7 +4835,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ಕಸ್ಟಮ್ ಅಕ್ಷಗಳು</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ಸ್ಟೀರ್ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ಸ್ಟೀರ್ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ಮೆನು ಸ್ಟೀರ್ ಮಾಡಲು ಯಾವುದೇ ಎರಡು ಅಕ್ಷಗಳನ್ನು ದಾಖಲಿಸಿ: ತೆರೆಯಲು ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿ. ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳು, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ಗಳು ಮತ್ತು ಇತರ ಗೇಮ್‌ಪ್ಯಾಡ್ ಅಲ್ಲದ ಸಾಧನಗಳು ಮೆನುಗಳನ್ನು ಹೀಗೆ ಹೋಸ್ಟ್ ಮಾಡುತ್ತವೆ.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ಮೆನು ಸ್ಟೀರ್ ಮಾಡಲು ಯಾವುದೇ ಎರಡು ಅಕ್ಷಗಳನ್ನು ದಾಖಲಿಸಿ, ಪ್ರತಿಯೊಂದನ್ನೂ ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿ. Opens With ಖಾಲಿಯಾಗಿರುವಾಗ ಆ ತಳ್ಳುವಿಕೆ ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ. ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳು, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ಗಳು ಮತ್ತು ಇತರ ಗೇಮ್‌ಪ್ಯಾಡ್ ಅಲ್ಲದ ಸಾಧನಗಳು ಮೆನುಗಳನ್ನು ಹೀಗೆ ಹೋಸ್ಟ್ ಮಾಡುತ್ತವೆ.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್ಪುಟ್</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಮತ್ತು ಕ್ಲಿಕ್ ಬಿಟ್ಟಾಗ ನಡೆಸುವ ಮೋಡ್‌ಗಳು ಬಳಸುವ ಬಟನ್, ನಿಯೋಜಿಸಿದ ಯಾವುದೇ ಸಾಧನದಿಂದ ದಾಖಲಿಸಬಹುದು. ಖಾಲಿ ಬಿಟ್ಟರೆ ಹೋಸ್ಟ್‌ನ ಡೀಫಾಲ್ಟ್: ಸ್ಟಿಕ್ ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ರ್ಯಾಕ್‌ಪ್ಯಾಡ್ ಕ್ಲಿಕ್. ಕಸ್ಟಮ್ ಅಕ್ಷಗಳ ತೆರೆಯುವಿಕೆಗಳಿಗೆ ಡೀಫಾಲ್ಟ್ ಇಲ್ಲ, ಆ ಮೋಡ್‌ಗಳನ್ನು ಬಳಸಲು ಒಂದನ್ನು ದಾಖಲಿಸಿ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ಹೋಸ್ಟ್ ಡೀಫಾಲ್ಟ್)</value></data>
@@ -5245,7 +5246,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ಅನುಮತಿಸುವ ಲೇಯರ್ ಆರಿಸಿ. ಯಾವುದೇ ಲೇಯರ್ ಮತ್ತು ಬೇಸ್ ಎರಡೂ ಇತರ ಸಕ್ರಿಯ ಲೇಯರ್‌ಗಳಲ್ಲೂ ಇದನ್ನು ಅನುಮತಿಸುತ್ತವೆ. ಹೆಸರಿಸಿದ ಲೇಯರ್ ಪ್ರಸ್ತುತ ಸಕ್ರಿಯ ಲೇಯರ್‌ಗೆ ಹೊಂದಬೇಕು.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ಪಟ್ಟಿಯಾಗಿಲ್ಲ)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆದಿಡುತ್ತದೆ</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ಹೆಸರಿಸಿದ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿರುವವರೆಗೆ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಡಿ. ಆಯ್ದ ಭೌತಿಕ ಇನ್‌ಪುಟ್ ಹೈಲೈಟ್ ಅನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಯಾವುದೇ ಲೇಯರ್ ಮತ್ತು ಬೇಸ್ ಸಾಮಾನ್ಯ ಮೇಲ್ಮೈ ತೆರೆಯುವಿಕೆಯನ್ನು ಬಳಸುತ್ತವೆ.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ಹೆಸರಿಸಿದ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿರುವವರೆಗೆ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಡಿ. ಆಯ್ದ ಭೌತಿಕ ಇನ್‌ಪುಟ್ ಹೈಲೈಟ್ ಅನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಯಾವುದೇ ಲೇಯರ್ ಮತ್ತು ಬೇಸ್ ಮೆನುವನ್ನು ಅದರ ತೆರೆಯುವಿಕೆ ಸಾಲುಗಳು ಹೊಂದಿಸಿದಂತೆ ತೆರೆಯುತ್ತವೆ.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ಲೇಯರ್ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಟ್ಟಿರುವಾಗ ಹೈಲೈಟ್ ಆದ ಕೋಶವನ್ನು ನಿರ್ದೇಶಿಸುವ ಭೌತಿಕ ಇನ್‌ಪುಟ್.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಈ ಇನ್‌ಪುಟ್ ಅದನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಅದು ಏನನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಅದರ ಕೋಶಗಳು ಹೇಳುತ್ತವೆ.</value></data>

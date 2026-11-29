@@ -2020,6 +2020,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Rivendos shtimin e lëvizjes</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Rivendos stilin</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Rivendos hapjen me</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Rivendos drejtimin me</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Rivendos X të personalizuar</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Rivendos Y të personalizuar</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Rivendos klikimin</value></data>
@@ -4791,7 +4792,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Niset një herë kur lëshoni: ngrini gishtin nga pad-i ose lëreni levën të kthehet në qendër ndërsa një qelizë është e theksuar.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Caktimi mbahet gjatë gjithë kohës që qeliza është e theksuar. Nuk nevojitet klikim.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Shton një qelizë qendrore, të zgjedhur ndërsa leva ose gishti qëndron brenda „Zonë e vdekur e aktivizimit“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Për levat, sa duhet shtyrë para se të hapet menyja dhe të theksohen qelizat e unazës. Në menytë radiale është edhe zona qendrore për levat dhe touchpad-et: brenda saj zgjidhet qeliza qendrore kur ekziston.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Për levat, sa duhet shtyrë para se të theksohen qelizat e unazës dhe para se të hapet menyja kur „Opens With“ është bosh. Në menytë radiale është edhe zona qendrore për levat dhe touchpad-et: brenda saj zgjidhet qeliza qendrore kur ekziston.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vizato etiketën e secilës qelizë në mbivendosjen në ekran.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Shfaq në kontrolluesin në web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Shfaq këtë meny si një faqe të paraqitjes „Menytë web“ të kontrolluesit në web, ku një prekje mbi një pllakë nis qelizën e saj.</value></data>
@@ -4804,7 +4805,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Boshte të personalizuara</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Drejto X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Drejto Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Regjistroni cilëtdo dy boshte për të drejtuar menynë: shtyni përtej „Zonë e vdekur e aktivizimit“ për ta hapur. Kështu xhojstikët, timonët dhe pajisjet e tjera që nuk janë gamepad mbajnë meny.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Regjistroni cilëtdo dy boshte për të drejtuar menynë, secilin të shtyrë përtej „Zonë e vdekur e aktivizimit“. Kur „Opens With“ është bosh, ajo shtytje e hap edhe menynë. Kështu xhojstikët, timonët dhe pajisjet e tjera që nuk janë gamepad mbajnë meny.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Hyrja e klikut</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Butoni që përdorin mënyrat e nisjes „Në klik“ dhe „Në lëshim të klikimit“, i regjistrueshëm nga çdo pajisje e caktuar. Nëse lihet bosh, mbahet parazgjedhja e hostit: klikimi i levës ose klikimi i trackpad-it. Hapësit me „Boshte të personalizuara“ nuk kanë parazgjedhje, ndaj regjistroni një për të përdorur këto mënyra nisjeje.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(parazgjedhja e hostit)</value></data>
@@ -5216,7 +5217,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Zgjidhni shtresën që lejon këtë meny. Çdo shtresë dhe Baza e lejojnë nën shtresa të tjera aktive. Një shtresë e emërtuar duhet të përputhet me shtresën aktive aktualisht.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (nuk është në listë në këtë slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Shtresa e mban menynë të hapur</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mbaje këtë meny të hapur ndërsa shtresa e saj e emërtuar është aktive. Hyrja fizike e zgjedhur drejton theksimin. Çdo shtresë dhe Baza përdorin hapjen normale nga sipërfaqja.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mbaje këtë meny të hapur ndërsa shtresa e saj e emërtuar është aktive. Hyrja fizike e zgjedhur drejton theksimin. Çdo shtresë dhe Baza e hapin menynë ashtu siç e caktojnë rreshtat e bllokut „Hapja“.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Drejto me</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Hyrja fizike që drejton qelizën e theksuar ndërsa shtresa e mban këtë meny të hapur.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lexohet nga kontrolluesit fizikë të caktuar në këtë slot. Shtresa e hap menynë dhe kjo hyrje e drejton atë. Qelizat e saj tregojnë çfarë jep ajo.</value></data>

@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>మోషన్ జోడించును రీసెట్ చేయి</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>శైలిని రీసెట్ చేయి</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>దీనితో తెరుచుకోవడాన్ని రీసెట్ చేయి</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>దీనితో నడిపించును రీసెట్ చేయి</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>కస్టమ్ X ను రీసెట్ చేయి</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>కస్టమ్ Y ను రీసెట్ చేయి</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>క్లిక్‌ను రీసెట్ చేయి</value></data>
@@ -5181,7 +5182,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>మీరు విడిచినప్పుడు ఒకసారి అమలవుతుంది: సెల్ హైలైట్ అయి ఉండగా ప్యాడ్ నుండి వేలు ఎత్తండి, లేదా స్టిక్ మధ్యకు తిరిగి వెళ్లనివ్వండి.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>సెల్ హైలైట్ అయి ఉన్నంత సేపు బైండింగ్ పట్టుకోబడుతుంది. క్లిక్ అవసరం లేదు.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>స్టిక్ లేదా వేలు ఎంగేజ్ డెడ్ జోన్ లోపల ఉన్నప్పుడు ఎంచుకోబడే మధ్య సెల్ను జోడిస్తుంది.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>స్టిక్లకు, మెనూ తెరుచుకుని రింగ్ సెల్లు హైలైట్ అయ్యే ముందు ఎంత నెట్టాలో. రేడియల్ మెనూలలో ఇది స్టిక్లు, టచ్ ప్యాడ్లు రెండింటికీ మధ్య ప్రాంతం కూడా: దాని లోపల, ఉంటే మధ్య సెల్ ఎంచుకోబడుతుంది.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>స్టిక్లకు, రింగ్ సెల్లు హైలైట్ అయ్యే ముందు, మరియు దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు మెనూ తెరుచుకునే ముందు ఎంత నెట్టాలో. రేడియల్ మెనూలలో ఇది స్టిక్లు, టచ్ ప్యాడ్లు రెండింటికీ మధ్య ప్రాంతం కూడా: దాని లోపల, ఉంటే మధ్య సెల్ ఎంచుకోబడుతుంది.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ప్రతి సెల్ లేబుల్ను స్క్రీన్పై ఓవర్లేలో చూపుతుంది.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>వెబ్ కంట్రోలర్లో చూపు</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ఈ మెనూను వెబ్ కంట్రోలర్ వెబ్ మెనూస్ లేఅవుట్లో ఒక పేజీగా చూపుతుంది, అక్కడ టైల్పై ట్యాప్ దాని సెల్ను అమలు చేస్తుంది.</value></data>
@@ -5194,7 +5195,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>అనుకూల అక్షాలు</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>X నడిపించు</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Y నడిపించు</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>మెనూను నడపడానికి ఏవైనా రెండు అక్షాలను రికార్డ్ చేయండి: తెరవడానికి ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టండి. జాయ్స్టిక్లు, వీల్స్, ఇతర గేమ్ప్యాడ్ కాని పరికరాలు మెనూలను ఇలా హోస్ట్ చేస్తాయి.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>మెనూను నడపడానికి ఏవైనా రెండు అక్షాలను రికార్డ్ చేయండి, ప్రతిదాన్ని ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టండి. దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు, ఆ నెట్టడం మెనూను కూడా తెరుస్తుంది. జాయ్స్టిక్లు, వీల్స్, ఇతర గేమ్ప్యాడ్ కాని పరికరాలు మెనూలను ఇలా హోస్ట్ చేస్తాయి.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>క్లిక్ ఇన్పుట్</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>క్లిక్ చేసినప్పుడు, క్లిక్ విడిచినప్పుడు ఫైర్ మోడ్లు ఉపయోగించే బటన్, కేటాయించిన ఏ పరికరం నుండైనా రికార్డ్ చేయవచ్చు. ఖాళీగా ఉంటే హోస్ట్ డిఫాల్ట్ ఉంటుంది: స్టిక్ క్లిక్ లేదా ట్రాక్ప్యాడ్ క్లిక్. అనుకూల అక్షాల ఓపెనర్లకు డిఫాల్ట్ లేదు, కాబట్టి ఆ ఫైర్ మోడ్లను ఉపయోగించడానికి ఒకదాన్ని రికార్డ్ చేయండి.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(హోస్ట్ డిఫాల్ట్)</value></data>
@@ -5613,7 +5614,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ఈ మెనును అనుమతించే లేయర్ను ఎంచుకోండి. ఏదైనా లేయర్ మరియు బేస్ ఇతర క్రియాశీల లేయర్ల కింద కూడా దాన్ని అనుమతిస్తాయి. పేరు పెట్టిన లేయర్ ప్రస్తుతం క్రియాశీలంగా ఉన్న లేయర్తో సరిపోలాలి.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ఈ స్లాట్లో జాబితా చేయబడలేదు)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>లేయర్ మెనును తెరిచి ఉంచుతుంది</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>పేరు పెట్టిన లేయర్ క్రియాశీలంగా ఉన్నంతసేపు ఈ మెనును తెరిచి ఉంచండి. ఎంచుకున్న భౌతిక ఇన్పుట్ హైలైట్ను నడిపిస్తుంది. ఏదైనా లేయర్ మరియు బేస్ సాధారణ ఉపరితల తెరవడాన్ని ఉపయోగిస్తాయి.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>పేరు పెట్టిన లేయర్ క్రియాశీలంగా ఉన్నంతసేపు ఈ మెనును తెరిచి ఉంచండి. ఎంచుకున్న భౌతిక ఇన్పుట్ హైలైట్ను నడిపిస్తుంది. ఏదైనా లేయర్ మరియు బేస్ మెనును దాని తెరవడం వరుసలు సెట్ చేసిన విధంగా తెరుస్తాయి.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>దీనితో నడిపించు</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>లేయర్ ఈ మెనును తెరిచి ఉంచినప్పుడు హైలైట్ అయిన సెల్ను నడిపించే భౌతిక ఇన్పుట్.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ఈ స్లాట్కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది. లేయర్ మెనును తెరుస్తుంది, ఈ ఇన్పుట్ దాన్ని నడిపిస్తుంది. అది ఏమి అవుట్పుట్ చేస్తుందో దాని సెల్లు చెబుతాయి.</value></data>

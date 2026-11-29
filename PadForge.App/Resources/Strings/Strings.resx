@@ -2323,6 +2323,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Reset Add Motion</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Reset Style</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Reset Opens With</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Reset Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Reset Custom X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Reset Custom Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Reset Click</value></data>
@@ -5202,7 +5203,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Fires once when you let go: lift your finger off the pad, or let the stick snap back to center while a cell is highlighted.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>The binding is held the whole time the cell is highlighted. No click needed.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Adds a center cell, selected while the stick or finger rests inside the Engage Deadzone.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>For sticks, how far to push before the menu opens and ring cells highlight. On radial menus it is also the center region for both sticks and touchpads: inside it, the center cell is selected when one exists.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>For sticks, how far to push before ring cells highlight, and before the menu opens while Opens With is empty. On radial menus it is also the center region for both sticks and touchpads: inside it, the center cell is selected when one exists.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Draw each cell’s label on the on-screen overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Show on Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Shows this menu as a page of the web controller’s Web Menus layout, where a tap on a tile fires its cell.</value></data>
@@ -5215,7 +5216,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Custom Axes</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steer X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steer Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Record any two axes to steer the menu: push past the Engage Deadzone to open it. This is how joysticks, wheels, and other non-gamepad devices host menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Record any two axes to steer the menu, each pushed past the Engage Deadzone. While Opens With is empty, that push opens the menu too. This is how joysticks, wheels, and other non-gamepad devices host menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click Input</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>The button the On Click and On Click Release fire modes use, recordable from any assigned device. Empty keeps the host’s default: the stick click or the trackpad click. Custom Axes openers have no default, so record one to use those fire modes.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(host default)</value></data>
@@ -5660,7 +5661,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Choose the layer that permits this menu. Any Layer and Base both allow it under other active layers. A named layer must match the currently active layer.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (not listed on this slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Layer Holds the Menu Open</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Keep this menu open while its named layer is active. The selected physical input steers the highlight. Any Layer and Base use normal surface opening.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Keep this menu open while its named layer is active. The selected physical input steers the highlight. Any Layer and Base open the menu the way its Opens rows set.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steer With</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>The physical input that steers the highlighted cell while the layer keeps this menu open.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Read from the physical controllers assigned to this slot. The layer opens the menu, and this input steers it. Its cells say what it outputs.</value></data>

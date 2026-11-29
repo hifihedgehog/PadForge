@@ -2021,6 +2021,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>«Қозғалыс қосу» параметрін қалпына келтіру</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Стильді қалпына келтіру</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>«Ашатын кіріс» параметрін қалпына келтіру</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>«Басқару құралы» параметрін қалпына келтіру</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Теңшелетін X мәнін қалпына келтіру</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Теңшелетін Y мәнін қалпына келтіру</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Шертуді қалпына келтіру</value></data>
@@ -4841,7 +4842,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Жібергенде бір рет іске қосылады: саусағыңызды тақтадан көтеріңіз немесе торкөз ерекшеленіп тұрғанда стикті ортаға қайтарыңыз.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Торкөз ерекшеленіп тұрған бүкіл уақытта байланыстыру ұсталады. Басу қажет емес.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Стик немесе саусақ «Іске қосылу өлі аймағы» ішінде тұрғанда таңдалатын орталық торкөзді қосады.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стиктер үшін мәзір ашылып, сақина торкөздері ерекшеленуі үшін қаншалықты итеру керек. Радиалды мәзірлерде бұл стиктер мен сенсорлық тақталар үшін орталық аймақ та болып табылады: оның ішінде, бар болса, орталық торкөз таңдалады.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стиктер үшін сақина торкөздері ерекшеленуі үшін, сондай-ақ «Opens With» бос болғанда мәзір ашылуы үшін қаншалықты итеру керек. Радиалды мәзірлерде бұл стиктер мен сенсорлық тақталар үшін орталық аймақ та болып табылады: оның ішінде, бар болса, орталық торкөз таңдалады.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Әр торкөздің белгісін экрандағы оверлейде көрсету.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Веб-контроллерде көрсету</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Бұл мәзірді веб-контроллердің «Веб-мәзірлер» схемасының беті ретінде көрсетеді, онда тақтайшаны түрту оның торкөзін іске қосады.</value></data>
@@ -4854,7 +4855,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Теңшелетін осьтер</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Басқару X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Басқару Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Мәзірді басқару үшін кез келген екі осьті жазыңыз: оны ашу үшін «Іске қосылу өлі аймағынан» асыра итеріңіз. Джойстиктер, рөлдер және басқа геймпад емес құрылғылар мәзірлерді осылай басқарады.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Мәзірді басқару үшін кез келген екі осьті жазыңыз, әрқайсысын «Іске қосылу өлі аймағынан» асыра итеріңіз. «Opens With» бос болғанда, бұл итеру мәзірді де ашады. Джойстиктер, рөлдер және басқа геймпад емес құрылғылар мәзірлерді осылай басқарады.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Басу кірісі</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Басқанда» және «Басуды жібергенде» іске қосу режимдері пайдаланатын, кез келген тағайындалған құрылғыдан жазуға болатын түйме. Бос қалса, ашатын кірістің әдепкісі сақталады: стикті басу немесе трекпадты басу. «Теңшелетін осьтер» арқылы ашылатын мәзірлерде әдепкі жоқ, сондықтан ол іске қосу режимдерін пайдалану үшін біреуін жазыңыз.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(әдепкі)</value></data>
@@ -5264,7 +5265,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Осы мәзірге рұқсат беретін қабатты таңдаңыз. Кез келген қабат және Негізгі қабат оған басқа белсенді қабаттарда да рұқсат береді. Аты берілген қабат қазір белсенді қабатқа сәйкес келуі керек.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (бұл ұяшықта көрсетілмеген)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Қабат мәзірді ашық ұстайды</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Аты берілген қабат белсенді болған кезде осы мәзірді ашық ұстаңыз. Таңдалған физикалық кіріс бөлектеуді басқарады. Кез келген қабат және Негізгі қабат әдеттегі беттік ашуды қолданады.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Аты берілген қабат белсенді болған кезде осы мәзірді ашық ұстаңыз. Таңдалған физикалық кіріс бөлектеуді басқарады. Кез келген қабат және Негізгі қабат мәзірді «Ашылу» жолдары белгілегендей ашады.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Басқару құралы</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Қабат осы мәзірді ашық ұстап тұрғанда бөлектелген элементті басқаратын физикалық кіріс.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған физикалық контроллерлерден оқылады. Қабат мәзірді ашады, ал бұл кіріс оны басқарады. Мәзірдің не шығаратынын оның торкөздері көрсетеді.</value></data>

@@ -35,6 +35,7 @@ namespace PadForge.Tests
                 Assert.False(e.ShowsOpensOnRow);
                 Assert.Equal(Strings.Instance.Menu_Host_SteerWith, e.HostInputLabel);
                 Assert.Equal(Strings.Instance.Menu_Host_SteerWith_OpenerTip, e.HostInputTip);
+                Assert.Equal(Strings.Instance.Menu_Reset_SteerWith, e.HostResetTip);
                 Assert.Equal(Strings.Instance.Menu_OpensWith_Caption, e.OpensWithTip);
                 Assert.Equal(Strings.Instance.Menu_OpensWith_Caption, e.OpenRow.OpenerTip);
                 Assert.Equal(Strings.Instance.Menu_OpenPress_Tip, e.OpenPressTip);
@@ -56,6 +57,7 @@ namespace PadForge.Tests
             Assert.False(h.ShowsOpensWithRow);
             Assert.False(h.ShowsOpensOnRow);
             Assert.Equal(Strings.Instance.Menu_HostInput, h.HostInputLabel);
+            Assert.Equal(Strings.Instance.Menu_Reset_HostInput, h.HostResetTip);
             Assert.Equal(Strings.Instance.Menu_ClickDefault, h.OpenRow.Subtitle);
         }
 

@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>รีเซ็ตการเพิ่มการขยับ</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>รีเซ็ตสไตล์</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>รีเซ็ต “เปิดด้วย”</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>รีเซ็ต “บังคับด้วย”</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>รีเซ็ต X กำหนดเอง</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>รีเซ็ต Y กำหนดเอง</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>รีเซ็ตการคลิก</value></data>
@@ -5181,7 +5182,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ทำงานหนึ่งครั้งเมื่อคุณปล่อย: ยกนิ้วออกจากแพด หรือปล่อยให้สติ๊กดีดกลับกึ่งกลางขณะที่มีเซลล์ไฮไลต์อยู่</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>การผูกจะถูกกดค้างตลอดเวลาที่เซลล์ไฮไลต์อยู่ ไม่ต้องคลิก</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>เพิ่มเซลล์กึ่งกลาง ซึ่งถูกเลือกขณะที่สติ๊กหรือนิ้วอยู่ภายในเดดโซนการเริ่มทำงาน</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>สำหรับสติ๊ก คือระยะที่ต้องโยกก่อนที่เมนูจะเปิดและเซลล์ในวงแหวนจะไฮไลต์ ในเมนูแบบวงแหวน ค่านี้ยังเป็นพื้นที่กึ่งกลางสำหรับทั้งสติ๊กและทัชแพด: เมื่ออยู่ภายใน เซลล์กึ่งกลางจะถูกเลือกหากมี</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>สำหรับสติ๊ก คือระยะที่ต้องโยกก่อนที่เซลล์ในวงแหวนจะไฮไลต์ และก่อนที่เมนูจะเปิดขณะที่ เปิดด้วย ว่างอยู่ ในเมนูแบบวงแหวน ค่านี้ยังเป็นพื้นที่กึ่งกลางสำหรับทั้งสติ๊กและทัชแพด: เมื่ออยู่ภายใน เซลล์กึ่งกลางจะถูกเลือกหากมี</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>แสดงป้ายชื่อของแต่ละเซลล์บนโอเวอร์เลย์บนหน้าจอ</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>แสดงบนคอนโทรลเลอร์บนเว็บ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>แสดงเมนูนี้เป็นหน้าหนึ่งในเลย์เอาต์ “เมนูบนเว็บ” ของคอนโทรลเลอร์บนเว็บ ซึ่งการแตะที่ไทล์จะสั่งงานเซลล์นั้น</value></data>
@@ -5194,7 +5195,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Host_Custom" xml:space="preserve"><value>แกนกำหนดเอง</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>บังคับ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>บังคับ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>บันทึกแกนสองแกนใดก็ได้เพื่อบังคับเมนู: โยกเกินเดดโซนการเริ่มทำงานเพื่อเปิด นี่คือวิธีที่จอยสติ๊ก พวงมาลัย และอุปกรณ์อื่นที่ไม่ใช่เกมแพดใช้เปิดเมนู</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>บันทึกแกนสองแกนใดก็ได้เพื่อบังคับเมนู โดยโยกแต่ละแกนเกินเดดโซนการเริ่มทำงาน ขณะที่ เปิดด้วย ว่างอยู่ การโยกนั้นจะเปิดเมนูด้วย นี่คือวิธีที่จอยสติ๊ก พวงมาลัย และอุปกรณ์อื่นที่ไม่ใช่เกมแพดใช้เปิดเมนู</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>อินพุตคลิก</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ปุ่มที่โหมดการสั่งงาน “เมื่อคลิก” และ “เมื่อปล่อยคลิก” ใช้ โดยบันทึกได้จากอุปกรณ์ใดก็ได้ที่กำหนดไว้ เมื่อเว้นว่างจะใช้ค่าเริ่มต้นของตัวเปิดเมนู: คลิกสติ๊กหรือคลิกแทร็กแพด ตัวเปิดเมนูแบบ “แกนกำหนดเอง” ไม่มีค่าเริ่มต้น จึงต้องบันทึกหนึ่งปุ่มเพื่อใช้โหมดการสั่งงานเหล่านั้น</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ค่าเริ่มต้นของตัวเปิดเมนู)</value></data>
@@ -5613,7 +5614,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>เลือกเลเยอร์ที่อนุญาตให้ใช้เมนูนี้ “เลเยอร์ใดก็ได้” และ “ฐาน” ต่างก็อนุญาตให้ใช้ได้ภายใต้เลเยอร์อื่นที่ทำงานอยู่ เลเยอร์ที่ตั้งชื่อไว้ต้องตรงกับเลเยอร์ที่ทำงานอยู่ในปัจจุบัน</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ไม่มีในรายการของช่องนี้)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>เลเยอร์เปิดเมนูค้างไว้</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>เปิดเมนูนี้ค้างไว้ขณะที่เลเยอร์ที่ตั้งชื่อไว้ทำงานอยู่ อินพุตจริงที่เลือกจะบังคับตำแหน่งไฮไลต์ “เลเยอร์ใดก็ได้” และ “ฐาน” จะเปิดเมนูจากพื้นผิวตามปกติ</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>เปิดเมนูนี้ค้างไว้ขณะที่เลเยอร์ที่ตั้งชื่อไว้ทำงานอยู่ อินพุตจริงที่เลือกจะบังคับตำแหน่งไฮไลต์ “เลเยอร์ใดก็ได้” และ “ฐาน” จะเปิดเมนูตามที่แถวในส่วน การเปิด กำหนดไว้</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>บังคับด้วย</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>อินพุตจริงที่บังคับเซลล์ที่ไฮไลต์ ขณะที่เลเยอร์เปิดเมนูนี้ค้างไว้</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>อ่านจากคอนโทรลเลอร์จริงที่กำหนดให้ช่องนี้ เลเยอร์เป็นตัวเปิดเมนู และอินพุตนี้เป็นตัวบังคับเมนู เซลล์ของเมนูระบุสิ่งที่เมนูส่งออก</value></data>

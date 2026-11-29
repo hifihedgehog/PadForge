@@ -2015,6 +2015,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Restableix Afegeix moviment</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Restableix l'estil</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Restableix S'obre amb</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Restableix Dirigeix amb</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Restableix X personalitzat</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Restableix Y personalitzat</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Restableix el clic</value></data>
@@ -4840,7 +4841,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>S'activa un cop quan deixes anar: aixeca el dit del panell o deixa que la palanca torni al centre mentre hi ha una cel·la ressaltada.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>La vinculació es manté tota l'estona que la cel·la està ressaltada. No cal fer clic.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Afegeix una cel·la central, que se selecciona mentre la palanca o el dit són dins de la zona morta d'activació.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Per a les palanques, quant s'han d'empènyer perquè s'obri el menú i es ressaltin les cel·les de l'anell. En els menús radials també és la regió central, tant per a les palanques com per als panells tàctils: a dins, se selecciona la cel·la central si n'hi ha.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Per a les palanques, quant s'han d'empènyer perquè es ressaltin les cel·les de l'anell i, mentre Opens With és buit, perquè s'obri el menú. En els menús radials també és la regió central, tant per a les palanques com per als panells tàctils: a dins, se selecciona la cel·la central si n'hi ha.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Dibuixa l'etiqueta de cada cel·la a la superposició en pantalla.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostra al comandament web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Mostra aquest menú com una pàgina de la disposició Menús web del comandament web, on un toc en una fitxa activa la seva cel·la.</value></data>
@@ -4853,7 +4854,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eixos personalitzats</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Direcció X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Direcció Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Enregistra dos eixos qualssevol per dirigir el menú: empeny-los més enllà de la zona morta d'activació per obrir-lo. Així és com els joysticks, els volants i altres dispositius que no són comandaments poden tenir menús.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Enregistra dos eixos qualssevol per dirigir el menú, cadascun empès més enllà de la zona morta d'activació. Mentre Opens With és buit, aquest moviment també obre el menú. Així és com els joysticks, els volants i altres dispositius que no són comandaments poden tenir menús.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada de clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>El botó que fan servir els modes d'activació En fer clic i En deixar anar el clic, que es pot enregistrar des de qualsevol dispositiu assignat. Si es deixa buit, es manté el valor per defecte de l'entrada: el clic de la palanca o el clic del panell tàctil. Els Eixos personalitzats no tenen cap valor per defecte, així que enregistra'n un per fer servir aquests modes.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(per defecte de l'entrada)</value></data>
@@ -5265,7 +5266,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Tria la capa que permet aquest menú. Qualsevol capa i Base el permeten també amb altres capes actives. Una capa amb nom ha de coincidir amb la capa activa en aquell moment.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (no és a la llista d'aquesta ranura)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>La capa manté el menú obert</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Manté aquest menú obert mentre la seva capa amb nom està activa. L'entrada física seleccionada mou el ressaltat. Qualsevol capa i Base fan servir l'obertura normal de la superfície.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Manté aquest menú obert mentre la seva capa amb nom està activa. L'entrada física seleccionada mou el ressaltat. Qualsevol capa i Base obren el menú tal com ho defineixen les files d'Obertura.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirigeix amb</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L'entrada física que mou la cel·la ressaltada mentre la capa manté aquest menú obert.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Es llegeix dels comandaments físics assignats a aquesta ranura. La capa obre el menú i aquesta entrada el dirigeix. Les seves cel·les indiquen què genera.</value></data>

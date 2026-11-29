@@ -2322,6 +2322,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Palauta Lisää liikettä</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Palauta tyyli</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Palauta avaava syöte</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Palauta ohjaava syöte</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Palauta mukautettu X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Palauta mukautettu Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Palauta napsautus</value></data>
@@ -5181,7 +5182,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Laukeaa kerran, kun päästät irti: nosta sormi levyltä tai anna sauvan palata keskelle, kun solu on korostettuna.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Sidonta pysyy päällä koko sen ajan, kun solu on korostettuna. Napsautusta ei tarvita.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Lisää keskisolun, joka on valittuna, kun sauva tai sormi lepää aktivoinnin kuolleen alueen sisällä.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Sauvoilla se, kuinka pitkälle on työnnettävä, ennen kuin valikko avautuu ja renkaan solut korostuvat. Säteittäisissä valikoissa se on myös keskialue sekä sauvoille että kosketuslevyille: sen sisällä keskisolu on valittuna, jos sellainen on.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Sauvoilla se, kuinka pitkälle on työnnettävä, ennen kuin renkaan solut korostuvat ja ennen kuin valikko avautuu, kun Avaava syöte on tyhjä. Säteittäisissä valikoissa se on myös keskialue sekä sauvoille että kosketuslevyille: sen sisällä keskisolu on valittuna, jos sellainen on.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Piirrä kunkin solun nimi näytön peittokuvaan.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Näytä web-ohjaimessa</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Näyttää tämän valikon sivuna web-ohjaimen Web-valikot-asettelussa, jossa ruudun napautus laukaisee sen solun.</value></data>
@@ -5194,7 +5195,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Mukautetut akselit</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ohjaus X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ohjaus Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nauhoita mitkä tahansa kaksi akselia valikon ohjaamiseen: avaa valikko työntämällä aktivoinnin kuolleen alueen yli. Näin ohjaussauvat, ratit ja muut kuin peliohjaimet voivat käyttää valikoita.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nauhoita mitkä tahansa kaksi akselia valikon ohjaamiseen, kumpikin aktivoinnin kuolleen alueen yli työnnettynä. Kun Avaava syöte on tyhjä, tämä työntö avaa myös valikon. Näin ohjaussauvat, ratit ja muut kuin peliohjaimet voivat käyttää valikoita.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Napsautussyöte</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Painike, jota laukaisutilat Napsautettaessa ja Napsautuksen vapautuessa käyttävät, nauhoitettavissa mistä tahansa liitetystä laitteesta. Tyhjä käyttää isännän oletusta: sauvan painallusta tai kosketuslevyn napsautusta. Mukautetuilla akseleilla avattavilla valikoilla ei ole oletusta, joten nauhoita painike, jos haluat käyttää näitä laukaisutiloja.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(isännän oletus)</value></data>
@@ -5613,7 +5614,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Valitse kerros, joka sallii tämän valikon. Mikä tahansa kerros ja Perus sallivat sen myös muiden kerrosten ollessa aktiivisia. Nimetyn kerroksen on vastattava parhaillaan aktiivista kerrosta.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ei tämän paikan luettelossa)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Kerros pitää valikon auki</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Pidä tämä valikko auki, kun sen nimetty kerros on aktiivinen. Valittu fyysinen syöte ohjaa korostusta. Mikä tahansa kerros ja Perus käyttävät tavallista pinnan avausta.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Pidä tämä valikko auki, kun sen nimetty kerros on aktiivinen. Valittu fyysinen syöte ohjaa korostusta. Mikä tahansa kerros ja Perus avaavat valikon Avaus-osion rivien asetusten mukaan.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ohjaava syöte</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fyysinen syöte, joka ohjaa korostettua solua, kun kerros pitää tämän valikon auki.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Luetaan tähän paikkaan liitetyistä fyysisistä ohjaimista. Kerros avaa valikon ja tämä syöte ohjaa sitä. Valikon solut määräävät, mitä se lähettää.</value></data>

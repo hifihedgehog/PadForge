@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Скінуць «Дадаць рух»</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Скінуць стыль</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Скінуць «Адкрываецца праз»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Скінуць «Кіраваць праз»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Скінуць уласны X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Скінуць уласны Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Скінуць клік</value></data>
@@ -5181,7 +5182,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Спрацоўвае адзін раз, калі вы адпускаеце: падніміце палец з панэлі або дайце стыку вярнуцца ў цэнтр, пакуль ячэйка вылучана.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Прызначэнне ўтрымліваецца ўвесь час, пакуль ячэйка вылучана. Націскаць не трэба.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Дадае цэнтральную ячэйку, якая выбіраецца, пакуль стык або палец знаходзіцца ўнутры мёртвай зоны ўключэння.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стыкоў: наколькі далёка трэба адхіліць, каб меню адкрылася і ячэйкі кола вылучыліся. У радыяльных меню гэта таксама цэнтральная вобласць для стыкоў і сэнсарных панэляў: унутры яе выбіраецца цэнтральная ячэйка, калі яна ёсць.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стыкоў: наколькі далёка трэба адхіліць, каб ячэйкі кола вылучыліся, а таксама каб меню адкрылася, пакуль «Адкрываецца праз» пустое. У радыяльных меню гэта таксама цэнтральная вобласць для стыкоў і сэнсарных панэляў: унутры яе выбіраецца цэнтральная ячэйка, калі яна ёсць.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Маляваць подпіс кожнай ячэйкі на экраннай накладцы.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Паказваць на вэб-кантролеры</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Паказвае гэта меню як старонку макета «Вэб-меню» вэб-кантролера, дзе дотык да плітцы запускае яе ячэйку.</value></data>
@@ -5194,7 +5195,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Свае восі</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Кіраванне па X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Кіраванне па Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запішыце любыя дзве восі для кіравання меню: адхіліце за мёртвую зону ўключэння, каб адкрыць яго. Так джойсціки, рулі і іншыя прылады, што не з’яўляюцца геймпадамі, адкрываюць меню.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запішыце любыя дзве восі для кіравання меню, кожную з іх трэба адхіліць за мёртвую зону ўключэння. Пакуль «Адкрываецца праз» пустое, гэта адхіленне таксама адкрывае меню. Так джойсціки, рулі і іншыя прылады, што не з’яўляюцца геймпадамі, адкрываюць меню.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Увод націску</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка для рэжымаў запуску «Пры націску» і «Пры адпусканні націску», якую можна запісаць з любой прызначанай прылады. Пустое поле пакідае стандартную кнопку носьбіта: націск стыка або націск трэкпада. У адкрывальнікаў са сваімі восямі стандартнай кнопкі няма, таму запішыце яе, каб карыстацца гэтымі рэжымамі.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(стандарт носьбіта)</value></data>
@@ -5613,7 +5614,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Выберыце слой, які дазваляе гэтае меню. «Любы слой» і «Базавы» дазваляюць яго пры іншых актыўных слаях. Названы слой павінен супадаць з бягучым актыўным слоем.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (не пазначана на гэтым слоце)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Слой трымае меню адкрытым</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Трымаць гэтае меню адкрытым, пакуль актыўны яго названы слой. Абраны фізічны ўвод кіруе вылучэннем. «Любы слой» і «Базавы» выкарыстоўваюць звычайнае адкрыццё па паверхні.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Трымаць гэтае меню адкрытым, пакуль актыўны яго названы слой. Абраны фізічны ўвод кіруе вылучэннем. «Любы слой» і «Базавы» адкрываюць меню так, як зададзена радкамі блока «Адкрыццё».</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Кіраваць праз</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізічны ўвод, які кіруе вылучанай ячэйкай, пакуль слой трымае гэтае меню адкрытым.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Чытаецца з фізічных кантролераў, прызначаных гэтаму слоту. Слой адкрывае меню, а гэты ўвод ім кіруе. Яго ячэйкі вызначаюць, што яно выдае.</value></data>

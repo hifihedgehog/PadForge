@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Сбросить «Добавить движение»</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Сбросить стиль</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Сбросить «Чем открывать»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Сбросить «Чем управлять»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Сбросить пользовательскую ось X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Сбросить пользовательскую ось Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Сбросить ввод нажатия</value></data>
@@ -5181,7 +5182,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Срабатывает один раз, когда вы отпускаете: уберите палец с тачпада или дайте стику вернуться в центр, пока ячейка выделена.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Привязка удерживается все время, пока ячейка выделена. Нажатие не требуется.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Добавляет центральную ячейку, которая выбрана, пока стик или палец находится внутри мертвой зоны срабатывания.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стиков: насколько нужно отклонить стик, чтобы меню открылось и ячейки кольца начали выделяться. В радиальных меню это еще и центральная область и для стиков, и для тачпадов: внутри нее выбрана центральная ячейка, если она есть.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стиков: насколько нужно отклонить стик, чтобы ячейки кольца начали выделяться, а также чтобы меню открылось, пока «Чем открывать» пусто. В радиальных меню это еще и центральная область и для стиков, и для тачпадов: внутри нее выбрана центральная ячейка, если она есть.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Показывать подпись каждой ячейки на экранном оверлее.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Показывать на веб-контроллере</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Показывает это меню как страницу раскладки «Веб-меню» веб-контроллера, где касание плитки запускает ее ячейку.</value></data>
@@ -5194,7 +5195,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Пользовательские оси</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Управление X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Управление Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишите любые две оси для управления меню: отклоните их дальше мертвой зоны срабатывания, чтобы открыть его. Так меню открываются с джойстиков, рулей и других устройств, не являющихся геймпадами.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишите любые две оси для управления меню, каждую отклоняйте дальше мертвой зоны срабатывания. Пока «Чем открывать» пусто, такое отклонение тоже открывает меню. Так меню открываются с джойстиков, рулей и других устройств, не являющихся геймпадами.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ввод нажатия</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка, которую используют режимы срабатывания «При нажатии» и «При отпускании нажатия». Ее можно записать с любого назначенного устройства. Если поле пустое, остается вариант по умолчанию: нажатие стика или нажатие тачпада. У варианта «Пользовательские оси» значения по умолчанию нет, поэтому запишите кнопку, чтобы пользоваться этими режимами.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(по умолчанию для источника)</value></data>
@@ -5613,7 +5614,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Выберите слой, который разрешает это меню. «Любой слой» и «Базовый» разрешают его и при других активных слоях. Именованный слой должен совпадать с активным в данный момент слоем.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (нет в этом слоте)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Слой держит меню открытым</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Держать это меню открытым, пока активен его именованный слой. Выделением управляет выбранный физический ввод. Для вариантов «Любой слой» и «Базовый» меню открывается обычным способом, с поверхности.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Держать это меню открытым, пока активен его именованный слой. Выделением управляет выбранный физический ввод. Для вариантов «Любой слой» и «Базовый» меню открывается так, как задано строками блока «Открытие».</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Чем управлять</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физический ввод, который управляет выделением ячейки, пока слой держит это меню открытым.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Читается с физических контроллеров, назначенных этому слоту. Слой открывает меню, а этот ввод им управляет. Что выдает меню, определяют его ячейки.</value></data>

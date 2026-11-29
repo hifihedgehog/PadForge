@@ -2322,6 +2322,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Atiestatīt „Pievienot kustību”</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Atiestatīt stilu</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Atiestatīt „Atver ar”</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Atiestatīt „Vadīt ar”</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Atiestatīt pielāgoto X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Atiestatīt pielāgoto Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Atiestatīt klikšķi</value></data>
@@ -5181,7 +5182,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Izpildās vienreiz, kad atlaižat: paceliet pirkstu no paliktņa vai ļaujiet svirai atgriezties centrā, kamēr šūna ir iezīmēta.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Piesaiste tiek turēta visu laiku, kamēr šūna ir iezīmēta. Klikšķis nav vajadzīgs.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Pievieno centrālo šūnu, kas tiek atlasīta, kamēr svira vai pirksts atrodas aktivizēšanas nejutības zonā.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirām: cik tālu jānovirza, lai izvēlne atvērtos un apļa šūnas tiktu iezīmētas. Radiālajās izvēlnēs tas ir arī centra apgabals gan svirām, gan skārienpaliktņiem: tajā tiek atlasīta centrālā šūna, ja tāda ir.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirām: cik tālu jānovirza, lai apļa šūnas tiktu iezīmētas, kā arī lai izvēlne atvērtos, kamēr „Atver ar” ir tukša. Radiālajās izvēlnēs tas ir arī centra apgabals gan svirām, gan skārienpaliktņiem: tajā tiek atlasīta centrālā šūna, ja tāda ir.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Rādīt katras šūnas nosaukumu ekrāna pārklājumā.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Rādīt tīmekļa kontrollerī</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Rāda šo izvēlni kā tīmekļa kontrollera izkārtojuma „Tīmekļa izvēlnes” lapu, kur pieskāriens flīzei izpilda tās šūnu.</value></data>
@@ -5194,7 +5195,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Pielāgotas asis</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Vadība X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Vadība Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ierakstiet jebkuras divas asis izvēlnes vadīšanai: novirziet pāri aktivizēšanas nejutības zonai, lai to atvērtu. Tā izvēlnes var izmantot kursorsviras, stūres un citas ierīces, kas nav spēļu pultis.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ierakstiet jebkuras divas asis izvēlnes vadīšanai, katru novirzot pāri aktivizēšanas nejutības zonai. Kamēr „Atver ar” ir tukša, šī novirzīšana izvēlni arī atver. Tā izvēlnes var izmantot kursorsviras, stūres un citas ierīces, kas nav spēļu pultis.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klikšķa ievade</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Poga, ko izmanto izpildes režīmi „Noklikšķinot” un „Atlaižot klikšķi”. To var ierakstīt no jebkuras piešķirtās ierīces. Ja lauks ir tukšs, tiek izmantots atvēršanas ievades noklusējums: sviras klikšķis vai skārienpaliktņa klikšķis. Atvēršanai ar „Pielāgotas asis” noklusējuma nav, tāpēc ierakstiet pogu, lai izmantotu šos izpildes režīmus.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(noklusējums)</value></data>
@@ -5613,7 +5614,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Izvēlieties slāni, kurā šī izvēlne ir atļauta. „Jebkurš slānis” un „Pamata” to atļauj arī tad, ja aktīvi ir citi slāņi. Nosauktam slānim jāsakrīt ar pašlaik aktīvo slāni.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (nav šī slota sarakstā)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Slānis notur izvēlni atvērtu</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Turēt šo izvēlni atvērtu, kamēr tās nosauktais slānis ir aktīvs. Atlasītā fiziskā ievade vada iezīmējumu. „Jebkurš slānis” un „Pamata” izmanto parasto atvēršanu ar virsmu.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Turēt šo izvēlni atvērtu, kamēr tās nosauktais slānis ir aktīvs. Atlasītā fiziskā ievade vada iezīmējumu. „Jebkurš slānis” un „Pamata” atver izvēlni tā, kā noteikts tās rindās sadaļā „Atvēršana”.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Vadīt ar</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fiziskā ievade, kas vada iezīmēto šūnu, kamēr slānis tur šo izvēlni atvērtu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Tiek nolasīts no šim slotam piešķirtajiem fiziskajiem kontrolleriem. Slānis atver izvēlni, un šī ievade to vada. Tās šūnas nosaka, ko tā izvada.</value></data>

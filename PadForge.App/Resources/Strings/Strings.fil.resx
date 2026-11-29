@@ -2021,6 +2021,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>I-reset ang Magdagdag ng Motion</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>I-reset ang Style</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>I-reset ang Binubuksan Gamit</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset ang Ituro Gamit</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>I-reset ang Custom X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>I-reset ang Custom Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>I-reset ang Click</value></data>
@@ -4639,7 +4640,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Gumagana nang isang beses kapag binitawan mo: iangat ang daliri mo sa pad, o hayaang bumalik sa gitna ang stick habang naka-highlight ang isang cell.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Hawak ang binding sa buong oras na naka-highlight ang cell. Hindi kailangan ng click.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Nagdaragdag ng center cell, na napipili habang nasa loob ng Engage Deadzone ang stick o daliri.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, gaano kalayo itutulak bago magbukas ang menu at mag-highlight ang mga ring cell. Sa mga radial menu, ito rin ang center region para sa mga stick at touchpad: sa loob nito, napipili ang center cell kung mayroon.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, gaano kalayo itutulak bago mag-highlight ang mga ring cell, at bago magbukas ang menu habang walang laman ang Opens With. Sa mga radial menu, ito rin ang center region para sa mga stick at touchpad: sa loob nito, napipili ang center cell kung mayroon.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Iguhit ang label ng bawat cell sa on-screen overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipakita sa Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ipinapakita ang menu na ito bilang page ng Web Menus layout ng web controller, kung saan ang tap sa tile ay nagpapagana sa cell nito.</value></data>
@@ -4652,7 +4653,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Custom Axes</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steer X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steer Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Magtala ng anumang dalawang axis para imaneho ang menu: itulak nang lampas sa Engage Deadzone para buksan ito. Ganito nagho-host ng menu ang mga joystick, wheel, at iba pang non-gamepad na device.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Magtala ng anumang dalawang axis para imaneho ang menu, bawat isa ay itinutulak nang lampas sa Engage Deadzone. Habang walang laman ang Opens With, binubuksan din ng pagtulak na iyon ang menu. Ganito nagho-host ng menu ang mga joystick, wheel, at iba pang non-gamepad na device.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click Input</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Ang button na ginagamit ng mga fire mode na Sa Click at Sa Pagbitaw ng Click, maitatala mula sa anumang nakatalagang device. Kapag walang laman, ginagamit ang default ng host: ang stick click o trackpad click. Walang default ang mga Custom Axes na opener, kaya magtala ng isa para magamit ang mga fire mode na iyon.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default ng host)</value></data>
@@ -5064,7 +5065,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Piliin ang layer na pumapayag sa menu na ito. Pinapayagan ito ng Any Layer at Base sa ilalim ng iba pang aktibong layer. Dapat tumugma ang pinangalanang layer sa kasalukuyang aktibong layer.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (hindi nakalista sa slot na ito)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Pinananatiling Bukas ng Layer ang Menu</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Panatilihing bukas ang menu na ito habang aktibo ang pinangalanang layer nito. Ang napiling pisikal na input ang nagtuturo sa highlight. Ang Any Layer at Base ay gumagamit ng karaniwang pagbubukas ng surface.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Panatilihing bukas ang menu na ito habang aktibo ang pinangalanang layer nito. Ang napiling pisikal na input ang nagtuturo sa highlight. Ang Any Layer at Base ay nagbubukas ng menu ayon sa itinakda ng mga row ng Pagbukas.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ituro Gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang pisikal na input na nagtuturo sa naka-highlight na cell habang pinananatiling bukas ng layer ang menu na ito.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Binabasa mula sa mga pisikal na controller na naka-assign sa slot na ito. Binubuksan ng layer ang menu, at ang input na ito ang nagtuturo rito. Sinasabi ng mga cell nito kung ano ang inilalabas ng menu.</value></data>

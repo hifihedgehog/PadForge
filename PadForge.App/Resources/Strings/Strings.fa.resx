@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>بازنشانی افزودن نوسان</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>بازنشانی سبک</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>بازنشانی «باز شدن با»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>بازنشانی «هدایت با»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>بازنشانی X سفارشی</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>بازنشانی Y سفارشی</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>بازنشانی کلیک</value></data>
@@ -5181,7 +5182,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>وقتی رها کنید یک بار اجرا می‌شود: انگشت خود را از پد بردارید، یا تا وقتی خانه‌ای برجسته است بگذارید استیک به مرکز برگردد.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>در تمام مدتی که خانه برجسته است، نگاشت نگه داشته می‌شود. به کلیک نیازی نیست.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>یک خانه مرکزی اضافه می‌کند که تا وقتی استیک یا انگشت درون «ناحیه مرده فعال‌سازی» است انتخاب می‌شود.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>برای استیک‌ها، میزان فشاری که پیش از باز شدن منو و برجسته شدن خانه‌های حلقه لازم است. در منوهای شعاعی، این مقدار ناحیه مرکزی را هم برای استیک‌ها و هم برای تاچ‌پدها تعیین می‌کند: درون آن، اگر خانه مرکزی وجود داشته باشد انتخاب می‌شود.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>برای استیک‌ها، میزان فشاری که پیش از برجسته شدن خانه‌های حلقه لازم است، و پیش از باز شدن منو تا وقتی «باز شدن با» خالی است. در منوهای شعاعی، این مقدار ناحیه مرکزی را هم برای استیک‌ها و هم برای تاچ‌پدها تعیین می‌کند: درون آن، اگر خانه مرکزی وجود داشته باشد انتخاب می‌شود.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>برچسب هر خانه را روی اورلی صفحه نمایش می‌دهد.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>نمایش در کنترلر وب</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>این منو را به‌صورت صفحه‌ای از چیدمان «منوهای وب» در کنترلر وب نمایش می‌دهد که در آن ضربه روی هر کاشی، خانه مربوط را اجرا می‌کند.</value></data>
@@ -5194,7 +5195,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Host_Custom" xml:space="preserve"><value>محورهای سفارشی</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>هدایت X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>هدایت Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هر دو محوری را برای هدایت منو ضبط کنید: برای باز کردن آن، از «ناحیه مرده فعال‌سازی» فراتر بروید. جوی‌استیک‌ها، فرمان‌ها و دیگر دستگاه‌های غیر گیم‌پد این‌گونه منو را میزبانی می‌کنند.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هر دو محوری را برای هدایت منو ضبط کنید، هر کدام فراتر از «ناحیه مرده فعال‌سازی». تا وقتی «باز شدن با» خالی است، همان فشار منو را هم باز می‌کند. جوی‌استیک‌ها، فرمان‌ها و دیگر دستگاه‌های غیر گیم‌پد این‌گونه منو را میزبانی می‌کنند.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ورودی کلیک</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>دکمه‌ای که حالت‌های «هنگام کلیک» و «هنگام رها کردن کلیک» به کار می‌برند و از هر دستگاه اختصاص‌یافته‌ای قابل ضبط است. خالی گذاشتن، پیش‌فرض میزبان را نگه می‌دارد: کلیک استیک یا کلیک ترک‌پد. بازکننده‌های «محورهای سفارشی» پیش‌فرض ندارند، پس برای استفاده از آن حالت‌ها یکی را ضبط کنید.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(پیش‌فرض میزبان)</value></data>
@@ -5613,7 +5614,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>لایه‌ای را انتخاب کنید که این منو در آن مجاز باشد. «هر لایه» و «پایه» هر دو آن را در زیر لایه‌های فعال دیگر هم مجاز می‌کنند. یک لایه نام‌دار باید با لایه فعال کنونی یکی باشد.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (در این اسلات فهرست نشده است)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>لایه منو را باز نگه می‌دارد</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>تا وقتی لایه نام‌دار این منو فعال است، منو را باز نگه می‌دارد. ورودی فیزیکی انتخاب‌شده، برجسته‌سازی را هدایت می‌کند. «هر لایه» و «پایه» از باز شدن عادی با سطح استفاده می‌کنند.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>تا وقتی لایه نام‌دار این منو فعال است، منو را باز نگه می‌دارد. ورودی فیزیکی انتخاب‌شده، برجسته‌سازی را هدایت می‌کند. «هر لایه» و «پایه» منو را همان‌طور که ردیف‌های «باز شدن» تعیین می‌کنند باز می‌کنند.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>هدایت با</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ورودی فیزیکی‌ای که تا وقتی لایه این منو را باز نگه داشته، خانه برجسته را هدایت می‌کند.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>از کنترلرهای فیزیکی اختصاص‌یافته به این اسلات خوانده می‌شود. لایه منو را باز می‌کند و این ورودی آن را هدایت می‌کند. خانه‌های منو خروجی آن را تعیین می‌کنند.</value></data>

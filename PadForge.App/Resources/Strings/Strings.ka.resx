@@ -2021,6 +2021,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>მოძრაობის დამატების საწყისზე დაბრუნება</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>სტილის საწყისზე დაბრუნება</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>გახსნის მეთოდის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>„მართვა ამით“ საწყისზე დაბრუნება</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>საკუთარი X-ის საწყისზე დაბრუნება</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>საკუთარი Y-ის საწყისზე დაბრუნება</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>დაწკაპუნების საწყისზე დაბრუნება</value></data>
@@ -4842,7 +4843,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ერთხელ ირთვება, როცა გაუშვებთ: თითი აიღეთ პედიდან ან დააბრუნეთ სტიკი ცენტრში, სანამ უჯრა გამოკვეთილია.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>მიბმა დაჭერილი რჩება მთელი იმ დროის განმავლობაში, სანამ უჯრა გამოკვეთილია. დაწკაპუნება საჭირო არ არის.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ამატებს ცენტრალურ უჯრას, რომელიც ირჩევა, სანამ სტიკი ან თითი „ჩართვის მკვდარ ზონაშია“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>სტიკებისთვის: რამდენად შორს უნდა გადაწიოთ, რომ მენიუ გაიხსნას და რგოლის უჯრები გამოიკვეთოს. რადიალურ მენიუებზე ის ასევე ცენტრალური არეა სტიკებისა და ტაჩპედებისთვის: მის შიგნით არჩეულია ცენტრალური უჯრა, თუ არსებობს.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>სტიკებისთვის: რამდენად შორს უნდა გადაწიოთ, რომ რგოლის უჯრები გამოიკვეთოს და, სანამ „Opens With“ ცარიელია, მენიუც გაიხსნას. რადიალურ მენიუებზე ის ასევე ცენტრალური არეა სტიკებისა და ტაჩპედებისთვის: მის შიგნით არჩეულია ცენტრალური უჯრა, თუ არსებობს.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ეკრანულ გადაფარვაზე გამოსახავს თითოეული უჯრის წარწერას.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ვებ-კონტროლერზე ჩვენება</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ამ მენიუს აჩვენებს ვებ-კონტროლერის „ვებ მენიუების“ განლაგების გვერდად, სადაც ფილაზე შეხება მის უჯრას ააქტიურებს.</value></data>
@@ -4855,7 +4856,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Host_Custom" xml:space="preserve"><value>მორგებული ღერძები</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>მართვა X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>მართვა Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ჩაწერეთ ნებისმიერი ორი ღერძი მენიუს სამართავად: გასახსნელად გადააჭარბეთ „ჩართვის მკვდარ ზონას“. ასე მართავენ მენიუებს ჯოისტიკები, საჭეები და სხვა არაგეიმპადი მოწყობილობები.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ჩაწერეთ ნებისმიერი ორი ღერძი მენიუს სამართავად, თითოეული „ჩართვის მკვდარ ზონაზე“ მეტად გადაწეული. სანამ „Opens With“ ცარიელია, ეს გადაწევა მენიუსაც ხსნის. ასე მართავენ მენიუებს ჯოისტიკები, საჭეები და სხვა არაგეიმპადი მოწყობილობები.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>დაწკაპუნების შეყვანა</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ღილაკი, რომელსაც „დაწკაპუნებისას“ და „დაწკაპუნების აშვებისას“ გაშვების რეჟიმები იყენებს, ჩაიწერება ნებისმიერი მიბმული მოწყობილობიდან. ცარიელი ტოვებს წყაროს ნაგულისხმევს: სტიკის დაწკაპუნებას ან ტრექპედის დაწკაპუნებას. „მორგებული ღერძების“ გამხსნელებს ნაგულისხმევი არ აქვთ, ამიტომ ამ რეჟიმებისთვის ჩაწერეთ ერთი.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(წყაროს ნაგულისხმევი)</value></data>
@@ -5264,7 +5265,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>აირჩიეთ შრე, რომელიც ამ მენიუს ნებას რთავს. „ნებისმიერი შრე“ და „ძირითადი“ ორივე ნებას რთავს სხვა აქტიური შრეების დროს. დასახელებული შრე უნდა ემთხვეოდეს ამჟამად აქტიურ შრეს.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ამ სლოტზე არ არის ჩამოთვლილი)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>შრე ტოვებს მენიუს ღიად</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ამ მენიუს ღიად ტოვებს, სანამ მისი დასახელებული შრე აქტიურია. არჩეული ფიზიკური შეყვანა მართავს გამოკვეთას. „ნებისმიერი შრე“ და „ძირითადი“ ჩვეულებრივ ზედაპირულ გახსნას იყენებს.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ამ მენიუს ღიად ტოვებს, სანამ მისი დასახელებული შრე აქტიურია. არჩეული ფიზიკური შეყვანა მართავს გამოკვეთას. „ნებისმიერი შრე“ და „ძირითადი“ მენიუს ხსნის ისე, როგორც ამას „გახსნა“ ბლოკის რიგები განსაზღვრავს.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>მართვა ამით</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ფიზიკური შეყვანა, რომელიც მართავს გამოკვეთილ უჯრედს, სანამ შრე მენიუს ღიად ინარჩუნებს.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>იკითხება ამ სლოტზე მიბმული ფიზიკური კონტროლერებიდან. შრე ხსნის მენიუს, ეს შეყვანა კი მართავს მას. მისი უჯრები განსაზღვრავს, რას გასცემს.</value></data>

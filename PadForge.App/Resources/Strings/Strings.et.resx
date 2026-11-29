@@ -2021,6 +2021,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Lähtesta liikumise lisamine</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Lähtesta stiil</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Lähtesta avamise sisend</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Lähtesta juhtimise sisend</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Lähtesta kohandatud X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Lähtesta kohandatud Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Lähtesta klõps</value></data>
@@ -4845,7 +4846,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Käivitub üks kord lahti laskmisel: tõstke sõrm plaadilt või laske kangil keskele tagasi hüpata, kui lahter on esile tõstetud.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Sidumist hoitakse kogu aja, kui lahter on esile tõstetud. Klõpsu pole vaja.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Lisab keskmise lahtri, mis on valitud, kui kang või sõrm on rakendumise surnud tsooni sees.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kangide puhul see, kui kaugele tuleb lükata, enne kui menüü avaneb ja ringi lahtrid esile tõstetakse. Radiaalmenüüdes on see ka nii kangide kui ka puuteplaatide keskala: selle sees valitakse keskmine lahter, kui see on olemas.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kangide puhul see, kui kaugele tuleb lükata, enne kui ringi lahtrid esile tõstetakse ja kuni Opens With on tühi, ka enne kui menüü avaneb. Radiaalmenüüdes on see ka nii kangide kui ka puuteplaatide keskala: selle sees valitakse keskmine lahter, kui see on olemas.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Kuva iga lahtri silt ekraani ülekattel.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Kuva veebikontrolleris</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Kuvab selle menüü veebikontrolleri paigutuse Veebimenüüd lehena, kus paani puudutus käivitab selle lahtri.</value></data>
@@ -4858,7 +4859,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Kohandatud teljed</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Juhtimine X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Juhtimine Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lindistage menüü juhtimiseks mis tahes kaks telge: avamiseks lükake rakendumise surnud tsoonist kaugemale. Nii saavad juhtkangid, roolid ja muud mängupuldist erinevad seadmed menüüsid kasutada.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lindistage menüü juhtimiseks mis tahes kaks telge, mõlemat rakendumise surnud tsoonist kaugemale lükates. Kuni Opens With on tühi, avab see lükkamine menüü samuti. Nii saavad juhtkangid, roolid ja muud mängupuldist erinevad seadmed menüüsid kasutada.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klõpsusisend</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Nupp, mida kasutavad käivitusrežiimid Klõpsamisel ja Klõpsu vabastamisel, lindistatav mis tahes määratud seadmest. Tühjana jääb kehtima avaja vaikeväärtus: kangi klõps või puuteplaadi klõps. Kohandatud telgedega avajatel vaikeväärtust pole, seega nende käivitusrežiimide kasutamiseks lindistage nupp.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(avaja vaikeväärtus)</value></data>
@@ -5267,7 +5268,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Valige kiht, mis selle menüü lubab. Mis tahes kiht ja Põhikiht lubavad seda ka teiste aktiivsete kihtide all. Nimega kiht peab vastama praegu aktiivsele kihile.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (pole selles pesas loetletud)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Kiht hoiab menüü avatuna</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hoiab selle menüü avatuna, kuni selle nimega kiht on aktiivne. Valitud füüsiline sisend juhib esiletõstu. Mis tahes kiht ja Põhikiht kasutavad tavalist pinna kaudu avamist.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hoiab selle menüü avatuna, kuni selle nimega kiht on aktiivne. Valitud füüsiline sisend juhib esiletõstu. Mis tahes kiht ja Põhikiht avavad menüü nii, nagu selle avamise read määravad.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Juhtimise sisend</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Füüsiline sisend, mis juhib esiletõstetud lahtrit, kuni kiht hoiab seda menüüd avatuna.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Loetakse sellele pesale määratud füüsilistest kontrolleritest. Kiht avab menüü ja see sisend juhib seda. Menüü lahtrid määravad selle väljundi.</value></data>

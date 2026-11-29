@@ -2018,6 +2018,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>ગતિ ઉમેરો રીસેટ કરો</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>શૈલી રીસેટ કરો</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>ખુલવાની રીત રીસેટ કરો</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>આનાથી દોરો રીસેટ કરો</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>કસ્ટમ X રીસેટ કરો</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>કસ્ટમ Y રીસેટ કરો</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ક્લિક રીસેટ કરો</value></data>
@@ -4834,7 +4835,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>તમે છોડો ત્યારે એકવાર ચાલે છે: આંગળી પેડ પરથી ઉઠાવો, અથવા સેલ હાઇલાઇટ હોય ત્યારે સ્ટિકને કેન્દ્રમાં પાછી આવવા દો.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>સેલ હાઇલાઇટ હોય ત્યાં સુધી બાઇન્ડિંગ પકડેલું રહે છે. ક્લિકની જરૂર નથી.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>કેન્દ્ર સેલ ઉમેરે છે, જે સ્ટિક કે આંગળી સક્રિય ડેડઝોનની અંદર હોય ત્યારે પસંદ થાય છે.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>સ્ટિક માટે, મેનૂ ખુલે અને રિંગ સેલ હાઇલાઇટ થાય તે પહેલાં કેટલું ધકેલવું. રેડિયલ મેનૂ પર તે સ્ટિક અને ટચપેડ બંને માટે કેન્દ્ર ક્ષેત્ર પણ છે: તેની અંદર, કેન્દ્ર સેલ હોય તો તે પસંદ થાય છે.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>સ્ટિક માટે, રિંગ સેલ હાઇલાઇટ થાય તે પહેલાં અને Opens With ખાલી હોય ત્યારે મેનૂ ખુલે તે પહેલાં કેટલું ધકેલવું. રેડિયલ મેનૂ પર તે સ્ટિક અને ટચપેડ બંને માટે કેન્દ્ર ક્ષેત્ર પણ છે: તેની અંદર, કેન્દ્ર સેલ હોય તો તે પસંદ થાય છે.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ઑન-સ્ક્રીન ઓવરલે પર દરેક સેલનું લેબલ દોરો.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>વેબ કંટ્રોલર પર બતાવો</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>આ મેનૂને વેબ કંટ્રોલરના Web Menus લેઆઉટના પાના તરીકે બતાવે છે, જ્યાં ટાઇલ પર ટૅપ તેના સેલને ચલાવે છે.</value></data>
@@ -4847,7 +4848,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Host_Custom" xml:space="preserve"><value>કસ્ટમ અક્ષો</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>X દોરો</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Y દોરો</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>મેનૂ દોરવા માટે કોઈપણ બે અક્ષો રેકોર્ડ કરો: તેને ખોલવા સક્રિય ડેડઝોનથી આગળ ધકેલો. જોયસ્ટિક, વ્હીલ અને અન્ય ગેમપેડ-સિવાયના ઉપકરણો આ રીતે મેનૂ હોસ્ટ કરે છે.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>મેનૂ દોરવા માટે કોઈપણ બે અક્ષો રેકોર્ડ કરો, દરેકને સક્રિય ડેડઝોનથી આગળ ધકેલો. Opens With ખાલી હોય ત્યારે તે ધક્કો મેનૂને પણ ખોલે છે. જોયસ્ટિક, વ્હીલ અને અન્ય ગેમપેડ-સિવાયના ઉપકરણો આ રીતે મેનૂ હોસ્ટ કરે છે.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ક્લિક ઇનપુટ</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ક્લિક પર અને ક્લિક છૂટતાં ફાયર મોડ જે બટન વાપરે છે, કોઈપણ સોંપેલા ઉપકરણમાંથી રેકોર્ડ કરી શકાય. ખાલી હોય તો હોસ્ટનું ડિફોલ્ટ રહે છે: સ્ટિક ક્લિક અથવા ટ્રૅકપેડ ક્લિક. કસ્ટમ અક્ષો ખોલનારનું કોઈ ડિફોલ્ટ નથી, તેથી તે ફાયર મોડ વાપરવા એક રેકોર્ડ કરો.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(હોસ્ટ ડિફોલ્ટ)</value></data>
@@ -5259,7 +5260,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>આ મેનૂને મંજૂરી આપતું લેયર પસંદ કરો. કોઈપણ લેયર અને બેઝ બંને અન્ય સક્રિય લેયર હેઠળ તેને મંજૂરી આપે છે. નામવાળું લેયર હાલમાં સક્રિય લેયર સાથે મેળ ખાવું જોઈએ.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (આ સ્લોટ પર સૂચિબદ્ધ નથી)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>લેયર મેનૂ ખુલ્લું રાખે છે</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>આ મેનૂનું નામવાળું લેયર સક્રિય હોય ત્યાં સુધી તેને ખુલ્લું રાખો. પસંદ કરેલ ભૌતિક ઇનપુટ હાઇલાઇટને દોરે છે. કોઈપણ લેયર અને બેઝ સામાન્ય સપાટી ઓપનિંગ વાપરે છે.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>આ મેનૂનું નામવાળું લેયર સક્રિય હોય ત્યાં સુધી તેને ખુલ્લું રાખો. પસંદ કરેલ ભૌતિક ઇનપુટ હાઇલાઇટને દોરે છે. કોઈપણ લેયર અને બેઝ મેનૂને ખુલવું વિભાગની પંક્તિઓ સેટ કરે તે રીતે ખોલે છે.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>આનાથી દોરો</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>લેયર આ મેનૂ ખુલ્લું રાખે ત્યારે હાઇલાઇટ કરેલા સેલને દોરતું ભૌતિક ઇનપુટ.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>આ સ્લોટને અસાઇન કરેલા ભૌતિક કંટ્રોલરમાંથી વાંચે છે. લેયર મેનૂ ખોલે છે, અને આ ઇનપુટ તેને દોરે છે. તેના સેલ જણાવે છે કે તે શું આઉટપુટ કરે છે.</value></data>

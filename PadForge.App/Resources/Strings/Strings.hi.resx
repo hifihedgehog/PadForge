@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>“हलचल जोड़ें” रीसेट करें</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>शैली रीसेट करें</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>“इससे खुलता है” रीसेट करें</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>“इससे चलाएँ” रीसेट करें</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>कस्टम X रीसेट करें</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>कस्टम Y रीसेट करें</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>क्लिक रीसेट करें</value></data>
@@ -5181,7 +5182,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>छोड़ने पर एक बार चलता है: जब कोई सेल हाइलाइट हो तब उँगली पैड से उठा लें, या स्टिक को वापस केंद्र में आने दें।</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>जब तक सेल हाइलाइट रहता है, बाइंडिंग दबी रहती है। क्लिक की ज़रूरत नहीं।</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>एक केंद्र सेल जोड़ता है, जो तब चुना जाता है जब स्टिक या उँगली सक्रियण डेडज़ोन के भीतर टिकी हो।</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>स्टिक के लिए, मेनू खुलने और रिंग के सेल हाइलाइट होने से पहले कितना धकेलना होगा। रेडियल मेनू में यह स्टिक और टचपैड दोनों के लिए केंद्र क्षेत्र भी है: इसके भीतर, केंद्र सेल मौजूद हो तो वही चुना जाता है।</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>स्टिक के लिए, रिंग के सेल हाइलाइट होने से पहले, और “इससे खुलता है” खाली होने पर मेनू खुलने से पहले, कितना धकेलना होगा। रेडियल मेनू में यह स्टिक और टचपैड दोनों के लिए केंद्र क्षेत्र भी है: इसके भीतर, केंद्र सेल मौजूद हो तो वही चुना जाता है।</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>हर सेल का लेबल ऑन-स्क्रीन ओवरले पर दिखाएँ।</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>वेब कंट्रोलर पर दिखाएँ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>इस मेनू को वेब कंट्रोलर के वेब मेनू लेआउट के एक पेज के रूप में दिखाता है, जहाँ किसी टाइल पर टैप करने से उसका सेल चलता है।</value></data>
@@ -5194,7 +5195,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>कस्टम अक्ष</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>स्टीयर X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>स्टीयर Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>मेनू चलाने के लिए कोई भी दो अक्ष रिकॉर्ड करें: इसे खोलने के लिए सक्रियण डेडज़ोन के पार धकेलें। गेमपैड के अलावा दूसरे डिवाइस, जैसे जॉयस्टिक और व्हील, इसी तरह मेनू चलाते हैं।</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>मेनू चलाने के लिए कोई भी दो अक्ष रिकॉर्ड करें, हर एक को सक्रियण डेडज़ोन के पार धकेलें। “इससे खुलता है” खाली होने पर वह धकेलना मेनू को खोलता भी है। गेमपैड के अलावा दूसरे डिवाइस, जैसे जॉयस्टिक और व्हील, इसी तरह मेनू चलाते हैं।</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>क्लिक इनपुट</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>वह बटन जिसका उपयोग “क्लिक पर” और “क्लिक छोड़ने पर” वाले मोड करते हैं, किसी भी असाइन किए गए डिवाइस से रिकॉर्ड किया जा सकता है। खाली रहने पर होस्ट का डिफ़ॉल्ट रहता है: स्टिक क्लिक या ट्रैकपैड क्लिक। कस्टम अक्ष से खुलने वाले मेनू का कोई डिफ़ॉल्ट नहीं होता, इसलिए इन मोड का उपयोग करने के लिए एक रिकॉर्ड करें।</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(होस्ट डिफ़ॉल्ट)</value></data>
@@ -5613,7 +5614,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>वह लेयर चुनें जो इस मेनू की अनुमति देती है। “कोई भी लेयर” और “बेस” दोनों इसे दूसरी सक्रिय लेयर के नीचे भी चलने देते हैं। नाम वाली लेयर का मौजूदा सक्रिय लेयर से मेल खाना ज़रूरी है।</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (इस स्लॉट की सूची में नहीं)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>लेयर मेनू को खुला रखती है</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>जब तक इसकी नाम वाली लेयर सक्रिय है, यह मेनू खुला रखें। चुना गया भौतिक इनपुट हाइलाइट को चलाता है। “कोई भी लेयर” और “बेस” में मेनू सामान्य तरीके से सतह से खुलता है।</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>जब तक इसकी नाम वाली लेयर सक्रिय है, यह मेनू खुला रखें। चुना गया भौतिक इनपुट हाइलाइट को चलाता है। “कोई भी लेयर” और “बेस” में मेनू वैसे खुलता है जैसे “खुलना” की पंक्तियाँ तय करती हैं।</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>इससे चलाएँ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>वह भौतिक इनपुट जो लेयर के इस मेनू को खुला रखने के दौरान हाइलाइट किए गए सेल को चलाता है।</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>इस स्लॉट को असाइन किए गए भौतिक कंट्रोलर से पढ़ा जाता है। लेयर मेनू खोलती है, और यह इनपुट उसे चलाता है। उसके सेल बताते हैं कि वह क्या आउटपुट करता है।</value></data>

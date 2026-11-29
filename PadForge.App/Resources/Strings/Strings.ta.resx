@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>அசைவைச் சேர் என்பதை மீட்டமை</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>பாணியை மீட்டமை</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>திறக்கும் உள்ளீட்டை மீட்டமை</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>இதைக் கொண்டு செலுத்துவதை மீட்டமை</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>தனிப்பயன் X-ஐ மீட்டமை</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>தனிப்பயன் Y-ஐ மீட்டமை</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>கிளிக்கை மீட்டமை</value></data>
@@ -5181,7 +5182,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>நீங்கள் விடும்போது ஒருமுறை தூண்டப்படும்: பேடிலிருந்து விரலை எடுக்கவும், அல்லது ஒரு கலம் தனிப்படுத்தப்பட்டிருக்கும்போது ஸ்டிக்கை மையத்துக்குத் திரும்ப விடவும்.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>கலம் தனிப்படுத்தப்பட்டிருக்கும் முழு நேரமும் பிணைப்பு பிடித்து வைக்கப்படும். கிளிக் தேவையில்லை.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ஒரு மையக் கலத்தைச் சேர்க்கும், ஸ்டிக் அல்லது விரல் செயல்பாட்டு டெட்ஜோனுக்குள் ஓய்வில் இருக்கும்போது அது தேர்ந்தெடுக்கப்படும்.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ஸ்டிக்குகளுக்கு, மெனு திறந்து வளையக் கலங்கள் தனிப்படுத்தப்படுவதற்கு முன் எவ்வளவு தூரம் தள்ள வேண்டும் என்பது. ஆரவழி மெனுக்களில் இது ஸ்டிக்குகள், டச்பேடுகள் இரண்டுக்குமான மையப் பகுதியும் ஆகும்: அதற்குள், மையக் கலம் இருந்தால் அது தேர்ந்தெடுக்கப்படும்.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ஸ்டிக்குகளுக்கு, வளையக் கலங்கள் தனிப்படுத்தப்படுவதற்கு முன்பும், திறக்கும் உள்ளீடு காலியாக இருக்கும்போது மெனு திறப்பதற்கு முன்பும் எவ்வளவு தூரம் தள்ள வேண்டும் என்பது. ஆரவழி மெனுக்களில் இது ஸ்டிக்குகள், டச்பேடுகள் இரண்டுக்குமான மையப் பகுதியும் ஆகும்: அதற்குள், மையக் கலம் இருந்தால் அது தேர்ந்தெடுக்கப்படும்.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>திரை மேலடுக்கில் ஒவ்வொரு கலத்தின் லேபிளையும் வரையும்.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>வலைக் கட்டுப்படுத்தியில் காட்டு</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>இந்த மெனுவை வலைக் கட்டுப்படுத்தியின் வலை மெனுக்கள் தளவமைப்பில் ஒரு பக்கமாகக் காட்டும், அங்கே ஓர் ஓட்டைத் தட்டினால் அதன் கலம் தூண்டப்படும்.</value></data>
@@ -5194,7 +5195,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Menu_Host_Custom" xml:space="preserve"><value>தனிப்பயன் அச்சுகள்</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>செலுத்தும் X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>செலுத்தும் Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>மெனுவைச் செலுத்த ஏதேனும் இரண்டு அச்சுகளைப் பதிவுசெய்யவும்: அதைத் திறக்க, செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளவும். ஜாய்ஸ்டிக்குகள், வீல்கள், கேம்பேட் அல்லாத பிற சாதனங்கள் இப்படித்தான் மெனுக்களை இயக்குகின்றன.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>மெனுவைச் செலுத்த ஏதேனும் இரண்டு அச்சுகளைப் பதிவுசெய்யவும், ஒவ்வொன்றையும் செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளவும். திறக்கும் உள்ளீடு காலியாக இருக்கும்போது, அந்தத் தள்ளலும் மெனுவைத் திறக்கும். ஜாய்ஸ்டிக்குகள், வீல்கள், கேம்பேட் அல்லாத பிற சாதனங்கள் இப்படித்தான் மெனுக்களை இயக்குகின்றன.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>கிளிக் உள்ளீடு</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>கிளிக் செய்யும்போது, கிளிக்கை விடும்போது ஆகிய தூண்டல் பயன்முறைகள் பயன்படுத்தும் பொத்தான், ஒதுக்கப்பட்ட எந்தச் சாதனத்திலிருந்தும் பதிவுசெய்யலாம். காலியாக இருந்தால், ஹோஸ்டின் இயல்புநிலை பயன்படும்: ஸ்டிக் கிளிக் அல்லது டிராக்பேட் கிளிக். தனிப்பயன் அச்சுகள் மூலம் திறக்கும் மெனுக்களுக்கு இயல்புநிலை இல்லை, எனவே அந்தத் தூண்டல் பயன்முறைகளைப் பயன்படுத்த ஒன்றைப் பதிவுசெய்யவும்.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ஹோஸ்ட் இயல்புநிலை)</value></data>
@@ -5613,7 +5614,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>இந்த மெனுவை அனுமதிக்கும் அடுக்கைத் தேர்ந்தெடுக்கவும். எந்த அடுக்கும், அடிப்படை ஆகிய இரண்டும் பிற செயலில் உள்ள அடுக்குகளின் கீழும் இதை அனுமதிக்கும். பெயரிடப்பட்ட அடுக்கு, தற்போது செயலில் உள்ள அடுக்குடன் பொருந்த வேண்டும்.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (இந்த ஸ்லாட்டில் பட்டியலிடப்படவில்லை)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>அடுக்கு மெனுவைத் திறந்தே வைத்திருக்கும்</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>இந்த மெனுவின் பெயரிடப்பட்ட அடுக்கு செயலில் இருக்கும்போது இதைத் திறந்தே வைத்திருக்கும். தேர்ந்தெடுத்த இயற்பியல் உள்ளீடு தனிப்படுத்தலைச் செலுத்தும். எந்த அடுக்கும், அடிப்படை ஆகியவை வழக்கமான பரப்புத் திறப்பைப் பயன்படுத்தும்.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>இந்த மெனுவின் பெயரிடப்பட்ட அடுக்கு செயலில் இருக்கும்போது இதைத் திறந்தே வைத்திருக்கும். தேர்ந்தெடுத்த இயற்பியல் உள்ளீடு தனிப்படுத்தலைச் செலுத்தும். எந்த அடுக்கும், அடிப்படை ஆகியவை மெனுவை அதன் திறத்தல் வரிசைகள் அமைக்கும் விதத்தில் திறக்கும்.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>இதைக் கொண்டு செலுத்து</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>அடுக்கு இந்த மெனுவைத் திறந்து வைத்திருக்கும்போது, தனிப்படுத்தப்பட்ட கலத்தைச் செலுத்தும் இயற்பியல் உள்ளீடு.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். அடுக்கு மெனுவைத் திறக்கும், இந்த உள்ளீடு அதைச் செலுத்தும். அது எதை வெளியீடாகத் தரும் என்பதை அதன் கலங்கள் சொல்லும்.</value></data>

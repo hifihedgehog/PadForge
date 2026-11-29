@@ -2018,6 +2018,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>گەڕاندنەوەی زیادکردنی جووڵە</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>گەڕاندنەوەی شێواز</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>گەڕاندنەوەی «دەکرێتەوە بە»</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>گەڕاندنەوەی «جووڵاندن بە»</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>گەڕاندنەوەی X ی دڵخواز</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>گەڕاندنەوەی Y ی دڵخواز</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>گەڕاندنەوەی کلیک</value></data>
@@ -4830,7 +4831,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>یەک جار جێبەجێ دەبێت کاتێک بەری دەدەیت: پەنجەت لە پادەکە هەڵبگرە، یان بهێڵە ستیکەکە بگەڕێتەوە ناوەند لە کاتێکدا خانەیەک ڕووناککراوەتەوە.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>گرێدانەکە تەواوی ئەو ماوەیە ڕادەگیرێت کە خانەکە ڕووناککراوەتەوە. پێویست بە کلیک ناکات.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>خانەیەکی ناوەند زیاد دەکات، کە هەڵدەبژێردرێت لە کاتێکدا ستیک یان پەنجە لە ناو ناوچەی مردووی چالاکبووندا دەوەستێت.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>بۆ ستیکەکان، چەند پاڵ بنرێت پێش ئەوەی مێنیوەکە بکرێتەوە و خانەکانی ئەڵقە ڕووناک ببنەوە. لە مێنیوە بازنەییەکاندا هەروەها ناوچەی ناوەندە بۆ ستیک و تاچپادەکان: لە ناویدا، ئەگەر خانەی ناوەند هەبێت هەڵدەبژێردرێت.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>بۆ ستیکەکان، چەند پاڵ بنرێت پێش ئەوەی خانەکانی ئەڵقە ڕووناک ببنەوە، و پێش ئەوەی مێنیوەکە بکرێتەوە لەکاتێکدا «Opens With» بەتاڵە. لە مێنیوە بازنەییەکاندا هەروەها ناوچەی ناوەندە بۆ ستیک و تاچپادەکان: لە ناویدا، ئەگەر خانەی ناوەند هەبێت هەڵدەبژێردرێت.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ناوی هەر خانەیەک لەسەر ئۆڤەرلەی سەر شاشە پیشان بدە.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>نیشاندان لەسەر کۆنترۆڵەری وێب</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ئەم مێنیوە وەک پەڕەیەک لە ڕووکاری «مێنیوەکانی وێب»ی کۆنترۆڵەری وێب پیشان دەدات، کە لێدان لەسەر پارچەیەک خانەکەی جێبەجێ دەکات.</value></data>
@@ -4843,7 +4844,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>تەوەرە تایبەتەکان</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ئاڕاستەکردنی X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ئاڕاستەکردنی Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هەر دوو تەوەرێک تۆمار بکە بۆ ئاڕاستەکردنی مێنیوەکە: لە ناوچەی مردووی چالاکبوون تێیپەڕێنە بۆ کردنەوەی. بەم شێوەیە جۆیستیک، سوکان و ئامێرەکانی تری نا-گەیمپاد مێنیو دەکەنەوە.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هەر دوو تەوەرێک تۆمار بکە بۆ ئاڕاستەکردنی مێنیوەکە، کە هەریەکەیان لە ناوچەی مردووی چالاکبوون تێدەپەڕێنرێت. لەکاتێکدا «Opens With» بەتاڵە، ئەو پاڵنانە مێنیوەکەش دەکاتەوە. بەم شێوەیە جۆیستیک، سوکان و ئامێرەکانی تری نا-گەیمپاد مێنیو دەکەنەوە.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>تێخراوی کلیک</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ئەو دوگمەیەی دۆخەکانی «لە کاتی کلیکدا» و «لە کاتی بەردانی کلیکدا» بەکاری دەهێنن، کە دەتوانرێت لە هەر ئامێرێکی دراو تۆمار بکرێت. بەتاڵ بنەڕەتی خانەخوێ دەهێڵێتەوە: کلیکی ستیک یان کلیکی تاچپاد. کەرەوەکانی «تەوەرە تایبەتەکان» هیچ بنەڕەتێکیان نییە، بۆیە یەکێک تۆمار بکە بۆ بەکارهێنانی ئەو دۆخانە.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(بنەڕەتی خانەخوێ)</value></data>
@@ -5255,7 +5256,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ئەو چینە هەڵبژێرە کە ڕێگە بەم مێنیوە دەدات. هەر چینێک و بنچینە هەردووکیان لە ژێر چینە چالاکەکانی تریشدا ڕێگەی پێدەدەن. چینێکی ناودار دەبێت هەمان چینی چالاکی ئێستا بێت.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (لەسەر ئەم شوێنە لیست نەکراوە)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>چین مێنیوەکە کراوە ڕادەگرێت</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ئەم مێنیوە کراوە بهێڵەوە لەکاتێکدا چینە ناودارەکەی چالاکە. تێخراوە فیزیکییە هەڵبژێردراوەکە دیارکەرەکە دەجووڵێنێت. هەر چینێک و بنچینە کردنەوەی ئاسایی ڕووکار بەکاردەهێنن.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ئەم مێنیوە کراوە بهێڵەوە لەکاتێکدا چینە ناودارەکەی چالاکە. تێخراوە فیزیکییە هەڵبژێردراوەکە دیارکەرەکە دەجووڵێنێت. هەر چینێک و بنچینە مێنیوەکە بەو شێوەیە دەکەنەوە کە ڕیزەکانی بەشی «کردنەوە» دیاری دەکەن.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>جووڵاندن بە</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ئەو تێخراوە فیزیکییەی خانە دیارکراوەکە دەجووڵێنێت لەکاتێکدا چینەکە ئەم مێنیوە کراوە ڕادەگرێت.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>لە کۆنترۆڵەرە فیزیکییەکانی دیاریکراو بۆ ئەم شوێنە دەخوێندرێتەوە. چینەکە مێنیوەکە دەکاتەوە، و ئەم تێخراوە دەیجووڵێنێت. خانەکانی دیاری دەکەن کە چی دەری دەکات.</value></data>

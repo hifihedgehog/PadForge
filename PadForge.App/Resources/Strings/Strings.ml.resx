@@ -2019,6 +2019,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>മോഷൻ ചേർക്കൽ പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>ശൈലി പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>തുറക്കുന്ന ഇൻപുട്ട് പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>ഇതുകൊണ്ട് നയിക്കുക പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>ഇഷ്ടാനുസൃത X പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>ഇഷ്ടാനുസൃത Y പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ക്ലിക്ക് പുനഃസജ്ജമാക്കുക</value></data>
@@ -4809,7 +4810,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>നിങ്ങൾ വിടുമ്പോൾ ഒരു തവണ പ്രവർത്തിക്കുന്നു: പാഡിൽ നിന്ന് വിരൽ ഉയർത്തുക, അല്ലെങ്കിൽ ഒരു സെൽ ഹൈലൈറ്റ് ചെയ്തിരിക്കെ സ്റ്റിക്ക് മധ്യത്തിലേക്ക് തിരികെ പോകാൻ അനുവദിക്കുക.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>സെൽ ഹൈലൈറ്റ് ചെയ്തിരിക്കുന്ന മുഴുവൻ സമയവും ബൈൻഡിംഗ് പിടിച്ചിരിക്കും. ക്ലിക്ക് ആവശ്യമില്ല.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>സ്റ്റിക്കോ വിരലോ ഇടപഴകൽ ഡെഡ് സോണിനുള്ളിൽ വിശ്രമിക്കുമ്പോൾ തിരഞ്ഞെടുക്കപ്പെടുന്ന ഒരു മധ്യ സെൽ ചേർക്കുന്നു.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>സ്റ്റിക്കുകൾക്ക്, മെനു തുറക്കാനും റിംഗ് സെല്ലുകൾ ഹൈലൈറ്റ് ചെയ്യാനും എത്ര ദൂരം തള്ളണം. റേഡിയൽ മെനുകളിൽ ഇത് സ്റ്റിക്കുകൾക്കും ടച്ച്പാഡുകൾക്കും മധ്യഭാഗം കൂടിയാണ്: അതിനുള്ളിൽ, ഒരു മധ്യ സെൽ ഉണ്ടെങ്കിൽ അത് തിരഞ്ഞെടുക്കപ്പെടും.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>സ്റ്റിക്കുകൾക്ക്, റിംഗ് സെല്ലുകൾ ഹൈലൈറ്റ് ചെയ്യാനും, Opens With ശൂന്യമായിരിക്കുമ്പോൾ മെനു തുറക്കാനും എത്ര ദൂരം തള്ളണം. റേഡിയൽ മെനുകളിൽ ഇത് സ്റ്റിക്കുകൾക്കും ടച്ച്പാഡുകൾക്കും മധ്യഭാഗം കൂടിയാണ്: അതിനുള്ളിൽ, ഒരു മധ്യ സെൽ ഉണ്ടെങ്കിൽ അത് തിരഞ്ഞെടുക്കപ്പെടും.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ഓൺ-സ്ക്രീൻ ഓവർലേയിൽ ഓരോ സെല്ലിന്റെയും ലേബൽ കാണിക്കുക.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>വെബ് കൺട്രോളറിൽ കാണിക്കുക</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ഈ മെനുവിനെ വെബ് കൺട്രോളറിന്റെ വെബ് മെനുകൾ ലേഔട്ടിലെ ഒരു പേജായി കാണിക്കുന്നു, അവിടെ ഒരു ടൈലിൽ ടാപ്പ് ചെയ്താൽ അതിന്റെ സെൽ പ്രവർത്തിക്കും.</value></data>
@@ -4822,7 +4823,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ഇഷ്ടാനുസൃത ആക്സിസുകൾ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>സ്റ്റിയർ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>സ്റ്റിയർ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>മെനു നയിക്കാൻ ഏതെങ്കിലും രണ്ട് ആക്സിസുകൾ റെക്കോർഡ് ചെയ്യുക: തുറക്കാൻ ഇടപഴകൽ ഡെഡ് സോൺ കടത്തി തള്ളുക. ജോയ്സ്റ്റിക്കുകൾ, വീലുകൾ, മറ്റ് ഗെയിംപാഡ് അല്ലാത്ത ഉപകരണങ്ങൾ മെനുകൾ ഹോസ്റ്റ് ചെയ്യുന്നത് ഇങ്ങനെയാണ്.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>മെനു നയിക്കാൻ ഏതെങ്കിലും രണ്ട് ആക്സിസുകൾ റെക്കോർഡ് ചെയ്യുക, ഓരോന്നും ഇടപഴകൽ ഡെഡ് സോൺ കടത്തി തള്ളണം. Opens With ശൂന്യമായിരിക്കുമ്പോൾ ആ തള്ളൽ മെനുവും തുറക്കുന്നു. ജോയ്സ്റ്റിക്കുകൾ, വീലുകൾ, മറ്റ് ഗെയിംപാഡ് അല്ലാത്ത ഉപകരണങ്ങൾ മെനുകൾ ഹോസ്റ്റ് ചെയ്യുന്നത് ഇങ്ങനെയാണ്.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ക്ലിക്ക് ഇൻപുട്ട്</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ക്ലിക്ക് ചെയ്യുമ്പോൾ, ക്ലിക്ക് വിടുമ്പോൾ എന്നീ ഫയർ മോഡുകൾ ഉപയോഗിക്കുന്ന ബട്ടൺ, ഏതെങ്കിലും നൽകിയ ഉപകരണത്തിൽ നിന്ന് റെക്കോർഡ് ചെയ്യാം. ശൂന്യമെങ്കിൽ ഹോസ്റ്റിന്റെ സ്ഥിരസ്ഥിതി നിലനിർത്തും: സ്റ്റിക്ക് ക്ലിക്ക് അല്ലെങ്കിൽ ട്രാക്ക്പാഡ് ക്ലിക്ക്. ഇഷ്ടാനുസൃത ആക്സിസ് ഓപ്പണറുകൾക്ക് സ്ഥിരസ്ഥിതി ഇല്ല, അതിനാൽ ആ ഫയർ മോഡുകൾ ഉപയോഗിക്കാൻ ഒന്ന് റെക്കോർഡ് ചെയ്യുക.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ഹോസ്റ്റ് സ്ഥിരസ്ഥിതി)</value></data>
@@ -5234,7 +5235,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>ഈ മെനു അനുവദിക്കുന്ന ലെയർ തിരഞ്ഞെടുക്കുക. ഏത് ലെയറും, ബേസും മറ്റ് സജീവ ലെയറുകൾക്ക് കീഴിലും ഇത് അനുവദിക്കുന്നു. പേരുള്ള ഒരു ലെയർ നിലവിൽ സജീവമായ ലെയറുമായി പൊരുത്തപ്പെടണം.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ഈ സ്ലോട്ടിൽ ലിസ്റ്റ് ചെയ്തിട്ടില്ല)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ലെയർ മെനു തുറന്നുവയ്ക്കുന്നു</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>പേരുള്ള ലെയർ സജീവമായിരിക്കുന്നിടത്തോളം ഈ മെനു തുറന്നുവയ്ക്കുക. തിരഞ്ഞെടുത്ത ഫിസിക്കൽ ഇൻപുട്ട് ഹൈലൈറ്റിനെ നയിക്കുന്നു. ഏത് ലെയറും, ബേസും സാധാരണ സർഫേസ് തുറക്കൽ ഉപയോഗിക്കുന്നു.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>പേരുള്ള ലെയർ സജീവമായിരിക്കുന്നിടത്തോളം ഈ മെനു തുറന്നുവയ്ക്കുക. തിരഞ്ഞെടുത്ത ഫിസിക്കൽ ഇൻപുട്ട് ഹൈലൈറ്റിനെ നയിക്കുന്നു. ഏത് ലെയറും, ബേസും മെനു തുറക്കുന്നത് തുറക്കൽ വരികൾ സജ്ജമാക്കിയ രീതിയിലാണ്.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ഇതുകൊണ്ട് നയിക്കുക</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ലെയർ ഈ മെനു തുറന്നുവയ്ക്കുമ്പോൾ ഹൈലൈറ്റ് ചെയ്ത സെല്ലിനെ നയിക്കുന്ന ഫിസിക്കൽ ഇൻപുട്ട്.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിലേക്ക് അസൈൻ ചെയ്ത ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. ലെയർ മെനു തുറക്കുന്നു, ഈ ഇൻപുട്ട് അതിനെ നയിക്കുന്നു. അത് എന്ത് ഔട്ട്പുട്ട് ചെയ്യുന്നുവെന്ന് അതിന്റെ സെല്ലുകൾ പറയുന്നു.</value></data>

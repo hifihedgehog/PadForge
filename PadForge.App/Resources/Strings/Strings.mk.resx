@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Ресетирај „Додај движење“</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Ресетирај го стилот</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Ресетирај „Се отвора со“</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ресетирај „Управувај со“</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Ресетирај прилагоден X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Ресетирај прилагоден Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Ресетирај го кликот</value></data>
@@ -5181,7 +5182,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Се извршува еднаш кога ќе пуштите: кренете го прстот од таблата или оставете ја палката да се врати во центарот додека е означена ќелија.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Поврзувањето се држи цело време додека ќелијата е означена. Не е потребен клик.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Додава централна ќелија, избрана додека палката или прстот мируваат во мртвата зона за активирање.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>За палките, колку треба да се турне пред менито да се отвори и ќелиите на прстенот да се означат. Кај радијалните менија ова е и централното подрачје и за палките и за допирните табли: внатре во него се избира централната ќелија, ако постои.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>За палките, колку треба да се турне пред да се означат ќелиите на прстенот и пред да се отвори менито додека „Се отвора со“ е празно. Кај радијалните менија ова е и централното подрачје и за палките и за допирните табли: внатре во него се избира централната ќелија, ако постои.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Ја црта ознаката на секоја ќелија во оверлејот на екранот.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Прикажи на веб-контролерот</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Го прикажува ова мени како страница во распоредот „Веб-менија“ на веб-контролерот, каде што допир на плочка ја извршува нејзината ќелија.</value></data>
@@ -5194,7 +5195,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Прилагодени оски</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Управување X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Управување Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Снимете кои било две оски за управување со менито: турнете над мртвата зона за активирање за да го отворите. Така џојстиците, воланите и другите уреди што не се гејмпади можат да имаат менија.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Снимете кои било две оски за управување со менито, секоја турната над мртвата зона за активирање. Додека „Се отвора со“ е празно, тоа туркање го отвора и менито. Така џојстиците, воланите и другите уреди што не се гејмпади можат да имаат менија.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Влез за клик</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Копчето што го користат режимите „При клик“ и „При пуштање на кликот“, може да се сними од кој било доделен уред. Празно го задржува стандардното за изворот: кликот на палката или кликот на тракпедот. „Прилагодени оски“ немаат стандардно, па снимете едно за да ги користите тие режими.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(стандардно за изворот)</value></data>
@@ -5613,7 +5614,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Изберете го слојот што го дозволува ова мени. „Кој било слој“ и „Основен“ го дозволуваат и под други активни слоеви. Именуваниот слој мора да се совпаѓа со тековно активниот слој.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (не е наведен на овој слот)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Слојот го држи менито отворено</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Држи го ова мени отворено додека неговиот именуван слој е активен. Избраниот физички влез го управува означувањето. „Кој било слој“ и „Основен“ го користат вообичаеното отворање од површината.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Држи го ова мени отворено додека неговиот именуван слој е активен. Избраниот физички влез го управува означувањето. „Кој било слој“ и „Основен“ го отвораат менито онака како што го одредуваат редовите на „Отворање“.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Управувај со</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физичкиот влез што ја управува означената ќелија додека слојот го држи менито отворено.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Се чита од физичките контролери доделени на овој слот. Слојот го отвора менито, а овој влез го управува. Неговите ќелии одредуваат што дава на излез.</value></data>

@@ -2020,6 +2020,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>චලනය එක් කිරීම යළි සකසන්න</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>විලාසය යළි සකසන්න</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>විවෘත කරන ආදානය යළි සකසන්න</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>හසුරුවන ආදානය යළි සකසන්න</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>අභිරුචි X යළි සකසන්න</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>අභිරුචි Y යළි සකසන්න</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ක්ලික් කිරීම යළි සකසන්න</value></data>
@@ -4804,7 +4805,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ඔබ අත හරින විට එක් වරක් ක්‍රියාත්මක වේ: ඔබේ ඇඟිල්ල පෑඩ් එකෙන් ඔසවන්න, හෝ කොටුවක් උද්දීපනය කර ඇති අතරතුර ස්ටික් එක මධ්‍යයට ආපසු යාමට ඉඩ දෙන්න.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>කොටුව උද්දීපනය කර ඇති මුළු කාලය පුරාම බැඳීම ඔබා තබා ඇත. ක්ලික් කිරීමක් අවශ්‍ය නැත.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ස්ටික් එක හෝ ඇඟිල්ල සක්‍රිය කිරීමේ ඩෙඩ්සෝන් තුළ ඇති අතරතුර තෝරාගන්නා මධ්‍ය කොටුවක් එක් කරයි.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ස්ටික් සඳහා, මෙනුව විවෘත වීමට සහ වළලු කොටු උද්දීපනය වීමට පෙර කොතරම් තල්ලු කළ යුතුද යන්න. රේඩියල් මෙනුවල එය ස්ටික් සහ ටච්පෑඩ් දෙකටම මධ්‍ය කලාපය ද වේ: එය තුළ, මධ්‍ය කොටුවක් ඇත්නම් එය තෝරා ගැනේ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ස්ටික් සඳහා, වළලු කොටු උද්දීපනය වීමට පෙර සහ Opens With හිස්ව ඇති අතරතුර මෙනුව විවෘත වීමට පෙර කොතරම් තල්ලු කළ යුතුද යන්න. රේඩියල් මෙනුවල එය ස්ටික් සහ ටච්පෑඩ් දෙකටම මධ්‍ය කලාපය ද වේ: එය තුළ, මධ්‍ය කොටුවක් ඇත්නම් එය තෝරා ගැනේ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>සෑම කොටුවකම ලේබලය තිරයේ ඕවර්ලේ මත අඳින්න.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>වෙබ් පාලකයේ පෙන්වන්න</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>මෙම මෙනුව වෙබ් පාලකයේ වෙබ් මෙනු පිරිසැලසුමේ පිටුවක් ලෙස පෙන්වයි. එහි ටයිල් එකක් මත තට්ටු කිරීමක් එහි කොටුව ක්‍රියාත්මක කරයි.</value></data>
@@ -4817,7 +4818,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Menu_Host_Custom" xml:space="preserve"><value>අභිරුචි අක්ෂ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>හැසිරවීම X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>හැසිරවීම Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>මෙනුව හැසිරවීමට ඕනෑම අක්ෂ දෙකක් පටිගත කරන්න: එය විවෘත කිරීමට සක්‍රිය කිරීමේ ඩෙඩ්සෝන් පසු කර තල්ලු කරන්න. ජොයිස්ටික්, සුක්කානම් සහ අනෙකුත් ගේම්පෑඩ් නොවන උපාංගවල මෙනු ක්‍රියාත්මක වන්නේ මේ ආකාරයටය.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>මෙනුව හැසිරවීමට ඕනෑම අක්ෂ දෙකක් පටිගත කරන්න, එක එකක් සක්‍රිය කිරීමේ ඩෙඩ්සෝන් පසු කර තල්ලු කරමින්. Opens With හිස්ව ඇති අතරතුර, එම තල්ලුව මෙනුව ද විවෘත කරයි. ජොයිස්ටික්, සුක්කානම් සහ අනෙකුත් ගේම්පෑඩ් නොවන උපාංගවල මෙනු ක්‍රියාත්මක වන්නේ මේ ආකාරයටය.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ක්ලික් ආදානය</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“ක්ලික් කළ විට” සහ “ක්ලික් මුදා හරින විට” ක්‍රියාත්මක ප්‍රකාර භාවිත කරන බොත්තම, පවරා ඇති ඕනෑම උපාංගයකින් පටිගත කළ හැක. හිස්ව තැබුවහොත් සත්කාරකයේ පෙරනිමිය තබා ගනී: ස්ටික් ක්ලික් හෝ ට්‍රැක්පෑඩ් ක්ලික්. අභිරුචි අක්ෂවලින් විවෘත වන මෙනුවලට පෙරනිමියක් නැත, එබැවින් එම ප්‍රකාර භාවිත කිරීමට එකක් පටිගත කරන්න.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(සත්කාරක පෙරනිමිය)</value></data>
@@ -5225,7 +5226,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>මෙම මෙනුවට ඉඩ දෙන ස්ථරය තෝරන්න. "ඕනෑම ස්ථරයක්" සහ "මූලික" යන දෙකම වෙනත් සක්‍රිය ස්ථර යටතේ එයට ඉඩ දෙයි. නම් කළ ස්ථරයක් දැනට සක්‍රිය ස්ථරයට ගැළපිය යුතුය.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (මෙම ස්ලොට් එකේ ලැයිස්තුගත කර නැත)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ස්ථරය මෙනුව විවෘතව තබයි</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>මෙම මෙනුවේ නම් කළ ස්ථරය සක්‍රිය අතරතුර එය විවෘතව තබන්න. තෝරාගත් භෞතික ආදානය උද්දීපනය හසුරුවයි. "ඕනෑම ස්ථරයක්" සහ "මූලික" සාමාන්‍ය මතුපිට විවෘත කිරීම භාවිත කරයි.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>මෙම මෙනුවේ නම් කළ ස්ථරය සක්‍රිය අතරතුර එය විවෘතව තබන්න. තෝරාගත් භෞතික ආදානය උද්දීපනය හසුරුවයි. "ඕනෑම ස්ථරයක්" සහ "මූලික" මෙනුව විවෘත කරන්නේ එහි "විවෘත කිරීම" පේළි සකසන ආකාරයටය.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>හසුරුවන ආදානය</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ස්ථරය මෙම මෙනුව විවෘතව තබා ඇති අතරතුර උද්දීපිත කොටුව හසුරුවන භෞතික ආදානය.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති භෞතික පාලකවලින් කියවේ. ස්ථරය මෙනුව විවෘත කරන අතර, මෙම ආදානය එය හසුරුවයි. එය ප්‍රතිදානය කරන දේ එහි කොටු පවසයි.</value></data>

@@ -2021,6 +2021,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Tetap Semula Tambah Gerakan</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Tetap Semula Gaya</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Tetap Semula Dibuka Dengan</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Tetap Semula Kemudi Dengan</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Tetap Semula X Tersuai</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Tetap Semula Y Tersuai</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Tetap Semula Klik</value></data>
@@ -4840,7 +4841,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Dicetuskan sekali apabila anda melepaskan: angkat jari anda daripada pad, atau biarkan kayu bedik melantun balik ke tengah semasa sel diserlahkan.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Pengikatan ditahan sepanjang masa sel diserlahkan. Tidak perlu klik.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Menambah sel tengah, dipilih semasa kayu bedik atau jari berehat di dalam Zon Mati Penglibatan.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bagi kayu bedik, seberapa jauh perlu ditolak sebelum menu dibuka dan sel cincin diserlahkan. Pada menu jejari ia juga ialah kawasan tengah untuk kayu bedik dan pad sentuh: di dalamnya, sel tengah dipilih apabila ada.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bagi kayu bedik, seberapa jauh perlu ditolak sebelum sel cincin diserlahkan, dan sebelum menu dibuka semasa Opens With kosong. Pada menu jejari ia juga ialah kawasan tengah untuk kayu bedik dan pad sentuh: di dalamnya, sel tengah dipilih apabila ada.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Lukis label setiap sel pada tindihan atas skrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tunjukkan pada Pengawal Web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Menunjukkan menu ini sebagai halaman susun atur Menu Web pengawal web, tempat ketikan pada jubin mencetuskan selnya.</value></data>
@@ -4853,7 +4854,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Paksi Tersuai</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Kemudi X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Kemudi Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rakam mana-mana dua paksi untuk mengemudi menu: tolak melepasi Zon Mati Penglibatan untuk membukanya. Beginilah joystik, roda stereng dan peranti bukan pad permainan lain menghoskan menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rakam mana-mana dua paksi untuk mengemudi menu, masing-masing ditolak melepasi Zon Mati Penglibatan. Semasa Opens With kosong, tolakan itu turut membuka menu. Beginilah joystik, roda stereng dan peranti bukan pad permainan lain menghoskan menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input Klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Butang yang digunakan oleh mod cetus Semasa Klik dan Semasa Klik Dilepaskan, boleh dirakam daripada mana-mana peranti yang ditetapkan. Kosong mengekalkan lalai hos: klik kayu bedik atau klik pad jejak. Pembuka Paksi Tersuai tiada lalai, jadi rakam satu untuk menggunakan mod cetus tersebut.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(lalai hos)</value></data>
@@ -5265,7 +5266,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Pilih lapisan yang membenarkan menu ini. Mana-mana Lapisan dan Asas kedua-duanya membenarkannya di bawah lapisan aktif lain. Lapisan bernama mesti sepadan dengan lapisan yang sedang aktif.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (tidak disenaraikan pada slot ini)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Lapisan Mengekalkan Menu Terbuka</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Pastikan menu ini terbuka semasa lapisan bernamanya aktif. Input fizikal yang dipilih mengemudi sorotan. Mana-mana Lapisan dan Asas menggunakan pembukaan permukaan biasa.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Pastikan menu ini terbuka semasa lapisan bernamanya aktif. Input fizikal yang dipilih mengemudi sorotan. Mana-mana Lapisan dan Asas membuka menu mengikut tetapan baris Pembukaan.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kemudi Dengan</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input fizikal yang mengemudi sel tersorot semasa lapisan mengekalkan menu ini terbuka.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Dibaca daripada pengawal fizikal yang diumpukkan kepada slot ini. Lapisan membuka menu, dan input ini mengemudikannya. Sel menu menyatakan apa yang dikeluarkannya.</value></data>

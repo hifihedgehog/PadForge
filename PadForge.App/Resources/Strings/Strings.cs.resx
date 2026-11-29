@@ -2322,6 +2322,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Resetovat přidání pohybu</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Resetovat styl</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Resetovat „Otevírá se pomocí“</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Resetovat „Řídit pomocí“</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Resetovat vlastní X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Resetovat vlastní Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Resetovat kliknutí</value></data>
@@ -5181,7 +5182,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Spustí se jednou při puštění: zvedněte prst z touchpadu, nebo nechte páčku vrátit se na střed, zatímco je buňka zvýrazněná.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Vazba je držená po celou dobu, kdy je buňka zvýrazněná. Kliknutí není potřeba.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Přidá středovou buňku, která je vybraná, dokud páčka nebo prst spočívá uvnitř Aktivační mrtvé zóny.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>U páček určuje, jak daleko je potřeba páčku vychýlit, než se nabídka otevře a buňky prstence se zvýrazní. U radiálních nabídek je to také středová oblast pro páčky i touchpady: uvnitř ní je vybraná středová buňka, pokud existuje.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>U páček určuje, jak daleko je potřeba páčku vychýlit, než se zvýrazní buňky prstence, a než se nabídka otevře, dokud je „Otevírá se pomocí“ prázdné. U radiálních nabídek je to také středová oblast pro páčky i touchpady: uvnitř ní je vybraná středová buňka, pokud existuje.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vykreslí popisek každé buňky v překrytí na obrazovce.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Zobrazit ve webovém ovladači</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Zobrazí tuto nabídku jako stránku rozložení Webové nabídky webového ovladače, kde klepnutí na dlaždici spustí její buňku.</value></data>
@@ -5194,7 +5195,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Vlastní osy</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Řízení X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Řízení Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Zaznamenejte libovolné dvě osy, kterými se nabídka řídí: otevře se vychýlením za Aktivační mrtvou zónu. Takto mohou nabídky hostovat joysticky, volanty a další zařízení, která nejsou gamepady.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Zaznamenejte libovolné dvě osy, kterými se nabídka řídí, každou vychýlenou za Aktivační mrtvou zónu. Dokud je „Otevírá se pomocí“ prázdné, toto vychýlení nabídku také otevře. Takto mohou nabídky hostovat joysticky, volanty a další zařízení, která nejsou gamepady.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Vstup kliknutí</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Tlačítko, které používají režimy spuštění Při kliknutí a Při uvolnění kliknutí; lze ho zaznamenat z libovolného přiřazeného zařízení. Prázdné ponechá výchozí volbu hostitele: kliknutí páčkou nebo kliknutí touchpadem. Otevírání volbou Vlastní osy žádné výchozí nemá, takže pro tyto režimy spuštění nějaké zaznamenejte.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(výchozí podle hostitele)</value></data>
@@ -5613,7 +5614,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Zvolte vrstvu, která tuto nabídku povoluje. Libovolná vrstva i Základ ji povolují i pod jinými aktivními vrstvami. Pojmenovaná vrstva se musí shodovat s právě aktivní vrstvou.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (není v tomto slotu uvedena)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Vrstva drží nabídku otevřenou</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Nechá tuto nabídku otevřenou, dokud je její pojmenovaná vrstva aktivní. Zvýraznění řídí vybraný fyzický vstup. Libovolná vrstva a Základ používají běžné otevírání plochou.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Nechá tuto nabídku otevřenou, dokud je její pojmenovaná vrstva aktivní. Zvýraznění řídí vybraný fyzický vstup. Libovolná vrstva a Základ otevírají nabídku tak, jak nastavují řádky bloku „Otevření“.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Řídit pomocí</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fyzický vstup, který řídí zvýrazněnou buňku, dokud vrstva drží tuto nabídku otevřenou.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Čte se z fyzických ovladačů přiřazených k tomuto slotu. Nabídku otevírá vrstva a tento vstup ji řídí. Výstup nabídky určují její buňky.</value></data>

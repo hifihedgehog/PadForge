@@ -3274,7 +3274,7 @@
   "Views/PadPage.xaml \u003CTextBlock\u003E Text:HostInputCaption = Asks/SendsInput",
   "Views/PadPage.xaml \u003CComboBox\u003E ItemsSource:HostOptions = Asks/SendsInput",
   "Views/PadPage.xaml \u003CButton\u003E Content:HostRecordIcon = Asks/SendsInput",
-  "Views/PadPage.xaml \u003CButton\u003E tooltip:Menu_Reset_HostInput = Asks/SendsInput",
+  "Views/PadPage.xaml \u003CButton\u003E Command:ResetHostCommand = Asks/SendsInput",
   "Views/PadPage.xaml \u003CComboBox\u003E tooltip:Menu_CustomAxis_Tip = Asks/SendsInput",
   "Views/PadPage.xaml \u003CButton\u003E Content:CustomXRecordIcon = Asks/SendsInput",
   "Views/PadPage.xaml \u003CTextBlock\u003E Text:CustomXSubtitle = Asks/SendsInput",

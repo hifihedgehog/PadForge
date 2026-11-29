@@ -4595,6 +4595,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>重置加入摆动</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>重置样式</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>重置打开方式</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>重置操控输入</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>重置自定义 X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>重置自定义 Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>重置点击</value></data>
@@ -5125,7 +5126,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>松手时触发一次:在单元格高亮时抬起手指离开触摸板,或让摇杆弹回中心。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>单元格高亮期间绑定一直保持按下。无需按压。</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>添加一个中心单元格,摇杆或手指停在触发死区内时选中它。</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>对摇杆而言,决定推动多远后菜单打开并高亮环上的单元格。在径向菜单中,它同时也是摇杆和触摸板的中心区域:在其内部,若存在中心单元格则选中它。</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>对摇杆而言,决定推动多远后高亮环上的单元格,以及在“打开方式”为空时打开菜单。在径向菜单中,它同时也是摇杆和触摸板的中心区域:在其内部,若存在中心单元格则选中它。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>在屏幕悬浮层上绘制每个单元格的标签。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>在网页控制器上显示</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>将此菜单显示为网页控制器“Web Menus”布局中的一页。点按图块即可触发其单元格。</value></data>
@@ -5138,7 +5139,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>自定义轴</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>操控轴X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>操控轴Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>录制任意两个轴来操控菜单:推过触发死区即可打开。摇杆、方向盘等非手柄设备就是通过这种方式承载菜单的。</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>录制任意两个轴来操控菜单,每个轴都推过激活死区。“打开方式”为空时,这一推也会打开菜单。摇杆、方向盘等非手柄设备就是通过这种方式承载菜单的。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>点击输入</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「按下时」和「松开按压时」触发模式使用的按钮,可从任何已分配设备录制。留空则使用打开方式的默认值:摇杆按键或触摸板按键。自定义轴没有默认值,要使用这些模式请录制一个按钮。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(默认)</value></data>
@@ -5568,7 +5569,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>选择允许此菜单的层。“任意层”和“基础层”在其他层激活时同样允许。命名层必须与当前激活的层一致。</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0}（此插槽中不存在）</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>由层保持菜单打开</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>在命名层激活期间保持此菜单打开。所选的物理输入用于移动高亮。“任意层”和“基础层”按常规方式打开。</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>在命名层激活期间保持此菜单打开。所选的物理输入用于移动高亮。“任意层”和“基础层”按“打开方式”各行的设置打开菜单。</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操控输入</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>在层保持菜单打开期间，用于移动高亮单元格的物理输入。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>从分配给此插槽的物理控制器读取。层打开菜单，此输入进行操控。输出内容由其单元格决定。</value></data>

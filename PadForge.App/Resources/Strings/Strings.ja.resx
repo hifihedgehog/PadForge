@@ -4595,6 +4595,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>動きを加えるをリセット</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>スタイルをリセット</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>開くボタンをリセット</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>操作入力をリセット</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>カスタム X をリセット</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>カスタム Y をリセット</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>クリックをリセット</value></data>
@@ -5125,7 +5126,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>手を離した瞬間に1回発動します。セルがハイライトされた状態で、指をパッドから離すか、スティックを中央に戻します。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>セルがハイライトされている間ずっと割り当てが押されたままになります。クリックは不要です。</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>中央セルを追加します。スティックまたは指が作動デッドゾーン内にある間、中央セルが選択されます。</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>スティックでは、どれだけ倒すとメニューが開いてリングのセルがハイライトされるかを決めます。放射メニューでは、スティックとタッチパッドの両方で中央領域にもなります。その内側では、中央セルがあればそれが選択されます。</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>スティックでは、リングのセルがハイライトされるまでと、開く操作が空の間はメニューが開くまでに、どれだけ倒すかを決めます。放射メニューでは、スティックとタッチパッドの両方で中央領域にもなります。その内側では、中央セルがあればそれが選択されます。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>画面オーバーレイに各セルのラベルを描画します。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Web コントローラーに表示</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>このメニューを Web コントローラーの「Web Menus」レイアウトのページとして表示します。タイルをタップするとそのセルが実行されます。</value></data>
@@ -5138,7 +5139,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>カスタム軸</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>操作軸X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>操作軸Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>任意の2軸を記録してメニューを操作します。作動デッドゾーンを超えて倒すと開きます。ジョイスティックやホイールなど、ゲームパッド以外のデバイスはこの方法でメニューを操作します。</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>任意の2軸を記録してメニューを操作します。それぞれ起動デッドゾーンを超えて倒します。開く操作が空の間は、その入力でメニューも開きます。ジョイスティックやホイールなど、ゲームパッド以外のデバイスはこの方法でメニューを操作します。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>クリック入力</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「クリック時」と「クリックを離したとき」の発動モードが使うボタンで、割り当てられた任意のデバイスから記録できます。空欄なら開く操作の既定(スティッククリックまたはトラックパッドクリック)を使います。カスタム軸には既定がないため、これらのモードを使うにはボタンを記録してください。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(既定)</value></data>
@@ -5568,7 +5569,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>このメニューを許可するレイヤーを選びます。「すべてのレイヤー」と「ベース」は、他のレイヤーが有効なときも許可します。名前付きレイヤーは、現在有効なレイヤーと一致する必要があります。</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0}（このスロットにはありません）</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>レイヤーがメニューを開いたままにする</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>名前付きレイヤーが有効な間、このメニューを開いたままにします。選択した物理入力でハイライトを操作します。「すべてのレイヤー」と「ベース」は通常どおり開きます。</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>名前付きレイヤーが有効な間、このメニューを開いたままにします。選択した物理入力でハイライトを操作します。「すべてのレイヤー」と「ベース」では、開き方の各行の設定どおりにメニューを開きます。</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操作入力</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>レイヤーがメニューを開いている間、ハイライトされたセルを操作する物理入力です。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>このスロットに割り当てられた物理コントローラーから読み取ります。レイヤーがメニューを開き、この入力で操作します。出力内容はメニューのセルで決まります。</value></data>

@@ -2021,6 +2021,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Хөдөлгөөн нэмэхийг дахин тохируулах</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Хэв маягийг дахин тохируулах</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Нээх оролтыг дахин тохируулах</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Удирдах оролтыг дахин тохируулах</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Өөрийн X байрлалыг дахин тохируулах</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Өөрийн Y байрлалыг дахин тохируулах</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Товшилтыг дахин тохируулах</value></data>
@@ -4846,7 +4847,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Таныг суллахад нэг удаа ажиллана: нүд тодорсон үед хуруугаа самбараас өргөх эсвэл стикийг төв рүү буцаана.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Нүд тодорсон бүх хугацаанд холбоос дарагдсан байна. Товших шаардлагагүй.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Стик эсвэл хуруу «Идэвхжих үхсэн бүс» дотор байх үед сонгогдох төв нүд нэмнэ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стикийн хувьд цэс нээгдэж, цагирагийн нүд тодрохоос өмнө хэр хол түлхэхийг заана. Радиал цэсэнд энэ нь стик болон мэдрэгч самбарын аль алиных нь төв бүс юм: түүний дотор төв нүд байвал сонгогдоно.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стикийн хувьд цагирагийн нүд тодрохоос өмнө, мөн «Opens With» хоосон үед цэс нээгдэхээс өмнө хэр хол түлхэхийг заана. Радиал цэсэнд энэ нь стик болон мэдрэгч самбарын аль алиных нь төв бүс юм: түүний дотор төв нүд байвал сонгогдоно.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Нүд бүрийн шошгыг дэлгэц дээрх оверлейд зурна.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Веб контроллерт харуулах</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Энэ цэсийг веб контроллерын «Веб цэс» байрлалын хуудас болгон харуулна. Тэнд хавтан дээр товшиход түүний нүд ажиллана.</value></data>
@@ -4859,7 +4860,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Тусгай тэнхлэгүүд</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Удирдах X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Удирдах Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Цэсийг удирдах дурын хоёр тэнхлэгийг бичиж авна: нээхийн тулд «Идэвхжих үхсэн бүс»-ээс цааш түлхэнэ. Жойстик, жолоо болон бусад геймпад бус төхөөрөмжүүд ингэж цэс ашиглана.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Цэсийг удирдах дурын хоёр тэнхлэгийг бичиж авна: тэнхлэг бүрийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэнэ. «Opens With» хоосон үед энэ түлхэлт цэсийг бас нээнэ. Жойстик, жолоо болон бусад геймпад бус төхөөрөмжүүд ингэж цэс ашиглана.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Товшилтын оролт</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Товшиход» ба «Товшилт суллахад» горимуудын ашиглах товч бөгөөд оноосон дурын төхөөрөмжөөс бичиж авч болно. Хоосон бол эх оролтын үндсэн товчийг ашиглана: стик товшилт эсвэл мэдрэгч самбарын товшилт. «Тусгай тэнхлэгүүд»-ээр нээгддэг цэсэнд үндсэн товч байхгүй тул эдгээр горимыг ашиглахын тулд нэгийг бичиж авна уу.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(эх оролтын үндсэн)</value></data>
@@ -5252,7 +5253,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Энэ цэсийг зөвшөөрөх давхаргыг сонгоно уу. Дурын давхарга ба Суурь нь бусад идэвхтэй давхаргын үед ч зөвшөөрнө. Нэрлэсэн давхарга нь одоо идэвхтэй давхаргатай таарах ёстой.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (энэ слотод жагсаагдаагүй)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Давхарга цэсийг нээлттэй барина</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Нэрлэсэн давхарга нь идэвхтэй байх хугацаанд энэ цэсийг нээлттэй байлгана. Сонгосон физик оролт тодруулгыг удирдана. Дурын давхарга ба Суурь нь энгийн гадаргуугаар нээгдэнэ.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Нэрлэсэн давхарга нь идэвхтэй байх хугацаанд энэ цэсийг нээлттэй байлгана. Сонгосон физик оролт тодруулгыг удирдана. Дурын давхарга ба Суурь нь цэсийг «Нээгдэх» хэсгийн мөрүүдийн тохируулснаар нээнэ.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Удирдах оролт</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Давхарга энэ цэсийг нээлттэй барьж байх үед тодруулсан нүдийг удирдах физик оролт.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Энэ слотод хуваарилсан физик контроллеруудаас уншина. Давхарга цэсийг нээж, энэ оролт түүнийг удирдана. Цэс юу гаргахыг түүний нүднүүд заана.</value></data>

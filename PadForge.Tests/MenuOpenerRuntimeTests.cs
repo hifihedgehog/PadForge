@@ -264,6 +264,76 @@ namespace PadForge.Tests
         }
 
         [Fact]
+        public void AGridOnTheFaceButtons_StepsOnlyWhileOpensWithHoldsItOpen()
+        {
+            var def = ArrangeRing(KeyboardOpenPress.Press, MenuFireType.Click);
+            def.Kind = MenuKind.Grid;
+            def.HostDescriptor = "Gamepad Diamond";
+            var im = WiredManager();
+            var (ud, st) = AddPad(DevA);
+            // B is Button 1, the face buttons' right (GamepadDescriptorTests).
+            void Poll(bool b4, bool b5, bool right)
+            {
+                st.Buttons[4] = b4;
+                st.Buttons[5] = b5;
+                st.Buttons[1] = right;
+                im.UpdateMenuContexts(ud, st);
+                _now += 5;
+            }
+
+            Poll(false, false, false);
+            Poll(false, false, true);
+            Assert.False(Fired(im, 0));
+            Assert.Null(im.ActiveMenuOverlay);
+
+            Poll(false, false, false);
+            Poll(true, true, false);
+            Poll(false, false, false);
+            Assert.NotNull(im.ActiveMenuOverlay);
+
+            Poll(false, false, true);
+            Assert.True(Fired(im, 0));
+            Assert.NotNull(im.ActiveMenuOverlay);
+        }
+
+        [Fact]
+        public void ARingOnATouchpad_OpensOnlyByOpensWith_AndALiftFiresWhileItStaysOpen()
+        {
+            var def = ArrangeRing(KeyboardOpenPress.Press, MenuFireType.TouchRelease);
+            def.HostDescriptor = "Touchpad 0";
+            var im = WiredManager();
+            var (ud, st) = AddPad(DevA);
+            st.Touchpads = new[] { new TouchpadInputState(2) };
+            var pad = st.Touchpads[0];
+            // A finger on the right of the pad points at ring cell 2.
+            void Poll(bool b4, bool b5, bool touch)
+            {
+                st.Buttons[4] = b4;
+                st.Buttons[5] = b5;
+                pad.FingerDown[0] = touch;
+                pad.FingerX[0] = 1f;
+                pad.FingerY[0] = 0.5f;
+                im.UpdateMenuContexts(ud, st);
+                _now += 5;
+            }
+
+            Poll(false, false, false);
+            Poll(false, false, true);
+            Assert.Null(im.ActiveMenuOverlay);
+            Poll(false, false, false);
+            Assert.False(Fired(im, 2));
+
+            Poll(true, true, false);
+            Poll(false, false, false);
+            Assert.NotNull(im.ActiveMenuOverlay);
+            Poll(false, false, true);
+            Assert.Equal(2, im.ActiveMenuOverlay.HoveredIndex);
+            Poll(false, false, false);
+            Assert.True(Fired(im, 2));
+            Assert.NotNull(im.ActiveMenuOverlay);
+        }
+
+        [Fact]
         public void AHotbarsShowOrHide_TakesTwoHeldTogether()
         {
             var def = ArrangeRing(KeyboardOpenPress.Press, MenuFireType.Click);

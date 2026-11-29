@@ -2021,6 +2021,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Repor Adicionar movimento</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Repor estilo</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Repor Abre com</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Repor Conduzir com</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Repor X personalizado</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Repor Y personalizado</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Repor clique</value></data>
@@ -4846,7 +4847,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Dispara uma vez quando larga: levante o dedo do painel ou deixe o manípulo voltar ao centro enquanto uma célula estiver destacada.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>A associação fica premida durante todo o tempo em que a célula estiver destacada. Não é preciso clicar.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Adiciona uma célula central, selecionada enquanto o manípulo ou o dedo estiver dentro da Zona morta de ativação.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Nos manípulos, quanto é preciso empurrar antes de o menu abrir e as células do anel ficarem destacadas. Nos menus radiais, é também a região central tanto para manípulos como para painéis táteis: dentro dela, é selecionada a célula central, quando existe.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Nos manípulos, quanto é preciso empurrar antes de as células do anel ficarem destacadas e, enquanto Opens With estiver vazio, antes de o menu abrir. Nos menus radiais, é também a região central tanto para manípulos como para painéis táteis: dentro dela, é selecionada a célula central, quando existe.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Desenha a etiqueta de cada célula na sobreposição no ecrã.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostrar no comando web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Mostra este menu como uma página da disposição Menus web do comando web, onde um toque num mosaico dispara a respetiva célula.</value></data>
@@ -4859,7 +4860,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eixos personalizados</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Direção X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Direção Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grave dois eixos quaisquer para conduzir o menu: empurre para lá da Zona morta de ativação para o abrir. É assim que os joysticks, os volantes e outros dispositivos que não são gamepads alojam menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grave dois eixos quaisquer para conduzir o menu, cada um empurrado para lá da Zona morta de ativação. Enquanto Opens With estiver vazio, esse movimento também abre o menu. É assim que os joysticks, os volantes e outros dispositivos que não são gamepads alojam menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada de clique</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>O botão usado pelos modos de disparo “Ao clicar” e “Ao soltar o clique”, que pode ser gravado a partir de qualquer dispositivo atribuído. Vazio mantém o predefinido do anfitrião: o clique do manípulo ou o clique do trackpad. As aberturas por “Eixos personalizados” não têm um predefinido, por isso grave um para usar esses modos de disparo.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(predefinido do anfitrião)</value></data>
@@ -5269,7 +5270,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Escolha a camada que permite este menu. “Qualquer camada” e “Base” permitem-no ambas sob outras camadas ativas. Uma camada com nome tem de corresponder à camada atualmente ativa.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (não consta deste slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>A camada mantém o menu aberto</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mantém este menu aberto enquanto a respetiva camada com nome estiver ativa. A entrada física selecionada conduz o destaque. “Qualquer camada” e “Base” usam a abertura normal pela superfície.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Mantém este menu aberto enquanto a respetiva camada com nome estiver ativa. A entrada física selecionada conduz o destaque. “Qualquer camada” e “Base” abrem o menu como definem as linhas de Abertura.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Conduzir com</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>A entrada física que conduz a célula destacada enquanto a camada mantém este menu aberto.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lida a partir dos comandos físicos atribuídos a este slot. A camada abre o menu e esta entrada condu-lo. As células do menu indicam o que ele emite.</value></data>

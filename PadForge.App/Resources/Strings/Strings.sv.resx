@@ -2322,6 +2322,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Återställ Lägg till rörelse</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Återställ stil</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Återställ Öppnas med</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Återställ Styr med</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Återställ anpassat X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Återställ anpassat Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Återställ klick</value></data>
@@ -5181,7 +5182,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Utlöses en gång när du släpper: lyft fingret från plattan, eller låt spaken fjädra tillbaka till mitten medan en cell är markerad.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Bindningen hålls hela tiden medan cellen är markerad. Inget klick behövs.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Lägger till en mittcell, som väljs medan spaken eller fingret vilar inom Aktiveringsdödzon.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>För spakar: hur långt du måste föra spaken innan menyn öppnas och ringens celler markeras. På radiella menyer är det också mittområdet för både spakar och styrplattor: inom det väljs mittcellen när det finns en.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>För spakar: hur långt du måste föra spaken innan ringens celler markeras, och innan menyn öppnas medan Öppnas med är tomt. På radiella menyer är det också mittområdet för både spakar och styrplattor: inom det väljs mittcellen när det finns en.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Rita varje cells etikett på överlägget på skärmen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Visa på webbhandkontrollen</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Visar den här menyn som en sida i webbhandkontrollens layout Webbmenyer, där ett tryck på en ruta utlöser dess cell.</value></data>
@@ -5194,7 +5195,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Anpassade axlar</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Styr X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Styr Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Spela in två valfria axlar för att styra menyn: för dem förbi Aktiveringsdödzon för att öppna den. Det är så joystickar, rattar och andra enheter som inte är handkontroller kan styra menyer.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Spela in två valfria axlar för att styra menyn, var och en förd förbi Aktiveringsdödzon. Medan Öppnas med är tomt öppnar den förflyttningen också menyn. Det är så joystickar, rattar och andra enheter som inte är handkontroller kan styra menyer.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klickinmatning</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Den knapp som utlösningslägena Vid klick och Vid klicksläpp använder, kan spelas in från valfri tilldelad enhet. Tomt behåller värdens standard: spakklicket eller styrplatteklicket. Öppnare med Anpassade axlar har ingen standard, så spela in en för att använda de utlösningslägena.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(värdens standard)</value></data>
@@ -5613,7 +5614,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Välj det lager som tillåter den här menyn. Alla lager och Bas tillåter den båda under andra aktiva lager. Ett namngivet lager måste stämma med det lager som är aktivt just nu.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (finns inte på den här platsen)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Lagret håller menyn öppen</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Håll den här menyn öppen medan dess namngivna lager är aktivt. Den valda fysiska inmatningen styr markeringen. Alla lager och Bas använder vanlig öppning via ytan.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Håll den här menyn öppen medan dess namngivna lager är aktivt. Den valda fysiska inmatningen styr markeringen. Alla lager och Bas öppnar menyn på det sätt som raderna under Öppnas anger.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Styr med</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Den fysiska inmatning som styr den markerade cellen medan lagret håller den här menyn öppen.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Läses av från de fysiska handkontroller som är tilldelade den här platsen. Lagret öppnar menyn, och den här inmatningen styr den. Menyns celler anger vad den matar ut.</value></data>

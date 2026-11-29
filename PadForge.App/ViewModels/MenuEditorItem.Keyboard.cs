@@ -161,6 +161,7 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(IsRingOrGrid));
             OnPropertyChanged(nameof(HostInputLabel));
             OnPropertyChanged(nameof(HostInputTip));
+            OnPropertyChanged(nameof(HostResetTip));
             RefreshHostOptions();
             RebuildKeyboardControls();
             RaiseOpenerDependents();

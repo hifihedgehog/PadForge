@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Hareket ekle ayarını sıfırla</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Stili sıfırla</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Açan girişi sıfırla</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Yönlendiren girişi sıfırla</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Özel X değerini sıfırla</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Özel Y değerini sıfırla</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Tıklamayı sıfırla</value></data>
@@ -5181,7 +5182,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Bıraktığınızda bir kez tetiklenir: bir hücre vurgulanmışken parmağınızı yüzeyden kaldırın veya çubuğun merkeze dönmesine izin verin.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Atama, hücre vurgulandığı sürece basılı tutulur. Tıklama gerekmez.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Çubuk veya parmak Devreye girme ölü bölgesinin içinde dururken seçilen bir merkez hücre ekler.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Çubuklarda, menü açılmadan ve halka hücreleri vurgulanmadan önce ne kadar itilmesi gerektiği. Dairesel menülerde ayrıca hem çubuklar hem dokunmatik yüzeyler için merkez bölgesidir: içindeyken, varsa merkez hücre seçilir.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Çubuklarda, halka hücreleri vurgulanmadan ve Açan giriş boşken menü açılmadan önce ne kadar itilmesi gerektiği. Dairesel menülerde ayrıca hem çubuklar hem dokunmatik yüzeyler için merkez bölgesidir: içindeyken, varsa merkez hücre seçilir.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Her hücrenin etiketini ekran kaplamasında gösterir.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Web kontrolcüsünde göster</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Bu menüyü web kontrolcüsünün Web menüleri düzeninde bir sayfa olarak gösterir. Bir döşemeye dokunmak o hücreyi tetikler.</value></data>
@@ -5194,7 +5195,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Özel eksenler</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Yönlendirme X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Yönlendirme Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menüyü yönlendirmek için herhangi iki ekseni kaydedin: açmak için Devreye girme ölü bölgesinin ötesine itin. Joystickler, direksiyonlar ve oyun kumandası olmayan diğer cihazlar menüleri bu şekilde barındırır.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menüyü yönlendirmek için herhangi iki ekseni kaydedin, her biri Devreye girme ölü bölgesinin ötesine itilir. Açan giriş boşken bu itme menüyü de açar. Joystickler, direksiyonlar ve oyun kumandası olmayan diğer cihazlar menüleri bu şekilde barındırır.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Tıklama girişi</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Tıklayınca ve Tıklama bırakılınca tetikleme modlarının kullandığı düğme. Atanmış herhangi bir cihazdan kaydedilebilir. Boş bırakılırsa barındıranın varsayılanı kullanılır: çubuk tıklaması veya dokunmatik yüzey tıklaması. Özel eksenler açıcılarının varsayılanı yoktur, bu yüzden o tetikleme modlarını kullanmak için bir düğme kaydedin.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(barındıran varsayılanı)</value></data>
@@ -5613,7 +5614,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Bu menüye izin veren katmanı seçin. Herhangi bir katman ve Temel seçeneklerinin ikisi de menüye diğer etkin katmanlar altında izin verir. Adlandırılmış bir katmanın o anda etkin olan katmanla eşleşmesi gerekir.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (bu yuvada listelenmiyor)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Katman menüyü açık tutar</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Adlandırılmış katmanı etkinken bu menüyü açık tutar. Seçili fiziksel giriş vurguyu yönlendirir. Herhangi bir katman ve Temel, normal yüzeyle açmayı kullanır.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Adlandırılmış katmanı etkinken bu menüyü açık tutar. Seçili fiziksel giriş vurguyu yönlendirir. Herhangi bir katman ve Temel, menüyü Açılış satırlarının belirlediği şekilde açar.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Yönlendiren giriş</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Katman bu menüyü açık tutarken vurgulanan hücreyi yönlendiren fiziksel giriş.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış fiziksel kontrolcülerden okunur. Menüyü katman açar, bu giriş de onu yönlendirir. Çıkışını menünün hücreleri belirler.</value></data>

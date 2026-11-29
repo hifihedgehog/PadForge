@@ -2322,6 +2322,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Đặt lại Thêm chuyển động</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Đặt lại kiểu</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Đặt lại Mở bằng</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Đặt lại Điều hướng bằng</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Đặt lại X tùy chỉnh</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Đặt lại Y tùy chỉnh</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Đặt lại nhấp</value></data>
@@ -5181,7 +5182,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Kích hoạt một lần khi bạn buông ra: nhấc ngón tay khỏi bàn cảm ứng, hoặc để cần analog bật về giữa trong lúc một ô đang được tô sáng.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Phép gán được giữ suốt thời gian ô được tô sáng. Không cần nhấp.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Thêm một ô giữa, được chọn khi cần analog hoặc ngón tay nằm trong Vùng chết kích hoạt.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Với cần analog, phải đẩy bao xa thì menu mới mở và các ô trên vòng mới được tô sáng. Trên menu vòng tròn, đây cũng là vùng giữa cho cả cần analog và bàn cảm ứng: bên trong vùng này, ô giữa được chọn nếu có.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Với cần analog, phải đẩy bao xa thì các ô trên vòng mới được tô sáng, và thì menu mới mở khi Mở bằng để trống. Trên menu vòng tròn, đây cũng là vùng giữa cho cả cần analog và bàn cảm ứng: bên trong vùng này, ô giữa được chọn nếu có.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vẽ nhãn của từng ô trên lớp phủ màn hình.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Hiện trên tay cầm web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Hiện menu này như một trang trong bố cục Menu web của tay cầm web, nơi chạm vào một ô xếp sẽ kích hoạt ô tương ứng.</value></data>
@@ -5194,7 +5195,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Trục tùy chỉnh</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Điều hướng X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Điều hướng Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ghi hai trục bất kỳ để điều hướng menu: đẩy vượt quá Vùng chết kích hoạt để mở. Đây là cách joystick, vô lăng và các thiết bị không phải tay cầm mở menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ghi hai trục bất kỳ để điều hướng menu, mỗi trục được đẩy vượt quá Vùng chết kích hoạt. Khi Mở bằng để trống, cú đẩy đó cũng mở menu. Đây là cách joystick, vô lăng và các thiết bị không phải tay cầm mở menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Đầu vào nhấp</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Nút mà các thời điểm kích hoạt Khi nhấp và Khi thả nhấp sử dụng, có thể ghi từ bất kỳ thiết bị đã gán nào. Để trống sẽ giữ mặc định của đầu vào mở menu: nhấp cần hoặc nhấp bàn cảm ứng. Kiểu mở bằng Trục tùy chỉnh không có mặc định, vì vậy hãy ghi một nút để dùng các thời điểm kích hoạt đó.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(mặc định của đầu vào mở)</value></data>
@@ -5613,7 +5614,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Chọn lớp cho phép menu này. Bất kỳ lớp nào và Cơ sở đều cho phép nó bên dưới các lớp đang hoạt động khác. Một lớp có tên phải khớp với lớp đang hoạt động hiện tại.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (không có trong danh sách của khe này)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Lớp giữ menu mở</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Giữ menu này mở khi lớp có tên của nó đang hoạt động. Đầu vào vật lý đã chọn điều hướng phần tô sáng. Bất kỳ lớp nào và Cơ sở dùng cách mở bằng bề mặt thông thường.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Giữ menu này mở khi lớp có tên của nó đang hoạt động. Đầu vào vật lý đã chọn điều hướng phần tô sáng. Bất kỳ lớp nào và Cơ sở mở menu theo cách các hàng trong Cách mở đã đặt.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Điều hướng bằng</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Đầu vào vật lý điều hướng ô được tô sáng trong khi lớp giữ menu này mở.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Được đọc từ các tay cầm vật lý đã gán cho khe này. Lớp mở menu, và đầu vào này điều hướng nó. Các ô của menu cho biết menu xuất ra gì.</value></data>

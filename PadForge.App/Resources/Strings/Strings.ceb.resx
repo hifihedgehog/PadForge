@@ -5048,4 +5048,5 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagduso sa {0} moabli sa menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpislit sa {0} moabli sa menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang paghikap sa {0} moabli sa menu</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset ang Igiya gamit ang</value></data>
 </root>

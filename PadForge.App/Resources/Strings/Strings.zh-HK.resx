@@ -2322,6 +2322,7 @@
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>重設加入擺動</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>重設樣式</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>重設開啟方式</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>重設操控輸入</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>重設自訂 X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>重設自訂 Y</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>重設點擊</value></data>
@@ -5181,7 +5182,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>放手時觸發一次：在格子被醒目提示時，把手指提離觸控板，或讓搖桿彈回中心。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>格子被醒目提示期間，綁定會一直保持。無需點擊。</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>加入一個中央格，搖桿或手指停留在啟動死區內時便會選取它。</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>就搖桿而言，是要推多遠選單才會開啟、環上的格子才會醒目提示。在徑向選單上，它亦是搖桿和觸控板的中央區域：在此區域內，若有中央格便會選取它。</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>就搖桿而言，是要推多遠環上的格子才會醒目提示，而在「開啟方式」留空時，亦是要推多遠選單才會開啟。在徑向選單上，它亦是搖桿和觸控板的中央區域：在此區域內，若有中央格便會選取它。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>在熒幕上的重疊介面繪畫每一格的標籤。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>在網頁控制器上顯示</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>把此選單顯示為網頁控制器「網頁選單」配置中的一頁，輕按方塊便會觸發其格子。</value></data>
@@ -5194,7 +5195,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>自訂軸</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>操控 X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>操控 Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>錄製任何兩個軸來操控選單：推過啟動死區便會開啟。操縱桿、方向盤和其他非遊戲控制器裝置就是這樣使用選單的。</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>錄製任何兩個軸來操控選單，每個軸都要推過啟動死區。「開啟方式」留空時，這個推動亦會開啟選單。操縱桿、方向盤和其他非遊戲控制器裝置就是這樣使用選單的。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>點擊輸入</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「點擊時」和「放開點擊時」觸發模式所用的按鈕，可從任何已指派的裝置錄製。留空會沿用開啟來源的預設值：搖桿點擊或軌跡板點擊。以「自訂軸」開啟時沒有預設值，因此要使用這些觸發模式便須錄製一個按鈕。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>（開啟來源預設）</value></data>
@@ -5613,7 +5614,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>選擇容許此選單的層。「任何層」和「基礎層」在其他層生效時同樣容許此選單。已命名的層則必須與目前生效的層相符。</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0}（不在此插槽的清單內）</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>由層保持選單開啟</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>在其已命名的層生效期間保持此選單開啟。所選的實體輸入會操控醒目提示。「任何層」和「基礎層」則使用一般的表面開啟方式。</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>在其已命名的層生效期間保持此選單開啟。所選的實體輸入會操控醒目提示。「任何層」和「基礎層」則按「開啟」各列的設定來開啟選單。</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操控輸入</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>層保持此選單開啟期間，用來操控醒目提示格子的實體輸入。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>從指派到此插槽的實體控制器讀取。層負責開啟選單，而此輸入負責操控。選單的格子決定其輸出。</value></data>

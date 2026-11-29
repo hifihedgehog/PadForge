@@ -385,6 +385,32 @@ public sealed class ScreenColorSettleTests : IDisposable
         Assert.Equal(62 + 3 * 5, ran);
     }
 
+    /// <summary>A resistance under one step of its force byte writes a block
+    /// of force 0, which differs from no block, so its start and its end
+    /// each wake a settled Screen Color's sleeping timer and write at their
+    /// own tick.</summary>
+    [Fact]
+    public void ASteeringResistanceUnderOneStep_WakesASettledScreenColor_AsItStartsAndEnds()
+    {
+        void Scenario(int t, Run run)
+        {
+            switch (t)
+            {
+                case 3: run.Show(0x204060); break;
+                case 120: run.Steer = 0.002f; break;
+                case 140: run.Steer = 0f; break;
+            }
+        }
+        var before = Play(asBefore: true, false, 180, Scenario, out _, PollsOnTheScenarioClock);
+        var now = Play(asBefore: false, sleeps: true, 180, Scenario, out int ran, PollsOnTheScenarioClock);
+        Compare(before, now);
+        Assert.True(Holds(before[120], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(0)), "the old path wrote no block of force 0");
+        Assert.True(now[120].Length > 0, "tick 120 wrote nothing");
+        Assert.True(now[140].Length > 0, "tick 140 wrote nothing");
+        Assert.False(Holds(now[140], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(0)), "the release kept the block");
+        Assert.Equal(62 + 2 * 5, ran);
+    }
+
     /// <summary>On a slot whose lighting keeps no timer, the resistance reaches
     /// the triggers at the next tick, its release follows, and once the force
     /// holds still the timer stops again.</summary>

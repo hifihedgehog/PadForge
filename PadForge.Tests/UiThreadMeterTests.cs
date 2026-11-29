@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Windows.Threading;
@@ -16,6 +17,9 @@ namespace PadForge.Tests
     /// </summary>
     public class UiThreadMeterTests
     {
+        /// <summary>The longest a test waits for work on the thread pool.</summary>
+        private static readonly TimeSpan Bound = TimeSpan.FromSeconds(30);
+
         private static void RunSta(Action body)
         {
             Exception failure = null;
@@ -28,7 +32,7 @@ namespace PadForge.Tests
             t.SetApartmentState(ApartmentState.STA);
             t.IsBackground = true;
             t.Start();
-            Assert.True(t.Join(30000), "STA test body timed out");
+            Assert.True(t.Join(Bound + Bound), "STA test body timed out");
             if (failure != null) throw failure;
         }
 
@@ -72,9 +76,15 @@ namespace PadForge.Tests
             Assert.False(attached);
         }
 
+        /// <summary>The first report waits for a thread pool item that
+        /// measures the clock and then for a pool timer, so in a full run with
+        /// the pool backed up it can come after any fixed wait. The test looks
+        /// for the line until it is there or <see cref="Bound"/> runs out: a
+        /// fixed 1.5 s found none in a full run on 2026-11-29 and passed alone.</summary>
         [Fact]
         public void Attached_it_writes_a_line_naming_the_timer_that_ran()
         {
+            string line = null;
             RunSta(() =>
             {
                 var d = Dispatcher.CurrentDispatcher;
@@ -86,15 +96,21 @@ namespace PadForge.Tests
                     timer.Tick += TimerForTheLineTest;
                     timer.Start();
                     var frame = new DispatcherFrame();
-                    var stop = new DispatcherTimer(DispatcherPriority.Normal, d) { Interval = TimeSpan.FromMilliseconds(1500) };
-                    stop.Tick += (_, _) => { stop.Stop(); timer.Stop(); frame.Continue = false; };
-                    stop.Start();
+                    var waited = Stopwatch.StartNew();
+                    var look = new DispatcherTimer(DispatcherPriority.Normal, d) { Interval = TimeSpan.FromMilliseconds(50) };
+                    look.Tick += (_, _) =>
+                    {
+                        line = TheLineNamingTheTimer();
+                        if (line == null && waited.Elapsed < Bound) return;
+                        look.Stop();
+                        timer.Stop();
+                        frame.Continue = false;
+                    };
+                    look.Start();
                     Dispatcher.PushFrame(frame);
                 }
                 finally { UiThreadMeter.Detach(); }
             });
-            string line = PadForge.Engine.SdlDiagLog.Snapshot().Split('\n')
-                .FirstOrDefault(l => l.Contains("UITHREAD ") && l.Contains("timer 10ms UiThreadMeterTests.TimerForTheLineTest"));
             Assert.NotNull(line);
             Assert.Matches(@"cpu=\d+\.\d\dms self=\d+\.\d\dms times=", line);
             Assert.Contains(" | msg n=", line);
@@ -102,6 +118,9 @@ namespace PadForge.Tests
         }
 
         private static void TimerForTheLineTest(object sender, EventArgs e) { }
+
+        private static string TheLineNamingTheTimer() => PadForge.Engine.SdlDiagLog.Snapshot().Split('\n')
+            .FirstOrDefault(l => l.Contains("UITHREAD ") && l.Contains("timer 10ms UiThreadMeterTests.TimerForTheLineTest"));
 
         [Fact]
         public void The_line_lists_each_kind_dearest_first_and_empties_the_window()

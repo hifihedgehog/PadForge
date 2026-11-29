@@ -618,19 +618,31 @@ namespace PadForge.Tests
             Assert.InRange(second - first, 2, 15);
         }
 
-        /// <summary>A release 1 ms after a press, on a 240 Hz display drawn
-        /// at 60 frames a second: the press shows at once, and the release
-        /// waits for the next frame on the high-resolution frame timer, armed
-        /// for that frame's own deadline, never on SetTimer's 15.6 ms steps.
-        /// The two presents stand at least a frame apart. How late a busy PC
-        /// wakes the thread is not the overlay's to pin, so no upper bound is
-        /// read off the real clock.</summary>
+        /// <summary>A release before its frame is due, on a 240 Hz display
+        /// drawn at 60 frames a second: the press shows at once, and the
+        /// release waits for the next frame on the high-resolution frame
+        /// timer, armed for that frame's own deadline, never on SetTimer's
+        /// 15.6 ms steps. The frames' clock is held through the press and the
+        /// release, so the release always comes before its frame is due,
+        /// however late a busy PC runs the overlay's thread: on the real
+        /// clock a release the thread took after the deadline was drawn at
+        /// once, which is right, and armed no timer. The clock then passes
+        /// the deadline, and the real timer, set for the frame's own
+        /// interval, draws the release. The two presents stand at least a
+        /// frame apart on the real clock. How late a busy PC wakes the thread
+        /// is not the overlay's to pin, so no upper bound is read.</summary>
         [Fact]
         public void AFrameDueBetweenReports_IsDrawnAtItsDeadline()
         {
             var pad = TouchPlayTests.Gamepad();
             var device = DeviceOf(pad);
-            var host = new TouchControllerOverlay(() => null) { CoveredForTest = () => false, RefreshForTest = () => 240 };
+            long clock = 1_000_000;
+            var host = new TouchControllerOverlay(() => null)
+            {
+                ClockForTest = () => Interlocked.Read(ref clock),
+                CoveredForTest = () => false,
+                RefreshForTest = () => 240,
+            };
             host.PointerSeam = id => _pointers.TryGetValue(id, out var p)
                 ? new TouchControllerOverlay.PointerReading(p.X, p.Y, p.Flags, p.Source) : null;
             host.Attach(_commands);
@@ -650,20 +662,29 @@ namespace PadForge.Tests
             {
                 lock (at) at.Clear();
                 lock (armed) armed.Clear();
-                // A frame of quiet first, so the press draws at once.
-                var settle = System.Diagnostics.Stopwatch.StartNew();
-                while (settle.Elapsed.TotalMilliseconds < 20) Thread.Sleep(1);
+                // A quiet tenth of a second on the frames' clock first, so the
+                // press draws at once. The clock then holds still.
+                Interlocked.Add(ref clock, 100);
+                long pressedAt = Interlocked.Read(ref clock);
                 Down(host, w.Hwnd, 10 + trial, ax, ay);
                 Up(host, w.Hwnd, 10 + trial);
                 Assert.False(device.PeekState().Buttons[0]);
                 var wait = System.Diagnostics.Stopwatch.StartNew();
+                while (wait.Elapsed.TotalMilliseconds < 500) { lock (armed) if (armed.Count >= 1) break; Thread.Sleep(0); }
+                lock (armed)
+                {
+                    Assert.True(armed.Count >= 1, "the release's frame was not put on the high-resolution timer");
+                    Assert.All(armed, due => Assert.InRange(due, pressedAt + 1, pressedAt + 17));
+                }
+                // The frame's deadline passes, and the timer draws the release.
+                Interlocked.Add(ref clock, 20);
+                wait.Restart();
                 while (wait.Elapsed.TotalMilliseconds < 500) { lock (at) if (at.Count >= 2) break; Thread.Sleep(0); }
                 lock (at)
                 {
                     Assert.True(at.Count >= 2, "the release was never drawn");
                     gaps.Add((at[1] - at[0]) * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
                 }
-                lock (armed) Assert.True(armed.Count >= 1, "the release's frame was not put on the high-resolution timer");
             }
             Assert.All(gaps, g => Assert.True(g >= 15.5, "two presents stood " + g + " ms apart, less than a frame"));
             Assert.False(host.LooksForTest()[a].Pressed);

@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Бичих</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Бичиж байна…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Цэвэрлэх</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Нэмэгдүүлэх</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Багасгах</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Дээш гүйлгэх</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Доош гүйлгэх</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Зүүн тийш гүйлгэх</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Баруун тийш гүйлгэх</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Хуудас дээш</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Хуудас доош</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Хуудас зүүн тийш</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Хуудас баруун тийш</value></data>
   <data name="Common_None" xml:space="preserve"><value>Байхгүй</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>мс</value></data>
   <data name="Common_Min" xml:space="preserve"><value>мин</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Баримт бичгээс “{0}” хайх</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Виртуал контроллерийг устгах</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Бүтэн дэлгэц</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Жижигрүүлэх</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Томруулах</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Сэргээх</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge-ийг харуулах</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Виртуал контроллер {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Хөдөлгүүр зогссон</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Линз ба гэрэлтүүлэг цонхон болон хүрээгүй горимтой тоглоомын дээр харагдах бөгөөд товшилт түүгээр нэвтэрч өнгөрнө. Бүтэн дэлгэц горим нь Windows-ийн бүтэн дэлгэцийн томруулагчаар ажлын талбарыг бүхэлд нь томруулна. Макро томруулагчийг харуулах, нуух эсвэл зөвхөн дарж байх үед харуулж чадна.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Мэдрэгч дэлгэц дээр тоглоомын дээгүүр харагдах, таны бүтээсэн пад. Түүний элементүүд бусад контроллерын адил оноогдоно.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Мэдрэгч контроллер харуулах</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>{1} дээр «{0}» харуулж байна.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>{1} дээр «{0}» нуугдсан байна. Бариул дээр товшвол буцаж гарч ирнэ.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1} дээр «{0}» самбарыг байрлуулж байна.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Автоматжуулалт</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Гадны програмуудыг зөвшөөрөх</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Програмууд юу хийж болох</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Таныг хүлээж байна</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Үйл ажиллагаа</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Буцаах</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge файлыг хадгалж чадсангүй.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Унших буюу түүнээс дээш түвшний програм холбогдсон үед гарыг оролцуулан төхөөрөмж бүр дээр юу дарагдаж байгааг харна.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Залгаасууд</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Залгаасуудыг ажиллуулах</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Програм ба скриптүүд|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Бүх файл|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Зөвшөөрөөд дахин эхлүүлэх…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Хавтсанд харуулах</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Энэ гарын үсэг зурагчийн шинэ хувилбаруудад итгэх</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Хөдөлгүүртэй хамт эхэлнэ</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Эхлэхээс өмнө файлыг шалгаж байна</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>{0} кодоор дууссан. {1} с дараа дахин эхэлнэ.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Эхэлсэн боловч PadForge-д хэзээ ч холбогдоогүй. {0} секундын дараа дахин эхэлнэ.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} эхэлсэн боловч PadForge-д хэзээ ч холбогдоогүй.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Эхэлснээс хойш нэг минутын дараа зогсоосон, PadForge-д хэзээ ч холбогдоогүй</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Өөрчлөгдсөн</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge түүний тохиргоог уншиж чадсангүй: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Нэг минут хариу өгөөгүй тул зогсоосон</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Ажиллаж байх үед файл нь өөрчлөгдсөн</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>“{0}” профайл асаана: {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Бусад програм болон тоглоомуудын түшиглэдэг драйвер эсвэл HidHide-ийг өөрчилнө.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Use Only in PadForge тохиргоогоор дамжуулан аль програмууд төхөөрөмжийг уншиж болохыг өөрчилнө.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>«Зөвхөн PadForge-д ашиглах» тохиргоогоор дамжуулан аль програмууд төхөөрөмжийг уншиж болохыг өөрчилнө.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Контроллер тохируулах</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Төхөөрөмжийг олж, түүнд виртуал контроллер үүсгэж, оноогоод, тоглоомд хэрэгтэй зүйлсийг оноох.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Тоглоом яагаад миний контроллерыг харахгүй байна</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Мэдрэгч контроллер</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Бүрэн геймпад</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Уралдааны пад</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Гар компьютерын геймпад</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Төхөөрөмж алга</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” загварын файл алга эсвэл уншигдахгүй байна. Файл буцаж ирэх хүртэл PadForge Бараан загварыг харуулна.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” загварын файлд PadForge загвар алга. Файлд загвар орох хүртэл PadForge Бараан загварыг харуулна.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>“{0}” профайл өөрийн тоглоомын төрхийг харуулж байна. Өөр профайл идэвхтэй болоход таны загвар буцаж ирнэ.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge-ийн загварууд (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Оролтын хөдөлгүүр</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Уншилтын үйлдэл болон арын боловсруулалтыг тохируулах.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Техник хангамжийн дэмжлэг</value></data>
@@ -1613,12 +1634,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} холбогдсон</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Төхөөрөмж хайх</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Бүгд</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Бусад</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Chatpad-ыг унших</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Chatpad болон uDraw таблетуудыг унших</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Геймпадуудыг унших</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Хөгжмийн товчлууруудыг унших</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Энэ хулгана дээр чичиргээ тоглуулах</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Windows драйверийг сэргээх</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Windows-д буцааж өгөх</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>PadForge-ийн драйвер руу шилжих</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge chatpad-ыг уншихын тулд энэ контроллерийг Windows-ын WinUSB драйвер руу шилжүүлнэ. Үүний дараа контроллер зөвхөн PadForge ажиллаж байх үед ажиллах бөгөөд тоглоомууд түүнийг PadForge-ийн виртуал контроллероор дамжуулан харна. Энэ загварын залгаатай бүх контроллер хамт шилжих бөгөөд тус бүрийг слотод нь дахин оноох шаардлагатай. Windows драйверийг энэ хуудаснаас хүссэн үедээ сэргээж болно.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge chatpad болон uDraw таблетуудыг уншихын тулд энэ хүлээн авагчийг Windows-ын WinUSB драйвер руу шилжүүлнэ. Хүлээн авагч дээрх бүх контроллер болон чихэвч хамт шилжиж, зөвхөн PadForge ажиллаж байх үед ажиллах бөгөөд слотод нь дахин оноох шаардлагатай. Windows драйверийг энэ хуудаснаас хүссэн үедээ сэргээж болно.</value></data>
@@ -1633,6 +1656,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} Windows драйвер руугаа буцлаа.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Windows драйверийг сэргээж чадсангүй: {0}.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows нь {0} төхөөрөмжийг өөрийн драйвер руу нь буцаалаа. Дахин шилжүүлэхийн тулд Төхөөрөмжүүд хуудсанд үүнийг сонгоно уу.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} PadForge-ийн драйвер дээр байхаа больсон.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} PadForge-ийн драйвер дээр хэвээр байна. Windows-д буцааж өгөхийн тулд Төхөөрөмжүүд хуудсан дээр үүнийг сонгоно уу.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Зөвхөн PadForge-д ашиглах</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge энэ гарыг Windows-ийн WinUSB драйвер руу шилжүүлж, өөрөө уншина. Үүний дараа энэ хуудсан дээр түүний Windows драйверийг сэргээх хүртэл, PadForge хаалттай байсан ч Windows бүх програмд энэ гараар бичихээ болино. PadForge ажиллаж байх үед түүний оноолт ба макро ажилласаар байна.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge энэ хулганыг Windows-ийн WinUSB драйвер руу шилжүүлж, өөрөө уншина. Үүний дараа энэ хуудсан дээр түүний Windows драйверийг сэргээх хүртэл, PadForge хаалттай байсан ч Windows бүх програмд энэ хулганаар заагчийг хөдөлгөхөө болино. PadForge ажиллаж байх үед түүний оноолт ба макро ажилласаар байна.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge энэ мэдрэгч самбарыг HidHide ашиглан Windows-оос нууж, өөрөө уншина. Хөдөлгүүр ажиллаж байх үед энэ нь ямар ч програмд заагч хөдөлгөхгүй, товшихгүй, гүйлгэхгүй бөгөөд PadForge дотор түүний оноолт ажилласаар байна. Хөдөлгүүр зогсох эсвэл PadForge хаагдахад Windows түүнийг буцааж авна.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Эдгээр нь түүнтэй хамт Windows-оос гарна: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>хулгана</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>гар</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>медиа товчлуурууд</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>тэжээл ба унтах горимын товчлуурууд</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>тоглоомын контроллер</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>үйлдвэрлэгчийн програм хангамжтай холбох холбоос</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>ижил холболт дээрх бусад удирдлага</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>гар эсвэл хулгана</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>хулгана эсвэл мэдрэгч самбар</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Шилжүүлсний дараа PadForge үүнийг үлдээх эсэхийг асууж, {0} секундын дотор хэн ч хариулахгүй бол гарыг Windows-д буцааж өгнө.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Шилжүүлсний дараа PadForge үүнийг үлдээх эсэхийг асууж, {0} секундын дотор хэн ч хариулахгүй бол хулганыг Windows-д буцааж өгнө.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Шилжүүлсний дараа PadForge үүнийг үлдээх эсэхийг асууж, {0} секундын дотор хэн ч хариулахгүй бол мэдрэгч самбарыг Windows-д буцааж өгнө.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Энэ гарыг PadForge-д үлдээх үү?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Энэ хулганыг PadForge-д үлдээх үү?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Энэ мэдрэгч самбарыг PadForge-д үлдээх үү?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows одоо {0} төхөөрөмжөөр бичихгүй. Хэрэв та үүнийг хүсээгүй бол юу ч бүү хий, тэгвэл буцаж ирнэ.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows одоо {0} төхөөрөмжөөр заагч хөдөлгөхгүй. Хэрэв та үүнийг хүсээгүй бол юу ч бүү хий, тэгвэл буцаж ирнэ.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows одоо {0} төхөөрөмжөөр заагч хөдөлгөхгүй. Хэрэв та үүнийг хүсээгүй бол юу ч бүү хий, тэгвэл буцаж ирнэ.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>{0} секундын дараа буцааж өгнө</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>{0} секундын дараа буцааж өгнө</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Үлдээх</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Буцааж өгөх</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Эхлээд энэ загварын бусад гарыг салгана уу. Windows залгаатай бүх гарыг нэг дор PadForge-ийн драйвер руу шилжүүлж, тус бүрээр нь бичихээ болино.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>Шилжүүлгийг үлдээгээгүй тул {0} өөрийн Windows драйвер руу буцсан.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0} төхөөрөмжийг шилжүүлж байна…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Одоо {0} төхөөрөмжийг зөвхөн PadForge уншина.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge {0} төхөөрөмжийг Windows-оос авч чадсангүй.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} Windows-д буцаж ирлээ.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} төхөөрөмжийг Windows-д буцааж өгч чадсангүй.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>Шилжүүлгийг үлдээгээгүй тул {0} Windows-д буцаж ирлээ.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge {0} төхөөрөмжийг уншиж чадаагүй тул Windows үүнийг буцааж авсан.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Мэдрэгч самбарыг зөвхөн PadForge-д ашиглахын тулд HidHide суулгана уу.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Мэдрэгч самбарыг зөвхөн PadForge-д ашиглахын тулд Тохиргоо хэсэгт «Төхөөрөмжийг тоглоомоос нуух» тохиргоог асаана уу.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Мэдрэгч самбарыг зөвхөн PadForge-д ашиглахын тулд хөдөлгүүрийг эхлүүлнэ үү.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Энэ төхөөрөмж болон түүний тохиргоог хасах</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Төхөөрөмж хасах</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} төхөөрөмжийн жагсаалтаас хасагдаж, хадгалсан тохиргоо нь устгагдана.</value></data>
@@ -1775,6 +1839,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Чичиргээ SteelSeries GG доторх мэдрэгдэх эффектийн боловсруулагчаар дамжин тоглогдоно.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG мэдрэгдэх чичиргээтэй бүх Rival хулганыг нэг дор удирддаг тул Виртуал контроллер {0} дээрх нь тэдгээрийн чичиргээг тодорхойлно.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>SteelSeries GG-г хүлээж байна. GG ажиллаж эхэлмэгц чичиргээ тоглогдоно.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG ажиллаж байгаа ч PadForge-д хариу өгөхгүй байна. Хариу өгмөгц чичиргээ тоглогдоно.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Чичиргээ Razer Synapse-аар дамжин таны Razer Sensa HD төхөөрөмжүүд дээр тоглогдоно.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Razer Synapse 4 доторх Sensa HD Haptics-ийг хүлээж байна. Synapse дотор төхөөрөмжийн Haptic Source-ийг Sensa HD Games болгоно уу.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Зүүн гох</value></data>
@@ -1805,6 +1870,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Тоглогчийн дугаар гэж тохируулсан үед геймпад сул үедээ виртуал контроллерийнхоо тоглогчийн дугаарыг харуулна: гэрлийн зурвас дээр Sony-ийн тоглогчийн өнгө (1 цэнхэр, 2 улаан, 3 ногоон, 4 ягаан), DualSense дээр харгалзах тоглогчийн цэгүүд. Ижил виртуал контроллер дээрх бүх төхөөрөмж ижил дугаар харуулна. Тоглоом гэрэлтүүлэг бичих бүрдээ удирдлагыг авна. Энд сонгосон өөр ямар ч горим тоглогчийн өнгийг орлох бөгөөд Унтраалттай нь гэрлийг бүрэн унтраана.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Энэ виртуал контроллер төхөөрөмжийг DualSense-ийн гэрлийн зурвастай ижил горимуудаар гэрэлтүүлэх бөгөөд үүнийг зөвхөн энэ контроллерт зориулж энд тохируулна. PlayStation виртуал контроллер дээр гэрлийн зурвас руу бичдэг тоглоом DualSense дээрхтэй адил удирдлагыг авна.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Энэ төхөөрөмжийн гэрэлтүүлгийг удирдах</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Гэрэлтүүлгийн удирдлага</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Унтраалттай үед энэ виртуал контроллер төхөөрөмжийг гэрэлтүүлэхээ болино. Үйлдвэрлэгчийн мөр, эсвэл ижил програмаар гэрэлтдэг ижил төрлийн өөр төхөөрөмж түүний өнгийг тохируулсаар байж болно. Энэ виртуал контроллер дээрх “Chroma өнгө тохируулах” макро Razer төхөөрөмжийг будсаар байна.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Гэрэлтүүлгийн хяналт</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Зөвхөн өнгө</value></data>
@@ -1815,9 +1881,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Өнгийг {0} төхөөрөмж рүү шууд илгээнэ.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Өнгийг {0} төхөөрөмж рүү шууд илгээнэ. Гэрэлтэж байх үедээ тэр гэрлээ өөрөө бүдгэрүүлэхгүй.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Өнгийг {0} төхөөрөмж рүү шууд илгээнэ. Гэрэлтэж байх үед түүний дотоод санах ойн горим унтарна.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Өнгө шууд {0} төхөөрөмж рүү очно. Өөрчлөгдөх өнгө түүний Dynamic Lighting интерфейсээр дамжина. Гэрэл өөрчлөгдөхгүй бол тэр интерфейсийг асаана уу: зарим зөөврийн компьютер үүнийг BIOS-д, зарим нь үйлдвэрлэгчийн гэрэлтүүлгийн програмд эсвэл товчлуурын хослолоор асаадаг.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Өнгө шууд {0} төхөөрөмж рүү очно. Windows Dynamic Lighting түүний Dynamic Lighting интерфейсийг эзэлж байгаа тул өөрчлөгдөх өнгө түүнд хүрэхгүй. Windows-ийн тохиргоонд энэ төхөөрөмжид Windows Dynamic Lighting-ийг унтраавал PadForge тэдгээрийг тийш илгээнэ.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Өнгө шууд {0} төхөөрөмж рүү очно. Энэ нь зураг бүрийг өөрийн санах ойд хадгалдаг тул өнгөний эргэлт эсвэл дууг дагах өнгө гэх мэт өөрчлөгдөх өнгө харагдахгүй. Тогтмол өнгө харагдана.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Өнгө шууд {0} төхөөрөмж рүү очно. Өнгөний эргэлт эсвэл дууг дагах өнгө гэх мэт өөрчлөгдөх өнгө түүнд хүрэхгүй. Тогтмол өнгө хүрнэ.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Өнгө шууд {0} төхөөрөмж рүү очно. Энэ нь зураг бүрийг өөрийн санах ойд хадгалдаг тул өнгөний эргэлт эсвэл дууг дагах өнгө гэх мэт өөрчлөгдөх өнгө харагдахгүй. Тогтмол өнгө харагдана. Эхний зураг гар дээр хадгалсан эффектүүдийг дарж бичих ба хуучин эффектүүд буцаж ирэхгүй.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>{0} дээрх сериал төхөөрөмж</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Энэ төхөөрөмж холбогдсон боловч PadForge-ийн өнгийг хүлээн аваагүй. PadForge минут тутам дахин оролдоно.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows энэ төхөөрөмжийг гар эсвэл хулгана болгон барьж, өнгийг нь тохируулах тайланг татгалздаг тул PadForge үүнийг Windows дээр гэрэлтүүлж чадахгүй.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Өөр програм энэ төхөөрөмжийг нээлттэй барьж байгаа тул PadForge үүнийг гэрэлтүүлж чадахгүй. Тэр програм хаагдмагц PadForge үүнийг гэрэлтүүлнэ.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Энэ төхөөрөмж хараахан хариу өгөөгүй байна. Сэрмэгц өнгө нь харагдана.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Өнгийг {0} програмаар дамжуулна.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Өнгийг {0} програмаар дамжуулна. Тэр нь энэ төрлийн бүх төхөөрөмжийг нэг дор гэрэлтүүлдэг. {0} ажиллахгүй үед PadForge энэ төхөөрөмжийг өөрөө гэрэлтүүлнэ.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} ажиллаж байх үедээ энэ төхөөрөмжийг гэрэлтүүлнэ. {0} ажиллахгүй байх үед PadForge үүнийг өөрөө гэрэлтүүлнэ.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Өнгө OpenRGB-ийн SDK Server-ээр дамжина. OpenRGB ажиллахгүй байх үед PadForge энэ төхөөрөмжийг өөрөө гэрэлтүүлнэ.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Өнгө OpenRGB-ийн SDK Server-ээр дамжина.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB энэ төхөөрөмжийг эзэлж байгаа бөгөөд түүнд зориулсан Direct горимгүй тул гэрэлтүүлэг нь OpenRGB-д үлдэнэ.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB ажиллаж байгаа ч түүний SDK Server {0} порт дээр хариу өгөхгүй байгаа тул PadForge энэ төхөөрөмжийг OpenRGB-д үлдээнэ. OpenRGB дотор SDK Server-ийг асаавал PadForge төхөөрөмжийг түүгээр дамжуулан гэрэлтүүлнэ.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE нь SDK унтраалттай ажиллаж байна. iCUE-ийн тохиргоонд iCUE SDK-г асаавал PadForge төхөөрөмжийг түүгээр дамжуулан гэрэлтүүлнэ.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} ажиллаж байгаа ч PadForge-д төхөөрөмжүүдээ гэрэлтүүлэхийг зөвшөөрөхгүй байна. PadForge асуусаар байна.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} энэ төрлийн бүх төхөөрөмжийг нэг дор гэрэлтүүлдэг тул Виртуал контроллер {1} дээрх нь тэдгээрийн өнгийг тодорхойлно.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} энэ төрлийн бүх төхөөрөмжийг нэг дор гэрэлтүүлдэг тул Виртуал контроллер {2} дээрх {1} мөр тэдгээрийн өнгийг тодорхойлно.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Виртуал контроллер {0} мөн энэ төхөөрөмжийг гэрэлтүүлдэг бөгөөд түүний өнгө харагдана.</value></data>
@@ -1833,6 +1915,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>чихэвч, хулганы дэвсгэр, Chroma Link зурвас</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>чихэвч, хулганы дэвсгэр, чанга яригч</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>чихэвч</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>эх хавтан, график карт ба санах ой</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>эх хавтан ба график карт</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>хулганы дэвсгэр, чихэвч ба чихэвчний тавиур</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Тоглоомууд гэрэлтүүлэг бичих бүрдээ удирдлагыг авдаг.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Зургаан оронтой hex өнгө (RRGGBB эсвэл #RRGGBB) оруулаад, хэрэгжүүлэхийн тулд Enter дарах эсвэл өөр газар дарна уу.</value></data>
@@ -1904,11 +1989,98 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Мөчлөг</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Тод байдал</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Дэлгэцийн өнгө</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Дэлгэц дээрх өнгийг дагана. Төхөөрөмж энэ горимыг ашиглаж байх үед PadForge бэлэн болсон зургийг Windows-оос уншина. Үүнээс юуг ч хадгалахгүй, ямар ч тоглоомд юуг ч өөрчлөхгүй.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Дэлгэц</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Үндсэн дэлгэц</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Дэлгэц {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Дэлгэц {0} (холбогдоогүй)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Дэлгэцийн хэсэг</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Бүтэн дэлгэц</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Зүүн дээд</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Дээд</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Баруун дээд</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Зүүн</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Төв</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Баруун</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Зүүн доод</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Доод</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Баруун доод</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Тусгай</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Зүүн ирмэг</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Дээд ирмэг</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Өргөн</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Өндөр</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Өнгө</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Хамгийн түгээмэл өнгө</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Дундаж өнгө</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Ханалт</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Зөөлрүүлэлт</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Дэлгэцийг энэ төхөөрөмжийн гэрлүүдэд тараах</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows одоогоор дэлгэцийг барьж байгаа тул гэрэл сүүлийн өнгөө хадгална.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge одоо энэ компьютер дээр дэлгэцийг уншиж чадахгүй байгаа бөгөөд оролдсоор байна. Тохиргоо хэсгийн Save Snapshot шалтгааныг бичиж авна.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Дэлгэцийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Дэлгэцийн хэсгийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Зүүн ирмэгийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Дээд ирмэгийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Өргөнийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Өндрийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Өнгийг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Ханалтыг дахин тохируулах</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Зөөлрүүлэлтийг дахин тохируулах</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Палитр</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Палитрын өнгөнүүдийн хооронд жигд холих</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Өнгө нэмэх</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Палитрыг дахин тохируулах</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Одоогийн палитрыг үндсэн дөрвөн өнгөөр (улаан, ногоон, цэнхэр, шар) солино.</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Товчлуурын өнгө</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED тууз</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Хаяглагдах холбогч бүрийн удирддаг LED-ийн тоо. Тоо заасан үед LED бүр өөрийн өнгийг авна. 0 үед холбогч тоогүйгээр гэрэлтэнэ.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Холбогч {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Энэ холбогчид залгасан зүйл дээрх LED-ийн тоо. Мэдэхгүй бол 0 хэвээр үлдээнэ үү.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Бүх холбогчийн LED-ийн тоог дахин тохируулах</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Бүсийн өнгө</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Зураг дээр товчлуур сонгох эсвэл гар дээр дарж, тэдгээрт өнгө өгнө үү. Сэлгэх давхарга бүр өөрийн өнгөтэй байж болох бөгөөд давхарга идэвхтэй үед харагдана.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Бүс сонгоод тэдгээрт өнгө өгнө үү. Сэлгэх давхарга бүр өөрийн өнгөтэй байж болох бөгөөд давхарга идэвхтэй үед харагдана.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Бүх давхаргаас өнгийг хасна.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Бусад гэрэл</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Өөрийн өнгөгүй гэрлүүд энэ давхарга дээр юу харуулах вэ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} давхаргын өнгө</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Гэрлийн зурвастай ижил</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Унтраалттай</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Нэг өнгө</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Гэрлийг нь сонгохын тулд товчлуур дарж, сонгосон товчлуурыг дахин дарж цуцална уу. Ctrl+Tab дараагийнх руу шилжинэ.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Гэрэл сонгоогүй. Гэрэл сонгохын тулд зураг дээр товшиж эсвэл чирнэ үү.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Сонгосон: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Бүх товчлуур</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Тооны мөр</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F товчлуурууд</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Тоон гар</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Сум товчлуурууд</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Ирмэг</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Ирмэг {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Лого</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Төлөв</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Тоглоомын горим</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Сэнс</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Бүх гэрэл</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Сонголтыг цэвэрлэх</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Товчлуур дарж сонгох</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Асаалттай үед зураг фокуст байхад дарсан товчлуур түүний гэрлийг сонгох ба дахин дарвал цуцална. Ctrl+Tab зургаас гарна.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Өнгө хэрэглэх</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Сонгосон гэрлүүдэд дээрх өнгийг өгнө.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Өнгө арилгах</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Энэ давхарга дээр сонгосон гэрлүүдийн өнгийг хасаж, «Бусад гэрэл» тохиргооны заасныг харуулна.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Бүх өнгийг арилгах</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Энэ давхаргаас бүх өнгийг хасаж, «Бусад гэрэл» тохиргоог давхаргын анхны төлөвт буцаана.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Товчлуур {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Бүс {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Гэрэл {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1}, эх сурвалж: {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Импульс барих хугацаа</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Импульс сулрах хугацаа</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Бэлэн тохиргоо</value></data>
@@ -2251,6 +2423,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-муруй</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Саатал</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Өөрийн</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Цэг {0} / {1}, оролт {2}%, гаралт {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Төвийг калибровк хийх</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Төв цэг</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Төв</value></data>
@@ -3244,6 +3417,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Контроллер алга</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Профайл импортлохын тулд энд тавина уу</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Профайл файлаа энд тавина уу</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows эсвэл DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Шинэ профайл</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Өөр нэрээр хадгалах…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Одоогийн тохиргоог энд хадгалах</value></data>
@@ -3294,6 +3468,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Зөвшөөрөгдсөн жагсаалтад нэмэх програмаа сонгоно уу</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Тоглоомын гүйцэтгэх файлыг сонгох</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Гүйцэтгэх файлууд (*.exe)|*.exe|Бүх файл (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Бүх файл (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge профайл (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Програмууд (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Бүх файл (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Аудио файл ба дууны багц|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Дууны багц (*.pfsounds)|*.pfsounds|Бүх файл (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Аудио файлууд|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Бүх файл (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge дууны багц (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge дүрс тэмдгийн багц (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq профайл (*.txt)|*.txt|Бүх файл (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Зураг ба дүрсний багц|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Дүрсний багц (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge гар компьютерын товчнууд (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro профайл (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge товчлуурын гэрэл (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: Ноцтой алдаа</value></data>
@@ -4099,6 +4286,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Common_Reset" xml:space="preserve">
     <value>Дахин тохируулах</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Дахин оруулах</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge мэдрэгч самбар</value>
   </data>
@@ -4408,6 +4596,34 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Далд товчнууд унтраалттай байна. Эхлээд Тохиргоо хэсэгт «Гар компьютерын товчнууд»-ыг идэвхжүүлнэ үү.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} ажиллаж байна. Та зогсоох хүртэл энэ товчнуудад хариу үйлдэл үзүүлсээр байна.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Экспортлох…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Товчлуурын гэрлийг оноох</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Товчлуурын гэрлийг оноох</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge нэг удаад нэг гэрэл асаана. Түүний доорх товчлуурыг дарна уу.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Төхөөрөмж:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Нэрлэсэн товчлуур: {0}/{1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Энэ төхөөрөмжид PadForge-ийн нэр сурч болох товчлуурын гэрэл байхгүй.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>«Эхлэх» нь нэргүй эхний товчлуурын гэрлийг асаана.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Гэрэл {0} асаалттай байна. Түүний доорх товчлуурыг дарна уу.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Гэрэл {0} асаалттай бөгөөд {1} гэж нэрлэгдсэн. Дахин нэрлэхийн тулд түүний доорх товчлуурыг дарна уу.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Эхлэх</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Буцах</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Алгасах</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Энэ гэрлийг нэргүй үлдээж, дараагийнхыг асаана.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Мартах</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Асаалттай гэрэлд сурсан нэрийг хасна.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Зогсоох</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Гэрэл алга уу? Windows Dynamic Lighting эсвэл үйлдвэрлэгчийн програм хангамж төхөөрөмжийг барьж байж магадгүй.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Экспортлох…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Импортлох…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Бүгдийг мартах</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Энэ загварт сурсан бүх нэрийг хасна.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>{0} нэр экспортолсон.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>{0} нэр экспортолсон.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>{0} нэр импортолсон.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>{0} нэр импортолсон.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Өөр загварын ({1}) {0} нэр импортолсон.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Өөр загварын ({1}) {0} нэр импортолсон.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Тэр файлд товчлуурын гэрлийн нэр байхгүй.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Импортлох…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} товч экспортлолоо.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} товч экспортлолоо.</value></data>
@@ -4709,6 +4925,13 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>аналог хосгүй гадаргуу дээрх флик стикийг алгассан</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>үхсэн бүсийн радиус радиалаар биш, тэнхлэг бүрээр үйлчилнэ ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>эргүүлсэн тэнхлэгүүд дээр шугаман бус хариу урвалыг хэрэглээгүй ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Laser Pointer гироскопыг зүүн-баруун эргэлт болгон уншсан (PadForge-д лазер заагчийн хөрвүүлэлт байхгүй)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>хажуу тийш хазайлтыг тэнгэрийн хаяа дээр биш, эхлэх үед эсвэл «Гироскопыг төвд буцаах» үед контроллерын тайван байрлал дээр төвлөрүүлсэн</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>урагш-хойш хазайлтыг хэвтээ байрлалаас {0}° дээр биш, эхлэх үед эсвэл «Гироскопыг төвд буцаах» үед контроллерын тайван байрлал дээр төвлөрүүлсэн</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>бүрэн хазайлт {0}° биш, 90° хазайхад</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} хосыг аль ч стик эсвэл хулгана руу илгээхгүй тул юу ч оноогдоогүй</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>чиглэл бүрийг түлхэж байх үед барьсан (Steam-ийн аналог эмуляц үүнийг импульсээр өгдөг, хол түлхэх тусам урт)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>аналог уншилтгүй оролт дээрх зөөлөн дарах идэвхжүүлэгч (Steam үүнийг хэзээ ч идэвхжүүлдэггүй)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>суллахад ажилладаг {0} оронд нь дарахад шилжинэ</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>хулганы мэдрэмжийн тохиргоог хассан ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>тэнхлэгийн урвуулалтыг хэрэглээгүй ({0})</value></data>
@@ -4847,7 +5070,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Таныг суллахад нэг удаа ажиллана: нүд тодорсон үед хуруугаа самбараас өргөх эсвэл стикийг төв рүү буцаана.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Нүд тодорсон бүх хугацаанд холбоос дарагдсан байна. Товших шаардлагагүй.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Стик эсвэл хуруу «Идэвхжих үхсэн бүс» дотор байх үед сонгогдох төв нүд нэмнэ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стикийн хувьд цагирагийн нүд тодрохоос өмнө, мөн «Opens With» хоосон үед цэс нээгдэхээс өмнө хэр хол түлхэхийг заана. Радиал цэсэнд энэ нь стик болон мэдрэгч самбарын аль алиных нь төв бүс юм: түүний дотор төв нүд байвал сонгогдоно.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стикийн хувьд цагирагийн нүд тодрохоос өмнө, мөн «Нээх оролт» хоосон үед цэс нээгдэхээс өмнө хэр хол түлхэхийг заана. Радиал цэсэнд энэ нь стик болон мэдрэгч самбарын аль алиных нь төв бүс юм: түүний дотор төв нүд байвал сонгогдоно.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Нүд бүрийн шошгыг дэлгэц дээрх оверлейд зурна.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Веб контроллерт харуулах</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Энэ цэсийг веб контроллерын «Веб цэс» байрлалын хуудас болгон харуулна. Тэнд хавтан дээр товшиход түүний нүд ажиллана.</value></data>
@@ -4860,7 +5083,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Тусгай тэнхлэгүүд</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Удирдах X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Удирдах Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Цэсийг удирдах дурын хоёр тэнхлэгийг бичиж авна: тэнхлэг бүрийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэнэ. «Opens With» хоосон үед энэ түлхэлт цэсийг бас нээнэ. Жойстик, жолоо болон бусад геймпад бус төхөөрөмжүүд ингэж цэс ашиглана.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Цэсийг удирдах дурын хоёр тэнхлэгийг бичиж авна: тэнхлэг бүрийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэнэ. «Нээх оролт» хоосон үед энэ түлхэлт цэсийг бас нээнэ. Жойстик, жолоо болон бусад геймпад бус төхөөрөмжүүд ингэж цэс ашиглана.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Товшилтын оролт</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Товшиход» ба «Товшилт суллахад» горимуудын ашиглах товч бөгөөд оноосон дурын төхөөрөмжөөс бичиж авч болно. Хоосон бол эх оролтын үндсэн товчийг ашиглана: стик товшилт эсвэл мэдрэгч самбарын товшилт. «Тусгай тэнхлэгүүд»-ээр нээгддэг цэсэнд үндсэн товч байхгүй тул эдгээр горимыг ашиглахын тулд нэгийг бичиж авна уу.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(эх оролтын үндсэн)</value></data>
@@ -4968,6 +5191,8 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D контроллерын схемүүд (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), зохиогч AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch чат мөрийн командын дүрэм ба ээлжлэх дүрмүүд, C# руу шилжүүлсэн, мөн веб контроллерын WLG өнгөлгөө, Yuriy (KLAVIATURKIN)-ийн бүтээл.</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4-ийн аудио протоколын баримт бичиг: SBC параметрүүд болон пакетын бүтэц, зохиогч khallmark. Зөвхөн баримт бичиг.</value>
   </data>
@@ -5105,6 +5330,8 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Мөн контроллерыг чичиргэх</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Туршилтын мэдэгдэл</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Мэдэгдлийг шалгах</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Мэдэгдлийг давтах хугацаа</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Бүрэн цэнэглэгдэхэд мэдэгдэх</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Хуваарилах санал</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Виртуал контроллерын хуудас нээлттэй байх үед төхөөрөмж холбогдвол PadForge түүнийг тэнд хуваарилахыг санал болгож болох бөгөөд Нүүр хуудас шинэ төхөөрөмжид өөрийн гэсэн виртуал контроллер санал болгож болно. Та саналыг хүлээн авах хүртэл юу ч хуваарилагдахгүй. Гар, хулгана, мэдрэгч самбар, медиа товчлууруудыг хэзээ ч санал болгохгүй.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Шинэ төхөөрөмжийг нээлттэй виртуал контроллерт санал болгох</value></data>
@@ -5257,7 +5484,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Удирдах оролт</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Давхарга энэ цэсийг нээлттэй барьж байх үед тодруулсан нүдийг удирдах физик оролт.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Энэ слотод хуваарилсан физик контроллеруудаас уншина. Давхарга цэсийг нээж, энэ оролт түүнийг удирдана. Цэс юу гаргахыг түүний нүднүүд заана.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Энэ цэсийг удирдах оролт. Слотод оноосон физик контроллеруудаас уншина. «Opens With» хоосон байх үед энэ оролт цэсийг бас нээнэ: стикийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэхэд, мэдрэгч самбарт хүрэхэд.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Энэ цэсийг удирдах оролт. Слотод оноосон физик контроллеруудаас уншина. «Нээх оролт» хоосон байх үед энэ оролт цэсийг бас нээнэ: стикийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэхэд, мэдрэгч самбарт хүрэхэд.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Дүрсний хэмжээ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Цэсийн энгийн дүрсний хэмжээтэй харьцуулсан хэмжээ, 25%-аас 200% хүртэл. Дүрсийг арилгахад 100% болж дахин тохируулагдана.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Тодруулсан нүдний холболтыг Дарах оролт дарагдаж байх хугацаанд барина. Тодруулсан радиаль төв нь стик тайван байхад ч ажиллаж болно.</value></data>
@@ -5313,8 +5540,10 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Tablet_InputShared" xml:space="preserve"><value>Хуваалцсан оролт</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Оролт шилжүүлж байна</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Планшетын оролтыг хүлээж байна</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Мэдрэгч самбарын оролтыг хүлээж байна</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>PadForge барьж авсан</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Планшетын оролт боломжгүй</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Мэдрэгч самбарын оролт ашиглах боломжгүй</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Барьж чадсангүй: {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Хөдөлгүүр ажиллаж байх үед Төхөөрөмж нуух нь планшетын үзэгний оролтыг дахин эхлүүлж, зөвхөн PadForge-д уншина. Нуухыг унтраахад Windows-д буцаана. Хадгалсан нуулт нь PadForge хаагдсаны дараа ч уугуул заагчийг идэвхгүй байлгана.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Үзэгний хажуу товч</value></data>
@@ -5426,6 +5655,13 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con ба Pro Controller-ийн HID, HD чичиргээ, гэрийн LED тэмдэглэл, dekuNukem-ийн бүтээл, Switch 2-т ndeadly-ийн switch2_controller_research. Зөвхөн протоколын баримтын хувьд уншсан.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>PadForge-ийн шууд удирддаг гэрэлтүүлгийн бүлгүүдийн илрүүлэх дүрэм, тайлангийн фрейм, LED хүснэгт, товчлуурын байршлыг OpenRGB-ээс шилжүүлж үүсгэсэн, мөн DualSense ба DualShock 4-ийн гэрлийн туузын байтууд.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Гэрэлтүүлгийн лавлагаа</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Шууд гэрэлтүүлгийн бүлгүүдийн тайлангийн фрейм, товчлуурын нэр, програмын нэрсийг дараахаас уншсан: SignalRGB-ийн плагинууд (зөвхөн баримт), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair-ийн сан, PadForge дотор ирдэг бөгөөд iCUE ажиллаж байх үед Corsair төхөөрөмжүүдийг гэрэлтүүлнэ.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI-ийн сан, PadForge дотор ирдэг бөгөөд Mystic Light ажиллаж байх үед MSI төхөөрөмжүүдийг гэрэлтүүлнэ.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Програм доторх шинэчлэгчийн туслахын ард байгаа өндөр эрхтэй шинэчлэлийн командын загвар. Зөвхөн баримт бичиг болгон уншсан, LGPL код багтаагүй.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5500,6 +5736,8 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox импульс гохын 9 байтын тайлан ба түүнийг бичих зам, araghon007-ийн бүтээл.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5-ийн хаптик PCM формат, тэмдэгтэй 16 бит, 3 kHz, үүгээр тэмдэгтэй 8 битийн Bluetooth хаптик кодчлолыг тодорхойлсон. Зөвхөн баримт бичиг болгон уншсан, AGPL код багтаагүй.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch чатын лавлагаа</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Нэвтрэхгүйгээр чат унших ба ! командын дүрмийг tmi.js ба ComfyJS-ээс, зөвхөн хамгийн сүүлийн 20 командыг хадгалахыг DougDoug-ийн TwitchPlays загвараас уншсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Гарын дэлгэцүүд</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech-ийн GamePanel гарууд болон Mad Catz S.T.R.I.K.E. 7-д суурилуулсан дэлгэц дээр, мөн Logitech Arx Control-оор дамжуулан утсан дээр зурна: профайл, цаг, тоглосон хугацаа, секундомер, зураг эсвэл DualShock 4 буюу DualSense-ийн гэрлийн зурвасын өнгө. Дэлгэц бүр "Төхөөрөмжүүд" хуудсанд өөрийн мөртэй бөгөөд тэнд юу харуулахыг нь тохируулна. Дэлгэцийн хажуугийн товчлуурууд нь түүний мөрийн товчнууд болно.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Гарын дэлгэцүүдийг удирдах</value></data>
@@ -5589,15 +5827,22 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>S.T.R.I.K.E. 7 SDK татац мэдэгдэж буй SHA-256-тай таарахгүй тул түүнээс юу ч хадгалсангүй.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Суулгагч ажилласны дараа ч Visual C++ 2008 ажиллах орчин байхгүй хэвээр байна.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Гарын дэлгэц харуулах</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Энэ слотыг тэжээдэг сонгосон төрлийн гарын дэлгэц бүр дээр зураг тоглуулж, дараа нь дэлгэц бүрийг өөрийн горимд нь буцаана. Дэлгэцийн оверлей тэдгээрийг дурын слотоос авна.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0} зураг харуулах: {1} × {2} мс, давталтын тоо {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Зургийг дэлгэцэд тааруулна: монохром дэлгэц дээр 160 × 43 хар цагаан пиксел, G19-ийн дэлгэц дээр 320 × 240, Arx Control ба S.T.R.I.K.E. 7-д 480 × 320. Дэлгэцийн оверлей зураг бүрийн өөрийн хэлбэрийг хадгалж, урт талаараа 800 пиксел хүртэл харуулна. Хамгийн богино кадрын хугацаа нь секундын аравны нэг. Давталтын тоо 0 бол өөр «Гарын дэлгэц харуулах» эсвэл «Гарын дэлгэцийн горим» макро хүртэл тоглосоор байна.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Гарын дэлгэцийн горим</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Энэ слотыг тэжээдэг сонгосон төрлийн гарын дэлгэц бүрийг өөр горимд шилжүүлж, тэр дэлгэцийн тохиргоо болгон хадгална. Дэлгэцийн оверлей үүнийг дурын слотоос авна.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} дээр {1} харуулна</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Өөр макро эсвэл дэлгэцийн харилцах цонх өөрчлөх хүртэл горим хэвээр үлдэнэ.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Секундомер</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Секундомер горимтой гарын дэлгэцүүд ба дэлгэцийн оверлейнүүдийн харуулдаг секундомерыг эхлүүлж, түр зогсоож эсвэл тэглэнэ.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Секундомерыг эхлүүлэх эсвэл түр зогсоох</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Секундомерыг тэглэх</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Тэглэх нь секундомерыг зогсоож, тэг рүү буцаана. Секундомер горимтой бүх гарын дэлгэц ба Дэлгэцийн оверлей ижил секундомерыг харуулна.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Гарын дэлгэцийн зургийг гүйлгэх</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Энэ слотыг тэжээдэг гарын дэлгэц бүрийн цонхыг дэлгэцээс том зураг, жишээ нь газрын зураг дээгүүр хөдөлгөнө. Дэлгэцийн оверлей томруулалт нь 100 хувиас дээш үед мөн адил хөдөлнө.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Зургийг {0}, {1} px-ээр гүйлгэх</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Энэ слотыг тэжээдэг бөгөөд өөрөөсөө том сонгосон зураг харуулж буй дэлгэц бүрийг хөдөлгөнө. Цонх зургийн ирмэг дээр зогсоно. Дэлгэцийн оверлей томруулалт нь 100 хувиас дээш үед макрог аль слот ажиллуулж байгаагаас үл хамааран хөдөлнө. Нэг оверлейг нэрлэсэн макро зөвхөн тэр оверлейг хөдөлгөнө.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Дэлгэц</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Үйлдэл</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Чиглэл</value></data>
@@ -5693,6 +5938,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Хүрэх зайг калибровк хийх</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Бариул хэр хол хөдлөхийг хэмжинэ. Хэмжилт явагдах дөрвөн секундын турш бариулыг хүрэх зайнх нь бүх зах хүртэл хөдөлгөнө үү. Энэ хугацаанд хүч ажиллахгүй.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Тоглоомын телеметр</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch чат</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Тоглоомын телеметр</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Жолоодлогын тоглоомуудын илгээдэг телеметр болон Assetto Corsa-гийн хуваалцсан санах ойг Төхөөрөмжүүд хуудасны Тоглоомын телеметр мөрөнд гаргана. Түүний хурд, дөрөө, араануудыг бусад оролтын адил оноож, тэдгээрээр макро ажиллуулах эсвэл Өөрийн илэрхийлэлд шалгах боломжтой. Сонсож байх үед жолооны RPM шилжүүлэх LED-үүд ч тоглоомын мэдээллийг эндээс уншина.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Тоглоомын телеметрийг сонсох</value></data>
@@ -5706,6 +5952,52 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Өөрийн форматууд…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge-ийн мэдэхгүй тоглоомын пакетуудыг талбар талбараар нь тодорхойлно.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Тоглоом бүрт телеметрийн гаралтыг асааж, энэ компьютер болон порт руу чиглүүлнэ үү. F1, Codemasters-ийн тоглоомууд болон EA SPORTS WRC өөрчлөөгүй бол 20777-г, Project CARS 2 болон Automobilista 2 үргэлж 5606-г, ачааны машины симуляторуудад зориулсан MrHokss-ийн плагин 49001-г ашигладаг. Assetto Corsa болон ACC порт шаардахгүй.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Дурын команд</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch чат</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Таны шууд дамжуулалтыг үзэж буй хүмүүс чатад бичиж тоглох боломжтой болно. PadForge чатыг нэвтрэхгүйгээр уншдаг бөгөөд тэнд хэзээ ч бичдэггүй.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch чат унших</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Суваг</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Таны сувгийн нэр эсвэл twitch.tv хаяг.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>!claim командыг хэн зөвшөөрөх</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Үзэгчийн !claim командаар хүссэн ганцаарчилсан удирдлагыг !accept @нэр гэж бичин олгож чадах хүн. Хоёр үзэгч нэмэлт бүртгэлтэй нэг хүн байж болно.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Зөвхөн та</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Та болон таны модераторууд</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Та, таны модераторууд эсвэл өөр хоёр үзэгч</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Түр зогсоох</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Үргэлжлүүлэх</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Тоглож буй командыг зогсоож, дарааллыг цэвэрлэж, таныг үргэлжлүүлэх хүртэл чатын командуудыг үл тооно.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Алгасах</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Тоглож буй командыг зогсооно. Дараалалд дараагийнх нь эхэлнэ.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Дарааллыг цэвэрлэх</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Дараалалд хүлээж буй командуудыг хасна. Тоглож буй нь дуусна.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Эзэмшлийг дуусгах</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Үзэгчийн !claim командаар авсан ганцаарчилсан удирдлагыг дуусгана.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Сувгийнхаа нэрийг оруулна уу.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>{0} сувгийн чатад холбогдож байна…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>{0} сувгийн чатыг уншиж байна.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>{0} сувгийн чатад холбогдож чадсангүй. Дахин оролдож байна.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch-д {0} сувгийн чат байхгүй. Сувгийн нэрийг шалгана уу.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Түр зогсоосон.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Энэ хаягийг OBS-д хөтчийн эх сурвалж болгон нэмнэ үү.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Зурагт Веб контроллер болон түүний энгийн HTTP хаяг хэрэгтэй. Веб контроллер хуудсан дээр Нэмэлт хэсэгт «Мөн энгийн HTTP-ээр үйлчлэх» тохиргоог асаана уу. Энэ компьютер дээрх OBS-д «Зөвхөн энэ компьютер» хангалттай.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Үзэгчид !claim командаар ээлжилж, !skip командаар командыг алгасна. Хамгийн сүүлийн 20 команд дараалалд хүлээх ба нэг команд дээд тал нь 10 секунд тоглоно.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Чатын командуудыг удирдах</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Чатын командууд</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Үг бүр Twitch чат мөрөнд нэг товч болно. Үзэгч үүнийг анхаарлын тэмдэгтэй бичнэ.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Үзэгчид таны шууд дамжуулалтын чатад ! болон үг, жишээ нь !jump гэж бичнэ. Үг бүр Twitch чат мөрөнд нэг товч бөгөөд бусад оролтын адил оноогдоно. !a500ms нь A-г 500 мс барина, !a+b хоёуланг нь дарна, !a b нэг нэгээр нь дараалан дарна.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Үг</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>үсрэх</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Нэмэх</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Үгс</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Ердийн үгсийг сэргээх</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Таны хассан бэлэн үгсийг буцааж нэмнэ: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left, right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Үг дээд тал нь {0} үсэг ба цифртэй байна.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Үг үсгээр эхэлж, зөвхөн үсэг ба цифр агуулна.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Үг 2s эсвэл 500ms шиг хугацаагаар төгсөж болохгүй, учир нь чат үүнийг барих хугацаа гэж уншина.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Ээлжлэх нь claim, accept, release, skip, skipall үгсийг ашигладаг тул аль ч үг тэдгээрийн нэг байж болохгүй.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Жагсаалт дээд тал нь {0} үг агуулна.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} нэмэгдлээ.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} жагсаалтад аль хэдийн байна.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Автоматаар илрүүлэх</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport болон Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22-оос F1 25 хүртэл</value></data>
@@ -5826,6 +6118,58 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} дээр {0}, дарж барих үед</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} дээр {0}, зогсоох хүртэл</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>{0} дээрх гохны эффектийг зогсоох</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Товчлуурын өнгө тохируулах</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Товчлуурын өнгийг цэвэрлэх</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Энэ виртуал контроллерын гэрэлтүүлдэг гар болон бусад төхөөрөмжүүд дээр товчлууруудыг өнгөөр асаана: тогтмол, бүдгэрэх эсвэл нэг нэг товчлуураар тоолж буурах.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Энд сонгосон товчлууруудын аль нэгийг гэрэлтүүлж буй, энэ виртуал контроллер дээр ажиллаж байгаа «Товчлуурын өнгө тохируулах» үйлдлүүдийг дуусгана. Юу ч сонгоогүй бол бүгдийг дуусгана.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Бүх товчлуурын өнгийг цэвэрлэх</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Товчлуурын өнгийг арилгах: {0} гэрэл</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Товчлуурын өнгийг арилгах: {0} гэрэл</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, барьж байх үед</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, барьж байх үед</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, арилгах хүртэл</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, арилгах хүртэл</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, {2} мс турш бүдгэрнэ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, {2} мс турш бүдгэрнэ</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, {2} мс турш тоолж буурна</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} гэрэл {1} өнгөөр, {2} мс турш тоолж буурна</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Товчлуурууд</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Бүх гэрэл</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Товчлуур сонгоогүй тул үйлдэл юуг ч гэрэлтүүлэхгүй.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Хэв маяг</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Тогтмол</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Бүдгэрэх</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Буурах тоолол</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Үргэлжлэх хугацаа</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Тогтоосон хугацаанд</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Макроны өдөөгчийг барьж байх үед</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Цэвэрлэх хүртэл</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Хугацаа</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Өнгөө хадгалах</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Үйлдэл нь энэ виртуал контроллерын гэрэлтүүлдэг бүх гар дээр ижил товчлууруудыг «Гэрэл ба дуу» хэсэгт тэдгээрт тохируулсан өнгөн дээгүүр гэрэлтүүлнэ. Тоонууд сонгосон дарааллыг харуулна. Тоолж буурах горим товчлууруудыг нэг нэгээр нь унтраах ба хамгийн сүүлд сонгосныг эхэлж унтраана, тиймээс тооны мөрөнд хүлээх хугацаа харуулахын тулд 1-ээс 0 хүртэл сонгоно уу. Гар эсвэл хулгана нь «Энэ төхөөрөмжийн гэрэлтүүлгийг удирдах» асаалттай үед л гэрэлтэнэ.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Бусад</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, дугаар {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Дэлгэцийн оверлей</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Зураг, таймер, цаг эсвэл гэрлийн туузын өнгийг бусад цонхны дээр харуулна, гарын дэлгэц шаардлагагүй.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Дэлгэцийн оверлейг идэвхжүүлэх</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Юу харуулахыг сонгох…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge дэлгэцийн оверлей</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Харуулах зүйл одоогоор алга. Нэмэлт хэсгийн Дэлгэцийн оверлей хуудсан дээр юу харуулахыг сонгоно уу.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Бүх онилгын тэмдэг</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Онилгын тэмдэг</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Дэлгэцийн оверлейг асаах/унтраах</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Дэлгэцийн оверлей</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Оверлей юу ч харуулахгүй.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Оверлей идэвхтэй профайлын нэрийг харуулж, профайл солигдох бүрийг дагана.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Оверлей идэвхтэй профайлын профайлын жагсаалт дахь байрыг харуулна. Үндсэн профайл 0 байна.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Оверлей идэвхтэй профайлын өөрийн зургийг, зураггүй бол нэрийг нь харуулна. Профайл бүр өөрийн зурагтай.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Оверлей өдрийн цагийг харуулна.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Оверлей идэвхтэй профайл солигдон орсноос хойших цаг, минутыг харуулна. Тоглоомын програмтай холбосон профайл тоглоом эхлэхэд солигдон ордог тул тоолол нь тэр тоглолтын хугацаа болно. Үндсэн профайлын үед хөдөлгүүр эхэлснээс тоолно.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Оверлей таны сонгосон зургийг харьцааг нь хадгалан цонхыг дүүргэхээр масштаблаж харуулна. 100 хувиас дээш томруулалтад газрын зураг шиг зургийн нэг хэсгийг харуулна. «Гарын дэлгэцийн зургийг гүйлгэх» макро тэр хэсгийг хөдөлгөх ба PadForge урд байхад хулганы зүүн товчоор чирэх нь мөн адил хөдөлгөнө.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Оверлей секундомерыг харуулах бөгөөд үүнийг Секундомер макро эхлүүлж, түр зогсоож, тэглэнэ. Энэ нь бүх гарын дэлгэцийн харуулдаг ижил секундомер.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Оверлей энд сонгосон слот эсвэл өнгөтэй хамгийн доод слот дахь DualShock 4 эсвэл DualSense-ийн гэрлийн туузын өнгийг харуулна. Гэрлийн туузад өнгө хүрэх хүртэл юу ч харуулахгүй.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Энэ төхөөрөмжийн гэрэлтүүлгийг удирдах, Гэрэлтүүлгийн хяналт</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Холбогдсон</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Холбогдоогүй</value></data>
@@ -5855,10 +6199,68 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Фирмвер</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Хувилбар</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Мөн контроллерыг чичиргэх, Мэдэгдлийг давтах давтамж, Бүрэн цэнэглэгдэхэд мэдэгдэх</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Мөн контроллерыг чичиргэх, Мэдэгдлийг давтах хугацаа, Бүрэн цэнэглэгдэхэд мэдэгдэх</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Контроллер бүрэн цэнэглэгдлээ</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: бүрэн цэнэглэгдлээ</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Шалгах шаардлагатай</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Бүрэн импортлогдсон</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Энэ файл PadForge-ийн ашиглаж болох юуг ч оноогоогүй.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Энэ профайлыг ачаалсны дараа Төхөөрөмжүүд хуудсан дээр контроллероо түүний слотуудад онооно уу.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Профайлууд</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge тэр файлыг уншиж чадсангүй.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Тэр файл профайл байхад хэтэрхий том байна.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Тэр файл PadForge, reWASD, DS4Windows эсвэл DSX профайл биш.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Тэр файл баримт бичгийн төрөл зарласан бөгөөд профайлд энэ хэзээ ч хэрэггүй тул PadForge үүнийг уншаагүй.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Тэр файл PadForge-ийн уншдаг reWASD формат буюу схем 3-т биш байна.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge энэ оролтыг танихгүй байна: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge энэ гаралтыг танихгүй байна: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-д ийм команд байхгүй: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Виртуал контроллерт ийм товч байхгүй: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Макро {0} товчийг дарж чадахгүй. Оноолтууд хэсгийн мөр дарж чадна.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD загалмай хараагаа профайлын файлд биш, өөрийн тохиргоонд хадгалдаг. Өөрийнхөө хараагаа Загалмай хараа хуудсан дээр тохируулна уу.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Стикийн чичрэлт ба сэгсрэлт шилжээгүй.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Аналог товчлуурын идэвхжих цэгүүд шилжээгүй.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD энэ контроллерыг адаптераар дамжуулан өөр төхөөрөмж рүү илгээсэн. PadForge үүнийг энэ компьютер дээр тоглуулах ба «Алсын холболт» нь PadForge ажиллаж буй өөр компьютер рүү илгээнэ.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge хоёр стик уншдаг бөгөөд энэ нь гурав дахийг нэрлэж байна.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Жолооны хүрдний эмуляц шилжээгүй. Хүрдийг Оноолтууд хэсэгт онооно уу.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Энэ профайл Profiles хавтасных нь хажууд байгаа Actions.xml-д байхгүй тусгай үйлдлийг нэрлэж байна: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Энэ тохиргоо шилжээгүй: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD эдгээр оролтыг Windows-д хүрэхээс сэргийлсэн. Төхөөрөмжүүд хуудсан дээр {0} төхөөрөмжид Consume Mapped Inputs-ийг асаавал энэ профайлын оноосон оролтуудыг зогсооно.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-д {0} Windows-д хүрсээр байдаг, учир нь файл үүнийг оноолтыг цуцлахгүйгээр оноодог. Consume Mapped Inputs асаалттай үед PadForge үүнийг саатуулна.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Түүний дэд цэсүүд нэг цагираг дээрх нэмэлт слотууд болсон.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Стик төвдөө буцах эсвэл давхарга дуусахад баталгаажна. reWASD-ийн Apply товчийг ашиглахгүй.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Энэ файл хоёр контроллерыг тусад нь хадгалдаг. PadForge-д слот дээрх дурын контроллер эдгээр оноолтыг идэвхжүүлнэ.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Хөдөлгөөний хурд эсвэл flick шилжээгүй.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Эдгээр шилжээгүй. «Хөдөлгөөн ба хүрэлт» хэсэгт тохируулна уу.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Энэ файлд энэ давхаргыг нээх зүйл алга. Оноолтууд хэсэгт давхарга дээр баруун товшиж Configure Activator-ийг сонгоно уу.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge Gyro Left and Right-ийг хажуу тийш хазайлтаас, Lean-ийг зүүн-баруун эргэлтээс уншдаг нь reWASD-ийн үндсэн тохиргоо. reWASD-ийн Preferences энэ хоёрыг сольж болох бөгөөд энэ файл сольсон эсэхийг заадаггүй.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt горимд reWASD-ийн Lean нь босоо тэнхлэгийг тойрсон эргэлт бөгөөд хөдөлгөөний мэдрэгч тэр эргэлтийн өнцгийг өгдөггүй.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge мэдрэгч самбарын диагональ чиглэлийг нэг зэрэг хоёр чиглэл гэж уншдаг бөгөөд мэдрэгч самбар үүнийг зөвхөн «Хөдөлгөөн ба хүрэлт» хэсгийн «D-pad горим» нь 8 чиглэлтэй үед мэдээлнэ.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge гироскопын чиглэлийг нэг босгоос цааш уншдаг бөгөөд reWASD гироскопын бүсийн ирмэгт нэгж өгдөггүй.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows заагчийг стикийн заасан газарт байрлуулдаг байсан. PadForge-д харин стик заагчийг хөдөлгөнө.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} стикийг эргүүлэхээс нь өмнө уншина. DS4Windows дараа нь уншдаг байсан.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} стикийн өнцгийг бүс ба муруйгаас нь өмнө уншина. DS4Windows дараа нь уншдаг байсан.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows радиал стикийн {0} тохиргоог түлхэлтийн өнцгөөр хэлбэржүүлдэг. PadForge-ийн стикийн карт шулуун түлхэлтийг адилхан, диагональ түлхэлтийг өөрөөр тоглуулна.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows тэнхлэг бүр дээрх гироскопын үхсэн бүсийг хөдөлгөөний өнцгөөр масштабладаг. PadForge тэнхлэг бүрээс бүх үхсэн бүсийг хасдаг тул шулуун хөдөлгөөн адилхан, удаан диагональ хөдөлгөөн хожуу эхэлнэ.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Давхаргууд {0} тохиргоог өөр өөрөөр тааруулдаг тул тус бүр өөрийн тааруулгыг хадгалж, муруй хамгийн ойрын зэрэгт муруй болж шилжинэ.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX үүнийг {0} гэж хадгалдаг бөгөөд тоонууд нь юуг илэрхийлдгийг нийтэлдэггүй.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX үүнд нэгж өгдөггүй тул PadForge өөрийн нэгжийг ашиглана.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX өөрийн {0} тохиргоо юу хийдгийг нийтэлдэггүй тул PadForge өөрийн аргыг ашиглана.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX оролтын дугаараа нийтэлдэггүй. Нийтлэгдсэн DSX профайлууд 41-ээс 44 хүртэлхийг D-pad болгон ашигладаг тул PadForge тэдгээрийг ингэж уншина.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX ийм холбоос бичдэггүй тул файлыг DSX-ээс гадуур өөрчилсөн байна.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX энэ бэлэн тохиргоо руу товчлолоор шилждэг. Түүний макро контроллерын «Макро ба цэсүүд» хэсэгт байгаа бөгөөд товчинд холбоход бэлэн.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Нийтлэгдсэн DSX профайлын аль нь ч {0} горимыг ашигладаггүй тул PadForge энэ нь юу хийдгийг мэдэж чадахгүй.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX passthrough шилжүүлэгч нь асаалттай үед тоглоомд үүнийг тохируулахыг зөвшөөрдөг тул PadForge ч мөн үүнийг тоглоомд үлдээнэ.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode-д Send Data to Device унтраалттай үед DSX контроллер руу өөрийн юуг ч илгээдэггүй тул PadForge ч мөн үүнийг тоглоомд үлдээнэ.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX турбо нь дарах бүрийн хугацааг хэрхэн тооцдогийг нийтэлдэггүй тул PadForge дарах хооронд {0} мс хүлээнэ.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Нийтлэгдсэн DSX профайлын аль нь ч тусгай товчлуур харуулдаггүй тул PadForge {0} товчлуурыг Windows товчлуурыг нэрлэдэг байдлаар уншина.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX хөдөлгөөний тэнхлэгүүд нь аль тийш эргэдгийг нийтэлдэггүй. PadForge X-г урагш-хойш хазайлт, Y-г зүүн-баруун эргэлт, Z-г хажуу тийш хазайлт гэж уншдаг нь DualSense-ийн өөрийн тэнхлэгүүд.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge тоглоомын DualSense хаптикийг боломжтой үед контроллерын өөрийн актуатор дээр, боломжгүй үед чичиргээ болгон тоглуулна.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge {0} тохиргоог аль ч профайлаас гадуур, програмын тохиргоондоо хадгалдаг.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Давхарга {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Шилжих давхарга {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Гохнууд: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Нууц үг тохируулах</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Алсын холболтын түгжээг тайлах</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Нууц үг</value></data>
@@ -5875,8 +6277,44 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Мэдрэгч контроллер (дарж байх үед)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Энэ макро дарагдаж байх үед Мэдрэгч контроллерын падыг харуулна. Үүнийг Мэдрэгч контроллер хуудсанд тохируулна уу.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Байршуулах</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Товчнууд</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Стикүүд</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Зүүн стик</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Баруун стик</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Гохнууд</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Эдгээр хэрэгслийг зөөх</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Тор</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Автомат тааруулах</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Энэ дэлгэцийн өөрийн байршлыг хаяж, дэлгэцийг нөгөө чиглэлд барихад зориулсан байршлаас самбарыг энд тааруулна.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Болсон</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Дугуй</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Капсул</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Гулсуулах</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Дарах</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Шошго</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Энэ дэлгэцэд тааруулсан. Энд байршуулахын тулд удирдлагыг зөөнө үү.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Эхлээд дор хаяж нэг удирдлага нэмнэ үү.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Самбар дээд тал нь {0} удирдлага агуулна.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Самбарыг хадгалаагүй.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} зураг харуулах: {1} × {2} мс, дараагийн харуулах эсвэл горимын макро хүртэл</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Профайл импортлох</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} файл.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Энэ нь {0} профайл болно.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Импортлох</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Клингон ба Синдарин хэлний эх сурвалжууд</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Клингон ба Синдарин орчуулгын үгсийг boQwI'-ийн суурь толь болох klingon-assistant-data (Apache-2.0) болон Paul Strack-ийн элф хэлний толь Eldamo (CC BY 4.0)-оор шалгасан. Зөвхөн толийн өгөгдөл, аль нь ч багтаагүй.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense-ийн батарейн түвшинг тоглогчийн гэрлүүд дээр харуулах гэрлийн битийн дараалал, Ludwig Füchsl-ийн бүтээл. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Медиа удирдлага бэлэн профайлын ард байгаа, joystick keymap доторх бүтэн дэлгэцийн видео удирдлагууд. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Цэсний лавлагаа</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Дэлгэцийн гарын Wheel байршил ба эхний гурван тэмдэгтийн багцыг daisywheeljs (MIT)-ээс, радиал цэсний сонголтыг идэвхжүүлж суллах стикийн хазайлтыг sc-controller (GPL-2.0)-оос авсан. GPL код багтаагүй.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS-ийн хөтөч итгэдэггүй гэрчилгээтэй хуудсыг цуцалдаг тул OBS хөтчийн эх сурвалжид зориулсан контроллерын зургийн хуудсыг энгийн хаягаар үйлчилнэ. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Профайл импортын лавлагаа</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD профайлын форматыг hcn1z1-ийн shunt схемийн дамп (MIT), DatMoshu-гийн reWASD-Powertools баримт бичиг (MIT) ба reWASD-ийн тусламжаас, DS4Windows профайлын форматыг Schmaldeo-гийн DS4Windows салаа (GPL-3.0-or-later)-аас, DSX профайлын форматыг winkywong1998-ийн DSX-profile-share доторх профайлууд, RAIZ-Zzz-ийн DualSense төсөл (MIT) ба Paliverse-ийн DSX-ийн Mod System (Apache-2.0)-оос уншсан. Зөвхөн баримт бичиг, код багтаагүй.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>«Дэлгэцийн өнгө»-ний лавлагаа</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>Дэлгэцийн өнгө гэрэлтүүлгийн ард байгаа дэлгэц бичлэгийг Prismatik (GPL-2.0-or-later), AlkaidLab-ийн Sunshine-ийн foundation-sunshine салаа (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT), alienfx-tools (MIT)-ээс уншсан. Зөвхөн баримт бичиг, GPL код багтаагүй.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Энэ файл PadForge загвар биш байна.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge тэр файлыг уншиж чадахгүй байна.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge тэр файлыг олж чадахгүй байна.</value></data>
@@ -5937,11 +6375,80 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Загварын зураг: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Star Trek: The Next Generation цувралын кадр: Star Trek загварын Starfleet хувилбарын зураг. Memory Alpha-аас олсон.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Гэрлийн зурвас</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0}: нэмэлтүүд</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} гэрлийн зурвас</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Програм эхлүүлэх</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0}: муж</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Импортолсон профайл</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Импортолсон макро</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Бэлэн тохиргоо {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Дугуй цэс {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Мэдрэгч цэс {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Хулганы бүс</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>товших</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>барих</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>давхар товших</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Зүүн гохны эффект</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Баруун гохны эффект</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Товчны оноолт {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Зүйл {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Контроллер</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Өөрийн гаралтаа хадгална</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Очих: {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Ачаалагдахдаа слотууддаа онооно: {0}.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Ачаалагдахдаа слотууддаа онооно: {0} ба {1}.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Түүний товчнууд дарагдахад эдгээрийг ажиллуулна: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Профайлын товчлол</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Профайлын товчлолын хийдэг зүйлийг хийнэ: нэрлэсэн профайл, дараагийн эсвэл өмнөх профайлыг ачаалах, цонхыг харуулах эсвэл нуух, эсвэл виртуал контроллеруудыг унтрааж асаах.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Профайлын товчлол: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Програм</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Асуудлын бичлэг</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Тоглоомоос гаралгүйгээр асуудлын бичлэгийг эхлүүлэх эсвэл зогсоох, ажиллаж буй бичлэгийг тэмдэглэх эсвэл сүүлийн 60 секундыг хадгална.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Бичлэг эхлүүлэх эсвэл зогсоох</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Бичлэгт тэмдэг тавих</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>X шилжилт</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Y шилжилт</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>X шилжилтийг дахин тохируулах</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Y шилжилтийг дахин тохируулах</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Дараагийн дарах хүртэл</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} мс</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Зөөлөн татах</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Бүрэн татах</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ачаалагдахдаа энэ програмыг эхлүүлнэ: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD энэ контроллерыг тоглоомоос нуусан. Төхөөрөмжүүд хуудсан дээр үүнд «Тоглоомоос нуух» тохиргоог асаана уу.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-д ийм тохиргоо байхгүй: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD хулганы хөдөлгөөнийг Windows-д хүрэхээс сэргийлсэн. PadForge товчлуур ба хулганы товчийг саатуулдаг боловч хөдөлгөөнийг саатуулдаггүй тул заагч хөдөлсөөр байна.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox виртуал контроллерт хөдөлгөөний мэдрэгч байхгүй. Хөдөлгөөн илгээхийн тулд PlayStation эсвэл Nintendo контроллерын төрөл сонгоно уу.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows товчоор {0} профайлаас энэ профайл руу буцдаг байсан. PadForge-д үүнийг хийхийн тулд Профайлууд хуудсан дээр энэ профайлд «Профайлын товчлол» нэмнэ үү.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Тор</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Хуваасан</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Дугуй</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Гарыг хаах</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Чирч гарыг зөөх</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Товчлуурууд</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Зай</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Бичих</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Зүүн хэсгээр бичих</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Баруун хэсгээр бичих</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>Арилгах</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Зай</value></data>
+  <data name="Osk_Hint_Enter" xml:space="preserve"><value>Оруулах</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Хаах</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Тэмдэгтүүд</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Курсор</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Санал болгох үг</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Барих: том үсэг</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Барих: тоо</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Барих: товчлуур</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Барих: зөөх</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>Чиглэлийн товч</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Гар</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Хотбар</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Харуулах эсвэл нуух</value></data>
@@ -6003,11 +6510,47 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Гарын тэмдгийн хуудсан дээрх тэмдэгтүүд. Тэдгээр нь Unicode тэмдэгт болж бичигдэнэ.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Тэмдгийн хуудсыг дахин тохируулах</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Цэс бүрт аль хэдийн байдаг мөрүүд. Гарын дээд талын зурвас эсвэл булангийн бариулыг чирэх, эсвэл гарыг зөөх товчийг барих нь ч мөн тэдгээрийг тохируулна.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Дэлгэцийн гар</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Товчлуур бичих</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>Арилгах</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Зай</value></data>
+  <data name="Osk_Control_Enter" xml:space="preserve"><value>Оруулах</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Хаах</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Дараагийн товчлуурыг том үсгээр</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Дараагийн товчлуурыг том үсгээр, Зүүн гар</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Дараагийн товчлуурыг том үсгээр, Баруун гар</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Тэмдэгтийн хуудас</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Курсор зүүн тийш</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Курсор баруун тийш</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Дээш зөөх</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Доош зөөх</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Зүүн тийш зөөх</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Баруун тийш зөөх</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Санал болгох үг {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Гарыг зөөх (барих)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Зүүн хагасаар бичих</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Баруун хагасаар бичих</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Дээш сум</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Доош сум</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Зүүн сум</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Баруун сум</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Том үсэг ба тэмдэгт (барих)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Тоо ба хаалт (барих)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Нээх даралт</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Гарыг нээх эсвэл хаах «Нээх оролт»-ын даралт. Steam-ийн «Long Press» ба «Double Press» холбоосууд «Удаан дарахад» ба «Давхар дарахад» болж импортлогддог тул ижил оролтын богино даралт өөрийн холбоосоо хадгална.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Нээх даралтыг дахин тохируулах</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барих хугацаанд барьсны дараа гарыг нээж эсвэл хаана. Илүү богино даралт юу ч хийхгүй.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг даралтын хугацаа дотор хоёр удаа дарахад гарыг нээж эсвэл хаана.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Дээш чиглүүлэх</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Доош чиглүүлэх</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Зүүн тийш чиглүүлэх</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Баруун тийш чиглүүлэх</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, зүүн гар</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, баруун гар</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Заагч {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Заагч {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Заагч {0} хүрэлт</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Заагч {0} товшилт</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Тодруулга хөдлөхөөс өмнө удирдах удирдлагыг хэр хол түлхэхийг заана. Товч эсвэл асах, унтрах хоёр төлөвтэй бусад оролт түүнийг шууд хөдөлгөнө.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: Тэнхлэг-товчны үхсэн бүс</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Энэ слотод оноосон дурын төхөөрөмж дээр тэнхлэг хөдөлгөнө үү</value></data>
@@ -6020,6 +6563,18 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг нэг удаа дарсны дараа даралтын хугацаа дуусахад гарыг нээж эсвэл хаана. Хугацаа дотор хоёр дахь удаа дарвал цуцлагдана.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. «Нээх даралт» нь түүний даралт цэсийг хэрхэн нээж хаахыг шийдэх ба «Удирдах оролт» дараа нь зөвхөн тодруулгыг хөдөлгөнө. Хоосон бол «Удирдах оролт» цэсийг нээнэ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей холбогдоогүй оноосон төхөөрөмжүүдийг Төхөөрөмжүүд хуудсанд харагдах нэрээр нь жагсааж, дутуу төхөөрөмж байхгүй бол Бүгд холбогдсон гэж харуулна.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Дэлгэцийн оверлей {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Оверлей нэмэх</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Өнгөтэй хамгийн доод слот</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Томруулалт</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Зураг сонгоогүй.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Харуулах DualShock 4 эсвэл DualSense-ийн гэрлийн туузын өнгө алга.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Оверлей</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Бүх оверлей</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Дэлгэцийн оверлей {0}: асаах/унтраах</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Онилгын тэмдгийг асаах/унтраах</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Онилгын тэмдэг {0}: асаах/унтраах</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Томруулагчийг асаах/унтраах</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Унтраалттай. Ямар ч програм PadForge-д хандаж чадахгүй.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ба {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6037,7 +6592,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Түүний тохиргооны файлыг нээх</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Хадгалсан. {0} програмын {2} хэсэгт {1} файлыг нэмнэ үү.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} програмд тохиргооны файл одоогоор алга. Нэмэх товч нэгийг үүсгэнэ.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge энэ компьютер дээр үйлдвэрлэгч нь Windows дээрх тохируулгыг баримтжуулсан туслах програм олсонгүй. Бусад доторх Copy Settings өөр ямар ч програмд ажиллана.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge энэ компьютер дээр үйлдвэрлэгч нь Windows дээрх тохируулгыг баримтжуулсан туслах програм олсонгүй. Бусад доторх «Тохиргоог хуулах» өөр ямар ч програмд ажиллана.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge туслах програмуудыг шалгаж чадсангүй: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Нэмээгүй.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Нэмсэн.</value></data>
@@ -6058,8 +6613,14 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge-ийг энэ програмаас хассан. {0} ижил хавтаснаас ур чадвар уншдаг тул түүний ур чадвар үлдэнэ.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} дахь тохиргоог уншиж чадахгүй тул PadForge нэмэгдсэн эсэхийг мэдэхгүй.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Нэмсэн. PadForge түүний ур чадварын хавтсыг уншиж чадсангүй.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Бусад туслахууд</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Дээр жагсаагаагүй туслахын хувьд: «Тохиргоог хуулах» нь түүний MCP тохиргоонд оруулах бичлэгийг өгөх ба «Мессеж хуулах» нь хэрхэн холбогдох, юуг эхэлж асуухыг хэлсэн богино текстийг дурын чатад зориулж өгнө.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Тохиргоог хуулах</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Мессеж хуулах</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Хуулсан.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Хуулсангүй. Windows PadForge-д санах ойг ашиглахыг зөвшөөрсөнгүй.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Миний компьютер дээрх контроллер оноох програм PadForge-д холбогдоорой. Энэ нь stdio-оор ажилладаг локал MCP сервер: команд нь {0}, аргумент нь --mcp. JSON тохиргоо болгон: {1} Холбогдсоны дараа эхлээд түүний status хэрэгслийг дуудаж, дараа нь надаас юу тохируулахыг хүсэж байгааг асуу, жишээ нь: «Контроллерынхоо гохыг хаана оноохыг надад харуул.»</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-ийн Автоматжуулалт одоо унтраалттай байна: эхлээд PadForge-ийн Нэмэлт, Автоматжуулалт хэсэгт үүнийг асаана уу.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Зөвшөөрсөн програмууд</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Унших болон түүнээс дээш түвшин хүссэн програм анх холбогдохдоо нэг удаа асууж, хүссэн түвшнээ дээрх түвшин хүртэл авна. Дээр нэмсэн туслах түүгээр зөвшөөрөгдсөн байна.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6070,6 +6631,9 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Энэ компьютер дээр: {0}. Вэбээс: {1}. Автоматжуулалт хуудсыг нээхийн тулд дарна уу.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Вэбээс холбогдсон: {0}. Автоматжуулалт хуудсыг нээхийн тулд дарна уу.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL оноолт</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Уншигдах хэлбэр</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Эх сурвалж</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Геймпад, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Жойстик. SDL-д үүнд зориулсан оноолт алга.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Жойстик. PadForge үүнийг түүхийгээр уншдаг тул SDL-ийн оноолтыг ашиглахгүй.</value></data>
@@ -6162,6 +6726,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Мөрийг PadForge.xml-д таных болгон хадгалах бөгөөд энэ төхөөрөмжид бусад бүх эх сурвалжаас давуу эрхтэй. Минийхийг хасах нь хуучин мөр болон хуучин мөрүүдийг буцааж тавина.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Мөрүүдийг PadForge.xml-д таных болгон хадгалах бөгөөд өөрсдийн төхөөрөмжид бусад бүх эх сурвалжаас давуу эрхтэй. Контроллерын мэдээллийн сан мөрийн Бусад доторх Цэвэрлэх тэдгээрийг хасна.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows-д зориулсан {0:N0} мөр.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windows-д зориулсан {0:N0} мөр.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Бүх {0:N0} мөрийг нэмнэ. PadForge таны {1:N0} хүртэлх мөрийг хадгална.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Үүнийг нэмнэ. PadForge таны {1:N0} хүртэлх мөрийг хадгална.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Таны {0:N0} мөр одоо хадгалагдаж байгаа тул эдгээрээс {1:N0} мөрийг нэмж, {2:N0} мөрийг нэмэхгүй.</value></data>
@@ -6183,12 +6748,15 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Энд нэмсэн эсвэл төхөөрөмжийн SDL оноолт карт дээр буулгасан мөрүүд өөрсдийн төхөөрөмжид бусад бүх эх сурвалжаас давуу эрхтэй бөгөөд дахин тохируулсны дараа ч үлдэнэ.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Файл эсвэл санах ойгоос мөр нэмэх…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} мөр, таных бусад бүх эх сурвалжаас давуу.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} мөр, таных бусад бүх эх сурвалжаас давуу.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Одоогоор алга.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Таны SDL_GAMECONTROLLERCONFIG хувьсагчид PadForge-ийн хадгалдаггүй {0} мөр байна. Файл эсвэл санах ойгоос мөр нэмэх цонх тэдгээрийг агуулан нээгдэнэ.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Таны SDL_GAMECONTROLLERCONFIG хувьсагчид PadForge-ийн хадгалдаггүй {0} мөр байна. Файл эсвэл санах ойгоос мөр нэмэх цонх түүнийг агуулан нээгдэнэ.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Тэр дороо ашиглагдаж байна.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Татах эх сурвалж</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>Зөвхөн HTTPS. Нийгэмлэгийнхээс өөр хаягаас PadForge зөвхөн шинэ мөрүүдийг авна.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Солих…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Олон нийтийн файлыг ашиглах</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Асаах</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Вэб дээрх туслахууд</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Туннель</value></data>
@@ -6258,14 +6826,28 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>PadForge-ийн сан дараах хувилбарт суулгагдсан бөгөөд сүүлийн үеийнх: {0}. Скрипт {1} мөрөөр эхэлнэ.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Дараах хувилбарт суулгасан PadForge-ийн сан энэ PadForge-ийн хуулбараас ялгаатай: {0}.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge-ийн сан дараах хувилбарт суулгагдаагүй: {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>PadForge-ийн сан {0} дээр сүүлийн хувилбартай байна. {1} дээрх хуулбар энэ PadForge-ийн хуулбараас ялгаатай.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-ийн сан {0} дээр сүүлийн хувилбартай бөгөөд {1} дээр суулгаагүй байна.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} дээрх PadForge-ийн сан энэ PadForge-ийн хуулбараас ялгаатай бөгөөд {1} дээр суулгаагүй байна.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-ийн сан {0} дээр сүүлийн хувилбартай байна. {1} дээрх хуулбар энэ PadForge-ийн хуулбараас ялгаатай бөгөөд {2} дээр суулгаагүй байна.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>Скриптийн ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Скриптүүд түүний удирдлагуудыг {0} гэж нэрлэнэ.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Скриптүүд түүний товчнуудыг KeyA, KeySpace, KeyLeftShift гэх мэтээр, мөн товч бүрийг кодоор нь Vk0-оос Vk255 хүртэл нэрлэнэ.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0}, энэ сүлжээний {1} хаягаас</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} энэ сүлжээн дэх {1} хаягаас, таны өнөөдөр үүсгэсэн түлхүүрээр асууж байна.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} энэ сүлжээн дэх {1} хаягаас, таны {2} өдөр үүсгэсэн түлхүүрээр асууж байна.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge-д энэ сүлжээнээс хандах</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Энэ сүлжээн дэх өөр компьютер дээрх туслах энд үүсгэсэн түлхүүрээр, туннелийн програм эсвэл гадны бүртгэлгүйгээр PadForge-д хүрнэ. Үүнийг асаахад эхлээд танаас асууна.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge-д энэ сүлжээнээс хандах уу?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-ийн дэд програм PadForge-тай ижил эрхтэй ажиллаж, энэ компьютерийн сүлжээний хаягууд дээр сонсоно. PadForge портоо зөвхөн хувийн сүлжээнд нээнэ. Өөр компьютер дээрх туслах зөвхөн энд үүсгэсэн түлхүүрээр нэвтэрнэ. Дуудлагууд ба тэдгээрийн түлхүүр сүлжээгээр шифрлэгдэлгүй дамжина.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0}-ийн ижил гэрчилгээний түлхүүрээр гарын үсэг зурсан шинэ хувилбар Зөвшөөрөөд дахин эхлүүлэх товчгүйгээр дахин эхэлнэ. Бусад ямар ч өөрчлөлтийн өмнө танаас асууна.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Ижил гэрчилгээний түлхүүрээр гарын үсэг зурсан шинэ хувилбарыг авсан</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Хаяг</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge https://-ээр эхэлсэн, хост заасан, анхдагч порттой, хэрэглэгчийн нэр, нууц үг, # тэмдгийн дараах хэсэггүй, 2 048 хүртэлх тэмдэгттэй хаягийг хүлээн авна.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge-д вебээс хандах</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Вэбсайт дээр ажилладаг туслах энэ компьютер дээрх туннелийн програмаар дамжуулан PadForge-д хүрнэ. Үүнийг асаахад эхлээд танаас асууна.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge-д вебээс хандах уу?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge нь PadForge-тай ижил эрхтэй ажилладаг, зөвхөн энэ компьютер дээр сонсдог дэд програмыг эхлүүлж, таны сонгосон туннелийн програм түүнд нийтийн хаяг өгнө. Веб туслах зөвхөн таныг PadForge-ийн асуултын карт дээр нэвтрэлтийг нь зөвшөөрсний дараа нэвтэрч, дээрх түвшинд ажиллана.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Порт</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Өөрчлөх…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Дуудлагууд болон тэдгээрийн түлхүүр энэ сүлжээгээр шифрлэгдэлгүй дамжина. PadForge-ийн энэ портод үүсгэдэг Windows галт ханын дүрэм зөвхөн хувийн сүлжээг заана.</value></data>
@@ -6278,23 +6860,88 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Net_Keys_Label" xml:space="preserve"><value>Энэ сүлжээн дэх туслахууд</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Түлхүүрийг {1} үүсгэсэн, сүүлд {2} ашигласан.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Түлхүүрийг {1} үүсгэсэн, одоогоор ашиглаагүй.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>өнөөдөр {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0}, {1} цагт</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>{0} цагт</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Туслах бүр нэртэй, дээрх түвшин хүртэлх түвшинтэй өөрийн түлхүүр авна. Түлхүүр нэг л удаа харагдана. Үүнийг энд үүсгэх нь таны зөвшөөрөл тул түүний эхний дуудлага танаас юу ч асуухгүй.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Сүлжээний туслах нэмэх…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Сүлжээний туслах нэмэх</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Нөгөө компьютер эсвэл түүний туслахыг нэрлэж, юу хийж болохыг сонгоно уу. Дараа нь PadForge түүний түлхүүрийг үүсгэнэ.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Нэр</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Түвшин</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Түлхүүр үүсгэх</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Нэр өгнө үү.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge дээд тал нь {0} сүлжээний түлхүүр хадгална. Эхлээд нэгийг нь цуцална уу.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Түлхүүр: {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Энэ нь нэг л удаа харагдана. PadForge зөвхөн хэшийг нь хадгалдаг тул одоо хуулна уу. «Энэ сүлжээн дэх туслахууд» хэсгийн Цуцлах нь үүнийг дуусгана.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Түлхүүр</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Зориулалт</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Бусад дурын хост</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Эсвэл тохиргоонд нь буулгах хаяг ба толгой мөрийг авахын тулд «Бусад дурын хост».</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Буулгах зүйл</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Үүнийг нөгөө компьютер дээрх терминалд ажиллуулна уу.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Хостын тохиргоонд энэ хаяг ба энэ толгой мөрөөр HTTP-ээр MCP сервер нэмнэ үү.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Толгой</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Болсон</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Портыг өөрчлөх</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>1024-өөс 49151 хүртэлх порт сонгоно уу. Туслах бүрийн хадгалсан хаяг портыг заадаг тул өөрчилсний дараа туслах бүрийг дахин нэмнэ үү.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>1024-өөс 49151 хүртэлх порт оруулна уу.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Хандах хүрээ</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>PadForge бүхэлдээ</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Зөвхөн өөрийн төхөөрөмжүүд ба эдгээр</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Төхөөрөмж сонгох…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Өөрийн төхөөрөмжүүд болон {0}-г удирдана. Бүх төхөөрөмжийг уншсаар байна.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Зөвхөн өөрийн төхөөрөмжүүдийг удирдана. Бүх төхөөрөмжийг уншсаар байна.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Бусад бүх програмын адилаар командын мөрийн командууд PadForge-д хүрсээр байна.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Зөвхөн өөрийн төхөөрөмжүүдийг удирдахыг хүсэж байна.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Нэг л удаа асууна. Үүнийг Автоматжуулалт хуудсанд хасах эсвэл хүрээг нь өөрчлөх боломжтой.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Төхөөрөмж сонгох</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} өөрийн төхөөрөмжүүд болон таны чагтласан төхөөрөмжүүдийг удирдаж болно. Бүх төхөөрөмжийг уншсаар байна.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Төхөөрөмжүүд хуудсан дээр төхөөрөмж алга.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Ажиллаж байна, tunnel-client бэлэн гэж мэдээлж байна. PadForge-тай хамт дахин эхэлнэ.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Ажиллаж байна. tunnel-client одоогоор бэлэн гэж мэдээлэхгүй байна.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI-ийн tunnel-client-ийг татаж, хувилбарын SHA-256 нийлбэртэй тулган шалгаж байна.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client-ийг татаж чадсангүй: {0}. Дахин оролдохын тулд туннелийг дахин сонгоно уу.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Доор ажиллах үеийн түлхүүр ба туннелийн ID буулгавал туннель эхэлнэ.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>OpenAI-ийн tunnel-client энэ компьютер дээр одоогоор алга. Татахын тулд туннелийг дахин сонгоно уу.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Ажиллах үеийн түлхүүр</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Хязгаарлагдсан, Tunnels Read ба Use эрхтэй.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Үүсгэх</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>Туннелийн ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Дараа нь энэ туннелийг ChatGPT-д нэмнэ үү.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT нээх</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge түлхүүрийг зөвхөн танд зориулан шифрлэж хадгална. Хоосон талбар түүнийг мартуулна. ChatGPT дээрх түвшинд ажиллана.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Түлхүүрийг хадгалаагүй: PadForge-ийн веб дэд програм ажиллахгүй байгаа бөгөөд зөвхөн тэр л түлхүүрийг танд зориулж шифрлэж чадна.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Түлхүүрийг хадгалаагүй: PadForge-ийн веб дэд програм түлхүүрийг шифрлэхээс өмнө дууссан. Дахин буулгана уу.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Түлхүүрийг хадгалаагүй: Windows үүнийг танд зориулж шифрлэж чадсангүй. Дахин буулгана уу.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Өөр төхөөрөмжөөс хариулах</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Энэ компьютерээс хол байхдаа утас эсвэл өөр компьютерээс PadForge-ийн асуултад хариулна уу.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Зөвхөн энэ сүлжээнд, веб контроллерын хаягаар ажиллана.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Төхөөрөмж хослуулах…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Хослуулсан: {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Сүүлд хариулсан: {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>өнөөдөр {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>{0} цагт</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0}, {1} цагт</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Нэргүй төхөөрөмж</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Төхөөрөмж хослуулах</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Төхөөрөмжийн камераар уншуулах код</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Дэлгэцийн бичлэгээс нуусан тул зөвхөн та уншуулж чадна.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Эсвэл төхөөрөмж дээр {0} хаягийг нээж, энэ кодыг бичнэ үү:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Код нэг удаа, {0} хүртэл ажиллана. Таван удаа буруу оролдвол хаагдах ба QR код ажилласаар байна.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Веб контроллерын хаягийг эхлүүлж байна…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Хуудас нээгдэхгүй байна: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Энэ компьютерт хувийн сүлжээн дэх хаяг байхгүй.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows энэ цонхыг дэлгэцийн бичлэгээс нуухгүй байгаа тул код харуулахгүй.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Бичих код таван удаа буруу оролдсоны дараа хаагдсан. QR код {0} хүртэл ажилласаар байна.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Кодын хугацаа дууссан. «Төхөөрөмж хослуулах» шинэ код үүсгэнэ.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge дээд тал нь {0} сүлжээний түлхүүр хадгална. Эхлээд үүнийг цуцална уу.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge залгаасын багцыг хадгалж чадсангүй.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Үйл ажиллагаа {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Дуунууд{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Дүрсүүд{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Бусад системд зориулсан {0:N0} мөрийг алгасна.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Өөр системд зориулсан {0:N0} мөрийг алгасна.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows үүнийг эхлүүлсэнгүй.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Энэ нь {0} секундийн дотор дуусаагүй.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Энэ нь {0} кодоор дуусаж, шалтгаан өгсөнгүй.</value></data>
@@ -6338,16 +6985,56 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Хөдөлгүүр эхлэхэд энэ компьютерийг хэмжинэ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Энэ компьютер дээр хамгийн удаан түвшин ч үүнээс илүүг эзэлдэг тул PadForge хамгийн удааныг нь сонгодог.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Онцгой бүтэн дэлгэцийн горимтой тоглоом {1} дээрх “{0}” падыг нуудаг. Тоглоомоо цонхон эсвэл хүрээгүй горимоор ажиллуулна уу.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад сонгоогүй байна. Pads хэсгээс нэгийг сонгох эсвэл Шинэ пад товчоор шинээр үүсгэнэ үү.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад сонгоогүй байна. Геймпадууд хэсгээс нэгийг сонгох эсвэл Шинэ пад товчоор шинээр үүсгэнэ үү.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Сонгосон самбар алга болсон. Самбарууд хэсгээс өөр нэгийг сонгоно уу.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Хөдөлгүүр зогссон байна. Хөдөлгүүр эхлэхэд самбар гарч ирнэ.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>үндсэн дэлгэц</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>дэлгэц {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Геймпадууд</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Одоогоор пад алга. Шинэ пад нь бэлэн загвараас пад үүсгэж, дэлгэц дээр Байршуулах цонхыг нээнэ.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Шинэ пад</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Харуулах геймпад</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Профайл бүр өөрийнхөө падыг хадгална. Шинэ пад товчоор үүсгэсэн пад нь харагдах пад болно.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Байхгүй</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Устгасан геймпад</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Геймпадын нэр</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Байршуулах</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} хуулбар</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Пад хасах</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” падыг хасах уу? Дараах профайлууд үүнийг харуулдаг: {1}. Дараа нь тэд ямар ч пад харуулахгүй.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Гадаад төрх</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Тунгалаг бус байдал</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Элементүүд хөндөгдөөгүй үед хэр тод харагдахыг заана. Дарагдсан элемент бүрэн хүчээр гэрэлтэнэ.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Идэвхгүй үед бүдгэрэх</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Сүүлийн хүрэлтээс хойш энэ хугацаа өнгөрөхөд самбар бүдгэрнэ. Эхний хүрэлт түүнийг буцаан гаргана.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Өөр төхөөрөмж тоглож байх үед бүдгэрэх</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Ижил виртуал контроллер дээрх өөр төхөөрөмж, жишээ нь гарт баригдах компьютерийн өөрийн контроллер оролт илгээх үед самбар бүдгэрнэ.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Хэмжээ</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Шошго</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Бичсэнээр нь</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Байхгүй</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Оноолтыг дагах</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>«Оноолтыг дагах» нь удирдлага бүр оноогдсон контроллер дээрээ юу хийдгийг тухайн контроллерын өөрийн тэмдгүүдээр харуулна.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Мэдрэмж</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Шинэ стикүүд</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Хөвөгч</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Тогтмол</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Чиглэлийн товч</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Найман чиглэлт</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Дөрвөн чиглэлт</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Шинэ пад болон Байршуулах нь шинэ стик, D-pad-д эдгээр утгыг өгнө. Байрлуулсан элемент өөрийн утгаа хадгалах бөгөөд түүнийг Байршуулах цонхонд өөрчилнө.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Товчнуудын хооронд гулсуулах</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Нэг товчноос өөр товч руу гулсан шилжсэн эрхий хуруу эхний товчийг суллаж, хоёр дахийг дарна.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Дарах дуу</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Дарах чичиргээ</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Ижил виртуал контроллерт оноосон чичиргээний төхөөрөмжүүд, жишээ нь гарт баригдах компьютерийн өөрийн контроллер дээр богино хугацаанд чичирнэ.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Дэлгэц</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Бичлэгээс нуух</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Самбар дэлгэц дээр үлдэх боловч дэлгэцийн зураг, бичлэг, шууд дамжуулалтад орохгүй.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-ийн дохио</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Мэдрэгчийн тохиргоог нээх</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows-ийн гурав ба дөрвөн хуруугаар хийх дохио зангаа бүх цонх дээр, тэр дундаа самбар дээр үйлчилнэ. Тэдгээрийг Windows-ийн мэдрэгч дэлгэцийн тохиргоонд унтраана уу. Бэлэн загварууд удирдлагуудыг дэлгэцийн зүүн, баруун ирмэгээс хол байлгадаг, учир нь Windows тэнд ирмэгийн шудралтыг авдаг.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пад нь [Төхөөрөмжүүд] хуудсан дахь Мэдрэгч контроллер мөр бөгөөд бусад контроллерын адил оноогдоно.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Мэдрэгч контроллерыг сэлгэх, Мэдрэгч контроллерын пад харуулах, Мэдрэгч контроллер (дарж байх үед) нь контроллерын [Макро ба цэсүүд] хэсгийн алхмууд юм.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пад цонхон болон хүрээгүй горимтой тоглоомын дээр харагдана. Онцгой бүтэн дэлгэцийн горимтой тоглоом падыг нуудаг тул тоглоомоо цонхон эсвэл хүрээгүй горимоор ажиллуулна уу.</value></data>

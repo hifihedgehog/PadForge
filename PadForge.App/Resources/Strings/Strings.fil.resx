@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>I-record</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Nagre-record…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>I-clear</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Dagdagan</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Bawasan</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>I-scroll Pataas</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>I-scroll Pababa</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>I-scroll Pakaliwa</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>I-scroll Pakanan</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Pahina Pataas</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Pahina Pababa</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Pahina Pakaliwa</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Pahina Pakanan</value></data>
   <data name="Common_None" xml:space="preserve"><value>Wala</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Hanapin sa dokumentasyon ang “{0}”</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Burahin ang virtual controller</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Full screen</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>I-minimize</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>I-maximize</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>I-restore</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Ipakita ang PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Virtual controller {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Huminto ang engine</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lumalabas ang lens at ang spotlight sa ibabaw ng mga larong windowed at borderless, at dumadaan sa mga ito ang mga click. Ang Full Screen ay nagza-zoom sa buong desktop gamit ang full screen magnifier ng Windows. Maaaring ipakita o itago ng isang macro ang magnifier, o ipakita ito habang hawak lang.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad na ikaw ang gumawa, sa ibabaw ng laro sa touch screen. Imamapa ang mga control nito gaya ng sa anumang controller.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Ipakita ang Touch Controller</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Ipinapakita ang “{0}” sa {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Nakatago ang “{0}” sa {1}. Ibabalik ito ng isang tap sa grip.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Inaayos ang “{0}” sa {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Payagan ang mga Panlabas na Program</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ano ang Maaaring Gawin ng mga Program</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Naghihintay sa Iyo</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Aktibidad</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>I-undo</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>Hindi na-save ng PadForge ang file.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Habang nakakonekta ang isang program na nasa Pagbasa o mas mataas, nakikita nito ang pinipindot sa bawat device, kasama ang mga keyboard.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Mga Plugin</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Patakbuhin ang mga Plugin</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Mga program at script|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Lahat ng file|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Aprubahan at I-restart…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Ipakita sa Folder</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Pagkatiwalaan ang mga Bagong Bersyon Mula sa Signer na Ito</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Nagsisimula kasabay ng engine</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Sinusuri ang file bago magsimula</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Natapos na may code na {0}. Magsisimula muli sa loob ng {1} s.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Nagsimula pero hindi nakakonekta sa PadForge. Magsisimula ulit ito sa loob ng {0} segundo.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>Nagsimula ang {0} pero hindi ito nakakonekta sa PadForge.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Natapos isang minuto pagkatapos magsimula, hindi nakakonekta sa PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Binago</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>Hindi nabasa ng PadForge ang mga setting nito: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Tinapos pagkatapos ng isang minutong walang sagot</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Nagbago ang file nito habang tumatakbo ito</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Ino-on ng profile na “{0}” ang {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Binabago ang isang driver o ang HidHide, na umaasa ang ibang program at laro.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>File: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Binabago kung aling mga program ang makakabasa ng device, sa pamamagitan ng Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Binabago kung aling mga program ang makakabasa ng device, sa pamamagitan ng Gamitin Lang sa PadForge.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Mag-set Up ng Controller</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Hanapin ang device, gumawa ng virtual controller para rito, i-assign ito at i-map ang kailangan ng laro.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Bakit Hindi Nakikita ng Laro ang Controller Ko</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Touch Controller</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Buong Gamepad</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Racing Pad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handheld Pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Walang device</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Nawawala o hindi mabasa ang file ng “{0}”. Ipinapakita ng PadForge ang Madilim hangga’t hindi ito bumabalik.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Walang PadForge na tema ang file ng “{0}”. Ipinapakita ng PadForge ang Madilim hangga’t wala ito.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Suot ng profile na “{0}” ang itsura ng laro nito. Babalik ang tema mo kapag may ibang profile na aktibo.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Mga Theme ng PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Input engine</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>I-configure ang polling at ang pagpoproseso sa background.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Suporta sa Hardware</value></data>
@@ -1613,12 +1634,14 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} ang nakakonekta</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Maghanap ng device</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Lahat</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Iba pa</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Basahin ang Chatpad</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Basahin ang mga Chatpad at uDraw Tablet</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Basahin ang mga Gamepad</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Basahin ang Music Keys</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>I-play ang Rumble sa Mouse na Ito</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Ibalik ang Driver ng Windows</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Ibalik sa Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Lumipat sa Driver ng PadForge</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>Inililipat ng PadForge ang controller na ito sa WinUSB driver ng Windows para mabasa nito ang chatpad. Gagana na lang ang controller habang tumatakbo ang PadForge, at nakikita ito ng mga laro sa pamamagitan ng virtual controller ng PadForge. Lahat ng nakasaksak na controller ng modelong ito ay lilipat kasama nito, at kailangang italaga muli ang bawat isa sa slot nito. Maaari mong ibalik ang driver ng Windows mula sa page na ito anumang oras.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>Inililipat ng PadForge ang receiver na ito sa WinUSB driver ng Windows para mabasa nito ang mga chatpad at uDraw tablet. Lahat ng controller at headset sa receiver ay lilipat kasama nito, gagana lang habang tumatakbo ang PadForge, at kailangang italaga muli sa slot nila. Maaari mong ibalik ang driver ng Windows mula sa page na ito anumang oras.</value></data>
@@ -1633,6 +1656,47 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>Nasa sarili na ulit nitong driver ng Windows ang {0}.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Hindi maibalik ang driver ng Windows para sa {0}.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Ibinalik ng Windows ang {0} sa sarili nitong driver. Piliin ito sa page ng Mga Device para ilipat itong muli.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>Wala na ang {0} sa driver ng PadForge.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>Nasa driver pa rin ng PadForge ang {0}. Piliin ito sa pahina ng Mga Device para ibalik ito sa Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Gamitin Lang sa PadForge</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>Inililipat ng PadForge ang keyboard na ito sa WinUSB driver ng Windows at ito mismo ang nagbabasa nito. Titigil na ang Windows sa pag-type gamit ito sa bawat program, kahit sarado ang PadForge, hanggang maibalik sa pahinang ito ang Windows driver nito. Patuloy na gumagana ang mga mapping at macro nito habang tumatakbo ang PadForge.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>Inililipat ng PadForge ang mouse na ito sa WinUSB driver ng Windows at ito mismo ang nagbabasa nito. Titigil na ang Windows sa paggalaw ng pointer gamit ito sa bawat program, kahit sarado ang PadForge, hanggang maibalik sa pahinang ito ang Windows driver nito. Patuloy na gumagana ang mga mapping at macro nito habang tumatakbo ang PadForge.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>Itinatago ng PadForge ang touchpad na ito sa Windows gamit ang HidHide at ito mismo ang nagbabasa nito. Habang tumatakbo ang engine, wala itong ginagalaw na pointer at walang kini-click o ini-scroll sa anumang program, at patuloy na gumagana ang mga mapping nito sa PadForge. Ibinabalik ito sa Windows kapag huminto ang engine o isinara ang PadForge.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Ito ang mawawala sa Windows kasama nito: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>isang mouse</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>isang keyboard</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>mga media key</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>mga power at sleep key</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>isang game controller</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>ang link nito sa software ng gumawa</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>iba pang control sa parehong koneksyon</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>keyboard o mouse</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>mouse o touchpad</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Pagkatapos ng paglipat, magtatanong ang PadForge kung pananatilihin ito, at ibabalik ang keyboard sa Windows kung walang sasagot sa loob ng {0} segundo.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Pagkatapos ng paglipat, magtatanong ang PadForge kung pananatilihin ito, at ibabalik ang mouse sa Windows kung walang sasagot sa loob ng {0} segundo.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Pagkatapos ng paglipat, magtatanong ang PadForge kung pananatilihin ito, at ibabalik ang touchpad sa Windows kung walang sasagot sa loob ng {0} segundo.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Panatilihin ang Keyboard na Ito sa PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Panatilihin ang Mouse na Ito sa PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Panatilihin ang Touchpad na Ito sa PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Hindi na nagta-type ang Windows gamit ang {0}. Kung hindi mo ito sinadya, huwag gumawa ng anuman at babalik ito.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Hindi na ginagalaw ng Windows ang pointer gamit ang {0}. Kung hindi mo ito sinadya, huwag gumawa ng anuman at babalik ito.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Hindi na ginagalaw ng Windows ang pointer gamit ang {0}. Kung hindi mo ito sinadya, huwag gumawa ng anuman at babalik ito.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Ibabalik ito sa loob ng {0} segundo</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Ibabalik ito sa loob ng {0} segundo</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Panatilihin</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Ibalik Ito</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Tanggalin muna sa saksakan ang iba pang keyboard ng modelong ito. Inililipat ng Windows ang bawat nakasaksak sa driver ng PadForge nang sabay-sabay, at humihinto ito sa pag-type gamit ang bawat isa.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>Nasa Windows driver na ulit ang {0} dahil hindi pinanatili ang paglipat.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>Inililipat ang {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Ang PadForge na lang ang nagbabasa ng {0} ngayon.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>Hindi makuha ng PadForge ang {0} mula sa Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>Nasa Windows na ulit ang {0}.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>Hindi maibalik sa Windows ang {0}.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>Nasa Windows na ulit ang {0} dahil hindi pinanatili ang paglipat.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>Hindi mabasa ng PadForge ang {0}, kaya ibinalik ito sa Windows.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>I-install ang HidHide para magamit ang touchpad sa PadForge lang.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>I-on ang Itago ang mga device sa mga laro sa Settings para magamit ang touchpad sa PadForge lang.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Simulan ang engine para magamit ang touchpad sa PadForge lang.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Alisin ang device na ito at ang mga setting nito</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Alisin ang Device</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>Aalisin ang {0} sa listahan ng device at malilimutan ang mga na-save nitong setting.</value></data>
@@ -1775,6 +1839,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Tumutugtog ang rumble sa pamamagitan ng tactile handler sa SteelSeries GG.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>Sabay-sabay na minamaneho ng SteelSeries GG ang bawat tactile Rival, kaya ang nasa Virtual Controller {0} ang nagtatakda ng rumble nila.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>Naghihintay sa SteelSeries GG. Tutugtog ang rumble kapag tumakbo na ang GG.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>Tumatakbo ang SteelSeries GG at hindi ito sumasagot sa PadForge. Magpe-play ang rumble kapag sumagot na ito.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Tumutugtog ang rumble sa iyong mga Razer Sensa HD device sa pamamagitan ng Razer Synapse.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Naghihintay sa Sensa HD Haptics sa Razer Synapse 4. Itakda ang Haptic Source ng device sa Sensa HD Games sa Synapse.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Kaliwang Trigger</value></data>
@@ -1802,9 +1867,10 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_Lighting" xml:space="preserve"><value>Ilaw</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ilaw</value></data>
   <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Itakda ang base color ng lightbar at ang audio behavior sa nakatalagang pisikal na controller. Laging nangingibabaw ang isinusulat ng laro. Nalalapat ang mga setting ng user kapag walang laro na nagpapatakbo ng lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kapag nakatakda sa Player Number, ipinapakita ng pad kapag idle ang player identity ng virtual controller nito: ang kulay ng player ng Sony sa lightbar (1 asul, 2 pula, 3 berde, 4 pink) at ang katugmang player pip sa DualSense. Pareho ang numerong ipinapakita ng bawat device sa iisang virtual controller. Pumapalit ang laro tuwing sumusulat ito ng ilaw. Pinapalitan ng anumang ibang mode na itakda mo rito ang kulay ng player, at ang Off ay ganap na nagpapadilim ng ilaw.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kapag nakatakda sa Player Number, ipinapakita ng pad kapag idle ang player identity ng virtual controller nito: ang kulay ng player ng Sony sa lightbar (1 asul, 2 pula, 3 berde, 4 pink) at ang katugmang player pip sa DualSense. Pareho ang numerong ipinapakita ng bawat device sa iisang virtual controller. Pumapalit ang laro tuwing sumusulat ito ng ilaw. Pinapalitan ng anumang ibang mode na itakda mo rito ang kulay ng player, at ang Naka-off ay ganap na nagpapadilim ng ilaw.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Pinapailawan ng virtual controller na ito ang device gamit ang parehong mga mode ng DualSense lightbar, na itinakda rito para sa controller na ito lang. Sa PlayStation virtual controller, pumapalit ang larong sumusulat sa lightbar gaya ng ginagawa nito sa DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrolin ang Ilaw ng Device na Ito</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontrol sa Lighting</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Pinipigilan ng Off ang virtual controller na ito na pailawan ang device. Maaari pa ring magtakda ng kulay nito ang isang vendor row, o ang ibang device ng ganitong uri na pinapailawan sa pamamagitan ng parehong software. Pinipintahan pa rin ng macro na Set Chroma Color sa virtual controller na ito ang isang Razer device.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Hawak sa Ilaw</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Mga kulay lang</value></data>
@@ -1815,9 +1881,25 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Direktang pumupunta sa {0} ang mga kulay.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Direktang pumupunta sa {0} ang mga kulay. Hindi nito dinidimmin ang sarili nitong ilaw habang may ilaw.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Direktang pumupunta sa {0} ang mga kulay. Naka-off ang on-board memory mode nito habang may ilaw.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Direktang napupunta ang mga kulay sa {0}. Dumadaan sa Dynamic Lighting interface nito ang mga nagbabagong kulay. Kung hindi nagbabago ang mga ilaw, i-on ang interface na iyon: ginagawa ito ng ilang laptop sa BIOS, ng iba sa lighting app ng gumawa o gamit ang hotkey.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Direktang napupunta ang mga kulay sa {0}. Hawak ng Windows Dynamic Lighting ang Dynamic Lighting interface nito, kaya hindi umaabot dito ang mga nagbabagong kulay. I-off ang Windows Dynamic Lighting para sa device na ito sa Settings ng Windows at ipapadala ng PadForge ang mga ito roon.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Direktang napupunta ang mga kulay sa {0}. Iniimbak nito ang bawat larawan sa sarili nitong memory, kaya hindi lumalabas ang mga nagbabagong kulay, gaya ng color cycle o mga kulay na sumusunod sa tunog. Lumalabas ang kulay na nananatiling pareho.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Direktang napupunta ang mga kulay sa {0}. Hindi umaabot dito ang mga nagbabagong kulay, gaya ng color cycle o mga kulay na sumusunod sa tunog. Lumalabas ang kulay na nananatiling pareho.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Direktang napupunta ang mga kulay sa {0}. Iniimbak nito ang bawat larawan sa sarili nitong memory, kaya hindi lumalabas ang mga nagbabagong kulay, gaya ng color cycle o mga kulay na sumusunod sa tunog. Lumalabas ang kulay na nananatiling pareho. Pinapalitan ng unang larawan ang mga effect na naka-save sa keyboard, at hindi na bumabalik ang mga luma.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Serial device sa {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Nakakonekta ang Device na ito pero hindi tinanggap ang mga kulay ng PadForge. Sinusubukan ulit ito ng PadForge bawat minuto.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Hawak ng Windows ang device na ito bilang keyboard o mouse at tinatanggihan nito ang report na nagtatakda ng mga kulay nito, kaya hindi ito mailawan ng PadForge sa Windows.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>May ibang program na nakabukas ang device na ito, kaya hindi ito mailawan ng PadForge. Iilawan ito ng PadForge kapag nagsara ang program na iyon.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Hindi pa sumasagot ang device na ito. Lalabas ang mga kulay nito kapag nagising na ito.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Dumadaan sa {0} ang mga kulay.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Dumadaan sa {0} ang mga kulay, na sabay-sabay na nagpapailaw sa bawat device ng ganitong uri. Habang hindi tumatakbo ang {0}, ang PadForge mismo ang nagpapailaw sa device na ito.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>Inilalawan ng {0} ang device na ito habang tumatakbo ito. Habang hindi tumatakbo ang {0}, ang PadForge mismo ang nag-iilaw dito.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Dumadaan ang mga kulay sa SDK Server ng OpenRGB. Habang hindi tumatakbo ang OpenRGB, ang PadForge mismo ang nag-iilaw sa device na ito.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Dumadaan ang mga kulay sa SDK Server ng OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>Hawak ng OpenRGB ang device na ito at walang Direct mode para rito, kaya nananatili sa OpenRGB ang ilaw nito.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>Tumatakbo ang OpenRGB at hindi sumasagot ang SDK Server nito sa port {0}, kaya iniiwan ng PadForge ang device na ito sa OpenRGB. I-on ang SDK Server sa OpenRGB at iilawan ng PadForge ang device sa pamamagitan nito.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Tumatakbo ang Corsair iCUE na naka-off ang SDK nito. I-on ang iCUE SDK sa settings ng iCUE at iilawan ng PadForge ang device sa pamamagitan nito.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>Tumatakbo ang {0} at hindi nito pinayagang ilawan ng PadForge ang mga device nito. Patuloy na nagtatanong ang PadForge.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>Sabay-sabay na pinapailawan ng {0} ang bawat device ng ganitong uri, kaya ang nasa Virtual Controller {1} ang nagtatakda ng kulay nila.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>Sabay-sabay na pinapailawan ng {0} ang bawat device ng ganitong uri, kaya ang row na {1} sa Virtual Controller {2} ang nagtatakda ng kulay nila.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Pinapailawan din ng Virtual Controller {0} ang device na ito, at ang kulay nito ang lumalabas.</value></data>
@@ -1833,6 +1915,9 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>mga headset, mousepad, at Chroma Link strip</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>mga headset, mousepad, at speaker</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>mga headset</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>mga motherboard, graphics card, at memory</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>mga motherboard at graphics card</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mga mousepad, headset, at headset stand</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Pumapalit ang mga laro tuwing sumusulat sila ng ilaw.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Maglagay ng anim-na-digit na hex color (RRGGBB o #RRGGBB) at pindutin ang Enter o mag-click sa ibang lugar para ilapat.</value></data>
@@ -1904,11 +1989,98 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Period</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Liwanag</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Kulay ng Screen</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Sinusundan nito ang mga kulay sa screen mo. Habang gumagamit ng mode na ito ang isang device, binabasa ng PadForge ang tapos na larawan mula sa Windows. Wala itong iniimbak at walang binabago sa anumang laro.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Display</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Pangunahing Display</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Display {0} (hindi nakakonekta)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Bahagi ng Screen</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Buong Screen</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Itaas na Kaliwa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Itaas</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Itaas na Kanan</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Kaliwa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Gitna</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Kanan</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Ibabang Kaliwa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Ibaba</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Ibabang Kanan</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Kaliwang Gilid</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Itaas na Gilid</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Lapad</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Taas</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Kulay</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Pinakakaraniwang Kulay</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Katamtamang Kulay</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Smoothing</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Ikalat ang Screen sa mga Ilaw ng Device na Ito</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Hawak muna ng Windows ang screen, kaya nananatili sa huling kulay ang ilaw.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>Hindi mabasa ng PadForge ang screen ng PC na ito ngayon at patuloy itong sumusubok. Itinatala ng Save Snapshot sa Settings ang dahilan.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>I-reset ang Display</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>I-reset ang Bahagi ng Screen</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>I-reset ang Kaliwang Gilid</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>I-reset ang Itaas na Gilid</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>I-reset ang Lapad</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>I-reset ang Taas</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>I-reset ang Kulay</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>I-reset ang Saturation</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>I-reset ang Smoothing</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palette</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Maayos na Paghalo sa Pagitan ng mga Kulay ng Palette</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Magdagdag ng Kulay</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>I-reset ang Palette</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Palitan ang kasalukuyang palette ng apat na default na kulay (pula, berde, asul, dilaw).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Kulay ng mga Key</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>Mga LED Strip</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Ilang LED ang pinapagana ng bawat addressable header. Kapag may bilang, may sariling kulay ang bawat LED. Sa 0, umiilaw ang header nang wala nito.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Header {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Ang bilang ng LED sa nakasaksak sa header na ito. Iwanang 0 kung hindi mo alam.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>I-reset ang bilang ng LED ng bawat header</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Kulay ng mga Zone</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Pumili ng mga key sa larawan, o pindutin ang mga ito sa keyboard, at bigyan sila ng kulay. Puwedeng magkaroon ng sariling mga kulay ang bawat shift layer, na ipinapakita habang naka-engage ang layer.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Pumili ng mga zone at bigyan sila ng kulay. Puwedeng magkaroon ng sariling mga kulay ang bawat shift layer, na ipinapakita habang naka-engage ang layer.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Alisin ang mga kulay sa bawat layer.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Iba Pang Ilaw</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Ang ipinapakita sa layer na ito ng mga ilaw na walang sariling kulay.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Mga Kulay ng {0} Layer</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Kapareho ng Lightbar</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Naka-off</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Isang Kulay</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Pindutin ang mga key para piliin ang mga ilaw nila, at pindutin muli ang napiling key para i-clear ito. Lumilipat sa susunod ang Ctrl+Tab.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Walang napiling ilaw. Mag-click o mag-drag sa larawan para pumili ng mga ilaw.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Napili: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Lahat ng Key</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Hanay ng Numero</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Mga F Key</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Number Pad</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Mga Arrow Key</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Gilid</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Gilid {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Game Mode</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Fan</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Lahat ng Ilaw</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>I-clear ang Pinili</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Pumili sa Pagpindot ng mga Key</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Habang naka-on, ang key na pinindot habang nakatutok ang larawan ay pipili sa mga ilaw nito, at ang muling pagpindot dito ay magki-clear sa mga ito. Aalis sa larawan ang Ctrl+Tab.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Ilapat ang Kulay</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Ibigay sa mga napiling ilaw ang kulay sa itaas.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Alisin ang Kulay</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Alisin ang mga kulay ng mga napiling ilaw sa layer na ito, para ipakita nila ang sinasabi ng Iba Pang Ilaw.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Alisin ang Lahat ng Kulay</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Alisin ang bawat kulay sa layer na ito at ibalik ang Iba Pang Ilaw sa kung paano nagsisimula ang layer.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Key {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zone {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Ilaw {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} mula sa {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Pulse Hold</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Pulse Decay</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Preset</value></data>
@@ -2251,6 +2423,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Curve_SCurve" xml:space="preserve"><value>S-Curve</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Delay</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Punto {0} ng {1}, input {2}%, output {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>I-calibrate ang Gitna</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Gitnang Punto</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Gitna</value></data>
@@ -3022,6 +3195,10 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>Pumipili ng ibang input na hihintayin.</value></data>
   <data name="Mapping_SourceCurve" xml:space="preserve"><value>Curve</value></data>
   <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>Itinataas ang basa ng input na ito sa power na ito bago nito patakbuhin ang output. Ang 0 at 1 ay nag-iiwan nitong tuwid. Ang higit sa 1 ay mas mabagal malapit sa gitna.</value></data>
+  <data name="Mapping_SourceOuterRange" xml:space="preserve"><value>Panlabas na Saklaw</value></data>
+  <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Umaabot sa puno ang output sa ganito karami ng galaw. Naka-off ang 100%.</value></data>
+  <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti-Deadzone</value></data>
+  <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Nagsisimula ang output sa ganito kaagad pagkagalaw ng input. Naka-off ang 0.</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Multiplier ng gyro sensitivity kada source. Ang 1.0 = default ng engine (500°/s → buong deflection). Ang mga halagang higit sa 1.0 ay mas sensitibo. Ang mga halagang mas mababa sa 1.0 ay mas hindi sensitibo.</value></data>
   <data name="Mapping_LeanSensitivity_Tooltip" xml:space="preserve"><value>Multiplier ng tilt sensitivity kada source. Ang 1.0 = 90° ng tilt para sa buong deflection. Ang mga halagang higit sa 1.0 ay umaabot sa buong deflection nang mas kaunting tilt.</value></data>
   <data name="Mapping_GyroTiltX" xml:space="preserve"><value>Gyro Tilt X</value></data>
@@ -3180,6 +3357,7 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Walang controller</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>I-drop para I-import ang Profile</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>I-drop dito ang profile file</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows o DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Bagong Profile</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>I-save Bilang…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>I-save Dito ang Kasalukuyang Setup</value></data>
@@ -3206,6 +3384,11 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="ProfileDialog_AddRunningGame" xml:space="preserve"><value>Magdagdag ng Tumatakbong Laro</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Walang ibang bukas na window na nakita.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Alisin ang {0}</value></data>
+  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Polling rate habang naka-load ang profile na ito</value></data>
+  <data name="Profile_GameLook" xml:space="preserve"><value>Isuot ang Hitsura ng Laro</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Habang aktibo ang profile na ito, ipinapakita ng PadForge ang larawan at mga kulay ng laro. Babalik ang theme mo kapag may ibang profile na aktibo.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Wala sa PC na ito ang larawan ng laro.</value></data>
+  <data name="Profile_GameLook_GetPicture" xml:space="preserve"><value>Kunin ang Larawan</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
   <data name="CopyFrom_Title" xml:space="preserve"><value>Kopyahin Mula Sa</value></data>
@@ -3217,6 +3400,19 @@ May kopya ng nakaraang bersyon sa folder na ito: {1}</value></data>
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Pumili ng Application na I-whitelist</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Pumili ng Game Executable</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Mga Executable (*.exe)|*.exe|Lahat ng File (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Lahat ng File (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profile ng PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Mga Program (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Lahat ng File (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Mga audio file at sound package|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Mga sound package (*.pfsounds)|*.pfsounds|Lahat ng File (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Mga audio file|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Lahat ng File (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Mga sound package ng PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Mga icon package ng PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Profile ng AutoEq (*.txt)|*.txt|Lahat ng File (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Mga larawan at icon package|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Mga icon package (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Mga Button ng Handheld ng PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Profile ng HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Mga Key Light ng PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: Malubhang Error</value></data>
@@ -3892,6 +4088,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Common_Reset" xml:space="preserve">
     <value>I-reset</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>I-type Muli</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge Touchpad</value>
   </data>
@@ -4201,6 +4398,34 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Naka-off ang mga nakatagong button. I-enable muna ang Handheld PC Buttons sa Settings.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>Tumatakbo ang {0}. Tumutugon pa rin ito sa mga button na ito hanggang ihinto mo ito.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>I-export…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>I-map ang mga Key Light</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>I-map ang mga Key Light</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>Nag-iilaw ang PadForge ng isang ilaw bawat pagkakataon. Pindutin ang key sa ilalim nito.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Device:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Mga key na napangalanan: {0} sa {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Walang key light ang Device na ito na maaaring pangalanan ng PadForge.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Iilawan ng Simulan ang unang key light na walang pangalan.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Naka-on ang ilaw {0}. Pindutin ang key sa ilalim nito.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Naka-on ang ilaw {0} at pinangalanang {1}. Pindutin ang key sa ilalim nito para pangalanan itong muli.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Simulan</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Bumalik</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Laktawan</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Iwanang walang pangalan ang ilaw na ito at ilawan ang susunod.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Kalimutan</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Alisin ang pangalang natutunan para sa naka-on na ilaw.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Ihinto</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Walang ilaw? Maaaring hawak ng Windows Dynamic Lighting o ng software ng gumawa ang device.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>I-export…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>I-import…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Kalimutan Lahat</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Alisin ang bawat pangalang natutunan para sa modelong ito.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Na-export ang {0} pangalan.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Na-export ang {0} pangalan.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Na-import ang {0} pangalan.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Na-import ang {0} pangalan.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Na-import ang {0} pangalan para sa ibang modelo, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Na-import ang {0} pangalan para sa ibang modelo, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Walang pangalan ng key light ang file na iyon.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>I-import…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>Na-export ang {0} button.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Na-export ang {0} button.</value></data>
@@ -4502,6 +4727,13 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>nilaktawan ang flick stick sa surface na walang analog pair</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>ang deadzone radii ay nalalapat sa bawat axis, hindi radially ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>pinigil ang nonlinear response sa mga naka-rotate na axis ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Laser Pointer gyro na binasa bilang yaw (walang laser pointer conversion ang PadForge)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>ang roll ay naka-center kung nasaan ang controller sa simula o sa Gyro Recenter, hindi sa horizon</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>ang pitch ay naka-center kung nasaan ang controller sa simula o sa Gyro Recenter, hindi sa {0}° mula sa patag</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>buong deflection sa 90° ng tilt, hindi {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>ipinapadala ng output_joystick {0} ang pares sa hindi stick at hindi mouse, kaya walang namamapa</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>hawak ang bawat direksyon habang itinutulak (pinupulso ito ng analog emulation ng Steam, mas matagal habang mas malayo ang tulak)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>soft-press activator sa input na walang analog na pagbasa (hindi ito kailanman pinapagana ng Steam)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>ang release-hosted na {0} ay lumilipat sa pagpindot sa halip</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>inalis ang mouse feel settings ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>hindi nailapat ang axis inversion ({0})</value></data>
@@ -4640,7 +4872,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Gumagana nang isang beses kapag binitawan mo: iangat ang daliri mo sa pad, o hayaang bumalik sa gitna ang stick habang naka-highlight ang isang cell.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Hawak ang binding sa buong oras na naka-highlight ang cell. Hindi kailangan ng click.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Nagdaragdag ng center cell, na napipili habang nasa loob ng Engage Deadzone ang stick o daliri.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, gaano kalayo itutulak bago mag-highlight ang mga ring cell, at bago magbukas ang menu habang walang laman ang Opens With. Sa mga radial menu, ito rin ang center region para sa mga stick at touchpad: sa loob nito, napipili ang center cell kung mayroon.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, gaano kalayo itutulak bago mag-highlight ang mga ring cell, at bago magbukas ang menu habang walang laman ang Binubuksan Gamit ang. Sa mga radial menu, ito rin ang center region para sa mga stick at touchpad: sa loob nito, napipili ang center cell kung mayroon.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Iguhit ang label ng bawat cell sa on-screen overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipakita sa Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ipinapakita ang menu na ito bilang page ng Web Menus layout ng web controller, kung saan ang tap sa tile ay nagpapagana sa cell nito.</value></data>
@@ -4766,6 +4998,8 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>Mga 2D na schematic ng controller (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ni AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Ang command grammar at mga turn-taking rule ng Twitch Chat row, na-port sa C#, at ang WLG finish ng web controller, ni Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>Dokumentasyon ng audio protocol ng DualShock 4: mga parameter ng SBC at layout ng packet, ni khallmark. Dokumentasyon lamang.</value>
   </data>
@@ -4917,6 +5151,8 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>I-vibrate Din ang Controller</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Subukan ang Abiso</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Tingnan ang Abiso</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Ulitin ang Abiso Kada</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Magabiso Kapag Puno na ang Charge</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Mga Prompt sa Pag-assign</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Kapag may nakakonektang device habang bukas ang page ng isang virtual controller, maaaring mag-alok ang PadForge na i-assign ito roon, at maaaring mag-alok ang Home ng sarili nitong virtual controller para sa isang bagong device. Walang ia-assign hangga't hindi ka tumatanggap ng alok. Hindi kailanman iniaalok ang mga keyboard, mouse, touchpad, at media key.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Mag-alok ng Mga Bagong Device sa Bukas na Virtual Controller</value></data>
@@ -5069,7 +5305,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ituro Gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang pisikal na input na nagtuturo sa naka-highlight na cell habang pinananatiling bukas ng layer ang menu na ito.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Binabasa mula sa mga pisikal na controller na naka-assign sa slot na ito. Binubuksan ng layer ang menu, at ang input na ito ang nagtuturo rito. Sinasabi ng mga cell nito kung ano ang inilalabas ng menu.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input na nagtuturo sa menu na ito, binabasa mula sa mga nakatalagang pisikal na controller ng slot. Kapag walang laman ang Opens With, binubuksan din nito ang menu: ang stick kapag itinulak nang lampas sa Engage Deadzone, ang touchpad sa pagdampi.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input na nagtuturo sa menu na ito, binabasa mula sa mga nakatalagang pisikal na controller ng slot. Kapag walang laman ang Binubuksan Gamit ang, binubuksan din nito ang menu: ang stick kapag itinulak nang lampas sa Engage Deadzone, ang touchpad sa pagdampi.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Laki ng Icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Laki ng icon kaugnay ng karaniwang laki ng icon ng menu, mula 25% hanggang 200%. Ang pag-clear ng icon ay nagre-reset nito sa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hinahawakan ang binding ng naka-highlight na cell habang hawak ang Click Input. Ang naka-highlight na radial center ay maaaring mag-fire habang nakapahinga ang stick.</value></data>
@@ -5125,8 +5361,10 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Tablet_InputShared" xml:space="preserve"><value>Shared na Input</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Nagpapalit ng Input</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Naghihintay ng Input ng Tablet</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Naghihintay ng Input sa Touchpad</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>Kinuha ng PadForge</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Hindi Available ang Input ng Tablet</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Hindi Available ang Input sa Touchpad</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Hindi Makuha ang {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Habang tumatakbo ang engine, binubuksan muli ng Itago ang Device ang pen input ng tablet at binabasa lang ito sa PadForge. Ibinabalik ito sa Windows kapag in-off ang pagtatago. Ang mga cloak na pinananatili ay nag-iiwan ding naka-disable sa native pointer kahit isara ang PadForge.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Barrel Button ng Pen</value></data>
@@ -5239,6 +5477,13 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Mga tala sa HID, HD rumble, at home LED ng Joy-Con at Pro Controller, ni dekuNukem, kasama ang switch2_controller_research ni ndeadly para sa Switch 2. Binasa para sa mga katotohanan sa protocol lamang.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Mga detection rule, report frame, LED table, at key layout para sa mga lighting family na direktang pinapagana ng PadForge, na-port at nabuo mula sa OpenRGB, at ang mga byte ng lightbar ng DualSense at DualShock 4.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Mga reference sa lighting</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Mga report frame, pangalan ng key, at pangalan ng program para sa mga direktang lighting family, binasa mula sa: SignalRGB plugins (mga katotohanan lamang), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Library ng Corsair, na kasama sa PadForge at nag-iilaw sa mga device ng Corsair habang tumatakbo ang iCUE.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Library ng MSI, na kasama sa PadForge at nag-iilaw sa mga device ng MSI habang tumatakbo ang Mystic Light.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Ang elevated update-verb pattern sa likod ng helper ng in-app updater. Binasa bilang dokumentasyon lamang, walang LGPL code na kasama.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5313,6 +5558,8 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_X1nputDesc" xml:space="preserve"><value>Ang 9-byte na report ng Xbox impulse-trigger at ang write path nito, ni araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Ang PS5 haptic PCM format, signed 16-bit sa 3 kHz, na nagpasya sa signed 8-bit na Bluetooth haptics encoding. Binasa bilang dokumentasyon lamang, walang AGPL code na kasama.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Mga reference sa Twitch chat</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Ang pagbabasa ng chat nang hindi nagsa-sign in at ang ! command rule, binasa mula sa tmi.js at ComfyJS, at ang pagpapanatili lang sa pinakabagong 20 command, mula sa TwitchPlays template ni DougDoug. Dokumentasyon lamang, walang code na kasama.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Mga Screen ng Keyboard</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Gumuguhit sa mga screen na nakapaloob sa mga GamePanel keyboard ng Logitech at sa Mad Catz S.T.R.I.K.E. 7, at sa isang telepono sa pamamagitan ng Logitech Arx Control: ang profile, orasan, oras ng paglalaro, stopwatch, larawan, o kulay ng lightbar ng DualShock 4 o DualSense. Bawat screen ay may sariling hanay sa pahina ng Mga Device, kung saan itinatakda mo kung ano ang ipinapakita nito. Ang mga key sa tabi ng isang screen ay ang mga button ng hanay nito.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kontrolin ang mga Screen ng Keyboard</value></data>
@@ -5402,15 +5649,22 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Hindi tugma ang na-download na SDK ng S.T.R.I.K.E. 7 sa kilalang SHA-256 nito, kaya walang itinago mula rito.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Nawawala pa rin ang Visual C++ 2008 runtime pagkatapos tumakbo ang installer nito.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Ipakita ang Screen ng Keyboard</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Nagpe-play ng mga larawan sa bawat screen ng keyboard ng piniling uri na nagpapakain sa slot na ito, pagkatapos ay ibinabalik ang bawat screen sa sarili nitong mode. Kinukuha ng Screen Overlay ang mga ito mula sa anumang slot.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Ipakita ang {0} na larawan: {1} × {2} ms, bilang ng ulit {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Inaakma ang mga larawan sa screen: 160 by 43 na itim at puting pixel sa monochrome na screen, 320 by 240 sa screen ng G19, at 480 by 320 para sa Arx Control at S.T.R.I.K.E. 7. Pinananatili ng Screen Overlay ang sariling hugis ng bawat larawan, hanggang 800 pixel sa mas mahabang gilid nito. Ang ikasampung bahagi ng segundo ang pinakamaikling frame time. Ang repeat count na 0 ay patuloy na magpe-play hanggang sa isa pang macro na Ipakita ang Screen ng Keyboard o Mode ng Screen ng Keyboard.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Mode ng Screen ng Keyboard</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Inililipat ang bawat screen ng keyboard ng piniling uri na nagpapakain sa slot na ito sa ibang mode, at pinananatili ito bilang setting ng screen na iyon. Kinukuha ito ng Screen Overlay mula sa anumang slot.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>Ipinapakita ng {0} ang {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Mananatili ang mode hanggang baguhin ito ng ibang macro o ng dialog ng screen.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Stopwatch</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Sinisimulan o ipino-pause, o nire-reset, ang stopwatch na ipinapakita ng mga screen ng keyboard at Screen Overlay sa Stopwatch mode.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Simulan o I-pause ang Stopwatch</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>I-reset ang Stopwatch</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Hinihinto ng Reset ang stopwatch at ibinabalik ito sa zero. Iisang stopwatch ang ipinapakita ng bawat screen ng keyboard at Screen Overlay sa Stopwatch mode.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>I-pan ang Larawan ng Screen ng Keyboard</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Ginagalaw ang window ng bawat screen ng keyboard na nagpapakain sa slot na ito sa ibabaw ng larawang mas malaki kaysa sa screen, para sa mapa. Ganito rin gumagalaw ang Screen Overlay kapag higit sa 100 porsiyento ang zoom nito.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>I-pan ang mga larawan nang {0} by {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Ginagalaw ang bawat screen na nagpapakain sa slot na ito at nagpapakita ng piniling larawang mas malaki kaysa rito. Humihinto ang window sa mga gilid ng larawan. Gumagalaw ang Screen Overlay kapag higit sa 100 porsiyento ang zoom nito, anuman ang slot na nagpapatakbo ng macro. Ang macro na nagpapangalan ng isang overlay ay ginagalaw lang ang overlay na iyon.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Screen</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Aksyon</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Direksyon</value></data>
@@ -5506,6 +5760,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Falcon_Calibrate" xml:space="preserve"><value>I-calibrate ang Abot</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Sinusukat kung gaano kalayo ang nilalakbay ng handle. Igalaw ito sa bawat gilid ng abot nito sa loob ng apat na segundong tumatakbo ang sweep. Humihinto muna ang mga force.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Game Telemetry</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch Chat</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Game Telemetry</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Inilalagay ang telemetry na ipinapadala ng mga driving game, at ang shared memory ng Assetto Corsa, sa Game Telemetry row ng Devices page. I-map ang bilis, mga pedal at gear nito tulad ng anumang input, magpasimula ng mga macro gamit ang mga ito, o subukan ang mga ito sa isang Custom Expression. Habang nakikinig ito, binabasa rin ng mga RPM shift LED ng wheel ang game mula rito.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Makinig para sa Game Telemetry</value></data>
@@ -5519,6 +5774,51 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Mga Custom Format…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Inilalarawan, field por field, ang mga packet ng game na hindi kilala ng PadForge.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>I-on ang telemetry output sa bawat game at ituro ito sa PC at port na ito. Ang F1, ang mga Codemasters game at EA SPORTS WRC ay gumagamit ng 20777 maliban kung babaguhin, ang Project CARS 2 at Automobilista 2 ay laging gumagamit ng 5606, at ang plugin ni MrHokss para sa mga truck simulator ay gumagamit ng 49001. Hindi nangangailangan ng port ang Assetto Corsa at ACC.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Anumang Command</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch Chat</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Hayaang maglaro ang mga nanonood ng stream mo sa pamamagitan ng pag-type sa chat nito. Binabasa ng PadForge ang chat nang hindi nagsa-sign in at hindi kailanman nagpo-post dito.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Basahin ang Twitch Chat</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Channel</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Pangalan ng channel mo o ang twitch.tv address nito.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Sino ang Nag-aapruba ng !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Kung sino ang puwedeng magbigay sa viewer ng solong kontrol na hinihiling nila gamit ang !claim, sa pag-type ng !accept @name. Maaaring iisang tao ang dalawang viewer na may sobrang account.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Ikaw lang</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Ikaw at ang iyong mga moderator</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ikaw, ang mga moderator mo o dalawang ibang viewer</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>I-pause</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Ituloy</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Itinitigil ang command na nagpe-play, nililinis ang pila at binabalewala ang mga chat command hanggang magpatuloy ka.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Laktawan</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Itinitigil ang command na nagpe-play. Magsisimula ang susunod sa pila.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>I-clear ang Linya</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Inaalis ang mga command na naghihintay sa pila. Tatapusin ang kasalukuyang nagpe-play.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Tapusin ang Claim</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Tinatapos ang solong kontrol na kinuha ng viewer gamit ang !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Ilagay ang pangalan ng channel mo.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Kumokonekta sa chat ni {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Binabasa ang chat ni {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Hindi maabot ang chat ni {0}. Sumusubok ulit.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Walang chat ang Twitch para kay {0}. Tingnan ang pangalan ng channel.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Naka-pause.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Idagdag ang address na ito sa OBS bilang browser source.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Kailangan ng larawan ang Web controller at ang plain HTTP address nito. I-on ang Maghain din ng plain HTTP sa page ng Web controller, sa ilalim ng Higit pa. Sapat na ang Sa PC na ito lang para sa OBS sa PC na ito.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Nagpapalitan ang mga viewer gamit ang !claim at nilalaktawan ang isang command gamit ang !skip. Naghihintay sa pila ang pinakabagong 20 command, at nagpe-play ang isang command nang hanggang 10 segundo lang.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Pamahalaan ang mga Chat Command</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Mga Chat Command</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Button sa Twitch Chat row ang bawat salita. Tina-type ito ng viewer na may tandang padamdam.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Nagta-type ang mga viewer ng ! at isang salita sa chat ng stream mo, gaya ng !jump. Button sa Twitch Chat row ang bawat salita, na namamapa gaya ng anumang input. Hinahawakan ng !a500ms ang A nang 500 ms, pinipindot ng !a+b ang pareho, at pinipindot ng !a b ang isa pagkatapos ng isa.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Salita</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Idagdag</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Mga Salita</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Ibalik ang Karaniwang mga Salita</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Idinaragdag muli ang alinman sa mga preset na salitang inalis mo: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left at right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>May hanggang {0} titik at digit ang isang salita.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Nagsisimula sa titik ang isang salita at may titik at digit lang.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Hindi puwedeng magtapos sa oras na gaya ng 2s o 500ms ang isang salita, na binabasa ng chat bilang kung gaano katagal hahawakan.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Ginagamit ng pagsasalitan ang claim, accept, release, skip at skipall, kaya walang salitang puwedeng maging isa sa mga ito.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>May hanggang {0} salita ang listahan.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Naidagdag ang {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>Nasa listahan na ang {0}.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Auto-Detect</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport at Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 hanggang F1 25</value></data>
@@ -5636,6 +5936,58 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sa {1} habang hawak</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sa {1} hanggang ihinto</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Ihinto ang trigger effect sa {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Itakda ang Kulay ng mga Key</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>I-clear ang Kulay ng mga Key</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Nag-iilaw ng mga key sa isang kulay sa mga keyboard at ibang device na inilalawan ng virtual controller na ito: steady, kumukupas, o nagbibilang pababa nang isang key bawat pagkakataon.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Tinatapos ang mga aksyong Itakda ang Kulay ng mga Key na tumatakbo sa virtual controller na ito na nag-iilaw sa isa sa mga key na pinili rito, o lahat kapag walang napili.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>I-clear ang lahat ng kulay ng key</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>I-clear ang kulay ng key sa {0} ilaw</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>I-clear ang kulay ng key sa {0} ilaw</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} ilaw sa {1} nang {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} ilaw sa {1} nang {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} ilaw sa {1} habang hawak</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} ilaw sa {1} habang hawak</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} ilaw sa {1} hanggang ma-clear</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} ilaw sa {1} hanggang ma-clear</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} ilaw sa {1}, kumukupas sa loob ng {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} ilaw sa {1}, kumukupas sa loob ng {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} ilaw sa {1}, nagbibilang pababa sa loob ng {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} ilaw sa {1}, nagbibilang pababa sa loob ng {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Mga Key</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Bawat Ilaw</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Walang napiling key, kaya walang iilawan ang aksyon.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Istilo</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Tuloy-tuloy</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Unti-unting Mawala</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Countdown</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Nananatili</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Sa Takdang Oras</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Habang Hawak ang Trigger ng Macro</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Hanggang Maalis</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Oras</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Panatilihin ang Kulay Nila</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Iniilawan ng aksyon ang parehong key sa bawat keyboard na inilalawan ng virtual controller na ito, sa ibabaw ng mga kulay na itinatakda nito para sa mga iyon sa ilalim ng Ilaw at Audio. Ipinapakita ng mga numero ang pagkakasunod ng pagpili. Pinapatay ng Countdown ang mga key nang isa-isa, ang huling pinili ang una, kaya piliin ang 1 hanggang 0 para sa cooldown sa number row. Umiilaw lang ang keyboard o mouse habang naka-on ang Kontrolin ang Ilaw ng Device na Ito nito.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Iba pa</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, numero {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Screen Overlay</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Isang larawan, timer, oras o kulay ng lightbar sa ibabaw ng ibang window, nang hindi kailangan ng screen ng keyboard.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>I-enable ang Screen Overlay</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Piliin ang Ipinapakita Nito…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge Screen Overlay</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Wala pang ipapakita. Piliin ang ipinapakita nito sa page ng Screen Overlay, sa ilalim ng Mga Extra.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Bawat Crosshair</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Crosshair</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>I-toggle ang Screen Overlay</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Screen Overlay</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Walang ipinapakita ang overlay.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang pangalan ng aktibong profile at sumusunod sa bawat paglipat ng profile.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang puwesto ng aktibong profile sa listahan ng profile. 0 ang Default na profile.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang sariling larawan ng aktibong profile, o ang pangalan nito kapag wala. May sariling larawan ang bawat profile.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang oras ng araw.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang oras at minuto mula nang lumipat ang aktibong profile. Lumilipat ang profile na nakatali sa program ng laro kapag nagsimula ang laro, kaya ang bilang ay para sa session na iyon. Sa Default na profile, nagbibilang ito mula sa simula ng engine.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang larawang pipiliin mo, na sinusukat para punuin ang window nito habang pinananatili ang proporsyon. Sa higit sa 100 porsiyentong zoom, bahagi ng larawan ang ipinapakita, para sa mapa. Ginagalaw ng macro na I-pan ang Larawan ng Screen ng Keyboard ang bahaging iyon, at gayon din ang pag-drag gamit ang kaliwang button ng mouse habang nasa harap ang PadForge.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang stopwatch, na sinisimulan, ipino-pause at nire-reset ng Stopwatch macro. Ito ang parehong stopwatch na ipinapakita ng bawat screen ng keyboard.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Ipinapakita ng overlay ang kulay ng lightbar ng DualShock 4 o DualSense sa slot na pipiliin mo rito, o sa pinakamababang slot na may kulay. Hangga't walang kulay na umaabot sa lightbar, wala itong ipinapakita.</value></data>
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Rumble mula sa bass ng audio ng system</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Kontrolin ang Ilaw ng Device na Ito, Hawak sa Ilaw</value></data>
   <data name="Pad_More_ForceFeedback" xml:space="preserve"><value>Gain bawat motor, trigger rumble, Steering Angle Rumble, Constant Force</value></data>
@@ -5672,10 +6024,68 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Profiles_Card_SetFor_Format" xml:space="preserve"><value>Itinakda para sa {0}</value></data>
   <data name="Profiles_Active" xml:space="preserve"><value>Aktibo</value></data>
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Higit pa para sa {0}</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>I-vibrate Din ang Controller, Ulitin ang Abiso Kada, Abisuhan Kapag Ganap na Naka-charge</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>I-vibrate Din ang Controller, Ulitin ang Abiso Kada, Magabiso Kapag Puno na ang Charge</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Puno na ang Charge ng Controller</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: puno na ang charge</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Kailangang Suriin</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Na-import Nang Malinis</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Walang namamapa ang file na ito na magagamit ng PadForge.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Pagkatapos mong i-load ang profile na ito, i-assign ang controller mo sa mga slot nito sa pahina ng Mga Device.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Mga Profile</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>Hindi mabasa ng PadForge ang file na iyon.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Masyadong malaki ang file na iyon para maging profile.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Hindi profile ng PadForge, reWASD, DS4Windows o DSX ang file na iyon.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Nagdedeklara ang file na iyon ng document type, na hindi kailanman kailangan ng profile, kaya hindi ito binasa ng PadForge.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Wala sa format ng reWASD na binabasa ng PadForge ang file na iyon, ang schema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>Hindi nakikilala ng PadForge ang input na ito: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>Hindi nakikilala ng PadForge ang output na ito: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>Walang ganoong command ang PadForge: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Walang ganoong button ang virtual controller: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Hindi makapipindot ng {0} ang isang macro. Magagawa ito ng isang row sa ilalim ng Mga Mapping.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>Itinatago ng reWASD ang mga crosshair nito sa sarili nitong settings, hindi sa config. I-set up ang sa iyo sa page ng Crosshair.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Hindi dumating ang stick jitter at shaking.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Hindi dumating ang mga analog key actuation point.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Ipinadala ng reWASD ang controller na ito sa ibang device sa pamamagitan ng adapter. Pinapatugtog ito ng PadForge sa PC na ito, at ipinapadala ito ng Remote Link sa ibang PC na may PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>Dalawang stick ang binabasa ng PadForge, at pangatlo ang pinangangalanan nito.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Hindi dumating ang steering wheel emulation. I-map ang wheel sa ilalim ng Mga Mapping.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Pinangangalanan ng profile na ito ang special action na wala sa Actions.xml sa tabi ng Profiles folder nito: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Hindi dumating ang setting na ito: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Pinigilan ng reWASD ang mga input na ito na umabot sa Windows. I-on ang Consume Mapped Inputs para sa {0} sa pahina ng Mga Device, na humaharang sa mga namamapa ng profile na ito.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Sa reWASD, umaabot pa rin sa Windows ang {0} dahil minamapa ito ng file nang walang unmap. Kapag naka-on ang Consume Mapped Inputs, pinipigilan ito ng PadForge.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Naging mas maraming slot sa iisang ring ang mga sub-menu nito.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Nagko-commit kapag nagre-center ang stick o natapos ang layer. Hindi ginagamit ang Apply button ng reWASD.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pinaghihiwalay ng file na ito ang dalawang controller. Sa PadForge, ang anumang controller sa slot ay nagpapagana ng mga mapping na ito.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hindi dumating ang bilis ng paggalaw o flick.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hindi dumating ang mga ito. I-set ang mga ito sa Galaw at Touch.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Walang nagbubukas sa layer na ito sa file na ito. Sa ilalim ng Mga Mapping, i-right-click ang layer at piliin ang Configure Activator.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Binabasa ng PadForge ang Gyro Left at Right mula sa roll at ang Lean mula sa yaw, ang default ng reWASD. Maaaring ipagpalit ang dalawa sa Preferences ng reWASD, at hindi sinasabi ng file na ito kung ginawa iyon.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Sa Tilt mode, ang Lean ng reWASD ay pag-ikot sa patayong axis, at walang ibinibigay na anggulo ang motion sensor para sa pag-ikot na iyon.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Binabasa ng PadForge ang diagonal ng touchpad bilang dalawang direksyon nang sabay, na iniuulat lang ng touchpad kapag 8-Way ang D-Pad Mode nito sa ilalim ng Galaw at Touch.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>Binabasa ng PadForge ang direksyon ng gyro lampas sa isang threshold, at walang ibinibigay na unit ang reWASD para sa gilid ng gyro zone.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>Inilalagay ng DS4Windows ang pointer kung saan nakaturo ang stick. Sa PadForge, ang stick ang gumagalaw sa pointer.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>Binabasa ng {0} ang stick bago ang rotation nito. Binabasa ito ng DS4Windows pagkatapos.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>Binabasa ng {0} ang anggulo ng stick bago ang mga zone at curve nito. Binabasa ito ng DS4Windows pagkatapos.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>Hinuhubog ng DS4Windows ang {0} ng radial stick ayon sa anggulo ng tulak. Pareho ang paglalaro ng stick card ng PadForge sa tuwid na tulak at iba sa diagonal.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>Isinasaayos ng DS4Windows ang gyro dead zone sa bawat axis ayon sa anggulo ng galaw. Kinukuha ng PadForge ang buong dead zone sa bawat axis, kaya pareho ang laro ng tuwid na galaw at mas huli magsisimula ang mabagal na diagonal.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Magkaiba ang pagtutono ng mga layer sa {0}, kaya may sarili itong tuning ang bawat isa, at dumarating ang curve bilang pinakamalapit na power curve.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>Iniimbak ng DSX ito bilang {0} at hindi inilalathala kung ano ang ibig sabihin ng mga numero nito.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>Walang ibinibigay na unit ang DSX para dito, kaya ginagamit ng PadForge ang sarili nito.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>Hindi inilalathala ng DSX kung ano ang ginagawa ng {0} setting nito, kaya ginagamit ng PadForge ang sarili nito.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>Hindi inilalathala ng DSX ang mga numero ng input nito. Gumagamit ang mga nailathalang DSX profile ng 41 hanggang 44 bilang D-pad, kaya ganoon ang pagbasa ng PadForge sa mga ito.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>Hindi nagsusulat ang DSX ng binding na tulad nito, kaya binago ang file sa labas ng DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>Lumilipat ang DSX sa preset na ito mula sa shortcut. Nasa seksyong Mga Macro at Menu ng controller ang macro nito, handa nang i-bind sa button.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Walang nailathalang DSX profile na gumagamit ng {0}, kaya hindi masabi ng PadForge kung ano ang ginagawa nito.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>Hinahayaan ng DSX ang laro na itakda ito habang naka-on ang passthrough switch nito, kaya iniiwan din ito ng PadForge sa laro.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Sa Native Mode na naka-off ang Send Data to Device, walang sariling ipinapadala ang DSX sa controller, kaya iniiwan din ito ng PadForge sa laro.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>Hindi inilalathala ng DSX kung paano nagtatakda ng oras ang turbo nito sa bawat pindot, kaya naghihintay ang PadForge nang {0} ms sa pagitan ng mga pindot.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Walang nailathalang DSX profile na nagpapakita ng custom key, kaya binabasa ng PadForge ang {0} sa paraan ng pagpapangalan ng Windows sa mga key.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>Hindi inilalathala ng DSX kung aling direksyon umiikot ang mga motion axis nito. Binabasa ng PadForge ang X bilang pitch, Y bilang yaw at Z bilang roll, ang sariling axis ng DualSense.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>Pinapatugtog ng PadForge ang haptics ng DualSense ng laro sa sariling actuator ng controller kapag kaya nito, at bilang rumble kapag hindi.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>Iniimbak ng PadForge ang {0} sa mga app setting nito, sa labas ng anumang profile.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Layer {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Shift {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Mga Trigger: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Magtakda ng Password</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>I-unlock ang Remote Link</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Password</value></data>
@@ -5692,6 +6102,30 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (Habang Hawak)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ipinapakita ang pad ng Touch Controller habang hawak ang macro na ito. Itakda ito sa pahina ng Touch Controller.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ayusin</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Mga Button</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Mga Stick</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Kaliwang Stick</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Kanang Stick</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Mga Trigger</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Ilipat ang mga tool na ito</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Auto-Fit</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Inaalis ang sariling ayos ng screen na ito at ina-fit ang pad dito mula sa ginawa para sa kabilang paraan ng paghawak sa screen.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Tapos na</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Bilog</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pill</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Dumulas</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Pindot</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Label</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Na-fit sa screen na ito. Ilipat ang isang control para ayusin ito rito.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Magdagdag muna ng kahit isang control.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Hanggang {0} control ang laman ng isang pad.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Hindi na-save ang pad.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Ipakita ang {0} larawan: {1} × {2} ms, hanggang sa susunod na show o mode macro</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Mag-import ng Profile</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, isang {1} na file.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Magiging profile na {0} ito.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>I-import</value></data>
   <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Hugis ng Deadzone</value></data>
   <data name="Mapping_SourceDeadZoneShape_Tooltip" xml:space="preserve"><value>Hindi ginagalaw ng Naka-off ang basa. Sinusukat ng Axial ang axis na ito lang. Sinusukat ng Radial ang magkapares na stick nang magkasama.</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Naka-off</value></data>
@@ -5701,6 +6135,18 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Sa ibaba ng bahaging ito ng galaw, nababasa ang input na nasa gitna.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Mga sanggunian sa Klingon at Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Ang mga salita ng mga salin sa Klingon at Sindarin, na sinuri laban sa klingon-assistant-data (Apache-2.0), ang diksyunaryo sa likod ng boQwI', at Eldamo (CC BY 4.0), ang leksikon ng Elvish ni Paul Strack. Data ng diksyunaryo lamang, walang kasama sa PadForge.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Ang bit order ng player light sa likod ng antas ng baterya ng DualSense sa mga player light nito, ni Ludwig Füchsl. Dokumentasyon lamang, walang code na kasama.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Ang mga fullscreen video control sa joystick keymap nito, sa likod ng Media Remote starter profile. Basahin bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Mga reference sa menu</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Ang Wheel layout ng On-Screen Keyboard at ang unang tatlong character set nito, mula sa daisywheeljs (MIT), at ang mga stick deflection na nag-e-engage at nagre-release ng pagpili sa radial menu, mula sa sc-controller (GPL-2.0). Walang GPL code na kasama.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Kinakansela ng browser ng OBS ang page na ang certificate ay hindi nito pinagkakatiwalaan, kaya ang controller picture page para sa OBS browser source ay inihahatid sa plain address. Basahin bilang dokumentasyon lamang, walang GPL code na kasama.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Mga reference sa pag-import ng profile</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>Ang format ng profile ng reWASD, binasa mula sa shunt schema dump ni hcn1z1 (MIT), mga reWASD-Powertools docs ni DatMoshu (MIT) at sa tulong ng reWASD, ang format ng profile ng DS4Windows, binasa mula sa DS4Windows fork ni Schmaldeo (GPL-3.0-or-later), at ang format ng profile ng DSX, binasa mula sa mga profile sa DSX-profile-share ni winkywong1998, DualSense project ni RAIZ-Zzz (MIT) at Mod System ng DSX ni Paliverse (Apache-2.0). Dokumentasyon lamang, walang code na kasama.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Mga reference sa Screen Color</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>Ang capture sa likod ng ilaw na Kulay ng Screen, binasa mula sa Prismatik (GPL-2.0-or-later), foundation-sunshine fork ng Sunshine ni AlkaidLab (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) at alienfx-tools (MIT). Dokumentasyon lamang, walang GPL code na kasama.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Hindi theme ng PadForge ang file na iyon.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>Hindi mabasa ng PadForge ang file na iyon.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>Hindi makita ng PadForge ang file na iyon.</value></data>
@@ -5762,11 +6208,74 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Larawan ng Tema: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Isang frame ng Star Trek: The Next Generation: ang larawan ng temang Starfleet ng Star Trek. Nakita sa Memory Alpha.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Lightbar</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>Mga extra ng {0}</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Lightbar ng {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Magpatakbo ng Program</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Saklaw ng {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Na-import na profile</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Na-import na macro</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Preset {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Radial Menu {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Touch Menu {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Mouse region</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Epekto ng kaliwang trigger</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Epekto ng kanang trigger</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Button Mapping {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Item {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Pinapanatili ang sarili nitong mga output</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Sa {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Ia-assign nito ang {0} sa mga slot nito kapag na-load.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Ia-assign nito ang {0} at {1} sa mga slot nito kapag na-load.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Pinapatakbo ng mga button nito ang mga ito kapag pinindot: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Shortcut ng Profile</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Ginagawa ang ginagawa ng profile shortcut: nilo-load ang pinangalanang profile, ang susunod o ang nauna, ipinapakita o itinatago ang window, o ino-off at ino-on ang mga virtual controller.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Shortcut ng Profile: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Program</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Pag-record ng Problema</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Sinisimulan o hinihinto ang problem recording, minamarkahan ang tumatakbo, o sine-save ang huling 60 segundo, nang hindi lumalabas sa laro.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Simulan o Ihinto ang Pag-record</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Markahan ang Recording</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Offset X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Offset Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>I-reset ang Offset X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>I-reset ang Offset Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Hanggang sa Susunod na Pindot</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} hanggang {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Banayad na Hila</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Buong Hila</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Sinisimulan nito ang program na ito kapag na-load: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>Itinago ng reWASD ang controller na ito sa mga laro. I-on ang Hide from Games para dito sa pahina ng Mga Device.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Walang ganoong setting ang PadForge: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>Pinigilan ng reWASD ang paggalaw ng mouse na umabot sa Windows. Pinipigilan ng PadForge ang mga key at mouse button pero hindi ang paggalaw, kaya gumagalaw pa rin ang pointer.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Walang motion ang Xbox virtual controller. Pumili ng uri ng PlayStation o Nintendo controller para magpadala ng motion.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Bumalik ang DS4Windows sa profile na ito mula sa {0} sa isang button. Para magawa iyon sa PadForge, magdagdag ng Shortcut ng Profile para sa profile na ito sa pahina ng Mga Profile.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Hati</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Gulong</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Isara ang keyboard</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>I-drag para ilipat ang keyboard</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Mga Key</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>I-type</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>I-type pakaliwa</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>I-type pakanan</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Isara</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Mga Simbolo</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Cursor</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Mungkahi</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Hawakan: malalaking titik</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Hawakan: mga numero</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Hawakan: mga key</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Hawakan: ilipat</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita o Itago</value></data>
@@ -5827,12 +6336,49 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pahina ng Mga Simbolo</value></data>
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ang mga karakter sa pahina ng mga simbolo ng keyboard. Tina-type ang mga ito bilang mga Unicode character.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset ang Pahina ng Mga Simbolo</value></data>
-  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ang mga row na mayroon na ang bawat menu. Itinatakda rin ang mga ito ng pag-drag sa itaas na bar o sulok na grip ng keyboard, o ng paghawak sa Move the Keyboard.</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ang mga row na mayroon na ang bawat menu. Itinatakda rin ang mga ito ng pag-drag sa itaas na bar o sulok na grip ng keyboard, o ng paghawak sa Ilipat ang Keyboard.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>On-Screen Keyboard</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>I-type ang Key</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Isara</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift para sa Susunod na Key</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift para sa Susunod na Key, Kaliwang Kamay</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift para sa Susunod na Key, Kanang Kamay</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Pahina ng mga Simbolo</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Cursor Pakaliwa</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Cursor Pakanan</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Ilipat Pataas</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Ilipat Pababa</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Ilipat Pakaliwa</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Ilipat Pakanan</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Mungkahi {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Ilipat ang Keyboard (Hawakan)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>I-type ang Kaliwang Kalahati</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>I-type ang Kanang Kalahati</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Arrow Pataas</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Arrow Pababa</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Arrow Pakaliwa</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Arrow Pakanan</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Piliin ang Kanluran</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Piliin ang Hilaga</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Piliin ang Silangan</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Piliin ang Timog</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Malalaking Titik at Simbolo (Hawakan)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Mga Numero at Bracket (Hawakan)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Binubuksan Kapag</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ang pindot ng Binubuksan Gamit ang na nagbubukas o nagsasara sa keyboard. Ang mga binding na Long Press at Double Press ng Steam ay ini-import bilang Sa Mahabang Pindot at Sa Dobleng Pindot, kaya ang maikling pindot sa parehong input ay nananatili ang sariling binding.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>I-reset ang Binubuksan Kapag</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag hawak ang Binubuksan Gamit ang sa tagal ng paghawak. Walang gagawin ang mas maikling pindot.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag dalawang beses pinindot ang Binubuksan Gamit ang sa loob ng press window.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>I-steer Pataas</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>I-steer Pababa</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>I-steer Pakaliwa</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>I-steer Pakanan</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, Kaliwang Kamay</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, Kanang Kamay</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Pointer {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Pointer {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Pointer {0} Touch</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Pointer {0} Click</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Gaano kalayo itutulak ang isang steering control bago gumalaw ang highlight. Ang button o iba pang on/off input ay agad itong inililipat.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Deadzone ng Axis-to-Button ng {0}</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Igalaw ang axis sa anumang device na nakatalaga sa slot na ito</value></data>
@@ -5845,6 +6391,18 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag natapos ang press window pagkatapos ng isang pindot ng Binubuksan Gamit ang. Kinakansela ito ng pangalawang pindot sa loob ng window.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang Binubuksan Kapag ang nagpapasya kung paano nagbubukas at nagsasara ang menu sa pindot nito, at ang Ituro Gamit ang ay gumagalaw na lang ng highlight. Kapag walang laman, ang Ituro Gamit ang ang magbubukas sa menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Inililista ng overlay ang mga naka-map na device na hindi nakakonekta, ayon sa mga pangalang ipinapakita ng page ng Mga Device, at sinasabi nitong Nakakonekta lahat kapag walang kulang.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Screen Overlay {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Magdagdag ng Overlay</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Pinakamababang Slot na May Kulay</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zoom</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Walang napiling larawan.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Walang kulay ng lightbar ng DualShock 4 o DualSense na ipapakita.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Overlay</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Bawat Overlay</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>I-toggle ang Screen Overlay {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>I-toggle ang Crosshair</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>I-toggle ang Crosshair {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>I-toggle ang Magnifier</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Naka-off. Walang program na makakaabot sa PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} at {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -5862,7 +6420,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Buksan ang Settings File Nito</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Na-save. Sa {0}, idagdag ang {1} sa ilalim ng {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>Wala pang settings file ang {0}. Gagawa nito ang Idagdag.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>Walang nakitang assistant program ang PadForge sa PC na ito na may dokumentadong setup sa Windows ang gumawa nito. Gumagana ang Copy Settings sa ilalim ng Higit pa sa alinmang iba pa.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>Walang nakitang assistant program ang PadForge sa PC na ito na may dokumentadong setup sa Windows ang gumawa nito. Gumagana ang Kopyahin ang mga Setting sa ilalim ng Higit pa sa alinmang iba pa.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>Hindi masuri ng PadForge ang mga assistant program: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Hindi pa naidagdag.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Naidagdag.</value></data>
@@ -5883,8 +6441,14 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>Naalis ang PadForge sa program na ito. Nananatili ang skill nito, dahil binabasa ng {0} ang mga skill mula sa parehong folder.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>Hindi mabasa ng PadForge ang mga setting sa {0}, kaya hindi nito alam kung naidagdag ang PadForge.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Naidagdag. Hindi nabasa ng PadForge ang skill folder nito.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Iba Pang Assistant</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Para sa assistant na wala sa itaas: ibinibigay ng Kopyahin ang mga Setting ang entry para sa MCP settings nito, at ibinibigay ng Kopyahin ang Mensahe ang maikling text para sa anumang chat na nagsasabi kung paano kumonekta at ano ang unang itatanong.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Kopyahin ang mga Setting</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Kopyahin ang Mensahe</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Nakopya.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Hindi nakopya. Hindi pinayagan ng Windows ang PadForge na gamitin ang clipboard.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Kumonekta sa PadForge, ang controller mapper sa PC ko. Isa itong lokal na MCP server na tumatakbo sa stdio: ang command ay {0}, na may argumentong --mcp. Bilang JSON settings: {1} Kapag nakakonekta na, tawagin muna ang status tool nito, pagkatapos itanong sa akin kung ano ang gusto kong i-set up, halimbawa: “Ipakita sa akin kung saan imamapa ang mga trigger ng controller ko.”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Naka-off ang Awtomasyon ng PadForge ngayon: i-on muna ito sa PadForge sa ilalim ng Mga Extra, Awtomasyon.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Mga Pinayagang Program</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Ang program na gustong magkaroon ng Pagbasa o higit pa ay nagtatanong nang isang beses, sa unang pagkakataong kumonekta ito, at nakukuha ang antas na hinihingi nito, hanggang sa antas sa itaas. Pinapayagan na ng pagdaragdag sa itaas ang isang assistant.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -5895,6 +6459,9 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Sa PC na ito: {0}. Mula sa web: {1}. I-click para buksan ang Awtomasyon.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Nakakonekta mula sa web: {0}. I-click para buksan ang Awtomasyon.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL Mapping</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Basahin bilang</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Mula sa</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Isang gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Isang joystick. Walang mapping ang SDL para rito.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Isang joystick. Binabasa ito ng PadForge nang raw, kaya hindi ginagamit ang mapping ng SDL.</value></data>
@@ -5987,6 +6554,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Itinatago ang row bilang iyo sa PadForge.xml at nananaig ito sa bawat ibang pinagmulan para sa device na ito. Ibinabalik ng Alisin ang Akin ang lumang row at ang mga lumang row.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Itinatago ang mga row bilang iyo sa PadForge.xml at nananaig ang mga ito para sa kanilang mga device sa bawat ibang pinagmulan. Inaalis ang mga ito ng I-clear, sa ilalim ng Higit pa ng row ng Database ng Controller.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} row para sa Windows.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} row para sa Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Idaragdag ang lahat ng {0:N0}. Hanggang {1:N0} row mo ang itinatago ng PadForge.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Idaragdag ito. Hanggang {1:N0} row mo ang itinatago ng PadForge.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>{0:N0} row mo ang nakatago ngayon, kaya {1:N0} sa mga ito ang idaragdag at {2:N0} ang hindi.</value></data>
@@ -6008,12 +6576,15 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Ang mga row na idinagdag mo rito, o na-paste mo sa SDL Mapping card ng isang device, ay nananaig para sa kanilang mga device sa bawat ibang pinagmulan at nananatili sa reset.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Magdagdag ng mga Row Mula sa File o Clipboard…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} row, nasa itaas ng bawat ibang pinagmulan ang sa iyo.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} row, nangunguna ang sa iyo sa bawat ibang source.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Wala pa.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>May {0} row ang variable mong SDL_GAMECONTROLLERCONFIG na hindi itinatago ng PadForge. Magbubukas ang Magdagdag ng mga Row Mula sa File o Clipboard na kasama ang mga ito.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>May {0} row ang variable mong SDL_GAMECONTROLLERCONFIG na hindi itinatago ng PadForge. Magbubukas ang Magdagdag ng mga Row Mula sa File o Clipboard na kasama nito.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Ginagamit agad.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Pagkukunan ng Download</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS lang. Mula sa address na hindi sa komunidad, mga bagong row lang ang kinukuha ng PadForge.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Baguhin…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Gamitin ang File ng Community</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>I-on</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Mga Assistant sa Web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
@@ -6083,14 +6654,28 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Naka-install ang library ng PadForge para sa {0} at napapanahon. Nagsisimula ang script sa {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Iba ang library ng PadForge para sa {0} sa kopya ng PadForge na ito.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>Hindi naka-install ang library ng PadForge para sa {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>Kasalukuyan ang library ng PadForge para sa {0}. Iba ang kopya para sa {1} sa kopya ng PadForge na ito.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Kasalukuyan ang library ng PadForge para sa {0} at hindi naka-install para sa {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Iba ang library ng PadForge para sa {0} sa kopya ng PadForge na ito, at hindi ito naka-install para sa {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Kasalukuyan ang library ng PadForge para sa {0}. Iba ang kopya para sa {1} sa kopya ng PadForge na ito, at hindi ito naka-install para sa {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>Script ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Pinapangalanan ng mga script ang mga kontrol nito na {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Pinapangalanan ng mga script ang mga key nito na KeyA, KeySpace, KeyLeftShift at iba pa, at bawat key ayon sa code nito, Vk0 hanggang Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} sa network na ito mula sa {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>Nagtatanong ang {0}, sa network na ito mula sa {1}, gamit ang key na ginawa mo ngayon.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>Nagtatanong ang {0}, sa network na ito mula sa {1}, gamit ang key na ginawa mo noong {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Abutin ang PadForge Mula sa Network na Ito</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Naaabot ng assistant sa ibang PC sa network na ito ang PadForge gamit ang key na ginagawa mo rito, nang walang tunnel program o panlabas na account. Magtatanong muna sa iyo kapag in-on ito.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Maabot ang PadForge mula sa network na ito?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Tumatakbo ang helper ng PadForge na may parehong karapatan ng PadForge at nakikinig sa mga network address ng PC na ito. Pinapapasok lang ng PadForge ang port nito sa mga pribadong network. Papasok lang ang assistant sa ibang PC gamit ang key na ginagawa mo rito. Tumatawid sa network nang walang encryption ang mga tawag at ang key nila.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Ang bagong bersyong pinirmahan gamit ang parehong certificate key ni {0} ay magre-restart nang hindi na kailangan ng Aprubahan at I-restart. Tatanungin ka muna sa anumang ibang pagbabago.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Tinanggap ang bagong bersyong pinirmahan gamit ang parehong certificate key</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Address</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>Tumatanggap ang PadForge ng address na hanggang 2,048 character na nagsisimula sa https:// at may pangalan ng host, sa default na port, na walang user name, password o bahagi pagkatapos ng #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Abutin ang PadForge Mula sa Web</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Naaabot ng assistant na tumatakbo sa website ang PadForge sa pamamagitan ng tunnel program sa PC na ito. Magtatanong muna sa iyo kapag in-on ito.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Maabot ang PadForge mula sa web?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>Nagsisimula ang PadForge ng helper na tumatakbo na may parehong karapatan ng PadForge at nakikinig sa PC na ito lang, at binibigyan ito ng tunnel program na pipiliin mo ng pampublikong address. Papasok lang ang web assistant pagkatapos mong payagan ang sign-in nito sa question card ng PadForge, at gumagana ito sa antas sa itaas.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Baguhin…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Dumadaan sa network na ito nang hindi naka-encrypt ang mga tawag at ang key nila. Mga pribadong network lang ang pinangalanan ng Windows Firewall rule na ginagawa ng PadForge para sa port na ito.</value></data>
@@ -6103,23 +6688,88 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Net_Keys_Label" xml:space="preserve"><value>Mga Assistant sa Network na Ito</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Ginawa ang key nito {1}, huling ginamit {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Ginawa ang key nito {1}, hindi pa nagagamit.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>ngayong araw, {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>nang {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>May sariling key ang bawat assistant, na may pangalan at antas na hanggang sa nasa itaas. Isang beses lang ipinapakita ang key. Ang paggawa nito rito ay pahintulot mo, kaya walang itinatanong sa iyo ang unang tawag nito.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Magdagdag ng Network Assistant…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Magdagdag ng Network Assistant</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Pangalanan ang kabilang PC o ang assistant nito, at piliin ang puwede nitong gawin. Susunod na gagawin ng PadForge ang key nito.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Pangalan</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Antas</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Gumawa ng Key</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Bigyan ito ng pangalan.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>Hanggang {0} network key ang iniimbak ng PadForge. Bawiin muna ang isa.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Ang Key para sa {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Isang beses lang ito ipinapakita. Hash lang ang iniimbak ng PadForge, kaya kopyahin ito ngayon. Tinatapos ito ng Bawiin sa ilalim ng Mga Assistant sa Network na Ito.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Key</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Para sa</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Anumang Ibang Host</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>O Anumang Ibang Host, para sa address at header na ipe-paste sa settings nito.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Ano ang I-paste</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Patakbuhin ito sa terminal sa kabilang PC.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Magdagdag ng MCP server sa HTTP sa settings ng host gamit ang address na ito at ang header na ito.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Header</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Tapos na</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Baguhin ang Port</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Pumili ng port mula 1024 hanggang 49151. Nakasaad ang port sa naka-save na address ng bawat assistant, kaya idagdag ulit ang bawat isa pagkatapos ng pagbabago.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Maglagay ng port mula 1024 hanggang 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Abot</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Buong PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Sarili Nitong mga Device at ang mga Ito</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Pumili ng mga Device…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Minamaneho ang sarili nitong mga device at {0}. Binabasa pa rin nito ang bawat device.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Minamaneho lang ang sarili nitong mga device. Binabasa pa rin nito ang bawat device.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Naaabot pa rin ng mga command mula sa command line ang PadForge, tulad ng sa bawat program.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Humihiling itong imaneho lang ang sarili nitong mga device.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Isang beses lang itong nagtatanong. Maaari mo itong alisin o baguhin ang abot nito sa page ng Awtomasyon.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Pumili ng mga Device</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>Maaaring patakbuhin ng {0} ang sarili nitong mga device at ang mga minarkahan mo. Binabasa pa rin nito ang bawat device.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Walang device sa pahina ng Mga Device.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Tumatakbo, at iniuulat ng tunnel-client na handa na ito. Magsisimula itong muli kasama ang PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Tumatakbo. Hindi iniuulat ng tunnel-client na handa na ito ngayon.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Dina-download ang tunnel-client ng OpenAI at sinusuri ito laban sa SHA-256 sum ng release nito.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Hindi ma-download ang tunnel-client: {0}. Piliin muli ang tunnel para subukan ulit.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Mag-paste ng runtime key at tunnel ID sa ibaba, at magsisimula ang tunnel.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>Wala pa sa PC na ito ang tunnel-client ng OpenAI. Piliin muli ang tunnel para i-download ito.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Runtime Key</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Restricted, na may Tunnels Read at Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Gumawa</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>Tunnel ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Pagkatapos ay idagdag ang tunnel na ito sa ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Buksan ang ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>Itinatago ng PadForge ang key na naka-encrypt para sa iyo lang. Kinakalimutan ito ng walang lamang kahon. Gumagana ang ChatGPT sa antas sa itaas.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Hindi pinanatili ang key: hindi tumatakbo ang web helper ng PadForge, at ito lang ang makakapag-encrypt ng key para sa iyo.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Hindi pinanatili ang key: natapos ang web helper ng PadForge bago nito na-encrypt ang key. I-paste ulit ito.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Hindi pinanatili ang key: hindi ito na-encrypt ng Windows para sa iyo. I-paste ulit ito.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Sagot Mula sa Ibang Device</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Sagutin ang mga tanong ng PadForge mula sa telepono o ibang PC habang wala ka sa isang ito.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Gumagana sa network na ito lang, sa pamamagitan ng address ng web controller.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Mag-pair ng Device…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Na-pair ang {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Huling sumagot {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>ngayong araw, {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>nang {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Device na walang pangalan</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Mag-pair ng Device</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Code na i-scan gamit ang camera ng device</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Nakatago sa screen capture, kaya ikaw lang ang makakapag-scan nito.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>O buksan ang {0} sa device at i-type ang code na ito:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Isang beses lang gumagana ang code, hanggang {0}. Isasara ito ng limang maling subok, at gumagana pa rin ang QR code.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Sinisimulan ang address ng web controller…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Hindi mabuksan ang page: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Walang address sa pribadong network ang PC na ito.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Hindi itinago ng Windows ang window na ito sa screen capture, kaya walang ipinapakitang code.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Nagsara ang tinype na code pagkatapos ng limang maling subok. Gumagana pa rin ang QR code hanggang {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Nag-expire ang code. Gagawa ng bago ang Mag-pair ng Device.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>Hanggang {0} network key ang iniimbak ng PadForge. Bawiin muna ito.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Hindi na-save ng PadForge ang plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Mga-Tunog{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Mga-Icon{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} row para sa ibang system ang nilaktawan.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} row para sa ibang system ang nilalampasan.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Hindi ito sinimulan ng Windows.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Hindi ito natapos sa loob ng {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Natapos ito na may code {0} at walang ibinigay na dahilan.</value></data>
@@ -6163,16 +6813,56 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Susukatin ang PC na ito kapag nagsimula ang engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Kahit ang pinakamabagal na level ay mas marami ang kinukuha sa PC na ito, kaya pinipili nito ang pinakamabagal.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Itinatago ng larong nasa exclusive full screen ang “{0}” sa {1}. Patakbuhin ang laro nang windowed o borderless.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Walang napiling pad. Pumili ng isa sa Pads, o gumawa gamit ang Bagong Pad.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Walang napiling pad. Pumili ng isa sa Mga Pad, o gumawa gamit ang Bagong Pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Wala na ang napiling pad. Pumili ng iba sa ilalim ng Mga Pad.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Nakahinto ang engine. Lalabas ang pad kapag nagsimula ito.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ang pangunahing display</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>display {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Mga Pad</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Wala pang pad. Gumagawa ang Bagong Pad ng isa mula sa starter at binubuksan ang Ayusin sa screen.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Bagong Pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad na Ipinapakita</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>May sariling pad ang bawat profile. Ang pad na ginawa gamit ang Bagong Pad ang magiging ipinapakitang pad.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Wala</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Inalis na Pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pangalan ng Pad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Ayusin</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopya ng {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Alisin ang Pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Alisin ang “{0}”? Ipinapakita ito ng mga profile na ito: {1}. Wala na silang ipapakitang pad pagkatapos.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Hitsura</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacity</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Gaano kasolid ang mga control kapag hindi ginagalaw. Nagliliwanag nang buo ang control na pinipindot.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Mag-fade Kapag Idle</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Kumukupas ang pad pagkalipas ng ganito katagal mula sa huling touch. Ibabalik ito ng unang touch.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Mag-fade Habang May Ibang Device na Ginagamit</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Kumukupas ang pad habang may ibang device sa parehong virtual controller na nagpapadala ng input, gaya ng built-in na pad ng isang handheld.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Laki</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Mga Label</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Ayon sa Nakasulat</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Wala</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Sundin ang Mapping</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Ipinapakita ng Sundin ang Mapping kung ano ang ginagawa ng bawat control sa controller kung saan ito naka-map, sa sariling mga glyph ng controller na iyon.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Pakiramdam</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Mga Bagong Stick</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Lumulutang</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Nakapirmi</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Walong Direksyon</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Apat na Direksyon</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ibinibigay ito ng Bagong Pad at Ayusin sa mga bagong stick at D-pad. Ang control na nailagay na ay may sarili nitong setting, na binabago sa Ayusin.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Dumulas sa Pagitan ng mga Button</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Ang hinlalaki na dumudulas mula sa isang button papunta sa iba ay bumibitaw sa una at pinipindot ang pangalawa.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Tunog ng Pagpindot</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Rumble ng Pagpindot</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Isang maikling pulso sa mga rumble device na nakatalaga sa parehong virtual controller, gaya ng built-in na pad ng isang handheld.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Itago sa mga Recording</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Nananatili ang pad sa screen at hindi isinasama sa mga screenshot, recording at stream.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Mga Gesture ng Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Buksan ang mga Setting ng Touch</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Gumagana sa ibabaw ng bawat window ang tatlo at apat na daliring gesture ng Windows, pati sa pad. I-off ang mga ito sa mga touch setting ng Windows. Pinananatili ng mga starter ang mga control sa labas ng kaliwa at kanang gilid ng screen, kung saan kinukuha ng Windows ang mga edge swipe.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ang pad ay ang Touch Controller row sa [Mga Device], na imamapa gaya ng anumang controller.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang I-toggle ang Touch Controller, Ipakita ang Pad ng Touch Controller at Touch Controller (Habang Hawak) ay mga hakbang sa [Mga Macro at Menu] ng isang controller.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Lumalabas ang pad sa ibabaw ng mga larong windowed at borderless. Itinatago ito ng larong nasa exclusive full screen, kaya patakbuhin ito nang windowed o borderless.</value></data>

@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Gravar</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>A gravar…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Limpar</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Aumentar</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Diminuir</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Deslocar para cima</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Deslocar para baixo</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Deslocar para a esquerda</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Deslocar para a direita</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Página para cima</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Página para baixo</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Página para a esquerda</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Página para a direita</value></data>
   <data name="Common_None" xml:space="preserve"><value>Nenhum</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Pesquisar “{0}” na documentação</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Eliminar comando virtual</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Ecrã inteiro</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Minimizar</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Maximizar</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Restaurar</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Mostrar o PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Comando virtual {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor parado</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>A lente e o foco de luz aparecem sobre jogos em janela e sem margens, e os cliques atravessam-nos. O modo Ecrã inteiro amplia todo o ambiente de trabalho com a lupa de ecrã inteiro do Windows. Uma macro pode mostrar ou ocultar a lupa, ou mostrá-la apenas enquanto estiver premida.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Um pad que construir, sobre o jogo num ecrã tátil. Os seus controlos mapeiam-se como os de qualquer comando.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Mostrar comando tátil</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>A mostrar “{0}” em {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” está oculto em {1}. Um toque na pega volta a mostrá-lo.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>A organizar “{0}” em {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatização</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Permitir programas externos</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>O que os programas podem fazer</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>À espera de si</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Atividade</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Anular</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>O PadForge não conseguiu guardar o ficheiro.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Enquanto um programa em Ler ou acima estiver ligado, vê o que é premido em todos os dispositivos, teclados incluídos.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Plugins</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Executar plugins</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Programas e scripts|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Todos os ficheiros|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Aprovar e reiniciar…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Mostrar na pasta</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Confiar em novas versões deste assinante</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Inicia com o motor</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>A verificar o ficheiro antes de iniciar</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Terminou com o código {0}. Reinicia dentro de {1} s.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Iniciou, mas nunca se ligou ao PadForge. Inicia de novo dentro de {0} segundo.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} iniciou, mas nunca se ligou ao PadForge.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Terminado um minuto após o início, nunca se ligou ao PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Alterado</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>O PadForge não conseguiu ler as suas definições: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Terminado após um minuto sem resposta</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>O ficheiro foi alterado durante a execução</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>O perfil “{0}” ativa {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Altera um driver ou o HidHide, de que outros programas e jogos dependem.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Ficheiro: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Altera que programas podem ler o dispositivo, através de Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Altera que programas podem ler o dispositivo, através de Usar apenas no PadForge.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Configurar um comando</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Encontre o dispositivo, crie um comando virtual para ele, atribua-o e mapeie o que o jogo precisa.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Porque um jogo não vê o meu comando</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Comando tátil</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Comando completo</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad de corridas</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Comando portátil</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Sem dispositivo</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>O ficheiro de “{0}” está em falta ou não pode ser lido. O PadForge mostra Escuro até ele voltar.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>O ficheiro de “{0}” não contém nenhum tema do PadForge. O PadForge mostra Escuro até que contenha.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>O perfil “{0}” está a usar o aspeto do seu jogo. O seu tema volta quando outro perfil estiver ativo.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Temas do PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Motor de entrada</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Configure o comportamento de sondagem e o processamento em segundo plano.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Suporte de hardware</value></data>
@@ -1613,12 +1634,14 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>ligados: {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Pesquisar dispositivos</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Todos</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Outros</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Ler o Chatpad</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Ler Chatpads e tablets uDraw</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Ler os gamepads</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Ler as teclas musicais</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Reproduzir vibração neste rato</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Restaurar o controlador do Windows</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Devolver ao Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Mudar para o controlador do PadForge</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>O PadForge passa este comando para o controlador WinUSB do Windows para poder ler o chatpad. A partir daí, o comando só funciona enquanto o PadForge estiver em execução, e os jogos veem-no através do comando virtual do PadForge. Todos os comandos deste modelo que estejam ligados passam também, e cada um tem de ser novamente atribuído ao respetivo slot. Pode restaurar o controlador do Windows a partir desta página em qualquer altura.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>O PadForge passa este recetor para o controlador WinUSB do Windows para poder ler chatpads e tablets uDraw. Todos os comandos e auscultadores do recetor passam também, só funcionam enquanto o PadForge estiver em execução e têm de ser novamente atribuídos ao respetivo slot. Pode restaurar o controlador do Windows a partir desta página em qualquer altura.</value></data>
@@ -1633,6 +1656,47 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} voltou ao respetivo controlador do Windows.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Não foi possível restaurar o controlador do Windows de {0}.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>O Windows voltou a pôr {0} no seu próprio controlador. Selecione-o na página Dispositivos para o mudar novamente.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} já não está no controlador do PadForge.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} continua no controlador do PadForge. Selecione-o na página Dispositivos para o devolver ao Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Usar apenas no PadForge</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>O PadForge muda este teclado para o controlador WinUSB do Windows e lê-o por conta própria. O Windows deixa então de escrever com ele em todos os programas, mesmo com o PadForge fechado, até o respetivo controlador do Windows ser restaurado nesta página. Os mapeamentos e as macros dele continuam a funcionar enquanto o PadForge estiver a correr.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>O PadForge muda este rato para o controlador WinUSB do Windows e lê-o por conta própria. O Windows deixa então de mover o ponteiro com ele em todos os programas, mesmo com o PadForge fechado, até o respetivo controlador do Windows ser restaurado nesta página. Os mapeamentos e as macros dele continuam a funcionar enquanto o PadForge estiver a correr.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>O PadForge oculta este painel tátil do Windows com o HidHide e lê-o por conta própria. Enquanto o motor estiver a funcionar, não move nenhum ponteiro nem clica nem desloca nada em nenhum programa, e os mapeamentos dele continuam a funcionar no PadForge. O Windows volta a recebê-lo quando o motor parar ou o PadForge fechar.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Saem do Windows com ele: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>um rato</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>um teclado</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>teclas multimédia</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>teclas de energia e de suspensão</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>um comando de jogo</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>a ligação ao software do fabricante</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>outros controlos na mesma ligação</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>teclado ou rato</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>rato ou painel tátil</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Depois da mudança, o PadForge pergunta se quer mantê-lo e devolve o teclado ao Windows se ninguém responder em {0} segundos.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Depois da mudança, o PadForge pergunta se quer mantê-lo e devolve o rato ao Windows se ninguém responder em {0} segundos.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Depois da mudança, o PadForge pergunta se quer mantê-lo e devolve o painel tátil ao Windows se ninguém responder em {0} segundos.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Manter este teclado no PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Manter este rato no PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Manter este painel tátil no PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>O Windows já não escreve com {0}. Se não era essa a sua intenção, não faça nada e ele volta.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>O Windows já não move o ponteiro com {0}. Se não era essa a sua intenção, não faça nada e ele volta.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>O Windows já não move o ponteiro com {0}. Se não era essa a sua intenção, não faça nada e ele volta.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>A devolver em {0} segundos</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>A devolver em {0} segundo</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Manter</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Devolver</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Desligue primeiro os outros teclados deste modelo. O Windows passa todos os que estiverem ligados para o controlador do PadForge de uma só vez e deixa de escrever com cada um deles.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} voltou ao controlador do Windows porque a mudança não foi mantida.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>A mudar {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Só o PadForge lê {0} agora.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>O PadForge não conseguiu retirar {0} ao Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} voltou para o Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>Não foi possível devolver {0} ao Windows.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} voltou para o Windows porque a mudança não foi mantida.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>O PadForge não conseguiu ler {0}, por isso o Windows voltou a ficar com ele.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Instale o HidHide para usar um painel tátil apenas no PadForge.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Ative “Ocultar dispositivos dos jogos” nas Definições para usar um painel tátil apenas no PadForge.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Iniciar o motor para usar um painel tátil apenas no PadForge.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Remover este dispositivo e as respetivas definições</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Remover dispositivo</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} será removido da lista de dispositivos e as respetivas definições guardadas serão esquecidas.</value></data>
@@ -1775,6 +1839,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>A vibração é reproduzida através do handler tátil do SteelSeries GG.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>O SteelSeries GG aciona todos os Rival táteis em simultâneo, pelo que é o do Comando virtual {0} que define a vibração de todos.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>A aguardar o SteelSeries GG. A vibração é reproduzida assim que o GG estiver em execução.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>O SteelSeries GG está a correr e não responde ao PadForge. A vibração é reproduzida assim que ele responder.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>A vibração é reproduzida nos seus dispositivos Razer Sensa HD através do Razer Synapse.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>A aguardar o Sensa HD Haptics no Razer Synapse 4. No Synapse, defina a origem háptica (Haptic Source) do dispositivo para Sensa HD Games.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Gatilho esquerdo</value></data>
@@ -1805,6 +1870,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Enquanto estiver definido para “Número de jogador”, o comando em repouso mostra a identidade de jogador do respetivo comando virtual: a cor de jogador da Sony na barra de luz (1 azul, 2 vermelho, 3 verde, 4 cor-de-rosa) e as luzes de jogador correspondentes num DualSense. Todos os dispositivos do mesmo comando virtual mostram o mesmo número. Um jogo assume o controlo sempre que escreve iluminação. Qualquer outro modo definido aqui substitui a cor de jogador e “Desligado” apaga completamente a luz.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Este comando virtual ilumina o dispositivo com os mesmos modos que a barra de luz de um DualSense tem, definidos aqui apenas para este comando. Num comando virtual PlayStation, um jogo que escreva na barra de luz assume o controlo, tal como acontece num DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Controlar a iluminação deste dispositivo</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Controlo da iluminação</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>“Desligado” impede este comando virtual de iluminar o dispositivo. Uma linha de fabricante, ou outro dispositivo do mesmo tipo iluminado através do mesmo software, pode ainda assim definir a sua cor. Uma macro “Definir cor Chroma” neste comando virtual continua a pintar um dispositivo Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Nível de controlo da iluminação</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Apenas cores</value></data>
@@ -1815,9 +1881,25 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>As cores vão diretamente para {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>As cores vão diretamente para {0}. Enquanto está iluminado, não reduz sozinho o brilho das luzes.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>As cores vão diretamente para {0}. O modo de memória integrada fica desligado enquanto está iluminado.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>As cores vão diretamente para {0}. As cores variáveis passam pela respetiva interface de Iluminação Dinâmica. Se as luzes não mudarem, ative essa interface: alguns portáteis fazem-no na BIOS, outros na aplicação de iluminação do fabricante ou com uma tecla de atalho.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>As cores vão diretamente para {0}. A Iluminação Dinâmica do Windows mantém a respetiva interface de Iluminação Dinâmica, por isso as cores variáveis não chegam lá. Desative a Iluminação Dinâmica do Windows para este dispositivo nas Definições do Windows e o PadForge envia-as para lá.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>As cores vão diretamente para {0}. Ele guarda cada imagem na sua própria memória, por isso as cores variáveis, como um ciclo de cores ou cores que seguem o som, não aparecem. Uma cor que se mantém igual aparece.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>As cores vão diretamente para {0}. As cores variáveis, como um ciclo de cores ou cores que seguem o som, não chegam lá. Uma cor que se mantém igual chega.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>As cores vão diretamente para {0}. Ele guarda cada imagem na sua própria memória, por isso as cores variáveis, como um ciclo de cores ou cores que seguem o som, não aparecem. Uma cor que se mantém igual aparece. A primeira imagem substitui os efeitos guardados no teclado, e os antigos não voltam.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Dispositivo série em {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Este dispositivo está ligado e não aceitou as cores do PadForge. O PadForge volta a tentar a cada minuto.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>O Windows mantém este dispositivo como teclado ou rato e recusa o relatório que define as cores, por isso o PadForge não o consegue iluminar no Windows.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Outro programa tem este dispositivo aberto, por isso o PadForge não o consegue iluminar. O PadForge ilumina-o assim que esse programa fechar.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Este dispositivo ainda não respondeu. As cores aparecem assim que ele acordar.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>As cores passam por {0}.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>As cores passam por {0}, que ilumina todos os dispositivos deste tipo em simultâneo. Enquanto {0} não estiver em execução, o PadForge ilumina este dispositivo por si próprio.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} ilumina este dispositivo enquanto estiver a correr. Enquanto {0} não estiver a correr, o PadForge ilumina-o por conta própria.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>As cores passam pelo SDK Server do OpenRGB. Enquanto o OpenRGB não estiver a correr, o PadForge ilumina este dispositivo por conta própria.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>As cores passam pelo SDK Server do OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>O OpenRGB mantém este dispositivo e não tem modo direto para ele, por isso a iluminação continua com o OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>O OpenRGB está a correr e o respetivo SDK Server não responde na porta {0}, por isso o PadForge deixa este dispositivo ao OpenRGB. Ative o SDK Server no OpenRGB e o PadForge ilumina o dispositivo através dele.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>O Corsair iCUE está a correr com o SDK desativado. Ative o iCUE SDK nas definições do iCUE e o PadForge ilumina o dispositivo através dele.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} está a correr e não deixou o PadForge iluminar os respetivos dispositivos. O PadForge continua a pedir.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} ilumina todos os dispositivos deste tipo em simultâneo, pelo que é o do Comando virtual {1} que define a cor de todos.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} ilumina todos os dispositivos deste tipo em simultâneo, pelo que é a linha {1} do Comando virtual {2} que define a cor de todos.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>O Comando virtual {0} também ilumina este dispositivo, e é a cor dele que aparece.</value></data>
@@ -1833,6 +1915,9 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>auscultadores, tapetes de rato e fitas Chroma Link</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>auscultadores, tapetes de rato e altifalantes</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>auscultadores</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>placas-mãe, placas gráficas e memória</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>placas-mãe e placas gráficas</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tapetes de rato, headsets e suportes para headsets</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Os jogos assumem o controlo sempre que escrevem iluminação.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Introduza uma cor hexadecimal de seis dígitos (RRGGBB ou #RRGGBB) e prima Enter ou clique fora para aplicar.</value></data>
@@ -1904,11 +1989,98 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Período</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Brilho</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Cor do ecrã</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Segue as cores do ecrã. Enquanto um dispositivo usa este modo, o PadForge lê a imagem final a partir do Windows. Não guarda nada dela e não altera nada em nenhum jogo.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Ecrã</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Ecrã principal</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Ecrã {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Ecrã {0} (não ligado)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Área do ecrã</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Ecrã inteiro</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Superior esquerda</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Superior</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Superior direita</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Esquerda</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Centro</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Direita</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Inferior esquerda</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Inferior</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Inferior direita</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Personalizada</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Margem esquerda</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Margem superior</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Largura</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Altura</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Cor</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Cor mais comum</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Cor média</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Saturação</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Suavização</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Distribuir o ecrã pelas luzes deste dispositivo</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>O Windows está a reter o ecrã por agora, por isso a luz mantém a última cor.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>O PadForge não consegue ler o ecrã neste PC neste momento e continua a tentar. “Guardar instantâneo” nas Definições regista o motivo.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Repor ecrã</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Repor área do ecrã</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Repor margem esquerda</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Repor margem superior</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Repor largura</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Repor altura</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Repor cor</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Repor saturação</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Repor suavização</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Paleta</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Misturar suavemente as cores da paleta</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Adicionar cor</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Repor paleta</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Substitui a paleta atual pelas quatro cores predefinidas (vermelho, verde, azul, amarelo).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Cores das teclas</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>Fitas LED</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Quantos LEDs cada conector endereçável controla. Com uma contagem, cada LED recebe a sua própria cor. Com 0, o conector acende sem ela.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Conector {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>O número de LEDs do que está ligado a este conector. Deixe em 0 se não souber.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Repor a contagem de LEDs de todos os conectores</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Cores das zonas</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Selecione teclas na imagem, ou prima-as no teclado, e dê-lhes uma cor. Cada camada de shift pode ter as suas próprias cores, mostradas enquanto a camada estiver ativa.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Selecione zonas e dê-lhes uma cor. Cada camada de shift pode ter as suas próprias cores, mostradas enquanto a camada estiver ativa.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Remove as cores de todas as camadas.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Outras luzes</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>O que as luzes sem cor própria mostram nesta camada.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Cores da camada {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Igual à barra de luz</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Desligadas</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Uma cor</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Prima teclas para selecionar as respetivas luzes e prima uma tecla selecionada outra vez para a limpar. Ctrl+Tab avança.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Nenhuma luz selecionada. Clique ou arraste na imagem para selecionar luzes.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Selecionado: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Todas as teclas</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Linha numérica</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Teclas F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Teclado numérico</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Teclas de seta</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Margem</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Margem {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Logótipo</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Modo de jogo</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Ventoinha</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Todas as luzes</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Limpar seleção</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Selecionar premindo teclas</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Enquanto estiver ativo, uma tecla premida com a imagem em foco seleciona as respetivas luzes e premi-la outra vez limpa-as. Ctrl+Tab sai da imagem.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Aplicar cor</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Dá às luzes selecionadas a cor acima.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Remover cor</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Retira as cores das luzes selecionadas nesta camada, para que mostrem o que “Outras luzes” indica.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Remover todas as cores</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Remove todas as cores desta camada e repõe “Outras luzes” como a camada começa.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Tecla {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zona {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Luz {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} de {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Retenção da pulsação</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Decaimento da pulsação</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Predefinição</value></data>
@@ -2251,6 +2423,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Curve_SCurve" xml:space="preserve"><value>Curva em S</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Atraso</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Personalizada</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Ponto {0} de {1}, entrada {2}%, saída {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Calibrar centro</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Ponto central</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Centro</value></data>
@@ -3244,6 +3417,7 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Sem comandos</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Largue para importar o perfil</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Largue aqui um ficheiro de perfil</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows ou DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Novo perfil</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Guardar como…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Guardar aqui a configuração atual</value></data>
@@ -3294,6 +3468,19 @@ Existe uma cópia da versão anterior nesta pasta: {1}</value></data>
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Selecionar aplicação a adicionar à lista de permissões</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Selecionar executável do jogo</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Executáveis (*.exe)|*.exe|Todos os ficheiros (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Todos os ficheiros (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Perfil do PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Programas (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Todos os ficheiros (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Ficheiros de áudio e pacotes de som|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Pacotes de som (*.pfsounds)|*.pfsounds|Todos os ficheiros (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Ficheiros de áudio|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Todos os ficheiros (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Pacotes de som do PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Pacotes de ícones do PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Perfil AutoEq (*.txt)|*.txt|Todos os ficheiros (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Imagens e pacotes de ícones|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Pacotes de ícones (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Botões de portátil do PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Perfil do HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Luzes das teclas do PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: erro fatal</value></data>
@@ -4099,6 +4286,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Common_Reset" xml:space="preserve">
     <value>Repor</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Escreva novamente</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Painel tátil do PadForge</value>
   </data>
@@ -4408,6 +4596,34 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Os botões ocultos estão desligados. Ative primeiro “Botões de PC portátil” nas Definições.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} está em execução. Continua a reagir a estes botões até o parar.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Mapear luzes das teclas</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Mapear luzes das teclas</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>O PadForge acende uma luz de cada vez. Prima a tecla que está por baixo.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Dispositivo:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Teclas nomeadas: {0} de {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Este dispositivo não tem luzes de teclas cujos nomes o PadForge consiga aprender.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>“Iniciar” acende a primeira luz de tecla sem nome.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>A luz {0} está acesa. Prima a tecla que está por baixo.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>A luz {0} está acesa e chama-se {1}. Prima a tecla que está por baixo para a nomear de novo.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Iniciar</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Voltar</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Saltar</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Deixa esta luz sem nome e acende a seguinte.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Esquecer</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Remove o nome aprendido para a luz acesa.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Parar</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Sem luz? A Iluminação Dinâmica do Windows ou o software do fabricante podem estar a reter o dispositivo.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Exportar…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Importar…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Esquecer tudo</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Remove todos os nomes aprendidos para este modelo.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Exportados {0} nomes.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Exportado {0} nome.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Importados {0} nomes.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Importado {0} nome.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Importados {0} nomes para outro modelo, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Importado {0} nome para outro modelo, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Esse ficheiro não contém nomes de luzes de teclas.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Importar…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} botões exportados.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} botão exportado.</value></data>
@@ -4709,6 +4925,13 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>flick stick numa superfície sem par analógico ignorado</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>os raios da zona morta aplicam-se por eixo, e não radialmente ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>resposta não linear não aplicada em eixos rodados ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>giroscópio de Laser Pointer lido como guinada (o PadForge não tem conversão para ponteiro laser)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>rolamento centrado onde o comando está em repouso no início ou em “Recentrar giroscópio”, e não no horizonte</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>arfagem centrada onde o comando está em repouso no início ou em “Recentrar giroscópio”, e não a {0}° da horizontal</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>deflexão total aos 90° de inclinação, e não aos {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} envia o par nem para um manípulo nem para o rato, pelo que nada é mapeado</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>cada direção mantida enquanto é empurrada (a emulação analógica do Steam envia impulsos, mais longos quanto mais se empurra)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ativador de pressão suave numa entrada sem leitura analógica (o Steam nunca o aciona)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>{0} associado ao soltar muda ao premir em vez disso</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>definições de comportamento do rato descartadas ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>inversão de eixo não aplicada ({0})</value></data>
@@ -4847,7 +5070,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Dispara uma vez quando larga: levante o dedo do painel ou deixe o manípulo voltar ao centro enquanto uma célula estiver destacada.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>A associação fica premida durante todo o tempo em que a célula estiver destacada. Não é preciso clicar.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Adiciona uma célula central, selecionada enquanto o manípulo ou o dedo estiver dentro da Zona morta de ativação.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Nos manípulos, quanto é preciso empurrar antes de as células do anel ficarem destacadas e, enquanto Opens With estiver vazio, antes de o menu abrir. Nos menus radiais, é também a região central tanto para manípulos como para painéis táteis: dentro dela, é selecionada a célula central, quando existe.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Nos manípulos, quanto é preciso empurrar antes de as células do anel ficarem destacadas e, enquanto Abre com estiver vazio, antes de o menu abrir. Nos menus radiais, é também a região central tanto para manípulos como para painéis táteis: dentro dela, é selecionada a célula central, quando existe.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Desenha a etiqueta de cada célula na sobreposição no ecrã.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostrar no comando web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Mostra este menu como uma página da disposição Menus web do comando web, onde um toque num mosaico dispara a respetiva célula.</value></data>
@@ -4860,7 +5083,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eixos personalizados</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Direção X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Direção Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grave dois eixos quaisquer para conduzir o menu, cada um empurrado para lá da Zona morta de ativação. Enquanto Opens With estiver vazio, esse movimento também abre o menu. É assim que os joysticks, os volantes e outros dispositivos que não são gamepads alojam menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grave dois eixos quaisquer para conduzir o menu, cada um empurrado para lá da Zona morta de ativação. Enquanto Abre com estiver vazio, esse movimento também abre o menu. É assim que os joysticks, os volantes e outros dispositivos que não são gamepads alojam menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada de clique</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>O botão usado pelos modos de disparo “Ao clicar” e “Ao soltar o clique”, que pode ser gravado a partir de qualquer dispositivo atribuído. Vazio mantém o predefinido do anfitrião: o clique do manípulo ou o clique do trackpad. As aberturas por “Eixos personalizados” não têm um predefinido, por isso grave um para usar esses modos de disparo.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(predefinido do anfitrião)</value></data>
@@ -4973,6 +5196,8 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>Esquemas 2D de comandos (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), de AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>A gramática de comandos e as regras de alternância de turnos da linha Chat do Twitch, portadas para C#, e o acabamento WLG do Comando web, de Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>Documentação do protocolo de áudio do DualShock 4: parâmetros SBC e estruturas dos pacotes, de khallmark. Apenas documentação.</value>
   </data>
@@ -5122,6 +5347,8 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Fazer também vibrar o comando</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Testar notificação</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Verificar a notificação</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Repetir o aviso a cada</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Avisar quando totalmente carregado</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Pedidos de atribuição</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Quando um dispositivo se liga enquanto a página de um comando virtual está aberta, o PadForge pode propor atribuí-lo aí, e o Início pode propor a um novo dispositivo um comando virtual próprio. Nada é atribuído até aceitar uma proposta. Os teclados, os ratos, os painéis táteis e as teclas multimédia nunca são propostos.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Propor novos dispositivos ao comando virtual aberto</value></data>
@@ -5330,8 +5557,10 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Tablet_InputShared" xml:space="preserve"><value>Entrada partilhada</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>A mudar a entrada</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>A aguardar a entrada da mesa</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>A aguardar entrada do painel tátil</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>Capturada pelo PadForge</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Entrada da mesa indisponível</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Entrada do painel tátil indisponível</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Não foi possível capturar {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Com o motor em execução, “Ocultar dispositivo” reinicia a entrada da caneta da mesa e passa a lê-la apenas no PadForge. Desligar a ocultação devolve-a ao Windows. As ocultações mantidas entre execuções mantêm também o ponteiro nativo desativado depois de o PadForge fechar.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Botão lateral da caneta</value></data>
@@ -5444,6 +5673,11 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Notas sobre o HID, a vibração HD e o LED Home dos Joy-Con e do Comando Pro, de dekuNukem, com o switch2_controller_research de ndeadly para a Switch 2. Lidas apenas para obter factos do protocolo.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Regras de deteção, tramas de relatório, tabelas de LEDs e disposições de teclas das famílias de iluminação que o PadForge controla diretamente, portadas e geradas a partir do OpenRGB, e os bytes da barra de luz do DualSense e do DualShock 4.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Referências de iluminação</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Tramas de relatório, nomes de teclas e nomes de programas das famílias de iluminação direta, lidos em: SignalRGB plugins (facts only), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>A biblioteca da Corsair, que é distribuída dentro do PadForge e ilumina os dispositivos Corsair enquanto o iCUE está a correr.</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>A biblioteca da MSI, que é distribuída dentro do PadForge e ilumina os dispositivos MSI enquanto o Mystic Light está a correr.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>O padrão do verbo de atualização elevado por trás do auxiliar do atualizador integrado na aplicação. Lido apenas como documentação, nenhum código LGPL é distribuído.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5518,6 +5752,8 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="About_X1nputDesc" xml:space="preserve"><value>O relatório de 9 bytes dos gatilhos de impulso da Xbox e o respetivo caminho de escrita, de araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>O formato PCM háptico da PS5, de 16 bits com sinal a 3 kHz, que definiu a codificação háptica Bluetooth de 8 bits com sinal. Lido apenas como documentação, nenhum código AGPL é distribuído.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referências do chat do Twitch</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>A leitura do chat sem iniciar sessão e a regra do comando com !, lidas em tmi.js e ComfyJS, e a manutenção apenas dos 20 comandos mais recentes, do modelo TwitchPlays de DougDoug. Apenas documentação, nenhum código é distribuído.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ecrãs do teclado</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Desenha nos ecrãs integrados nos teclados GamePanel da Logitech e no Mad Catz S.T.R.I.K.E. 7, e num telemóvel através do Logitech Arx Control: o perfil, um relógio, o tempo de jogo, um cronómetro, uma imagem ou a cor da barra de luz de um DualShock 4 ou DualSense. Cada ecrã tem a sua própria linha na página Dispositivos, onde define o que mostra. As teclas junto a um ecrã são os botões da respetiva linha.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Controlar ecrãs do teclado</value></data>
@@ -5607,15 +5843,22 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>A transferência do SDK do S.T.R.I.K.E. 7 não corresponde ao SHA-256 conhecido, pelo que nada dela foi guardado.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>O runtime do Visual C++ 2008 continua em falta depois de o instalador ser executado.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Mostrar ecrã do teclado</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Reproduz imagens em cada ecrã de teclado do tipo escolhido que alimenta este slot e depois devolve cada ecrã ao seu próprio modo. A Sobreposição de ecrã recebe-as de qualquer slot.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Mostrar imagens de {0}: {1} × {2} ms, número de repetições {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>As imagens são ajustadas ao ecrã: 160 por 43 píxeis a preto e branco num ecrã monocromático, 320 por 240 no do G19 e 480 por 320 no Arx Control e no S.T.R.I.K.E. 7. Uma Sobreposição de ecrã mantém a forma própria de cada imagem, até 800 píxeis no lado maior. Um décimo de segundo é o tempo de fotograma mais curto. Uma contagem de repetições de 0 continua a reproduzir até outra macro Mostrar ecrã do teclado ou Modo do ecrã do teclado.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Modo do ecrã do teclado</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Muda cada ecrã de teclado do tipo escolhido que alimenta este slot para outro modo e mantém-no como definição desse ecrã. A Sobreposição de ecrã recebe-o de qualquer slot.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} mostra {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>O modo mantém-se até outra macro ou a caixa de diálogo do ecrã o alterar.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Cronómetro</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Inicia, pausa ou repõe o cronómetro que os ecrãs de teclado e as Sobreposições de ecrã em modo Cronómetro mostram.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Iniciar ou pausar cronómetro</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Repor cronómetro</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>“Repor” interrompe o cronómetro e põe-no a zero. Todos os ecrãs de teclado e Sobreposições de ecrã em modo Cronómetro mostram o mesmo cronómetro.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Deslocar imagem do ecrã do teclado</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Move a janela de cada ecrã de teclado que alimenta este slot sobre uma imagem maior do que o ecrã, para um mapa. Uma Sobreposição de ecrã move-se da mesma forma quando o zoom está acima de 100%.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Deslocar imagens {0} por {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Move cada ecrã que alimenta este slot e mostra uma imagem escolhida maior do que ele. A janela termina nos limites da imagem. Uma Sobreposição de ecrã move-se quando o zoom está acima de 100%, qualquer que seja o slot que executa a macro. Uma macro que nomeia uma sobreposição move apenas essa sobreposição.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Ecrã</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Ação</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Direção</value></data>
@@ -5711,6 +5954,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Calibrar alcance</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Mede a distância que a pega percorre. Mova-a para todos os limites do seu alcance durante os quatro segundos do varrimento. As forças ficam em repouso entretanto.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Telemetria de jogos</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Chat do Twitch</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Telemetria de jogos</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Coloca a telemetria que os jogos de condução enviam, e a memória partilhada do Assetto Corsa, na linha Telemetria de jogos da página Dispositivos. Mapeie a velocidade, os pedais e as mudanças como qualquer entrada, use-os para acionar macros ou teste-os numa Expressão personalizada. Enquanto estiver à escuta, os LEDs de mudança por RPM de um volante também leem o jogo a partir daqui.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Escutar telemetria de jogos</value></data>
@@ -5724,6 +5968,52 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Formatos personalizados…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Descreve, campo a campo, os pacotes de um jogo que o PadForge não conhece.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Ative a saída de telemetria em cada jogo e aponte-a para este PC e esta porta. O F1, os jogos da Codemasters e o EA SPORTS WRC usam 20777, a menos que seja alterada, o Project CARS 2 e o Automobilista 2 usam sempre 5606, e o plug-in de MrHokss para os simuladores de camiões usa 49001. O Assetto Corsa e o ACC não precisam de porta.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Qualquer comando</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Chat do Twitch</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Deixe que as pessoas que veem a sua transmissão joguem escrevendo no chat dela. O PadForge lê o chat sem iniciar sessão e nunca publica nada nele.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Ler o chat do Twitch</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Canal</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>O nome do seu canal ou o respetivo endereço twitch.tv.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Quem aprova !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Quem pode dar a um espectador o controlo exclusivo que ele pede com !claim, escrevendo !accept @name. Dois espectadores podem ser a mesma pessoa com contas de reserva.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Só você</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Você e os seus moderadores</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Você, os seus moderadores ou outros dois espectadores</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Pausar</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Retomar</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Interrompe a reprodução do comando, limpa a fila e ignora os comandos do chat até retomar.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Saltar</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Interrompe a reprodução do comando. O seguinte na fila começa.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Limpar linha</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Descarta os comandos à espera na fila. O que está a ser reproduzido termina.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Terminar claim</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Termina o controlo exclusivo que um espectador assumiu com !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Introduza o nome do seu canal.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>A ligar ao chat de {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>A ler o chat de {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Não foi possível chegar ao chat de {0}. A tentar de novo.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>O Twitch não tem chat para {0}. Verifique o nome do canal.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Em pausa.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Adicione este endereço ao OBS como fonte de navegador.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>A imagem precisa do Comando web e do respetivo endereço HTTP simples. Ative “Servir também HTTP simples” na página Comando web, em Mais. “Apenas este PC” basta para o OBS neste PC.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Os espectadores revezam-se com !claim e saltam um comando com !skip. Os 20 comandos mais recentes esperam na fila e um comando é reproduzido durante 10 segundos no máximo.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Gerir comandos do chat</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Comandos do chat</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Cada palavra é um botão na linha Chat do Twitch. Um espectador escreve-a com um ponto de exclamação.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Os espectadores escrevem ! e uma palavra no chat da sua transmissão, como !jump. Cada palavra é um botão na linha Chat do Twitch, mapeado como qualquer entrada. !a500ms mantém A durante 500 ms, !a+b prime ambos e !a b prime um a seguir ao outro.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Palavra</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>saltar</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Adicionar</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Palavras</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Repor palavras habituais</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Volta a adicionar qualquer das palavras predefinidas que removeu: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left e right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Uma palavra tem no máximo {0} letras e dígitos.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Uma palavra começa com uma letra e só tem letras e dígitos.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Uma palavra não pode terminar num tempo como 2s ou 500ms, que o chat lê como a duração da pressão.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>A alternância de turnos usa claim, accept, release, skip e skipall, por isso nenhuma palavra pode ser uma delas.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>A lista tem no máximo {0} palavras.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Adicionado: {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} já está na lista.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Deteção automática</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport e Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 a F1 25</value></data>
@@ -5845,6 +6135,58 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} em {1} enquanto premido</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} em {1} até ser parado</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Parar efeito do gatilho em {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Definir cores das teclas</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Limpar cores das teclas</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Acende teclas com uma cor nos teclados e outros dispositivos que este comando virtual ilumina: fixa, com desvanecimento ou em contagem decrescente, uma tecla de cada vez.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Termina as ações Definir cores das teclas em execução neste comando virtual que acendem uma das teclas escolhidas aqui, ou todas quando nenhuma está escolhida.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Limpar todas as cores das teclas</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Limpar cores das teclas em {0} luzes</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Limpar cores das teclas em {0} luz</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} luzes em {1} durante {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} luz em {1} durante {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} luzes em {1} enquanto premido</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} luz em {1} enquanto premido</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} luzes em {1} até serem limpas</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} luz em {1} até ser limpa</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} luzes em {1}, com desvanecimento ao longo de {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} luz em {1}, com desvanecimento ao longo de {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} luzes em {1}, em contagem decrescente ao longo de {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} luz em {1}, em contagem decrescente ao longo de {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Teclas</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Todas as luzes</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Nenhuma tecla escolhida, por isso a ação não acende nada.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Fixo</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Esbater</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Contagem decrescente</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Mantém-se</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Durante um tempo definido</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Enquanto o acionador da macro está premido</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Até ser limpo</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Tempo</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Manter as cores</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>A ação acende as mesmas teclas em todos os teclados que este comando virtual ilumina, por cima das cores que define para elas em Iluminação e áudio. Os números mostram a ordem de escolha. A contagem decrescente apaga as teclas uma de cada vez, a última escolhida primeiro, por isso escolha de 1 a 0 para um tempo de recarga na fila dos números. Um teclado ou rato só acende enquanto o seu “Controlar a iluminação deste dispositivo” estiver ativo.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Outras</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, número {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Sobreposição de ecrã</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Uma imagem, um temporizador, a hora ou a cor de uma barra de luz por cima das outras janelas, sem precisar de um ecrã de teclado.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Ativar sobreposição de ecrã</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Escolher o que mostra…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Sobreposição de ecrã do PadForge</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Ainda nada para mostrar. Escolha o que mostra na página Sobreposição de ecrã, em Extras.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Todas as miras</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Mira</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Alternar sobreposição de ecrã</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Sobreposição de ecrã</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>A sobreposição não mostra nada.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>A sobreposição mostra o nome do perfil ativo e acompanha cada mudança de perfil.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>A sobreposição mostra a posição do perfil ativo na lista de perfis. O perfil Predefinido é 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>A sobreposição mostra a imagem própria do perfil ativo, ou o seu nome quando não tem nenhuma. Cada perfil mantém a sua própria imagem.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>A sobreposição mostra a hora do dia.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>A sobreposição mostra as horas e os minutos desde que o perfil ativo entrou em ação. Um perfil associado ao programa de um jogo entra em ação quando o jogo arranca, por isso a contagem é a dessa sessão. Com o perfil Predefinido, conta desde o arranque do motor.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>A sobreposição mostra uma imagem à sua escolha, dimensionada para preencher a janela com as proporções mantidas. Com zoom acima de 100%, mostra parte da imagem, para um mapa. A macro Deslocar imagem do ecrã do teclado move essa parte, tal como arrastar com o botão esquerdo do rato enquanto o PadForge está em primeiro plano.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>A sobreposição mostra o cronómetro, que a macro Cronómetro inicia, pausa e repõe. É o mesmo cronómetro que todos os ecrãs de teclado mostram.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>A sobreposição mostra a cor da barra de luz do DualShock 4 ou do DualSense no slot que escolher aqui, ou no slot mais baixo com uma cor. Enquanto nenhuma cor chegar a uma barra de luz, não mostra nada.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Controlar a iluminação deste dispositivo, Nível de controlo da iluminação</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Ligados</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Não ligados</value></data>
@@ -5874,10 +6216,68 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>GUID do SDL</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Revisão</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Fazer também vibrar o comando, Repetir a notificação a cada, Notificar quando totalmente carregado</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Fazer também vibrar o comando, Repetir o aviso a cada, Avisar quando totalmente carregado</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Comando totalmente carregado</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: totalmente carregado</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Precisa de atenção</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Importado sem problemas</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Este ficheiro não mapeia nada que o PadForge consiga usar.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Depois de carregar este perfil, atribua o seu comando aos respetivos slots na página Dispositivos.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Perfis</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>O PadForge não conseguiu ler esse ficheiro.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Esse ficheiro é demasiado grande para ser um perfil.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Esse ficheiro não é um perfil de PadForge, reWASD, DS4Windows ou DSX.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Esse ficheiro declara um tipo de documento, de que um perfil nunca precisa, por isso o PadForge não o leu.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Esse ficheiro não está no formato reWASD que o PadForge lê, o esquema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>O PadForge não reconhece esta entrada: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>O PadForge não reconhece esta saída: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>O PadForge não tem esse comando: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>O comando virtual não tem esse botão: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Uma macro não pode premir {0}. Uma linha em Mapeamentos pode.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>O reWASD guarda as suas miras nas suas próprias definições, e não na configuração. Configure a sua na página Mira.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>A instabilidade e a tremura do manípulo não foram importadas.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Os pontos de atuação das teclas analógicas não foram importados.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>O reWASD enviou este comando para outro dispositivo através de um adaptador. O PadForge reproduz-o neste PC e a Ligação Remota envia-o para outro PC com o PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>O PadForge lê dois manípulos e isto refere um terceiro.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>A emulação de volante não foi importada. Mapeie o volante em Mapeamentos.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Este perfil refere uma ação especial em falta em Actions.xml, ao lado da sua pasta Profiles: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Esta definição não foi importada: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>O reWASD impedia estas entradas de chegarem ao Windows. Ative “Consumir entradas mapeadas” para {0} na página Dispositivos, o que impede as que este perfil mapeia.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>No reWASD, {0} continua a chegar ao Windows porque o ficheiro o mapeia sem desmapeamento. Com “Consumir entradas mapeadas” ativo, o PadForge retém-no.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Os submenus passaram a ser mais slots num só anel.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Confirma quando o manípulo volta ao centro ou a camada termina. O botão Apply do reWASD não é usado.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Este ficheiro mantém dois comandos separados. No PadForge, qualquer comando no slot aciona estes mapeamentos.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A velocidade de movimento ou o flick não foram importados.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Estes não foram importados. Defina-os em Movimento e toque.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada neste ficheiro abre esta camada. Em Mapeamentos, clique com o botão direito na camada e escolha Configurar ativador.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>O PadForge lê Gyro Left and Right a partir do rolamento e Lean a partir da guinada, o valor predefinido do reWASD. As Preferências do reWASD podem trocar os dois, e este ficheiro não diz se foram trocados.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>No modo Tilt, o Lean do reWASD é uma rotação em torno do eixo vertical, e um sensor de movimento não dá ângulo para essa rotação.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>O PadForge lê uma diagonal do painel tátil como duas direções em simultâneo, o que o painel tátil só comunica quando o seu Modo de D-pad em Movimento e toque é 8 direções.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>O PadForge lê a direção do giroscópio depois de um limiar, e o reWASD não dá unidade para o limite de uma zona do giroscópio.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>O DS4Windows colocava o ponteiro onde o manípulo aponta. No PadForge, o manípulo move antes o ponteiro.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} lê o manípulo antes da respetiva rotação. O DS4Windows lia-o depois.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} lê o ângulo do manípulo antes das zonas e da curva. O DS4Windows lia-o depois.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>O DS4Windows molda, pelo ângulo do empurrão, o seguinte de um manípulo radial: {0}. O cartão do manípulo do PadForge trata da mesma forma um empurrão em linha reta e de forma diferente um diagonal.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>O DS4Windows escala a zona morta do giroscópio em cada eixo pelo ângulo do movimento. O PadForge retira a zona morta inteira de cada eixo, por isso um movimento em linha reta é tratado da mesma forma e um diagonal lento começa mais tarde.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>As camadas ajustam de forma diferente o seguinte: {0}. Por isso cada uma mantém o seu próprio ajuste, e a curva é importada como a curva de potência mais próxima.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>O DSX guarda isto como {0} e não publica o que os respetivos números significam.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>O DSX não dá unidade para isto, por isso o PadForge usa a sua própria.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>O DSX não publica o que a sua definição {0} faz, por isso o PadForge usa a sua própria.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>O DSX não publica os seus números de entrada. Os perfis DSX publicados usam 41 a 44 como D-pad, por isso o PadForge lê-os dessa forma.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>O DSX não escreve uma associação como esta, por isso o ficheiro foi alterado fora do DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>O DSX muda para esta predefinição a partir de um atalho. A respetiva macro está na secção Macros e menus do comando, pronta para associar a um botão.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Nenhum perfil DSX publicado usa {0}, por isso o PadForge não consegue saber o que faz.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>O DSX deixa o jogo definir isto enquanto o respetivo interruptor de passagem está ativo, por isso o PadForge também o deixa ao jogo.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>No Native Mode com Send Data to Device desativado, o DSX não envia nada próprio para o comando, por isso o PadForge também deixa isto ao jogo.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>O DSX não publica como o seu turbo cronometra cada pressão, por isso o PadForge espera {0} ms entre pressões.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Nenhum perfil DSX publicado mostra uma tecla personalizada, por isso o PadForge lê {0} da forma como o Windows nomeia as teclas.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>O DSX não publica o sentido em que rodam os seus eixos de movimento. O PadForge lê X como arfagem, Y como guinada e Z como rolamento, os eixos do próprio DualSense.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>O PadForge reproduz a háptica DualSense de um jogo nos atuadores do próprio comando quando pode, e como vibração quando não pode.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>O PadForge guarda {0} nas definições da aplicação, fora de qualquer perfil.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Camada {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Shift {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Gatilhos: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Definir uma palavra-passe</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Desbloquear a Ligação Remota</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Palavra-passe</value></data>
@@ -5894,8 +6294,41 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Comando tátil (enquanto premido)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Mostra o pad do comando tátil enquanto esta macro estiver premida. Configure-o na página Comando tátil.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Organizar</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Botões</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Manípulos</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Manípulo esquerdo</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Manípulo direito</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Gatilhos</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Mover estas ferramentas</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Grelha</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Ajuste automático</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Descarta a organização própria deste ecrã e ajusta o painel aqui a partir da feita para a outra forma de segurar o ecrã.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Concluído</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Redondo</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Cápsula</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Deslizar</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Premir</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etiqueta</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Ajustado a este ecrã. Mova um controlo para o organizar aqui.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Adicione primeiro pelo menos um controlo.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Um painel tem no máximo {0} controlos.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>O painel não foi guardado.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Mostrar {0} imagens: {1} × {2} ms, até à macro de mostrar ou de modo seguinte</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Importar perfil</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, um ficheiro {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Torna-se o perfil {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Importar</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referências de klingon e sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>As palavras das traduções em klingon e sindarin, confirmadas com o klingon-assistant-data (Apache-2.0), o dicionário por trás do boQwI', e com o Eldamo (CC BY 4.0), o léxico élfico de Paul Strack. Apenas dados de dicionário, nenhum é distribuído.</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>A ordem dos bits das luzes de jogador por trás do nível de bateria de um DualSense nas respetivas luzes de jogador, de Ludwig Füchsl. Apenas documentação, nenhum código é distribuído.</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Os controlos de vídeo em ecrã inteiro no respetivo mapa de manípulos, por trás do perfil inicial Telecomando multimédia. Ler como documentação, nenhum código GPL é distribuído.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Referências de menus</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>A disposição em roda do Teclado no ecrã e os seus três primeiros conjuntos de carateres, do daisywheeljs (MIT), e as deflexões do manípulo que ativam e libertam a seleção de um menu radial, do sc-controller (GPL-2.0). Nenhum código GPL é distribuído.</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>O navegador do OBS cancela uma página cujo certificado não considera de confiança, por isso a página da imagem do comando para uma fonte de navegador do OBS é servida no endereço simples. Ler como documentação, nenhum código GPL é distribuído.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Referências de importação de perfis</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>O formato de perfil do reWASD, lido no dump do esquema shunt de hcn1z1 (MIT), na documentação reWASD-Powertools de DatMoshu (MIT) e na ajuda do reWASD, o formato de perfil do DS4Windows, lido no fork do DS4Windows de Schmaldeo (GPL-3.0-or-later), e o formato de perfil do DSX, lido nos perfis do DSX-profile-share de winkywong1998, no projeto DualSense de RAIZ-Zzz (MIT) e no Mod System do DSX de Paliverse (Apache-2.0). Apenas documentação, nenhum código é distribuído.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Referências de cor do ecrã</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>A captura por trás da iluminação Cor do ecrã, lida em Prismatik (GPL-2.0-or-later), no fork foundation-sunshine do Sunshine de AlkaidLab (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) e alienfx-tools (MIT). Apenas documentação, nenhum código GPL é distribuído.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Esse ficheiro não é um tema do PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>O PadForge não consegue ler esse ficheiro.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>O PadForge não encontra esse ficheiro.</value></data>
@@ -5956,11 +6389,78 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Imagem do tema: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Uma imagem de Star Trek: A Nova Geração: a imagem do tema Starfleet de Star Trek. Encontrada na Memory Alpha.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Barra de luz</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>Extras de {0}</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Barra de luz de {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Iniciar programa</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Alcance de {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Perfil importado</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro importada</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Predefinição {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Menu radial {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Menu tátil {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Região do rato</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>toque</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>manter</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>toque duplo</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Efeito do gatilho esquerdo</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Efeito do gatilho direito</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Mapeamento de botões {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Item {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Comando</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Mantém as suas próprias saídas</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Para {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Atribui {0} aos respetivos slots quando é carregado.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Atribui {0} e {1} aos respetivos slots quando é carregado.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Os botões executam isto quando premidos: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Atalho de perfil</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Faz o que faz um atalho de perfil: carrega um perfil indicado, o seguinte ou o anterior, mostra ou oculta a janela, ou desliga e liga os comandos virtuais.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Atalho de perfil: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Gravação de problema</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Inicia ou termina uma gravação de problema, marca a que está a decorrer ou guarda os últimos 60 segundos, sem sair do jogo.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Iniciar ou parar gravação</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Marcar a gravação</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Desvio X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Desvio Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Repor desvio X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Repor desvio Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Até à próxima pressão</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} a {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Gatilho sensível</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>Tiro à anca</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>Tiro à anca exclusivo</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Pressão suave</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Pressão total</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Inicia este programa quando é carregado: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>O reWASD ocultava este comando dos jogos. Ative “Ocultar dos jogos” para ele na página Dispositivos.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>O PadForge não tem essa definição: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>O reWASD impedia o movimento do rato de chegar ao Windows. O PadForge retém teclas e botões do rato mas não o movimento, por isso o ponteiro continua a mover-se.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Um comando virtual Xbox não tem movimento. Escolha um tipo de comando PlayStation ou Nintendo para enviar movimento.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>O DS4Windows voltava a este perfil a partir de {0} com um botão. Para fazer isso no PadForge, adicione um Atalho de perfil para este perfil na página Perfis.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Grelha</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Dividido</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Roda</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Fechar o teclado</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Arraste para mover o teclado</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Teclas</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Espaço</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Escrever</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Escrever à esquerda</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Escrever à direita</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>Retrocesso</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Espaço</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Símbolos</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Sugestão</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Manter: maiúsculas</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Manter: números</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Manter: teclas</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Manter: mover</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>Cruzeta</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teclado</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Barra de ações</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Mostrar ou ocultar</value></data>
@@ -6022,11 +6522,50 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Os carateres da página de símbolos do teclado. São escritos como carateres Unicode.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Repor página de símbolos</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>As linhas que todos os menus já têm. Arrastar a barra superior ou o canto de pega do teclado, ou manter premido Mover o teclado, também as define.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Teclado no ecrã</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Escrever tecla</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>Retrocesso</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Espaço</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift para a tecla seguinte</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift para a tecla seguinte, mão esquerda</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift para a tecla seguinte, mão direita</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Página de símbolos</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Cursor para a esquerda</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Cursor para a direita</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Mover para cima</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Mover para baixo</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Mover para a esquerda</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Mover para a direita</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Sugestão {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Mover o teclado (manter)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Escrever metade esquerda</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Escrever metade direita</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Seta para cima</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Seta para baixo</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Seta para a esquerda</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Seta para a direita</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Escolher oeste</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Escolher norte</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Escolher leste</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Escolher sul</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Maiúsculas e símbolos (manter)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Números e parênteses (manter)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Abre em</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>A pressão de Abre com que abre ou fecha o teclado. As associações de Pressão longa e Pressão dupla do Steam são importadas como Em pressão longa e Em pressão dupla, para que uma pressão curta da mesma entrada mantenha a sua própria associação.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Repor Abre em</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é mantido premido durante o tempo de retenção. Uma pressão mais curta não faz nada.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é premido duas vezes dentro da janela de pressão.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Direcionar para cima</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Direcionar para baixo</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Direcionar para a esquerda</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Direcionar para a direita</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, mão esquerda</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, mão direita</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Ponteiro {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Ponteiro {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Toque do ponteiro {0}</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Clique do ponteiro {0}</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Quanto é preciso empurrar um controlo de direção antes de o destaque se mover. Um botão ou outra entrada de ligado e desligado move-o de imediato.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: zona morta de eixo para botão</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Mova um eixo em qualquer dispositivo atribuído a este slot</value></data>
@@ -6039,6 +6578,18 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando a janela de pressão termina após uma pressão de Abre com. Uma segunda pressão dentro da janela cancela-o.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto do painel tátil ou uma célula de menu, ou duas premidas em conjunto. Abre em decide como a sua pressão abre e fecha o menu, e Conduzir com apenas move o destaque. Vazio significa que Conduzir com abre o menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>A sobreposição lista os dispositivos mapeados que não estão ligados, pelos nomes que a página Dispositivos mostra, e diz Todos ligados quando nenhum falta.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Sobreposição de ecrã {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Adicionar sobreposição</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Menor ranhura com cor</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zoom</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Nenhuma imagem escolhida.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Nenhuma cor de barra de luz do DualShock 4 ou do DualSense para mostrar.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Sobreposição</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Todas as sobreposições</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Alternar sobreposição de ecrã {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Alternar mira</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Alternar mira {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Alternar lupa</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Desligada. Nenhum programa pode alcançar o PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} e {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6056,7 +6607,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Abrir o ficheiro de definições</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Guardado. Em {0}, adicione {1} em {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} ainda não tem ficheiro de definições. Adicionar cria um.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>O PadForge não encontra neste PC nenhum programa assistente cujo fabricante documente uma configuração no Windows. Copy Settings em Mais serve para qualquer outro.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>O PadForge não encontra neste PC nenhum programa assistente cujo fabricante documente uma configuração no Windows. Copiar definições em Mais serve para qualquer outro.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>O PadForge não conseguiu verificar os programas assistentes: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Não adicionado.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Adicionado.</value></data>
@@ -6077,8 +6628,14 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>O PadForge foi removido deste programa. A sua skill fica, porque {0} lê skills da mesma pasta.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>O PadForge não consegue ler as definições em {0}, por isso não sabe se o PadForge foi adicionado.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Adicionado. O PadForge não conseguiu ler a sua pasta de skills.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Outros assistentes</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Para um assistente não listado acima: “Copiar definições” dá a entrada para as suas definições MCP e “Copiar uma mensagem” dá um texto curto para qualquer chat que diz como ligar e o que perguntar primeiro.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Copiar definições</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Copiar uma mensagem</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Copiado.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Não copiado. O Windows não deixou o PadForge usar a área de transferência.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Liga-te ao PadForge, o mapeador de comandos no meu PC. É um servidor MCP local que corre por stdio: o comando é {0}, com o argumento --mcp. Como definições JSON: {1} Depois de ligado, chama primeiro a ferramenta de estado e depois pergunta-me o que quero configurar, por exemplo: “Mostra-me onde mapear os gatilhos do meu comando.”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>A Automatização do PadForge está desligada agora: ative-a primeiro no PadForge, em Extras, Automatização.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Programas permitidos</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Um programa que quer Ler ou mais pergunta uma só vez, na primeira ligação, e recebe o nível que pede, até ao nível acima. Um assistente que adicione acima fica permitido por isso.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6089,6 +6646,8 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Neste PC: {0}. Pela web: {1}. Clique para abrir Automatização.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ligado pela web: {0}. Clique para abrir Automatização.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapeamento SDL</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Ler como</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>De</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Um gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Um joystick. O SDL não tem mapeamento para ele.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Um joystick. O PadForge lê-o em bruto, por isso o mapeamento do SDL não é usado.</value></data>
@@ -6181,6 +6740,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>A linha é guardada como sua em PadForge.xml e prevalece sobre qualquer outra origem para este dispositivo. Remover a minha repõe a linha antiga e as linhas antigas.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>As linhas são guardadas como suas em PadForge.xml e prevalecem para os respetivos dispositivos sobre qualquer outra origem. Limpar, em Mais na linha Base de dados de comandos, remove-as.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Linhas para Windows: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} linha para o Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Serão adicionadas todas as {0:N0}. O PadForge guarda até {1:N0} linhas suas.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Será adicionada. O PadForge guarda até {1:N0} linhas suas.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Guardadas agora: {0:N0} das suas. Destas linhas, adicionadas: {1:N0}. Não adicionadas: {2:N0}.</value></data>
@@ -6202,12 +6762,15 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>As linhas que adiciona aqui, ou cola no cartão Mapeamento SDL de um dispositivo, prevalecem para os respetivos dispositivos sobre qualquer outra origem e ficam após a reposição.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Adicionar linhas de um ficheiro ou da área de transferência…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Linhas: {0:N0}, as suas acima de qualquer outra origem.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} linha, a sua sobrepõe-se a todas as outras origens.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Nenhuma ainda.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>A sua variável SDL_GAMECONTROLLERCONFIG contém {0} linhas que o PadForge não guarda. Adicionar linhas de um ficheiro ou da área de transferência abre com elas.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>A sua variável SDL_GAMECONTROLLERCONFIG contém {0} linha que o PadForge não guarda. Adicionar linhas de um ficheiro ou da área de transferência abre com ela.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Em uso de imediato.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Transferir de</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>Apenas HTTPS. De um endereço que não seja o da comunidade, o PadForge aceita só linhas novas.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Alterar…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Usar o ficheiro da comunidade</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Ativar</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Assistentes na web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
@@ -6277,14 +6840,28 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>A biblioteca do PadForge está instalada para {0} e atualizada. Um script começa com {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>A biblioteca do PadForge para {0} difere da cópia deste PadForge.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>A biblioteca do PadForge não está instalada para {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>A biblioteca do PadForge está atual para {0}. A cópia para {1} difere da deste PadForge.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>A biblioteca do PadForge está atual para {0} e não está instalada para {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>A biblioteca do PadForge para {0} difere da cópia deste PadForge, e não está instalada para {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>A biblioteca do PadForge está atual para {0}. A cópia para {1} difere da deste PadForge, e não está instalada para {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID do script</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Os scripts dão aos controlos os nomes {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Os scripts dão às teclas os nomes KeyA, KeySpace, KeyLeftShift e semelhantes, e a cada tecla pelo código, de Vk0 a Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} nesta rede, a partir de {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} pergunta, nesta rede a partir de {1}, com a chave que criou hoje.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} pergunta, nesta rede a partir de {1}, com a chave que criou em {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Aceder ao PadForge a partir desta rede</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Um assistente noutro PC desta rede chega ao PadForge com uma chave que cria aqui, sem programa de túnel nem conta externa. Ativar isto pergunta-lhe primeiro.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Aceder ao PadForge a partir desta rede?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>O auxiliar do PadForge corre com os mesmos direitos do PadForge e escuta nos endereços de rede deste PC. O PadForge só deixa entrar a sua porta em redes privadas. Um assistente noutro PC só entra com uma chave que criar aqui. As chamadas e a respetiva chave atravessam a rede sem encriptação.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Uma nova versão assinada com a mesma chave de certificado de {0} reinicia sem Aprovar e reiniciar. Qualquer outra alteração pergunta primeiro.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Aceitou uma nova versão assinada com a mesma chave de certificado</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Endereço</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>O PadForge aceita um endereço de até 2 048 caracteres que comece por https:// e indique um anfitrião, na porta predefinida, sem nome de utilizador, palavra-passe nem parte depois de #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Aceder ao PadForge pela Web</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Um assistente que corre num site chega ao PadForge através de um programa de túnel neste PC. Ativar isto pergunta-lhe primeiro.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Aceder ao PadForge a partir da web?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>O PadForge inicia um auxiliar que corre com os mesmos direitos do PadForge e escuta apenas neste PC, e o programa de túnel que escolher dá-lhe um endereço público. Um assistente web só entra depois de permitir o seu início de sessão no cartão de perguntas do PadForge, e funciona ao nível acima.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Porta</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Alterar…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>As chamadas e a sua chave atravessam esta rede sem cifragem. A regra da Firewall do Windows que o PadForge cria para esta porta só indica redes privadas.</value></data>
@@ -6297,23 +6874,88 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Net_Keys_Label" xml:space="preserve"><value>Assistentes nesta rede</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. A chave foi criada {1}, última utilização {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. A chave foi criada {1}, ainda não utilizada.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>hoje às {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>em {0} às {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>às {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Cada assistente recebe a sua própria chave, com um nome e um nível até ao indicado acima. A chave aparece uma só vez. Criá-la aqui é o seu consentimento, por isso a primeira chamada não lhe pergunta nada.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Adicionar um assistente de rede…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Adicionar um assistente de rede</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Dê um nome ao outro PC ou ao seu assistente e escolha o que pode fazer. O PadForge cria a chave a seguir.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Nome</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Nível</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Criar chave</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Dê-lhe um nome.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>O PadForge guarda no máximo {0} chaves de rede. Revogue uma primeiro.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>A chave para {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Aparece uma só vez. O PadForge guarda apenas o hash, por isso copie-a agora. Revogar em “Assistentes nesta rede” termina-a.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Chave</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Para</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Qualquer outro anfitrião</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Ou “Qualquer outro anfitrião”, para obter o endereço e o cabeçalho a colar nas definições dele.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>O que colar</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Execute-o num terminal no outro PC.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Adicione um servidor MCP por HTTP nas definições do anfitrião com este endereço e este cabeçalho.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Cabeçalho</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Concluído</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Alterar a porta</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Escolha uma porta de 1024 a 49151. O endereço guardado de cada assistente indica a porta, por isso adicione cada um de novo após a alteração.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Escreva uma porta de 1024 a 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Alcance</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Todo o PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Só os seus próprios dispositivos e estes</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Escolher dispositivos…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Controla os seus próprios dispositivos e {0}. Continua a ler todos os dispositivos.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Controla apenas os seus próprios dispositivos. Continua a ler todos os dispositivos.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Os comandos da linha de comandos continuam a chegar ao PadForge, como para qualquer programa.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Pede para controlar apenas os seus próprios dispositivos.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Pergunta uma só vez. Pode removê-lo ou alterar o seu alcance na página Automatização.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Escolher dispositivos</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} pode controlar os seus próprios dispositivos e os que marcar. Continua a ler todos os dispositivos.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Não há dispositivos na página Dispositivos.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Em execução, e o tunnel-client indica estar pronto. Arranca outra vez com o PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Em execução. O tunnel-client não indica estar pronto neste momento.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>A transferir o tunnel-client da OpenAI e a verificá-lo com as somas SHA-256 da respetiva versão.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Não foi possível transferir o tunnel-client: {0}. Escolha o túnel outra vez para tentar de novo.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Cole abaixo uma chave de runtime e um ID de túnel, e o túnel arranca.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>O tunnel-client da OpenAI ainda não está neste PC. Escolha o túnel outra vez para o transferir.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Chave de runtime</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Restrita, com Tunnels Read e Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Criar uma</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>ID do túnel</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Depois adicione este túnel no ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Abrir o ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>O PadForge guarda a chave cifrada só para si. Uma caixa vazia esquece-a. O ChatGPT trabalha no nível acima.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>A chave não foi guardada: o auxiliar web do PadForge não está a correr, e só ele a pode encriptar por si.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>A chave não foi guardada: o auxiliar web do PadForge terminou antes de a encriptar. Cole-a outra vez.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>A chave não foi guardada: o Windows não a conseguiu encriptar por si. Cole-a outra vez.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Resposta de outro dispositivo</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Responda às perguntas do PadForge a partir de um telemóvel ou de outro PC enquanto estiver longe deste.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Só funciona nesta rede, através do endereço do Comando web.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Emparelhar um dispositivo…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>{0} emparelhado.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Última resposta: {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>hoje às {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>às {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} às {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Dispositivo sem nome</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Emparelhar um dispositivo</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Código a ler com a câmara do dispositivo</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Oculto da captura de ecrã, por isso só você o consegue ler.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Ou abra {0} no dispositivo e escreva este código:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>O código funciona uma vez, até {0}. Cinco tentativas erradas fecham-no, e o código QR continua a funcionar.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>A iniciar o endereço do Comando web…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>A página não consegue abrir: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Este PC não tem endereço numa rede privada.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>O Windows não ocultou esta janela da captura de ecrã, por isso não mostra nenhum código.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>O código escrito fecha após cinco tentativas erradas. O código QR continua a funcionar até {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>O código expirou. “Emparelhar um dispositivo” cria um novo.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>O PadForge guarda no máximo {0} chave de rede. Revogue-a primeiro.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>O PadForge não conseguiu guardar o kit de plugins.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Atividade {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Sons{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Icones{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Linhas para outros sistemas, ignoradas: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} linha para outro sistema é ignorada.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>O Windows não o iniciou.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Não terminou em {0} segundos.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Terminou com o código {0} e não deu nenhum motivo.</value></data>
@@ -6357,16 +6999,56 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Este PC é medido quando o motor arranca.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Até o nível mais lento exige mais neste PC, por isso o PadForge escolhe o mais lento.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Um jogo em ecrã inteiro exclusivo oculta “{0}” em {1}. Execute o jogo em janela ou sem margens.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nenhum pad escolhido. Escolha um em Pads ou crie um com Novo pad.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nenhum pad escolhido. Escolha um em Comandos ou crie um com Novo pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>O painel escolhido já não existe. Escolha outro na lista de painéis.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>O motor está parado. O painel aparece quando ele arrancar.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>o ecrã principal</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ecrã {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Comandos</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ainda não há pads. Novo pad cria um a partir de um modelo e abre Organizar no ecrã.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Novo pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Comando mostrado</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Cada perfil guarda o seu. Um pad criado com Novo pad passa a ser o pad mostrado.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Nenhum</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Comando removido</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Nome do comando</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Organizar</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Cópia de {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Remover pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Remover “{0}”? Estes perfis mostram-no: {1}. Depois, não mostram nenhum pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Aspeto</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacidade</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Quão sólidos são os controlos em repouso. Um controlo premido acende-se com força total.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Esbater quando inativo</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>O painel esmaece este tempo depois do último toque. O primeiro toque volta a mostrá-lo.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Esbater enquanto outro dispositivo joga</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>O painel esmaece enquanto outro dispositivo do mesmo comando virtual envia entradas, como o painel integrado de uma consola portátil.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Tamanho</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etiquetas</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Como escrito</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Nenhuma</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Seguir o mapeamento</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>“Seguir o mapeamento” mostra o que cada controlo faz no comando a que está mapeado, com os glifos desse comando.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Sensação</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Manípulos novos</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Flutuante</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fixo</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Cruzeta</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Oito direções</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Quatro direções</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Novo pad e Organizar dão estes valores aos novos manípulos e D-pads. Um controlo já colocado mantém o seu, que Organizar altera.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Deslizar entre botões</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Um polegar que desliza de um botão para outro solta o primeiro e prime o segundo.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Som ao premir</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Vibração ao premir</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Um impulso curto nos dispositivos de vibração atribuídos ao mesmo comando virtual, como o painel integrado de uma consola portátil.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Ecrã</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Ocultar das gravações</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>O painel continua no ecrã e fica de fora das capturas de ecrã, das gravações e das transmissões.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gestos do Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Abrir definições de toque</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Os gestos do Windows com três e quatro dedos atuam sobre todas as janelas, incluindo as de um painel. Desative-os nas definições de toque do Windows. Os modelos iniciais mantêm os controlos afastados das margens esquerda e direita do ecrã, onde o Windows captura os deslizes de margem.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>O pad é a linha Comando tátil em [Dispositivos], mapeada como qualquer comando.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Alternar comando tátil, Mostrar pad do comando tátil e Comando tátil (enquanto premido) são passos em [Macros e menus] de um comando.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>O pad aparece sobre jogos em janela e sem margens. Um jogo em ecrã inteiro exclusivo oculta-o, por isso execute-o em janela ou sem margens.</value></data>

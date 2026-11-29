@@ -105,6 +105,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Anrejistre</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Ap anrejistre…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Efase</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Ogmante</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Diminye</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Defile anwo</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Defile anba</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Defile agoch</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Defile adwat</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Paj anwo</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Paj anba</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Paj agoch</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Paj adwat</value></data>
   <data name="Common_None" xml:space="preserve"><value>Okenn</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
@@ -166,6 +176,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Chèche « {0} » nan dokimantasyon an</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Efase kontwolè vityèl la</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Plen ekran</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Maksimize</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Retabli</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Montre PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Kontwolè vityèl {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motè a kanpe</value></data>
@@ -447,6 +460,7 @@
   <data name="Extras_GameMods_StandInHint" xml:space="preserve"><value>Pou mod ki chèche yon DSX k ap mache anvan yo voye.</value></data>
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Sa ki parèt</value></data>
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Wonn, griy oswa ba yon meni pandan li louvri.</value></data>
+  <data name="Extras_Overlays_ShiftLayerHint" xml:space="preserve"><value>Non kouch la lè yon kouch shift aktive, pou tan kouch sa a fikse.</value></data>
   <data name="Dashboard_MotionServer" xml:space="preserve"><value>Sèvè mouvman</value></data>
   <data name="Dashboard_DsuDescription" xml:space="preserve"><value>Sèvè pwotokòl DSU/CemuHook Motion Provider pou done jiwoskòp ak akselewomèt.</value></data>
   <data name="Dashboard_EnableDsu" xml:space="preserve"><value>Aktive sèvè mouvman DSU (CemuHook Motion Provider Protocol)</value></data>
@@ -619,13 +633,23 @@
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>Peze “{0}”</value></data>
   <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>{0} vle montre w {1}</value></data>
   <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>Sou {0}.</value></data>
+  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>Pèmèt {0} travay ak PadForge nan nivo {1}?</value></data>
+  <data name="Automation_Consent_Running_Format" xml:space="preserve"><value>{0} ap egzekite {1}</value></data>
+  <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Lanse pa {0}</value></data>
+  <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Siyen pa {0}.</value></data>
+  <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Pa siyen.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Nan nivo Lekti ak pi wo, li wè chak touch yo peze sou chak aparèy, klavye yo enkli.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Li mande yon sèl fwa. Ou ka retire l sou paj Otomatizasyon an.</value></data>
+  <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Lanse pa yon pwogram PadForge pa t ka idantifye.</value></data>
+  <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge pa ka distenge pwogram sa a ak yon lòt, kidonk li mande ankò nan pwochen koneksyon li.</value></data>
+  <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Liy kòmand PadForge</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Mete {0} sou {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Li koute sou rezo a, kidonk lòt aparèy ka rive jwenn PC sa a.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>antre UDP Swivi tèt la</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Pwofil “{0}” aktive {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Li chanje yon drivè oswa HidHide, ke lòt pwogram ak jwèt depann de yo.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Fichye: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Li chanje ki pwogram ki ka li aparèy la, atravè Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Li chanje ki pwogram ki ka li aparèy la, atravè Itilize sèlman nan PadForge.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Konfigire yon kontwolè</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Jwenn aparèy la, kreye yon kontwolè vityèl pou li, asiyen l epi asiyen sa jwèt la bezwen.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Poukisa yon jwèt pa wè kontwolè mwen</value></data>
@@ -699,6 +723,7 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opasite</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Reyinisyalize pozisyon</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Klike adwat epi kenbe pou trennen</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kontwolè manyen</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Pa gen aparèy</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -729,6 +754,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Fichye tèm “{0}” la manke oswa yo pa ka li l. PadForge montre Fonse jiskaske li tounen.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Fichye tèm “{0}” la pa gen okenn tèm PadForge ladan l. PadForge montre Fonse jiskaske li genyen youn.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Pwofil “{0}” la ap montre aparans jwèt li a. Tèm ou a ap tounen lè yon lòt pwofil aktif.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Tèm PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Motè antre</value></data>
   <data name="Settings_AutoStart" xml:space="preserve"><value>Demare motè a otomatikman lè pwogram nan louvri</value></data>
   <data name="Settings_BackgroundPolling" xml:space="preserve"><value>Kontinye li aparèy yo lè fenèt la pa aktif</value></data>
@@ -1006,6 +1032,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="About_ShowFewerCredits" xml:space="preserve"><value>Montre mwens kredi</value></data>
   <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Pa gen kredi ki koresponn ak « {0} ».</value></data>
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="About_DotNetDesc" xml:space="preserve"><value>Runtime ak framework WPF.</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
   <data name="About_SDL3Desc" xml:space="preserve"><value>Antre ak deteksyon kontwolè.</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
@@ -1262,12 +1289,14 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} konekte</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Chèche aparèy</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Tout</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Lòt</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Li chatpad la</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Li chatpad ak tablèt uDraw yo</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Li kontwolè yo</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Li touch mizik yo</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Jwe vibrasyon sou sourit sa a</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Retabli pilòt Windows la</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Remèt bay Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Pase sou pilòt PadForge la</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge mete kontwolè sa a sou pilòt WinUSB Windows la pou l ka li chatpad la. Apre sa, kontwolè a mache sèlman lè PadForge ap mache, epi jwèt yo wè l atravè kontwolè vityèl PadForge la. Tout kontwolè modèl sa a ki branche chanje avè l, epi chak ladan yo bezwen asiyen nan plas li ankò. Ou ka retabli pilòt Windows la nan paj sa a nenpòt ki lè.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge mete resepteur sa a sou pilòt WinUSB Windows la pou l ka li chatpad ak tablèt uDraw. Tout kontwolè ak kas odyo ki sou resepteur a chanje avè l, yo mache sèlman lè PadForge ap mache, epi yo bezwen asiyen nan plas yo ankò. Ou ka retabli pilòt Windows la nan paj sa a nenpòt ki lè.</value></data>
@@ -1282,6 +1311,47 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} tounen sou pilòt Windows li.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Pa t ka retabli pilòt Windows pou {0}.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows remete {0} sou pwòp pilòt li. Chwazi l nan paj Aparèy pou chanje l ankò.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} pa sou pilòt PadForge la ankò.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} toujou sou pilòt PadForge la. Chwazi l sou paj Aparèy yo pou remèt li bay Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Itilize sèlman nan PadForge</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge deplase klavye sa a sou pilòt WinUSB Windows la epi li li l li menm. Answit Windows sispann tape avè l nan tout pwogram, menm lè PadForge fèmen, jiskaske yo retabli pilòt Windows li sou paj sa a. Asiyasyon ak makwo li yo kontinye mache pandan PadForge ap mache.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge deplase sourit sa a sou pilòt WinUSB Windows la epi li li l li menm. Answit Windows sispann deplase kisè a avè l nan tout pwogram, menm lè PadForge fèmen, jiskaske yo retabli pilòt Windows li sou paj sa a. Asiyasyon ak makwo li yo kontinye mache pandan PadForge ap mache.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge kache touchpad sa a devan Windows ak HidHide epi li li l li menm. Pandan motè a ap mache, li pa deplase okenn kisè, li pa klike ni defile anyen nan okenn pwogram, epi asiyasyon li yo kontinye mache nan PadForge. Windows reprann li lè motè a kanpe oswa PadForge fèmen.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Bagay sa yo kite Windows ansanm avè l: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>yon sourit</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>yon klavye</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>touch medya</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>touch pouvwa ak mòd dòmi</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>yon kontwolè jwèt</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>lyen li ak lojisyèl fabrikan an</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>lòt kontwòl sou menm koneksyon an</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>klavye oswa sourit</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>sourit oswa touchpad</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Apre chanjman an, PadForge mande si pou l kenbe l, epi li remèt klavye a bay Windows si pèsonn pa reponn nan {0} segonn.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Apre chanjman an, PadForge mande si pou l kenbe l, epi li remèt sourit la bay Windows si pèsonn pa reponn nan {0} segonn.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Apre chanjman an, PadForge mande si pou l kenbe l, epi li remèt touchpad la bay Windows si pèsonn pa reponn nan {0} segonn.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Kenbe klavye sa a nan PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Kenbe sourit sa a nan PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Kenbe touchpad sa a nan PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows pa tape ak {0} ankò. Si se pa sa ou te vle, pa fè anyen epi l ap tounen.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows pa deplase kisè a ak {0} ankò. Si se pa sa ou te vle, pa fè anyen epi l ap tounen.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows pa deplase kisè a ak {0} ankò. Si se pa sa ou te vle, pa fè anyen epi l ap tounen.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>N ap remèt li nan {0} segonn</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>N ap remèt li nan {0} segonn</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Kenbe</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Remèt li</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Debranche lòt klavye modèl sa a anvan. Windows deplase tout sa ki branche yo sou pilòt PadForge la an menm tan, epi li sispann tape ak chak ladan yo.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} retounen sou pilòt Windows li paske yo pa t kenbe chanjman an.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>N ap chanje {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Se PadForge sèlman ki li {0} kounye a.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge pa t ka pran {0} nan men Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} retounen ak Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>Yo pa t ka remèt {0} bay Windows.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} retounen ak Windows paske yo pa t kenbe chanjman an.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge pa t ka li {0}, kidonk Windows reprann li.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Enstale HidHide pou itilize yon touchpad sèlman nan PadForge.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Aktive Kache aparèy yo devan jwèt yo nan Paramèt pou itilize yon touchpad sèlman nan PadForge.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Demare motè a pou itilize yon touchpad sèlman nan PadForge.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Retire aparèy sa a ak paramèt li yo</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Retire aparèy</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} ap soti nan lis aparèy yo, epi paramèt li te anrejistre yo ap efase.</value></data>
@@ -1415,6 +1485,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_ForceFeedback_RouteHidppAsleep" xml:space="preserve"><value>Aparèy sa a poko reponn. Vibrasyon li ap jwe lè l reveye.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG kontwole tout Rival taktil yo an menm tan, kidonk sa ki sou Kontwolè vityèl {0} la deside vibrasyon yo.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>N ap tann SteelSeries GG. Vibrasyon ap jwe lè GG ap mache.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG ap mache men li pa reponn PadForge. Vibrasyon an ap jwe lè li reponn.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Vibrasyon jwe sou aparèy Razer Sensa HD ou yo atravè Razer Synapse.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Gachèt gòch</value></data>
   <data name="Pad_RightTrigger" xml:space="preserve"><value>Gachèt dwat</value></data>
@@ -1443,6 +1514,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Lè mòd la sou Nimewo jwè, kontwolè a montre idantite jwè kontwolè vityèl li lè l pa fè anyen: koulè jwè Sony a sou ba limyè a (1 ble, 2 wouj, 3 vèt, 4 woz) ak ti limyè jwè ki koresponn yo sou yon DualSense. Tout aparèy ki sou menm kontwolè vityèl la montre menm nimewo a. Yon jwèt pran kontwòl chak fwa li ekri limyè. Nenpòt lòt mòd ou chwazi isit ranplase koulè jwè a, epi Etenn fè yon limyè fènwa nèt.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Kontwolè vityèl sa a limen aparèy la ak menm mòd ba limyè yon DualSense genyen, ou chwazi yo isit pou kontwolè sa a sèlman. Sou yon kontwolè vityèl PlayStation, yon jwèt ki ekri ba limyè a pran kontwòl menm jan li fè sou yon DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontwole limyè aparèy sa a</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontwòl limyè</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Kontwòl limyè</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Koulè sèlman</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>Koulè ak enèji limyè</value></data>
@@ -1452,9 +1524,25 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Li pa bese limyè li poukont li pandan l limen.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Mòd memwa entèn li etenn pandan l limen.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Koulè k ap chanje yo pase nan entèfas Dynamic Lighting li. Si limyè yo pa chanje, aktive entèfas sa a: kèk òdinatè pòtab fè sa nan BIOS la, kèk nan aplikasyon limyè fabrikan an oswa ak yon touch rakousi.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Windows Dynamic Lighting kenbe entèfas Dynamic Lighting li, kidonk koulè k ap chanje yo pa rive jwenn li. Dezaktive Windows Dynamic Lighting pou aparèy sa a nan Paramèt Windows epi PadForge ap voye yo la.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Li sere chak imaj nan pwòp memwa li, kidonk koulè k ap chanje yo, tankou yon sik koulè oswa koulè ki swiv son, pa parèt. Yon koulè ki rete menm jan an parèt.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Koulè k ap chanje yo, tankou yon sik koulè oswa koulè ki swiv son, pa rive jwenn li. Yon koulè ki rete menm jan an rive jwenn li.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Koulè yo ale dirèkteman nan {0}. Li sere chak imaj nan pwòp memwa li, kidonk koulè k ap chanje yo, tankou yon sik koulè oswa koulè ki swiv son, pa parèt. Yon koulè ki rete menm jan an parèt. Premye imaj la ekri sou efè ki sove sou klavye a, epi ansyen yo pa tounen.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Aparèy seri sou {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Aparèy sa a konekte epi li pa t pran koulè PadForge yo. PadForge eseye ankò chak minit.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows kenbe aparèy sa a kòm klavye oswa sourit epi li refize rapò ki fikse koulè li yo, kidonk PadForge pa ka limen l sou Windows.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Yon lòt pwogram louvri aparèy sa a, kidonk PadForge pa ka limen l. PadForge ap limen l lè pwogram sa a fèmen.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Aparèy sa a poko reponn. Koulè li ap parèt lè l reveye.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Koulè yo pase nan {0}.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Koulè yo pase nan {0}, ki limen tout aparèy kalite sa a an menm tan. Lè {0} p ap mache, PadForge limen aparèy sa a poukont li.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} limen aparèy sa a pandan l ap mache. Lè {0} p ap mache, PadForge limen l pou kont li.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Koulè yo pase nan SDK Server OpenRGB la. Lè OpenRGB p ap mache, PadForge limen aparèy sa a pou kont li.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Koulè yo pase nan SDK Server OpenRGB la.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB kenbe aparèy sa a epi li pa gen mòd Direct pou li, kidonk limyè li rete ak OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB ap mache epi SDK Server li pa reponn sou pò {0}, kidonk PadForge kite aparèy sa a bay OpenRGB. Aktive SDK Server nan OpenRGB epi PadForge ap limen aparèy la atravè li.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE ap mache ak SDK li dezaktive. Aktive iCUE SDK nan paramèt iCUE epi PadForge ap limen aparèy la atravè li.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} ap mache epi li pa t kite PadForge limen aparèy li yo. PadForge kontinye mande.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} limen tout aparèy kalite sa a an menm tan, kidonk sa ki sou Kontwolè vityèl {1} la deside koulè yo.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} limen tout aparèy kalite sa a an menm tan, kidonk liy {1} ki sou Kontwolè vityèl {2} la deside koulè yo.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Kontwolè vityèl {0} limen aparèy sa a tou, epi se koulè pa l ki parèt.</value></data>
@@ -1468,6 +1556,9 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>kas, tapi sourit ak bann Chroma Link</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>kas, tapi sourit ak opalè</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>kas</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>kat mè, kat grafik ak memwa</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>kat mè ak kat grafik</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tapi sourit, kas odyo ak sipò kas</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jwèt yo pran kontwòl chak fwa yo ekri limyè.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Antre yon koulè ekzadesimal sis chif (RRGGBB oswa #RRGGBB) epi peze Enter oswa klike yon lòt kote pou aplike l.</value></data>
@@ -1535,11 +1626,98 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Peryòd</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Klète</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Koulè ekran</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Swiv koulè ki sou ekran ou. Pandan yon aparèy ap itilize mòd sa a, PadForge li imaj fini an nan Windows. Li pa sere anyen ladan l epi li pa chanje anyen nan okenn jwèt.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Ekran</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Ekran prensipal</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Ekran {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Ekran {0} (pa konekte)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Zòn ekran</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Tout ekran an</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Anwo agoch</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Anwo</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Anwo adwat</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Agoch</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Mitan</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Adwat</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Anba agoch</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Anba</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Anba adwat</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Pèsonalize</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Bò agoch</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Bò anwo</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Lajè</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Wotè</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Koulè</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Koulè ki pi komen</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Koulè mwayèn</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Saturasyon</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Adousisman</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Gaye ekran an sou limyè aparèy sa a</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows kenbe ekran an pou kounye a, kidonk limyè a kenbe dènye koulè li.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge pa ka li ekran an sou PC sa a kounye a epi li kontinye eseye. Sove kaptire nan Paramèt anrejistre rezon an.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Reyinisyalize ekran</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Reyinisyalize zòn ekran</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Reyinisyalize bò agoch</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Reyinisyalize bò anwo</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Reyinisyalize lajè</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Reyinisyalize wotè</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Reyinisyalize koulè</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Reyinisyalize saturasyon</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Reyinisyalize adousisman</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palèt</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Melanje koulè palèt yo dousman</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Ajoute koulè</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Reyinisyalize palèt</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Ranplase palèt aktyèl la ak kat koulè pa defo yo (wouj, vèt, ble, jòn).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Koulè touch</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>Bann LED</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Konbyen LED chak konektè adresab kontwole. Ak yon kantite, chak LED pran pwòp koulè pa li. Nan 0, konektè a limen san kantite.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Konektè {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Kantite LED ki sou sa ki branche nan konektè sa a. Kite l nan 0 si ou pa konnen.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Reyinisyalize kantite LED tout konektè yo</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Koulè zòn</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Chwazi touch sou imaj la, oswa peze yo sou klavye a, epi ba yo yon koulè. Chak kouch shift ka gen pwòp koulè pa li, ki parèt pandan kouch la aktif.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Chwazi zòn yo epi ba yo yon koulè. Chak kouch shift ka gen pwòp koulè pa li, ki parèt pandan kouch la aktif.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Retire koulè yo nan tout kouch.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Lòt limyè</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Sa limyè ki pa gen pwòp koulè yo montre sou kouch sa a.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Koulè kouch {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Menm jan ak ba limyè a</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Etenn</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Yon sèl koulè</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Peze touch yo pou chwazi limyè yo, epi peze yon touch ki chwazi ankò pou retire l. Ctrl+Tab pase pi devan.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Pa gen limyè chwazi. Klike oswa trennen sou imaj la pou chwazi limyè.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Chwazi: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Tout touch yo</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Ranje chif</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Touch F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Klavye nimerik</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Touch flèch</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Bò</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Bò {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Estati</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Mòd jwèt</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Vantilatè</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Tout limyè yo</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Efase seleksyon</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Chwazi lè w peze touch</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Lè sa aktive, yon touch yo peze pandan imaj la gen fokis la chwazi limyè li yo, epi peze l ankò retire yo. Ctrl+Tab kite imaj la.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Aplike koulè</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Bay limyè ki chwazi yo koulè ki anwo a.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Retire koulè</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Retire koulè limyè ki chwazi yo sou kouch sa a, pou yo montre sa Lòt limyè di.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Retire tout koulè yo</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Retire tout koulè nan kouch sa a epi remete Lòt limyè jan kouch la kòmanse.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Touch {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zòn {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Limyè {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} soti nan {2}</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Prereglaj</value></data>
   <data name="Pad_Preset_Custom" xml:space="preserve"><value>Pèsonalize</value></data>
   <data name="Pad_Preset_UserGenerated_Format" xml:space="preserve"><value>{0} (Kreye pa itilizatè)</value></data>
@@ -1826,6 +2004,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Curve_SCurve" xml:space="preserve"><value>Koub an S</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Reta</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Pèsonalize</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Pwen {0} sou {1}, antre {2}%, sòti {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Kalibre sant</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Pwen santral</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Sant</value></data>
@@ -1962,6 +2141,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="MacroAction_LightbarColor_Sticky_Format" xml:space="preserve"><value>Kenbe ba limyè a {0} jiskaske yo efase l</value></data>
   <data name="MacroAction_Type_LightbarModeSet" xml:space="preserve"><value>Regle mòd ba limyè</value></data>
   <data name="MacroAction_LightbarModeSet_Format" xml:space="preserve"><value>Regle mòd ba limyè a sou {0}</value></data>
+  <data name="MacroAction_LightbarModeCycle_One_Format" xml:space="preserve"><value>Fè sik nan {0} mòd ba limyè</value></data>
 
   <data name="Macro_LightbarHold_Label" xml:space="preserve"><value>Kenbe</value></data>
   <data name="Macro_LightbarColorSource_Label" xml:space="preserve"><value>Koulè</value></data>
@@ -2518,6 +2698,7 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Anba nivo sa a nan kous la, antre a li kòm si li nan sant.</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Miltiplikatè sansiblite jiwoskòp pou chak sous. 1.0 = valè pa defo (500°/s → deplasman konplè). Valè ki pi wo pase 1.0 pi sansib. Valè ki pi ba pase 1.0 mwens sansib.</value></data>
   <data name="Mapping_LeanSensitivity_Tooltip" xml:space="preserve"><value>Miltiplikatè sansiblite panche pou chak sous. 1.0 = 90° panche pou deplasman konplè. Valè ki pi wo pase 1.0 rive nan deplasman konplè ak mwens panche.</value></data>
+  <data name="Pad_GyroTilt_FoldHint" xml:space="preserve"><value>Plaj enklinezon konplè, zòn mò enklinezon</value></data>
   <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>Kijan sous liy sa a yo melanje lè plis pase youn aktif. Louvri liy lan pou chanje sa nan opsyon Konbine a.</value></data>
   <data name="Pad_StickMomentum" xml:space="preserve"><value>Elan</value></data>
   <data name="Pad_StickMomentum_Tooltip" xml:space="preserve"><value>Mòd trackball: voye stick la epi lage l, kisè a kontinye deplase epi l ralanti jiskaske l kanpe. Si ou deplase stick la ankò, li kanpe kisè a.</value></data>
@@ -2663,10 +2844,19 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Devan kounye a: {0}, pa gen pwofil pou li</value></data>
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Devan kounye a: {0}, ki chaje {1}</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Devan kounye a: {0}, epi okenn pwofil poko gen jwèt</value></data>
+  <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>Kontwòl ekstèn</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Yon lansè oswa yon eskript ka chanje pwofil atravè Otomatizasyon. Yon pwofil yo chanje konsa rete jiskaske pwogram nan lage l oswa ou menm ou chanje pwofil.</value></data>
+  <data name="Profiles_Automation_Off" xml:space="preserve"><value>Otomatizasyon dezaktive</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Otomatizasyon aktive: pwogram yo ka chanje pwofil</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Otomatizasyon aktive: pwogram yo ka chanje pwofil epi li aparèy ak paramèt</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Otomatizasyon aktive: pwogram yo ka chanje pwofil, li aparèy ak paramèt, epi voye antre</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Otomatizasyon aktive: pwogram yo ka chanje pwofil, voye antre epi chanje paramèt</value></data>
+  <data name="Profiles_OpenAutomation" xml:space="preserve"><value>Louvri otomatizasyon</value></data>
   <data name="Profiles_ActiveProfile" xml:space="preserve"><value>Pwofil aktif:</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Pa gen kontwolè</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Lage l la pou enpòte pwofil la</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Lage yon fichye pwofil isit la</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows oswa DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Nouvo pwofil</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Anrejistre kòm…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Anrejistre konfigirasyon aktyèl la isit la</value></data>
@@ -2702,6 +2892,19 @@ Gen yon kopi vèsyon anvan an nan dosye sa a: {1}</value></data>
   <!-- ═══ File Dialogs ═══ -->
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Chwazi egzekitab jwèt la</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Egzekitab (*.exe)|*.exe|Tout fichye (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tout fichye (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Pwofil PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Pwogram (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Tout fichye (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Fichye odyo ak pakè son|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Pakè son (*.pfsounds)|*.pfsounds|Tout fichye (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Fichye odyo|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Tout fichye (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Pakè son PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Pakè ikòn PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Pwofil AutoEq (*.txt)|*.txt|Tout fichye (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Imaj ak pakè ikòn|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Pakè ikòn (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Bouton pòtatif PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Pwofil HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Limyè touch PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: Erè fatal</value></data>
@@ -2992,6 +3195,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Motè dwat</value></data>
   <data name="Settings_AudioRumble_Level" xml:space="preserve"><value>Nivo</value></data>
   <data name="Settings_HmInactivityTimeoutTooltip" xml:space="preserve"><value>Kantite segonn anvan yon kontwolè vityèl detwi lè tout aparèy ki asiyen ladan l yo pa konekte. 0 dezaktive sa. Kontwolè ki rete yo ki menm kalite a monte pou ranpli espas la epi yo pran plas ki pi ba yo.</value></data>
+  <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>segonn (0 = janm)</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Ajoute yon kouch</value></data>
   <data name="Pad_Shift_AddLayer_Tooltip" xml:space="preserve"><value>Ajoute yon kouch Shift. Yon dezyèm tablo asiyasyon ki aktive pandan w ap kenbe yon bouton oswa lè w limen l.</value></data>
@@ -3385,6 +3589,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Common_Reset" xml:space="preserve">
     <value>Reyinisyalize</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Tape l ankò</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Touchpad PadForge</value>
   </data>
@@ -3658,6 +3863,34 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Bouton kache yo etenn. Aktive Bouton PC pòtab nan Paramèt anvan.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} ap fonksyone. Li toujou reyaji ak bouton sa yo jiskaske ou kanpe l.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Ekspòte…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Asiyen limyè touch</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Asiyen limyè touch</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge limen yon limyè alafwa. Peze touch ki anba l la.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Aparèy:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Touch ki gen non: {0} sou {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Aparèy sa a pa gen limyè touch PadForge ka aprann non pou yo.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Kòmanse limen premye limyè touch ki san non an.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Limyè {0} limen. Peze touch ki anba l la.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Limyè {0} limen epi li rele {1}. Peze touch ki anba l la pou ba l yon non ankò.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Kòmanse</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Retounen</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Sote</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Kite limyè sa a san non epi limen pwochen an.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Bliye</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Retire non yo te aprann pou limyè ki limen an.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Kanpe</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Pa gen limyè? Windows Dynamic Lighting oswa lojisyèl fabrikan an ka ap kenbe aparèy la.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Ekspòte…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Enpòte…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Bliye tout</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Retire tout non yo te aprann pou modèl sa a.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Ekspòte {0} non.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Ekspòte {0} non.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Enpòte {0} non.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Enpòte {0} non.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Enpòte {0} non pou yon lòt modèl, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Enpòte {0} non pou yon lòt modèl, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Fichye sa a pa gen okenn non limyè touch.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Enpòte…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} bouton ekspòte.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} bouton ekspòte.</value></data>
@@ -3729,6 +3962,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
     <value>Remete reta a sou 0 (kouch la reyaji touswit).</value>
   </data>
   <data name="Settings_CommunityConfigs" xml:space="preserve"><value>Konfigirasyon kominote</value></data>
+  <data name="Settings_CommunityConfigs_Line" xml:space="preserve"><value>PadForge konekte ak sèvè Steam yo sèlman lè ou fè yon rechèch, louvri yon konfigirasyon, tcheke si gen mizajou pou konfigirasyon enpòte oswa chèche imaj yon jwèt. Pa gen telemetri, pa gen kont Steam.</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Aktive konfigirasyon kominote</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Tcheke si gen mizajou pou pwofil enpòte yo</value></data>
   <data name="Profiles_BrowseCommunity" xml:space="preserve"><value>Gade konfigirasyon kominote yo</value></data>
@@ -3753,6 +3987,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Workshop_Sort_Newest" xml:space="preserve"><value>Pi resan</value></data>
   <data name="Workshop_Sort_Subscribers" xml:space="preserve"><value>Abòne</value></data>
   <data name="Workshop_Sort_Votes" xml:space="preserve"><value>Plis vòt</value></data>
+  <data name="Workshop_LayerBindings_One_Format" xml:space="preserve"><value>{0} asiyasyon</value></data>
   <data name="Workshop_ConfigsCount_Format" xml:space="preserve"><value>{0} konfigirasyon</value></data>
   <data name="Workshop_ConfigsCount_One_Format" xml:space="preserve"><value>{0} konfigirasyon</value></data>
   <data name="Workshop_ControllerSupportFull" xml:space="preserve"><value>sipò konplè pou kontwolè</value></data>
@@ -3829,6 +4064,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Workshop_Command_ForceGuide" xml:space="preserve"><value>Fòse bouton Guide</value></data>
   <data name="Workshop_Command_GyroCalibrationSpin" xml:space="preserve"><value>Kalibrasyon jiwoskòp pa wotasyon</value></data>
   <data name="Workshop_Command_TurnToFace" xml:space="preserve"><value>Vire fas nan direksyon an</value></data>
+  <data name="Workshop_HoldMacroName_Format" xml:space="preserve"><value>{0} (kenbe)</value></data>
+  <data name="Common_ReleaseMacroName_Format" xml:space="preserve"><value>{0} (lage)</value></data>
+  <data name="Workshop_EngageMacroName_Format" xml:space="preserve"><value>{0} (aktive)</value></data>
   <data name="Workshop_StatClean" xml:space="preserve"><value>Pwòp</value></data>
   <data name="Workshop_StatPartial" xml:space="preserve"><value>Pasyèl</value></data>
   <data name="Workshop_StatSkipped" xml:space="preserve"><value>Sote</value></data>
@@ -3838,6 +4076,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Workshop_Tr_RowEmitted" xml:space="preserve"><value>tradui</value></data>
   <data name="Workshop_Tr_MacroEmitted" xml:space="preserve"><value>tradui kòm makwo</value></data>
   <data name="Workshop_Tr_ShiftLayerEmitted" xml:space="preserve"><value>kouch: {0}</value></data>
+  <data name="Workshop_Tr_GameActionsNotSupported_One" xml:space="preserve"><value>{0} aksyon nan jwèt, Steam sèlman, okenn lyen bò kote jwèt la</value></data>
   <data name="Workshop_Tr_SteamSystemAction" xml:space="preserve"><value>aksyon kliyan Steam {0}, pa gen ekivalan</value></data>
   <data name="Workshop_Tr_UnsupportedControllerAction" xml:space="preserve"><value>aksyon kontwolè {0} pa sipòte</value></data>
   <data name="Workshop_Tr_UnknownKey" xml:space="preserve"><value>touch {0} enkoni</value></data>
@@ -3847,6 +4086,13 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Workshop_Tr_UnknownActivatorType" xml:space="preserve"><value>aktivatè {0} enkoni</value></data>
   <data name="Workshop_Tr_MissingGroup" xml:space="preserve"><value>konfigirasyon an mansyone gwoup {0} ki manke</value></data>
   <data name="Workshop_Tr_MissingPreset" xml:space="preserve"><value>konfigirasyon an mansyone prereglaj {0} ki manke</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>jiwoskòp Laser Pointer li kòm yaw (PadForge pa gen konvèsyon pou pwentè lazè)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>roll santre kote kontwolè a poze nan kòmansman an oswa sou Resantre jiwoskòp la, pa sou orizon an</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>pitch santre kote kontwolè a poze nan kòmansman an oswa sou Resantre jiwoskòp la, pa nan {0}° parapò ak pozisyon plat</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>deviyasyon total nan 90° enklinezon, pa {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} pa voye pè a ni nan okenn joystick ni nan sourit la, kidonk anyen pa asiyen</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>chak direksyon kenbe pandan yo pouse l (emilasyon analòg Steam la fè l bat, pi lontan plis yo pouse l lwen)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivatè peze dous sou yon antre ki pa gen lekti analòg (Steam pa janm deklanche l)</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>envèsyon aks pa aplike ({0})</value></data>
   <data name="Status_WorkshopUpdatesOptInRequired" xml:space="preserve"><value>Aktive konfigirasyon kominote pou tcheke si gen mizajou</value></data>
   <data name="Status_WorkshopNoImportedProfiles" xml:space="preserve"><value>Poko gen pwofil ki enpòte nan Steam Workshop</value></data>
@@ -3871,7 +4117,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_MouseNudge_Tooltip" xml:space="preserve"><value>Deplase kisè sourit la yon kantite piksèl fiks chak fwa. X pozitif ale adwat, Y pozitif ale anba. Valè negatif yo pèmèt.</value></data>
   <data name="MacroAction_MouseNudge_Format" xml:space="preserve"><value>Deplase kisè a ({0}, {1}) px</value></data>
   <data name="MacroAction_RepeatVcAxisWhileHeld_Format" xml:space="preserve"><value>Repete {0} = {1} chak {2} ms</value></data>
+  <data name="MacroAction_ToggleWheel_One_Format" xml:space="preserve"><value>Baskile defilman wou ({0} kran chak {1} ms)</value></data>
   <data name="MacroAction_AllAxes" xml:space="preserve"><value>Tout aks yo</value></data>
+  <data name="MacroAction_CycleTapList_One_Format" xml:space="preserve"><value>Fè sik lis tape ({0} etap)</value></data>
   <data name="Macro_CycleSteps_Label" xml:space="preserve"><value>Etap</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Resantre jiwoskòp la</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Nenpòt aparèy)</value></data>
@@ -3924,6 +4172,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Dashboard_DeviceDisconnectedNote" xml:space="preserve"><value>Nòt aparèy dekonekte</value></data>
   <data name="Dashboard_DeviceConnectedNote" xml:space="preserve"><value>Nòt aparèy konekte</value></data>
   <data name="Dashboard_MenuOverlayDescription" xml:space="preserve"><value>Montre bag oswa griy sou ekran an pandan yon meni aktif. Meni yo toujou mache menm lè sipèpozisyon an etenn.</value></data>
+  <data name="Workshop_Tr_MenuEmitted_One" xml:space="preserve"><value>meni sou ekran kreye ({0} selil asiyen)</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Sòti</value></data>
   <data name="Pad_Section_KeysMouse" xml:space="preserve"><value>Touch ak sourit</value></data>
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Nòt ak kontwòl</value></data>
@@ -4002,6 +4251,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>Chema 2D kontwolè (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), pa AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramè kòmand ak règ pou pran tou liy Chat Twitch la, pòte an C#, ak fini WLG kontwolè web la, pa Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>Dokimantasyon pwotokòl odyo DualShock 4 la: paramèt SBC ak fòma pakè yo, pa khallmark. Dokimantasyon sèlman.</value>
   </data>
@@ -4146,6 +4397,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Fè kontwolè a vibre tou</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Teste notifikasyon</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Verifye avi a</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Repete avi a chak</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Avèti lè l fin chaje nèt</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Pwopozisyon atribisyon</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Lè yon aparèy konekte pandan paj yon kontwolè vityèl louvri, PadForge ka pwopoze atribiye l la, epi Akèy ka pwopoze yon nouvo aparèy yon kontwolè vityèl pa li. Anyen pa atribiye toutotan ou pa aksepte yon pwopozisyon. Klavye, sourit, touchpad, ak touch medya pa janm pwopoze.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Pwopoze nouvo aparèy yo bay kontwolè vityèl ki louvri a</value></data>
@@ -4353,8 +4606,10 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Tablet_InputShared" xml:space="preserve"><value>Antre pataje</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Antre ap chanje</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Ap tann antre tablèt la</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Ap tann antre touchpad</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>PadForge kaptire l</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Antre tablèt pa disponib</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Antre touchpad pa disponib</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Pa t kapab kaptire {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Lè motè a ap mache, Kache aparèy la rekòmanse antre stilè tablèt la epi se PadForge sèlman ki li l. Lè w etenn kache a, li retounen bay Windows. Si kache a konsève, kisè natif la rete dezaktive menm apre PadForge fèmen.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Bouton bò stilè a</value></data>
@@ -4467,6 +4722,13 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Nòt sou HID, vibrasyon HD, ak LED Home Joy-Con ak Pro Controller, pa dekuNukem, ak switch2_controller_research ndeadly pou Switch 2. Li pou enfòmasyon pwotokòl sèlman.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Règ deteksyon, pakè rapò, tab LED, ak dispozisyon touch pou fanmi limyè PadForge kontwole dirèkteman, pòte ak jenere apati OpenRGB, ak okte ba limyè DualSense ak DualShock 4 yo.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Referans limyè</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Pakè rapò, non touch, ak non pwogram pou fanmi limyè dirèk yo, li nan: plugin SignalRGB (enfòmasyon sèlman), qmk-plugins (GPL-2.0), plugin SRGBmods, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Bibliyotèk Corsair la, ki enkli nan PadForge epi ki limen aparèy Corsair pandan iCUE ap mache.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Bibliyotèk MSI a, ki enkli nan PadForge epi ki limen aparèy MSI pandan Mystic Light ap mache.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Modèl vèb mizajou ak dwa administratè ki dèyè asistan mizajou entegre a. Li kòm dokimantasyon sèlman, okenn kòd LGPL pa enkli.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -4541,6 +4803,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_X1nputDesc" xml:space="preserve"><value>Rapò 9 okte gachèt enpilsyon Xbox la ak chemen ekriti li, pa araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Fòma PCM aptik PS5 la, 16 bit ak siy a 3 kHz, ki te deside kodaj aptik Bluetooth 8 bit ak siy la. Li kòm dokimantasyon sèlman, okenn kòd AGPL pa enkli.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referans chat Twitch</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Li chat san konekte ak règ kòmand ! la, li nan tmi.js ak ComfyJS, ak kenbe sèlman 20 dènye kòmand yo, soti nan modèl TwitchPlays DougDoug la. Dokimantasyon sèlman, okenn kòd pa enkli.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ekran klavye</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Desine sou ekran ki nan klavye GamePanel Logitech yo ak Mad Catz S.T.R.I.K.E. 7, epi sou yon telefòn atravè Logitech Arx Control: pwofil la, yon revèy, tan jwe, yon kwonomèt, yon imaj, oswa koulè ba limyè yon DualShock 4 oswa DualSense. Chak ekran gen pwòp ranje pa li sou paj Aparèy la, kote ou chwazi sa li montre. Touch ki bò yon ekran se bouton ranje li.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kontwole ekran klavye yo</value></data>
@@ -4630,15 +4894,22 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Telechajman SDK S.T.R.I.K.E. 7 la pa koresponn ak SHA-256 li konnen an, kidonk pa gen anyen ladan l ki te kenbe.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Runtime Visual C++ 2008 la toujou manke apre enstalatè li a fin mache.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Montre ekran klavye</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Jwe imaj sou chak ekran klavye kalite ou chwazi a ki alimante plas sa a, answit remete chak ekran nan pwòp mòd li. Sipèpozisyon ekran an pran yo nan nenpòt plas.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Montre imaj {0}: {1} × {2} ms, kantite repetisyon {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Imaj yo ajiste pou ekran an: 160 sou 43 piksèl nwa e blan sou yon ekran monokwòm, 320 sou 240 sou ekran G19 la, ak 480 sou 320 pou Arx Control ak S.T.R.I.K.E. 7 la. Yon Sipèpozisyon ekran kenbe pwòp fòm chak imaj, jiska 800 piksèl sou bò ki pi long lan. Yon dizyèm segonn se tan ki pi kout pou chak imaj. Yon kantite repetisyon 0 kontinye jwe jiskaske yon lòt makwo Montre ekran klavye oswa Mòd ekran klavye.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Mòd ekran klavye</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Chanje chak ekran klavye kalite ou chwazi a ki alimante plas sa a nan yon lòt mòd, epi kenbe l kòm paramèt ekran sa a. Sipèpozisyon ekran an pran l nan nenpòt plas.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} montre {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Mòd la rete jiskaske yon lòt makwo oswa dyalòg ekran an chanje l.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Kwonomèt</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Kòmanse oswa poze, oswa reyinisyalize, kwonomèt ekran klavye yo ak Sipèpozisyon ekran yo nan mòd Kwonomèt montre a.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Kòmanse oswa mete kwonomèt an poz</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Reyinisyalize kwonomèt</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Reyinisyalize kanpe kwonomèt la epi remete l a zewo. Chak ekran klavye ak Sipèpozisyon ekran nan mòd Kwonomèt montre menm kwonomèt la.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Deplase imaj ekran klavye</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Deplase fenèt chak ekran klavye ki alimante plas sa a sou yon imaj ki pi gwo pase ekran an, pou yon kat. Yon Sipèpozisyon ekran deplase menm jan lè zoum li plis pase 100 pousan.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Deplase imaj yo {0} sou {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Deplase chak ekran ki alimante plas sa a epi ki montre yon imaj chwazi ki pi gwo pase li menm. Fenèt la kanpe nan bò imaj la. Yon Sipèpozisyon ekran deplase lè zoum li plis pase 100 pousan, kèlkeswa plas ki egzekite makwo a. Yon makwo ki nonmen yon sipèpozisyon deplase sipèpozisyon sa a sèlman.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Ekran</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Aksyon</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Direksyon</value></data>
@@ -4730,6 +5001,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Kalibre distans</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Mezire konbyen manch lan deplase. Deplase l rive nan chak bout distans li pandan kat segonn mezi a dire. Fòs yo kanpe pandan tan sa a.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Telemetri jwèt</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Chat Twitch</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Telemetri jwèt</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Mete telemetri jwèt kous yo voye, ak memwa pataje Assetto Corsa, sou ranje Telemetri jwèt la nan paj Aparèy la. Asiyen vitès li, pedal li yo ak bwat vitès li tankou nenpòt antre, deklanche makwo avèk yo, oswa teste yo nan yon Ekspresyon pèsonalize. Pandan l ap koute, LED chanjman vitès RPM yon volan li jwèt la isit la tou.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Koute telemetri jwèt</value></data>
@@ -4743,6 +5015,52 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Fòma pèsonalize…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Dekri pakè yon jwèt PadForge pa konnen, chan pa chan.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Aktive sòti telemetri nan chak jwèt epi dirije l sou PC sa a ak pò sa a. F1, jwèt Codemasters yo ak EA SPORTS WRC itilize 20777 si ou pa chanje l, Project CARS 2 ak Automobilista 2 toujou itilize 5606, epi plugin MrHokss la pou similatè kamyon yo itilize 49001. Assetto Corsa ak ACC pa bezwen pò.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Nenpòt kòmand</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Chat Twitch</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Kite moun k ap gade difizyon ou jwe lè yo tape nan chat li. PadForge li chat la san konekte epi li pa janm poste ladan l.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Li chat Twitch</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Chèn</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Non chanèl ou oswa adrès twitch.tv li.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Kiyès ki apwouve !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Ki moun ki ka bay yon telespektatè kontwòl sèl li mande ak !claim, lè li tape !accept @non. De telespektatè ka yon sèl moun ak kont siplemantè.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Ou sèlman</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Ou menm ak moderatè ou yo</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ou, moderatè ou yo oswa de lòt telespektatè</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Poz</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Kontinye</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Kanpe kòmand k ap jwe a, vide liy lan epi inyore kòmand chat yo jiskaske ou rekòmanse.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Sote</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Kanpe kòmand k ap jwe a. Pwochen an nan liy lan kòmanse.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Efase liy</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Retire kòmand k ap tann nan liy lan. Sa k ap jwe a fini.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Fini reklamasyon</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Fini kontwòl sèl yon telespektatè te pran ak !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Antre non chanèl ou.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>N ap konekte ak chat {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>N ap li chat {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Nou pa t ka rive nan chat {0}. N ap eseye ankò.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch pa gen chat pou {0}. Tcheke non chanèl la.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Sou poz.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Ajoute adrès sa a nan OBS kòm sous navigatè.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Imaj la bezwen Kontwolè web la ak adrès HTTP senp li. Aktive Bay HTTP senp tou sou paj Kontwolè web la, anba Plis. Sèlman PC sa a sifi pou OBS sou PC sa a.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Telespektatè yo pran tou ak !claim epi sote yon kòmand ak !skip. 20 dènye kòmand yo tann nan liy lan, epi yon kòmand jwe pou 10 segonn pou pi plis.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Jere kòmand chat</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Kòmand chat</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Chak mo se yon bouton sou liy Chat Twitch la. Yon telespektatè tape l ak yon pwen esklamasyon.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Telespektatè yo tape ! ak yon mo nan chat difizyon ou, tankou !jump. Chak mo se yon bouton sou liy Chat Twitch la, asiyen tankou nenpòt antre. !a500ms kenbe A pandan 500 ms, !a+b peze toude, epi !a b peze youn apre lòt.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Mo</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>sote</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Ajoute</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Mo yo</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Retabli mo abityèl yo</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Remete nenpòt nan mo prereglaj ou te retire yo: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left ak right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Yon mo gen {0} lèt ak chif pou pi plis.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Yon mo kòmanse ak yon lèt epi li gen sèlman lèt ak chif.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Yon mo pa ka fini ak yon tan tankou 2s oswa 500ms, paske chat la li sa kòm konbyen tan pou kenbe.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Pran tou itilize claim, accept, release, skip ak skipall, kidonk okenn mo pa ka youn nan yo.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Lis la kenbe {0} mo pou pi plis.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} ajoute.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} deja nan lis la.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Deteksyon otomatik</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport ak Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 rive F1 25</value></data>
@@ -4850,6 +5168,58 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} sou {1} pandan yo kenbe l</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} sou {1} jiskaske yo kanpe l</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Kanpe efè gachèt sou {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Chwazi koulè touch</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Efase koulè touch</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Limen touch yo nan yon koulè sou klavye ak lòt aparèy kontwolè vityèl sa a limen: fiks, k ap efase, oswa ak yon dekont yon touch alafwa.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Fini aksyon Chwazi koulè touch k ap mache sou kontwolè vityèl sa a ki limen youn nan touch yo chwazi isit la, oswa tout lè pa gen okenn ki chwazi.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Efase tout koulè touch yo</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Efase koulè touch sou {0} limyè</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Efase koulè touch sou {0} limyè</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} limyè an {1} pandan {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} limyè an {1} pandan {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} limyè an {1} pandan yo kenbe</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} limyè an {1} pandan yo kenbe</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} limyè an {1} jiskaske yo efase</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} limyè an {1} jiskaske yo efase</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} limyè an {1}, k ap efase sou {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} limyè an {1}, k ap efase sou {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} limyè an {1}, dekont sou {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} limyè an {1}, dekont sou {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Touch</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Chak limyè</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Pa gen touch chwazi, kidonk aksyon an pa limen anyen.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Stil</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Fiks</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Disparèt dousman</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Konte alanvè</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Dire</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Pou yon tan fiks</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Pandan deklanchè makwo a kenbe</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Jiskaske yo efase</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Tan</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Kenbe koulè yo</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Aksyon an limen menm touch yo sou chak klavye kontwolè vityèl sa a limen, sou koulè li fikse pou yo anba Limyè ak son. Nimewo yo montre lòd yo te chwazi yo. Dekont etenn touch yo youn apre lòt, dènye ki chwazi a an premye, kidonk chwazi 1 rive 0 pou yon tan rechaj sou ranje chif yo. Yon klavye oswa sourit limen sèlman pandan Kontwole limyè aparèy sa a aktive.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Lòt</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, nimewo {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Sipèpozisyon ekran</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Yon imaj, yon kontè tan, lè a oswa koulè yon ba limyè anwo lòt fenèt yo, san bezwen ekran klavye.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Aktive sipèpozisyon ekran</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Chwazi sa li montre…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Sipèpozisyon ekran PadForge</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Poko gen anyen pou montre. Chwazi sa li montre sou paj Sipèpozisyon ekran an, anba Ekstra.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Chak viz</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Viz</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Aktive oswa dezaktive sipèpozisyon ekran</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Sipèpozisyon ekran</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Sipèpozisyon an pa montre anyen.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre non pwofil aktif la epi li swiv chak chanjman pwofil.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre plas pwofil aktif la nan lis pwofil yo. Pwofil pa defo a se 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre pwòp imaj pwofil aktif la, oswa non li lè li pa gen youn. Chak pwofil kenbe pwòp imaj pa li.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre lè a.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre èdtan ak minit depi pwofil aktif la te chanje. Yon pwofil ki mare ak pwogram yon jwèt aktive lè jwèt la kòmanse, kidonk kantite a se sesyon sa a. Anba pwofil pa defo a, li konte depi motè a demare.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre yon imaj ou chwazi, ajiste pou ranpli fenèt li san chanje pwopòsyon li. Anwo 100 pousan zoum, li montre yon pati nan imaj la, pou yon kat. Makwo Deplase imaj ekran klavye a deplase pati sa a, epi trennen ak bouton gòch sourit la pandan PadForge devan fè menm bagay la.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre kwonomèt la, ke makwo Kwonomèt la kòmanse, poze, epi reyinisyalize. Se menm kwonomèt chak ekran klavye montre a.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Sipèpozisyon an montre koulè ba limyè DualShock 4 oswa DualSense ki nan plas ou chwazi isit la, oswa nan plas ki pi ba a ki gen yon koulè. Jiskaske yon koulè rive nan yon ba limyè, li pa montre anyen.</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Zòn mò, adousisman, Akselerasyon, Koub soti</value></data>
   <data name="Pad_Gyro_Space_Header" xml:space="preserve"><value>Kad referans</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Lokal, Jwè oswa Mond</value></data>
@@ -4959,10 +5329,21 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lantiy la ak pwojektè a parèt anlè jwèt an mòd fenèt ak san bòdi, epi klik yo pase atravè yo. Plen ekran grandi tout biwo a ak loup plen ekran Windows la. Yon makwo ka montre oswa kache loup la, oswa montre l sèlman pandan w kenbe l.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Yon pad ou bati, anlè jwèt la sou yon ekran manyen. Kontwòl li yo asiyen tankou kontwòl nenpòt kontwolè.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Montre Touch Controller</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” ap parèt sou {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” kache sou {1}. Tape sou manch lan pou fè l tounen.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>N ap ranje “{0}” sou {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Otomatizasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Pèmèt pwogram deyò</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Sa pwogram yo gen dwa fè</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Nivo</value></data>
+  <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Kòmand</value></data>
+  <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Li</value></data>
+  <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Voye antre</value></data>
+  <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Chanje paramèt</value></data>
+  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Pwogram yo ka chanje pwofil epi lage yo, demare ak kanpe motè a, limen ak etenn kontwolè vityèl yo, montre ak kache fenèt la, fèmen PadForge, mande sa k ap mache, sove yon kaptire dyagnostik, epi kòmanse, kanpe ak make yon anrejistreman pwoblèm.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Tout sa ki nan Kòmand, epi pwogram yo ka wè aparèy, kontwolè vityèl, asiyasyon, pwofil ak paramèt, swiv antre tout aparèy pandan y ap fèt, epi montre w yon kote nan PadForge. Yon pwogram nan nivo Lekti wè chak touch yo peze sou chak aparèy, enkli touch yo tape nan fenèt k ap mache kòm administratè.</value></data>
+  <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Tout sa ki nan Lekti, epi pwogram yo ka ajoute pwòp aparèy pa yo epi kontwole yo, kenbe yon kontwòl nenpòt aparèy epi bay deklanchè makwo yo valè ki gen non.</value></data>
+  <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Tout sa ki nan Voye antre, epi pwogram yo ka chanje sa ou ka chanje sou paj yo. Gen kèk chanjman ki toujou mande w anvan sou kat kesyon PadForge la.</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Konekte</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Pa konekte</value></data>
   <data name="Devices_NoMatch" xml:space="preserve"><value>Pa gen aparèy ki koresponn.</value></data>
@@ -4994,8 +5375,11 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Workshop_WhatComesAcross" xml:space="preserve"><value>Sa ki enpòte</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Vin tounen</value></data>
   <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Chwazi kontwolè vityèl ki resevwa bouton ak stick konfigirasyon an. Touch ak sourit li yo toujou ale sou yon kontwolè Klavye + Sourit.</value></data>
+  <data name="Workshop_Layers" xml:space="preserve"><value>Kouch</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Sipò materyèl</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Fè kontwolè a vibre tou, Repete avi a chak, Avèti lè l fin chaje nèt</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Kontwolè a fin chaje nèt</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: fin chaje nèt</value></data>
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Sa ki voye</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
   <data name="About_License_MitSdkLoader" xml:space="preserve"><value>MIT (chajè SDK)</value></data>
@@ -5035,10 +5419,98 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Import_NeedsALook" xml:space="preserve"><value>Bezwen yon kout je</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Enpòte san pwoblèm</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Fichye sa a pa asiyen anyen PadForge ka itilize.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Apre ou chaje pwofil sa a, asiyen kontwolè ou nan plas li yo sou paj Aparèy yo.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Pwofil</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge pa t ka li fichye sa a.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Fichye sa a twò gwo pou l ta yon pwofil.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Fichye sa a pa yon pwofil PadForge, reWASD, DS4Windows oswa DSX.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Fichye sa a deklare yon tip dokiman, yon bagay yon pwofil pa janm bezwen, kidonk PadForge pa t li l.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Fichye sa a pa nan fòma reWASD PadForge li a, chema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge pa rekonèt antre sa a: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge pa rekonèt sòti sa a: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge pa gen kòmand sa a: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Kontwolè vityèl la pa gen bouton sa a: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Yon makwo pa ka peze {0}. Yon liy anba Asiyasyon ka fè l.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD kenbe crosshair li yo nan pwòp paramèt li, pa nan konfigirasyon an. Regle pa w sou paj Crosshair la.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Tranbleman ak souke joystick la pa t pase.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Pwen aktivasyon touch analòg yo pa t pase.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD te voye kontwolè sa a nan yon lòt aparèy atravè yon adaptatè. PadForge jwe l sou PC sa a, epi Remote Link voye l nan yon lòt PC k ap mache PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge li de joystick, epi sa a nonmen yon twazyèm.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emilasyon volan pa t pase. Asiyen volan an anba Asiyasyon.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Pwofil sa a nonmen yon aksyon espesyal ki manke nan Actions.xml bò dosye Profiles li a: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Paramèt sa a pa t pase: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD te anpeche antre sa yo rive nan Windows. Aktive Absòbe antre asiyen yo pou {0} sou paj Aparèy yo, sa ki anpeche sa pwofil sa a asiyen yo rive.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Nan reWASD, {0} toujou rive nan Windows paske fichye a asiyen l san yon dezasiyasyon. Ak Absòbe antre asiyen yo aktive, PadForge kenbe l.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Sou-meni li yo vin plis plas sou yon sèl bag.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Valide lè joystick la retounen nan sant oswa kouch la fini. Bouton Apply reWASD la pa itilize.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fichye sa a kenbe de kontwolè separe. Nan PadForge, nenpòt kontwolè sou plas la deklanche asiyasyon sa yo.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Vitès mouvman an oswa flick la pa t pase.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Sa yo pa t pase. Regle yo anba Mouvman ak manyen.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Anyen nan fichye sa a pa louvri kouch sa a. Anba Asiyasyon, klike adwat sou kouch la epi chwazi Konfigire aktivatè.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge li Gyro Left and Right apati roll ak Lean apati yaw, sa se paramèt pa defo reWASD. Preferences reWASD ka chanje de yo, epi fichye sa a pa di si yo te chanje.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Nan mòd Tilt, Lean reWASD a se yon vire otou aks vètikal la, epi yon detektè mouvman pa bay okenn ang pou vire sa a.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge li yon dyagonal touchpad kòm de direksyon an menm tan, touchpad la rapòte sa sèlman lè Mòd D-pad li anba Mouvman ak manyen se 8 direksyon.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge li direksyon jiwoskòp la pi lwen pase yon sèl papòt, epi reWASD pa bay okenn inite pou bò yon zòn jiwoskòp.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows te mete kisè a kote joystick la pwente. Nan PadForge, joystick la deplase kisè a pito.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} li joystick la anvan wotasyon li. DS4Windows te li l apre.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} li ang joystick la anvan zòn ak koub li. DS4Windows te li l apre.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows fòme {0} yon joystick radyal selon ang pouse a. Kat joystick PadForge la jwe yon pouse dwat menm jan an epi yon pouse dyagonal yon lòt jan.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ajiste zòn mò jiwoskòp la sou chak aks selon ang mouvman an. PadForge retire tout zòn mò a sou chak aks, kidonk yon mouvman dwat jwe menm jan an epi yon mouvman dyagonal dousman kòmanse pi ta.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Kouch yo regle {0} yon fason diferan, kidonk chak kenbe pwòp reglaj li, epi koub la pase kòm koub puisans ki pi pre a.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX sere sa kòm {0} epi li pa pibliye sa nimewo li yo vle di.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX pa bay okenn inite pou sa, kidonk PadForge itilize pa li.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX pa pibliye sa paramèt {0} li fè, kidonk PadForge itilize pa li.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX pa pibliye nimewo antre li yo. Pwofil DSX ki pibliye yo itilize 41 rive 44 kòm D-pad la, kidonk PadForge li yo konsa.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX pa ekri yon asiyasyon tankou sa a, kidonk yo te chanje fichye a deyò DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX chanje nan prereglaj sa a apati yon rakousi. Makwo li a nan seksyon Makwo ak meni kontwolè a, pare pou asiyen ak yon bouton.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Okenn pwofil DSX ki pibliye pa itilize {0}, kidonk PadForge pa ka konnen sa li fè.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX kite jwèt la regle sa pandan switch passthrough li aktive, kidonk PadForge kite sa bay jwèt la tou.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Nan Native Mode ak Send Data to Device dezaktive, DSX pa voye anyen pa li bay kontwolè a, kidonk PadForge kite sa bay jwèt la tou.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX pa pibliye kijan turbo li kalkile tan chak peze, kidonk PadForge tann {0} ms ant chak peze.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Okenn pwofil DSX ki pibliye pa montre yon touch pèsonalize, kidonk PadForge li {0} jan Windows nonmen touch yo.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX pa pibliye nan ki sans aks mouvman li yo vire. PadForge li X kòm pitch, Y kòm yaw ak Z kòm roll, pwòp aks DualSense la.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge jwe aptik DualSense yon jwèt sou pwòp aktyatè kontwolè a lè li kapab, epi kòm vibrasyon lè li pa kapab.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge kenbe {0} nan paramèt aplikasyon li, andeyò tout pwofil.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Kouch {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Gachèt: {0}</value></data>
+  <data name="Import_LightbarMacro" xml:space="preserve"><value>Ba limyè</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>Siplemantè {0}</value></data>
+  <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Ba limyè {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Lanse pwogram</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Plaj {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Pwofil enpòte</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makwo enpòte</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Prereglaj {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Meni sikilè {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Meni manyen {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Zòn sourit</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>tape</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>kenbe</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>tape de fwa</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Efè gachèt goch</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Efè gachèt dwat</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Asiyasyon bouton {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Eleman {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Kontwolè</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Kenbe pwòp sòti li yo</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Ale nan {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Li asiyen {0} nan plas li yo lè li chaje.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Li asiyen {0} ak {1} nan plas li yo lè li chaje.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Bouton li yo egzekite sa yo lè yo peze yo: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Rakousi pwofil</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Fè sa yon rakousi pwofil fè: chaje yon pwofil ki gen non, pwochen an oswa anvan an, montre oswa kache fenèt la, oswa etenn epi limen kontwolè vityèl yo.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Rakousi pwofil: {0}</value></data>
   <data name="ProfileDialog_NewDescription" xml:space="preserve"><value>Li kòmanse san kontwolè. Li chaje poukont li lè youn nan jwèt li yo devan.</value></data>
   <data name="ProfileDialog_AddRunningGame" xml:space="preserve"><value>Ajoute yon jwèt k ap mache</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Pa jwenn okenn lòt fenèt louvri.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Retire {0}</value></data>
+  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>To sondaj pandan pwofil sa a chaje</value></data>
+  <data name="Profile_GameLook" xml:space="preserve"><value>Pran aparans jwèt la</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Pandan pwofil sa a aktif, PadForge montre imaj ak koulè jwèt la. Tèm ou a tounen lè yon lòt pwofil aktif.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Imaj jwèt la pa sou PC sa a.</value></data>
+  <data name="Profile_GameLook_GetPicture" xml:space="preserve"><value>Jwenn imaj la</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Mete yon modpas</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Debloke Remote Link</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Modpas</value></data>
@@ -5047,22 +5519,41 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>ak</value></data>
   <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>oswa</value></data>
   <data name="Pad_Formula_Chip_Not_Face" xml:space="preserve"><value>pa</value></data>
+  <data name="Pad_Formula_Chip_If_Face" xml:space="preserve"><value>si?</value></data>
+  <data name="Pad_Formula_Chip_Else_Face" xml:space="preserve"><value>sinon:</value></data>
   <data name="Pad_Gyro_Passthrough_Raw" xml:space="preserve"><value>Kri</value></data>
   <data name="Pad_Gyro_Passthrough_Tuned" xml:space="preserve"><value>Ajiste</value></data>
   <data name="Pad_Gyro_Passthrough_RawLine" xml:space="preserve"><value>Jwèt la li mouvman kalibre a epi li aplike pwòp sansiblite ak adousisman pa li.</value></data>
   <data name="Pad_Gyro_Passthrough_TunedLine" xml:space="preserve"><value>Jwèt la li mouvman an ak sansiblite, adousisman ak koub ki regle isit la.</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Loup (pandan w kenbe)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Montre loup la pandan w kenbe makwo sa a, pou vize ak mir zam nan. Konfigire l nan paj Loup la.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Aktive oswa dezaktive kontwolè manyen</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Koub</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Kouch Shift</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Envèse</value></data>
   <data name="Pad_Curve_Peak" xml:space="preserve"><value>Pik</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
+  <data name="About_ApexSenseBridgeDesc" xml:space="preserve"><value>Tradiksyon efè gachèt Flydigi Apex ak ritm ekriti a, rann gachèt Apex 6 Pro a, flux aptik ak blòk limyè a, ak ekriti limyè Apex 5 la, pa ReynArts.</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
+  <data name="About_OpenFlydigiDesc" xml:space="preserve"><value>Nòt pwotokòl Flydigi Apex 5 ak Apex 6, transfè blòk limyè a ak televèsman seri pou ekran an, pa Mikalai Kaliaha.</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
+  <data name="About_FlydigiSpaceStationMacDesc" xml:space="preserve"><value>Blòk limyè Flydigi Apex 4, plas pwofil la ak televèsman pou ekran an nan mòd Xbox, pa Uilton Lopes ak kontribitè yo.</value></data>
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
+  <data name="About_FlydigiApex4LinuxDesc" xml:space="preserve"><value>Kòmand gachèt fòs Flydigi Apex 4 ak ritm yo mezire sou manèt la, pa Jackwmtr.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referans Klingon ak Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Mo tradiksyon Klingon ak Sindarin yo, verifye ak klingon-assistant-data (Apache-2.0), diksyonè ki dèyè boQwI', ak Eldamo (CC BY 4.0), leksik elfik Paul Strack. Done diksyonè sèlman, okenn ladan yo pa enkli.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Lòd bit limyè jwè ki dèyè nivo batri yon DualSense sou limyè jwè li yo, pa Ludwig Füchsl. Dokimantasyon sèlman, okenn kòd pa enkli.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Kontwòl videyo plen ekran nan keymap joystick li a, ki dèyè pwofil depa Telekòmand medya a. Li kòm dokimantasyon sèlman, okenn kòd GPL pa enkli.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Referans meni</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Dispozisyon Wou Klavye sou ekran an ak twa premye seri karaktè li yo, soti nan daisywheeljs (MIT), ak deviyasyon joystick ki aktive ak lage seleksyon yon meni radyal, soti nan sc-controller (GPL-2.0). Okenn kòd GPL pa enkli.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Navigatè OBS la anile yon paj si li pa fè sètifika li konfyans, kidonk yo bay paj imaj kontwolè a pou yon sous navigatè OBS sou adrès senp la. Li kòm dokimantasyon sèlman, okenn kòd GPL pa enkli.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Referans enpòtasyon pwofil</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>Fòma pwofil reWASD la, li nan dump chema shunt hcn1z1 a (MIT), dokimantasyon reWASD-Powertools DatMoshu a (MIT) ak èd reWASD, fòma pwofil DS4Windows la, li nan fork DS4Windows Schmaldeo a (GPL-3.0-or-later), ak fòma pwofil DSX la, li nan pwofil ki nan DSX-profile-share winkywong1998 la, pwojè DualSense RAIZ-Zzz la (MIT) ak Mod System DSX pa Paliverse (Apache-2.0). Dokimantasyon sèlman, okenn kòd pa enkli.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Referans koulè ekran</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>Kaptire ki dèyè limyè Koulè ekran, li nan Prismatik (GPL-2.0-or-later), fork foundation-sunshine AlkaidLab fè sou Sunshine (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) ak alienfx-tools (MIT). Dokimantasyon sèlman, okenn kòd GPL pa enkli.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Fichye sa a se pa yon tèm PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge pa ka li fichye sa a.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge pa ka jwenn fichye sa a.</value></data>
@@ -5132,6 +5623,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>K ap tann ou</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Aktivite</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Defèt</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge pa t ka sove fichye a.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Pandan yon pwogram nan nivo Li oswa pi wo konekte, li wè sa ki peze sou chak aparèy, klavye yo enkli.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Plugin</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Fè plugin yo mache</value></data>
@@ -5160,6 +5652,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Pwogram ak script|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Tout fichye|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Apwouve epi rekòmanse…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Montre nan dosye a</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Fè konfyans nouvo vèsyon ki soti nan siyatè sa a</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Demare ak motè a</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Ap verifye fichye a anvan li demare</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Li fini ak kòd {0}. Li demare ankò nan {1} s.</value></data>
@@ -5206,6 +5699,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Li demare men li pa janm konekte ak PadForge. Li demare ankò nan {0} segonn.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} demare men li pa janm konekte ak PadForge.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Fini yon minit apre li te demare, li pa janm konekte ak PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Chanje</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge pa t ka li paramèt li yo: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Fini apre yon minit san yon mo</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Fichye li chanje pandan l t ap mache</value></data>
@@ -5253,10 +5747,56 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ak DependencyInjection.Abstractions, ke MCP C# SDK la bati sou yo, pa Microsoft.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Resantre direksyon sourit</value></data>
+  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Remete wou chak antre Deplasman sourit sou kontwolè vityèl sa a nan sant.</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Pwogram</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Anrejistreman pwoblèm</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Kòmanse oswa kanpe yon anrejistreman pwoblèm, make sa k ap mache a, oswa sove 60 dènye segonn yo, san kite jwèt la.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kòmanse oswa kanpe anrejistreman</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Make anrejistreman an</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Dekalaj X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Dekalaj Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Reyinisyalize dekalaj X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Reyinisyalize dekalaj Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Jiska pwochen fwa w peze</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} rive {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Gachèt sansib</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>Tire san vize</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>Tire san vize sèlman</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Rale lejè</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Rale nèt</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Li lanse pwogram sa a lè li chaje: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD te kache kontwolè sa a devan jwèt yo. Aktive Kache devan jwèt yo pou li sou paj Aparèy yo.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge pa gen paramèt sa a: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD te anpeche mouvman sourit rive nan Windows. PadForge kenbe touch ak bouton sourit men li pa kenbe mouvman, kidonk kisè a toujou deplase.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Yon kontwolè vityèl Xbox pa gen mouvman. Chwazi yon kalite kontwolè PlayStation oswa Nintendo pou voye mouvman.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows te retounen nan pwofil sa a soti nan {0} sou yon bouton. Pou fè sa nan PadForge, ajoute yon Rakousi pwofil pou pwofil sa a sou paj Pwofil yo.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Kadriyaj</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Separe</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Wou</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Fèmen klavye a</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Trennen pou deplase klavye a</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Touch</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Espas</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Tape</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Tape agoch</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Tape adwat</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>Efase</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Espas</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Fèmen</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Senbòl</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Kisè</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Sijesyon</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Kenbe: majiskil</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Kenbe: chif</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Kenbe: touch</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Kenbe: deplase</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Klavye</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Ba aksyon</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Montre oswa kache</value></data>
@@ -5318,11 +5858,50 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Karaktè ki sou paj senbòl klavye a. Yo tape kòm karaktè Unicode.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Reyinisyalize paj senbòl</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ranje tout meni deja genyen yo. Lè ou trennen ba anwo klavye a oswa manch kwen an, oswa lè ou kenbe « Deplase klavye a », sa regle yo tou.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Klavye sou ekran</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Tape touch</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>Efase</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Espas</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Fèmen</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift pou pwochen touch la</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift pou pwochen touch la, Men gòch</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift pou pwochen touch la, Men dwat</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Paj senbòl</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Kisè agoch</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Kisè adwat</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Deplase anwo</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Deplase anba</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Deplase agoch</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Deplase adwat</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Sijesyon {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Deplase klavye a (kenbe)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Tape mwatye goch</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Tape mwatye dwat</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Flèch anwo</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Flèch anba</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Flèch agoch</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Flèch adwat</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Chwazi lwès</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Chwazi nò</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Chwazi lès</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Chwazi sid</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Majiskil ak senbòl (kenbe)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Chif ak parantèz (kenbe)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Louvri lè</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Fason ou peze « Louvri ak » ki louvri oswa fèmen klavye a. Asiyasyon Long Press ak Double Press Steam yo enpòte kòm « Lè ou peze lontan » ak « Lè ou peze de fwa », kidonk yon peze kout sou menm antre a kenbe pwòp asiyasyon pa l.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Reyinisyalize Louvri lè</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou kenbe « Louvri ak » pandan tan kenbe a. Yon peze pi kout pa fè anyen.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou peze « Louvri ak » de fwa nan delè peze a.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Dirije anwo</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Dirije anba</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Dirije agoch</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Dirije adwat</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, men goch</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, men dwat</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Pwentè {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Pwentè {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Pwentè {0} manyen</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Pwentè {0} klike</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Konbyen ou dwe pouse yon kontwòl direksyon anvan seleksyon an deplase. Yon bouton oswa yon lòt antre limen oswa etenn deplase l touswit.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Zòn mò aks-a-bouton {0}</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Deplase yon aks sou nenpòt aparèy ki atribiye ak plas sa a</value></data>
@@ -5335,6 +5914,18 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè delè peze a fini apre yon sèl peze « Louvri ak ». Yon dezyèm peze nan delè a anile l.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. « Louvri lè » deside kijan peze li louvri epi fèmen meni an, epi « Dirije ak » sèlman deplase seleksyon an. Vid vle di « Dirije ak » louvri meni an.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Sipèpozisyon an bay lis aparèy asiyen ki pa konekte yo, ak non paj Aparèy la montre yo, epi li di Tout konekte lè okenn pa manke.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Sipèpozisyon ekran {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Ajoute sipèpozisyon</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Plas ki pi ba ki gen yon koulè</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zoum</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Pa gen imaj chwazi.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Pa gen koulè ba limyè DualShock 4 oswa DualSense pou montre.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Sipèpozisyon</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Chak sipèpozisyon</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Aktive oswa dezaktive sipèpozisyon ekran {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Aktive oswa dezaktive viz</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Aktive oswa dezaktive viz {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Aktive oswa dezaktive loup</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Dezaktive. Okenn pwogram pa ka rive jwenn PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ak {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -5352,7 +5943,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Louvri fichye paramèt li</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Anrejistre. Nan {0}, ajoute {1} anba {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} poko gen fichye paramèt. Ajoute kreye youn.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge pa jwenn okenn pwogram asistan sou PC sa a ki gen fabrikan ki dokimante yon konfigirasyon sou Windows. Copy Settings anba Plis mache pou nenpòt lòt.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge pa jwenn okenn pwogram asistan sou PC sa a ki gen fabrikan ki dokimante yon konfigirasyon sou Windows. Kopye paramèt anba Plis mache pou nenpòt lòt.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge pa t ka verifye pwogram asistan yo: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Pa ajoute.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Ajoute.</value></data>
@@ -5373,8 +5964,14 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge retire nan pwogram sa a. Skill li a rete, paske {0} li skill nan menm dosye a.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge pa ka li paramèt ki nan {0}, kidonk li pa konnen si PadForge ajoute.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Ajoute. PadForge pa t ka li dosye skill li a.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Lòt asistan</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Pou yon asistan ki pa nan lis ki anwo a: Kopye paramèt bay antre pou paramèt MCP li, epi Kopye yon mesaj bay yon ti tèks pou nenpòt chat ki di kijan pou konekte ak kisa pou mande an premye.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Kopye paramèt</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Kopye yon mesaj</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Kopye.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Pa kopye. Windows pa t kite PadForge itilize kalpin nan.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Konekte ak PadForge, pwogram asiyasyon kontwolè ki sou PC mwen an. Se yon sèvè MCP lokal ki mache sou stdio: kòmand lan se {0}, ak agiman --mcp. Kòm paramèt JSON: {1} Yon fwa ou konekte, rele zouti status li an premye, answit mande m kisa mwen vle konfigire, pa egzanp: “Montre m ki kote pou m asiyen gachèt kontwolè mwen.”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Otomatizasyon PadForge dezaktive kounye a: aktive l an premye nan PadForge anba Ekstra, Otomatizasyon.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Pwogram ki pèmèt</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Yon pwogram ki vle Read oswa plis mande yon sèl fwa, premye fwa li konekte, epi li jwenn nivo li mande a, jiska nivo ki anwo a. Yon asistan ou ajoute anwo a gen pèmisyon pa sa.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -5385,6 +5982,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Sou PC sa a: {0}. Soti sou wèb la: {1}. Klike pou louvri Otomatizasyon.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Konekte soti sou wèb la: {0}. Klike pou louvri Otomatizasyon.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Asiyasyon SDL</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Li kòm</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Soti nan</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Yon gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Yon joystick. SDL pa gen okenn asiyasyon pou li.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Yon joystick. PadForge li l brit, kidonk asiyasyon SDL la pa itilize.</value></data>
@@ -5477,6 +6077,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Liy lan kenbe kòm pa w nan PadForge.xml epi li genyen priyorite sou tout lòt sous pou aparèy sa a. Retire pa m remete ansyen liy lan ak ansyen liy yo.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Liy yo kenbe kòm pa w nan PadForge.xml epi yo genyen priyorite pou aparèy yo sou tout lòt sous. Efase, anba Plis nan liy Baz done kontwolè a, retire yo.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} liy pou Windows.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} liy pou Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Tout {0:N0} yo ap ajoute. PadForge kenbe jiska {1:N0} liy pa w.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Li ap ajoute. PadForge kenbe jiska {1:N0} liy pa w.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>{0:N0} liy pa w kenbe kounye a, kidonk {1:N0} nan sa yo ap ajoute epi {2:N0} p ap ajoute.</value></data>
@@ -5498,12 +6099,15 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Liy ou ajoute isit la, oswa ou kole sou kat Asiyasyon SDL yon aparèy, genyen priyorite pou aparèy yo sou tout lòt sous epi yo rete apre reyinisyalizasyon an.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Ajoute liy soti nan yon fichye oswa kalpin nan…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} liy, pa w yo pase devan tout lòt sous.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} liy, pa w yo gen priyorite sou tout lòt sous.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Poko genyen.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Varyab SDL_GAMECONTROLLERCONFIG ou a gen {0} liy PadForge pa kenbe. Ajoute liy soti nan yon fichye oswa kalpin nan louvri ak yo.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Varyab SDL_GAMECONTROLLERCONFIG ou a gen {0} liy PadForge pa kenbe. Ajoute liy soti nan yon fichye oswa kalpin nan louvri ak li.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>An sèvis touswit.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Telechaje sou</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS sèlman. Sou yon adrès ki pa pa kominote a, PadForge pran nouvo liy sèlman.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Chanje…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Itilize fichye kominote a</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Limen</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asistan sou wèb la</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tinèl</value></data>
@@ -5543,6 +6147,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Pèmèt {0}, poko itilize.</value></data>
   <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Revoke</value></data>
   <data name="Web_Footnote" xml:space="preserve"><value>PadForge telechaje yon pwogram tinèl sèlman pou ChatGPT Secure MCP Tunnel. Yon asistan wèb travay nan nivo ki anwo a.</value></data>
+  <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Pèmèt {0} travay ak PadForge apati web la?</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>Koneksyon li retounen sou {0}.</value></data>
   <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>Li rele tèt li {0}.</value></data>
   <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Pèmèt sèlman si paj koneksyon li montre kòd sa a:</value></data>
@@ -5572,14 +6177,28 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Bibliyotèk PadForge la enstale pou {0} epi li ajou. Yon script kòmanse ak {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Bibliyotèk PadForge pou {0} diferan de kopi PadForge sa a.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>Bibliyotèk PadForge la pa enstale pou {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>Bibliyotèk PadForge la ajou pou {0}. Kopi pou {1} la diferan de pa PadForge sa a.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Bibliyotèk PadForge la ajou pou {0} epi li pa enstale pou {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Bibliyotèk PadForge la pou {0} diferan de kopi PadForge sa a, epi li pa enstale pou {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Bibliyotèk PadForge la ajou pou {0}. Kopi pou {1} la diferan de pa PadForge sa a, epi li pa enstale pou {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID script</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Script yo rele kontwòl li yo {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Script yo rele touch li yo KeyA, KeySpace, KeyLeftShift ak lòt konsa, epi chak touch pa kòd li, Vk0 rive Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} sou rezo sa a depi {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} mande, sou rezo sa a soti nan {1}, ak kle ou te fè jodi a.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} mande, sou rezo sa a soti nan {1}, ak kle ou te fè nan dat {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Rive jwenn PadForge depi rezo sa a</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Yon asistan sou yon lòt PC nan rezo sa a rive jwenn PadForge ak yon kle ou fè isit la, san pwogram tinèl ni kont deyò. Lè ou aktive sa, li mande w anvan.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Jwenn aksè PadForge apati rezo sa a?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pwogram èd PadForge la mache ak menm dwa ak PadForge epi li koute sou adrès rezo PC sa a. PadForge kite pò li a louvri sou rezo prive sèlman. Yon asistan sou yon lòt PC antre sèlman ak yon kle ou fè isit la. Apèl yo ak kle yo travèse rezo a san chifreman.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Yon nouvo vèsyon ki siyen ak menm kle sètifika {0} an rekòmanse san Apwouve epi rekòmanse. Nenpòt lòt chanjman mande w anvan.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Te pran yon nouvo vèsyon ki siyen ak menm kle sètifika a</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Adrès</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge pran yon adrès jiska 2,048 karaktè ki kòmanse ak https:// epi ki nonmen yon sèvè, sou pò pa defo a, san non itilizatè, modpas oswa pati apre #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Rive jwenn PadForge depi wèb la</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Yon asistan ki mache sou yon sit web rive jwenn PadForge atravè yon pwogram tinèl sou PC sa a. Lè ou aktive sa, li mande w anvan.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Jwenn aksè PadForge apati web la?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge lanse yon pwogram èd ki mache ak menm dwa ak PadForge epi ki koute sou PC sa a sèlman, epi pwogram tinèl ou chwazi a ba l yon adrès piblik. Yon asistan web antre sèlman apre ou pèmèt koneksyon li sou kat kesyon PadForge la, epi li travay nan nivo ki anwo a.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Pò</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Chanje…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Apèl yo ak kle yo travèse rezo sa a san chifreman. Règ Windows Firewall PadForge kreye pou pò sa a nonmen rezo prive sèlman.</value></data>
@@ -5592,21 +6211,88 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Net_Keys_Label" xml:space="preserve"><value>Asistan sou rezo sa a</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Kle li te fèt {1}, dènye itilizasyon {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Kle li te fèt {1}, poko itilize.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>jodi a a {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} a {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>a {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Chak asistan resevwa pwòp kle pa li, ak yon non ak yon nivo jiska sa ki anwo a. Kle a parèt yon sèl fwa. Lè ou fè l isit la, se konsantman ou, kidonk premye apèl li pa mande w anyen.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Ajoute yon asistan rezo…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Ajoute yon asistan rezo</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Bay lòt PC a oswa asistan li a yon non, epi chwazi sa li gen dwa fè. PadForge fè kle li apre sa.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Non</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Nivo</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Fè kle</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Ba l yon non.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge kenbe {0} kle rezo pou pi plis. Anile youn anvan.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Kle pou {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Li montre sa yon sèl fwa. PadForge kenbe sèlman hash li, kidonk kopye l kounye a. Anile anba Asistan sou rezo sa a fini l.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Kle</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Pou</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Nenpòt lòt sèvè</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Oswa Nenpòt lòt sèvè, pou adrès la ak antèt pou kole nan paramèt li.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Sa pou kole</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Egzekite l nan yon tèminal sou lòt PC a.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Ajoute yon sèvè MCP sou HTTP nan paramèt host la ak adrès sa a ak antèt sa a.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Antèt</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Fèt</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Chanje pò a</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Chwazi yon pò ant 1024 ak 49151. Adrès chak asistan anrejistre a gen pò a ladan l, kidonk ajoute chak asistan ankò apre chanjman an.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Tape yon pò ant 1024 ak 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Aksè</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Tout PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Sèlman pwòp aparèy li ak sa yo</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Chwazi aparèy…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Kontwole pwòp aparèy li yo ak {0}. Li toujou li tout aparèy.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Kontwole pwòp aparèy li yo sèlman. Li toujou li tout aparèy.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Kòmand ki soti nan liy kòmand lan toujou rive jwenn PadForge, menm jan yo fè pou tout pwogram.</value></data>
+  <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Li mande pou kontwole sèlman pwòp aparèy li.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Li mande yon sèl fwa. Ou ka retire l oswa chanje aksè li sou paj Otomatizasyon an.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Chwazi aparèy</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} ka kontwole pwòp aparèy li ak sa ou make yo. Li toujou li tout aparèy.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Pa gen aparèy sou paj Aparèy yo.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Ap mache, epi tunnel-client di li pare. Li demare ankò ak PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Ap mache. tunnel-client pa di li pare kounye a.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>N ap telechaje tunnel-client OpenAI a epi n ap verifye l ak sòm SHA-256 vèsyon li a.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Yo pa t ka telechaje tunnel-client: {0}. Chwazi tinèl la ankò pou eseye ankò.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Kole yon kle runtime ak yon ID tinèl anba a, epi tinèl la ap demare.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>tunnel-client OpenAI a poko sou PC sa a. Chwazi tinèl la ankò pou telechaje l.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Kle egzekisyon</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Restricted, ak Tunnels Read ak Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Fè youn</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>ID tinèl</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Answit ajoute tinèl sa a nan ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Louvri ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge kenbe kle a chifre pou ou sèlman. Yon bwat vid bliye l. ChatGPT travay nan nivo ki anwo a.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Kle a pa t kenbe: pwogram èd web PadForge la p ap mache, e se li sèlman ki ka chifre kle a pou ou.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Kle a pa t kenbe: pwogram èd web PadForge la te fini anvan li chifre kle a. Kole l ankò.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Kle a pa t kenbe: Windows pa t ka chifre l pou ou. Kole l ankò.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Reponn depi yon lòt aparèy</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Reponn kesyon PadForge yo apati yon telefòn oswa yon lòt PC pandan ou lwen PC sa a.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Mache sou rezo sa a sèlman, atravè adrès kontwolè web la.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Asosye yon aparèy…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Asosye {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Dènye repons {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>jodi a a {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>a {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} a {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Aparèy san non</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Asosye yon aparèy</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Kòd pou eskane ak kamera aparèy la</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Kache devan kaptire ekran, pou se ou sèlman ki ka eskane l.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Oswa louvri {0} sou aparèy la epi tape kòd sa a:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Kòd la mache yon sèl fwa, jiska {0}. Senk move esè fèmen l, epi kòd QR a toujou mache.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>N ap demare adrès kontwolè web la…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Paj la pa ka louvri: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>PC sa a pa gen adrès sou yon rezo prive.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows pa t vle kache fenèt sa a devan kaptire ekran, kidonk li pa montre okenn kòd.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Kòd yo tape a fèmen apre senk move esè. Kòd QR a toujou mache jiska {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kòd la ekspire. Asosye yon aparèy fè yon nouvo.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge kenbe {0} kle rezo pou pi plis. Anile l anvan.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge pa t ka anrejistre twous plugin lan.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktivite {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Son{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikòn{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Yo sote {0:N0} liy pou lòt sistèm.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Yo sote {0:N0} liy pou yon lòt sistèm.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows pa t demare l.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Li pa t fini nan {0} segonn.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Li fini ak kòd {0} san bay okenn rezon.</value></data>
@@ -5651,26 +6337,97 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Menm nivo ki pi dousman an pran plis pase sa sou PC sa a, kidonk li chwazi nivo ki pi dousman an.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Yon jwèt an plen ekran eksklizif kache “{0}” sou {1}. Mete jwèt la an mòd fenèt oswa san bòdi.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pa gen okenn pad ki chwazi. Chwazi youn anba Pads, oswa fè youn ak Nouvo pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad ou te chwazi a pa la ankò. Chwazi yon lòt anba Pad yo.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motè a kanpe. Pad la ap parèt lè li demare.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ekran prensipal la</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekran {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad yo</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Poko gen pad. Nouvo pad fè youn apati yon modèl de baz epi li louvri Arrange sou ekran an.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nouvo pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad ki parèt</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Chak pwofil kenbe pa li. Yon pad ou fè ak Nouvo pad vin pad ki parèt la.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Okenn</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad ki retire</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Non pad la</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Ranje</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopi {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Retire pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Retire “{0}”? Pwofil sa yo montre l: {1}. Apre sa, yo p ap montre okenn pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Aparans</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opasite</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Jan kontwòl yo solid lè yo an repo. Yon kontwòl ou peze limen ak tout fòs li.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Vin pal lè l inaktif</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad la efase apre tan sa a san manyen. Premye manyen an fè l tounen.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Vin pal pandan yon lòt aparèy ap jwe</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad la efase pandan yon lòt aparèy sou menm kontwolè vityèl la ap voye antre, tankou pad entegre yon aparèy pòtab.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Gwosè</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etikèt</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Jan l ekri a</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Okenn</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Swiv asiyasyon an</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Swiv asiyasyon an montre sa chak kontwòl fè sou kontwolè li asiyen ladan l, ak pwòp senbòl kontwolè sa a.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Sansasyon</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nouvo joystick</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Flotan</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fiks</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Uit direksyon</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Kat direksyon</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nouvo pad ak Arrange bay nouvo stick ak D-pad paramèt sa yo. Yon kontwòl ki deja plase kenbe pa li, e se Arrange ki chanje l.</value></data>
-  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad la se ranje Touch Controller la sou [Aparèy], asiyen tankou nenpòt kontwolè.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ak Touch Controller (pandan w kenbe) se etap nan [Makwo ak meni] yon kontwolè.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Glise ant bouton yo</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Yon pous ki glise sot sou yon bouton al sou yon lòt lage premye a epi peze dezyèm nan.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Son lè w peze</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Vibrasyon lè w peze</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Yon ti vibrasyon kout sou aparèy vibrasyon ki asiyen ak menm kontwolè vityèl la, tankou pad entegre yon aparèy pòtab.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Afichaj</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Kache nan anrejistreman yo</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad la rete sou ekran an, men li pa parèt nan kaptire ekran, anrejistreman ak difizyon.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Jès Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Louvri paramèt manyen</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Jès twa ak kat dwèt Windows yo aji sou tout fenèt, menm sou yon pad. Etenn yo nan paramèt manyen Windows. Pad depa yo kenbe kontwòl yo lwen bò gòch ak bò dwat ekran an, kote Windows pran glisman sou bò yo.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad la se ranje Kontwolè manyen an sou [Aparèy], asiyen tankou nenpòt kontwolè.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Aktive oswa dezaktive kontwolè manyen, Montre pad kontwolè manyen ak Kontwolè manyen (pandan w kenbe) se etap nan [Makwo ak meni] yon kontwolè.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad la parèt anlè jwèt an mòd fenèt ak san bòdi. Yon jwèt an plen ekran eksklizif kache l, kidonk mete l an mòd fenèt oswa san bòdi.</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Manèt konplè</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad kous</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pad pòtab</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Zòn manyen</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Manyen</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Kache</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Chanje pad</value></data>
-  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Limen oswa etenn Touch Controller nan pwofil k ap sèvi a. Konfigire l nan paj Touch Controller la.</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Limen oswa etenn Kontwolè manyen an nan pwofil k ap sèvi a. Konfigire l nan paj Kontwolè manyen an.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Montre pad kontwolè manyen</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Montre yon pad sou Kontwolè manyen an epi aktive l: pad ki gen yon non, pwochen pad la oswa pad anvan an.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Montre pad kontwolè manyen: {0}</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad pa non</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad swivan</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anvan</value></data>
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (pandan w kenbe)</value></data>
-  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Montre pad Touch Controller la pandan w kenbe makwo sa a. Konfigire l nan paj Touch Controller la.</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Montre pad Kontwolè manyen an pandan w kenbe makwo sa a. Konfigire l nan paj Kontwolè manyen an.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ranje</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Bouton</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Joystick</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Joystick goch</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Joystick dwat</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Gachèt</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Deplase zouti sa yo</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Kadriyaj</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Ajisteman otomatik</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Abandone pwòp aranjman ekran sa a epi ajiste pad la isit apati aranjman ki fèt pou lòt fason pou kenbe ekran an.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Fini</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Won</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Glise</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Peze</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etikèt</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Ajiste pou ekran sa a. Deplase yon kontwòl pou ranje l isit.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Ajoute omwen yon kontwòl anvan.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Yon pad kenbe {0} kontwòl pou pi plis.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad la pa t sove.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Montre {0} imaj: {1} × {2} ms, jiskaske pwochen makwo montre oswa makwo mòd</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Enpòte pwofil</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, yon fichye {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Li vin pwofil {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Enpòte</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Si ou pouse {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Si ou peze {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Si ou manyen {0}, meni an louvri</value></data>

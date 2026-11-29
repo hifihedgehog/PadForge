@@ -61,6 +61,11 @@
   <!-- ═══ Common ═══ -->
   <data name="Common_Add" xml:space="preserve"><value>Tānaki</value></data>
   <data name="Common_Remove" xml:space="preserve"><value>Toʻo</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Liliu hingoa</value></data>
+  <data name="Common_On" xml:space="preserve"><value>Fakaʻā</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>Tāmateʻi</value></data>
+  <data name="Common_More" xml:space="preserve"><value>Meʻa lahi ange</value></data>
+  <data name="Common_SeeAll" xml:space="preserve"><value>Sio ki he kotoa</value></data>
   <data name="Common_Ready" xml:space="preserve"><value>Mateuteu</value></data>
   <data name="Common_Stopped" xml:space="preserve"><value>Kuo taʻofi</value></data>
   <data name="Common_Running" xml:space="preserve"><value>ʻOku lele</value></data>
@@ -70,7 +75,11 @@
   <data name="Common_Proceed" xml:space="preserve"><value>Hoko atu</value></data>
   <data name="Common_Stop" xml:space="preserve"><value>Taʻofi</value></data>
   <data name="Common_Start" xml:space="preserve"><value>Kamata</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Fakalahi</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Fakasiʻisiʻi</value></data>
   <data name="Common_None" xml:space="preserve"><value>ʻIkai ha meʻa</value></data>
+  <data name="Common_Seconds" xml:space="preserve"><value>sekoni</value></data>
+  <data name="Common_MinutesZeroNever" xml:space="preserve"><value>miniti (0 = ʻikai teitei)</value></data>
   <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
 
   <!-- ═══ Controller Types ═══ -->
@@ -83,31 +92,106 @@
   <!-- ═══ MainWindow ═══ -->
   <data name="Main_ShuttingDown" xml:space="preserve"><value>ʻOku tāpuni ʻa e PadForge…</value></data>
   <data name="Main_StartingUp" xml:space="preserve"><value>ʻOku kamata ʻa e PadForge…</value></data>
+  <data name="AddController_Title" xml:space="preserve"><value>Tānaki ha controller</value></data>
+  <data name="AddController_Subtitle" xml:space="preserve"><value>Fili pe ko e hā ʻe sio ki ai ʻa e ngaahi vaʻinga. ʻOku tānaki ʻa e controller ʻi he taimi pē ʻoku ke lomiʻi ai.</value></data>
+  <data name="AddController_ChooseLater" xml:space="preserve"><value>Fili ʻamui ange</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Fakahaaʻi ʻa e PadForge</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Kuo taʻofi ʻa e misini</value></data>
+  <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>Kuo motuhi ʻa e {0}</value></data>
+  <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>Kuo motuhi ʻa e {0}. ʻOku ʻikai toe ha naunau ʻo e {1}.</value></data>
+  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0}</value></data>
+  <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Kuo motuhi ha naunau ʻe {0}: {1}</value></data>
+  <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Kuo fakafehokotaki ha naunau ʻe {0}: {1}</value></data>
+  <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Naʻe motuhi ʻa e {0} ʻo tuʻo {1} ʻi ha miniti ʻe taha</value></data>
+  <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>Kuo foki mai ʻa e {0}</value></data>
+  <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Kuo foki mai ha naunau ʻe {0}: {1}</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>ʻOku toʻo ʻa e HIDMaestro…</value></data>
   <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>Kuo toʻo ʻa e HIDMaestro.</value></data>
   <data name="Status_RemovingBthPS3" xml:space="preserve"><value>ʻOku toʻo ʻa e BthPS3…</value></data>
   <data name="Status_BthPS3Removed" xml:space="preserve"><value>Kuo toʻo ʻa e BthPS3.</value></data>
   <data name="Status_BthPS3RemovalBlocked_Format" xml:space="preserve"><value>Kuo taʻofi hono toʻo ʻo e BthPS3. {0}</value></data>
+  <data name="Status_SDL3NotFoundDownloadAgain" xml:space="preserve"><value>SDL3.dll not found. Toe hiki mai ʻa e PadForge.</value></data>
+  <data name="Status_ProfileSetupSaved_Format" xml:space="preserve"><value>ʻOku maʻu he taimí ni ʻe he profile “{0}” ʻa e fokotuʻutuʻu lolotongá.</value></data>
 
   <!-- ═══ MainWindow Status Messages ═══ -->
   <data name="Status_EngineStarted" xml:space="preserve"><value>Kuo kamata ʻa e misini.</value></data>
   <data name="Status_EngineStopped" xml:space="preserve"><value>Kuo taʻofi ʻa e misini.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Fehalaaki: {0}</value></data>
+  <data name="Status_DeviceFailed" xml:space="preserve"><value>Naʻe ʻikai lava ke fakaava, lau pe fakafehokotaki ha naunau. ʻOku fakahingoa ia ʻi he log ʻo e siviʻi.</value></data>
+  <data name="Status_SlotFailed_Format" xml:space="preserve"><value>Naʻe maʻu ʻe {0} ha fehalaaki. ʻOku ʻi he log ʻo e siviʻi ʻa e tupuʻanga.</value></data>
+  <data name="Status_EngineFailed" xml:space="preserve"><value>Naʻe maʻu ʻe he misini input ha fehalaaki. ʻOku ʻi he log ʻo e siviʻi ʻa e tupuʻanga.</value></data>
+  <data name="Status_SdlFailed" xml:space="preserve"><value>Naʻe ʻikai lava ke kamata ʻa e SDL. ʻOku ʻi he log ʻo e siviʻi ʻa e tupuʻanga.</value></data>
+  <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>Naʻe ʻikai lava ke fokotuʻu ʻa e HIDMaestro. ʻOku ʻi he log ʻo e siviʻi ʻa e tupuʻanga.</value></data>
+  <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (ʻikai fakafehokotaki)</value></data>
+  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Ha naunau ʻoku ʻikai ʻi he peesi Ngaahi naunau</value></data>
 
   <!-- ═══ Dashboard ═══ -->
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Taʻetali</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Feituʻu ala</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Ala</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fufuuʻi</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Fetongi pad</value></data>
+  <data name="Settings_Group_General" xml:space="preserve"><value>Fakalūkufua</value></data>
+  <data name="Settings_Group_Drivers" xml:space="preserve"><value>Ngaahi driver</value></data>
 
   <!-- ═══ Settings ═══ -->
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Maama</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Fakapoʻuli</value></data>
+  <data name="Settings_ThemeNew" xml:space="preserve"><value>Tēma foʻou…</value></data>
+  <data name="Settings_ThemeAdd" xml:space="preserve"><value>Tānaki ha tēma…</value></data>
+  <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Tauhi ha tatau…</value></data>
+  <data name="Settings_ThemeEdit" xml:space="preserve"><value>Liliu tēma</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Matapā</value></data>
+  <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>ʻOku lele ʻa e PadForge mei he {0}.</value></data>
+  <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Fakafoʻou he taimí ni</value></data>
+  <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>ʻOku fakafoʻou…</value></data>
+  <data name="ControllerDatabase_NothingChangedAt_Format" xml:space="preserve"><value>Kuo ʻikai liliu ʻa e faile ʻi he {0} talu mei he fakafoʻou fakamuimuí.</value></data>
+  <data name="ControllerDatabase_NoNetwork_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻo aʻu ki GitHub: {0}</value></data>
+  <data name="ControllerDatabase_NoNetworkAt_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻo aʻu ki {0}: {1}</value></data>
+  <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>Naʻe fakafisi ʻa PadForge ki he tali ʻa GitHub. Naʻe ʻikai liliu ha meʻa.</value></data>
+  <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>Naʻe fakafisi ʻa PadForge ki he tali mei he {0}. Naʻe ʻikai liliu ha meʻa.</value></data>
+  <data name="Settings_HidHideOptions" xml:space="preserve"><value>Ngaahi fili HidHide</value></data>
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Toʻo ʻa e BthPS3</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>ʻOku kei ʻi he PC ko ʻení.</value></data>
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
   <data name="Settings_SteamVR" xml:space="preserve"><value>SteamVR</value></data>
+  <data name="Settings_RecordProblem" xml:space="preserve"><value>Lekooti ha palopalema</value></data>
+  <data name="Settings_RecordProblem_Start" xml:space="preserve"><value>Kamata lekooti</value></data>
+  <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>Taʻofi lekooti ({0})</value></data>
+  <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>ʻOku tohi ʻa e fakanounou…</value></data>
+  <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Kuo tauhi {0}</value></data>
+  <data name="Settings_RecordProblem_FileError_Format" xml:space="preserve"><value>Naʻe ʻikai kamata ʻa e lekooti. {0}</value></data>
+  <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>ʻOku kei fakaʻosi ʻa e lekooti fakamuimuí.</value></data>
+  <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Ko e hā ke lekooti</value></data>
+  <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Ki ha palopalema ʻoku hoko tuʻo taha ʻi he efiafi.</value></data>
+  <data name="Recording_Part_Summary" xml:space="preserve"><value>Fakanounou</value></data>
+  <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Fokotuʻutuʻu mo e ngaahi naunau</value></data>
+  <data name="Recording_Part_WindowAndErrors" xml:space="preserve"><value>Matapā mo e ngaahi fehalaaki</value></data>
+  <data name="Review_Title" xml:space="preserve"><value>Lau hoʻo lekooti</value></data>
+  <data name="Review_Span_Format" xml:space="preserve"><value>{0} ki he {1}, {2}. {3}</value></data>
+  <data name="Review_OneMinute" xml:space="preserve"><value>miniti ʻe 1</value></data>
+  <data name="Review_Minutes_Format" xml:space="preserve"><value>miniti ʻe {0}</value></data>
+  <data name="Review_OneSecond" xml:space="preserve"><value>sekoni ʻe 1</value></data>
+  <data name="Review_Seconds_Format" xml:space="preserve"><value>sekoni ʻe {0}</value></data>
+  <data name="Review_Stop_User" xml:space="preserve"><value>Naʻe taʻofi ʻe koe.</value></data>
+  <data name="Review_Stop_Time_Format" xml:space="preserve"><value>Naʻe taʻofi pē ia ʻi he {0}.</value></data>
+  <data name="Review_Stop_Macro" xml:space="preserve"><value>Naʻe taʻofi ʻe ha macro.</value></data>
+  <data name="Review_Stop_Assistant" xml:space="preserve"><value>Naʻe taʻofi ʻe he tokoni naʻa ne kamataʻi ia.</value></data>
+  <data name="Review_Stop_Closed" xml:space="preserve"><value>Naʻe taʻofi ʻi he tāpuni ʻa e PadForge.</value></data>
+  <data name="Review_Show_Format" xml:space="preserve"><value>Fakaʻaliʻali {0}</value></data>
+  <data name="Review_NotRecorded" xml:space="preserve"><value>ʻikai lekooti</value></data>
+  <data name="Review_Delete" xml:space="preserve"><value>Tamateʻi</value></data>
+  <data name="Review_Copied" xml:space="preserve"><value>Kuo kopi</value></data>
+  <data name="Review_Save" xml:space="preserve"><value>Tauhi…</value></data>
+  <data name="Review_SaveTitle" xml:space="preserve"><value>Tauhi ʻa e lekooti</value></data>
+  <data name="Review_SaveFilter" xml:space="preserve"><value>Ngaahi faile Zip</value></data>
+  <data name="Review_SaveFailed_Format" xml:space="preserve"><value>Naʻe ʻikai tauhi. {0}</value></data>
+  <data name="Review_SizeKB_Format" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="Review_SizeMB_Format" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>ʻOku tatali kiate koe ha lekooti palopalema mei he {0} ke ke lau.</value></data>
+  <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Vakaiʻi</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Lea</value></data>
 
   <!-- ═══ About ═══ -->
@@ -117,6 +201,30 @@
   <data name="About_ModernWpf" xml:space="preserve"><value>WPF UI</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
+  <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
+  <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
+  <data name="About_License_Bsd3" xml:space="preserve"><value>BSD 3-Clause</value></data>
+  <data name="About_License_Bsd2" xml:space="preserve"><value>BSD 2-Clause</value></data>
+  <data name="About_License_Bsl1" xml:space="preserve"><value>BSL-1.0</value></data>
+  <data name="About_License_Isc" xml:space="preserve"><value>ISC</value></data>
+  <data name="About_License_Mpl2" xml:space="preserve"><value>MPL-2.0</value></data>
+  <data name="About_License_Unlicense" xml:space="preserve"><value>Unlicense</value></data>
+  <data name="About_License_Zlib" xml:space="preserve"><value>zlib</value></data>
+  <data name="About_License_Gpl2" xml:space="preserve"><value>GPL-2.0</value></data>
+  <data name="About_License_Gpl2OrLater" xml:space="preserve"><value>GPL-2.0-or-later</value></data>
+  <data name="About_License_Gpl3" xml:space="preserve"><value>GPL-3.0</value></data>
+  <data name="About_License_Gpl3OrLater" xml:space="preserve"><value>GPL-3.0-or-later</value></data>
+  <data name="About_License_Agpl3" xml:space="preserve"><value>AGPL-3.0</value></data>
+  <data name="About_License_Lgpl21OrLater" xml:space="preserve"><value>LGPL-2.1-or-later</value></data>
+  <data name="About_License_Lgpl3" xml:space="preserve"><value>LGPL-3.0</value></data>
+  <data name="About_License_Lgpl3OrLater" xml:space="preserve"><value>LGPL-3.0-or-later</value></data>
+  <data name="About_License_CcByNcSa4" xml:space="preserve"><value>CC BY-NC-SA 4.0</value></data>
+  <data name="About_License_CcBy3" xml:space="preserve"><value>CC BY 3.0</value></data>
+  <data name="About_License_CcBy2" xml:space="preserve"><value>CC BY 2.0</value></data>
+  <data name="About_License_CcBySa2" xml:space="preserve"><value>CC BY-SA 2.0</value></data>
+  <data name="About_License_Ofl" xml:space="preserve"><value>OFL-1.1</value></data>
+  <data name="About_License_CgTrader" xml:space="preserve"><value>CGTrader Royalty Free</value></data>
+  <data name="About_License_WyvrnEula" xml:space="preserve"><value>Wyvrn EULA</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -136,6 +244,8 @@
   <data name="MacroAction_RunProgram_Path" xml:space="preserve"><value>Polokalama</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(ʻikai ha tohi)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Tohi</value></data>
+  <data name="Devices_IdleDisconnectNever" xml:space="preserve"><value>Ko e 0 ʻoku ʻuhinga ki he ʻikai ʻaupito</value></data>
+  <data name="Devices_FlydigiScreen" xml:space="preserve"><value>Sikilini ʻo e controller…</value></data>
   <data name="DreamcastScreen_Mode_Label" xml:space="preserve"><value>Fakahā</value></data>
   <data name="DreamcastScreen_Mode_ProfileName" xml:space="preserve"><value>Hingoa ʻo e profile</value></data>
   <data name="DreamcastScreen_Mode_ProfileNumber" xml:space="preserve"><value>Fika ʻo e profile</value></data>
@@ -146,13 +256,21 @@
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Fili ha fakatātā…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>Fili ha fakatātā ki he {0}…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Toʻo ʻa e fakatātā ʻo e profile</value></data>
+  <data name="FlydigiScreen_Title" xml:space="preserve"><value>Sikilini ʻo e controller</value></data>
   <data name="DevObj_ConsumerPower" xml:space="preserve"><value>Ivi</value></data>
   <data name="DevObj_ConsumerMediaStop" xml:space="preserve"><value>Taʻofi</value></data>
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Kumi</value></data>
   <data name="DevObj_ConsumerBrowserRefresh" xml:space="preserve"><value>Fakafoʻou</value></data>
   <!-- ═══ Devices ═══ -->
   <data name="Devices_Title" xml:space="preserve"><value>Ngaahi naunau</value></data>
+  <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} kuo fehokotaki</value></data>
   <data name="Devices_POV" xml:space="preserve"><value>POV </value></data>
+  <data name="Devices_Caps_OneAxis" xml:space="preserve"><value>axis ʻe 1</value></data>
+  <data name="Devices_Caps_Axes_Format" xml:space="preserve"><value>axis ʻe {0}</value></data>
+  <data name="Devices_Caps_OneButton" xml:space="preserve"><value>button ʻe 1</value></data>
+  <data name="Devices_Caps_Buttons_Format" xml:space="preserve"><value>button ʻe {0}</value></data>
+  <data name="Devices_Caps_OnePov" xml:space="preserve"><value>POV ʻe 1</value></data>
+  <data name="Devices_Caps_Povs_Format" xml:space="preserve"><value>POV ʻe {0}</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
 
   <!-- ═══ Pad Page ═══ -->
@@ -168,6 +286,7 @@
   <data name="Pad_ConstantTriggerForce_Right" xml:space="preserve"><value>Trigger toʻomataʻu</value></data>
   <data name="Pad_AudioTriggerRumble_LeftTrigger" xml:space="preserve"><value>Trigger toʻohema</value></data>
   <data name="Pad_AudioTriggerRumble_RightTrigger" xml:space="preserve"><value>Trigger toʻomataʻu</value></data>
+  <data name="Pad_Scope_Device" xml:space="preserve"><value>Naunau ko ʻeni</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Trigger toʻohema</value></data>
   <data name="Pad_RightTrigger" xml:space="preserve"><value>Trigger toʻomataʻu</value></data>
@@ -176,15 +295,77 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Maama</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Maama</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>ʻOku ʻalu hangatonu ʻa e ngaahi lanu ki he {0}. ʻOku ne tauhi ʻa e fakatātā taki taha ʻi heʻene manatu ʻaʻana, ko ia ʻoku ʻikai hā ʻa e ngaahi lanu ʻoku liliu, hangē ko e takai ʻa e lanu pe ngaahi lanu ʻoku muimui ki he leʻo. ʻOku hā ʻa e lanu ʻoku tuʻu maʻu.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>ʻOku ʻalu hangatonu ʻa e ngaahi lanu ki he {0}. ʻOku ʻikai aʻu ki ai ʻa e ngaahi lanu ʻoku liliu, hangē ko e takai ʻa e lanu pe ngaahi lanu ʻoku muimui ki he leʻo. ʻOku aʻu ki ai ʻa e lanu ʻoku tuʻu maʻu.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>ʻOku ʻalu hangatonu ʻa e ngaahi lanu ki he {0}. ʻOku ne tauhi ʻa e fakatātā taki taha ʻi heʻene manatu ʻaʻana, ko ia ʻoku ʻikai hā ʻa e ngaahi lanu ʻoku liliu, hangē ko e takai ʻa e lanu pe ngaahi lanu ʻoku muimui ki he leʻo. ʻOku hā ʻa e lanu ʻoku tuʻu maʻu. ʻOku tohi ʻe he ʻuluaki fakatātā ʻi ʻolunga ʻi he ngaahi effect kuo tauhi ʻi he keyboard, pea ʻoku ʻikai toe foki mai ʻa e ngaahi effect motuʻa.</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>ʻOku fakafehokotaki ʻa e naunau ni pea naʻe ʻikai ke ne tali ʻa e ngaahi lanu ʻa PadForge. ʻOku toe feinga ʻa PadForge ʻi he miniti kotoa pē.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>ʻOku fakaava ʻe ha polokalama kehe ʻa e naunau ni, ko ia ʻoku ʻikai lava ʻe PadForge ʻo fakamaama ia. ʻE fakamaama ia ʻe PadForge ʻi he tāpuni ʻa e polokalama ko ia.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>ʻOku fakamaama ʻe {0} ʻa e naunau ni lolotonga ʻene lele. Lolotonga ʻoku ʻikai lele ʻa {0}, ʻoku fakamaama ia ʻe PadForge ʻiate ia pē.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>ʻOku ʻalu ʻa e ngaahi lanu ʻo fou ʻi he SDK Server ʻa OpenRGB. Lolotonga ʻoku ʻikai lele ʻa OpenRGB, ʻoku fakamaama ʻe PadForge ʻa e naunau ni ʻiate ia pē.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>ʻOku ʻalu ʻa e ngaahi lanu ʻo fou ʻi he SDK Server ʻa OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>ʻOku lele ʻa {0} pea naʻe ʻikai ke ne tuku ʻa PadForge ke fakamaama hono ngaahi naunau. ʻOku hokohoko atu ʻa PadForge ʻo kole.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_PlayerLed_All" xml:space="preserve"><value>Kotoa</value></data>
   <data name="Pad_Lighting_PlayerLed_Brightness_High" xml:space="preserve"><value>Māʻolunga</value></data>
   <data name="Pad_Lighting_PlayerLed_Brightness_Medium" xml:space="preserve"><value>Lotoloto</value></data>
   <data name="Pad_Lighting_PlayerLed_Brightness_Low" xml:space="preserve"><value>Māʻulalo</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Lanu ʻo e sikilini</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Feituʻu ʻo e sikilini</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Sikilini kotoa</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ʻOlunga toʻohema</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>ʻOlunga</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>ʻOlunga toʻomataʻu</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Toʻohema</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Lotoloto</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Toʻomataʻu</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Lalo toʻohema</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Lalo</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Lalo toʻomataʻu</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Kauʻā toʻohema</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Kauʻā ʻolunga</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Fālahi</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Māʻolunga</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Lanu</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Lanu lahi taha</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>ʻOku puke ʻe Windows ʻa e sikilini he taimi ni, ko ia ʻoku tauhi ʻe he maama hono lanu fakamuimui.</value></data>
 
   <!-- v3.2+ Input Reactive overlay (separate dropdown layered on top of base mode) -->
 
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Tānaki ha lanu</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Lanu ʻo e ngaahi kī</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Fili ha ngaahi kī ʻi he fakatātā, pe lomiʻi kinautolu ʻi he keyboard, pea ʻoatu ha lanu kiate kinautolu. ʻE lava ke maʻu ʻe he laea shift taki taha hono ngaahi lanu ʻoʻona, ʻoku hā lolotonga ʻoku ngāue ʻa e laea.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Fili ha ngaahi feituʻu pea ʻoatu ha lanu kiate kinautolu. ʻE lava ke maʻu ʻe he laea shift taki taha hono ngaahi lanu ʻoʻona, ʻoku hā lolotonga ʻoku ngāue ʻa e laea.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Toʻo ʻa e ngaahi lanu mei he laea kotoa pē.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Ngaahi maama kehe</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Ko e meʻa ʻoku fakahā ʻe he ngaahi maama ʻoku ʻikai hanau lanu ʻoʻonautolu ʻi he laea ni.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Lanu ʻo e laea {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Lanu ʻe taha</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Lomiʻi ha ngaahi kī ke fili honau ngaahi maama, pea toe lomiʻi ha kī kuo fili ke toʻo ia. ʻOku hoko atu ʻa e Ctrl+Tab.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>ʻIkai ha maama kuo fili. Lomiʻi pe toho ʻi he fakatātā ke fili ha ngaahi maama.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Kuo fili: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Kī kotoa</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Kī F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Kauʻā</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Kauʻā {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Maama kotoa</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Fili ʻaki hono lomi ʻa e ngaahi kī</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>ʻOatu ki he ngaahi maama kuo fili ʻa e lanu ʻi ʻolunga.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Toʻo ʻa e lanu</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Toʻo ʻa e ngaahi lanu ʻo e ngaahi maama kuo fili ʻi he laea ni, ke nau fakahā ʻa e meʻa ʻoku pehē ʻe he Ngaahi maama kehe.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Toʻo ʻa e lanu kotoa</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Toʻo ʻa e lanu kotoa mei he laea ni pea fakafoki ʻa e Ngaahi maama kehe ki he anga ʻoku kamata ai ʻa e laea.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Kī {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Maama {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} mei {2}</value></data>
+  <data name="ManageProfiles_ProblemNotChecked_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo vakaiʻi ʻa e preset ni: {0}</value></data>
+  <data name="ManageProfiles_StatusChecking" xml:space="preserve"><value>ʻOku vakaiʻi ʻa e preset…</value></data>
+  <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="ImportFromDevice_StatusFoundOne" xml:space="preserve"><value>Naʻe maʻu ha interface HID ʻe 1.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>ʻIkai ha meʻa</value></data>
@@ -200,6 +381,7 @@
   <data name="Pad_Row_Down" xml:space="preserve"><value>Lalo</value></data>
   <data name="Pad_Row_Modifier" xml:space="preserve"><value>Fakaliliu</value></data>
   <data name="Pad_Row_TrimStick" xml:space="preserve"><value>Sitiki fakatonutonu</value></data>
+  <data name="Pad_Value_Percent_Format" xml:space="preserve"><value>{0}%</value></data>
   <data name="Pad_Half" xml:space="preserve"><value>Vaeua</value></data>
   <!-- Merge-mapping UI (Issue #61): per-source Kind dropdown + Incremental / InvertOnHold controls. -->
   <!-- Combine UI (Issue #61): per-row CombineMode dropdown + Custom formula editor + starter presets. English placeholders pending translation. -->
@@ -214,11 +396,15 @@
   <data name="Pad_Formula_Chip_GreaterOrEqual" xml:space="preserve"><value>Lahi ange pe tatau</value></data>
   <data name="Pad_Formula_Chip_Equal" xml:space="preserve"><value>Tatau mo</value></data>
   <data name="Pad_Formula_Chip_NotEqual" xml:space="preserve"><value>ʻIkai tatau mo</value></data>
+  <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>mo</value></data>
+  <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>pe</value></data>
+  <data name="Pad_Formula_Chip_Not_Face" xml:space="preserve"><value>ʻikai</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>ʻUluaki maʻuʻanga</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Maʻuʻanga hono ua</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Maʻuʻanga hono tolu</value></data>
   <data name="Pad_Formula_Var_PositionD" xml:space="preserve"><value>Maʻuʻanga hono fā</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Toloi</value></data>
+  <data name="Pad_Stick_Center" xml:space="preserve"><value>Lotoloto</value></data>
   <data name="Pad_ScrollUp" xml:space="preserve"><value>ʻOlunga</value></data>
   <data name="Pad_ScrollDown" xml:space="preserve"><value>Lalo</value></data>
   <data name="Pad_ScrollLeft" xml:space="preserve"><value>Toʻohema</value></data>
@@ -228,6 +414,7 @@
   <data name="Macro_Name" xml:space="preserve"><value>Hingoa</value></data>
   <data name="Macro_Always" xml:space="preserve"><value>Maʻu pē</value></data>
   <data name="Macro_Source" xml:space="preserve"><value>Maʻuʻanga</value></data>
+  <data name="Macro_Do_Header" xml:space="preserve"><value>Fai</value></data>
   <data name="Macro_ButtonPress" xml:space="preserve"><value>Lomi button</value></data>
   <data name="Macro_ButtonRelease" xml:space="preserve"><value>Tukuange button</value></data>
   <data name="Macro_KeyPress" xml:space="preserve"><value>Lomi kī</value></data>
@@ -258,6 +445,8 @@
 
   <data name="Macro_LightbarHold_Label" xml:space="preserve"><value>Puke</value></data>
   <data name="Macro_LightbarColorSource_Label" xml:space="preserve"><value>Lanu</value></data>
+  <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>toʻohema {0}%, toʻomataʻu {1}%</value></data>
+  <data name="MacroAction_Rumble_Triggers_Format" xml:space="preserve"><value>trigger toʻohema {0}%, trigger toʻomataʻu {1}%</value></data>
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>Taʻofi rumble</value></data>
@@ -272,6 +461,7 @@
 
   <!-- ═══ Mapping ═══ -->
   <data name="Mapping_Half" xml:space="preserve"><value>Vaeua</value></data>
+  <data name="Mapping_UnknownDevice" xml:space="preserve"><value>Naunau ʻikai ʻiloa</value></data>
 
   <!-- ═══ Touchpad Mapping Labels ═══ -->
 
@@ -323,6 +513,16 @@
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>Lalo (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>ʻOlunga (Y+)</value></data>
   <data name="Pad_Gyro_Space_World" xml:space="preserve"><value>Māmani</value></data>
+  <data name="Pad_Grip_FoldHint" xml:space="preserve"><value>Founga ʻoku puke ai ʻa e controller</value></data>
+  <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Laea</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Tatau mo Base</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Lolotonga ʻoku puke</value></data>
+  <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Lolotonga ʻoku ʻikai puke</value></data>
+  <data name="Pad_GyroActivation_Buttons_Tooltip" xml:space="preserve"><value>Ko e ngaahi button ʻoku lau ʻe he Gyro On, ʻi ha controller pē ʻo e slot ni.</value></data>
+  <data name="Pad_GyroActivation_Needs_Tooltip" xml:space="preserve"><value>Pe ʻoku feʻunga ha button ʻe taha kuo fakaʻilongaʻi, pe kuo pau ke puke ʻa e button kotoa kuo fakaʻilongaʻi.</value></data>
+  <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Ha button pē</value></data>
+  <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Button kotoa</value></data>
+  <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>ʻOku fili ha input kehe ke tatali ki ai.</value></data>
 
   <!-- ═══ Device Object Names (gamepad) ═══ -->
   <data name="DevObj_LeftStickX" xml:space="preserve"><value>Stick toʻohema X</value></data>
@@ -353,11 +553,19 @@
 
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_Title" xml:space="preserve"><value>Ngaahi profile</value></data>
+  <data name="Profiles_Subtitle" xml:space="preserve"><value>Ko e profile ko ha fokotuʻu kakato: ko hono ngaahi controller, ngaahi mape mo e fakatonutonu.</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Profile foʻou</value></data>
+  <data name="Profiles_Card_NoGame" xml:space="preserve"><value>ʻIkai ha vaʻinga</value></data>
+  <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Tāmateʻi ʻa {0}?</value></data>
+  <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>ʻE toʻo ʻa e profile. ʻOku ʻikai lava ke toe fakafoki eni.</value></data>
+  <data name="Profiles_SaveHereConfirm_Format" xml:space="preserve"><value>Fetongi ʻa e fokotuʻu kuo tauhi ʻi he “{0}” ʻaki ʻa e fokotuʻu lolotonga? ʻOku nofo pē hono hingoa mo hono ngaahi vaʻinga.</value></data>
+  <data name="Profiles_SaveHereConfirm_Action" xml:space="preserve"><value>Fetongi</value></data>
+  <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Profile foʻou</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Hingoa ʻo e profile</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Profile foʻou</value></data>
+  <data name="ProfileDialog_NewDescription" xml:space="preserve"><value>ʻOku kamata taʻe ha controller. ʻOku fakaava ia ʻiate ia pē ʻi he taimi ʻoku ʻi muʻa ai ha taha ʻo hono ngaahi vaʻinga.</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
 
@@ -365,6 +573,13 @@
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_Error" xml:space="preserve"><value>PadForge: Fehālaaki</value></data>
+  <data name="App_UnexpectedErrorNotWritten_Format" xml:space="preserve"><value>Naʻe hoko ha fehalaaki naʻe ʻikai ʻamanekina:
+
+{0}
+
+Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he tafaʻaki ʻo PadForge.exe. Ke lipooti eni, kamata ha discussion ʻi he {2}, lomiʻi ʻa e Ctrl+C heni ke kopi ʻa e pōpoaki ni, pea pēsiti ia ki ai.
+
+{1}</value></data>
 
   <!-- ═══ Polling Frequency ═══ -->
   <data name="Dashboard_PollingHz_Format" xml:space="preserve"><value>{0:F0} Hz</value></data>
@@ -482,6 +697,10 @@
   <!-- ═══ Audio Bass Rumble ═══ -->
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Motor toʻohema</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Motor toʻomataʻu</value></data>
+  <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Hingoa</value></data>
+  <data name="Pad_Shift_DoNothing" xml:space="preserve"><value>ʻOua ʻe fai ha meʻa</value></data>
+  <data name="Pad_Shift_MoreHint" xml:space="preserve"><value>Founga, faʻahinga input, taimi mo e lanu</value></data>
+  <data name="Pad_Shift_MoreHint_Flyout" xml:space="preserve"><value>Founga, faʻahinga input, taimi, Flyout mo e lanu</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_ModeHold" xml:space="preserve"><value>Puke</value></data>
   <data name="Pad_Shift_Delay" xml:space="preserve"><value>Toloi</value></data>
@@ -490,7 +709,24 @@
   <data name="Pad_Steering_Orient_Left" xml:space="preserve"><value>Toʻohema</value></data>
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Toʻomataʻu</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Ki mui</value></data>
+  <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° ki he {1}°</value></data>
   <data name="Pad_Wheel" xml:space="preserve"><value>Veʻeteka</value></data>
+  <data name="Pad_Centering_Mode_Vehicle" xml:space="preserve"><value>Meʻalele</value></data>
+  <data name="Pad_Centering_Vehicle" xml:space="preserve"><value>Meʻalele</value></data>
+  <data name="Pad_Centering_FromGame" xml:space="preserve"><value>Mei he vaʻinga</value></data>
+  <data name="Pad_Centering_Grip_Dry" xml:space="preserve"><value>Mōmoa</value></data>
+  <data name="Pad_Centering_Grip_Wet" xml:space="preserve"><value>Viku</value></data>
+  <data name="Pad_Centering_Grip_Snow" xml:space="preserve"><value>Sinou</value></data>
+  <data name="Pad_Centering_Grip_Ice" xml:space="preserve"><value>ʻAisi</value></data>
+  <data name="ReleaseTest_Subtitle_Format" xml:space="preserve"><value>Toʻo ho nima mei he veʻeteka. ʻOku afe ia ʻe PadForge ki he {0}°, tukuange ia pea lekooti ʻa e anga ʻo ʻene foki mai.</value></data>
+  <data name="ReleaseTest_Chart_Name_Format" xml:space="preserve"><value>Ko e tuliki ʻo e veʻeteka ʻi he sekoni ʻe {0} hili e tukuange taki taha.</value></data>
+  <data name="ReleaseTest_Before" xml:space="preserve"><value>Kimuʻa</value></data>
+  <data name="ReleaseTest_After" xml:space="preserve"><value>Hili</value></data>
+  <data name="ReleaseTest_Stopped" xml:space="preserve"><value>Kuo taʻofi</value></data>
+  <data name="ReleaseTest_Fail_Moving" xml:space="preserve"><value>Naʻe ʻikai tuʻu maʻu ʻa e veʻeteka. Toʻo ho nima mei ai pea toe fai ʻa e sivi.</value></data>
+  <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>Naʻe ofi ʻa e veʻeteka ki he ngataʻanga ʻo hono vaha. ʻAi ia ki he lotomālie pea toe fai ʻa e sivi.</value></data>
+  <data name="ReleaseTest_Fail_Unreadable" xml:space="preserve"><value>Naʻe ʻikai lava ke lau ʻa e ngaue ʻa e veʻeteka. Toe fai ʻa e sivi.</value></data>
+  <data name="ReleaseTest_Fail_Stalled" xml:space="preserve"><value>Naʻe tuku ʻa e tali ʻa e veʻeteka. Vakaiʻi ʻoku fakafehokotaki ia pea ʻoku lele ʻa e engine.</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Leʻo</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Leʻo</value></data>
   <data name="Pad_Audio_Test" xml:space="preserve"><value>Sivi</value></data>
@@ -507,9 +743,14 @@
   <data name="Mapping_MidiCc_Format" xml:space="preserve"><value>CC {0}</value></data>
   <data name="Mapping_MidiCcUp_Format" xml:space="preserve"><value>CC {0} +</value></data>
   <data name="Mapping_MidiCcDown_Format" xml:space="preserve"><value>CC {0} −</value></data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Toe taipe</value></data>
+  <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Fokotuʻu ha lea fufū</value></data>
+  <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Lea fufū</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge Touchpad</value>
   </data>
+  <data name="PickSound_Subtitle" xml:space="preserve"><value>ʻOku ongo ʻa e leʻo ʻi he spika ʻa e controller, pe ʻa e PC kapau ʻoku ʻikai hano spika.</value></data>
+  <data name="PickSound_Use" xml:space="preserve"><value>Fakaʻaongaʻi ʻa e leʻo</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
@@ -539,6 +780,7 @@
   <data name="About_OpenVR" xml:space="preserve"><value>OpenVR API</value></data>
   <data name="DjiPair_Address" xml:space="preserve"><value>Tuasila</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tāpuni</value></data>
+  <data name="Nfc_Subtitle" xml:space="preserve"><value>Pāʻi ha tag ki he reader pea fakahingoa ia. ʻE hoko ia ko ha button te ke lava ʻo mape.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Hingoa</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>Fakahingoa ʻa e tag ko ʻeni</value></data>
   <data name="DeviceType_PeripheralLighting" xml:space="preserve"><value>Maama</value></data>
@@ -546,6 +788,31 @@
   <data name="Handheld_NameLabel" xml:space="preserve"><value>Hingoa</value></data>
   <data name="Handheld_NamePlaceholder" xml:space="preserve"><value>Fakahingoa ʻa e button ko ʻeni</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Ngaahi kī: {0}</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>ʻOku fakamaama ʻe PadForge ha maama ʻe taha ʻi he taimi. Lomiʻi ʻa e kī ʻoku ʻi lalo ai.</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>ʻOku ʻikai ha maama kī ʻi he naunau ni ʻe lava ʻe PadForge ʻo ako honau hingoa.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>ʻOku fakamaama ʻe he Kamata ʻa e ʻuluaki maama kī ʻoku ʻikai hano hingoa.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Kuo ulo ʻa e maama {0}. Lomiʻi ʻa e kī ʻoku ʻi lalo ai.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Kuo ulo ʻa e maama {0} pea ko hono hingoa ko {1}. Lomiʻi ʻa e kī ʻoku ʻi lalo ai ke toe fakahingoa ia.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Kamata</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Foki</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Tuku ʻa e maama ni taʻe hano hingoa pea fakamaama ʻa e maama hoko.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Fakangaloʻi</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Toʻo ʻa e hingoa kuo ako maʻa e maama ʻoku ulo.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Taʻofi</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>ʻIkai ha maama? Mahalo ʻoku puke ʻa e naunau ʻe Windows Dynamic Lighting pe ko e polokalama ʻa e kautaha naʻa ne faʻu ia.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Hū atu…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Hū mai…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Fakangaloʻi kotoa</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Toʻo ʻa e hingoa kotoa kuo ako maʻa e faʻahinga naunau ni.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Kuo hū atu ha hingoa ʻe {0}.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Kuo hū atu ha hingoa ʻe {0}.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Kuo hū mai ha hingoa ʻe {0}.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Kuo hū mai ha hingoa ʻe {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Kuo hū mai ha hingoa ʻe {0} maʻa ha faʻahinga naunau kehe, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Kuo hū mai ha hingoa ʻe {0} maʻa ha faʻahinga naunau kehe, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>ʻOku ʻikai ha hingoa maama kī ʻi he faile ko ia.</value></data>
+  <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Kuo hū atu ha button ʻe {0}.</value></data>
+  <data name="Handheld_ImportedOneFormat" xml:space="preserve"><value>Kuo hū mai ha button ʻe {0}.</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Toʻohema</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Toʻomataʻu</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>ʻOlunga</value></data>
@@ -553,6 +820,7 @@
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Ngaahi tā</value></data>
   <data name="Macro_Dreamcast_AddPicture" xml:space="preserve"><value>Tānaki ha tā…</value></data>
   <data name="Macro_Dreamcast_RemoveTooltip" xml:space="preserve"><value>Toʻo ʻa e tā</value></data>
+  <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ko e ulo ʻo e button Guide pe Home</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>Kumi vaʻinga</value></data>
   <data name="Workshop_Games" xml:space="preserve"><value>Ngaahi vaʻinga</value></data>
   <data name="Workshop_NoGamesFound" xml:space="preserve"><value>ʻOku ʻikai ha vaʻinga ʻi he falekoloa Steam.</value></data>
@@ -565,6 +833,12 @@
   <data name="Workshop_TimeYears_Format" xml:space="preserve"><value>taʻu ʻe {0} kuo hili</value></data>
   <data name="Workshop_TagAll" xml:space="preserve"><value>Kotoa</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>Toe feinga</value></data>
+  <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>Profile Workshop</value></data>
+  <data name="Workshop_DefaultMacroName" xml:space="preserve"><value>Macro Workshop</value></data>
+  <data name="Workshop_Command_PowerOff" xml:space="preserve"><value>Tāmateʻi ʻa e controller</value></data>
+  <data name="Workshop_Command_QuitGame" xml:space="preserve"><value>Mavahe mei he vaʻinga</value></data>
+  <data name="Workshop_HoldMacroName_Format" xml:space="preserve"><value>{0} (puke)</value></data>
+  <data name="Common_ReleaseMacroName_Format" xml:space="preserve"><value>{0} (tukuange)</value></data>
   <data name="Workshop_UpdateRow_Format" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Macro_Turbo" xml:space="preserve"><value>Turbo</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stick toʻohema</value></data>
@@ -589,6 +863,7 @@
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Pad_Audio_Crossfeed_Low" xml:space="preserve"><value>Māʻulalo</value></data>
   <data name="Pad_Audio_Crossfeed_High" xml:space="preserve"><value>Māʻolunga</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
@@ -596,6 +871,7 @@
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
+  <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Maʻu pē</value></data>
   <data name="Voice_NameLabel" xml:space="preserve"><value>Hingoa</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
@@ -621,6 +897,7 @@
   <data name="Pad_Mapping_Scope_All" xml:space="preserve">
     <value>Kotoa</value>
   </data>
+  <data name="RemoteLink_ControllersOn_Format" xml:space="preserve"><value>Ngaahi controller ʻi he {0}</value></data>
   <data name="Pad_SteeringAngleRumble_Motor" xml:space="preserve"><value>Motor</value></data>
   <data name="About_Nefcon" xml:space="preserve"><value>nefcon</value></data>
   <data name="About_AntiMicroX" xml:space="preserve"><value>AntiMicroX</value></data>
@@ -647,6 +924,10 @@
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ Runtime</value></data>
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Ko e laipeli ʻa Corsair, ʻoku ʻi loto ʻi PadForge pea ʻoku ne fakamaama ʻa e ngaahi naunau Corsair lolotonga ʻoku lele ʻa iCUE.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Ko e laipeli ʻa MSI, ʻoku ʻi loto ʻi PadForge pea ʻoku ne fakamaama ʻa e ngaahi naunau MSI lolotonga ʻoku lele ʻa Mystic Light.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
   <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
@@ -664,6 +945,9 @@
   <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
   <data name="KeyboardScreens_Configure_Arx" xml:space="preserve"><value>Arx Control…</value></data>
   <data name="KeyboardScreens_Configure_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7…</value></data>
   <data name="KeyboardScreens_Kind_Arx" xml:space="preserve"><value>Arx Control</value></data>
@@ -675,6 +959,15 @@
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="KeyboardScreens_Status_Off" xml:space="preserve"><value>kuo tāmateʻi</value></data>
   <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>fakafou ʻi he Logitech Gaming Software</value></data>
+  <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>ʻOku vakaiʻi ʻa e ngaahi driver Bluetooth PlayStation ʻa PadForge…</value></data>
+  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>ʻOku lau ʻa e letiō Bluetooth ʻo e PC ko ʻeni…</value></data>
+  <data name="Ds3Pair_Step_Usb" xml:space="preserve"><value>ʻOku fakaava ʻa e controller ʻi hono uaea USB…</value></data>
+  <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>ʻOku tohi ʻa e tuʻasila Bluetooth ʻo e PC ko ʻeni ki he controller…</value></data>
+  <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>ʻOku lesisita ʻa e controller mo e Windows Bluetooth…</value></data>
+  <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>ʻOku toe kamataʻi ʻa e Bluetooth…</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Kuo taʻofi ʻa e fakahoko: naʻe taʻofi ʻe Windows ʻa PadForge mei he controller pe ngaahi fokotuʻu Bluetooth. ʻOku ʻi he diagnostics log ʻa e fakaikiiki.</value></data>
+  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Kuo taʻofi ʻa e fakahoko: naʻe ʻikai lava ke lau pe tohi ki he controller pe ki he letiō Bluetooth. ʻOku ʻi he diagnostics log ʻa e fakaikiiki.</value></data>
+  <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Kuo taʻofi ʻa e fakahoko ʻi ha fehalaaki naʻe ʻikai ʻamanekina ʻe PadForge. ʻOku ʻi he diagnostics log ʻa e fakaikiiki.</value></data>
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>kamataʻi ʻa e Logitech Gaming Software</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>ʻoku tatali ki ha telefoni ʻoku ʻi ai ʻa e Arx Control</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>ʻi ha telefoni</value></data>
@@ -694,11 +987,42 @@
   <data name="Falcon_Axis_InOut" xml:space="preserve"><value>Ki loto/Ki tuʻa</value></data>
   <data name="Falcon_Name_Format" xml:space="preserve"><value>Falcon {0}</value></data>
   <data name="Falcon_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Naʻe ʻikai ava ʻa e peesi download ʻo e Falcon SDK: {0}.</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>Tuʻi, lulu, poupou, fakamamafa, kalaviti</value></data>
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
+  <data name="DeviceType_Program" xml:space="preserve"><value>Polokalama</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Vaʻinga</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Tuku ke vaʻinga ʻa e kakai ʻoku nau mamata ki hoʻo stream ʻaki ʻenau tohi ʻi hono chat. ʻOku lau ʻe PadForge ʻa e chat taʻe hū ki ha ʻakauni pea ʻoku ʻikai ʻaupito ke ne tohi ai.</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Ko e hingoa ʻo hoʻo channel pe hono tuʻasila twitch.tv.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Ko koe pē</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ko koe, hoʻo ngaahi moderator pe ha toe kau mamata ʻe toko ua</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>ʻOku taʻofi ʻa e fekau ʻoku lele, fakaʻatā ʻa e laine pea ʻikai tokanga ki he ngaahi fekau ʻi he chat kae ʻoua kuo ke toe hoko atu.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>ʻOku taʻofi ʻa e fekau ʻoku lele. ʻOku kamata ʻa e fekau hoko ʻi he laine.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>ʻOku toʻo ʻa e ngaahi fekau ʻoku tatali ʻi he laine. ʻOku ʻosi pē ʻa e fekau ʻoku lele.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Tohi ʻa e hingoa ʻo hoʻo channel.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>ʻOku fakafehokotaki ki he chat ʻa {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>ʻOku lau ʻa e chat ʻa {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke aʻu ki he chat ʻa {0}. ʻOku toe feinga.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>ʻOku ʻikai ha chat ʻa Twitch maʻa {0}. Vakaiʻi ʻa e hingoa ʻo e channel.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Kuo taʻofi fakataimi.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Tānaki ʻa e tuʻasila ni ki he OBS ko ha browser source.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ʻOku fetongitongi ʻa e kau mamata ʻaki ʻa e !claim pea pasi ha fekau ʻaki ʻa e !skip. ʻOku tatali ʻi he laine ʻa e fekau foʻou taha ʻe 20, pea ʻoku ʻikai lele ha fekau ʻo laka hake ʻi he sekoni ʻe 10.</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Ko e foʻi lea taki taha ko ha button ʻi he laine Twitch Chat. ʻOku tohi ia ʻe ha tokotaha mamata mo e ! ʻi muʻa.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>ʻOku tohi ʻe he kau mamata ʻa e ! mo ha foʻi lea ʻi he chat ʻo hoʻo stream, hangē ko e !jump. Ko e foʻi lea taki taha ko ha button ʻi he laine Twitch Chat, ʻoku mape hangē ko ha input pē. ʻOku puke ʻe he !a500ms ʻa e A ʻi he ms ʻe 500, ʻoku lomiʻi ʻe he !a+b ʻa e ongo button fakatouʻosi, pea ʻoku lomiʻi ʻe he !a b ʻa e taha hili e taha.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Foʻi lea</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>puna</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Tānaki</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Ngaahi foʻi lea</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>ʻOku toe tānaki mai ʻa e ngaahi foʻi lea preset naʻa ke toʻo: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left mo e right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>ʻOku ʻikai laka hake ha foʻi lea ʻi he mataʻitohi mo e fika ʻe {0}.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>ʻOku kamata ha foʻi lea ʻaki ha mataʻitohi pea ko e mataʻitohi mo e fika pē ʻoku ʻi ai.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>ʻOku ʻikai lava ke ngata ha foʻi lea ʻaki ha taimi hangē ko e 2s pe 500ms, he ʻoku lau ia ʻe he chat ko e lōloa ʻo e puke.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>ʻOku ngāueʻaki ʻe he fetongitongi ʻa e claim, accept, release, skip mo e skipall, ko ia ʻoku ʻikai lava ke hoko ha foʻi lea ko e taha ʻo kinautolu.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>ʻOku ʻikai laka hake ʻi he foʻi lea ʻe {0} ʻi he lisi.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Kuo tānaki ʻa {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>ʻOku ʻosi ʻi he lisi ʻa {0}.</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport mo Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 ki he F1 25</value></data>
   <data name="Telemetry_Game_Codemasters" xml:space="preserve"><value>DiRT Rally 2.0 mo e ngaahi vaʻinga kehe ʻa Codemasters</value></data>
@@ -730,6 +1054,28 @@
   <data name="MacroAction_TriggerEffect_StartStrength" xml:space="preserve"><value>Mālohi ʻi he kamataʻanga</value></data>
   <data name="MacroAction_TriggerEffect_EndStrength" xml:space="preserve"><value>Mālohi ʻi he ngataʻanga</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Taimi</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Toʻo ʻa e lanu kī ʻi he maama ʻe {0}</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Toʻo ʻa e lanu kī ʻi he maama ʻe {0}</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1} ʻi he ms ʻe {2}</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1} ʻi he ms ʻe {2}</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1} lolotonga ʻoku puke</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1} lolotonga ʻoku puke</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1} kae ʻoua kuo toʻo</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1} kae ʻoua kuo toʻo</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1}, ʻo mole māmālie ʻi he ms ʻe {2}</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1}, ʻo mole māmālie ʻi he ms ʻe {2}</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1}, ʻo lau hifo ʻi he ms ʻe {2}</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>maama ʻe {0} ʻi he {1}, ʻo lau hifo ʻi he ms ʻe {2}</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Ngaahi kī</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ʻIkai ha kī kuo fili, ko ia ʻoku ʻikai fakamaama ʻe he ngāue ha meʻa.</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Taimi</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Kehe</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, fika {1}</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>ʻOku ʻikai fakahā ʻe he overlay ha meʻa.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>ʻOku fakahā ʻe he overlay ʻa e hingoa ʻo e profile ʻoku ngāue pea ʻoku muimui ia ki he fetongi profile kotoa pē.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>ʻOku fakahā ʻe he overlay ʻa e tuʻunga ʻo e profile ʻoku ngāue ʻi he lisi profile. Ko e profile Default ko e 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>ʻOku fakahā ʻe he overlay ʻa e fakatātā ʻo e profile ʻoku ngāue, pe ko hono hingoa ʻo kapau ʻoku ʻikai hano fakatātā. ʻOku tauhi ʻe he profile taki taha hono fakatātā ʻoʻona.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>ʻOku fakahā ʻe he overlay ʻa e taimi ʻo e ʻaho.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Ngaahi meʻa fakalahi</value></data>
   <data name="Pad_Section_Rumble" xml:space="preserve"><value>Ngalulu mo e Ongoʻi</value></data>
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Maama mo e Leʻo</value></data>
@@ -753,31 +1099,142 @@
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Hingoa</value></data>
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Ngāue</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller kotoa</value></data>
+  <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Stick ʻe ua</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>ʻOku lele ʻa SteelSeries GG pea ʻoku ʻikai ke ne tali ʻa PadForge. ʻE ngāue ʻa e tetetete ʻi heʻene tali.</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Vakaiʻi ʻa e ngaahi shaker</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Player pe Māmani</value></data>
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Ko e tuʻunga ʻo e ʻulú ʻoku hā ia ʻi he laine Head Tracker ʻi he [Ngaahi naunau]. Fakafehokotaki ʻa e takai ʻo e ʻulú ki ha axis ʻo ha stick ʻi he konga Ngaahi fakafehokotaki ʻo ha controller.</value></data>
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Ko e ngaahi mahuʻingá ʻoku hā ia ʻi he laine Game Telemetry ʻi he [Ngaahi naunau]. Fakafehokotaki kinautolu ʻi he konga Ngaahi fakafehokotaki ʻo ha controller pe ngāueʻaki ke fakaʻaiʻai ha ngaahi macro.</value></data>
+  <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Ngaahi maʻuʻanga</value></data>
+  <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Ngaahi vaʻinga ʻoku ʻikai ʻilo ʻe PadForge</value></data>
+  <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Meʻa ʻoku hā</value></data>
+  <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Ko e hingoa ʻo e profile ʻi he liliu ʻa e profile.</value></data>
+  <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Fakafehokotaki ha telefoni</value></data>
+  <data name="Extras_WebController_Step1" xml:space="preserve"><value>Fakafehokotaki ʻa e telefoni ki he netiueka tatau mo e PC ko ʻení.</value></data>
+  <data name="Extras_WebController_Step2" xml:space="preserve"><value>Sikeni ʻa e kouti ʻaki ʻene kāmelá.</value></data>
+  <data name="Extras_WebController_Phones" xml:space="preserve"><value>Ngaahi telefoni</value></data>
+  <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>ʻOku ʻikai ha telefoni kuo fakafehokotaki.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>ʻOku hā heni ha telefoni ʻoku fehokotaki pea ʻi he peesi Ngaahi naunau, ʻa ia ʻokú ke vaheʻi ai ia ki ha controller.</value></data>
+  <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Fakahoko ha PC kehe</value></data>
+  <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>Toho ia ʻaki ʻa e button toʻomataʻu ʻo e mausi pe ʻaki ha louhiʻi nima ʻe tolu ke hiki ia.</value></data>
+  <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>ʻOku hā</value></data>
+  <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Fakatātā</value></data>
+  <data name="Extras_Crosshair_DotSize" xml:space="preserve"><value>Lahi</value></data>
+  <data name="Extras_Crosshair_Picture" xml:space="preserve"><value>Fakatātā</value></data>
+  <data name="Extras_Crosshair_NoPictureChosen" xml:space="preserve"><value>ʻIkai ha fakatātā kuo fili</value></data>
+  <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Ngaahi fakatātā (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|Faile kotoa (*.*)|*.*</value></data>
+  <data name="Extras_Crosshair_PictureSize" xml:space="preserve"><value>Lahi</value></data>
+  <data name="Extras_Crosshair_Width" xml:space="preserve"><value>Fālahi</value></data>
+  <data name="Extras_Crosshair_Height" xml:space="preserve"><value>Māʻolunga</value></data>
+  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Lanu</value></data>
+  <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>Fakahā pe fufuuʻi ʻa e meʻa fili lanu</value></data>
+  <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>ʻIkai ha fakatātā ke fakahā</value></data>
+  <data name="Extras_Magnifier_Mode_FullScreen" xml:space="preserve"><value>Sikilini kakato</value></data>
+  <data name="Extras_Magnifier_Follow_Pointer" xml:space="preserve"><value>Pointa</value></data>
+  <data name="Extras_Magnifier_Size" xml:space="preserve"><value>Lahi</value></data>
+  <data name="Extras_Magnifier_Width" xml:space="preserve"><value>Fālahi</value></data>
+  <data name="Extras_Magnifier_Height" xml:space="preserve"><value>Māʻolunga</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Fakahā ʻa e Touch Controller</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>ʻOku fakahā ʻa e “{0}” ʻi he {1}.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>ʻOku fokotuʻutuʻu ʻa e “{0}” ʻi he {1}.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ʻOku ʻikai ha pad kuo fili. Fili ha taha ʻi he Pads, pe faʻu ha taha ʻaki ʻa e Pad foʻou.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Kuo ʻikai toe ʻi ai ʻa e pad naʻe fili. Fili ha taha kehe ʻi he Pads.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Kuo taʻofi ʻa e misini. ʻE hā ʻa e pad ʻi heʻene kamata.</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Ngaahi pad</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad foʻou</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>ʻIkai ha meʻa</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad kuo toʻo</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Hingoa ʻo e pad</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Kumi naunau</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Kotoa</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Kehe</value></data>
+  <data name="Devices_Group_Connected" xml:space="preserve"><value>Kuo fehokotaki</value></data>
+  <data name="Devices_Group_NotConnected" xml:space="preserve"><value>ʻIkai fehokotaki</value></data>
+  <data name="Devices_NoMatch" xml:space="preserve"><value>ʻOku ʻikai ha naunau ʻoku tatau.</value></data>
+  <data name="Devices_NotInUse" xml:space="preserve"><value>ʻIkai ngāueʻaki</value></data>
+  <data name="Devices_Line_Battery_Format" xml:space="preserve"><value>pātelī {0}</value></data>
+  <data name="Devices_UsedBy_New" xml:space="preserve"><value>Controller foʻou</value></data>
+  <data name="Devices_SettingsCard" xml:space="preserve"><value>Fokotuʻutuʻu</value></data>
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Axis, button mo e sensor kotoa pē</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Hono ngaahi meʻa puleʻi ʻaki e ngaahi hingoa ʻoku ngāueʻaki ʻe he ngaahi script</value></data>
+  <data name="Devices_Pressed_Format" xml:space="preserve"><value>Kuo lomi: {0}</value></data>
+  <data name="Devices_CopyDetails" xml:space="preserve"><value>Kopi ʻa e ngaahi fakaikiiki</value></data>
+  <data name="Devices_Detail_Type" xml:space="preserve"><value>Faʻahinga</value></data>
+  <data name="Devices_Detail_Battery" xml:space="preserve"><value>Pātelī</value></data>
   <data name="Devices_Detail_Path" xml:space="preserve"><value>Hala</value></data>
   <data name="Devices_Detail_Serial" xml:space="preserve"><value>Fika serial</value></data>
   <data name="Devices_Detail_AppGuid" xml:space="preserve"><value>GUID ʻo e App</value></data>
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>GUID ʻo e SDL</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Liliu</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Fakafoki ki Windows</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Ngāueʻaki pē ʻi PadForge</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>ha controller vaʻinga</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Tauhi ʻa e kīpooti ko ʻení ʻi he PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Tauhi ʻa e mausi ko ʻení ʻi he PadForge?</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>ʻE fakafoki ia ʻi he sekoni ʻe {0}</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>ʻE fakafoki ia ʻi he sekoni ʻe {0}</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Tauhi</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Fakafoki</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Ko PadForge pē ʻoku ne lau ʻa e {0} he taimí ni.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo toʻo ʻa e {0} mei he Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>Kuo toe foki ʻa e {0} ki he Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke fakafoki ʻa e {0} ki he Windows.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo lau ʻa e {0}, ko ia kuo toe maʻu ia ʻe Windows.</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>ʻo ka</value></data>
   <data name="Profiles_Shortcut_On" xml:space="preserve"><value>ʻi he</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>ʻApi</value></data>
+  <data name="Home_Hero_Forging" xml:space="preserve"><value>ʻOku sio ʻa e ngaahi vaʻinga ki he controller kotoa pē ʻoku lele.</value></data>
+  <data name="Home_Hero_Idle" xml:space="preserve"><value>ʻOku fakaʻā ʻa e misini pea ʻoku ʻikai ha controller ʻoku lele.</value></data>
+  <data name="Home_Hero_Stopped" xml:space="preserve"><value>Kamata ʻa e misini ke toe fakafoki mai hoʻo ngaahi controller.</value></data>
+  <data name="Home_Stat_DevicesConnected" xml:space="preserve"><value>Naunau kuo fakafehokotaki</value></data>
+  <data name="Home_Card_Power" xml:space="preserve"><value>Fakaʻā pe tāmateʻi ʻa e controller ko ʻení</value></data>
+  <data name="Home_Card_StartsWithEngine" xml:space="preserve"><value>ʻOku kamata ia ʻi he kamata ʻa e misini.</value></data>
+  <data name="Home_Card_StartsWhenThis" xml:space="preserve"><value>ʻOku kamata ia ʻi he fakafehokotaki ʻa e naunau ko ʻení.</value></data>
+  <data name="Home_Card_StartsWhenOne" xml:space="preserve"><value>ʻOku kamata ia ʻi he fakafehokotaki ha taha ʻo e ngaahi naunau ko ʻení.</value></data>
+  <data name="Home_Device_NotConnected" xml:space="preserve"><value>ʻIkai fakafehokotaki</value></data>
+  <data name="Home_Device_Sending" xml:space="preserve"><value>ʻOku fekau input he taimi ni</value></data>
+  <data name="Home_Controllers" xml:space="preserve"><value>Ngaahi controller</value></data>
+  <data name="Home_ExtrasInUse" xml:space="preserve"><value>Ngaahi meʻa fakalahi ʻoku ngāueʻaki</value></data>
+  <data name="Home_ExtraOn_Format" xml:space="preserve"><value>ʻOku fakaʻā. {0}</value></data>
+  <data name="Home_Stage_Defaults" xml:space="preserve"><value>Fokotuʻutuʻu angamaheni</value></data>
+  <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Stick toʻohema</value></data>
+  <data name="Home_Stage_RightStick" xml:space="preserve"><value>Stick toʻomataʻu</value></data>
+  <data name="Home_OpenExtras" xml:space="preserve"><value>Fakaava ʻa e Ngaahi meʻa fakalahi</value></data>
+  <data name="Home_ShowQr" xml:space="preserve"><value>Fakahā ʻa e QR</value></data>
+  <data name="Home_Offer_Format" xml:space="preserve"><value>Kuo fakafehokotaki ʻa e {0} pea ʻoku ʻikai ngāueʻaki.</value></data>
+  <data name="Home_Offer_Use" xml:space="preserve"><value>Ngāueʻaki ia</value></data>
+  <data name="Home_FirstRun_Title" xml:space="preserve"><value>Ko e hā ʻe sio ki ai ʻa e ngaahi vaʻinga?</value></data>
+  <data name="Home_FirstRun_Body" xml:space="preserve"><value>ʻOku liliu ʻe he PadForge ʻa e controller ko ʻení ki he controller ʻoku ʻamanaki ki ai hoʻo ngaahi vaʻinga. Fili ha taha ke kamata. ʻE lava ke ke liliu ia ʻamui ʻaki ha lomiʻi ʻe taha.</value></data>
+  <data name="Home_FirstRun_BodyNoDevice" xml:space="preserve"><value>ʻOku liliu ʻe he PadForge hoʻo controller ki he controller ʻoku ʻamanaki ki ai hoʻo ngaahi vaʻinga. Fili ha taha ke kamata. ʻE lava ke ke liliu ia ʻamui ʻaki ha lomiʻi ʻe taha.</value></data>
+  <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Vaʻinga ʻaki ha pad ʻa e ngaahi vaʻinga kīpooti mo e mausi.</value></data>
+  <data name="Home_FirstRun_MoreTypes_Format" xml:space="preserve"><value>Ngaahi faʻahinga kehe: [{0}, {1}, {2} mo e {3}]</value></data>
+  <data name="Home_FirstRun_Mapped" xml:space="preserve"><value>ʻOku fakafehokotaki 1:1 ʻa e ngaahi button, stick mo e trigger ʻi hono faʻu ʻo e controller.</value></data>
   <data name="GetProfiles_Title" xml:space="preserve"><value>Maʻu ha ngaahi profile</value></data>
+  <data name="GetProfiles_Intro" xml:space="preserve"><value>Kamata mei ha profile kuo ʻosi teuteu, ha config ʻa e komiunitī pe ha faile mei ha polokalama kehe.</value></data>
+  <data name="GetProfiles_Starters" xml:space="preserve"><value>Ngaahi profile kamata</value></data>
+  <data name="GetProfiles_File" xml:space="preserve"><value>Hū mai ha faile</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Hoko ko e</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Kumi fokotuʻutuʻu</value></data>
+  <data name="Settings_SearchNone_Format" xml:space="preserve"><value>ʻOku ʻikai ha fokotuʻutuʻu ʻoku tatau mo e “{0}”.</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Also Vibrate the Controller, Repeat the Notice Every, Notify When Fully Charged</value></data>
+  <data name="Voice_Subtitle" xml:space="preserve"><value>Lea ha kupuʻi lea pea ʻe lomiʻi ai ha button te ke lava ʻo mape. ʻOku fanongo ʻa e maikalofoni kotoa ʻe lava ʻo aʻu ki ai ʻa PadForge.</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Hide Devices from Games, Keep Devices Cloaked Between Launches, Whitelisted Applications</value></data>
+  <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Kuo toʻo</value></data>
+  <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Kuo tauhi</value></data>
+  <data name="HIDMaestroUninstall_OutcomeUnread" xml:space="preserve"><value>ʻIkai lau</value></data>
+  <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>ʻIkai toʻo</value></data>
+  <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Naunau</value></data>
+  <data name="HIDMaestroUninstall_KindFile" xml:space="preserve"><value>Faile</value></data>
+  <data name="HIDMaestroUninstall_KindUsbipImport" xml:space="preserve"><value>Naunau USB/IP</value></data>
+  <data name="Settings_BthPS3Line" xml:space="preserve"><value>Fakafehokotaki ʻa e ngaahi controller PlayStation 3 ʻi he Bluetooth.</value></data>
   <data name="About_SubtitleState_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="About_Documentation" xml:space="preserve"><value>Ngaahi fakamatala</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
+  <data name="About_CheckForUpdates" xml:space="preserve"><value>Vakaiʻi ha ngaahi fakafoʻou</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Kumi ʻi he ngaahi fakamālō</value></data>
+  <data name="About_ShowAllCredits" xml:space="preserve"><value>Fakaʻaliʻali ʻa e ngaahi fakamālō kotoa</value></data>
+  <data name="About_ShowFewerCredits" xml:space="preserve"><value>Fakaʻaliʻali ha ngaahi fakamālō siʻi ange</value></data>
   <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>ʻOku ʻikai ha fakamālō ʻoku tatau mo e “{0}”.</value></data>
   <data name="AddController_Common" xml:space="preserve"><value>Angamaheni</value></data>
   <data name="AddController_Xbox_Line" xml:space="preserve"><value>Ko e fokotuʻu ʻoku fiemaʻu ʻe he lahi taha ʻo e ngaahi vaʻinga PC.</value></data>
@@ -789,18 +1246,44 @@
   <data name="AddController_MidiNotRunning" xml:space="preserve"><value>ʻOku ʻikai tali mai ʻa e Windows MIDI Services. Sio ki ai ʻi he Ngaahi fokotuʻutuʻu, ʻi lalo ʻi he Ngaahi draiva.</value></data>
   <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>ʻOku fiemaʻu ʻa e SteamVR. Fokotuʻu ia mei he Ngaahi fokotuʻutuʻu, ʻi lalo ʻi he Ngaahi draiva.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>ʻOku ʻi ai ha controller VR kuo ʻosi. ʻOku fakaleleʻi ʻe he taha ʻa e nima fakatouʻosi.</value></data>
+  <data name="AddController_Full_Format" xml:space="preserve"><value>ʻOku ʻi he PadForge ʻa e controller ʻe {0}, ko e lahi taha ia ʻoku lava ke ne fakalele. Toʻo ha taha ke tānaki ha taha kehe.</value></data>
   <data name="Home_FirstRun_Pair" xml:space="preserve"><value>Fakahoko ha controller Bluetooth</value></data>
+  <data name="Home_FirstRun_Profile" xml:space="preserve"><value>Kamata mei ha profile kuo ʻosi teuteu</value></data>
+  <data name="Home_FirstRun_Connected" xml:space="preserve"><value>Kuo fakafehokotaki</value></data>
+  <data name="Home_FirstRun_NoDevice" xml:space="preserve"><value>ʻOku ʻikai ha controller kuo fakafehokotaki</value></data>
+  <data name="Home_FirstRun_NoDeviceLine" xml:space="preserve"><value>Fakafehokotaki ha taha ʻaki ha uaea pe ʻi he Bluetooth.</value></data>
+  <data name="Pad_AddDevice" xml:space="preserve"><value>Tānaki ha naunau</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Kumi fokotuʻutuʻu, naunau mo e profile</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Kumi</value></data>
   <data name="Search_Results" xml:space="preserve"><value>Ngaahi ola</value></data>
+  <data name="Search_Key_Up" xml:space="preserve"><value>ʻOlunga</value></data>
+  <data name="Search_Key_Down" xml:space="preserve"><value>Lalo</value></data>
   <data name="Search_Hint_Move_Format" xml:space="preserve"><value>{0} {1} ke hiki</value></data>
   <data name="Search_Hint_Open_Format" xml:space="preserve"><value>{0} ke fakaava</value></data>
   <data name="Search_Hint_Anywhere_Format" xml:space="preserve"><value>{0} mei ha feituʻu pē</value></data>
   <data name="Search_Group_Pages" xml:space="preserve"><value>Ngaahi peesi</value></data>
   <data name="Search_Group_Actions" xml:space="preserve"><value>Ngaahi ngāue</value></data>
+  <data name="Search_Group_Docs" xml:space="preserve"><value>Ngaahi fakamatala</value></data>
   <data name="Search_NoResults_Format" xml:space="preserve"><value>ʻOku ʻikai ha meʻa ʻi he PadForge ʻoku tatau mo e “{0}”.</value></data>
   <data name="Search_Docs_Format" xml:space="preserve"><value>Kumi ʻi he fakamatala ki he “{0}”</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Toʻo {0}</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Lolotonga ʻoku ngāue ʻa e profile ni, ʻoku fakahā ʻe PadForge ʻa e fakatātā mo e ngaahi lanu ʻo e vaʻinga. ʻOku foki mai hoʻo theme ʻi he taimi ʻoku ngāue ai ha profile kehe.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>ʻOku ʻikai ʻi he PC ko ʻeni ʻa e fakatātā ʻo e vaʻinga.</value></data>
+  <data name="Profile_GameLook_GetPicture" xml:space="preserve"><value>Toʻo ʻa e fakatātā</value></data>
+  <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Tānaki ʻa e ngaahi macro ʻa ha controller kehe ki he {0}.</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Faile kotoa (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profile PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Ngaahi polokalama (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Faile kotoa (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Ngaahi faile leʻo mo e ngaahi kulupu leʻo|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Ngaahi kulupu leʻo (*.pfsounds)|*.pfsounds|Faile kotoa (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Ngaahi faile leʻo|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Faile kotoa (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Ngaahi kulupu leʻo PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Ngaahi kulupu ʻaikoni PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Profile AutoEq (*.txt)|*.txt|Faile kotoa (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Ngaahi fakatātā mo e ngaahi kulupu ʻaikoni|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Ngaahi kulupu ʻaikoni (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Ngaahi button fufū PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Profile HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Ngaahi maama kī PadForge (*.json)|*.json</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Toe kamata</value></data>
   <data name="Handheld_Step_Format" xml:space="preserve"><value>Sitepu {0} ʻi he {1}</value></data>
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>Ako ʻi he {0}</value></data>
@@ -812,11 +1295,27 @@
   <data name="DjiPair_Title" xml:space="preserve"><value>Tānaki ha remote DJI</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Fili ʻa e meʻa ʻoku ne fakahaaʻi. ʻOku ʻikai liliu ha meʻa kae ʻoua ke ke tauhi.</value></data>
+  <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Kuo ʻalu ʻa e fakatātā ki he sikilini ʻa e controller.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>ʻOku ʻikai aʻu ha meʻa ki he port kae ʻoua ke ke tauhi.</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Moʻui: {0} ʻi he {1}</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Ngaahi profile kamata</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Ngaahi profile kuo ʻosi teuteu ki ha faʻahinga vaʻinga kakato. Fili ha taha, vaheʻi ha controller pē, pea vaʻinga.</value></data>
+  <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>ʻI muʻa he taimi ni: {0}, ʻoku ʻikai ha profile kuo fokotuʻu maʻana</value></data>
+  <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>ʻI muʻa he taimi ni: {0}, pea ʻoku teʻeki ai ha profile ʻoku ʻi ai hano vaʻinga</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>ʻE lava ʻe ha launcher pe ha script ʻo fetongi ʻa e ngaahi profile ʻo fou ʻi he Automation. ʻOku nofo ha profile kuo fetongi ʻi he founga ni kae ʻoua kuo tukuange ia ʻe he polokalama pe ʻoku ke fetongi profile ʻe koe.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>ʻOku ngāue ʻa e Automation: ʻe lava ʻe he ngaahi polokalama ʻo fetongi ʻa e ngaahi profile</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>ʻOku ngāue ʻa e Automation: ʻe lava ʻe he ngaahi polokalama ʻo fetongi ʻa e ngaahi profile mo lau ʻa e ngaahi naunau mo e ngaahi fokotuʻu</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>ʻOku ngāue ʻa e Automation: ʻe lava ʻe he ngaahi polokalama ʻo fetongi ʻa e ngaahi profile, lau ʻa e ngaahi naunau mo e ngaahi fokotuʻu, pea ʻave ʻa e ngaahi input</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>ʻOku ngāue ʻa e Automation: ʻe lava ʻe he ngaahi polokalama ʻo fetongi ʻa e ngaahi profile, ʻave ʻa e ngaahi input pea liliu ʻa e ngaahi fokotuʻu</value></data>
+  <data name="Profiles_DropTile" xml:space="preserve"><value>Tuku ha faile profile ʻi heni</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows pe DSX</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} ʻi he {1} ʻoku fakaʻā</value></data>
+  <data name="Extras_Group_Play" xml:space="preserve"><value>Ngaahi founga kehe ke vaʻinga</value></data>
+  <data name="Extras_Group_Screen" xml:space="preserve"><value>ʻI he sikilini</value></data>
+  <data name="Extras_Group_Programs" xml:space="preserve"><value>Mo e ngaahi polokalama kehe</value></data>
+  <data name="Extras_Tile_WebController" xml:space="preserve"><value>Ngāueʻaki ha telefoni pe tablet ko ha controller.</value></data>
+  <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Tuku ke lomiʻi ʻe he kau mamata ʻa e ngaahi button ʻaki ʻenau tohi ʻi he chat.</value></data>
+  <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tānaki ha ngaahi naunau ʻoku ʻoatu ʻe he ngaahi polokalama.</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>ʻOku ʻi ai ha ngaahi tatau foʻou ange ʻo e ngaahi profile ko ʻeni ne hū mai ʻi he Steam Workshop. Toe hū mai kinautolu mei he Maʻu ha ngaahi profile ke maʻu ʻa e ngaahi liliu.</value></data>
   <data name="Pad_Mappings" xml:space="preserve"><value>Ngaahi fakafehokotaki</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>Flyout</value></data>
@@ -828,12 +1327,28 @@
   <data name="Pad_Transport_Usb" xml:space="preserve"><value>USB</value></data>
   <data name="Pad_Transport_Ps2" xml:space="preserve"><value>PS/2</value></data>
   <data name="Pad_Transport_I2c" xml:space="preserve"><value>I2C</value></data>
+  <data name="Pad_Battery_Low" xml:space="preserve"><value>Māʻulalo</value></data>
+  <data name="Pad_View_Picture" xml:space="preserve"><value>Fakatātā</value></data>
+  <data name="Pad_View_List" xml:space="preserve"><value>Lisi</value></data>
+  <data name="Pad_Listening_Format" xml:space="preserve"><value>ʻOku fanongo ki he {0}. Lomiʻi ʻa e input ʻi hoʻo naunau.</value></data>
+  <data name="Pad_Kind_Key" xml:space="preserve"><value>Kī kīpooti</value></data>
+  <data name="Pad_Kind_MouseButton" xml:space="preserve"><value>Button ʻo e mausi</value></data>
+  <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, nima toʻohema</value></data>
+  <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, nima toʻomataʻu</value></data>
   <data name="Pad_Audio_Crossfeed_Bs2bDefault" xml:space="preserve"><value>Angamaheni bs2b</value></data>
   <data name="FlydigiScreen_Subtitle" xml:space="preserve"><value>ʻOku ʻikai aʻu ha meʻa ki he controller kae ʻoua ke ke ʻave.</value></data>
   <data name="FlydigiScreen_Fit_Label" xml:space="preserve"><value>Fakahoa</value></data>
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Fakafonu ʻa e sikilini</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Fakahā ʻa e fakatātā kotoa</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Fakamafao ki he sikilini</value></data>
+  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Ngaahi fakatātā (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Faile kotoa (*.*)|*.*</value></data>
+  <data name="FlydigiScreen_Send" xml:space="preserve"><value>ʻAve</value></data>
+  <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>ʻOku kamata…</value></data>
+  <data name="FlydigiScreen_Step_Writing_Format" xml:space="preserve"><value>ʻOku ʻave ʻa e fakatātā… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Finishing" xml:space="preserve"><value>ʻOku fakaʻosi…</value></data>
+  <data name="FlydigiScreen_Step_HandingBack" xml:space="preserve"><value>ʻOku fakafoki ʻa e controller ki he Windows…</value></data>
+  <data name="FlydigiScreen_Done_Apex4" xml:space="preserve"><value>Kuo ʻosi fekau. ʻOku fakahā ʻe he controller ʻa e fakatātā.</value></data>
+  <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Naʻe fakafisi ʻa e sikilini ki he fakatātā. Toe fekau.</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
@@ -841,46 +1356,123 @@
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>ʻOku tauhi ʻe ha pad uepi kuo ke fakafōtunga ʻa e mamaʻo ʻo e kulupu taki taha mei he kauʻā ʻoku ofi taha ki ai ʻi ha sikilini ʻoku fālahi ange, ʻo hangē ko e founga ʻoku hiki ai ʻe he ngaahi overlay ʻa e RetroArch honau konga ʻe ua. Naʻe lau pē ko ha fakamatala, ʻoku ʻikai ha kouti GPL ʻe kau mai.</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Toʻo mei he lisí. ʻOku nofo pē ʻa e faile ʻi hono feituʻu.</value></data>
+  <data name="Settings_ThemeMissing" xml:space="preserve"><value>ʻIkai maʻu ʻa e faile</value></data>
+  <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>ʻOku ʻikai lava ʻo lau</value></data>
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Kuo mole pe ʻikai lava ʻo lau ʻa e faile ʻo e “{0}”. ʻE fakaʻaliʻali ʻe PadForge ʻa e Fakapoʻuli kae ʻoua kuo toe foki mai.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>ʻOku ʻikai ha kaveinga PadForge ʻi he faile ʻo e “{0}”. ʻE fakaʻaliʻali ʻe PadForge ʻa e Fakapoʻuli kae ʻoua kuo ʻi ai.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Ngaahi tēma PadForge (*.pftheme)|*.pftheme</value></data>
+  <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ʻOku ʻikai ko ha tēma PadForge ʻa e faile ko iá.</value></data>
+  <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e faile ko iá.</value></data>
+  <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo maʻu ʻa e faile ko iá.</value></data>
+  <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>ʻIkai ko ha tēma</value></data>
+  <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke tauhi ʻa e tēmá. {0}</value></data>
+  <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Tēma foʻou</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>Hingoa</value></data>
   <data name="ThemeBuilder_DefaultName" xml:space="preserve"><value>Hoku tēma</value></data>
   <data name="ThemeBuilder_Base" xml:space="preserve"><value>Makatuʻunga</value></data>
   <data name="ThemeBuilder_BaseTip" xml:space="preserve"><value>Ko e makatuʻunga ʻoku tuʻu ai ʻa e tēmá. ʻOku maama ʻa e tohi ʻi ha tēma fakapoʻuli, pea fakapoʻuli ʻa e tohi ʻi ha tēma maama.</value></data>
   <data name="ThemeBuilder_Picture" xml:space="preserve"><value>Fakatātā</value></data>
   <data name="ThemeBuilder_FromGame" xml:space="preserve"><value>Mei ha vaʻinga Steam…</value></data>
+  <data name="ThemeBuilder_FromFile" xml:space="preserve"><value>Mei ha faile…</value></data>
   <data name="ThemeBuilder_NoPicture" xml:space="preserve"><value>ʻIkai ha fakatātā</value></data>
   <data name="ThemeBuilder_Fetching" xml:space="preserve"><value>ʻOku toʻo ʻa e fakatātā mei he Steam…</value></data>
   <data name="ThemeBuilder_NoArt" xml:space="preserve"><value>ʻOku ʻikai ha fakatātā fālahi ʻa Steam ki he vaʻinga ko ʻení.</value></data>
+  <data name="ThemeBuilder_SearchFailed" xml:space="preserve"><value>Naʻe ʻikai lava ke aʻu ki he Steam. Siviʻi hoʻo fakafehokotaki.</value></data>
   <data name="ThemeBuilder_Position" xml:space="preserve"><value>Tuʻunga</value></data>
   <data name="ThemeBuilder_PositionTip" xml:space="preserve"><value>Hiki ʻa e fakatātā ki ʻolunga pe ki lalo ʻi hono fakaʻata.</value></data>
   <data name="ThemeBuilder_ShowLogo" xml:space="preserve"><value>Fakaʻaliʻali ʻa e logo ʻo e vaʻinga</value></data>
+  <data name="ThemeBuilder_Colors" xml:space="preserve"><value>Ngaahi lanu</value></data>
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Fakatatau ki he fakatātā</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>Toʻo ʻa e lanu ʻe fā mei he fakatātā.</value></data>
+  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Fili ha lanu</value></data>
+  <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Ngaahi fakatātā (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Faile kotoa (*.*)|*.*</value></data>
+  <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e faile ko iá ko ha fakatātā.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e fakatātā ʻa Steam ki he vaʻinga ko ʻení.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Hokohoko ʻa e Fekau</value></data>
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>ʻOku ʻikai ha polokalama tānaki ʻoku lele.</value></data>
+  <data name="Plugins_Replay_Open" xml:space="preserve"><value>Fakaava ha lekooti…</value></data>
+  <data name="Plugins_Replay_None" xml:space="preserve"><value>ʻOku ʻikai ha lekooti ʻoku ava.</value></data>
   <data name="Plugins_Replay_File_Format" xml:space="preserve"><value>{0}, lōloa {1}</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Fakalele</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Toe fai</value></data>
   <data name="Plugins_Replay_Position_Format" xml:space="preserve"><value>{0} ʻi he {1}</value></data>
+  <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Ngaahi lekooti palopalema|*.zip;*.log|Faile kotoa|*.*</value></data>
+  <data name="Plugins_Replay_NotARecording_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo fakalele ʻa e {0}. ʻOku ʻikai ko ha lekooti palopalema ia ʻe lava ʻe PadForge ʻo lau.</value></data>
+  <data name="Plugins_Replay_NoInput_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo fakalele ʻa e {0}. ʻOku ʻikai ha input ʻa ha naunau ʻi ai.</value></data>
+  <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo lau ʻa e {0}.</value></data>
+  <data name="Plugins_Card_Yours" xml:space="preserve"><value>Hoʻo ngaahi polokalama tānaki</value></data>
+  <data name="Plugins_Add" xml:space="preserve"><value>Tānaki ha polokalama tānaki…</value></data>
+  <data name="Plugins_Add_Filter" xml:space="preserve"><value>Ngaahi polokalama mo e ngaahi script|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Faile kotoa|*.*</value></data>
+  <data name="Plugins_Approve" xml:space="preserve"><value>Fakangofua pea toe kamata…</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Kamata fakataha mo e misini</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>ʻOku siviʻi ʻa e faile kimuʻa pea kamata</value></data>
+  <data name="Plugins_State_Retry_Format" xml:space="preserve"><value>Teʻeki kamata. ʻE toe feinga ʻi he {0} s.</value></data>
+  <data name="Plugins_State_Changed" xml:space="preserve"><value>Kuo liliu talu mei hoʻo fakangofua ia</value></data>
+  <data name="Plugins_State_Failed" xml:space="preserve"><value>Naʻe taʻofi hili ha tōnounou ʻe nima hokohoko</value></data>
+  <data name="Plugins_Refused_Missing" xml:space="preserve"><value>Teʻeki kamata: kuo ʻikai toe ʻi ai ʻa e faile</value></data>
+  <data name="Plugins_Refused_NoProgram" xml:space="preserve"><value>Teʻeki kamata: ʻoku ʻikai ha polokalama ʻa Windows ki he faʻahinga faile ko ʻení</value></data>
+  <data name="Plugins_Refused_ProgramUnreadable" xml:space="preserve"><value>Teʻeki kamata: ʻoku ʻikai lava ʻe PadForge ʻo lau pe ko e fē polokalama ʻoku ne fakaava maʻau ʻa e faʻahinga faile ko ʻení</value></data>
+  <data name="Plugins_Refused_ProgramMissing" xml:space="preserve"><value>Teʻeki kamata: ʻoku ʻikai ʻi he PC ko ʻení ʻa e polokalama ʻoku ne fakaava maʻau ʻa e faʻahinga faile ko ʻení</value></data>
+  <data name="Plugins_Refused_NeedsAdministrator" xml:space="preserve"><value>Teʻeki kamata: ʻoku ne kole ʻa e ngaahi totonu ʻo e administrator</value></data>
+  <data name="Plugins_Refused_Failed_Format" xml:space="preserve"><value>Teʻeki kamata: naʻe fakafisi ʻa Windows ʻaki ʻa e fehalaaki {0}</value></data>
+  <data name="Plugins_Refused_Other" xml:space="preserve"><value>Teʻeki kamata</value></data>
+  <data name="Plugins_Log_Started" xml:space="preserve"><value>Kuo kamata</value></data>
+  <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Tānaki ha polokalama tānaki</value></data>
+  <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Toe fakangofua ʻa e polokalama tānaki</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>ʻE lele ʻa e polokalama ko ʻení ʻaki ʻa e ngaahi totonu administrator ʻa PadForge ʻi he taimi kotoa pē ʻoku lele ai ʻa e misini.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Kuo liliu ʻa e faile talu mei hoʻo fakangofua ia. ʻE lele ʻa e polokalama ko ʻení ʻaki ʻa e ngaahi totonu administrator ʻa PadForge ʻi he taimi kotoa pē ʻoku lele ai ʻa e misini.</value></data>
+  <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Faile: {0}</value></data>
+  <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Fakamoʻoni ʻe {0}</value></data>
+  <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>ʻIkai fakamoʻoni</value></data>
+  <data name="Plugins_Confirm_Add" xml:space="preserve"><value>Tānaki ʻa e polokalama tānaki</value></data>
+  <data name="Plugins_Confirm_Approve" xml:space="preserve"><value>Fakangofua</value></data>
+  <data name="Plugins_NotRead_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e {0}.</value></data>
+  <data name="Plugins_Already_Format" xml:space="preserve"><value>Kuo ʻosi ʻi he lisí ʻa e {0}.</value></data>
+  <data name="Plugins_Full" xml:space="preserve"><value>ʻOku fakalele ʻe PadForge ha polokalama tānaki ʻe 16 ʻi he lahi taha. Toʻo ha taha ke tānaki ha taha kehe.</value></data>
   <data name="Plugins_Status_Format" xml:space="preserve"><value>Polokalama tānaki ʻoku lele: {0}. Meʻangāue naʻa nau tānaki: {1}.</value></data>
   <data name="Plugins_Problem_Failed_Format" xml:space="preserve"><value>Naʻe taʻofi ʻa e {0} hili ha tōnounou ʻe nima.</value></data>
   <data name="Plugins_Problem_Changed_Format" xml:space="preserve"><value>Kuo liliu ʻa e {0} talu mei hoʻo fakangofua ia.</value></data>
   <data name="Plugins_Problem_Refused_Format" xml:space="preserve"><value>Naʻe ʻikai lava ke kamata ʻa e {0}.</value></data>
   <data name="Plugins_Problem_Restarting_Format" xml:space="preserve"><value>Naʻe taʻofi ʻa e {0} pea ʻe toe kamata ia ʻi ha taimi nounou.</value></data>
+  <data name="Plugins_Row_Signed_Format" xml:space="preserve"><value>Fakamoʻoni ʻe {0}.</value></data>
+  <data name="Plugins_Row_NotSigned" xml:space="preserve"><value>ʻIkai fakamoʻoni.</value></data>
   <data name="Automation_Status_NoPrograms" xml:space="preserve"><value>ʻOku fakaʻā. ʻOku ʻikai ha polokalama kuo fakafehokotaki.</value></data>
   <data name="Automation_Status_Connected_Format" xml:space="preserve"><value>Fakafehokotaki: {0}</value></data>
   <data name="Automation_Program_Unknown" xml:space="preserve"><value>Polokalama taʻeʻiloa</value></data>
   <data name="Automation_Program_Signed_Format" xml:space="preserve"><value>{0}, fakamoʻoni ʻe {1}</value></data>
   <data name="Automation_Program_NotSigned_Format" xml:space="preserve"><value>{0}, ʻikai fakamoʻoni</value></data>
+  <data name="Automation_Result_Done" xml:space="preserve"><value>Kuo ʻosi</value></data>
+  <data name="Automation_Result_Busy" xml:space="preserve"><value>Naʻe femoʻuekina ʻa e PadForge</value></data>
+  <data name="Automation_Result_UnknownProfile" xml:space="preserve"><value>ʻIkai ha profile pehē</value></data>
+  <data name="Automation_Result_UnknownCommand" xml:space="preserve"><value>ʻOku ʻikai ʻilo ʻe PadForge ʻa e kole ko ʻení</value></data>
+  <data name="Automation_Result_Internal" xml:space="preserve"><value>Naʻe maʻu ʻe PadForge ha palopalema</value></data>
+  <data name="Automation_Result_UnknownDevice" xml:space="preserve"><value>ʻIkai ha naunau pehē</value></data>
+  <data name="Automation_Result_Offline" xml:space="preserve"><value>Naʻe ʻikai fakafehokotaki ʻa e naunau</value></data>
+  <data name="Automation_Result_EngineStopped" xml:space="preserve"><value>Naʻe taʻofi ʻa e misini</value></data>
+  <data name="Automation_Result_HelloFirst" xml:space="preserve"><value>Naʻe ʻikai fakafeʻiloaki ʻe he polokalama ia ki muʻa</value></data>
+  <data name="Automation_Result_Refused" xml:space="preserve"><value>Naʻe ʻikai tali ʻe PadForge ʻa e fakafehokotaki ʻa e polokalama ko ʻení</value></data>
+  <data name="Automation_Result_Declined" xml:space="preserve"><value>Naʻe ʻikai te ke fakangofua ia</value></data>
+  <data name="Automation_Result_Waiting" xml:space="preserve"><value>ʻOku tatali ki hoʻo tali</value></data>
+  <data name="Automation_Result_NotAnswered" xml:space="preserve"><value>Naʻe teʻeki ke ke tali</value></data>
+  <data name="Automation_Result_UsersOwn" xml:space="preserve"><value>Ko koe pē ʻe lava ʻo liliu ʻeni</value></data>
+  <data name="Automation_Result_NoFile" xml:space="preserve"><value>Naʻe ʻikai lava ke fakaava ʻa e faile</value></data>
+  <data name="Automation_Result_UnknownMacro" xml:space="preserve"><value>ʻIkai ha macro pehē</value></data>
+  <data name="Automation_Result_TooManyQuestions" xml:space="preserve"><value>Naʻe lahi fau ʻa e ngaahi fehuʻi naʻe tatali kiate koe</value></data>
+  <data name="Automation_Asked_Exit" xml:space="preserve"><value>Tāpuni ʻa e PadForge</value></data>
+  <data name="Automation_Asked_EngineOn" xml:space="preserve"><value>Kamata ʻa e misini</value></data>
+  <data name="Automation_Asked_EngineOff" xml:space="preserve"><value>Taʻofi ʻa e misini</value></data>
+  <data name="Automation_Asked_State" xml:space="preserve"><value>Fehuʻi pe ko e hā ʻoku lele</value></data>
+  <data name="Automation_Asked_Connected" xml:space="preserve"><value>Fakafehokotaki</value></data>
+  <data name="Automation_Asked_Disconnected" xml:space="preserve"><value>Motuhi</value></data>
+  <data name="Automation_Asked_Devices" xml:space="preserve"><value>Lisi ʻa e ngaahi naunau</value></data>
+  <data name="Automation_Asked_Read_Format" xml:space="preserve"><value>Lau ʻa e tuʻunga ʻo e naunau {0}</value></data>
+  <data name="Automation_Asked_Declare_Format" xml:space="preserve"><value>Tānaki ʻa e naunau {0}</value></data>
+  <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Toʻo ʻa e naunau {0}</value></data>
   <data name="Automation_Ask_Import_Format" xml:space="preserve"><value>Fakahū mai ʻa e polōfila “{0}”</value></data>
   <data name="Automation_Ask_KeyboardMouse" xml:space="preserve"><value>Fekauʻi ʻa e ngāue kīpooti mo e mausi ki Windows</value></data>
   <data name="Automation_Ask_KeyboardMouseLine" xml:space="preserve"><value>Ko ha kontolola kīpooti mo e mausi ʻoku ne lomiʻi ʻa e ngaahi kī pea ueʻi ʻa e pointa ʻi he polokalama kotoa pē.</value></data>
   <data name="Automation_Ask_KeyRow_Format" xml:space="preserve"><value>{0} mei he {1}</value></data>
-  <data name="Automation_Ask_Macro" xml:space="preserve"><value>Tauhi ha makolo ʻoku ngāue ʻi tuʻa mei PadForge</value></data>
+  <data name="Automation_Ask_Macro" xml:space="preserve"><value>Seivi ha macro ʻoku ngāue ʻi tuʻa mei PadForge</value></data>
   <data name="Automation_Ask_Runs_Format" xml:space="preserve"><value>Fakalele {0}</value></data>
   <data name="Automation_Ask_Presses_Format" xml:space="preserve"><value>Lomiʻi {0}</value></data>
   <data name="Automation_Ask_TypesText" xml:space="preserve"><value>Tohi ha tohi ki he polokalama ʻoku ʻi muʻa</value></data>
@@ -889,13 +1481,35 @@
   <data name="Automation_Ask_TurnsOn_Format" xml:space="preserve"><value>Fakaʻā ʻa e {0}</value></data>
   <data name="Automation_Ask_Setting_Format" xml:space="preserve"><value>Liliu “{0}”</value></data>
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>Lomiʻi “{0}”</value></data>
+  <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>ʻOku loto ʻa e {0} ke fakahā atu kiate koe ʻa e {1}</value></data>
+  <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>ʻI he {0}.</value></data>
+  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>Fakangofua ʻa e {0} ke ngāue mo e PadForge ʻi he {1}?</value></data>
+  <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Naʻe kamata ʻe {0}</value></data>
+  <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Fakamoʻoni ʻe {0}.</value></data>
+  <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>ʻIkai fakamoʻoni.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>ʻOku fehuʻi tuʻo taha pē. ʻE lava ke ke toʻo ia ʻi he peesi Automation.</value></data>
+  <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Naʻe kamata ʻe ha polokalama naʻe ʻikai lava ʻe PadForge ʻo ʻiloʻi.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Fokotuʻu ʻa e {0} ki he {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>ʻOku fanongo ʻi he netiueka, koeʻuhi ke aʻu mai ʻa e ngaahi meʻangāue kehe ki he PC ko ʻeni.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>fakahū UDP ʻa e Head Tracking</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>ʻOku fakaʻā ʻe he polōfila “{0}” ʻa e {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Liliu ha draiva pe HidHide, ʻa ia ʻoku falala ki ai ʻa e ngaahi polokalama mo e vaʻinga kehe.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Faile: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Liliu pe ko e fē ngaahi polokalama ʻe lava ʻo lau ʻa e meʻangāue, ʻo fou ʻi he Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Liliu pe ko e fē ngaahi polokalama ʻe lava ʻo lau ʻa e meʻangāue, ʻo fou ʻi he Ngāueʻaki pē ʻi PadForge.</value></data>
+  <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Fokotuʻu ha controller</value></data>
+  <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Ko e hā ʻoku ʻikai sio ai ha vaʻinga ki hoku controller</value></data>
+  <data name="Automation_Library_AutoHotkey_Filter" xml:space="preserve"><value>Ngaahi script AutoHotkey v2 (*.ahk)|*.ahk</value></data>
+  <data name="Automation_Library_Python_Filter" xml:space="preserve"><value>Ngaahi script Python (*.py)|*.py</value></data>
+  <data name="Automation_Library_PowerShell_Filter" xml:space="preserve"><value>Ngaahi module PowerShell (*.psm1)|*.psm1</value></data>
+  <data name="Automation_Request_Allow" xml:space="preserve"><value>Fakangofua</value></data>
+  <data name="Automation_Request_Deny" xml:space="preserve"><value>ʻOua ʻe fakangofua</value></data>
+  <data name="Automation_Request_NotNow" xml:space="preserve"><value>ʻIkai he taimi ni</value></data>
+  <data name="Automation_Request_Show" xml:space="preserve"><value>Fakahā</value></data>
+  <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Sitepu {0} ʻi he {1}.</value></data>
+  <data name="Automation_Pointer_ClickToGoOn" xml:space="preserve"><value>Lomiʻi ia ke hoko atu.</value></data>
+  <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>Fakaava ʻa e {0}.</value></data>
+  <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Fili ʻa e {0}.</value></data>
+  <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Fakamaʻa ʻa e puha kumi.</value></data>
   <data name="Automation_Request_From_Format" xml:space="preserve"><value>Mei he {0}</value></data>
   <data name="Automation_Request_FromClaimed_Format" xml:space="preserve"><value>Mei he {1}, ʻa ia ʻoku ui ia ko “{0}”</value></data>
   <data name="Automation_Request_FromClaimedOnly_Format" xml:space="preserve"><value>Mei ha polokalama ʻoku ui ia ko “{0}”</value></data>
@@ -904,12 +1518,27 @@
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} ʻi he {1}</value></data>
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>lau</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Maʻu pē</value></data>
+  <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Ko e button ʻoku ne tuku ʻa e mouse ke fakaʻuli, ʻi ha naunau pē ʻo e slot ni. Kapau ʻoku ʻikai ha meʻa kuo fili, ʻoku fakaʻuli maʻu pē ʻa e mouse.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Ko e sēvā mo e kalaieni Model Context Protocol ʻoku ʻi he fakafehokotaki ki he polokalama tokoni mo e PadForge.exe --mcp, ʻe Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mo DependencyInjection.Abstractions, ʻa ia kuo langa ai ʻa e MCP C# SDK, ʻe Microsoft.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>ʻOku lele.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>ʻOku lele, ʻaki ʻa e nima.</value></data>
+  <data name="Plugins_TC_WhatMoves_Both" xml:space="preserve"><value>Ngaahi stick mo e trigger</value></data>
+  <data name="Plugins_TC_WhatMoves_Sticks" xml:space="preserve"><value>Ngaahi stick</value></data>
+  <data name="Plugins_TC_WhatMoves_Triggers" xml:space="preserve"><value>Ngaahi trigger</value></data>
+  <data name="Plugins_TC_PressButtons" xml:space="preserve"><value>Lomiʻi ʻa e ngaahi button</value></data>
+  <data name="Plugins_TC_TurnDpad_Help" xml:space="preserve"><value>Koeʻuhi ko e ʻuhinga tatau.</value></data>
+  <data name="Plugins_TC_Controllers" xml:space="preserve"><value>Ngaahi controller</value></data>
+  <data name="Plugins_TC_ByHand" xml:space="preserve"><value>ʻAki ʻa e nima</value></data>
+  <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Stick toʻohema</value></data>
+  <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick toʻomataʻu</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Trigger toʻohema</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Trigger toʻomataʻu</value></data>
+  <data name="Plugins_Kit_Save" xml:space="preserve"><value>Tauhi ʻa e Plugin Kit…</value></data>
+  <data name="Plugins_Log_Pick" xml:space="preserve"><value>Fili ha polokalama tānaki ke sio ki hono log.</value></data>
+  <data name="Plugins_Log_Empty" xml:space="preserve"><value>ʻOku teʻeki ha meʻa ʻi he log ʻo e polokalama tānaki ko ʻení.</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ngaohi ke fakalele ʻe he PadForge ha polokalama.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Fakaava ha faile, ha folder pe ha peesi uepi.</value></data>
   <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ngaohi ke fekau ʻe he PadForge ha ngaahi kī pe input ʻo e mouse ki he Windows.</value></data>
@@ -917,19 +1546,109 @@
   <data name="Automation_Ask_Always" xml:space="preserve"><value>ʻOku fehuʻi atu ʻa e PadForge kiate koe ki muʻa pea fai ʻe ha polokalama ʻa e meʻa ni.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Ngaahi puha fetalanoaʻaki</value></data>
   <data name="Search_Group_Macros" xml:space="preserve"><value>Ngaahi macro</value></data>
+  <data name="Automation_Tool_SetEngine" xml:space="preserve"><value>Kamata pe taʻofi ʻa e misini</value></data>
+  <data name="Automation_Tool_ListProfiles" xml:space="preserve"><value>Lisi ʻa e ngaahi profile</value></data>
+  <data name="Automation_Tool_ListDevices" xml:space="preserve"><value>Lisi ʻa e ngaahi naunau</value></data>
+  <data name="Automation_Tool_GetDevice" xml:space="preserve"><value>Lau ha naunau</value></data>
+  <data name="Automation_Tool_GetMappings" xml:space="preserve"><value>Lau ʻa e ngaahi fakafehokotaki ʻo ha controller</value></data>
+  <data name="Automation_Tool_AddDevice" xml:space="preserve"><value>Tānaki ha naunau ʻaʻana</value></data>
+  <data name="Automation_Tool_SetSetting" xml:space="preserve"><value>Liliu ha fokotuʻutuʻu</value></data>
+  <data name="Automation_Tool_Press" xml:space="preserve"><value>Lomiʻi ha button</value></data>
+  <data name="Automation_Tool_CreateProfile" xml:space="preserve"><value>Faʻu ha profile</value></data>
+  <data name="Automation_Tool_RenameProfile" xml:space="preserve"><value>Liliu hingoa ʻo ha profile</value></data>
+  <data name="Automation_Tool_ImportProfile" xml:space="preserve"><value>Fakahū mai ha profile</value></data>
+  <data name="Automation_Tool_SetControllerType" xml:space="preserve"><value>Liliu ʻa e faʻahinga ʻo ha controller</value></data>
+  <data name="Automation_Tool_AssignDevice" xml:space="preserve"><value>Vaheʻi ha naunau</value></data>
+  <data name="Automation_Tool_SaveMacro" xml:space="preserve"><value>Seivi ha macro</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Fakaʻilongaʻi ʻa e hiki</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Lolotonga ʻoku puke pea nofo ai</value></data>
+  <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>Foki ki lotoloto</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
+  <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>ʻOku fakahā ʻa e anga hono muimui ʻe he fāmili ni ki hoʻo mouse. ʻOku ʻikai mape ha meʻa kae ʻoua kuo ke fili ia.</value></data>
+  <data name="Mapping_Preview_Moving" xml:space="preserve"><value>ʻOku fakaʻaliʻali. Ngaueʻi hoʻo mouse.</value></data>
+  <data name="Mapping_Preview_At_Format" xml:space="preserve"><value>ʻI he {0}</value></data>
+  <data name="Mapping_Preview_Right" xml:space="preserve"><value>{0}% ki toʻomataʻu</value></data>
+  <data name="Mapping_Preview_Left" xml:space="preserve"><value>{0}% ki toʻohema</value></data>
+  <data name="Mapping_Preview_Up" xml:space="preserve"><value>{0}% ki ʻolunga</value></data>
+  <data name="Mapping_Preview_Down" xml:space="preserve"><value>{0}% ki lalo</value></data>
+  <data name="Mapping_Preview_Center" xml:space="preserve"><value>lotoloto</value></data>
+  <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>ʻOku ʻunu lolotonga ʻoku puke ʻa {0}.</value></data>
+  <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI ʻo e mouse</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>ʻOku lisi ʻe he sikilini ʻa e ngaahi naunau kuo mape ʻoku ʻikai fakafehokotaki, ʻaki honau hingoa ʻoku fakahaaʻi ʻi he peesi Ngaahi naunau, pea ʻoku ne pehē Fakafehokotaki kotoa ʻo kapau ʻoku ʻikai ha meʻa ʻoku mole.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ʻOku lisi ʻe he overlay ʻa e ngaahi naunau kuo mape ʻoku ʻikai fakafehokotaki, ʻaki honau hingoa ʻoku fakahaaʻi ʻi he peesi Ngaahi naunau, pea ʻoku ne pehē Fakafehokotaki kotoa ʻo kapau ʻoku ʻikai ha meʻa ʻoku mole.</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>ʻIkai ha fakatātā kuo fili.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>ʻIkai ha lanu lightbar DualShock 4 pe DualSense ke fakahā.</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>ʻOku fakangāueʻi pe taʻofi ʻa e Touch Controller ʻi he profile ʻoku ngāueʻaki. Fokotuʻu ia ʻi he peesi Touch Controller.</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ʻOku fakahā ʻa e pad ʻo e Touch Controller lolotonga ʻoku puke ʻa e macro ni. Fokotuʻu ia ʻi he peesi Touch Controller.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Kuo ʻosi</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Fuopotopoto</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Lomiʻi</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Kuo fakatatau ki he sikilini ni. Ngaueʻi ha control ke fokotuʻutuʻu ia heni.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Tānaki ʻuluaki ha control ʻe taha pe lahi ange.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ʻOku ʻikai laka hake ʻi he control ʻe {0} ʻi ha pad.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Naʻe ʻikai tauhi ʻa e pad.</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Hū mai ha profile</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, ko ha faile {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>ʻE hoko ia ko e profile {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Hū mai</value></data>
+  <data name="Import_NeedsALook" xml:space="preserve"><value>Fiemaʻu ke vakaiʻi</value></data>
+  <data name="Import_ImportedCleanly" xml:space="preserve"><value>Kuo hū mai lelei</value></data>
+  <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>ʻOku ʻikai mape ʻe he faile ni ha meʻa ʻe lava ʻo ngāueʻaki ʻe PadForge.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Hili hoʻo fakaava ʻa e profile ni, tuku hoʻo controller ki hono ngaahi slot ʻi he peesi Ngaahi naunau.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Ngaahi profile</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo lau ʻa e faile ko ia.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>ʻOku lahi fau ʻa e faile ko ia ke hoko ko ha profile.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>ʻOku ʻikai ko ha profile PadForge, reWASD, DS4Windows pe DSX ʻa e faile ko ia.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>ʻOku ʻikai ʻiloʻi ʻe PadForge ʻa e input ni: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>ʻOku ʻikai ʻiloʻi ʻe PadForge ʻa e output ni: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>ʻOku ʻikai ha fekau pehē ʻa PadForge: {0}</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>ʻOku tauhi ʻe reWASD hono ngaahi crosshair ʻi heʻene ngaahi fokotuʻu ʻaʻana, ʻikai ʻi he config. Fokotuʻu hoʻo crosshair ʻi he peesi Crosshair.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>ʻOku lau ʻe PadForge ha stick ʻe ua, pea ʻoku fakahingoa ʻe he meʻa ni ha stick hono tolu.</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Naʻe ʻikai hiki mai ʻa e fokotuʻu ni: {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Kamata ha polokalama</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profile kuo hū mai</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro kuo hū mai</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Ki he {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ʻOku ne tuku ʻa {0} ki hono ngaahi slot ʻi heʻene fakaava.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ʻOku ne tuku ʻa {0} mo {1} ki hono ngaahi slot ʻi heʻene fakaava.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>ʻOku lele ʻe hono ngaahi button ʻa e ngaahi meʻa ni ʻi hono lomiʻi: {0}.</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Kae ʻoua ke toe lomiʻi</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ʻOku ne kamataʻi ʻa e polokalama ni ʻi heʻene fakaava: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>Naʻe fufū ʻe reWASD ʻa e controller ni mei he ngaahi vaʻinga. Fakangāueʻi ʻa e Hide from Games maʻana ʻi he peesi Ngaahi naunau.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>ʻOku ʻikai ha fokotuʻu pehē ʻa PadForge: {0}</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Tāpuni ʻa e keyboard</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Ngaahi kī</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Tāpuni</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Fakahā pe fufū</value></data>
   <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ki muʻa</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Fokotuʻutuʻu</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Fakaava ʻaki</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ʻikai ʻi he komipiuta ko ʻeni)</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Tāpuni</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift for the Next Key, Nima toʻohema</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift for the Next Key, Nima toʻomataʻu</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Hiki ki ʻolunga</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Hiki ki lalo</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Hiki ki toʻohema</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Hiki ki toʻomataʻu</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Fili Hihifo</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Fili Tokelau</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Fili Hahake</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Fili Tonga</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, nima toʻohema</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, nima toʻomataʻu</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ʻOku tāmateʻi. ʻOku ʻikai lava ha polokalama ʻo aʻu ki he PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} mo {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Extras_Automation_Export" xml:space="preserve"><value>Hū atu…</value></data>
   <data name="Extras_Automation_OpenRun" xml:space="preserve"><value>Fakaava</value></data>
   <data name="Extras_Automation_Update" xml:space="preserve"><value>Fakafoʻou</value></data>
   <data name="Extras_Automation_RowMenu_Format" xml:space="preserve"><value>Meʻa lahi ange ki he {0}</value></data>
@@ -937,6 +1656,7 @@
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Fakaava hono faile ʻo e ngaahi fokotuʻu</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Kuo seivi. ʻI he {0}, tānaki ʻa e {1} ʻi lalo ʻi he {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>ʻOku teʻeki ai ha faile ʻo e ngaahi fokotuʻu ʻa e {0}. ʻOku ngaohi ʻe Tānaki ha faile.</value></data>
+  <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo vakaiʻi ʻa e ngaahi polokalama tokoni: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Teʻeki tānaki.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Kuo tānaki.</value></data>
   <data name="Extras_Automation_State_ConnectedNow" xml:space="preserve"><value>Kuo tānaki. Fakafehokotaki he taimi ni.</value></data>
@@ -947,6 +1667,10 @@
   <data name="Extras_Automation_State_SkillNewer" xml:space="preserve"><value>Kuo tānaki. ʻOku haʻu hono taukei PadForge mei ha PadForge foʻou ange.</value></data>
   <data name="Extras_Automation_State_UploadOnly" xml:space="preserve"><value>ʻOku ne tali pē ʻa e ngaahi taukei ʻoku upload.</value></data>
   <data name="Extras_Automation_State_OffNote" xml:space="preserve"><value>ʻOku aʻu ʻa e ngaahi tokoni kuo tānaki ki he PadForge ʻi he taimi ʻoku fakaʻā ai ʻa e Automation.</value></data>
+  <data name="Extras_Automation_State_Adding" xml:space="preserve"><value>ʻOku tānaki…</value></data>
+  <data name="Extras_Automation_State_Removing" xml:space="preserve"><value>ʻOku toʻo…</value></data>
+  <data name="Extras_Automation_State_Updating" xml:space="preserve"><value>ʻOku fakafoʻou…</value></data>
+  <data name="Extras_Automation_State_Failed_Format" xml:space="preserve"><value>Naʻe ʻikai ʻosi: {0}</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Ko ha gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Ko ha joystick. ʻOku ʻikai ha mape ʻa e SDL ki ai.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Ko ha joystick. ʻOku lau tonu ia ʻe he PadForge, ko ia ʻoku ʻikai ngāueʻaki ai ʻa e mape ʻa e SDL.</value></data>
@@ -962,7 +1686,7 @@
   <data name="SdlMapping_From_Yours_Format" xml:space="preserve"><value>Ko hoʻo meʻa, naʻe tānaki ʻi he {0}</value></data>
   <data name="SdlMapping_Copy" xml:space="preserve"><value>Kopi ʻa e SDL Mapping</value></data>
   <data name="SdlMapping_CopyTip" xml:space="preserve"><value>Tuku ʻa e mape ʻa e naunau ki he clipboard ko ha laine ʻo e database ʻa e kominiuti, ʻi lalo ʻi he ID ʻo e naunau, mo hono checksum mo e version kuo ʻai ke noa.</value></data>
-  <data name="SdlMapping_Paste" xml:space="preserve"><value>Pēsiti ʻa e SDL Mapping…</value></data>
+  <data name="SdlMapping_Paste" xml:space="preserve"><value>Pēsiti ʻa e Mape SDL…</value></data>
   <data name="SdlMapping_PasteTip" xml:space="preserve"><value>Tali ha laine ki he naunau ko ʻeni, siviʻi ia, tauhi ko hoʻo meʻa pea fakaʻaongaʻi leva.</value></data>
   <data name="SdlMapping_Find" xml:space="preserve"><value>Kumi ha mape…</value></data>
   <data name="SdlMapping_FindTip" xml:space="preserve"><value>Kumi ʻaki ʻa e hingoa ʻi he laine kotoa pē ʻoku ʻave ʻe he PadForge pea fakaʻaongaʻi ʻa e laine ʻoku ke fili ki he naunau ko ʻeni, ki ha clone ʻoku kehe hono ngaahi ID.</value></data>
@@ -1009,6 +1733,7 @@
   <data name="SdlMappingDialog_FindTitle_Format" xml:space="preserve"><value>Kumi ha mape ki he {0}</value></data>
   <data name="SdlMappingDialog_GuessTitle_Format" xml:space="preserve"><value>Fakafuofua ha fokotuʻutuʻu ki he {0}</value></data>
   <data name="SdlMappingDialog_AddTitle" xml:space="preserve"><value>Tānaki ha ngaahi laine mei ha faile pe mei he clipboard</value></data>
+  <data name="SdlMappingDialog_Paste" xml:space="preserve"><value>Pēsiti</value></data>
   <data name="SdlMappingDialog_OpenFile" xml:space="preserve"><value>Fakaava ha faile…</value></data>
   <data name="SdlMappingDialog_FileFilter" xml:space="preserve"><value>Ngaahi faile mape (*.txt)</value></data>
   <data name="SdlMappingDialog_FileTooLarge" xml:space="preserve"><value>ʻOku laka hake ʻa e faile ʻi he 4 MB. ʻOku meimei 0.6 MB ʻa e faile kakato ʻa e kominiuti.</value></data>
@@ -1038,6 +1763,7 @@
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>ʻOku tauhi ʻa e laine ko hoʻo meʻa ʻi he PadForge.xml pea ʻoku muʻomuʻa ia ʻi he maʻuʻanga kotoa pē kehe ki he naunau ko ʻeni. ʻOku fakafoki ʻe Toʻo ʻoʻoku ʻa e laine motuʻa mo e ngaahi laine motuʻa.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>ʻOku tauhi ʻa e ngaahi laine ko hoʻo meʻa ʻi he PadForge.xml pea ʻoku nau muʻomuʻa ki honau ngaahi naunau ʻi he maʻuʻanga kotoa pē kehe. ʻOku toʻo kinautolu ʻe Clear, ʻi lalo ʻi he More ʻo e laine Controller Database.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Ngaahi laine maʻa Windows: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Laine maʻa Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>ʻE tānaki kotoa ʻa e {0:N0}. ʻOku tauhi ʻe he PadForge ʻa e aʻu ki he {1:N0} ʻo hoʻo ngaahi laine.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>ʻE tānaki ia. ʻOku tauhi ʻe he PadForge ʻa e aʻu ki he {1:N0} ʻo hoʻo ngaahi laine.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>ʻOku tauhi he taimi ni ʻa e {0:N0} ʻo hoʻo ngaahi laine, ko ia ʻe tānaki ʻa e {1:N0} ʻo ʻeni pea ʻe ʻikai tānaki ʻa e {2:N0}.</value></data>
@@ -1055,18 +1781,270 @@
   <data name="SdlMappingDialog_Refused_TooLong" xml:space="preserve"><value>ʻOku laka hake ʻa e laine ʻi he mataʻitohi ʻe 1,024.</value></data>
   <data name="SdlMappingDialog_Refused_NoBindings" xml:space="preserve"><value>ʻOku ʻikai haʻi ʻe he laine ha control.</value></data>
   <data name="Settings_More_ControllerDatabase" xml:space="preserve"><value>Feituʻu ʻoku hiki mai mei ai, hoʻo ngaahi laine</value></data>
+  <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Hoʻo ngaahi laine</value></data>
+  <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Ko e ngaahi laine ʻoku ke tānaki ʻi heni, pe pēsiti ʻi he kaati Mape SDL ʻo ha naunau, ʻoku nau muʻomuʻa ki honau ngaahi naunau ʻi he maʻuʻanga kotoa pē kehe pea ʻoku nau kei nofo pē ʻi he toe fokotuʻu foʻou.</value></data>
+  <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Tānaki ha ngaahi laine mei ha faile pe ko e clipboard…</value></data>
+  <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Hoʻo ngaahi laine: {0:N0}, ʻoku muʻomuʻa ʻi he maʻuʻanga kotoa pē kehe.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>Hoʻo laine: {0:N0}, ʻoku muʻomuʻa ʻi he maʻuʻanga kotoa pē kehe.</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Teʻeki ai ha taha.</value></data>
+  <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>ʻOku ʻi ho variable SDL_GAMECONTROLLERCONFIG ha laine ʻe {0} naʻe ʻikai lau ʻe he SDL ʻi he PadForge ʻi he kamataʻanga pea ʻoku ʻikai tauhi ʻe he PadForge. ʻOku fakaava ʻa e Tānaki ha ngaahi laine mei ha faile pe ko e clipboard mo kinautolu.</value></data>
+  <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>ʻOku ʻi ho variable SDL_GAMECONTROLLERCONFIG ha laine ʻe {0} naʻe ʻikai lau ʻe he SDL ʻi he PadForge ʻi he kamataʻanga pea ʻoku ʻikai tauhi ʻe he PadForge. ʻOku fakaava ʻa e Tānaki ha ngaahi laine mei ha faile pe ko e clipboard mo ia.</value></data>
+  <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>ʻOku ngāueʻaki ʻi he taimi tatau.</value></data>
+  <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Hiki mai mei</value></data>
+  <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS pē. Mei ha tuʻasila ʻoku ʻikai ʻo e kominiuti, ʻoku tali pē ʻe he PadForge ʻa e ngaahi laine foʻou.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Liliu…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Ngāueʻaki ʻa e faile ʻa e kominiuti</value></data>
+  <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Tuʻasila</value></data>
+  <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>ʻOku tali ʻe he PadForge ha tuʻasila ʻo aʻu ki he mataʻitohi ʻe 2,048 ʻoku kamata ʻaki ʻa e https:// pea ʻoku ʻi ai hono host, ʻi he port angamaheni, ʻo ʻikai ha hingoa ʻo e tokotaha ngāue, password pe konga hili ʻa e #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Aʻu ki he PadForge mei he ʻinitaneti</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Ko ha tokoni ʻoku lele ʻi ha uepisaiti ʻoku aʻu ki he PadForge ʻo fakafou ʻi ha polokalama tunnel ʻi he komipiuta ko ʻeni. Kapau te ke fakaʻā ʻeni, ʻe ʻuluaki fehuʻi atu kiate koe.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Aʻu ki he PadForge mei he ʻinitaneti?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>ʻOku kamataʻi ʻe PadForge ha polokalama tokoni ʻoku lele mo e ngaahi totonu tatau mo PadForge pea ʻoku fanongo ʻi he komipiuta ko ʻeni pē, pea ʻoku ʻoange ʻe he polokalama tunnel ʻoku ke fili ha tuʻasila ki he kakai. ʻOku hū ha tokoni ʻinitaneti hili pē hoʻo fakangofua hono hū ʻi he kaati fehuʻi ʻa PadForge, pea ʻoku ngāue ia ʻi he tuʻunga ʻi ʻolunga.</value></data>
+  <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Fakaʻā</value></data>
+  <data name="Web_Header" xml:space="preserve"><value>Ngaahi tokoni ʻi he ʻinitaneti</value></data>
+  <data name="Web_Tunnel_None" xml:space="preserve"><value>ʻIkai ha taha</value></data>
+  <data name="Web_Tunnel_Paste" xml:space="preserve"><value>Ko ha tuʻasila ʻoku ou pēsiti</value></data>
+  <data name="Web_Tunnel_Starting" xml:space="preserve"><value>ʻOku kamata.</value></data>
+  <data name="Web_Tunnel_Running_Keeps" xml:space="preserve"><value>ʻOku lele. ʻOku tatau pē hono tuʻasila ʻi he taimi kotoa pē ʻoku kamata ai.</value></data>
+  <data name="Web_Tunnel_Running_Changes" xml:space="preserve"><value>ʻOku lele. ʻOku maʻu ʻe ha quick tunnel ha tuʻasila foʻou ʻi he taimi kotoa pē ʻoku kamata ai, ko ia ʻe toe tānaki ʻa e tokoni.</value></data>
+  <data name="Web_Tunnel_Stopped" xml:space="preserve"><value>Kuo tuʻu.</value></data>
+  <data name="Web_Tunnel_Stopped_Format" xml:space="preserve"><value>Kuo tuʻu. Ko ʻene lea fakamuimui: {0}</value></data>
+  <data name="Web_Tunnel_Failed" xml:space="preserve"><value>Naʻe ʻikai lava ʻo kamataʻi.</value></data>
+  <data name="Web_Tunnel_Missing" xml:space="preserve"><value>ʻOku ʻikai ke kei ʻi he komipiuta ko ʻeni.</value></data>
+  <data name="Web_Tunnel_NoProgramFound" xml:space="preserve"><value>Naʻe ʻikai maʻu ʻe PadForge ha taha ʻo e cloudflared, devtunnel, ngrok pe Tailscale Funnel ʻi he komipiuta ko ʻeni. Fili ʻa e ChatGPT Secure MCP Tunnel, ʻa ia ʻoku hiki mai ʻe PadForge, pe ʻoange ʻa e tuʻasila ʻo hoʻo tunnel pē ʻaʻau.</value></data>
+  <data name="Web_Tunnel_Choose" xml:space="preserve"><value>Fili ha tunnel ke ʻoange ki he PadForge ha tuʻasila ki he kakai.</value></data>
+  <data name="Web_Tunnel_AlsoFound_Format" xml:space="preserve"><value>ʻOku toe ʻi he komipiuta ko ʻeni: {0}.</value></data>
+  <data name="Web_Tunnel_Keeps_Format" xml:space="preserve"><value>{0}, ʻoku tatau pē hono tuʻasila</value></data>
+  <data name="Web_Tunnel_Changes_Format" xml:space="preserve"><value>{0}, ʻoku maʻu ʻe hono ngaahi quick tunnel ha tuʻasila foʻou ʻi he taimi kotoa pē</value></data>
+  <data name="Web_Tunnel_Paste_Hint_Format" xml:space="preserve"><value>Lele hoʻo tunnel pē ʻaʻau ki he http://127.0.0.1:{0} pea pēsiti hono tuʻasila https. ʻOku tauhi honau tuʻasila ʻe ha Cloudflare tunnel ʻoku ʻi ai hono hingoa, ha dev tunnel tuʻumaʻu, Tailscale Funnel mo e domain pē ʻa ngrok.</value></data>
+  <data name="Web_Tunnel_Paste_Wrong" xml:space="preserve"><value>Pēsiti ha tuʻasila https ʻoku ʻikai ha path ka ko e /mcp pē, ʻo hangē ko ia ʻoku ʻoange ʻe hoʻo tunnel.</value></data>
+  <data name="Web_Helper_Starting" xml:space="preserve"><value>ʻOku kamata ʻa e polokalama tokoni ʻinitaneti ʻa PadForge.</value></data>
+  <data name="Web_Helper_Retrying_Format" xml:space="preserve"><value>Kuo tuʻu ʻa e polokalama tokoni ʻinitaneti ʻa PadForge ({0}). ʻOku kei feinga ʻa PadForge ke kamataʻi ia.</value></data>
+  <data name="Web_Address_Label" xml:space="preserve"><value>Tuʻasila</value></data>
+  <data name="Web_Address_None" xml:space="preserve"><value>Teʻeki ai ha tuʻasila ki he kakai.</value></data>
+  <data name="Web_Address_AddToClaude" xml:space="preserve"><value>Tānaki ki he Claude</value></data>
+  <data name="Web_Address_Copied" xml:space="preserve"><value>Kuo kopi.</value></data>
+  <data name="Web_Accept_Label" xml:space="preserve"><value>Tali ha tokoni foʻou mei he ʻinitaneti</value></data>
+  <data name="Web_Accept_Start" xml:space="preserve"><value>Kamata tali</value></data>
+  <data name="Web_Accept_Stop" xml:space="preserve"><value>Taʻofi hono tali</value></data>
+  <data name="Web_Accept_Until_Format" xml:space="preserve"><value>ʻOku tali ʻo aʻu ki he {0}.</value></data>
+  <data name="Web_Accept_Off" xml:space="preserve"><value>ʻOku ʻikai tali. ʻOku fakaava ia ʻe Kamata tali ʻi he miniti ʻe nima.</value></data>
+  <data name="Web_Accept_Hint" xml:space="preserve"><value>Tānaki ʻa e tuʻasila ʻi he tokoni pea hū. ʻOku fakahā ʻe he hū taki taha hono mataʻifika ʻe ono pē ʻaʻana ʻi hono peesi hū pea ʻi he kaati fehuʻi ʻa PadForge. Fakangofua pē ia ʻo kapau ʻoku tatau ʻa e ongo mataʻifika. ʻI he ngaahi taimi kehe, ʻoku fakafisi ʻa e hū pea ʻoku ʻikai ha meʻa ʻe fehuʻi atu kiate koe.</value></data>
+  <data name="Web_Allowed_Label" xml:space="preserve"><value>Ngofua ʻi he ʻinitaneti</value></data>
+  <data name="Web_Allowed_None" xml:space="preserve"><value>Teʻeki ai ha taha.</value></data>
+  <data name="Web_Allowed_ReturnsTo_Format" xml:space="preserve"><value>Naʻe foki hono hū ki he {0}.</value></data>
+  <data name="Web_Allowed_CallsItself_Format" xml:space="preserve"><value>ʻOku ne pehē ko hono hingoa ko {0}.</value></data>
+  <data name="Web_Allowed_When_Format" xml:space="preserve"><value>Naʻe fakangofua {0}, ngāueʻaki fakamuimui {1}.</value></data>
+  <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Naʻe fakangofua {0}, teʻeki ngāueʻaki.</value></data>
+  <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Toʻo</value></data>
+  <data name="Web_Footnote" xml:space="preserve"><value>ʻOku hiki mai ʻe PadForge ha polokalama tunnel maʻa e ChatGPT Secure MCP Tunnel pē. ʻOku ngāue ha tokoni ʻinitaneti ʻi he tuʻunga ʻi ʻolunga.</value></data>
+  <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Fakangofua ʻa e {0} ke ngāue mo e PadForge mei he ʻinitaneti?</value></data>
+  <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>ʻOku foki hono hū ki he {0}.</value></data>
+  <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>ʻOku ne pehē ko hono hingoa ko {0}.</value></data>
+  <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Fakangofua pē ʻo kapau ʻoku fakahā ʻe hono peesi hū ʻa e mataʻifika ko ʻeni:</value></data>
+  <data name="Web_Ask_CodeOnCard" xml:space="preserve"><value>ʻOku ʻasi hono mataʻifika ʻe ono ʻi he kaati fehuʻi ʻa PadForge. Fakangofua pē ʻo kapau ʻoku fakahā ʻe hono peesi hū ʻa e mataʻifika tatau.</value></data>
+  <data name="Web_Ask_Through_Format" xml:space="preserve"><value>ʻOku ngāue ia ʻi he {0}, ʻo fakafou ʻi he {1}.</value></data>
+  <data name="Web_Ask_LocalWarning" xml:space="preserve"><value>ʻOku foki hono hū ki he komipiuta ko ʻeni, pea ʻe lava ʻe ha polokalama pē ʻi heni ʻo taukaveʻi ʻa e tuʻasila ko ia.</value></data>
+  <data name="Web_SignIn_Title" xml:space="preserve"><value>Hū ki he PadForge</value></data>
+  <data name="Web_SignIn_Asks_Format" xml:space="preserve"><value>ʻOku kole ʻa e {0} ke ngāue mo e PadForge ʻi hoʻo komipiuta.</value></data>
+  <data name="Web_SignIn_CallsItself_Format" xml:space="preserve"><value>ʻOku ne pehē ko hono hingoa ko {0}.</value></data>
+  <data name="Web_SignIn_Code" xml:space="preserve"><value>ʻI hoʻo komipiuta, ʻoku fehuʻi ʻa e kaati fehuʻi ʻa PadForge ki he hū ko ʻeni. Fakangofua pē ia ʻi ai ʻo kapau ʻoku fakahā ʻe he kaati ʻa e mataʻifika ko ʻeni:</value></data>
+  <data name="Web_SignIn_Moves" xml:space="preserve"><value>ʻE hoko atu ʻa e peesi ko ʻeni ʻiate ia pē ʻi hoʻo tali ʻi he komipiuta.</value></data>
+  <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>ʻOku foki ʻa e hū ko ʻeni ki ha polokalama ʻi hoʻo komipiuta, pea ʻe lava ʻe ha polokalama pē ʻi ai ʻo taukaveʻi ʻa e tuʻasila ko ia.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>ʻOku ʻikai tali ʻe PadForge ha tokoni ʻinitaneti foʻou he taimi ni. ʻI hoʻo komipiuta, fakaava ʻa PadForge, ʻalu ki he Extras, Automation, pea ʻi lalo ʻi he Ngaahi tokoni ʻi he ʻinitaneti lomiʻi ʻa e Kamata tali. Pea toe hū.</value></data>
+  <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>ʻOku ʻikai lava ke hoko atu ʻa e hū ko ʻeni. Toe tānaki ʻa e tuʻasila ʻo PadForge ʻi he tokoni pea hū.</value></data>
+  <data name="Web_SignIn_Expired" xml:space="preserve"><value>Kuo ngata ʻa e hū ko ʻeni. Toe hū mei he tokoni.</value></data>
+  <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Naʻe ʻikai kamataʻi ia ʻe Windows</value></data>
+  <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>naʻe ngata ia mo e mataʻifika {0}</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, ko ia ʻoku ʻikai aʻu ha tokoni ʻinitaneti ki he PadForge. ʻOku kamata ʻa e polokalama tokoni ʻinitaneti ʻi he taimi ʻoku fakaʻā ai ʻa e Automation.</value></data>
+  <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>ʻOku siviʻi…</value></data>
+  <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>ʻOku fokotuʻu…</value></data>
+  <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo siviʻi ia: {0}</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>ʻOku fokotuʻu ʻe Install ʻa e laipeli ʻa PadForge ʻi he feituʻu ʻoku maʻu ai ia ʻe he lea fakakomipiuta ko ia. Ko ha script ʻoku ne fakahū ia ʻoku ne lau ʻa e ngaahi naunau mo fakalele ʻa e ngaahi mapping ʻi he tuʻunga ʻi ʻolunga.</value></data>
+  <data name="Extras_More_Scripts" xml:space="preserve"><value>Seivi ha laipeli ʻi ha feituʻu pē</value></data>
+  <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Ngaahi tatau kuo fokotuʻu</value></data>
+  <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Toʻo kotoa</value></data>
+  <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>Kuo toʻo.</value></data>
+  <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Kuo fokotuʻu ʻa e laipeli ʻa PadForge maʻa {0} pea ʻoku fakafoʻou. ʻOku kamata ha script ʻaki ʻa e {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>ʻOku kehe ʻa e laipeli ʻa PadForge maʻa {0} mei he tatau ʻa e PadForge ko ʻeni.</value></data>
+  <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>ʻOku teʻeki fokotuʻu ʻa e laipeli ʻa PadForge maʻa {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>ʻOku fakafoʻou ʻa e laipeli ʻa PadForge maʻa {0}. ʻOku kehe ʻa e tatau maʻa {1} mei he meʻa ʻa e PadForge ko ʻeni.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>ʻOku fakafoʻou ʻa e laipeli ʻa PadForge maʻa {0} pea ʻoku teʻeki fokotuʻu ia maʻa {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>ʻOku kehe ʻa e laipeli ʻa PadForge maʻa {0} mei he tatau ʻa e PadForge ko ʻeni, pea ʻoku teʻeki fokotuʻu ia maʻa {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>ʻOku fakafoʻou ʻa e laipeli ʻa PadForge maʻa {0}. ʻOku kehe ʻa e tatau maʻa {1} mei he meʻa ʻa e PadForge ko ʻeni, pea ʻoku teʻeki fokotuʻu ia maʻa {2}.</value></data>
+  <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Naʻe ʻikai kamataʻi ia ʻe Windows.</value></data>
+  <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Naʻe ʻikai ngata ia ʻi he sekoni ʻe {0}.</value></data>
+  <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Naʻe ngata ia mo e mataʻifika {0} pea naʻe ʻikai ʻoange ha ʻuhinga.</value></data>
+  <data name="Extras_Automation_Reason_SettingsUnreadable_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e ngaahi fokotuʻutuʻu ʻi {0}, ko ia naʻe tuku pē ʻa e faile ʻo hangē ko ia.</value></data>
+  <data name="Extras_Automation_Reason_NotOurs_Format" xml:space="preserve"><value>Naʻe ʻikai tohi ʻe PadForge ʻa e {0}, ko ia naʻe tuku pē ia ʻo hangē ko ia.</value></data>
+  <data name="Extras_Automation_Reason_NoDocuments" xml:space="preserve"><value>ʻOku ʻikai fakahingoa ʻe Windows ha folder Documents maʻau.</value></data>
+  <data name="Extras_Automation_Reason_NoUserFolder_Format" xml:space="preserve"><value>ʻOku ʻikai maʻu ʻe PadForge ha folder ʻoʻou maʻa {0}.</value></data>
+  <data name="Extras_Automation_Reason_HostCommandFailed_Format" xml:space="preserve"><value>Naʻe ngata ʻa e fekau pē ʻa {0} mo e mataʻifika {1}.</value></data>
+  <data name="Extras_Automation_Reason_HostCommandMissing_Format" xml:space="preserve"><value>ʻOku ʻikai ʻi he komipiuta ko ʻeni ʻa e fekau ʻa {0}.</value></data>
+  <data name="Extras_Automation_Reason_FileRefused" xml:space="preserve"><value>Naʻe ʻikai tuku ʻe Windows ke lau pe tohi ʻe PadForge ha faile ʻoku ne fiemaʻu.</value></data>
+  <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>ʻOku ʻikai maʻu ʻe PadForge ha Python: ʻoku ʻikai ha taha kuo lesisita, fokotuʻu mei he Microsoft Store, lisi ʻe ha py launcher pe ʻi hoʻo PATH.</value></data>
+  <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Naʻe ʻikai tali ha Python naʻe maʻu ʻe PadForge ʻi loto ʻi he sekoni ʻe {0}.</value></data>
+  <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Naʻe ʻikai ʻoange ʻe he lele ha ʻuhinga ʻoku ʻilo ʻe PadForge.</value></data>
+  <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>ʻOku fakahingoa ʻe he ngaahi script hono ngaahi control ko {0}.</value></data>
+  <data name="Devices_ScriptKeys" xml:space="preserve"><value>ʻOku fakahingoa ʻe he ngaahi script hono ngaahi kī ko KeyA, KeySpace, KeyLeftShift mo e ngaahi meʻa pehē, pea mo e kī kotoa pē ʻaki hono mataʻifika, Vk0 ki he Vk255.</value></data>
+  <data name="Net_Caller_Format" xml:space="preserve"><value>{0} ʻi he network ko ʻeni mei he {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>ʻOku kole ʻa e {0}, ʻi he network ko ʻeni mei he {1}, ʻaki ʻa e kī naʻá ke ngaohi he ʻaho ni.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>ʻOku kole ʻa e {0}, ʻi he network ko ʻeni mei he {1}, ʻaki ʻa e kī naʻá ke ngaohi ʻi he {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Aʻu ki he PadForge mei he network ko ʻeni</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Ko ha tokoni ʻi ha komipiuta kehe ʻi he network ko ʻeni ʻoku aʻu ki he PadForge ʻaki ha kī ʻoku ke ngaohi ʻi heni, ʻo ʻikai ha polokalama tunnel pe ha ʻakauni mei tuʻa. Kapau te ke fakaʻā ʻeni, ʻe ʻuluaki fehuʻi atu kiate koe.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Aʻu ki he PadForge mei he network ko ʻeni?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>ʻOku lele ʻa e polokalama tokoni ʻa PadForge mo e ngaahi totonu tatau mo PadForge pea ʻoku fanongo ʻi he ngaahi tuʻasila network ʻo e komipiuta ko ʻeni. ʻOku tuku ʻe PadForge hono port ke hū ʻi he ngaahi network fakafoʻituitui pē. ʻOku hū ha tokoni ʻi ha komipiuta kehe ʻaki pē ha kī ʻoku ke ngaohi ʻi heni. ʻOku kolosi ʻa e ngaahi ui mo honau kī ʻi he network ʻo taʻe fakapulipuliʻi.</value></data>
+  <data name="Net_Port_Change" xml:space="preserve"><value>Liliu…</value></data>
+  <data name="Net_Note_Rule" xml:space="preserve"><value>ʻOku kolosi ʻa e ngaahi ui mo honau kī ʻi he network ko ʻeni ʻo taʻe fakapulipuliʻi. Ko e lao Windows Firewall ʻoku ngaohi ʻe PadForge maʻa e port ko ʻeni ʻoku ne fakahingoa pē ʻa e ngaahi network fakafoʻituitui.</value></data>
+  <data name="Net_Port_Taken_Format" xml:space="preserve"><value>ʻOku ngāueʻaki ʻa e port {0} ʻe ha polokalama kehe. Liliu ia ke aʻu ki he PadForge mei he network ko ʻeni.</value></data>
+  <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe he polokalama tokoni ʻa PadForge ʻo fanongo ʻi he port {0}. Liliu ʻa e port, pe tāmateʻi pea toe fakaʻā ʻeni.</value></data>
+  <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>Kuo tuʻu ʻa e polokalama tokoni ʻa PadForge ({0}). ʻOku kei feinga ʻa PadForge ke kamataʻi ia.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, ko ia ʻoku ʻikai aʻu ha tokoni ʻi he network ko ʻeni ki he PadForge. ʻOku kamata ʻa e polokalama tokoni ʻi he taimi ʻoku fakaʻā ai ʻa e Automation.</value></data>
+  <data name="Net_NoAddress" xml:space="preserve"><value>ʻOku ʻikai ha tuʻasila ʻa e komipiuta ko ʻeni ʻi ha network fakafoʻituitui he taimi ni.</value></data>
+  <data name="Net_Keys_Label" xml:space="preserve"><value>Ngaahi tokoni ʻi he network ko ʻeni</value></data>
+  <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Naʻe ngaohi hono kī {1}, ngāueʻaki fakamuimui {2}.</value></data>
+  <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Naʻe ngaohi hono kī {1}, teʻeki ngāueʻaki.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>he ʻaho ni ʻi he {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>ʻi he {0} ʻi he {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>ʻi he {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>ʻOku maʻu ʻe he tokoni taki taha hono kī pē ʻaʻana, mo ha hingoa mo ha tuʻunga ʻo aʻu ki he tuʻunga ʻi ʻolunga. ʻOku ʻasi tuʻo taha pē ʻa e kī. Ko hono ngaohi ʻi heni ko hoʻo fakangofua ia, ko ia ʻoku ʻikai fehuʻi atu ha meʻa ʻe hono ʻuluaki ui.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Tānaki ha tokoni ʻi he network…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Tānaki ha tokoni ʻi he network</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Fakahingoa ʻa e komipiuta kehe pe hono tokoni, pea fili ʻa e meʻa ʻe lava ke ne fai. Hili ia, ʻe ngaohi ʻe PadForge hono kī.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Hingoa</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Tuʻunga</value></data>
+  <data name="Net_Add_Make" xml:space="preserve"><value>Ngaohi kī</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>ʻOange hano hingoa.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>ʻOku tauhi ʻe PadForge ha kī network ʻe {0} pē ʻo lahi taha. ʻUluaki toʻo ha taha.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Ko e kī ki he {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ʻOku ʻasi tuʻo taha pē ʻeni. ʻOku tauhi pē ʻe PadForge hono hash, ko ia kopi ia he taimi ni. ʻOku ngata ia ʻi he Toʻo ʻi lalo ʻi he Ngaahi tokoni ʻi he network ko ʻeni.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Kī</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Maʻa</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Pe Any Other Host, ki he tuʻasila mo e header ke pēsiti ʻi hono ngaahi fokotuʻutuʻu.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Meʻa ke pēsiti</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Lele ia ʻi ha terminal ʻi he komipiuta kehe.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Tānaki ha MCP server ʻo fakafou ʻi he HTTP ʻi he ngaahi fokotuʻutuʻu ʻo e host ʻaki ʻa e tuʻasila ko ʻeni mo e header ko ʻeni.</value></data>
+  <data name="Net_Key_Done" xml:space="preserve"><value>Kuo ʻosi</value></data>
+  <data name="Net_Port_Subtitle" xml:space="preserve"><value>Fili ha port mei he 1024 ki he 49151. ʻOku fakahingoa ʻe he tuʻasila kuo seivi ʻa e tokoni taki taha ʻa e port, ko ia toe tānaki ʻa e taki taha hili ʻa e liliu.</value></data>
+  <data name="Net_Port_Wrong" xml:space="preserve"><value>Tohi ha port mei he 1024 ki he 49151.</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>PadForge kotoa</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Ko hono ngaahi naunau pē mo ʻeni</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Fili ha ngaahi naunau…</value></data>
+  <data name="Reach_Line_Format" xml:space="preserve"><value>ʻOku ne fakalele hono ngaahi naunau pē mo e {0}. ʻOku kei lau ʻe ia ʻa e naunau kotoa pē.</value></data>
+  <data name="Reach_Line_Own" xml:space="preserve"><value>ʻOku ne fakalele pē hono ngaahi naunau. ʻOku kei lau ʻe ia ʻa e naunau kotoa pē.</value></data>
+  <data name="Reach_LocalCommands" xml:space="preserve"><value>ʻOku kei aʻu ki he PadForge ʻa e ngaahi fekau mei he command line, ʻo hangē ko ia ki he polokalama kotoa pē.</value></data>
+  <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>ʻOku ne kole ke fakalele pē hono ngaahi naunau.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>ʻOku ne kole tuʻo taha pē. ʻE lava ke ke toʻo ia pe liliu hono aʻu ʻi he peesi Automation.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Fili ha ngaahi naunau</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>ʻE lava ʻe {0} ʻo fakalele hono ngaahi naunau pē mo e ngaahi naunau ʻoku ke fakaʻilongaʻi. ʻOku kei lau ʻe ia ʻa e naunau kotoa pē.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>ʻOku ʻikai ha naunau ʻi he peesi Ngaahi naunau.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>ʻOku lele, pea ʻoku fakahā ʻe he tunnel-client ʻoku mateuteu ia. ʻOku toe kamata ia mo PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>ʻOku lele. ʻOku ʻikai fakahā ʻe he tunnel-client ʻoku mateuteu ia he taimi ni.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>ʻOku hiki mai ʻa e tunnel-client ʻa OpenAI pea siviʻi ia ʻaki ʻa e ngaahi SHA-256 ʻo hono release.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻo hiki mai ʻa e tunnel-client: {0}. Toe fili ʻa e tunnel ke toe feinga.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Pēsiti ha kī runtime mo ha tunnel ID ʻi lalo, pea ʻe kamata ʻa e tunnel.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>ʻOku teʻeki ʻi he komipiuta ko ʻeni ʻa e tunnel-client ʻa OpenAI. Toe fili ʻa e tunnel ke hiki mai ia.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Ngaohi ha taha</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Pea tānaki ʻa e tunnel ko ʻeni ʻi he ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Fakaava ʻa e ChatGPT</value></data>
+  <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>ʻOku tauhi ʻe PadForge ʻa e kī ʻo fakapulipuliʻi maʻau pē. ʻOku fakangalo ia ʻe ha puha ʻatā. ʻOku ngāue ʻa ChatGPT ʻi he tuʻunga ʻi ʻolunga.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Naʻe ʻikai tauhi ʻa e kī: ʻoku ʻikai lele ʻa e polokalama tokoni ʻinitaneti ʻa PadForge, pea ko ia pē ʻe lava ʻo fakapulipuliʻi ʻa e kī maʻau.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Naʻe ʻikai tauhi ʻa e kī: naʻe ngata ʻa e polokalama tokoni ʻinitaneti ʻa PadForge ki muʻa pea ne fakapulipuliʻi ʻa e kī. Toe pēsiti ia.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Naʻe ʻikai tauhi ʻa e kī: naʻe ʻikai lava ʻe Windows ʻo fakapulipuliʻi ia maʻau. Toe pēsiti ia.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Tali mei ha naunau kehe</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Tali ʻa e ngaahi fehuʻi ʻa PadForge mei ha telefoni pe ha komipiuta kehe lolotonga ʻoku ʻikai te ke ʻi he komipiuta ko ʻeni.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>ʻOku ngāue ʻi he network ko ʻeni pē, ʻo fakafou ʻi he tuʻasila ʻo e web controller.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Fakahoa ha naunau…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Naʻe fakahoa {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Naʻe tali fakamuimui {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>he ʻaho ni ʻi he {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>ʻi he {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} ʻi he {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Naunau taʻehingoa</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Fakahoa ha naunau</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>ʻOku kamata ʻa e tuʻasila ʻo e web controller…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻo fakaava ʻa e peesi: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>ʻOku ʻikai ha tuʻasila ʻa e komipiuta ko ʻeni ʻi ha network fakafoʻituitui.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>ʻOku tauhi ʻe PadForge ha kī network ʻe {0} pē ʻo lahi taha. ʻUluaki toʻo ia.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Tauhi ivi</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Maʻamaʻa</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Mafamafatatau</value></data>
+  <data name="Settings_PollingLevel_Responsive" xml:space="preserve"><value>Tali vave</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Vave</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Vave ange</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Vave taha</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Lahi taha</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Kuo fili ki he komipiuta ko ʻeni</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Kuo fili ki he komipiuta ko ʻeni ʻiate ia pē.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Kuo fili ki he komipiuta ko ʻeni ʻiate ia pē: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Kuo toe fili ki he komipiuta ko ʻeni.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Kuo toe fili ki he komipiuta ko ʻeni: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>ʻOku teʻeki fili ha tuʻunga ki he komipiuta ko ʻeni.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>ʻOku tali vave ange ʻa e ngaahi rate māʻolunga ange pea ʻoku ngāueʻaki lahi ange ʻa e taimi ʻo e processor.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>ʻOku fuaʻi taimi ʻa e komipiuta ko ʻeni ke fili hono polling rate…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Founga naʻe fili ai</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Fufū ʻa e founga naʻe fili ai</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Toe fili</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Fili ki he komipiuta ko ʻeni</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ʻOku fuaʻi taimi ʻa e komipiuta ko ʻeni ʻi he kamata ʻa e engine.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Naʻa mo e tuʻunga māmālie taha ʻoku ne toʻo lahi ange ʻi he komipiuta ko ʻeni, ko ia ʻoku ne fili ʻa e māmālie taha.</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Fakahā ʻi he Fōlota</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>Naʻe kamata ʻa e {0} ka naʻe ʻikai teitei fakafehokotaki ia ki he PadForge.</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Kuo liliu</value></data>
+  <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo lau hono ngaahi fokotuʻutuʻu: {0}.</value></data>
+  <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Naʻe liliu hono faile lolotonga ʻene lele</value></data>
+  <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Naʻe tānaki ʻe {0}.</value></data>
+  <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Fokotuʻutuʻu ʻo e {0}</value></data>
+  <data name="Plugins_Input_Pick" xml:space="preserve"><value>Fili</value></data>
+  <data name="Plugins_Input_None" xml:space="preserve"><value>Teʻeki fili</value></data>
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
+  <data name="Plugins_Missing_NotRunning" xml:space="preserve"><value>ʻOku hā heni hono ngaahi fokotuʻutuʻu lolotonga ʻene lele.</value></data>
+  <data name="Plugins_Missing_None" xml:space="preserve"><value>ʻOku ʻikai ha fokotuʻutuʻu ʻoku ne fakahā.</value></data>
+  <data name="Plugins_Missing_NotConnected" xml:space="preserve"><value>ʻE hā heni hono ngaahi fokotuʻutuʻu ʻo ka fakafehokotaki ia ki he PadForge.</value></data>
+  <data name="Plugins_State_NeverConnected_Format" xml:space="preserve"><value>Naʻe kamata ka naʻe ʻikai fakafehokotaki ia ki he PadForge. ʻE toe kamata ia ʻi he sekoni ʻe {0}.</value></data>
+  <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Naʻe kamata ka naʻe ʻikai fakafehokotaki ia ki he PadForge. ʻE toe kamata ia ʻi he sekoni ʻe {0}.</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>naʻe maʻu hono library pea naʻe ʻikai lava ʻo ngāueʻaki ia, pea ʻoku hā ʻi he log fakaʻekiʻeki ʻa e ʻuhinga</value></data>
   <data name="Extras_Automation_State_KeptBoth_Format" xml:space="preserve"><value>ʻOku nofo pē ʻa e hū mo e taukei ʻa PadForge, he ʻoku lau ʻe {0} ʻa e faile fokotuʻutuʻu tatau mo e folder taukei tatau.</value></data>
   <data name="Extras_Automation_State_KeptEntry_Format" xml:space="preserve"><value>ʻOku nofo pē ʻa e hū ʻa PadForge, he ʻoku lau ʻe {0} ʻa e faile fokotuʻutuʻu tatau.</value></data>
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>Kuo toʻo ʻa PadForge mei he polokalama ko ʻeni. ʻOku nofo pē hono taukei, he ʻoku lau ʻe {0} ʻa e ngaahi taukei mei he folder tatau.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e ngaahi fokotuʻutuʻu ʻi {0}, ko ia ʻoku ʻikai ʻilo pe kuo tānaki ʻa PadForge.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Kuo tānaki. Naʻe ʻikai lava ʻe PadForge ʻo lau hono folder taukei.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Ngaahi tokoni kehe</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Kopi ʻa e ngaahi fokotuʻu</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Kopi ha pōpoaki</value></data>
+  <data name="Extras_Automation_Copied" xml:space="preserve"><value>Kuo kopi.</value></data>
+  <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Naʻe ʻikai kopi. Naʻe ʻikai tuku ʻe Windows ʻa PadForge ke ngāueʻaki ʻa e clipboard.</value></data>
+  <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Ngaahi polokalama kuo fakangofua</value></data>
+  <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
+  <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Fakafehokotaki he taimi ni.</value></data>
+  <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Naʻe ngāueʻaki fakamuimui {0}.</value></data>
+  <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Teʻeki ngāueʻaki.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Fakafehokotaki: {0}. Lomiʻi ke fakaava ʻa e Automation.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ʻI he komipiuta ko ʻeni: {0}. Mei he ʻinitaneti: {1}. Lomiʻi ke fakaava ʻa e Automation.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Fakafehokotaki mei he ʻinitaneti: {0}. Lomiʻi ke fakaava ʻa e Automation.</value></data>
+  <data name="SdlMapping_Title" xml:space="preserve"><value>Mape SDL</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Lau ko e</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Mei</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ngaahi laine maʻa e ngaahi sisitemi kehe ʻoku ʻikai tānaki: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Laine maʻa ha sisitemi kehe ʻoku ʻikai tānaki: {0:N0}.</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Toʻo ʻa e pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Toʻo ʻa e “{0}”? ʻOku fakahā ia ʻe he ngaahi profile ko ʻení: {1}. ʻE ʻikai toe fakahā ʻe kinautolu ha pad.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Lahi</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>ʻIkai ha meʻa</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Ngaahi stick foʻou</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ko e pad ʻoku hā ia ʻi he laine Touch Controller ʻi he [Ngaahi naunau], pea ʻoku fakafehokotaki ia hangē ko ha controller pē.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ko e Toggle Touch Controller, Show Touch Controller Pad mo e Touch Controller (While Held) ko e ngaahi sitepu ia ʻi he [Macros &amp; Menus] ʻo ha controller.</value></data>
+  <data name="Extras_Automation_Switch" xml:space="preserve"><value>Fakangofua ʻa e ngaahi polokalama mei tuʻa</value></data>
+  <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Meʻa ʻe lava ke fai ʻe he ngaahi polokalama</value></data>
+  <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Ngaahi fekau</value></data>
+  <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Lau</value></data>
+  <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Fekau input</value></data>
+  <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Liliu fokotuʻutuʻu</value></data>
+  <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Ngaahi tokoni</value></data>
+  <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>ʻOku tatali kiate koe</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>Naʻe ʻikai lava ʻe PadForge ʻo tauhi ʻa e faile.</value></data>
+  <data name="Extras_Plugins_Title" xml:space="preserve"><value>Ngaahi polokalama tānaki</value></data>
+  <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Fakalele ʻa e ngaahi polokalama tānaki</value></data>
 </root>

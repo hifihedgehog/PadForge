@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Գրանցել</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Գրանցվում է…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Մաքրել</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Ավելացնել</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Նվազեցնել</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Ոլորել վերև</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Ոլորել ներքև</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Ոլորել ձախ</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Ոլորել աջ</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Էջ վերև</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Էջ ներքև</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Էջ ձախ</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Էջ աջ</value></data>
   <data name="Common_None" xml:space="preserve"><value>Ոչ մեկը</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>մվ</value></data>
   <data name="Common_Min" xml:space="preserve"><value>ր</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Որոնել փաստաթղթերում «{0}»</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Ջնջել վիրտուալ կառավարիչը</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Լրիվ էկրան</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Փոքրացնել</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Մեծացնել</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Վերականգնել</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Ցույց տալ PadForge-ը</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Վիրտուալ կառավարիչ {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Մեխանիզմը կանգնեցված է</value></data>
@@ -477,7 +490,7 @@
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Միացած հեռախոսը երևում է այստեղ և Սարքեր էջում, որտեղ այն վերագրում եք կառավարչի։</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ձեր ալիքը</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Բառեր, որ հանդիսատեսը կարող է գրել</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Հանդիսատեսը գրում է !a նման բառ, և PadForge-ը սեղմում է այն, ինչին այդ բառը կապակցված է Սարքեր էջի Twitch Chat տողում։ Այդ տողը վերագրեք կառավարչի ինչպես ցանկացած սարք։</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Հանդիսատեսը գրում է !a նման բառ, և PadForge-ը սեղմում է այն, ինչին այդ բառը կապակցված է Սարքեր էջի Twitch չաթ տողում։ Այդ տողը վերագրեք կառավարչի ինչպես ցանկացած սարք։</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>Ուղիղ եթերի ընթացքում</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Նկար ձեր հեռարձակման համար</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Զուգակցված համակարգիչներ չկան։</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Ոսպնյակն ու լուսարձակը երևում են պատուհանային և առանց շրջանակի խաղերի վրա, իսկ սեղմումները անցնում են դրանց միջով։ «Ամբողջ էկրանը» ռեժիմը խոշորացնում է ամբողջ աշխատասեղանը Windows-ի էկրանային խոշորացույցով։ Մակրոն կարող է ցուցադրել կամ թաքցնել խոշորացույցը, կամ ցուցադրել այն միայն պահելիս։</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Ձեր կառուցած վահանակը խաղի վրա՝ հպէկրանով։ Դրա կառավարները կապակցվում են ինչպես ցանկացած կառավարչի։</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Ցուցադրել հպային կառավարիչը</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>{1}-ում ցուցադրվում է «{0}»։</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>«{0}» թաքցված է {1}-ում։ Բռնակին հպումը այն վերադարձնում է։</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1}-ում դասավորվում է «{0}»։</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Ավտոմատացում</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Թույլատրել արտաքին ծրագրերը</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ինչ կարող են անել ծրագրերը</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Սպասում է ձեզ</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Գործունեություն</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Հետարկել</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge-ը չկարողացավ պահել ֆայլը։</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Քանի դեռ «Կարդալ» կամ ավելի բարձր մակարդակի ծրագիր է միացված, այն տեսնում է, թե ինչ է սեղմվում յուրաքանչյուր սարքում, ստեղնաշարերն էլ ներառյալ։</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Պլագիններ</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Գործարկել պլագինները</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Ծրագրեր և սկրիպտներ|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Բոլոր ֆայլերը|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Հաստատել և վերագործարկել…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Ցույց տալ թղթապանակում</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Վստահել այս ստորագրողի նոր տարբերակներին</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Մեկնարկում է մեխանիզմի հետ</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Ֆայլը ստուգվում է մեկնարկից առաջ</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Ավարտվեց {0} կոդով։ Նորից մեկնարկում է {1} վ հետո։</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Մեկնարկեց, բայց երբեք չկապվեց PadForge-ի հետ։ Նորից կմեկնարկի {0} վայրկյանից։</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0}-ը մեկնարկեց, բայց երբեք չկապվեց PadForge-ի հետ։</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Ավարտվեց մեկնարկից մեկ րոպե անց, երբեք չկապվեց PadForge-ի հետ</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Փոփոխված</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge-ը չկարողացավ կարդալ նրա կարգավորումները՝ {0}։</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Ավարտվեց մեկ րոպե լուռ մնալուց հետո</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Նրա ֆայլը փոխվեց աշխատանքի ընթացքում</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>«{0}» պրոֆիլը միացնում է {1}-ը</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Փոխում է դրայվեր կամ HidHide, որոնց վրա հենվում են այլ ծրագրեր և խաղեր։</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Ֆայլ՝ {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Փոխում է, թե որ ծրագրերը կարող են կարդալ սարքը՝ «Use Only in PadForge» կարգավորմամբ։</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Փոխում է, թե որ ծրագրերը կարող են կարդալ սարքը՝ «Օգտագործել միայն PadForge-ում» կարգավորմամբ։</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Կարգավորել կառավարիչ</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Գտնել սարքը, ստեղծել դրա համար վիրտուալ կառավարիչ, նշանակել այն և կապակցել այն, ինչ պետք է խաղին։</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Ինչու խաղը չի տեսնում իմ կառավարիչը</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Հպային կառավարիչ</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Լիարժեք խաղավահանակ</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Մրցավազքի վահանակ</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Դյուրակիր պադ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Սարք չկա</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>«{0}» թեմայի ֆայլը բացակայում է կամ չի կարդացվում։ PadForge-ը ցույց է տալիս «Մուգ», մինչև ֆայլը վերադառնա։</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>«{0}» թեմայի ֆայլում PadForge-ի թեմա չկա։ PadForge-ը ցույց է տալիս «Մուգ», մինչև այն լինի։</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>«{0}» պրոֆիլը կրում է իր խաղի տեսքը։ Ձեր թեման վերադառնում է, երբ մեկ այլ պրոֆիլ ակտիվ լինի։</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge թեմաներ (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Մուտքի մեխանիզմ</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Կարգավորեք հարցման վարքը և ֆոնային մշակումը։</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Սարքավորման աջակցություն</value></data>
@@ -1613,12 +1634,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} միացված</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Որոնել սարքեր</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Բոլորը</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Այլ</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Կարդալ Chatpad-ը</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Կարդալ Chatpad-երը և uDraw պլանշետները</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Կարդալ խաղային կառավարիչները</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Կարդալ երաժշտական ստեղները</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Նվագարկել թրթռոցը այս մկնիկի վրա</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Վերականգնել Windows-ի դրայվերը</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Վերադարձնել Windows-ին</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Անցնել PadForge-ի դրայվերին</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge-ն այս կառավարիչը տեղափոխում է Windows-ի WinUSB դրայվերին, որպեսզի կարողանա կարդալ chatpad-ը։ Այնուհետև կառավարիչն աշխատում է միայն PadForge-ի գործարկման ընթացքում, և խաղերը տեսնում են այն PadForge-ի վիրտուալ կառավարչի միջոցով։ Այս մոդելի բոլոր միացված կառավարիչները տեղափոխվում են միասին, և յուրաքանչյուրը պետք է նորից վերագրել իր սլոթին։ Windows-ի դրայվերը կարող եք վերականգնել այս էջից ցանկացած պահի։</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge-ն այս ընդունիչը տեղափոխում է Windows-ի WinUSB դրայվերին, որպեսզի կարողանա կարդալ chatpad-երը և uDraw պլանշետները։ Ընդունիչի վրա գտնվող բոլոր կառավարիչներն ու գլխադիրները տեղափոխվում են միասին, աշխատում են միայն PadForge-ի գործարկման ընթացքում և պետք է նորից վերագրել իրենց սլոթներին։ Windows-ի դրայվերը կարող եք վերականգնել այս էջից ցանկացած պահի։</value></data>
@@ -1633,6 +1656,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0}-ը նորից իր Windows դրայվերի վրա է։</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>{0}-ի Windows դրայվերը չհաջողվեց վերականգնել։</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows-ը {0}-ը վերադարձրեց իր սեփական դրայվերին։ Նորից փոխելու համար ընտրեք այն Սարքեր էջում։</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0}-ը այլևս PadForge-ի դրայվերի վրա չէ։</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0}-ը դեռ PadForge-ի դրայվերի վրա է։ Ընտրեք այն «Սարքեր» էջում՝ Windows-ին վերադարձնելու համար։</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Օգտագործել միայն PadForge-ում</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge-ը տեղափոխում է այս ստեղնաշարը Windows-ի WinUSB դրայվերին և կարդում է այն ինքնուրույն։ Դրանից հետո Windows-ը դադարում է դրանով տպել բոլոր ծրագրերում, նույնիսկ երբ PadForge-ը փակ է, մինչև այս էջում վերականգնվի դրա Windows դրայվերը։ Դրա կապակցումներն ու մակրոները շարունակում են աշխատել, քանի դեռ PadForge-ը աշխատում է։</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge-ը տեղափոխում է այս մկնիկը Windows-ի WinUSB դրայվերին և կարդում է այն ինքնուրույն։ Դրանից հետո Windows-ը դադարում է դրանով ցուցիչը շարժել բոլոր ծրագրերում, նույնիսկ երբ PadForge-ը փակ է, մինչև այս էջում վերականգնվի դրա Windows դրայվերը։ Դրա կապակցումներն ու մակրոները շարունակում են աշխատել, քանի դեռ PadForge-ը աշխատում է։</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge-ը թաքցնում է այս հպահարթակը Windows-ից HidHide-ով և կարդում է այն ինքնուրույն։ Մինչ մեխանիզմը աշխատում է, այն ոչ մի ծրագրում ցուցիչ չի շարժում, ոչինչ չի սեղմում կամ ոլորում, իսկ դրա կապակցումները շարունակում են աշխատել PadForge-ում։ Windows-ը այն ստանում է հետ, երբ մեխանիզմը կանգ է առնում կամ PadForge-ը փակվում է։</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Դրա հետ Windows-ից հեռանում են՝ {0}։</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>մկնիկ</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>ստեղնաշար</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>մեդիա ստեղներ</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>սնուցման և քնի ստեղներ</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>խաղային կառավարիչ</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>արտադրողի ծրագրի հետ դրա կապը</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>նույն միացման մյուս կառավարները</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>ստեղնաշար կամ մկնիկ</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>մկնիկ կամ հպահարթակ</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Փոխարկումից հետո PadForge-ը հարցնում է, արդյոք պահել այն, և ստեղնաշարը վերադարձնում է Windows-ին, եթե {0} վայրկյանում ոչ ոք չպատասխանի։</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Փոխարկումից հետո PadForge-ը հարցնում է, արդյոք պահել այն, և մկնիկը վերադարձնում է Windows-ին, եթե {0} վայրկյանում ոչ ոք չպատասխանի։</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Փոխարկումից հետո PadForge-ը հարցնում է, արդյոք պահել այն, և հպահարթակը վերադարձնում է Windows-ին, եթե {0} վայրկյանում ոչ ոք չպատասխանի։</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Պահե՞լ այս ստեղնաշարը PadForge-ում</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Պահե՞լ այս մկնիկը PadForge-ում</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Պահե՞լ այս հպահարթակը PadForge-ում</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows-ը այլևս {0}-ով չի տպում։ Եթե դա չէիք ուզում, ոչինչ մի արեք, և այն կվերադառնա։</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows-ը այլևս {0}-ով ցուցիչը չի շարժում։ Եթե դա չէիք ուզում, ոչինչ մի արեք, և այն կվերադառնա։</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows-ը այլևս {0}-ով ցուցիչը չի շարժում։ Եթե դա չէիք ուզում, ոչինչ մի արեք, և այն կվերադառնա։</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Վերադարձ {0} վայրկյանից</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Վերադարձ {0} վայրկյանից</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Պահել</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Վերադարձնել</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Նախ անջատեք այս մոդելի մյուս ստեղնաշարերը։ Windows-ը միանգամից տեղափոխում է բոլոր միացվածները PadForge-ի դրայվերին և դադարում է դրանցից որևէ մեկով տպել։</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0}-ը վերադարձել է իր Windows դրայվերին, քանի որ փոխարկումը չպահվեց։</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0}-ի փոխարկում…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Այժմ միայն PadForge-ը կարդում է {0}-ը։</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge-ը չկարողացավ վերցնել {0}-ը Windows-ից։</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0}-ը վերադարձել է Windows-ին։</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0}-ը չհաջողվեց վերադարձնել Windows-ին։</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0}-ը վերադարձել է Windows-ին, քանի որ փոխարկումը չպահվեց։</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge-ը չկարողացավ կարդալ {0}-ը, ուստի Windows-ը այն ստացել է հետ։</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Տեղադրեք HidHide, որպեսզի հպահարթակն օգտագործեք միայն PadForge-ում։</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Միացրեք «Թաքցնել սարքերը խաղերից»-ը Կարգավորումներում, որպեսզի հպահարթակն օգտագործեք միայն PadForge-ում։</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Մեկնարկեք մեխանիզմը, որպեսզի հպահարթակն օգտագործեք միայն PadForge-ում։</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Հեռացնել այս սարքը և դրա կարգավորումները</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Հեռացնել սարքը</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0}-ը կհեռացվի սարքերի ցանկից, և դրա պահված կարգավորումները կմոռացվեն։</value></data>
@@ -1775,6 +1839,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Թրթռոցը նվագարկվում է SteelSeries GG-ի շոշափելի մշակիչի միջոցով։</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG-ը միաժամանակ վարում է բոլոր շոշափելի Rival-ները, ուստի Վիրտուալ կառավարիչ {0}-ի վրա գտնվողն է սահմանում նրանց թրթռոցը։</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>Սպասում է SteelSeries GG-ին։ Թրթռոցը կնվագարկվի, երբ GG-ն աշխատի։</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG-ն աշխատում է և չի պատասխանում PadForge-ին։ Թրթռոցը կհնչի, երբ այն պատասխանի։</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Թրթռոցը նվագարկվում է ձեր Razer Sensa HD սարքերի վրա Razer Synapse-ի միջոցով։</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Սպասում է Sensa HD Haptics-ին Razer Synapse 4-ում։ Synapse-ում սահմանեք սարքի Haptic Source-ը՝ Sensa HD Games։</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Ձախ ձգան</value></data>
@@ -1805,6 +1870,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Երբ սահմանված է «Խաղացողի համար», պադը պարապուրդի ժամանակ ցույց է տալիս իր վիրտուալ կառավարչի խաղացողի ինքնությունը՝ լուսաշերտի վրա Sony-ի խաղացողի գույնը (1՝ կապույտ, 2՝ կարմիր, 3՝ կանաչ, 4՝ վարդագույն) և համապատասխան խաղացողի լույսերը DualSense-ի վրա։ Նույն վիրտուալ կառավարչի բոլոր սարքերը ցույց են տալիս նույն համարը։ Խաղը վերցնում է վերահսկողությունը, երբ գրում է լուսավորություն։ Այստեղ սահմանված ցանկացած այլ ռեժիմ փոխարինում է խաղացողի գույնը, իսկ «Անջատված»-ը լույսը լրիվ մարում է։</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Այս վիրտուալ կառավարիչը սարքը լուսավորում է նույն ռեժիմներով, ինչ DualSense-ի լուսաշերտը, միայն այս կառավարչի համար սահմանված։ PlayStation վիրտուալ կառավարչի վրա լուսաշերտը գրող խաղը վերցնում է վերահսկողությունը այնպես, ինչպես DualSense-ի վրա։</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Վերահսկել այս սարքի լուսավորությունը</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Լուսավորության կառավարում</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Անջատված վիճակում այս վիրտուալ կառավարիչը չի լուսավորում սարքը։ Մատակարարի տողը կամ նույն տեսակի մեկ այլ սարք, որը լուսավորվում է նույն ծրագրով, դեռ կարող է սահմանել դրա գույնը։ Այս վիրտուալ կառավարչի Set Chroma Color մակրոն դեռ ներկում է Razer սարքը։</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Լուսավորության պահում</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Միայն գույներ</value></data>
@@ -1815,9 +1881,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Գույները գնում են ուղիղ {0}-ին։</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Գույները գնում են ուղիղ {0}-ին։ Այն ինքնուրույն չի խամրեցնում իր լույսերը, մինչ լուսավորված է։</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Գույները գնում են ուղիղ {0}-ին։ Դրա ներկառուցված հիշողության ռեժիմն անջատված է, մինչ այն լուսավորված է։</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Գույները ուղղակիորեն գնում են {0}-ին։ Փոփոխվող գույները անցնում են դրա Dynamic Lighting ինտերֆեյսով։ Եթե լույսերը չեն փոխվում, միացրեք այդ ինտերֆեյսը՝ որոշ նոութբուքերում դա արվում է BIOS-ում, որոշներում՝ արտադրողի լուսավորության ծրագրում կամ թեժ ստեղնով։</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Գույները ուղղակիորեն գնում են {0}-ին։ Windows Dynamic Lighting-ը պահում է դրա Dynamic Lighting ինտերֆեյսը, ուստի փոփոխվող գույները չեն հասնում դրան։ Անջատեք Windows Dynamic Lighting-ը այս սարքի համար Windows-ի կարգավորումներում, և PadForge-ը դրանք կուղարկի այնտեղ։</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Գույները ուղղակիորեն գնում են {0}-ին։ Այն յուրաքանչյուր պատկեր պահում է իր հիշողության մեջ, ուստի փոփոխվող գույները, ինչպիսիք են գույների ցիկլը կամ ձայնին հետևող գույները, չեն երևում։ Անփոփոխ գույնը երևում է։</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Գույները ուղղակիորեն գնում են {0}-ին։ Փոփոխվող գույները, ինչպիսիք են գույների ցիկլը կամ ձայնին հետևող գույները, չեն հասնում դրան։ Անփոփոխ գույնը հասնում է։</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Գույները ուղղակիորեն գնում են {0}-ին։ Այն յուրաքանչյուր պատկեր պահում է իր հիշողության մեջ, ուստի փոփոխվող գույները, ինչպիսիք են գույների ցիկլը կամ ձայնին հետևող գույները, չեն երևում։ Անփոփոխ գույնը երևում է։ Առաջին պատկերը գրում է ստեղնաշարում պահված էֆեկտների վրա, և հները չեն վերադառնում։</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Սերիական սարք՝ {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Այս սարքը միացված է և չընդունեց PadForge-ի գույները։ PadForge-ը կրկին փորձում է ամեն րոպե։</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows-ը այս սարքը պահում է որպես ստեղնաշար կամ մկնիկ և մերժում է գույները սահմանող ռեպորտը, ուստի PadForge-ը չի կարող այն լուսավորել Windows-ում։</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Մեկ այլ ծրագիր բաց է պահում այս սարքը, ուստի PadForge-ը չի կարող այն լուսավորել։ PadForge-ը կլուսավորի այն, երբ այդ ծրագիրը փակվի։</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Այս սարքը դեռ չի պատասխանել։ Դրա գույները կերևան արթնանալուց հետո։</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Գույները անցնում են {0}-ի միջով։</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Գույները անցնում են {0}-ի միջով, որը միանգամից լուսավորում է այս տեսակի բոլոր սարքերը։ Քանի դեռ {0}-ը չի աշխատում, PadForge-ը սարքը լուսավորում է ինքնուրույն։</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0}-ը լուսավորում է այս սարքը, քանի դեռ աշխատում է։ Երբ {0}-ը չի աշխատում, PadForge-ը լուսավորում է այն ինքնուրույն։</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Գույները անցնում են OpenRGB-ի SDK Server-ով։ Երբ OpenRGB-ը չի աշխատում, PadForge-ը լուսավորում է այս սարքն ինքնուրույն։</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Գույները անցնում են OpenRGB-ի SDK Server-ով։</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB-ը պահում է այս սարքը և դրա համար Direct ռեժիմ չունի, ուստի դրա լուսավորությունը մնում է OpenRGB-ի մոտ։</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB-ը աշխատում է, և դրա SDK Server-ը չի պատասխանում {0} պորտի վրա, ուստի PadForge-ը այս սարքը թողնում է OpenRGB-ին։ Միացրեք SDK Server-ը OpenRGB-ում, և PadForge-ը սարքը կլուսավորի դրա միջոցով։</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE-ն աշխատում է անջատված SDK-ով։ Միացրեք iCUE SDK-ը iCUE-ի կարգավորումներում, և PadForge-ը սարքը կլուսավորի դրա միջոցով։</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0}-ը աշխատում է և PadForge-ին թույլ չտվեց լուսավորել իր սարքերը։ PadForge-ը շարունակում է խնդրել։</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0}-ը միանգամից լուսավորում է այս տեսակի բոլոր սարքերը, ուստի Վիրտուալ կառավարիչ {1}-ի վրա գտնվողն է սահմանում դրանց գույնը։</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0}-ը միանգամից լուսավորում է այս տեսակի բոլոր սարքերը, ուստի Վիրտուալ կառավարիչ {2}-ի {1} տողն է սահմանում դրանց գույնը։</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Վիրտուալ կառավարիչ {0}-ը նույնպես լուսավորում է այս սարքը, և նրա գույնն է երևում։</value></data>
@@ -1833,6 +1915,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>ականջակալներ, մկնիկի գորգեր և Chroma Link ժապավեններ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ականջակալներ, մկնիկի գորգեր և բարձրախոսներ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ականջակալներ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>մայրական տախտակներ, գրաֆիկական քարտեր և հիշողություն</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>մայրական տախտակներ և գրաֆիկական քարտեր</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>մկնիկի պադեր, ականջակալներ և ականջակալների տակդիրներ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Խաղերը վերցնում են վերահսկողությունը, երբ գրում են լուսավորություն։</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Մուտքագրեք վեցանիշ hex գույն (RRGGBB կամ #RRGGBB) և սեղմեք Enter կամ կտտացրեք այլ տեղ՝ կիրառելու համար։</value></data>
@@ -1904,11 +1989,98 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Պարբերություն</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Պայծառություն</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Էկրանի գույն</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Հետևում է ձեր էկրանի գույներին։ Մինչ սարքն օգտագործում է այս ռեժիմը, PadForge-ը Windows-ից կարդում է պատրաստի պատկերը։ Այն ոչինչ չի պահում և ոչինչ չի փոխում որևէ խաղում։</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Էկրան</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Հիմնական էկրան</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Էկրան {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Էկրան {0} (միացված չէ)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Էկրանի տարածք</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Ամբողջ էկրանը</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Վերևի ձախ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Վերև</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Վերևի աջ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Ձախ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Կենտրոն</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Աջ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Ներքևի ձախ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Ներքև</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Ներքևի աջ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Հատուկ</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Ձախ եզր</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Վերին եզր</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Լայնություն</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Բարձրություն</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Գույն</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Ամենահաճախ գույնը</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Միջին գույն</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Հագեցվածություն</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Հարթեցում</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Տարածել էկրանն այս սարքի լույսերի վրա</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows-ը առայժմ պահում է էկրանը, ուստի լույսը պահպանում է իր վերջին գույնը։</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-ը այս համակարգչում այժմ չի կարող կարդալ էկրանը և շարունակում է փորձել։ Կարգավորումներում «Պահպանել նկարահանումը»-ը գրանցում է պատճառը։</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Վերականգնել էկրանը</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Վերականգնել էկրանի տարածքը</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Վերականգնել ձախ եզրը</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Վերականգնել վերին եզրը</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Վերականգնել լայնությունը</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Վերականգնել բարձրությունը</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Վերականգնել գույնը</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Վերականգնել հագեցվածությունը</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Վերականգնել հարթեցումը</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Գունապնակ</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Սահուն միախառնել գունապնակի գույները</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Ավելացնել գույն</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Վերականգնել գունապնակը</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Փոխարինել ընթացիկ գունապնակը չորս լռելյայն գույներով (կարմիր, կանաչ, կապույտ, դեղին)։</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Ստեղների գույներ</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED ժապավեններ</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Քանի LED է կառավարում յուրաքանչյուր հասցեավորվող միակցիչ։ Քանակ նշելիս յուրաքանչյուր LED ստանում է իր սեփական գույնը։ 0-ի դեպքում միակցիչը լուսավորվում է առանց դրա։</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Միակցիչ {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Այս միակցիչին միացվածի LED-ների քանակը։ Թողեք 0, եթե չգիտեք։</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Զրոյացնել յուրաքանչյուր միակցիչի LED քանակը</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Գոտիների գույներ</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Ընտրեք ստեղները նկարի վրա կամ սեղմեք դրանք ստեղնաշարի վրա և տվեք դրանց գույն։ Յուրաքանչյուր շիֆթ շերտ կարող է ունենալ իր գույները, որոնք ցուցադրվում են շերտի ներգրավման ժամանակ։</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Ընտրեք գոտիները և տվեք դրանց գույն։ Յուրաքանչյուր շիֆթ շերտ կարող է ունենալ իր գույները, որոնք ցուցադրվում են շերտի ներգրավման ժամանակ։</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Հեռացնել գույները բոլոր շերտերից։</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Այլ լույսեր</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Ինչ են ցուցադրում սեփական գույն չունեցող լույսերը այս շերտում։</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} շերտի գույներ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Ինչպես լուսաշերտը</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Անջատված</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Մեկ գույն</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Սեղմեք ստեղները՝ դրանց լույսերն ընտրելու համար, և ընտրված ստեղնը կրկին սեղմեք՝ այն մաքրելու համար։ Ctrl+Tab-ը անցնում է առաջ։</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Լույսեր ընտրված չեն։ Սեղմեք կամ քաշեք նկարի վրա՝ լույսեր ընտրելու համար։</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Ընտրված է՝ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Բոլոր ստեղները</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Թվերի տող</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F ստեղներ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Թվային բլոկ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Սլաքի ստեղներ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Եզր</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Եզր {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Լոգո</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Կարգավիճակ</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Խաղի ռեժիմ</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Օդափոխիչ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Բոլոր լույսերը</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Մաքրել ընտրությունը</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Ընտրել ստեղները սեղմելով</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Երբ միացված է, կենտրոնացված նկարի վրա սեղմված ստեղնն ընտրում է իր լույսերը, իսկ կրկին սեղմելը մաքրում է դրանք։ Ctrl+Tab-ը դուրս է բերում նկարից։</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Կիրառել գույնը</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Ընտրված լույսերին տալիս է վերևի գույնը։</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Հեռացնել գույնը</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Այս շերտում հանում է ընտրված լույսերի գույները, ուստի դրանք ցույց են տալիս այն, ինչ ասում է «Այլ լույսեր»-ը։</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Հեռացնել բոլոր գույները</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Հեռացնում է այս շերտի բոլոր գույները և «Այլ լույսեր»-ը վերադարձնում է շերտի սկզբնական վիճակին։</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Ստեղն {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Գոտի {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Լույս {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1}, {2} շերտից</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Իմպուլսի պահում</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Իմպուլսի մարում</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Նախադրված</value></data>
@@ -2251,6 +2423,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-կոր</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Ուշացում</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Հարմարեցված</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Կետ {0}՝ {1}-ից, մուտք {2}%, ելք {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Չափաբերել կենտրոնը</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Կենտրոնի կետ</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Կենտրոն</value></data>
@@ -3233,6 +3406,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Կառավարիչներ չկան</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Թողեք՝ պրոֆիլը ներմուծելու համար</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Գցեք պրոֆիլի ֆայլն այստեղ</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows կամ DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Նոր պրոֆիլ</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Պահել որպես…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Պահել ընթացիկ կարգավորումը այստեղ</value></data>
@@ -3283,6 +3457,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Ընտրեք հավելված՝ սպիտակ ցուցակում ավելացնելու համար</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Ընտրեք խաղի գործարկվող ֆայլը</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Գործարկվող ֆայլեր (*.exe)|*.exe|Բոլոր ֆայլերը (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Բոլոր ֆայլերը (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge պրոֆիլ (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Ծրագրեր (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Բոլոր ֆայլերը (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Աուդիո ֆայլեր և ձայնային փաթեթներ|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Ձայնային փաթեթներ (*.pfsounds)|*.pfsounds|Բոլոր ֆայլերը (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Աուդիո ֆայլեր|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Բոլոր ֆայլերը (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge ձայնային փաթեթներ (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge պատկերակների փաթեթներ (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq պրոֆիլ (*.txt)|*.txt|Բոլոր ֆայլերը (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Պատկերներ և պատկերակների փաթեթներ|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Պատկերակների փաթեթներ (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge դյուրակիր կոճակներ (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro պրոֆիլ (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge ստեղների լույսեր (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: կրիտիկական սխալ</value></data>
@@ -4057,6 +4244,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Common_Reset" xml:space="preserve">
     <value>Վերականգնել</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Մուտքագրեք նորից</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge-ի հպահարթակ</value>
   </data>
@@ -4366,6 +4554,34 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Թաքնված կոճակները անջատված են։ Նախ Կարգավորումներում միացրեք «Դյուրակիր համակարգչի կոճակները»։</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0}-ը աշխատում է։ Այն շարունակում է արձագանքել այս կոճակներին, մինչև դադարեցնեք այն։</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Արտահանել…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Կապակցել ստեղների լույսերը</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Կապակցել ստեղների լույսերը</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge-ը լուսավորում է մեկ լույս միանգամից։ Սեղմեք դրա տակի ստեղնը։</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Սարք՝</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Անվանված ստեղներ՝ {0} / {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Այս սարքը չունի ստեղների լույսեր, որոնց անունները PadForge-ը կարող է սովորել։</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>«Սկսել»-ը լուսավորում է առաջին անանուն ստեղնի լույսը։</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Վառված է {0} լույսը։ Սեղմեք դրա տակի ստեղնը։</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Վառված է {0} լույսը, դրա անունն է {1}։ Սեղմեք դրա տակի ստեղնը՝ այն նորից անվանելու համար։</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Սկսել</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Հետ</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Բաց թողնել</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Թողնել այս լույսն առանց անվան և լուսավորել հաջորդը։</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Մոռանալ</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Հեռացնել վառված լույսի համար սովորած անունը։</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Կանգնեցնել</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Եթե լույս չկա, հնարավոր է՝ Windows Dynamic Lighting-ը կամ արտադրողի ծրագիրը պահում է սարքը։</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Արտահանել…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Ներմուծել…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Մոռանալ բոլորը</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Հեռացնել այս մոդելի համար սովորած բոլոր անունները։</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Արտահանվեց {0} անուն։</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Արտահանվեց {0} անուն։</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Ներմուծվեց {0} անուն։</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Ներմուծվեց {0} անուն։</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Ներմուծվեց {0} անուն մեկ այլ մոդելի՝ {1}-ի համար։</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Ներմուծվեց {0} անուն մեկ այլ մոդելի՝ {1}-ի համար։</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Այդ ֆայլը ստեղների լույսերի անուններ չի պարունակում։</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Ներմուծել…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>Արտահանվեց {0} կոճակ։</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Արտահանվեց {0} կոճակ։</value></data>
@@ -4667,6 +4883,13 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>անալոգային զույգ չունեցող մակերեսի flick stick-ը բաց թողնվեց</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>մեռյալ գոտու շառավիղները կիրառվում են ըստ առանցքի, ոչ թե շառավղային ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>ոչ գծային արձագանքը չի կիրառվել պտտված առանցքների վրա ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Laser Pointer գիրոն ընթերցվեց որպես պտույտ (PadForge-ում լազերային ցուցիչի փոխակերպում չկա)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>գլորումը կենտրոնացված է այնտեղ, որտեղ կառավարիչը գտնվում է սկզբում կամ «Գիրոյի վերակենտրոնացում»-ի պահին, ոչ թե հորիզոնի վրա</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>թեքումը կենտրոնացված է այնտեղ, որտեղ կառավարիչը գտնվում է սկզբում կամ «Գիրոյի վերակենտրոնացում»-ի պահին, ոչ թե հարթից {0}° անկյան վրա</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>լրիվ շեղում 90° թեքման դեպքում, ոչ թե {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0}-ը զույգը ուղարկում է ոչ ձողին, ոչ էլ մկնիկին, ուստի ոչինչ չի կապակցվում</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>յուրաքանչյուր ուղղություն պահվում է հրելու ընթացքում (Steam-ի անալոգային էմուլյացիան այն իմպուլսավորում է, որքան հեռու հրվի, այնքան երկար)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>փափուկ սեղմման ակտիվացնող անալոգային ընթերցում չունեցող մուտքի վրա (Steam-ը երբեք չի գործարկում այն)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>բաց թողնելուն հյուրընկալվող {0}-ը փոխարենը միանում է սեղմելիս</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>մկնիկի զգացողության կարգավորումները հեռացվեցին ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>առանցքի շրջումը չի կիրառվել ({0})</value></data>
@@ -4818,7 +5041,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Հատուկ առանցքներ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ղեկավարման X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ղեկավարման Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Գրանցեք ցանկացած երկու առանցք ընտրացանկը ղեկավարելու համար, որոնցից յուրաքանչյուրը հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ։ Քանի դեռ «Opens With»-ը դատարկ է, այդ հրումը բացում է նաև ընտրացանկը։ Այսպես ջոյստիկները, ղեկերը և խաղային կառավարիչներից տարբեր այլ սարքերը հյուրընկալում են ընտրացանկեր։</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Գրանցեք ցանկացած երկու առանցք ընտրացանկը ղեկավարելու համար, որոնցից յուրաքանչյուրը հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ։ Քանի դեռ «Բացվում է»-ը դատարկ է, այդ հրումը բացում է նաև ընտրացանկը։ Այսպես ջոյստիկները, ղեկերը և խաղային կառավարիչներից տարբեր այլ սարքերը հյուրընկալում են ընտրացանկեր։</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Սեղմման մուտք</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Կոճակը, որը օգտագործում են «Սեղմելիս» և «Սեղմումը բաց թողնելիս» գործարկման ռեժիմները, գրանցվող ցանկացած վերագրված սարքից։ Դատարկը պահում է հյուրընկալողի լռելյայնը՝ ձողի սեղմումը կամ հպահարթակի սեղմումը։ «Հատուկ առանցքներ» բացողները լռելյայն չունեն, ուստի այդ ռեժիմների համար գրանցեք մեկը։</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(հյուրընկալողի լռելյայն)</value></data>
@@ -4931,6 +5154,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D կառավարիչների սխեմաներ (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense)՝ AL2009man։</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch չաթ տողի հրամանների քերականությունը և հերթականության կանոնները՝ տեղափոխված C#-ով, և վեբ կառավարչի WLG ավարտը՝ Yuriy (KLAVIATURKIN)։</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4-ի աուդիո արձանագրության փաստաթղթավորում՝ SBC պարամետրեր և փաթեթների դասավորություն, հեղինակ՝ khallmark։ Միայն փաստաթղթավորում։</value>
   </data>
@@ -5082,6 +5307,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Նաև թրթռացնել կառավարիչը</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Փորձնական ծանուցում</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Ստուգել ծանուցումը</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Կրկնել ծանուցումը ամեն</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Ծանուցել լրիվ լիցքավորվելիս</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Նշանակման հուշումներ</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Երբ սարքը միանում է, մինչ վիրտուալ կառավարչի էջը բաց է, PadForge-ը կարող է առաջարկել այն նշանակել այնտեղ, իսկ «Գլխավոր» էջը կարող է նոր սարքին առաջարկել սեփական վիրտուալ կառավարիչ։ Ոչինչ չի նշանակվում, մինչև չընդունեք առաջարկը։ Ստեղնաշարերը, մկնիկները, հպահարթակները և մեդիա ստեղները երբեք չեն առաջարկվում։</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Առաջարկել նոր սարքերը բաց վիրտուալ կառավարչին</value></data>
@@ -5234,7 +5461,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ղեկավարել սրանով</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ֆիզիկական մուտքը, որը ղեկավարում է ընդգծված վանդակը, մինչ շերտը պահում է այս ընտրացանկը բաց։</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Կարդացվում է այս սլոթին նշանակված ֆիզիկական կառավարիչներից։ Շերտը բացում է ընտրացանկը, և այս մուտքը ղեկավարում է այն։ Ընտրացանկի ելքը որոշում են նրա բջիջները։</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Մուտքը, որը ղեկավարում է այս ընտրացանկը, կարդացվում է սլոթին վերագրված ֆիզիկական կառավարիչներից։ Երբ «Opens With»-ը դատարկ է, այն նաև բացում է ընտրացանկը․ ձողը՝ երբ հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ, հպահարթակը՝ հպելիս։</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Մուտքը, որը ղեկավարում է այս ընտրացանկը, կարդացվում է սլոթին վերագրված ֆիզիկական կառավարիչներից։ Երբ «Բացվում է»-ը դատարկ է, այն նաև բացում է ընտրացանկը․ ձողը՝ երբ հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ, հպահարթակը՝ հպելիս։</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Պատկերակի չափ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Պատկերակի չափը ընտրացանկի սովորական պատկերակի չափի նկատմամբ՝ 25%-ից 200%։ Պատկերակը մաքրելը վերականգնում է այն 100%-ի։</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Պահում է ընդգծված վանդակի կապակցումը, քանի դեռ պահվում է Սեղմման մուտքը։ Ընդգծված շառավղային կենտրոնը կարող է գործարկվել, մինչ ձողը հանգստի վիճակում է։</value></data>
@@ -5290,8 +5517,10 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Tablet_InputShared" xml:space="preserve"><value>Ընդհանուր մուտք</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Մուտքի փոխարկում</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Սպասում է պլանշետի մուտքին</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Սպասում է հպահարթակի մուտքին</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>Գրավված է PadForge-ի կողմից</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Պլանշետի մուտքը հասանելի չէ</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Հպահարթակի մուտքն անհասանելի է</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Չհաջողվեց գրավել {0}-ը</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Երբ շարժիչը աշխատում է, «Թաքցնել սարքը» վերագործարկում է պլանշետի գրչի մուտքը և կարդում է այն միայն PadForge-ում։ Թաքցնելն անջատելը այն վերադարձնում է Windows-ին։ Պահպանված թաքցումները նաև թողնում են բնիկ ցուցիչն անջատված PadForge-ը փակվելուց հետո։</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Գրչի կողային կոճակ</value></data>
@@ -5404,6 +5633,13 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con-ի և Pro Controller-ի HID, HD թրթռոցի և home LED-ի նշումները՝ dekuNukem, Switch 2-ի համար՝ ndeadly-ի switch2_controller_research-ով։ Կարդացվել է միայն արձանագրության փաստերի համար։</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Հայտնաբերման կանոնները, ռեպորտների շրջանակները, LED աղյուսակները և ստեղների դասավորությունները այն լուսավորության ընտանիքների համար, որոնք PadForge-ը կառավարում է ուղղակիորեն, տեղափոխված և գեներացված OpenRGB-ից, ինչպես նաև DualSense-ի և DualShock 4-ի լուսաշերտի բայթերը։</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Լուսավորության հղումներ</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Ռեպորտների շրջանակները, ստեղների անունները և ծրագրերի անունները ուղղակի լուսավորության ընտանիքների համար, կարդացված՝ SignalRGB plugins (միայն փաստեր), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause)։</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair-ի գրադարանը, որը տեղակայվում է PadForge-ի մեջ և լուսավորում է Corsair սարքերը, մինչ iCUE-ն աշխատում է։</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI-ի գրադարանը, որը տեղակայվում է PadForge-ի մեջ և լուսավորում է MSI սարքերը, մինչ Mystic Light-ն աշխատում է։</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Բարձրացված իրավունքներով թարմացման բայի օրինակը ծրագրի թարմացնողի օգնականի հիմքում։ Կարդացվել է միայն որպես փաստաթղթավորում, LGPL կոդ չի տեղակայվում։</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5478,6 +5714,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox-ի impulse-trigger-ի 9 բայթանոց ռեպորտը և նրա գրելու ուղին՝ araghon007։</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5-ի հապտիկ PCM ձևաչափը՝ նշանով 16-բիթանոց, 3 kHz, որը որոշեց նշանով 8-բիթանոց Bluetooth հապտիկ կոդավորումը։ Կարդացվել է միայն որպես փաստաթղթավորում, AGPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch չաթի հղումներ</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Չաթի ընթերցումը առանց մուտք գործելու և ! հրամանի կանոնը՝ կարդացված tmi.js-ից և ComfyJS-ից, և միայն ամենանոր 20 հրամանների պահպանումը՝ DougDoug-ի TwitchPlays կաղապարից։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Ստեղնաշարի էկրաններ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Նկարում է Logitech-ի GamePanel ստեղնաշարերի և Mad Catz S.T.R.I.K.E. 7-ի ներկառուցված էկրաններին, ինչպես նաև հեռախոսին՝ Logitech Arx Control-ի միջոցով՝ պրոֆիլ, ժամացույց, խաղի ժամանակ, վայրկենաչափ, պատկեր կամ DualShock 4-ի կամ DualSense-ի լուսաշերտի գույն։ Յուրաքանչյուր էկրան Սարքեր էջում ունի իր շարքը, որտեղ սահմանվում է, թե ինչ է այն ցույց տալիս։ Էկրանի կողքի ստեղները նրա շարքի կոճակներն են։</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Կառավարել ստեղնաշարի էկրանները</value></data>
@@ -5567,15 +5805,22 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>S.T.R.I.K.E. 7 SDK-ի ներբեռնումը չի համապատասխանում հայտնի SHA-256-ին, ուստի դրանից ոչինչ չպահվեց։</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Visual C++ 2008 runtime-ը դեռ բացակայում է տեղադրիչի աշխատելուց հետո։</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Ցուցադրել ստեղնաշարի էկրանը</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Նկարներ է նվագարկում ընտրված տեսակի յուրաքանչյուր ստեղնաշարի էկրանի վրա, որը սնվում է այս սլոթից, ապա յուրաքանչյուր էկրանը վերադարձնում է իր սեփական ռեժիմին։ «Էկրանի ծածկույթ»-ը դրանք վերցնում է ցանկացած սլոթից։</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Ցուցադրել {0} պատկերներ՝ {1} × {2} մվ, կրկնությունների քանակ՝ {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Նկարները հարմարեցվում են էկրանին՝ 160×43 սև ու սպիտակ պիքսել միագույն էկրանի վրա, 320×240 G19-ի վրա և 480×320 Arx Control-ի և S.T.R.I.K.E. 7-ի համար։ «Էկրանի ծածկույթ»-ը պահպանում է յուրաքանչյուր նկարի սեփական ձևը՝ մինչև 800 պիքսել իր ավելի երկար կողմով։ Վայրկյանի տասներորդը կադրի ամենակարճ ժամանակն է։ 0 կրկնության քանակը շարունակում է նվագարկումը, մինչև մեկ այլ «Ցուցադրել ստեղնաշարի էկրանը» կամ «Ստեղնաշարի էկրանի ռեժիմ» մակրո։</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Ստեղնաշարի էկրանի ռեժիմ</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Ընտրված տեսակի յուրաքանչյուր ստեղնաշարի էկրան, որը սնվում է այս սլոթից, փոխում է մեկ այլ ռեժիմի և պահում այն որպես այդ էկրանի կարգավորում։ «Էկրանի ծածկույթ»-ը այն վերցնում է ցանկացած սլոթից։</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0}-ը ցույց է տալիս {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Ռեժիմը մնում է, մինչև մեկ այլ մակրո կամ էկրանի երկխոսությունը այն փոխի։</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Վայրկենաչափ</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Գործարկում կամ դադարեցնում է, կամ զրոյացնում է վայրկյանաչափը, որը ցուցադրում են «Վայրկյանաչափ» ռեժիմում գտնվող ստեղնաշարի էկրանները և ծածկույթները։</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Մեկնարկել կամ դադարեցնել վայրկենաչափը</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Զրոյացնել վայրկենաչափը</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Զրոյացումը կանգնեցնում է վայրկյանաչափը և այն վերադարձնում զրոյի։ «Վայրկյանաչափ» ռեժիմում գտնվող ստեղնաշարի յուրաքանչյուր էկրան և «Էկրանի ծածկույթ» ցույց է տալիս նույն վայրկյանաչափը։</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Տեղաշարժել ստեղնաշարի էկրանի պատկերը</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Տեղաշարժում է այս սլոթը սնող յուրաքանչյուր ստեղնաշարի էկրանի պատուհանը էկրանից մեծ նկարի վրա՝ քարտեզի համար։ «Էկրանի ծածկույթ»-ը նույն կերպ է շարժվում, երբ դրա խոշորացումը 100 տոկոսից բարձր է։</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Տեղաշարժել պատկերները {0} × {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Շարժում է այս սլոթը սնող յուրաքանչյուր էկրան, որը ցույց է տալիս իրենից մեծ ընտրված նկար։ Պատուհանը կանգ է առնում նկարի եզրերում։ «Էկրանի ծածկույթ»-ը շարժվում է, երբ դրա խոշորացումը 100 տոկոսից բարձր է, անկախ նրանից, թե որ սլոթն է աշխատեցնում մակրոն։ Մակրոն, որը նշում է մեկ ծածկույթ, շարժում է միայն այդ ծածկույթը։</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Էկրան</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Գործողություն</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Ուղղություն</value></data>
@@ -5671,6 +5916,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Չափաբերել տիրույթը</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Չափում է, թե որքան հեռու է շարժվում բռնակը։ Սկանավորման չորս վայրկյանի ընթացքում տեղափոխեք այն իր տիրույթի յուրաքանչյուր եզր։ Այդ ընթացքում ուժերը դադարում են։</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Խաղի հեռաչափություն</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch չաթ</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Խաղի հեռաչափություն</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Վարման խաղերի ուղարկած հեռաչափությունը և Assetto Corsa-ի ընդհանուր հիշողությունը դնում է Սարքեր էջի «Խաղի հեռաչափություն» տողում։ Նրա արագությունը, ոտնակները և փոխանցումները կապակցեք ինչպես ցանկացած մուտք, դրանցով գործարկեք մակրոներ կամ ստուգեք Հարմարեցված արտահայտության մեջ։ Լսելու ընթացքում ղեկի RPM փոխման LED-ները խաղի տվյալները նույնպես կարդում են այստեղից։</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Լսել խաղի հեռաչափությունը</value></data>
@@ -5684,6 +5930,52 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Հարմարեցված ձևաչափեր…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Նկարագրում է PadForge-ին անծանոթ խաղի փաթեթները՝ դաշտ առ դաշտ։</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Միացրեք հեռաչափության ելքը յուրաքանչյուր խաղում և նշեք այս համակարգիչը և պորտը։ F1-ը, Codemasters-ի խաղերը և EA SPORTS WRC-ն առանց փոփոխության օգտագործում են 20777, Project CARS 2-ը և Automobilista 2-ը միշտ՝ 5606, իսկ MrHokss-ի պլագինը բեռնատարների սիմուլյատորների համար՝ 49001։ Assetto Corsa-ն և ACC-ն պորտ չեն պահանջում։</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Ցանկացած հրաման</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch չաթ</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Թույլ տվեք ձեր հեռարձակումը դիտողներին խաղալ՝ չաթում տպելով։ PadForge-ը կարդում է չաթը առանց մուտք գործելու և երբեք դրանում ոչինչ չի հրապարակում։</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Կարդալ Twitch չաթը</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Ալիք</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Ձեր ալիքի անունը կամ դրա twitch.tv հասցեն։</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Ով է հաստատում !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Ով կարող է դիտողին տալ միանձնյա կառավարումը, որը նա խնդրում է !claim-ով, տպելով !accept @name։ Երկու դիտող կարող են լինել մեկ մարդ՝ պահեստային հաշիվներով։</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Միայն դուք</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Դուք և ձեր մոդերատորները</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Դուք, ձեր մոդերատորները կամ երկու այլ դիտող</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Դադար</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Շարունակել</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Դադարեցնում է նվագարկվող հրամանը, մաքրում է հերթը և անտեսում չաթի հրամանները, մինչև շարունակեք։</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Բաց թողնել</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Դադարեցնում է նվագարկվող հրամանը։ Սկսվում է հերթի հաջորդը։</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Մաքրել տողը</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Հեռացնում է հերթում սպասող հրամանները։ Նվագարկվողը ավարտվում է։</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Ավարտել պահանջը</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Ավարտում է միանձնյա կառավարումը, որը դիտողը վերցրել է !claim-ով։</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Մուտքագրեք ձեր ալիքի անունը։</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Միացում {0}-ի չաթին…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Կարդացվում է {0}-ի չաթը։</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Չհաջողվեց հասնել {0}-ի չաթին։ Փորձում ենք կրկին։</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch-ը {0}-ի համար չաթ չունի։ Ստուգեք ալիքի անունը։</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Դադարեցված է։</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Ավելացրեք այս հասցեն OBS-ում որպես զննիչի աղբյուր։</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Նկարը պահանջում է Վեբ կառավարիչը և դրա պարզ HTTP հասցեն։ Միացրեք «Մատուցել նաև պարզ HTTP»-ը Վեբ կառավարչի էջում, «Ավելին» բաժնում։ «Միայն այս համակարգիչը»-ը բավական է այս համակարգչի OBS-ի համար։</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Դիտողները հերթով խաղում են !claim-ով և բաց են թողնում հրամանը !skip-ով։ Ամենանոր 20 հրամանները սպասում են հերթում, իսկ հրամանը նվագարկվում է առավելագույնը 10 վայրկյան։</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Կառավարել չաթի հրամանները</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Չաթի հրամաններ</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Յուրաքանչյուր բառ կոճակ է Twitch չաթ տողում։ Դիտողը այն տպում է բացականչական նշանով։</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Դիտողները ձեր հեռարձակման չաթում տպում են ! և մի բառ, օրինակ՝ !jump։ Յուրաքանչյուր բառ կոճակ է Twitch չաթ տողում և կապակցվում է ինչպես ցանկացած մուտք։ !a500ms-ը պահում է A-ն 500 ms, !a+b-ն սեղմում է երկուսն էլ, իսկ !a b-ն սեղմում է մեկը մյուսի հետևից։</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Բառ</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>ցատկ</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Ավելացնել</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Բառեր</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Վերականգնել սովորական բառերը</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Վերադարձնում է ձեր հեռացրած նախադրված բառերից ցանկացածը՝ a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left և right։</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Բառը կարող է ունենալ առավելագույնը {0} տառ և թվանշան։</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Բառը սկսվում է տառով և պարունակում է միայն տառեր ու թվանշաններ։</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Բառը չի կարող ավարտվել ժամանակով, ինչպես 2s կամ 500ms, որը չաթը կարդում է որպես պահելու տևողություն։</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Հերթափոխումը օգտագործում է claim, accept, release, skip և skipall, ուստի ոչ մի բառ չի կարող լինել դրանցից մեկը։</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Ցանկը պարունակում է առավելագույնը {0} բառ։</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Ավելացվեց {0}։</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0}-ը արդեն ցանկում է։</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Ավտոմատ հայտնաբերում</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport և Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22-ից F1 25</value></data>
@@ -5805,6 +6097,58 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}՝ {1}, մինչ պահված է</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}՝ {1}, մինչև դադարեցումը</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Դադարեցնել ձգանի էֆեկտը՝ {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Սահմանել ստեղների գույները</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Մաքրել ստեղների գույները</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Ստեղները լուսավորում է գույնով այն ստեղնաշարերի և այլ սարքերի վրա, որոնք լուսավորում է այս վիրտուալ կառավարիչը՝ անփոփոխ, խամրող կամ հետհաշվարկով՝ մեկ ստեղն միանգամից։</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Ավարտում է այս վիրտուալ կառավարչի վրա աշխատող «Սահմանել ստեղների գույները» գործողությունները, որոնք լուսավորում են այստեղ ընտրված ստեղներից մեկը, կամ բոլորը, երբ ոչինչ ընտրված չէ։</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Մաքրել բոլոր ստեղների գույները</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Մաքրել ստեղների գույները {0} լույսի վրա</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Մաքրել ստեղների գույները {0} լույսի վրա</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} լույս {1} գույնով {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} լույս {1} գույնով {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, քանի դեռ պահվում է</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, քանի դեռ պահվում է</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, մինչև մաքրվի</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, մինչև մաքրվի</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, խամրում է {2} ms-ի ընթացքում</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, խամրում է {2} ms-ի ընթացքում</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, հետհաշվարկ {2} ms-ի ընթացքում</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} լույս {1} գույնով, հետհաշվարկ {2} ms-ի ընթացքում</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Ստեղներ</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Յուրաքանչյուր լույս</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Ստեղներ ընտրված չեն, ուստի գործողությունը ոչինչ չի լուսավորում։</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Ոճ</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Կայուն</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Մարում</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Հետհաշվարկ</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Պահվում է</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Սահմանված ժամանակով</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Մինչ մակրոյի գործարկիչը պահվում է</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Մինչև մաքրվի</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Ժամանակ</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Պահել իրենց գույները</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Գործողությունը լուսավորում է նույն ստեղները այն բոլոր ստեղնաշարերի վրա, որոնք լուսավորում է այս վիրտուալ կառավարիչը, «Լույս և ձայն» բաժնում դրանց համար սահմանված գույների վրայից։ Թվերը ցույց են տալիս ընտրման կարգը։ Հետհաշվարկը ստեղները անջատում է մեկ առ մեկ, վերջինը ընտրվածից սկսած, ուստի ընտրեք 1-ից 0՝ թվերի շարքում հետհաշվարկի համար։ Ստեղնաշարը կամ մկնիկը լուսավորվում է միայն այն ժամանակ, երբ դրա «Վերահսկել այս սարքի լուսավորությունը»-ը միացված է։</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Այլ</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, համար {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Էկրանի ծածկույթ</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Նկար, ժամանակաչափ, ժամանակ կամ լուսաշերտի գույն այլ պատուհանների վերևում՝ առանց ստեղնաշարի էկրանի անհրաժեշտության։</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Միացնել էկրանի ծածկույթը</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Ընտրել՝ ինչ է ցուցադրվում…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge էկրանի ծածկույթ</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Դեռ ցուցադրելու ոչինչ չկա։ Ընտրեք, թե ինչ ցուցադրվի, «Էկրանի ծածկույթ» էջում, «Լրացուցիչ» բաժնում։</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Յուրաքանչյուր նշանակետ</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Նշանակետ</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Փոխարկել էկրանի ծածկույթը</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Էկրանի ծածկույթ</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Ծածկույթը ոչինչ չի ցուցադրում։</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է ակտիվ պրոֆիլի անունը և հետևում է պրոֆիլի յուրաքանչյուր փոխարկմանը։</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է ակտիվ պրոֆիլի տեղը պրոֆիլների ցանկում։ Լռելյայն պրոֆիլը 0 է։</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է ակտիվ պրոֆիլի սեփական նկարը, իսկ եթե այն չունի՝ անունը։ Յուրաքանչյուր պրոֆիլ պահում է իր նկարը։</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է օրվա ժամը։</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է այն ժամերն ու րոպեները, որոնք անցել են ակտիվ պրոֆիլի միանալուց հետո։ Խաղի ծրագրին կապված պրոֆիլը միանում է խաղի մեկնարկի պահին, ուստի հաշվարկը այդ խաղաշրջանի տևողությունն է։ Լռելյայն պրոֆիլի դեպքում այն հաշվում է մեխանիզմի մեկնարկից։</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է ձեր ընտրած նկարը՝ մասշտաբավորված իր պատուհանը լցնելու համար՝ համամասնությունները պահպանելով։ 100 տոկոսից բարձր խոշորացման դեպքում այն ցուցադրում է նկարի մի մասը՝ քարտեզի համար։ Այդ մասը տեղաշարժում է «Տեղաշարժել ստեղնաշարի էկրանի պատկերը» մակրոն, ինչպես նաև մկնիկի ձախ կոճակով քաշելը, երբ PadForge-ը առջևում է։</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է վայրկյանաչափը, որը «Վայրկյանաչափ» մակրոն գործարկում է, դադարեցնում և զրոյացնում։ Դա նույն վայրկյանաչափն է, որը ցուցադրում է ստեղնաշարի յուրաքանչյուր էկրան։</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Ծածկույթը ցուցադրում է DualShock 4-ի կամ DualSense-ի լուսաշերտի գույնը այստեղ ընտրած սլոթում կամ գույն ունեցող ամենացածր սլոթում։ Մինչև գույնը լուսաշերտին հասնի, այն ոչինչ չի ցուցադրում։</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Վերահսկել այս սարքի լուսավորությունը, լուսավորության պահում</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Միացված</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Միացված չեն</value></data>
@@ -5834,10 +6178,68 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Որոնվածք</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Վերանայում</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Նաև թրթռացնել կառավարիչը, Կրկնել ծանուցումը ամեն, Ծանուցել, երբ լիցքը լրիվ է</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Նաև թրթռացնել կառավարիչը, Կրկնել ծանուցումը ամեն, Ծանուցել լրիվ լիցքավորվելիս</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Կառավարիչը լրիվ լիցքավորված է</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}՝ լրիվ լիցքավորված է</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Պահանջում է ուշադրություն</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Ներմուծվել է մաքուր</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}։ {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Այս ֆայլը ոչինչ չի կապակցում, ինչ PadForge-ը կարող է օգտագործել։</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Այս պրոֆիլը բեռնելուց հետո «Սարքեր» էջում նշանակեք ձեր կառավարիչը դրա սլոթներին։</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Պրոֆիլներ</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge-ը չկարողացավ կարդալ այդ ֆայլը։</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Այդ ֆայլը չափազանց մեծ է պրոֆիլ լինելու համար։</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Այդ ֆայլը PadForge, reWASD, DS4Windows կամ DSX պրոֆիլ չէ։</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Այդ ֆայլը հայտարարում է փաստաթղթի տեսակ, որը պրոֆիլին երբեք պետք չէ, ուստի PadForge-ը չկարդաց այն։</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Այդ ֆայլը PadForge-ի կարդացած reWASD ձևաչափի՝ սխեմա 3-ի մեջ չէ։</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge-ը չի ճանաչում այս մուտքը՝ {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge-ը չի ճանաչում այս ելքը՝ {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-ը այդպիսի հրաման չունի՝ {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Վիրտուալ կառավարիչը այդպիսի կոճակ չունի՝ {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Մակրոն չի կարող սեղմել {0}-ը։ «Կապակցումներ» բաժնի տողը կարող է։</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD-ը իր նշանակետերը պահում է իր սեփական կարգավորումներում, ոչ թե կոնֆիգուրացիայի մեջ։ Սահմանեք ձերը «Նշանակետ» էջում։</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Ձողի դողը և ցնցումը չփոխանցվեցին։</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Անալոգային ստեղների ակտիվացման կետերը չփոխանցվեցին։</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD-ը այս կառավարիչը ադապտերի միջոցով ուղարկում էր մեկ այլ սարքի։ PadForge-ը այն նվագարկում է այս համակարգչում, իսկ «Հեռակա կապ»-ը այն ուղարկում է PadForge աշխատեցնող մեկ այլ համակարգչի։</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge-ը կարդում է երկու ձող, իսկ սա անվանում է երրորդը։</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Ղեկի էմուլյացիան չփոխանցվեց։ Կապակցեք ղեկը «Կապակցումներ» բաժնում։</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Այս պրոֆիլը նշում է հատուկ գործողություն, որը բացակայում է Profiles թղթապանակի կողքին գտնվող Actions.xml-ից՝ {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Այս կարգավորումը չփոխանցվեց՝ {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD-ը այս մուտքերը չէր թողնում հասնել Windows-ին։ Միացրեք «Սպառել կապակցված մուտքերը»-ը {0}-ի համար «Սարքեր» էջում, որը կասեցնի այս պրոֆիլի կապակցած մուտքերը։</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-ում {0}-ը դեռ հասնում է Windows-ին, քանի որ ֆայլը այն կապակցում է առանց ապակապակցման։ «Սպառել կապակցված մուտքերը»-ը միացված լինելու դեպքում PadForge-ը այն զսպում է։</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Դրա ենթաընտրացանկերը դարձան լրացուցիչ սլոթեր մեկ օղակի վրա։</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Հաստատում է, երբ ձողը վերակենտրոնանում է կամ շերտն ավարտվում է։ reWASD-ի Apply կոճակը չի օգտագործվում։</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Այս ֆայլը երկու կառավարիչ առանձին է պահում։ PadForge-ում սլոթի ցանկացած կառավարիչ գործարկում է այս կապակցումները։</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Շարժման արագությունը կամ flick-ը չփոխանցվեցին։</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Սրանք չփոխանցվեցին։ Սահմանեք դրանք «Շարժում և հպում» բաժնում։</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Այս ֆայլում ոչինչ չի բացում այս շերտը։ «Կապակցումներ» բաժնում աջ սեղմեք շերտի վրա և ընտրեք «Կարգավորել ակտիվացնողը»։</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge-ը Գիրո ձախ և աջը կարդում է գլորումից, իսկ Հակումը՝ պտույտից, ինչպես reWASD-ի լռելյայնում։ reWASD-ի Preferences-ը կարող է դրանք փոխել, և այս ֆայլը չի ասում՝ փոխվել են, թե ոչ։</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt ռեժիմում reWASD-ի Lean-ը պտույտ է ուղղահայաց առանցքի շուրջ, իսկ շարժման սենսորը այդ պտույտի համար անկյուն չի տալիս։</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge-ը հպահարթակի անկյունագիծը կարդում է որպես երկու ուղղություն միաժամանակ, որը հպահարթակը զեկուցում է միայն այն դեպքում, երբ «Շարժում և հպում» բաժնի «D-pad-ի ռեժիմ»-ը 8-Way է։</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge-ը գիրոյի ուղղությունը կարդում է մեկ շեմից անդին, իսկ reWASD-ը գիրո գոտու եզրի համար միավոր չի տալիս։</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows-ը ցուցիչը դնում էր այնտեղ, ուր ձողն է ուղղված։ PadForge-ում ձողը փոխարենը շարժում է ցուցիչը։</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0}-ը ձողը կարդում է նրա պտույտից առաջ։ DS4Windows-ը կարդում էր դրանից հետո։</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0}-ը ձողի անկյունը կարդում է նրա գոտիներից և կորից առաջ։ DS4Windows-ը կարդում էր դրանից հետո։</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows-ը շառավղային ձողի {0}-ը ձևավորում է հրման անկյունով։ PadForge-ի ձողի քարտը ուղիղ հրումը նվագարկում է նույն կերպ, իսկ անկյունագծայինը՝ տարբեր։</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows-ը գիրոյի մեռյալ գոտին յուրաքանչյուր առանցքի վրա մասշտաբավորում է շարժման անկյունով։ PadForge-ը մեռյալ գոտու ամբողջը հանում է յուրաքանչյուր առանցքից, ուստի ուղիղ շարժումը նվագարկվում է նույն կերպ, իսկ դանդաղ անկյունագծայինը սկսվում է ավելի ուշ։</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Շերտերը {0}-ը կարգավորում են տարբեր կերպ, ուստի յուրաքանչյուրը պահպանում է իր կարգավորումը, իսկ կորը փոխանցվում է որպես ամենամոտ աստիճանային կոր։</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX-ը սա պահում է որպես {0} և չի հրապարակում, թե ինչ են նշանակում իր թվերը։</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX-ը սրա համար միավոր չի տալիս, ուստի PadForge-ը օգտագործում է իր սեփականը։</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX-ը չի հրապարակում, թե ինչ է անում իր {0} կարգավորումը, ուստի PadForge-ը օգտագործում է իր սեփականը։</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX-ը չի հրապարակում իր մուտքերի համարները։ Հրապարակված DSX պրոֆիլները D-pad-ի համար օգտագործում են 41-ից 44-ը, ուստի PadForge-ը դրանք այդպես էլ կարդում է։</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX-ը նման կապակցում չի գրում, ուստի ֆայլը փոխվել է DSX-ից դուրս։</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX-ը այս նախադրվածին անցնում է դյուրանցումից։ Դրա մակրոն գտնվում է կառավարչի «Մակրոներ և ընտրացանկեր» բաժնում՝ պատրաստ կոճակին կապակցվելու։</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Ոչ մի հրապարակված DSX պրոֆիլ չի օգտագործում {0}-ը, ուստի PadForge-ը չի կարող ասել, թե ինչ է այն անում։</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX-ը խաղին թույլ է տալիս սա սահմանել, քանի դեռ իր passthrough անջատիչը միացված է, ուստի PadForge-ը սա նույնպես թողնում է խաղին։</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode-ում Send Data to Device անջատված լինելու դեպքում DSX-ը կառավարչին ոչինչ չի ուղարկում իրենից, ուստի PadForge-ը սա նույնպես թողնում է խաղին։</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX-ը չի հրապարակում, թե ինչպես է իր տուրբոն ժամանակավորում յուրաքանչյուր սեղմումը, ուստի PadForge-ը սեղմումների միջև սպասում է {0} ms։</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Ոչ մի հրապարակված DSX պրոֆիլ հատուկ ստեղն չի ցուցադրում, ուստի PadForge-ը {0}-ը կարդում է այնպես, ինչպես Windows-ն է անվանում ստեղները։</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX-ը չի հրապարակում, թե իր շարժման առանցքները որ ուղղությամբ են պտտվում։ PadForge-ը X-ը կարդում է որպես թեքում, Y-ը՝ որպես պտույտ, իսկ Z-ը՝ որպես գլորում, ինչպես DualSense-ի սեփական առանցքները։</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge-ը խաղի DualSense հապտիկը նվագարկում է կառավարչի սեփական ակտուատորներով, երբ կարող է, իսկ երբ չի կարող՝ որպես թրթռոց։</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge-ը {0}-ը պահում է իր հավելվածի կարգավորումներում՝ ցանկացած պրոֆիլից դուրս։</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Շերտ {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Շիֆթ {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Ձգաններ՝ {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Սահմանել գաղտնաբառ</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Ապակողպել Հեռակա կապը</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Գաղտնաբառ</value></data>
@@ -5854,8 +6256,43 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Հպային կառավարիչ (պահելիս)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ցուցադրում է հպային կառավարչի վահանակը, քանի դեռ այս մակրոն պահվում է։ Կարգավորեք այն Հպային կառավարչի էջում։</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Դասավորում</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Կոճակներ</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Ձողեր</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Ձախ ձող</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Աջ ձող</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Ձգաններ</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Տեղափոխել այս գործիքները</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Ցանց</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Ինքնահարմարեցում</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Հեռացնում է այս էկրանի սեփական դասավորությունը և վահանակն այստեղ հարմարեցնում է էկրանը մյուս կերպ պահելու համար արված դասավորությունից։</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Պատրաստ է</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Կլոր</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Սահում</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Սեղմել</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Պիտակ</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Հարմարեցված է այս էկրանին։ Տեղաշարժեք կառավարը՝ այն այստեղ դասավորելու համար։</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Նախ ավելացրեք առնվազն մեկ կառավար։</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Վահանակը պարունակում է առավելագույնը {0} կառավար։</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Վահանակը չպահվեց։</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Ցուցադրել {0} նկար՝ {1} × {2} ms, մինչև հաջորդ ցուցադրման կամ ռեժիմի մակրոն</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Ներմուծել պրոֆիլ</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}՝ {1} ֆայլ։</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Այն դառնում է {0} պրոֆիլը։</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Ներմուծել</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Կլինգոնական և սինդարին լեզուների հղումներ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Կլինգոնական և սինդարին թարգմանությունների բառերը ստուգվել են klingon-assistant-data (Apache-2.0) նախագծի հետ, որը boQwI'-ի բառարանն է, և Eldamo (CC BY 4.0) նախագծի հետ, որը Paul Strack-ի էլֆական բառապաշարն է։ Միայն բառարանային տվյալներ, դրանցից ոչինչ չի տեղակայվում։</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Խաղացողի լույսերի բիթերի կարգը DualSense-ի մարտկոցի մակարդակը խաղացողի լույսերի վրա ցուցադրելու հիմքում՝ Ludwig Füchsl։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Լիաէկրան վիդեո կառավարները իր ջոյսթիքի keymap-ում՝ «Մեդիա հեռակառավարում» մեկնարկային պրոֆիլի հիմքում։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Ընտրացանկի հղումներ</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Էկրանային ստեղնաշարի Wheel դասավորությունը և դրա առաջին երեք նիշային հավաքածուները՝ daisywheeljs-ից (MIT), և ձողի շեղումները, որոնք ներգրավում և բաց են թողնում շառավղային ընտրացանկի ընտրությունը՝ sc-controller-ից (GPL-2.0)։ GPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS-ի զննիչը չեղարկում է այն էջը, որի վկայականին չի վստահում, ուստի OBS զննիչի աղբյուրի համար կառավարչի նկարի էջը մատուցվում է պարզ հասցեով։ Կարդացվել է միայն որպես փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Պրոֆիլի ներմուծման հղումներ</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD պրոֆիլի ձևաչափը՝ կարդացված hcn1z1-ի shunt սխեմայի դամպից (MIT), DatMoshu-ի reWASD-Powertools փաստաթղթերից (MIT) և reWASD-ի օգնությունից, DS4Windows պրոֆիլի ձևաչափը՝ կարդացված Schmaldeo-ի DS4Windows fork-ից (GPL-3.0-or-later), և DSX պրոֆիլի ձևաչափը՝ կարդացված winkywong1998-ի DSX-profile-share-ի պրոֆիլներից, RAIZ-Zzz-ի DualSense նախագծից (MIT) և Paliverse-ի DSX-ի Mod System-ից (Apache-2.0)։ Միայն փաստաթղթավորում, կոդ չի տեղակայվում։</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Էկրանի գույնի հղումներ</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>«Էկրանի գույն» լուսավորության հիմքում ընկած նկարահանումը՝ կարդացված Prismatik-ից (GPL-2.0-or-later), AlkaidLab-ի foundation-sunshine fork-ից (Sunshine-ի, GPL-3.0), ScreenCapture.NET-ից (LGPL-2.1), RazerAmbilight-ից (MIT), OpenRGBEffectsPlugin-ից (GPL-2.0-or-later), Aurora-ից (MIT) և alienfx-tools-ից (MIT)։ Միայն փաստաթղթավորում, GPL կոդ չի տեղակայվում։</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Այս ֆայլը PadForge-ի թեմա չէ։</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge-ը չի կարող կարդալ այդ ֆայլը։</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge-ը չի գտնում այդ ֆայլը։</value></data>
@@ -5916,11 +6353,79 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Թեմայի պատկեր: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>«Աստղային ճանապարհ. Հաջորդ սերունդ» սերիալի կադր՝ «Աստղային ճանապարհ» թեմայի Starfleet-ի պատկերը։ Գտնվել է Memory Alpha-ում։</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Լուսաշերտ</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0} լրացումներ</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} լուսաշերտ</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Գործարկել ծրագիր</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} միջակայք</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Ներմուծված պրոֆիլ</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Ներմուծված մակրո</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Նախադրյալ {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Շրջանաձև ընտրացանկ {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Հպման ընտրացանկ {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Մկնիկի տարածք</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>հպում</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>պահում</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>կրկնակի հպում</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Ձախ ձգանի էֆեկտ</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Աջ ձգանի էֆեկտ</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Կոճակի կապակցում {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Տարր {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Կառավարիչ</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Պահում է իր ելքերը</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Դեպի {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Այն բեռնվելիս նշանակում է {0}-ը իր սլոթներին։</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Այն բեռնվելիս նշանակում է {0}-ը և {1}-ը իր սլոթներին։</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Դրա կոճակները սեղմելիս աշխատեցնում են սրանք՝ {0}։</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Պրոֆիլի դյուրանցում</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Անում է այն, ինչ պրոֆիլի դյուրանցումը՝ բեռնում է անվանված պրոֆիլ, հաջորդը կամ նախորդը, ցուցադրում կամ թաքցնում է պատուհանը կամ անջատում ու միացնում է վիրտուալ կառավարիչները։</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Պրոֆիլի դյուրանցում՝ {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Ծրագիր</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Խնդրի գրառում</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Սկսում կամ դադարեցնում է խնդրի գրանցումը, նշում է ընթացիկը կամ պահում է վերջին 60 վայրկյանը՝ առանց խաղից դուրս գալու։</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Սկսել կամ կանգնեցնել գրառումը</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Նշել գրառումը</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Շեղում X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Շեղում Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Վերականգնել շեղումը X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Վերականգնել շեղումը Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Մինչև հաջորդ սեղմումը</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} մինչև {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} մվ</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Զգայուն ձգան</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Փափուկ քաշում</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Լրիվ քաշում</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Բեռնվելիս սկսում է այս ծրագիրը՝ {0}։</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD-ը այս կառավարիչը թաքցրել էր խաղերից։ Միացրեք դրա համար «Թաքցնել խաղերից»-ը «Սարքեր» էջում։</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ը այդպիսի կարգավորում չունի՝ {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD-ը մկնիկի շարժումը չէր թողնում հասնել Windows-ին։ PadForge-ը զսպում է ստեղներն ու մկնիկի կոճակները, բայց ոչ շարժումը, ուստի ցուցիչը դարձյալ շարժվում է։</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox վիրտուալ կառավարիչը շարժում չունի։ Շարժում ուղարկելու համար ընտրեք PlayStation կամ Nintendo կառավարչի տեսակ։</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows-ը վերադառնում էր այս պրոֆիլին {0}-ից կոճակով։ PadForge-ում դա անելու համար «Պրոֆիլներ» էջում ավելացրեք այս պրոֆիլի «Պրոֆիլի դյուրանցում»։</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Ցանց</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Բաժանված</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Անիվ</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Փակել ստեղնաշարը</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Քաշեք՝ ստեղնաշարը տեղափոխելու համար</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Ստեղներ</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Բացատ</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Մուտքագրել</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Մուտքագրել ձախը</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Մուտքագրել աջը</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Բացատ</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Փակել</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Նշաններ</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Կուրսոր</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Առաջարկ</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Պահել՝ մեծատառեր</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Պահել՝ թվեր</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Պահել՝ ստեղներ</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Պահել՝ տեղափոխել</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Ստեղնաշար</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Արագ գոտի</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ցուցադրել կամ թաքցնել</value></data>
@@ -5982,11 +6487,49 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ստեղնաշարի նշանների էջի նիշերը։ Դրանք մուտքագրվում են որպես Unicode նիշեր։</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Վերականգնել նշանների էջը</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Այն տողերը, որոնք արդեն ունի յուրաքանչյուր ընտրացանկ։ Ստեղնաշարի վերին գոտին կամ անկյունի բռնակը քաշելը, կամ «Տեղաշարժել ստեղնաշարը»-ը պահելը նույնպես սահմանում է դրանք։</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Էկրանային ստեղնաշար</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Մուտքագրել ստեղնը</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Բացատ</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Փակել</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Շիֆթ հաջորդ ստեղնի համար</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Շիֆթ հաջորդ ստեղնի համար, ձախ ձեռք</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Շիֆթ հաջորդ ստեղնի համար, աջ ձեռք</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Նշանների էջ</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Կուրսոր ձախ</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Կուրսոր աջ</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Տեղափոխել վերև</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Տեղափոխել ներքև</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Տեղափոխել ձախ</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Տեղափոխել աջ</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Առաջարկ {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Տեղափոխել ստեղնաշարը (պահել)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Մուտքագրել ձախ կեսը</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Մուտքագրել աջ կեսը</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Սլաք վերև</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Սլաք ներքև</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Սլաք ձախ</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Սլաք աջ</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Ընտրել արևմուտքը</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Ընտրել հյուսիսը</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Ընտրել արևելքը</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Ընտրել հարավը</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Մեծատառեր և նշաններ (պահել)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Թվեր և փակագծեր (պահել)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Բացվում է սեղմելիս</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>«Բացվում է»-ի այն սեղմումը, որը բացում կամ փակում է ստեղնաշարը։ Steam-ի «Long Press» և «Double Press» կապակցումները ներմուծվում են որպես «Երկար սեղմելիս» և «Կրկնակի սեղմելիս», ուստի նույն մուտքի կարճ սեղմումը պահում է իր սեփական կապակցումը։</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Վերականգնել բացումը սեղմելիս</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը պահվում է պահման ժամանակի չափով։ Ավելի կարճ սեղմումը ոչինչ չի անում։</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը երկու անգամ սեղմվում է սեղմման պատուհանի ընթացքում։</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Ղեկավարել վերև</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Ղեկավարել ներքև</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Ղեկավարել ձախ</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Ղեկավարել աջ</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, ձախ ձեռք</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, աջ ձեռք</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Ցուցիչ {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Ցուցիչ {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Ցուցիչ {0} հպում</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Ցուցիչ {0} սեղմում</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Որքան հեռու է հրվում ղեկավարման կառավարը, մինչև ընդգծումը շարժվի։ Կոճակը կամ մեկ այլ միացված/անջատված մուտք այն շարժում է անմիջապես։</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}՝ առանցքից կոճակի մեռյալ գոտի</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Շարժեք առանցք այս սլոթին վերագրված ցանկացած սարքի վրա</value></data>
@@ -5999,6 +6542,18 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ սեղմման պատուհանն ավարտվում է «Բացվում է»-ի մեկ սեղմումից հետո։ Պատուհանի ներսում երկրորդ սեղմումը չեղարկում է այն։</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ «Բացվում է սեղմելիս»-ը որոշում է, թե նրա սեղմումն ինչպես է բացում և փակում ընտրացանկը, իսկ «Ղեկավարել սրանով»-ը միայն շարժում է ընդգծումը։ Դատարկը նշանակում է, որ ընտրացանկը բացում է «Ղեկավարել սրանով»-ը։</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Վերադիրը թվարկում է կապակցված այն սարքերը, որոնք միացված չեն, «Սարքեր» էջում ցուցադրվող անուններով, և ասում է «Բոլորը միացված են», երբ ոչ մեկը չի պակասում։</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Էկրանի ծածկույթ {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Ավելացնել ծածկույթ</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Ամենացածր սլոթը գույնով</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Մասշտաբ</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Նկար ընտրված չէ։</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Ցուցադրելու DualShock 4-ի կամ DualSense-ի լուսաշերտի գույն չկա։</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Ծածկույթ</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Բոլոր ծածկույթները</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Փոխարկել էկրանի ծածկույթ {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Փոխարկել նշանակետը</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Փոխարկել նշանակետ {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Փոխարկել խոշորացույցը</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Անջատված է։ Ոչ մի ծրագիր չի կարող հասնել PadForge-ին։</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} և {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6016,7 +6571,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Բացել նրա կարգավորումների ֆայլը</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Պահվեց։ Ծրագրում՝ {0}, ավելացրեք {1} այստեղ՝ {2}։</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0}-ը դեռ չունի կարգավորումների ֆայլ։ «Ավելացնել»-ը ստեղծում է այն։</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge-ը այս համակարգչում չի գտնում օգնական ծրագիր, որի արտադրողը փաստաթղթավորում է տեղադրումը Windows-ում։ «Ավելին»-ի տակ Copy Settings աշխատում է ցանկացած այլի համար։</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge-ը այս համակարգչում չի գտնում օգնական ծրագիր, որի արտադրողը փաստաթղթավորում է տեղադրումը Windows-ում։ «Ավելին»-ի տակ «Պատճենել կարգավորումները» աշխատում է ցանկացած այլի համար։</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge-ը չկարողացավ ստուգել օգնական ծրագրերը՝ {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Չի ավելացվել։</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Ավելացվել է։</value></data>
@@ -6037,8 +6592,14 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge-ը հեռացվել է այս ծրագրից։ Նրա հմտությունը մնում է, քանի որ {0}-ը հմտությունները կարդում է նույն թղթապանակից։</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge-ը չի կարող կարդալ {0}-ի կարգավորումները, ուստի չգիտի՝ PadForge-ը ավելացվա՞ծ է։</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Ավելացվել է։ PadForge-ը չկարողացավ կարդալ իր հմտությունների թղթապանակը։</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Այլ օգնականներ</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Վերևում չնշված օգնականի համար՝ «Պատճենել կարգավորումները»-ը տալիս է մուտքը իր MCP կարգավորումների համար, իսկ «Պատճենել հաղորդագրություն»-ը տալիս է կարճ տեքստ ցանկացած չաթի համար, որը ասում է, թե ինչպես միանալ և ինչ հարցնել նախ։</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Պատճենել կարգավորումները</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Պատճենել հաղորդագրություն</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Պատճենվեց։</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Չպատճենվեց։ Windows-ը PadForge-ին թույլ չտվեց օգտագործել փոխանակման բուֆերը։</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Միացեք PadForge-ին՝ իմ համակարգչի կառավարիչների քարտեզագրիչին։ Դա լոկալ MCP սերվեր է, որն աշխատում է stdio-ով՝ հրամանն է {0}, --mcp արգումենտով։ JSON կարգավորումներով՝ {1} Միանալուց հետո նախ կանչեք դրա status գործիքը, ապա հարցրեք ինձ, ինչ եմ ուզում կարգավորել, օրինակ՝ «Ցույց տուր, որտեղ կապակցել իմ կառավարչի ձգանները։»</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-ի ավտոմատացումն այժմ անջատված է։ Նախ միացրեք այն PadForge-ում՝ «Լրացուցիչ» և «Ավտոմատացում» բաժիններում։</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Թույլատրված ծրագրեր</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Ծրագիրը, որը ցանկանում է «Կարդալ» կամ ավելի, հարցնում է մեկ անգամ՝ առաջին միանալիս, և ստանում է խնդրած մակարդակը՝ մինչև վերևի մակարդակը։ Վերևում ավելացրած օգնականն այսպիսով թույլատրված է։</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}։ {1}։ {2}</value></data>
@@ -6049,6 +6610,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Այս համակարգչում՝ {0}։ Վեբից՝ {1}։ Սեղմեք՝ «Ավտոմատացում»-ը բացելու համար։</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Միացված է վեբից՝ {0}։ Սեղմեք՝ «Ավտոմատացում»-ը բացելու համար։</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL կապակցում</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Կարդացվում է որպես</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Աղբյուր</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Խաղային կառավարիչ՝ «{0}»</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Ջոյստիկ։ SDL-ը կապակցում չունի դրա համար։</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Ջոյստիկ։ PadForge-ը կարդում է այն հում, ուստի SDL-ի կապակցումը չի օգտագործվում։</value></data>
@@ -6141,6 +6704,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Տողը պահվում է որպես ձերը PadForge.xml-ում և գերակայում է այս սարքի համար մյուս բոլոր աղբյուրներից։ «Հեռացնել ձերը»-ը վերադարձնում է հին տողը և հին տողերը։</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Տողերը պահվում են որպես ձերը PadForge.xml-ում և իրենց սարքերի համար գերակայում են մյուս բոլոր աղբյուրներից։ «Մաքրել»-ը՝ «Կառավարիչների տվյալների բազա» տողի «Ավելին»-ի տակ, հեռացնում է դրանք։</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} տող Windows-ի համար։</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} տող Windows-ի համար։</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Կավելացվեն բոլորը՝ {0:N0}։ PadForge-ը պահում է ձեր մինչև {1:N0} տող։</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Այն կավելացվի։ PadForge-ը պահում է ձեր մինչև {1:N0} տող։</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Ձեր {0:N0} տող պահվում է հիմա, ուստի սրանցից կավելացվի՝ {1:N0}, չի ավելացվի՝ {2:N0}։</value></data>
@@ -6162,12 +6726,15 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Այստեղ ավելացրած կամ սարքի «SDL կապակցում» քարտում տեղադրած տողերը իրենց սարքերի համար գերակայում են մյուս բոլոր աղբյուրներից և մնում են վերականգնումից հետո։</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Ավելացնել տողեր ֆայլից կամ փոխանակման բուֆերից…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} տող, ձերը՝ մյուս բոլոր աղբյուրներից վեր։</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} տող, ձերը՝ բոլոր մյուս աղբյուրներից վեր։</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Դեռ չկան։</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Ձեր SDL_GAMECONTROLLERCONFIG փոփոխականը պարունակում է {0} տող, որը PadForge-ը չի պահում։ «Ավելացնել տողեր ֆայլից կամ փոխանակման բուֆերից»-ը բացվում է դրանցով։</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Ձեր SDL_GAMECONTROLLERCONFIG փոփոխականը պարունակում է {0} տող, որը PadForge-ը չի պահում։ «Ավելացնել տողեր ֆայլից կամ փոխանակման բուֆերից»-ը բացվում է դրանով։</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Օգտագործվում է անմիջապես։</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Ներբեռնման աղբյուր</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>Միայն HTTPS։ Համայնքի հասցեից տարբեր հասցեից PadForge-ը վերցնում է միայն նոր տողեր։</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Փոխել…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Օգտագործել համայնքի ֆայլը</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Միացնել</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Օգնականներ վեբում</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Թունել</value></data>
@@ -6237,14 +6804,28 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>PadForge-ի գրադարանը տեղադրված է {0}-ի համար և արդի է։ Սկրիպտը սկսվում է {1} տողով։</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>PadForge-ի գրադարանը {0}-ի համար տարբերվում է այս PadForge-ի պատճենից։</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge-ի գրադարանը տեղադրված չէ {0}-ի համար։</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>PadForge-ի գրադարանը արդի է {0}-ի համար։ {1}-ի օրինակը տարբերվում է այս PadForge-ի օրինակից։</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-ի գրադարանը արդի է {0}-ի համար և տեղադրված չէ {1}-ի համար։</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge-ի գրադարանը {0}-ի համար տարբերվում է այս PadForge-ի օրինակից, և այն տեղադրված չէ {1}-ի համար։</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-ի գրադարանը արդի է {0}-ի համար։ {1}-ի օրինակը տարբերվում է այս PadForge-ի օրինակից, և այն տեղադրված չէ {2}-ի համար։</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>Սկրիպտի ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Սկրիպտները նրա կառավարման տարրերն անվանում են՝ {0}։</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Սկրիպտները նրա ստեղներն անվանում են KeyA, KeySpace, KeyLeftShift և նմանները, իսկ յուրաքանչյուր ստեղն՝ իր կոդով, Vk0-ից Vk255։</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} այս ցանցում՝ {1}-ից</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0}-ը հարցումներ է անում այս ցանցում {1}-ից՝ այսօր ստեղծած ձեր բանալիով։</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0}-ը հարցումներ է անում այս ցանցում {1}-ից՝ ձեր ստեղծած բանալիով ({2})։</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Մուտք PadForge-ին այս ցանցից</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Այս ցանցի մեկ այլ համակարգչի օգնականը PadForge-ին հասնում է ձեր այստեղ ստեղծած բանալիով՝ առանց թունելային ծրագրի կամ արտաքին հաշվի։ Սա միացնելիս նախ հարցվում է ձեզ։</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Հասանելի դարձնե՞լ PadForge-ը այս ցանցից</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-ի օգնականը աշխատում է PadForge-ի նույն իրավունքներով և լսում է այս համակարգչի ցանցային հասցեները։ PadForge-ը իր պորտը թույլ է տալիս միայն մասնավոր ցանցերում։ Մեկ այլ համակարգչի օգնականը ներս է մտնում միայն այստեղ ստեղծած բանալիով։ Կանչերը և դրանց բանալին ցանցով անցնում են չգաղտնագրված։</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0}-ի նույն վկայագրի բանալիով ստորագրված նոր տարբերակը վերագործարկվում է առանց «Հաստատել և վերագործարկել»-ի։ Ցանկացած այլ փոփոխության մասին նախ հարցվում է ձեզ։</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Ընդունեց նույն վկայագրի բանալիով ստորագրված նոր տարբերակը</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Հասցե</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge-ը ընդունում է մինչև 2,048 նիշ երկարությամբ հասցե, որն սկսվում է https:// նշանակարգով և նշում է հոսթ, լռելյայն պորտով, առանց օգտանվան, գաղտնաբառի կամ # նշանից հետո գրված մասի։</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Մուտք PadForge-ին վեբից</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Կայքում աշխատող օգնականը PadForge-ին հասնում է այս համակարգչի թունելային ծրագրի միջոցով։ Սա միացնելիս նախ հարցվում է ձեզ։</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Հասանելի դարձնե՞լ PadForge-ը վեբից</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge-ը գործարկում է օգնական, որն աշխատում է PadForge-ի նույն իրավունքներով և լսում է միայն այս համակարգչում, իսկ ձեր ընտրած թունելային ծրագիրը նրան տալիս է հանրային հասցե։ Վեբ օգնականը ներս է մտնում միայն այն բանից հետո, երբ դուք թույլ տաք նրա մուտքը PadForge-ի հարցի քարտի վրա, և այն աշխատում է վերևի մակարդակով։</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Պորտ</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Փոխել…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Կանչերը և նրանց բանալին այս ցանցով անցնում են չգաղտնագրված։ Windows Firewall-ի կանոնը, որը PadForge-ը ստեղծում է այս պորտի համար, նշում է միայն մասնավոր ցանցերը։</value></data>
@@ -6257,23 +6838,88 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Net_Keys_Label" xml:space="preserve"><value>Օգնականներ այս ցանցում</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}։ Նրա բանալին ստեղծվել է {1}, վերջին օգտագործումը՝ {2}։</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}։ Նրա բանալին ստեղծվել է {1}, դեռ չի օգտագործվել։</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>այսօր ժամը {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0}՝ ժամը {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>ժամը {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Յուրաքանչյուր օգնական ստանում է իր սեփական բանալին՝ անունով և մակարդակով՝ մինչև վերևինը։ Բանալին ցուցադրվում է մեկ անգամ։ Այն այստեղ ստեղծելը ձեր համաձայնությունն է, ուստի դրա առաջին կանչը ձեզ ոչինչ չի հարցնում։</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Ավելացնել ցանցային օգնական…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Ավելացնել ցանցային օգնական</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Անվանեք մյուս համակարգիչը կամ դրա օգնականը և ընտրեք, թե ինչ կարող է անել։ PadForge-ը դրա բանալին ստեղծում է հաջորդ քայլում։</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Անուն</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Մակարդակ</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Ստեղծել բանալի</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Տվեք դրան անուն։</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge-ը պահում է առավելագույնը {0} ցանցային բանալի։ Նախ չեղարկեք մեկը։</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Բանալի՝ {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Այն ցուցադրվում է մեկ անգամ։ PadForge-ը պահում է միայն դրա հեշը, ուստի պատճենեք այն հիմա։ «Օգնականներ այս ցանցում» բաժնում «Չեղարկել»-ը այն դադարեցնում է։</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Բանալի</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Համար</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Ցանկացած այլ հոստ</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Կամ «Ցանկացած այլ հոստ»՝ հասցեի և վերնագրի համար, որոնք պետք է տեղադրել դրա կարգավորումներում։</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Ինչ տեղադրել</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Գործարկեք այն տերմինալում մյուս համակարգչի վրա։</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Ավելացրեք MCP սերվեր HTTP-ով հոստի կարգավորումներում այս հասցեով և այս վերնագրով։</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Վերնագիր</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Պատրաստ է</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Փոխել պորտը</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Ընտրեք պորտ 1024-ից մինչև 49151։ Յուրաքանչյուր օգնականի պահված հասցեն նշում է պորտը, ուստի փոփոխությունից հետո ավելացրեք յուրաքանչյուրին նորից։</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Մուտքագրեք պորտ 1024-ից մինչև 49151։</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Մուտք</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Ամբողջ PadForge-ը</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Միայն իր սեփական սարքերը և սրանք</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Ընտրել սարքեր…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Վարում է իր սեփական սարքերը և {0}։ Այն դեռ կարդում է յուրաքանչյուր սարք։</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Վարում է միայն իր սեփական սարքերը։ Այն դեռ կարդում է յուրաքանչյուր սարք։</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Հրամանի տողից հրամանները դեռ հասնում են PadForge-ին, ինչպես ցանկացած ծրագրի համար։</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Այն խնդրում է վարել միայն իր սեփական սարքերը։</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Այն հարցնում է մեկ անգամ։ Կարող եք հեռացնել այն կամ փոխել նրա հասանելիությունը «Ավտոմատացում» էջում։</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Ընտրել սարքեր</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0}-ը կարող է կառավարել իր սեփական սարքերը և ձեր նշածները։ Այն միևնույն է կարդում յուրաքանչյուր սարք։</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>«Սարքեր» էջում սարքեր չկան։</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Աշխատում է, և tunnel-client-ը հայտնում է, որ պատրաստ է։ Այն կրկին սկսվում է PadForge-ի հետ։</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Աշխատում է։ tunnel-client-ը այժմ չի հայտնում, որ պատրաստ է։</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Ներբեռնվում է OpenAI-ի tunnel-client-ը և ստուգվում է դրա թողարկման SHA-256 գումարների դեմ։</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client-ը չհաջողվեց ներբեռնել՝ {0}։ Կրկին փորձելու համար նորից ընտրեք թունելը։</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Կպցրեք runtime բանալի և թունելի ID ստորև, և թունելը կսկսվի։</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>OpenAI-ի tunnel-client-ը դեռ այս համակարգչում չէ։ Այն ներբեռնելու համար նորից ընտրեք թունելը։</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Գործարկման բանալի</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Սահմանափակ՝ Tunnels Read և Use թույլտվություններով։</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Ստեղծել</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>Թունելի ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Ապա ավելացրեք այս թունելը ChatGPT-ում։</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Բացել ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge-ը բանալին պահում է գաղտնագրված՝ միայն ձեզ համար։ Դատարկ դաշտը մոռանում է այն։ ChatGPT-ը աշխատում է վերևի մակարդակով։</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Բանալին չպահվեց։ PadForge-ի վեբ օգնականը չի աշխատում, և միայն այն կարող է բանալին գաղտնագրել ձեզ համար։</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Բանալին չպահվեց։ PadForge-ի վեբ օգնականը ավարտվեց մինչ բանալին գաղտնագրելը։ Կպցրեք այն նորից։</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Բանալին չպահվեց։ Windows-ը չկարողացավ այն գաղտնագրել ձեզ համար։ Կպցրեք այն նորից։</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Պատասխան մեկ այլ սարքից</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Պատասխանեք PadForge-ի հարցերին հեռախոսից կամ մեկ այլ համակարգչից, երբ այս համակարգչի մոտ չեք։</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Աշխատում է միայն այս ցանցում՝ վեբ կառավարչի հասցեի միջոցով։</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Զուգակցել սարք…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Զուգակցվեց {0}։</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Վերջին պատասխանը՝ {0}։</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>այսօր ժամը {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>ժամը {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0}՝ ժամը {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Անանուն սարք</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Զուգակցել սարք</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Սարքի տեսախցիկով սկանավորվող կոդ</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Թաքցված է էկրանի նկարահանումից, ուստի միայն դուք կարող եք այն սկանավորել։</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Կամ սարքում բացեք {0}-ը և մուտքագրեք այս կոդը՝</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Կոդը աշխատում է մեկ անգամ՝ մինչև {0}։ Հինգ սխալ փորձից հետո այն փակվում է, իսկ QR կոդը շարունակում է աշխատել։</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Գործարկվում է վեբ կառավարչի հասցեն…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Էջը չի կարող բացվել՝ {0}։</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Այս համակարգիչը մասնավոր ցանցում հասցե չունի։</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows-ը չթաքցրեց այս պատուհանը էկրանի նկարահանումից, ուստի այն կոդ չի ցուցադրում։</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Մուտքագրվող կոդը փակվում է հինգ սխալ փորձից հետո։ QR կոդը շարունակում է աշխատել մինչև {0}։</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Կոդի ժամկետը լրացավ։ «Զուգակցել սարք»-ը ստեղծում է նորը։</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge-ը պահում է առավելագույնը {0} ցանցային բանալի։ Նախ չեղարկեք այն։</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge-ը չկարողացավ պահել պլագինների հավաքածուն։</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Գործունեություն {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Ձայներ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Պատկերակներ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} տող այլ համակարգերի համար բաց է թողնվում։</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} տող այլ համակարգի համար բաց է թողնվում։</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-ը այն չմեկնարկեց։</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Այն չավարտվեց {0} վայրկյանում։</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Այն ավարտվեց {0} կոդով և պատճառ չտվեց։</value></data>
@@ -6317,16 +6963,55 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Այս համակարգչի արագությունը կչափվի մեխանիզմի գործարկման ժամանակ։</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Նույնիսկ ամենադանդաղ մակարդակն այս համակարգչում ավելի շատ է պահանջում, ուստի PadForge-ն ընտրում է ամենադանդաղը։</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Բացառիկ լիաէկրան խաղը թաքցնում է «{0}» վահանակը։ Էկրան՝ {1}։ Գործարկեք խաղը պատուհանային կամ առանց շրջանակի ռեժիմով։</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Վահանակ ընտրված չէ։ Ընտրեք այն Pads բաժնում կամ ստեղծեք Նոր վահանակ կոճակով։</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Վահանակ ընտրված չէ։ Ընտրեք այն Պադեր բաժնում կամ ստեղծեք Նոր վահանակ կոճակով։</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Ընտրված վահանակն այլևս չկա։ Ընտրեք մեկ այլ վահանակ «Վահանակներ» բաժնում։</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Մեխանիզմը կանգնեցված է։ Վահանակը կերևա, երբ այն մեկնարկի։</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>հիմնական էկրանը</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>էկրան {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Պադեր</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Վահանակներ դեռ չկան։ Նոր վահանակ կոճակը ստեղծում է մեկը մեկնարկային նմուշից և էկրանին բացում է Դասավորումը։</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Նոր վահանակ</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Ցուցադրվող պադ</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Յուրաքանչյուր պրոֆիլ պահում է իրենը։ Նոր վահանակ կոճակով ստեղծված վահանակը դառնում է ցուցադրվող վահանակը։</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Ոչ մի</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Հեռացված պադ</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Պադի անուն</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Դասավորել</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0}, պատճեն</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Հեռացնել վահանակը</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Հեռացնե՞լ «{0}» վահանակը։ Այն ցուցադրում են այս պրոֆիլները՝ {1}։ Դրանից հետո նրանք վահանակ չեն ցուցադրի։</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Տեսք</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Անթափանցելիություն</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Որքան անթափանց են կառավարները հանգստի վիճակում։ Սեղմված կառավարը լուսավորվում է լրիվ ուժով։</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Խամրել անգործության ժամանակ</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Վահանակը խամրում է վերջին հպումից այսքան ժամանակ անց։ Առաջին հպումը այն վերադարձնում է։</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Խամրել, երբ մեկ այլ սարք է խաղում</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Վահանակը խամրում է, երբ նույն վիրտուալ կառավարչի մեկ այլ սարք մուտք է ուղարկում, օրինակ՝ դյուրակիր սարքի ներկառուցված վահանակը։</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Չափ</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Պիտակներ</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Ինչպես գրված է</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Ոչ մի</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Հետևել կապակցմանը</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>«Հետևել կապակցմանը»-ը ցույց է տալիս, թե յուրաքանչյուր կառավար ինչ է անում այն կառավարչի վրա, որին կապակցված է, այդ կառավարչի սեփական պատկերանշաններով։</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Զգացողություն</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Նոր ձողեր</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Լողացող</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Ֆիքսված</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Ութ ուղղությամբ</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Չորս ուղղությամբ</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Նոր վահանակ կոճակը և Դասավորումը նոր ձողերին ու D-pad-երին տալիս են սրանք։ Տեղադրված կառավարը պահում է իրենը, որը փոխում է Դասավորումը։</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Սահել կոճակների միջև</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Բութ մատը, որ սահում է մի կոճակից մյուսի վրա, բաց է թողնում առաջինը և սեղմում երկրորդը։</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Սեղմման ձայն</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Սեղմման թրթռոց</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Կարճ իմպուլս թրթռոցային սարքերին, որոնք նշանակված են նույն վիրտուալ կառավարչին, օրինակ՝ դյուրակիր սարքի ներկառուցված վահանակին։</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Էկրան</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Թաքցնել տեսագրություններից</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Վահանակը մնում է էկրանին և դուրս է թողնվում սքրինշոթներից, տեսագրություններից և հեռարձակումներից։</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows ժեստեր</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Բացել հպման կարգավորումները</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows-ի երեք և չորս մատով ժեստերը գործում են բոլոր պատուհանների վրա, այդ թվում՝ վահանակի։ Անջատեք դրանք Windows-ի հպման կարգավորումներում։ Մեկնարկային դասավորությունները կառավարները հեռու են պահում էկրանի ձախ և աջ եզրերից, որտեղ Windows-ը վերցնում է եզրային սահեցումները։</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Վահանակը [Սարքեր] էջի Հպային կառավարիչ տողն է, կապակցվում է ինչպես ցանկացած կառավարիչ։</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Փոխանջատել հպային կառավարիչը, Ցուցադրել հպային կառավարչի վահանակը և Հպային կառավարիչ (պահելիս) կառավարչի [Մակրոներ և ընտրացանկեր] բաժնի քայլերն են։</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Վահանակը երևում է պատուհանային և առանց շրջանակի խաղերի վրա։ Բացառիկ լիաէկրան խաղը թաքցնում է այն, ուստի այն գործարկեք պատուհանային կամ առանց շրջանակի ռեժիմով։</value></data>

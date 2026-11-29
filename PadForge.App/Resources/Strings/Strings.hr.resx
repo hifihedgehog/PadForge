@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Snimi</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Snimanje…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Očisti</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Povećaj</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Smanji</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Pomakni prema gore</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Pomakni prema dolje</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Pomakni ulijevo</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Pomakni udesno</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Stranica gore</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Stranica dolje</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Stranica ulijevo</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Stranica udesno</value></data>
   <data name="Common_None" xml:space="preserve"><value>Ništa</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Potraži u dokumentaciji „{0}“</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Izbriši virtualni kontroler</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Cijeli zaslon</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Smanji prozor</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Povećaj prozor</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Vrati prozor</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Prikaži PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Virtualni kontroler {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Mehanizam zaustavljen</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Leća i reflektor prikazuju se iznad igara u prozoru i igara bez okvira, a klikovi prolaze kroz njih. Cijeli zaslon povećava cijelu radnu površinu Windowsovim povećalom za cijeli zaslon. Makro može prikazati ili sakriti povećalo, ili ga prikazati samo dok se drži.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad koji sami izradite, iznad igre na dodirnom zaslonu. Njegove se kontrole mapiraju kao na bilo kojem kontroleru.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Prikaži dodirni kontroler</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Prikazuje se „{0}“ na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}“ je skriven na {1}. Dodir na ručku vraća ga.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Raspoređuje se „{0}“ na {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizacija</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Dopusti vanjske programe</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Što programi smiju</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Čeka vaš odgovor</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Aktivnost</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Poništi</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge nije mogao spremiti datoteku.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Dok je povezan program na razini Čitanje ili višoj, vidi što se pritišće na svakom uređaju, uključujući tipkovnice.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Plugini</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Pokreni plugine</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Programi i skripte|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Sve datoteke|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Odobri i ponovno pokreni…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Prikaži u mapi</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Vjeruj novim verzijama ovog potpisnika</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Pokreće se s mehanizmom</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Provjera datoteke prije pokretanja</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Završilo s kodom {0}. Ponovno se pokreće za {1} s.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Pokrenuto, ali se nikad nije povezalo s programom PadForge. Ponovno se pokreće za {0} s.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>Pokrenuto, ali se nikad nije povezalo s programom PadForge: {0}.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Završeno minutu nakon pokretanja, nikad se nije povezalo s programom PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Promijenjeno</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge nije mogao pročitati njegove postavke: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Završeno nakon minute bez odgovora</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Njegova se datoteka promijenila dok je radio</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Profil „{0}“ uključuje {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Mijenja upravljački program ili HidHide, na koje se oslanjaju drugi programi i igre.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Datoteka: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Mijenja koji programi mogu čitati uređaj, putem postavke Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Mijenja koji programi mogu čitati uređaj, putem postavke Koristi samo u programu PadForge.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Postavi kontroler</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Pronađi uređaj, napravi virtualni kontroler za njega, dodijeli ga i mapiraj što igra treba.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Zašto igra ne vidi moj kontroler</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Dodirni kontroler</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Potpuni gamepad</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad za utrke</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Kontroler za ručno računalo</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Nema uređaja</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Datoteka teme „{0}“ nedostaje ili se ne može pročitati. PadForge prikazuje temu Tamna dok datoteka ne bude opet dostupna.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Datoteka teme „{0}“ ne sadrži PadForge temu. PadForge prikazuje temu Tamna dok je ne sadrži.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Profil „{0}“ nosi izgled svoje igre. Vaša tema vraća se kad postane aktivan drugi profil.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge teme (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Ulazni mehanizam</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Konfigurirajte ponašanje prozivanja i obradu u pozadini.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Podrška za hardver</value></data>
@@ -1613,12 +1634,14 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>povezano: {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Pretraži uređaje</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Svi</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Ostalo</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Čitaj Chatpad</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Čitaj Chatpade i uDraw tablete</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Čitaj gamepade</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Čitaj glazbene tipke</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Reproduciraj vibraciju na ovom mišu</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Vrati Windows upravljački program</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Vrati sustavu Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Prebaci na upravljački program PadForge</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge prebacuje ovaj kontroler na upravljački program WinUSB sustava Windows kako bi mogao čitati chatpad. Kontroler tada radi samo dok je PadForge pokrenut, a igre ga vide putem virtualnog kontrolera programa PadForge. Svaki priključeni kontroler ovog modela prebacuje se s njim i svaki treba ponovno dodijeliti njegovu utoru. Windows upravljački program možete vratiti na ovoj stranici u bilo kojem trenutku.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge prebacuje ovaj prijamnik na upravljački program WinUSB sustava Windows kako bi mogao čitati chatpade i uDraw tablete. Svaki kontroler i slušalice na prijamniku prebacuju se s njim, rade samo dok je PadForge pokrenut i treba ih ponovno dodijeliti njihovu utoru. Windows upravljački program možete vratiti na ovoj stranici u bilo kojem trenutku.</value></data>
@@ -1633,6 +1656,47 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ponovno koristi svoj Windows upravljački program.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Windows upravljački program za {0} nije moguće vratiti.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows je vratio {0} na vlastiti upravljački program. Odaberite ga na stranici Uređaji da biste ga ponovno prebacili.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} više nije na upravljačkom programu PadForge.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} je još na upravljačkom programu PadForge. Odaberite ga na stranici Uređaji da biste ga vratili sustavu Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Koristi samo u programu PadForge</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge ovu tipkovnicu prebacuje na Windows upravljački program WinUSB i čita je sam. Windows tada prestaje tipkati njome u svim programima, čak i dok je PadForge zatvoren, sve dok se njezin Windows upravljački program ne vrati na ovoj stranici. Njezina mapiranja i makroi i dalje rade dok PadForge radi.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge ovaj miš prebacuje na Windows upravljački program WinUSB i čita ga sam. Windows tada prestaje pomicati pokazivač njime u svim programima, čak i dok je PadForge zatvoren, sve dok se njegov Windows upravljački program ne vrati na ovoj stranici. Njegova mapiranja i makroi i dalje rade dok PadForge radi.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge skriva ovu dodirnu pločicu od sustava Windows pomoću HidHide i čita je sam. Dok mehanizam radi, ona ne pomiče pokazivač i ništa ne klikće niti pomiče ni u jednom programu, a njezina mapiranja i dalje rade u programu PadForge. Windows je dobiva natrag kad se mehanizam zaustavi ili se PadForge zatvori.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>S njim iz sustava Windows nestaje: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>miš</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>tipkovnicu</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>medijske tipke</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>tipke za napajanje i mirovanje</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>igrački kontroler</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>njegova veza sa softverom proizvođača</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>ostale kontrole na istoj vezi</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>tipkovnica ili miš</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>miš ili dodirna pločica</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Nakon prebacivanja PadForge pita želite li je zadržati, a tipkovnicu vraća sustavu Windows ako nitko ne odgovori u roku od {0} s.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Nakon prebacivanja PadForge pita želite li ga zadržati, a miš vraća sustavu Windows ako nitko ne odgovori u roku od {0} s.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Nakon prebacivanja PadForge pita želite li je zadržati, a dodirnu pločicu vraća sustavu Windows ako nitko ne odgovori u roku od {0} s.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Zadržati ovu tipkovnicu u programu PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Zadržati ovaj miš u programu PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Zadržati ovu dodirnu pločicu u programu PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows više ne tipka uređajem {0}. Ako to niste željeli, ne činite ništa i uređaj će se vratiti.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows više ne pomiče pokazivač uređajem {0}. Ako to niste željeli, ne činite ništa i uređaj će se vratiti.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows više ne pomiče pokazivač uređajem {0}. Ako to niste željeli, ne činite ništa i uređaj će se vratiti.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Vraćanje za {0} s</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Vraćanje za {0} s</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Zadrži</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Vrati ga</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Najprije iskopčajte ostale tipkovnice ovog modela. Windows odjednom prebacuje sve priključene na upravljački program PadForge i prestaje tipkati svakom od njih.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} je ponovno na svom Windows upravljačkom programu jer prebacivanje nije zadržano.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>Prebacivanje uređaja {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Samo PadForge sada čita {0}.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge nije mogao preuzeti {0} od sustava Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} je ponovno kod sustava Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} nije bilo moguće vratiti sustavu Windows.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} je ponovno kod sustava Windows jer prebacivanje nije zadržano.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge nije mogao pročitati {0} pa ga Windows ima natrag.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Instalirajte HidHide da biste dodirnu pločicu koristili samo u programu PadForge.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Uključite Sakrij uređaje od igara u postavkama da biste dodirnu pločicu koristili samo u programu PadForge.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Pokrenite mehanizam da biste dodirnu pločicu koristili samo u programu PadForge.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Ukloni ovaj uređaj i njegove postavke</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Ukloni uređaj</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>Uređaj {0} bit će uklonjen s popisa uređaja, a njegove spremljene postavke zaboravljene.</value></data>
@@ -1775,6 +1839,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Vibracija se reproducira putem taktilnog rukovatelja u programu SteelSeries GG.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG upravlja svim taktilnim miševima Rival odjednom pa njihovu vibraciju određuje onaj na virtualnom kontroleru {0}.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>Čeka se SteelSeries GG. Vibracija će se reproducirati kada se GG pokrene.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG radi i ne odgovara programu PadForge. Vibracija se reproducira čim odgovori.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Vibracija se reproducira na vašim uređajima Razer Sensa HD putem programa Razer Synapse.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Čeka se Sensa HD Haptics u programu Razer Synapse 4. U programu Synapse postavite Haptic Source uređaja na Sensa HD Games.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Lijevi okidač</value></data>
@@ -1805,6 +1870,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Dok je postavljeno na Broj igrača, kontroler u mirovanju prikazuje identitet igrača svog virtualnog kontrolera: Sonyjevu boju igrača na svjetlosnoj traci (1 plava, 2 crvena, 3 zelena, 4 ružičasta) i odgovarajuće točkice igrača na kontroleru DualSense. Svaki uređaj na istom virtualnom kontroleru prikazuje isti broj. Igra preuzima upravljanje kad god zapisuje osvjetljenje. Svaki drugi način postavljen ovdje zamjenjuje boju igrača, a Isključeno potpuno gasi svjetlo.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ovaj virtualni kontroler osvjetljava uređaj istim načinima koje ima svjetlosna traka kontrolera DualSense, a postavljaju se ovdje samo za ovaj kontroler. Na virtualnom kontroleru PlayStation igra koja zapisuje svjetlosnu traku preuzima upravljanje kao na kontroleru DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Upravljaj osvjetljenjem ovog uređaja</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Upravljanje osvjetljenjem</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Isključeno sprječava da ovaj virtualni kontroler osvjetljava uređaj. Redak proizvođača ili drugi uređaj iste vrste osvijetljen putem istog softvera i dalje mu može postaviti boju. Makro Postavi Chroma boju na ovom virtualnom kontroleru i dalje boji Razer uređaj.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Preuzimanje osvjetljenja</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Samo boje</value></data>
@@ -1815,9 +1881,25 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Boje idu izravno na {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Boje idu izravno na {0}. Dok je osvijetljen, ne prigušuje sam svjetla.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Boje idu izravno na {0}. Dok je osvijetljen, njegov način ugrađene memorije je isključen.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Boje idu izravno na {0}. Promjenjive boje idu preko njegova sučelja Dynamic Lighting. Ako se svjetla ne mijenjaju, uključite to sučelje: neka ga prijenosna računala uključuju u BIOS-u, neka u proizvođačevoj aplikaciji za osvjetljenje ili tipkom prečaca.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Boje idu izravno na {0}. Windows Dynamic Lighting drži njegovo sučelje Dynamic Lighting pa promjenjive boje ne dopiru do njega. Isključite Windows Dynamic Lighting za ovaj uređaj u postavkama sustava Windows i PadForge ih šalje tamo.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Boje idu izravno na {0}. Svaku sliku sprema u vlastitu memoriju pa se promjenjive boje, poput kruženja boja ili boja koje prate zvuk, ne prikazuju. Boja koja ostaje ista prikazuje se.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Boje idu izravno na {0}. Promjenjive boje, poput kruženja boja ili boja koje prate zvuk, ne dopiru do njega. Boja koja ostaje ista dopire.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Boje idu izravno na {0}. Svaku sliku sprema u vlastitu memoriju pa se promjenjive boje, poput kruženja boja ili boja koje prate zvuk, ne prikazuju. Boja koja ostaje ista prikazuje se. Prva slika prepisuje efekte spremljene na tipkovnici, a stari se ne vraćaju.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Serijski uređaj na {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Ovaj uređaj je povezan, ali nije prihvatio boje programa PadForge. PadForge pokušava ponovno svake minute.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows drži ovaj uređaj kao tipkovnicu ili miš i odbija izvješće kojim se postavljaju njegove boje pa ga PadForge ne može osvijetliti u sustavu Windows.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Drugi program ima otvoren ovaj uređaj pa ga PadForge ne može osvijetliti. PadForge ga osvjetljava čim se taj program zatvori.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Ovaj uređaj još nije odgovorio. Njegove boje prikazat će se kada se probudi.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Boje idu putem programa {0}.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Boje idu putem programa {0}, koji osvjetljava sve uređaje ove vrste odjednom. Dok {0} nije pokrenut, PadForge sam osvjetljava ovaj uređaj.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} osvjetljava ovaj uređaj dok radi. Dok {0} ne radi, PadForge ga osvjetljava sam.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Boje idu preko SDK Servera programa OpenRGB. Dok OpenRGB ne radi, PadForge sam osvjetljava ovaj uređaj.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Boje idu preko SDK Servera programa OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB drži ovaj uređaj i nema način Direct za njega pa njegovo osvjetljenje ostaje kod programa OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB radi, a njegov SDK Server ne odgovara na priključku {0} pa PadForge ovaj uređaj prepušta programu OpenRGB. Uključite SDK Server u programu OpenRGB i PadForge će osvjetljavati uređaj preko njega.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE radi, a njegov SDK je isključen. Uključite iCUE SDK u postavkama programa iCUE i PadForge će osvjetljavati uređaj preko njega.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} radi i ne dopušta programu PadForge da osvjetljava njegove uređaje. PadForge to stalno traži.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} osvjetljava sve uređaje ove vrste odjednom pa njihovu boju određuje onaj na virtualnom kontroleru {1}.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} osvjetljava sve uređaje ove vrste odjednom pa njihovu boju određuje redak {1} na virtualnom kontroleru {2}.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Virtualni kontroler {0} također osvjetljava ovaj uređaj i prikazuje se njegova boja.</value></data>
@@ -1833,6 +1915,9 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>slušalice, podloge za miš i Chroma Link trake</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>slušalice, podloge za miš i zvučnici</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>slušalice</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>matične ploče, grafičke kartice i memorija</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>matične ploče i grafičke kartice</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>podloge za miš, slušalice i stalci za slušalice</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Igre preuzimaju upravljanje kad god zapisuju osvjetljenje.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Unesite šesteroznamenkastu heksadecimalnu boju (RRGGBB ili #RRGGBB) i pritisnite Enter ili kliknite izvan polja da biste je primijenili.</value></data>
@@ -1904,11 +1989,98 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Period</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Svjetlina</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Boja zaslona</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Prati boje na vašem zaslonu. Dok uređaj koristi ovaj način, PadForge čita gotovu sliku iz sustava Windows. Ništa od nje ne sprema i ništa ne mijenja ni u jednoj igri.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Zaslon</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Primarni zaslon</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Zaslon {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Zaslon {0} (nije povezan)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Područje zaslona</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Cijeli zaslon</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Gore lijevo</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Gore</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Gore desno</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Lijevo</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Sredina</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Desno</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Dolje lijevo</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Dolje</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Dolje desno</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Prilagođeno</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Lijevi rub</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Gornji rub</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Širina</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Visina</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Boja</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Najčešća boja</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Prosječna boja</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Zasićenost</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Izglađivanje</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Raširi zaslon preko svjetala ovog uređaja</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows za sada drži zaslon pa svjetlo zadržava posljednju boju.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge trenutačno ne može čitati zaslon na ovom računalu i pokušava dalje. Spremanje snimke u postavkama bilježi razlog.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Vrati zaslon na zadano</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Vrati područje zaslona na zadano</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Vrati lijevi rub na zadano</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Vrati gornji rub na zadano</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Vrati širinu na zadano</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Vrati visinu na zadano</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Vrati boju na zadano</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Vrati zasićenost na zadano</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Vrati izglađivanje na zadano</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Paleta</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Glatko prelazi između boja palete</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Dodaj boju</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Vrati paletu na zadano</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Zamjenjuje trenutačnu paletu četirima zadanim bojama (crvena, zelena, plava, žuta).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Boje tipki</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED trake</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Koliko LED-ova pokreće svako adresabilno zaglavlje. S brojem svaki LED dobiva vlastitu boju. Na 0 zaglavlje svijetli bez toga.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Priključak {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Broj LED-ova na onome što je priključeno na ovo zaglavlje. Ostavite 0 ako ne znate.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Vrati broj LED-ova svakog zaglavlja</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Boje zona</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Odaberite tipke na slici ili ih pritisnite na tipkovnici i dajte im boju. Svaki sloj pomaka može imati vlastite boje, koje se prikazuju dok je sloj uključen.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Odaberite zone i dajte im boju. Svaki sloj pomaka može imati vlastite boje, koje se prikazuju dok je sloj uključen.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Uklanja boje sa svakog sloja.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Ostala svjetla</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Što se prikazuje na svjetlima bez vlastite boje na ovom sloju.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Boje sloja {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Isto kao svjetlosna traka</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Isključeno</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Jedna boja</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Pritisnite tipke da odaberete njihova svjetla, a odabranu tipku pritisnite ponovno da je poništite. Ctrl+Tab ide dalje.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Nema odabranih svjetala. Kliknite ili povucite po slici da odaberete svjetla.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Odabrano: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Sve tipke</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Redak s brojevima</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F tipke</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Brojčana tipkovnica</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Tipke sa strelicama</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Rub</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Rub {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Logotip</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Stanje</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Igrački način</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Ventilator</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Sva svjetla</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Očisti odabir</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Odaberi pritiskom tipki</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Dok je uključeno, tipka pritisnuta kad je slika u fokusu odabire svoja svjetla, a ponovni pritisak ih poništava. Ctrl+Tab napušta sliku.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Primijeni boju</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Daje odabranim svjetlima gornju boju.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Ukloni boju</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Uzima boje odabranih svjetala na ovom sloju pa prikazuju ono što kaže Ostala svjetla.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Ukloni sve boje</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Uklanja svaku boju s ovog sloja i vraća Ostala svjetla na početno stanje sloja.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Tipka {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zona {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Svjetlo {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} iz sloja {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Zadržavanje impulsa</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Slabljenje impulsa</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Predložak</value></data>
@@ -2251,6 +2423,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Curve_SCurve" xml:space="preserve"><value>S-krivulja</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>S odgodom</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Prilagođena</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Točka {0} od {1}, ulaz {2}%, izlaz {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Kalibriraj središte</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Središnja točka</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Središte</value></data>
@@ -3244,6 +3417,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Nema kontrolera</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Ispustite za uvoz profila</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Ispustite datoteku profila ovdje</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows ili DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Novi profil</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Spremi kao…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Spremi trenutačnu postavu ovdje</value></data>
@@ -3294,6 +3468,19 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Odaberite aplikaciju koju želite dopustiti</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Odaberite izvršnu datoteku igre</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Izvršne datoteke (*.exe)|*.exe|Sve datoteke (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Sve datoteke (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profil (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Programi (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Sve datoteke (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Audio datoteke i zvučni paketi|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Zvučni paketi (*.pfsounds)|*.pfsounds|Sve datoteke (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Audiodatoteke|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Sve datoteke (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge paketi zvukova (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge paketi ikona (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq profil (*.txt)|*.txt|Sve datoteke (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Slike i paketi ikona|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Paketi ikona (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge gumbi ručnog računala (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro profil (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge svjetla tipki (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: kobna pogreška</value></data>
@@ -4098,6 +4285,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Common_Reset" xml:space="preserve">
     <value>Vrati na zadano</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Unesite ponovno</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Dodirna pločica PadForge</value>
   </data>
@@ -4407,6 +4595,34 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Skriveni gumbi su isključeni. Najprije omogućite Gumbe ručnog računala na stranici Postavke.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} je pokrenut. I dalje reagira na ove gumbe dok ga ne zaustavite.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Izvezi…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Mapiraj svjetla tipki</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Mapiraj svjetla tipki</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge osvjetljava jedno po jedno svjetlo. Pritisnite tipku ispod njega.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Uređaj:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Imenovane tipke: {0} od {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Ovaj uređaj nema svjetala tipki čija imena PadForge može naučiti.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Početak osvjetljava prvo svjetlo tipke bez imena.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Svijetli svjetlo {0}. Pritisnite tipku ispod njega.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Svijetli svjetlo {0} s imenom {1}. Pritisnite tipku ispod njega da ga ponovno imenujete.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Početak</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Natrag</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Preskoči</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Ostavlja ovo svjetlo bez imena i osvjetljava sljedeće.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Zaboravi</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Uklanja naučeno ime za osvijetljeno svjetlo.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Zaustavi</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Nema svjetla? Uređaj možda drži Windows Dynamic Lighting ili proizvođačev softver.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Izvezi…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Uvezi…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Zaboravi sve</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Uklanja svako naučeno ime za ovaj model.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Izvezena imena: {0}.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Izvezena imena: {0}.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Uvezena imena: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Uvezena imena: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Uvezena imena za drugi model, {1}: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Uvezena imena za drugi model, {1}: {0}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Ta datoteka ne sadrži imena svjetala tipki.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Uvezi…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>Izvezeno gumba: {0}.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Izvezeno gumba: {0}.</value></data>
@@ -4708,6 +4924,13 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>flick stick na površini bez analognog para preskočen</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>polumjeri mrtve zone primjenjuju se po osi, ne radijalno ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>nelinearni odziv nije primijenjen na zakrenutim osima ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>žiroskop laserskog pokazivača čita se kao skretanje (PadForge nema pretvorbu laserskog pokazivača)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>valjanje je centrirano tamo gdje kontroler miruje na početku ili pri ponovnom centriranju žiroskopa, a ne na horizontu</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>propinjanje je centrirano tamo gdje kontroler miruje na početku ili pri ponovnom centriranju žiroskopa, a ne na {0}° od ravnine</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>puni otklon pri nagibu od 90°, a ne {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} šalje par ni na palicu ni na miš pa ništa nije mapirano</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>svaki smjer drži se dok se gura (analogna emulacija u Steamu šalje ga u impulsima, duljima što se dalje gura)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator mekog pritiska na ulazu bez analognog očitanja (Steam ga nikad ne aktivira)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>{0} vezan uz otpuštanje umjesto toga se prebacuje pri pritisku</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>postavke osjećaja miša izostavljene ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>obrtanje osi nije primijenjeno ({0})</value></data>
@@ -4859,7 +5082,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Prilagođene osi</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Upravljanje X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Upravljanje Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Snimite bilo koje dvije osi za upravljanje izbornikom, svaku pomaknutu preko mrtve zone za aktivaciju. Dok je Opens With prazan, taj pomak ujedno otvara izbornik. Tako džojstici, volani i drugi uređaji koji nisu gamepadi mogu imati izbornike.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Snimite bilo koje dvije osi za upravljanje izbornikom, svaku pomaknutu preko mrtve zone za aktivaciju. Dok je Otvara se s prazan, taj pomak ujedno otvara izbornik. Tako džojstici, volani i drugi uređaji koji nisu gamepadi mogu imati izbornike.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ulaz za klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Gumb koji koriste načini aktiviranja Pri kliku i Pri otpuštanju klika, a može se snimiti s bilo kojeg dodijeljenog uređaja. Prazno zadržava zadano za izvor: klik palice ili klik dodirne pločice. Prilagođene osi nemaju zadani gumb pa ga snimite da biste koristili te načine aktiviranja.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(zadano za izvor)</value></data>
@@ -4972,6 +5195,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D sheme kontrolera (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), autor AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Gramatika naredbi i pravila izmjenjivanja redova retka Twitch chat, prenesena u C#, te WLG završnica web-kontrolera, autor Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>Dokumentacija zvučnog protokola kontrolera DualShock 4: SBC parametri i rasporedi paketa, autor khallmark. Samo kao dokumentacija.</value>
   </data>
@@ -5046,6 +5271,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Pad_Audio_EqCol_On" xml:space="preserve"><value>Uklj.</value></data>
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Vrsta</value></data>
   <data name="Pad_Audio_EqType_Peaking" xml:space="preserve"><value>Vršni</value></data>
+  <data name="Pad_Audio_EqType_LowShelf" xml:space="preserve"><value>Niska polica</value></data>
+  <data name="Pad_Audio_EqType_HighShelf" xml:space="preserve"><value>Visoka polica</value></data>
   <data name="Pad_Audio_EqType_HighPass" xml:space="preserve"><value>HPF</value></data>
   <data name="Pad_Audio_EqType_LowPass" xml:space="preserve"><value>LPF</value></data>
   <data name="Pad_Audio_EqType_Notch" xml:space="preserve"><value>Zarezni</value></data>
@@ -5121,6 +5348,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Pokreni i vibraciju kontrolera</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Testna obavijest</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Provjeri obavijest</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Ponavljaj obavijest svakih</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Obavijesti kad je potpuno napunjen</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Ponude za dodjelu</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Kada se uređaj poveže dok je otvorena stranica virtualnog kontrolera, PadForge može ponuditi da ga dodijeli tom kontroleru, a stranica Početna može novom uređaju ponuditi vlastiti virtualni kontroler. Ništa se ne dodjeljuje dok ne prihvatite ponudu. Tipkovnice, miševi, dodirne pločice i medijske tipke nikad se ne nude.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Ponudi nove uređaje otvorenom virtualnom kontroleru</value></data>
@@ -5329,8 +5558,10 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Tablet_InputShared" xml:space="preserve"><value>Zajednički ulaz</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Prebacivanje ulaza</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Čeka se ulaz tableta</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Čeka se ulaz s dodirne pločice</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>Preuzeo PadForge</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Ulaz tableta nije dostupan</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Ulaz s dodirne pločice nije dostupan</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Nije moguće preuzeti {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Dok mehanizam radi, Sakrij uređaj ponovno pokreće ulaz olovke tableta i čita ga samo u programu PadForge. Isključivanje skrivanja vraća ga sustavu Windows. Zadržano skrivanje drži izvorni pokazivač onemogućenim i nakon zatvaranja programa PadForge.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Bočni gumb olovke</value></data>
@@ -5443,6 +5674,13 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Bilješke o HID-u, HD vibraciji i LED-u gumba Home za Joy-Con i Pro Controller, autor dekuNukem, uz switch2_controller_research autora ndeadly za Switch 2. Korišteno samo za činjenice o protokolu.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Pravila prepoznavanja, okviri izvješća, tablice LED-ova i rasporedi tipki za obitelji osvjetljenja koje PadForge izravno pokreće, preneseni i generirani iz programa OpenRGB, te bajtovi svjetlosne trake kontrolera DualSense i DualShock 4.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Reference za osvjetljenje</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Okviri izvješća, nazivi tipki i nazivi programa za izravne obitelji osvjetljenja, pročitani iz: SignalRGB plugins (samo činjenice), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Biblioteka tvrtke Corsair koja se isporučuje unutar programa PadForge i osvjetljava Corsair uređaje dok iCUE radi.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Biblioteka tvrtke MSI koja se isporučuje unutar programa PadForge i osvjetljava MSI uređaje dok Mystic Light radi.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Uzorak glagola ažuriranja s povišenim pravima za pomoćni program ugrađenog alata za ažuriranje. Korišteno samo kao dokumentacija, ne isporučuje se nikakav LGPL kôd.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5517,6 +5755,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="About_X1nputDesc" xml:space="preserve"><value>9-bajtno izvješće impulsnih okidača Xbox i njegov put zapisivanja, autor araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 haptički PCM format, 16-bitni s predznakom na 3 kHz, koji je razriješio 8-bitno kodiranje Bluetooth haptike s predznakom. Korišteno samo kao dokumentacija, ne isporučuje se nikakav AGPL kôd.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Reference za Twitch chat</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Čitanje chata bez prijave i pravilo naredbe s uskličnikom, pročitani iz tmi.js i ComfyJS, te zadržavanje samo najnovijih 20 naredbi, iz predloška TwitchPlays autora DougDoug. Samo kao dokumentacija, ne isporučuje se nikakav kôd.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Zasloni tipkovnice</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Crta na zaslonima ugrađenim u Logitechove tipkovnice GamePanel i Mad Catz S.T.R.I.K.E. 7 te na telefonu putem Logitech Arx Control: profil, sat, vrijeme igranja, štopericu, sliku ili boju svjetlosne trake kontrolera DualShock 4 ili DualSense. Svaki zaslon ima vlastiti redak na stranici Uređaji, gdje postavljate što prikazuje. Tipke pored zaslona gumbi su njegova retka.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Upravljaj zaslonima tipkovnice</value></data>
@@ -5606,15 +5846,22 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Preuzeti SDK za S.T.R.I.K.E. 7 ne odgovara poznatom SHA-256, pa ništa iz njega nije zadržano.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Izvršno okruženje Visual C++ 2008 i dalje nedostaje nakon pokretanja njegova instalacijskog programa.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Prikaži zaslon tipkovnice</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Reproducira slike na svakom zaslonu tipkovnice odabrane vrste koji se napaja iz ovog utora, a zatim vraća svaki zaslon na vlastiti način rada. Preklop zaslona ih uzima iz bilo kojeg utora.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Prikaži slike za {0}: {1} × {2} ms, broj ponavljanja {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Slike se prilagođavaju zaslonu: 160 puta 43 crnobijela piksela na jednobojnom zaslonu, 320 puta 240 na zaslonu uređaja G19 te 480 puta 320 za Arx Control i S.T.R.I.K.E. 7. Preklop zaslona zadržava oblik svake slike, do 800 piksela na duljoj stranici. Desetinka sekunde je najkraće vrijeme sličice. Broj ponavljanja 0 reproducira dok ne dođe drugi makro Prikaži zaslon tipkovnice ili Način rada zaslona tipkovnice.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Način rada zaslona tipkovnice</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Prebacuje svaki zaslon tipkovnice odabrane vrste koji se napaja iz ovog utora na drugi način rada i zadržava ga kao postavku tog zaslona. Preklop zaslona to uzima iz bilo kojeg utora.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} prikazuje {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Način rada ostaje dok ga ne promijeni drugi makro ili dijaloški okvir zaslona.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Štoperica</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Pokreće ili pauzira, odnosno resetira štopericu koju prikazuju zasloni tipkovnice i preklopi zaslona u načinu Štoperica.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Pokreni ili pauziraj štopericu</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Vrati štopericu na nulu</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Reset zaustavlja štopericu i vraća je na nulu. Svaki zaslon tipkovnice i Preklop zaslona u načinu Štoperica prikazuje istu štopericu.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Pomicanje slike zaslona tipkovnice</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Pomiče prozor svakog zaslona tipkovnice koji se napaja iz ovog utora preko slike veće od zaslona, na primjer za kartu. Preklop zaslona pomiče se na isti način kad mu je zumiranje iznad 100 posto.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Pomicanje slika za {0} i {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Pomiče svaki zaslon koji se napaja iz ovog utora i prikazuje odabranu sliku veću od sebe. Prozor staje na rubovima slike. Preklop zaslona pomiče se kad mu je zumiranje iznad 100 posto, bez obzira na to koji utor pokreće makro. Makro koji imenuje jedan preklop pomiče samo taj preklop.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Zaslon</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Radnja</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Smjer</value></data>
@@ -5710,6 +5957,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Kalibriraj doseg</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Mjeri koliko daleko ručka putuje. Pomaknite je do svih rubova njezina dosega tijekom četiri sekunde koliko traje pomicanje. Sile za to vrijeme miruju.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Telemetrija igre</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch chat</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Telemetrija igre</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Prikazuje telemetriju koju šalju igre vožnje i dijeljenu memoriju igre Assetto Corsa u retku Telemetrija igre na stranici Uređaji. Brzinu, pedale i stupnjeve prijenosa mapiraj kao bilo koji ulaz, pokreći makroe njima ili ih provjeri u prilagođenom izrazu. Dok osluškuje, RPM LED-ovi za promjenu brzine na volanu također čitaju igru odavde.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Osluškuj telemetriju igre</value></data>
@@ -5723,6 +5971,52 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Prilagođeni formati…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Opisuje, polje po polje, pakete igre koju PadForge ne poznaje.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Uključi izlaz telemetrije u svakoj igri i usmjeri ga na ovo računalo i priključak. F1, igre Codemasters i EA SPORTS WRC koriste 20777 ako se ne promijeni, Project CARS 2 i Automobilista 2 uvijek koriste 5606, a dodatak autora MrHokss za simulatore kamiona koristi 49001. Assetto Corsa i ACC ne trebaju priključak.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Bilo koja naredba</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch chat</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Neka gledatelji vašeg prijenosa igraju tipkajući u njegovu chatu. PadForge čita chat bez prijave i u njega nikad ne piše.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Čitaj Twitch chat</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Kanal</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Naziv vašeg kanala ili njegova adresa twitch.tv.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Tko odobrava !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Tko može gledatelju dati isključivu kontrolu koju traži naredbom !claim, tipkanjem !accept @name. Dva gledatelja mogu biti ista osoba s rezervnim računima.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Samo vi</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Vi i vaši moderatori</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Vi, vaši moderatori ili dva druga gledatelja</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Pauziraj</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Nastavi</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Zaustavlja naredbu koja se izvodi, briše red i zanemaruje naredbe chata dok ne nastavite.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Preskoči</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Zaustavlja naredbu koja se izvodi. Počinje sljedeća u redu.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Očisti redak</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Odbacuje naredbe koje čekaju u redu. Ona koja se izvodi završava.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Završi preuzimanje</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Završava isključivu kontrolu koju je gledatelj preuzeo naredbom !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Unesite naziv svog kanala.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Povezivanje s chatom kanala {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Čitanje chata kanala {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Chat kanala {0} nije dostupan. Ponovni pokušaj.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch nema chat za {0}. Provjerite naziv kanala.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pauzirano.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Dodajte ovu adresu u OBS kao izvor preglednika.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Slika zahtijeva Web-kontroler i njegovu običnu HTTP adresu. Uključite Poslužuj i običan HTTP na stranici Web-kontroler, pod Više. Samo ovo računalo dovoljno je za OBS na ovom računalu.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Gledatelji se izmjenjuju naredbom !claim i preskaču naredbu naredbom !skip. Najnovijih 20 naredbi čeka u redu, a naredba se izvodi najviše 10 sekundi.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Upravljanje naredbama chata</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Naredbe chata</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Svaka riječ je gumb u retku Twitch chat. Gledatelj je upisuje s uskličnikom.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Gledatelji upisuju ! i riječ u chat vašeg prijenosa, na primjer !jump. Svaka riječ je gumb u retku Twitch chat, mapiran kao svaki drugi ulaz. !a500ms drži A 500 ms, !a+b pritišće oba, a !a b pritišće jedno za drugim.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Riječ</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>skok</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Riječi</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Vrati uobičajene riječi</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Vraća sve unaprijed zadane riječi koje ste uklonili: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left i right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Riječ ima najviše {0} slova i znamenki.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Riječ počinje slovom i ima samo slova i znamenke.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Riječ ne smije završavati vremenom kao 2s ili 500ms, što chat čita kao trajanje držanja.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Izmjenjivanje koristi claim, accept, release, skip i skipall pa nijedna riječ ne smije biti jedna od njih.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Popis sadrži najviše {0} riječi.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Dodano: {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} je već na popisu.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Automatsko prepoznavanje</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport i Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 do F1 25</value></data>
@@ -5844,6 +6138,58 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} na {1} dok se drži</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} na {1} do zaustavljanja</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Zaustavi efekt okidača na {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Postavi boje tipki</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Očisti boje tipki</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Osvjetljava tipke bojom na tipkovnicama i drugim uređajima koje ovaj virtualni kontroler osvjetljava: postojano, s prijelazom ili odbrojavanjem tipku po tipku.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Završava akcije Postavi boje tipki koje se izvode na ovom virtualnom kontroleru i osvjetljavaju neku od ovdje odabranih tipki, ili sve kad nijedna nije odabrana.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Očisti sve boje tipki</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Očisti boje tipki na svjetlima: {0}</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Očisti boje tipki na svjetlima: {0}</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, dok je pritisnuto</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, dok je pritisnuto</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, do brisanja</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, do brisanja</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, prijelaz tijekom {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, prijelaz tijekom {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, odbrojavanje tijekom {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>Svjetla: {0}, boja {1}, odbrojavanje tijekom {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Tipke</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Sva svjetla</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Nijedna tipka nije odabrana pa akcija ništa ne osvjetljava.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Stil</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Postojano</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Utrnuće</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Odbrojavanje</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Drži se</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Zadano vrijeme</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Dok se drži okidač makroa</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Do brisanja</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Vrijeme</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Zadrže svoje boje</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Akcija osvjetljava iste tipke na svakoj tipkovnici koju ovaj virtualni kontroler osvjetljava, povrh boja koje im postavlja pod Osvjetljenje i zvuk. Brojevi pokazuju redoslijed odabira. Odbrojavanje gasi tipke jednu po jednu, počevši od posljednje odabrane, pa za vrijeme oporavka na brojčanom redu odaberite 1 do 0. Tipkovnica ili miš svijetli samo dok je uključeno Upravljaj osvjetljenjem ovog uređaja.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Ostalo</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, broj {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Preklop zaslona</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Slika, mjerač vremena, vrijeme ili boja svjetlosne trake iznad drugih prozora, bez potrebe za zaslonom tipkovnice.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Omogući preklop zaslona</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Odaberi što prikazuje…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge preklop zaslona</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Još nema što prikazati. Odaberite što prikazuje na stranici Preklop zaslona, pod Dodaci.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Svaki nišan</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Nišan</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Uključi ili isključi preklop zaslona</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Preklop zaslona</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Preklop ne prikazuje ništa.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Preklop prikazuje naziv aktivnog profila i prati svaku promjenu profila.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Preklop prikazuje mjesto aktivnog profila na popisu profila. Zadani profil je 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Preklop prikazuje vlastitu sliku aktivnog profila ili njegov naziv ako je nema. Svaki profil čuva vlastitu sliku.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Preklop prikazuje trenutačno vrijeme.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Preklop prikazuje sate i minute od uključivanja aktivnog profila. Profil vezan uz program neke igre uključuje se kad igra započne pa je brojanje ta sesija. Pod zadanim profilom broji se od pokretanja mehanizma.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Preklop prikazuje sliku koju odaberete, prilagođenu da ispuni prozor uz zadržane omjere. Iznad zumiranja od 100 posto prikazuje dio slike, na primjer za kartu. Makro Pomicanje slike zaslona tipkovnice pomiče taj dio, a pomiče ga i povlačenje lijevom tipkom miša dok je PadForge u prvom planu.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Preklop prikazuje štopericu koju makro Štoperica pokreće, pauzira i resetira. To je ista štoperica koju prikazuje svaki zaslon tipkovnice.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Preklop prikazuje boju svjetlosne trake na kontroleru DualShock 4 ili DualSense u utoru koji ovdje odaberete ili u najnižem utoru s bojom. Dok boja ne stigne do svjetlosne trake, ne prikazuje ništa.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Upravljaj osvjetljenjem ovog uređaja, Preuzimanje osvjetljenja</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Povezano</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Nije povezano</value></data>
@@ -5874,9 +6220,67 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmver</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Revizija</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Također vibriraj kontrolerom, Ponavljaj obavijest svakih, Obavijesti kad je potpuno napunjen</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Kontroler je potpuno napunjen</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: potpuno napunjen</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Treba pogledati</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Uvezeno čisto</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Ova datoteka ne mapira ništa što PadForge može upotrijebiti.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Nakon što učitate ovaj profil, dodijelite svoj kontroler njegovim utorima na stranici Uređaji.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profili</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge nije mogao pročitati tu datoteku.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Ta je datoteka prevelika da bi bila profil.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Ta datoteka nije profil programa PadForge, reWASD, DS4Windows ili DSX.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Ta datoteka deklarira vrstu dokumenta, što profilu nikad nije potrebno, pa je PadForge nije pročitao.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Ta datoteka nije u formatu reWASD koji PadForge čita, shema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge ne prepoznaje ovaj ulaz: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge ne prepoznaje ovaj izlaz: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge nema takvu naredbu: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Virtualni kontroler nema takav gumb: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Makro ne može pritisnuti {0}. Redak pod Mapiranja može.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD čuva svoje nišane u vlastitim postavkama, a ne u konfiguraciji. Svoj postavite na stranici Nišan.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Podrhtavanje i drhtanje palice nisu preneseni.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analogne točke aktivacije tipki nisu prenesene.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD je ovaj kontroler slao drugom uređaju preko adaptera. PadForge ga reproducira na ovom računalu, a Udaljena veza ga šalje drugom računalu na kojem radi PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge čita dvije palice, a ovo imenuje treću.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulacija upravljača nije prenesena. Mapirajte upravljač pod Mapiranja.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ovaj profil imenuje posebnu radnju koje nema u Actions.xml pokraj mape Profiles: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ova postavka nije prenesena: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD je sprječavao da ovi ulazi stignu do sustava Windows. Uključite Troši mapirane ulaze za {0} na stranici Uređaji, čime se zaustavljaju oni koje ovaj profil mapira.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>U programu reWASD {0} i dalje stiže do sustava Windows jer ga datoteka mapira bez poništavanja. Uz uključeno Troši mapirane ulaze PadForge ga zadržava.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Njegovi podizbornici postali su dodatni utori na jednom prstenu.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potvrđuje se kad se palica vrati u sredinu ili sloj završi. Gumb Apply programa reWASD ne koristi se.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ova datoteka razdvaja dva kontrolera. U programu PadForge ova mapiranja aktivira svaki kontroler na utoru.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Brzina kretanja ili flick nije prenesena.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ovo nije preneseno. Postavite to pod Pokret i dodir.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ništa u ovoj datoteci ne otvara ovaj sloj. Pod Mapiranja kliknite sloj desnom tipkom i odaberite Konfiguriraj aktivator.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge čita Gyro Left i Right iz valjanja, a Lean iz skretanja, što je zadano u programu reWASD. Postavke programa reWASD mogu zamijeniti to dvoje, a ova datoteka ne kaže jesu li zamijenjeni.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>U načinu Tilt, Lean programa reWASD je zaokret oko okomite osi, a senzor pokreta ne daje kut za taj zaokret.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge čita dijagonalu dodirne pločice kao dva smjera odjednom, što dodirna pločica javlja samo kad je njezin Način D-pada pod Pokret i dodir postavljen na 8-Way.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge čita smjer žiroskopa iza jednog praga, a reWASD ne daje jedinicu za rub zone žiroskopa.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows je postavljao pokazivač tamo kamo palica pokazuje. U programu PadForge palica umjesto toga pomiče pokazivač.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} čita palicu prije njezine rotacije. DS4Windows ju je čitao poslije.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} čita kut palice prije njezinih zona i krivulje. DS4Windows ga je čitao poslije.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows oblikuje {0} radijalne palice prema kutu guranja. Kartica palice u programu PadForge jednako reproducira ravno guranje, a dijagonalno drukčije.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skalira mrtvu zonu žiroskopa na svakoj osi prema kutu pokreta. PadForge uklanja cijelu mrtvu zonu sa svake osi pa se ravan pokret reproducira jednako, a spor dijagonalni počinje kasnije.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Slojevi različito podešavaju {0} pa svaki zadržava vlastito podešavanje, a krivulja se prenosi kao najbliža potencijska krivulja.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ovo pohranjuje kao {0} i ne objavljuje što njegovi brojevi znače.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ne daje jedinicu za ovo pa PadForge koristi vlastitu.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX ne objavljuje što radi njegova postavka {0} pa PadForge koristi vlastitu.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX ne objavljuje brojeve svojih ulaza. Objavljeni DSX profili koriste 41 do 44 kao D-pad pa ih PadForge tako čita.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX ne zapisuje ovakvo povezivanje pa je datoteka izmijenjena izvan programa DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX na ovaj predložak prelazi preko prečaca. Njegov makro je u odjeljku Makroi i izbornici kontrolera, spreman za povezivanje s gumbom.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Nijedan objavljeni DSX profil ne koristi {0} pa PadForge ne može znati što to radi.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX dopušta igri da ovo postavi dok je njegov prekidač prosljeđivanja uključen pa PadForge to također prepušta igri.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>U izvornom načinu rada s isključenim slanjem podataka uređaju DSX ne šalje kontroleru ništa vlastito pa PadForge i ovo prepušta igri.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX ne objavljuje kako njegov turbo odmjerava svaki pritisak pa PadForge čeka {0} ms između pritisaka.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Nijedan objavljeni DSX profil ne prikazuje prilagođenu tipku pa PadForge čita {0} onako kako Windows imenuje tipke.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX ne objavljuje u koju stranu se okreću njegove osi pokreta. PadForge čita X kao propinjanje, Y kao skretanje, a Z kao valjanje, što su vlastite osi kontrolera DualSense.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge reproducira haptiku igre za DualSense na vlastitim aktuatorima kontrolera kad može, a kao vibraciju kad ne može.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge čuva {0} u postavkama aplikacije, izvan bilo kojeg profila.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Sloj {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Shift {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Okidači: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Postavi lozinku</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Otključaj Udaljenu vezu</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Lozinka</value></data>
@@ -5893,8 +6297,44 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Dodirni kontroler (dok se drži)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Prikazuje pad dodirnog kontrolera dok se ovaj makro drži. Postavite ga na stranici Dodirni kontroler.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Rasporedi</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Gumbi</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Palice</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Lijeva palica</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Desna palica</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Okidači</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Premjesti ove alate</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Mreža</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Automatsko uklapanje</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Odbacuje raspored ovog zaslona i prilagođava pad ovdje prema onom izrađenom za drugi način držanja zaslona.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Gotovo</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Okruglo</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Tableta</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Klizanje</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Pritisak</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Oznaka</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Prilagođeno ovom zaslonu. Pomaknite kontrolu da je ovdje rasporedite.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Najprije dodajte barem jednu kontrolu.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Pad drži najviše kontrola: {0}.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad nije spremljen.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Prikaži slike: {0}, {1} × {2} ms, do sljedećeg makroa prikaza ili načina rada</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Uvezi profil</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, datoteka vrste {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Postaje profil {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Uvezi</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Reference za klingonski i sindarinski</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Riječi klingonskog i sindarinskog prijevoda provjerene su prema projektu klingon-assistant-data (Apache-2.0), rječniku iza aplikacije boQwI', te projektu Eldamo (CC BY 4.0), elfskom leksikonu autora Paul Strack. Samo rječnički podaci, ništa se od njih ne isporučuje.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Redoslijed bitova svjetala igrača iza prikaza razine baterije kontrolera DualSense na njegovim svjetlima igrača, autor Ludwig Füchsl. Samo kao dokumentacija, ne isporučuje se nikakav kôd.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Kontrole videa preko cijelog zaslona u njegovoj mapi tipki za joystick, iza početnog profila Daljinski za medije. Čita se kao dokumentacija, ne isporučuje se nikakav GPL kôd.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Reference za izbornike</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Raspored Wheel zaslonske tipkovnice i njezina prva tri skupa znakova, iz daisywheeljs (MIT), te otkloni palice koji uključuju i otpuštaju odabir radijalnog izbornika, iz sc-controller (GPL-2.0). Ne isporučuje se nikakav GPL kôd.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Preglednik programa OBS otkazuje stranicu čijem certifikatu ne vjeruje pa se stranica sa slikom kontrolera za izvor preglednika programa OBS poslužuje na običnoj adresi. Čita se kao dokumentacija, ne isporučuje se nikakav GPL kôd.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Reference za uvoz profila</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>Format profila reWASD, pročitan iz dumpa sheme shunt autora hcn1z1 (MIT), dokumentacije reWASD-Powertools autora DatMoshu (MIT) i pomoći programa reWASD, format profila DS4Windows, pročitan iz forka programa DS4Windows autora Schmaldeo (GPL-3.0-or-later), te format profila DSX, pročitan iz profila u DSX-profile-share autora winkywong1998, projekta DualSense autora RAIZ-Zzz (MIT) i Mod System of DSX autora Paliverse (Apache-2.0). Samo kao dokumentacija, ne isporučuje se nikakav kôd.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Reference za boju zaslona</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>Snimanje zaslona iza osvjetljenja Boja zaslona, pročitano iz Prismatik (GPL-2.0-or-later), forka foundation-sunshine programa Sunshine autora AlkaidLab (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) i alienfx-tools (MIT). Samo kao dokumentacija, ne isporučuje se nikakav GPL kôd.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Ta datoteka nije tema za PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ne može pročitati tu datoteku.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ne može pronaći tu datoteku.</value></data>
@@ -5955,11 +6395,82 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Slika teme: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Kadar iz serije Zvjezdane staze: Sljedeća generacija: slika teme Starfleet iz Zvjezdanih staza. Pronađeno na Memory Alpha.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Svjetlosna traka</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>Dodaci: {0}</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Svjetlosna traka ({0})</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Pokreni program</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Raspon: {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Uvezeni profil</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Uvezeni makro</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Predložak {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Kružni izbornik {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Dodirni izbornik {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Područje miša</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>dodir</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>držanje</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>dvostruki dodir</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Efekt lijevog okidača</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Efekt desnog okidača</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Mapiranje gumba {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Stavka {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Kontroler</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Zadržava vlastite izlaze</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Na {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Dodjeljuje {0} svojim utorima pri učitavanju.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Dodjeljuje {0} i {1} svojim utorima pri učitavanju.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Njegovi gumbi pritiskom pokreću: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Prečac profila</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Radi ono što radi prečac profila: učitava imenovani profil, sljedeći ili prethodni, prikazuje ili skriva prozor ili isključuje i uključuje virtualne kontrolere.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Prečac profila: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Program</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Snimanje problema</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Pokreće ili zaustavlja snimanje problema, označava ono koje se izvodi ili sprema posljednjih 60 sekundi, bez izlaska iz igre.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Pokreni ili zaustavi snimanje</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Označi snimku</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Pomak X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Pomak Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Vrati pomak X na zadano</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Vrati pomak Y na zadano</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Do sljedećeg pritiska</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} do {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Osjetljiv okidač</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>Paljba iz kuka</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>Isključivo paljba iz kuka</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Lagano povlačenje</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Potpuno povlačenje</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Pri učitavanju pokreće ovaj program: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD je sakrio ovaj kontroler od igara. Uključite Sakrij od igara za njega na stranici Uređaji.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nema takvu postavku: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD je sprječavao da kretanje miša stigne do sustava Windows. PadForge zadržava tipke i gumbe miša, ali ne i kretanje pa se pokazivač i dalje pomiče.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Virtualni Xbox kontroler nema pokret. Za slanje pokreta odaberite vrstu kontrolera PlayStation ili Nintendo.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows se vratio na ovaj profil iz {0} pritiskom na gumb. Da biste to učinili u programu PadForge, dodajte Prečac profila za ovaj profil na stranici Profili.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Mreža</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Podijeljeno</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Kotač</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Zatvori tipkovnicu</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Povucite za premještanje tipkovnice</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Tipke</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Razmak</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Tipkaj</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Tipkaj lijevo</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Tipkaj desno</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>Povratnica</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Razmak</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Zatvori</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Simboli</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Kursor</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Prijedlog</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Drži: velika slova</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Drži: brojevi</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Drži: tipke</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Drži: premjesti</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tipkovnica</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Traka prečaca</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Prikaži ili sakrij</value></data>
@@ -6021,11 +6532,50 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Znakovi na stranici simbola tipkovnice. Upisuju se kao Unicode znakovi.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Vrati stranicu simbola na zadano</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Retci koje već ima svaki izbornik. Postavlja ih i povlačenje gornje trake ili kutnog hvatišta tipkovnice, kao i držanje Pomakni tipkovnicu.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Zaslonska tipkovnica</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Tipkaj tipku</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>Povratnica</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Razmak</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Zatvori</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift za sljedeću tipku</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift za sljedeću tipku, Lijeva ruka</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift za sljedeću tipku, Desna ruka</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Stranica sa simbolima</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Kursor ulijevo</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Kursor udesno</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Pomakni gore</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Pomakni dolje</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Pomakni lijevo</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Pomakni desno</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Prijedlog {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Premjesti tipkovnicu (drži)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Tipkaj lijevu polovicu</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Tipkaj desnu polovicu</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Strelica gore</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Strelica dolje</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Strelica ulijevo</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Strelica udesno</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Odaberi zapad</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Odaberi sjever</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Odaberi istok</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Odaberi jug</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Velika slova i simboli (drži)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Brojevi i zagrade (drži)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Otvara se pri</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Pritisak ulaza Otvara se s koji otvara ili zatvara tipkovnicu. Steamova povezivanja Long Press i Double Press uvoze se kao Pri dugom pritisku i Pri dvostrukom pritisku pa kratki pritisak istog ulaza zadržava vlastito povezivanje.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Vrati na zadano: Otvara se pri</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s drži koliko traje vrijeme držanja. Kraći pritisak ne radi ništa.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s pritisne dvaput unutar vremenskog okvira pritiska.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Upravljaj gore</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Upravljaj dolje</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Upravljaj ulijevo</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Upravljaj udesno</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, lijeva ruka</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, desna ruka</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Pokazivač {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Pokazivač {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Pokazivač {0} dodir</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Pokazivač {0} klik</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Koliko se kontrola upravljanja mora pomaknuti prije nego što se isticanje pomakne. Gumb ili drugi ulaz uključeno ili isključeno pomiče ga odmah.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: mrtva zona osi u gumb</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Pomaknite os na bilo kojem uređaju dodijeljenom ovom utoru</value></data>
@@ -6038,6 +6588,18 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada vremenski okvir pritiska istekne nakon jednog pritiska ulaza Otvara se s. Drugi pritisak unutar okvira to poništava.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Otvara se pri određuje kako njegov pritisak otvara i zatvara izbornik, a Upravljaj pomoću tada samo pomiče isticanje. Prazno znači da izbornik otvara Upravljaj pomoću.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Prekrivni prikaz navodi mapirane uređaje koji nisu povezani, pod nazivima koje prikazuje stranica Uređaji, a kad nijedan ne nedostaje, piše Svi povezani.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Preklop zaslona {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Dodaj preklop</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Najniže mjesto s bojom</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zumiranje</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Slika nije odabrana.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Nema boje svjetlosne trake kontrolera DualShock 4 ili DualSense za prikaz.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Preklop</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Svaki preklop</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Uključi ili isključi preklop zaslona {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Uključi ili isključi nišan</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Uključi ili isključi nišan {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Uključi ili isključi povećalo</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Isključeno. Nijedan program ne može doći do programa PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} i {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6055,7 +6617,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Otvori njegovu datoteku postavki</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Spremljeno. Dodajte {1} pod {2} u programu {0}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} još nema datoteku postavki. Dodaj je stvara.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge na ovom računalu ne nalazi nijedan program asistenta čiji proizvođač dokumentira postavljanje u sustavu Windows. Copy Settings pod Više radi za svaki drugi.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge na ovom računalu ne nalazi nijedan program asistenta čiji proizvođač dokumentira postavljanje u sustavu Windows. Kopiraj postavke pod Više radi za svaki drugi.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge nije mogao provjeriti programe asistenata: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Nije dodano.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Dodano.</value></data>
@@ -6076,8 +6638,14 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge je uklonjen iz ovog programa. Njegova vještina ostaje, jer {0} čita vještine iz iste mape.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ne može pročitati postavke u {0}, pa ne zna je li PadForge dodan.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Dodano. PadForge nije mogao pročitati mapu svoje vještine.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Drugi asistenti</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Za asistenta koji nije naveden iznad: Kopiraj postavke daje unos za njegove MCP postavke, a Kopiraj poruku daje kratak tekst za bilo koji chat koji kaže kako se povezati i što prvo pitati.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Kopiraj postavke</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Kopiraj poruku</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Kopirano.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Nije kopirano. Windows nije dopustio da PadForge koristi međuspremnik.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Poveži se s programom PadForge, alatom za mapiranje kontrolera na mom računalu. To je lokalni MCP poslužitelj koji radi preko stdio: naredba je {0}, s argumentom --mcp. Kao JSON postavke: {1} Nakon povezivanja najprije pozovi njegov alat status, a zatim me pitaj što želim postaviti, na primjer: „Pokaži mi gdje mapirati okidače mog kontrolera.“</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Automatizacija je isključena. Najprije je uključite u programu PadForge pod Dodaci, Automatizacija.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Dopušteni programi</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Program koji želi Čitanje ili više pita jednom, pri prvom povezivanju, i dobiva razinu koju traži, najviše do gornje razine. Asistent kojeg dodate gore time je dopušten.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6088,6 +6656,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na ovom računalu: {0}. S weba: {1}. Kliknite za otvaranje stranice Automatizacija.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Povezano s weba: {0}. Kliknite za otvaranje stranice Automatizacija.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL mapiranje</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Čita se kao</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Iz</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Gamepad, „{0}“</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Joystick. SDL nema mapiranje za njega.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Joystick. PadForge ga čita sirovo, pa se SDL-ovo mapiranje ne koristi.</value></data>
@@ -6180,6 +6750,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Redak se zadržava kao vaš u PadForge.xml i ima prednost nad svakim drugim izvorom za ovaj uređaj. Ukloni moje vraća stari redak i stare retke.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Reci se zadržavaju kao vaši u PadForge.xml i imaju prednost za svoje uređaje nad svakim drugim izvorom. Očisti, pod Više retka Baza kontrolera, uklanja ih.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Reci za Windows: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Redaka za Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Svih {0:N0} bit će dodano. PadForge čuva do {1:N0} vaših redaka.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Bit će dodan. PadForge čuva do {1:N0} vaših redaka.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Vaših redaka trenutačno je zadržano: {0:N0}, pa će se dodati {1:N0} od ovih, a {2:N0} neće.</value></data>
@@ -6201,12 +6772,15 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Reci koje dodate ovdje ili zalijepite na kartici SDL mapiranje uređaja imaju prednost za svoje uređaje nad svakim drugim izvorom i ostaju kroz vraćanje na zadano.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Dodaj retke iz datoteke ili međuspremnika…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Reci: {0:N0}. Vaši imaju prednost pred svakim drugim izvorom.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>Redaka: {0:N0}, vaši imaju prednost pred svakim drugim izvorom.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Još nema.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Vaša varijabla SDL_GAMECONTROLLERCONFIG sadrži redaka koje PadForge ne čuva: {0}. Gumb Dodaj retke iz datoteke ili međuspremnika otvara se s njima.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Vaša varijabla SDL_GAMECONTROLLERCONFIG sadrži {0} redak koji PadForge ne čuva. Gumb Dodaj retke iz datoteke ili međuspremnika otvara se s njim.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Odmah u upotrebi.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Preuzmi s</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>Samo HTTPS. S adrese koja nije adresa zajednice PadForge preuzima samo nove retke.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Promijeni…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Koristi datoteku zajednice</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Uključi</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Asistenti na webu</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunel</value></data>
@@ -6276,14 +6850,28 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Biblioteka programa PadForge instalirana je za {0} i ažurna. Skripta počinje s {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Biblioteka programa PadForge za {0} razlikuje se od kopije u ovom PadForge.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>Biblioteka programa PadForge nije instalirana za {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>Biblioteka programa PadForge aktualna je za {0}. Kopija za {1} razlikuje se od one u ovom programu PadForge.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Biblioteka programa PadForge aktualna je za {0}, a nije instalirana za {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Biblioteka programa PadForge za {0} razlikuje se od kopije ovog programa PadForge, a nije instalirana za {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Biblioteka programa PadForge aktualna je za {0}. Kopija za {1} razlikuje se od one u ovom programu PadForge, a nije instalirana za {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID skripte</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Skripte nazivaju njegove kontrole {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Skripte nazivaju njegove tipke KeyA, KeySpace, KeyLeftShift i slično, a svaku tipku njezinim kodom, Vk0 do Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} na ovoj mreži s adrese {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} pita, na ovoj mreži s {1}, s ključem koji ste napravili danas.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} pita, na ovoj mreži s {1}, s ključem koji ste napravili {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Pristup programu PadForge s ove mreže</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Asistent na drugom računalu na ovoj mreži dolazi do programa PadForge s ključem koji ovdje napravite, bez programa za tunel ili vanjskog računa. Prije uključivanja pita se za vaše dopuštenje.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Omogućiti pristup programu PadForge s ove mreže?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pomoćni program programa PadForge radi s istim pravima kao PadForge i sluša na mrežnim adresama ovog računala. PadForge propušta svoj priključak samo na privatnim mrežama. Asistent na drugom računalu ulazi samo s ključem koji ovdje napravite. Pozivi i njihov ključ putuju mrežom nešifrirani.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Nova verzija potpisana istim ključem certifikata potpisnika {0} ponovno se pokreće bez opcije Odobri i ponovno pokreni. Svaka druga promjena prvo pita vas.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Preuzeta nova verzija potpisana istim ključem certifikata</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Adresa</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge prihvaća adresu do 2.048 znakova koja počinje s https:// i navodi host, na zadanom portu, bez korisničkog imena, lozinke ili dijela nakon #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Pristup programu PadForge s weba</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Asistent koji radi na web-mjestu dolazi do programa PadForge preko programa za tunel na ovom računalu. Prije uključivanja pita se za vaše dopuštenje.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Omogućiti pristup programu PadForge s weba?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge pokreće pomoćni program koji radi s istim pravima kao PadForge i sluša samo na ovom računalu, a program za tunel koji odaberete daje mu javnu adresu. Web asistent ulazi tek nakon što dopustite njegovu prijavu na kartici s pitanjem programa PadForge, a radi na gore odabranoj razini.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Promijeni…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Pozivi i njihov ključ prolaze ovom mrežom nešifrirani. Pravilo Vatrozida sustava Windows koje PadForge stvara za ovaj port navodi samo privatne mreže.</value></data>
@@ -6296,23 +6884,88 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Net_Keys_Label" xml:space="preserve"><value>Asistenti na ovoj mreži</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Njegov je ključ napravljen {1}, zadnji put korišten {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Njegov je ključ napravljen {1}, još nije korišten.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>danas u {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} u {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>u {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Svaki asistent dobiva vlastiti ključ, s imenom i razinom do gore odabrane. Ključ se prikazuje jednom. Njegovo izrađivanje ovdje je vaš pristanak pa prvi poziv ne pita ništa.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Dodaj mrežnog asistenta…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Dodaj mrežnog asistenta</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Imenujte drugo računalo ili njegova asistenta i odaberite što smije raditi. PadForge zatim izrađuje njegov ključ.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Naziv</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Razina</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Napravi ključ</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Dajte mu ime.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge čuva najviše mrežnih ključeva: {0}. Najprije opozovite jedan.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Ključ za {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Prikazuje se samo jednom. PadForge čuva samo njegov hash pa ga kopirajte sada. Opoziv pod Asistenti na ovoj mreži ga prekida.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Ključ</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Za</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Bilo koji drugi host</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Ili Bilo koji drugi host, za adresu i zaglavlje koje treba zalijepiti u njegove postavke.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Što zalijepiti</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Pokrenite ga u terminalu na drugom računalu.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Dodajte MCP poslužitelj preko protokola HTTP u postavkama hosta s ovom adresom i ovim zaglavljem.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Zaglavlje</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Gotovo</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Promjena porta</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Odaberite port od 1024 do 49151. Spremljena adresa svakog asistenta navodi port, pa nakon promjene dodajte svakog ponovno.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Upišite port od 1024 do 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Pristup</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Cijeli PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Samo vlastiti uređaji i ovi</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Odaberi uređaje…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Upravlja vlastitim uređajima i {0}. I dalje čita svaki uređaj.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Upravlja samo vlastitim uređajima. I dalje čita svaki uređaj.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Naredbe iz naredbenog retka i dalje dolaze do programa PadForge, kao i za svaki program.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Traži da upravlja samo vlastitim uređajima.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Pita samo jednom. Možete ga ukloniti ili promijeniti njegov doseg na stranici Automatizacija.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Odaberi uređaje</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} smije upravljati vlastitim uređajima i onima koje označite. I dalje čita svaki uređaj.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Na stranici Uređaji nema uređaja.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Radi, a tunnel-client javlja da je spreman. Ponovno se pokreće s programom PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Radi. tunnel-client trenutačno ne javlja da je spreman.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Preuzimanje programa tunnel-client tvrtke OpenAI i provjera prema SHA-256 zbrojevima njegova izdanja.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client nije bilo moguće preuzeti: {0}. Ponovno odaberite tunel da pokušate opet.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Zalijepite ključ za izvođenje i ID tunela ispod i tunel se pokreće.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>Program tunnel-client tvrtke OpenAI još nije na ovom računalu. Ponovno odaberite tunel da ga preuzmete.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Ključ izvršavanja</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Ograničen, s Tunnels Read i Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Izradi jedan</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>ID tunela</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Zatim dodajte ovaj tunel u ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Otvori ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge čuva ključ šifriran samo za vas. Prazno polje ga zaboravlja. ChatGPT radi na gornjoj razini.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Ključ nije zadržan: web pomoćnik programa PadForge ne radi, a samo on može šifrirati ključ za vas.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Ključ nije zadržan: web pomoćnik programa PadForge završio je prije nego što je šifrirao ključ. Zalijepite ga ponovno.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Ključ nije zadržan: Windows ga nije mogao šifrirati za vas. Zalijepite ga ponovno.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Odgovor s drugog uređaja</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Odgovarajte na pitanja programa PadForge s telefona ili drugog računala dok ste daleko od ovog.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Radi samo na ovoj mreži, preko adrese web-kontrolera.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Upari uređaj…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Uparen: {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Posljednji odgovor: {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>danas u {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>u {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} u {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Neimenovani uređaj</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Upari uređaj</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Kôd za skeniranje kamerom uređaja</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Skriven od snimanja zaslona pa ga samo vi možete skenirati.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Ili otvorite {0} na uređaju i upišite ovaj kôd:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Kôd vrijedi jednom, do {0}. Pet pogrešnih pokušaja ga zatvara, a QR kôd i dalje radi.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Pokretanje adrese web-kontrolera…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Stranica se ne može otvoriti: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Ovo računalo nema adresu na privatnoj mreži.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows nije htio sakriti ovaj prozor od snimanja zaslona pa ne prikazuje kôd.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Upisani kôd zatvara se nakon pet pogrešnih pokušaja. QR kôd i dalje radi do {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kôd je istekao. Upari uređaj izrađuje novi.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge čuva najviše mrežnih ključeva: {0}. Najprije opozovite jedan.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge nije mogao spremiti komplet za plugine.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge aktivnost {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Zvukovi{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikone{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Reci za druge sustave koji se preskaču: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Preskočeno redaka za drugi sustav: {0:N0}.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ga nije pokrenuo.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Nije završilo u {0} sekundi.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Završilo je s kodom {0} i nije navelo razlog.</value></data>
@@ -6356,16 +7009,55 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ovo se računalo mjeri kada se mehanizam pokrene.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Čak i najsporija razina na ovom računalu troši više, pa se odabire najsporija.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Igra u isključivom cijelom zaslonu skriva pad „{0}” na zaslonu: {1}. Pokrenite igru u prozoru ili bez okvira.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nijedan pad nije odabran. Odaberite ga u kartici Pads ili napravite novi pomoću Novi pad.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nijedan pad nije odabran. Odaberite ga u kartici Kontroleri ili napravite novi pomoću Novi pad.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mehanizam je zaustavljen. Pad se prikazuje kad se pokrene.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>primarni zaslon</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>zaslon {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Kontroleri</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Još nema padova. Novi pad izrađuje pad iz predloška i otvara Rasporedi na zaslonu.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Novi pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Prikazani kontroler</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Svaki profil pamti svoj odabir. Pad izrađen pomoću Novi pad postaje prikazani pad.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Nijedan</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Uklonjeni kontroler</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Naziv kontrolera</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Raspored</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopija</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ukloni pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Ukloniti „{0}”? Ovi profili ga prikazuju: {1}. Tada neće prikazivati nijedan pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Izgled</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Neprozirnost</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Koliko su kontrole čvrste kad miruju. Pritisnuta kontrola svijetli punom jačinom.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Blijedi kad miruje</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad blijedi toliko dugo nakon posljednjeg dodira. Prvi dodir ga vraća.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Blijedi dok svira drugi uređaj</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad blijedi dok drugi uređaj na istom virtualnom kontroleru šalje ulaz, na primjer ugrađeni pad ručnog računala.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Veličina</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Oznake</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Kako je napisano</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Bez oznaka</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Prema mapiranju</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Prema mapiranju prikazuje što svaka kontrola radi na kontroleru na koji je mapirana, njegovim vlastitim glifovima.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Osjećaj</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nove palice</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Plutajuća</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fiksna</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Osam smjerova</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Četiri smjera</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Novi pad i Rasporedi daju ovo novim palicama i D-padovima. Postavljena kontrola zadržava svoje, a mijenja se u Rasporedi.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Klizanje između gumba</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Palac koji sklizne s jednog gumba na drugi pušta prvi i pritišće drugi.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Zvuk pritiska</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Vibracija pritiska</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Kratki impuls na uređajima za vibraciju dodijeljenima istom virtualnom kontroleru, na primjer ugrađenom padu ručnog računala.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Zaslon</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Sakrij iz snimki</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad ostaje na zaslonu, a izostavljen je iz snimaka zaslona, snimki i prijenosa.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows geste</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Otvori postavke dodira</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Pokreti sustava Windows s tri i četiri prsta djeluju nad svim prozorima, pa i nad padom. Isključite ih u postavkama dodira sustava Windows. Početni rasporedi drže kontrole podalje od lijevog i desnog ruba zaslona, gdje Windows preuzima povlačenja s ruba.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad je redak Dodirni kontroler na stranici [Uređaji], mapira se kao bilo koji kontroler.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Prikaži/sakrij dodirni kontroler, Prikaži pad dodirnog kontrolera i Dodirni kontroler (dok se drži) koraci su u odjeljku [Makroi i izbornici] kontrolera.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad se prikazuje iznad igara u prozoru i bez okvira. Igra u isključivom cijelom zaslonu skriva ga, zato je pokrenite u prozoru ili bez okvira.</value></data>

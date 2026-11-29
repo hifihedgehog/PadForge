@@ -76,6 +76,8 @@
   <data name="Common_Stop" xml:space="preserve"><value>Emisa</value></data>
   <data name="Common_Start" xml:space="preserve"><value>Simolola</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Phepafatsa</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Oketsa</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Fokotsa</value></data>
   <data name="Common_None" xml:space="preserve"><value>Sepe</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
@@ -89,6 +91,8 @@
   <data name="ControllerType_Nintendo" xml:space="preserve"><value>Nintendo</value></data>
   <data name="ControllerType_MIDI" xml:space="preserve"><value>MIDI</value></data>
   <data name="ControllerType_VR" xml:space="preserve"><value>VR</value></data>
+  <data name="AddController_Title" xml:space="preserve"><value>Oketsa controller</value></data>
+  <data name="AddController_Subtitle" xml:space="preserve"><value>Tlhopha se metshameko e tshwanetseng go se bona. Controller e okelwa ka bonako fa o tobetsa.</value></data>
   <data name="Status_RemovingHIDMaestro" xml:space="preserve"><value>Go tlosa HIDMaestro…</value></data>
   <data name="Status_HIDMaestroRemoved" xml:space="preserve"><value>HIDMaestro e tlositswe.</value></data>
   <data name="Status_HIDMaestroRemovedRestart" xml:space="preserve"><value>HIDMaestro e tlositswe. Windows e fetsa go e tlosa fa e simolola gape.</value></data>
@@ -107,8 +111,40 @@
   <data name="Status_DirectionDown" xml:space="preserve"><value>(↓ tlase)</value></data>
   <data name="Status_DirectionLeft" xml:space="preserve"><value>(← molema)</value></data>
   <data name="Status_DirectionUp" xml:space="preserve"><value>(↑ godimo)</value></data>
+  <data name="Status_SDL3NotFoundDownloadAgain" xml:space="preserve"><value>SDL3.dll not found. Tsenya PadForge gape go tswa kwa inthaneteng.</value></data>
+  <data name="Status_ProfileSetupSaved_Format" xml:space="preserve"><value>Porofaele “{0}” jaanong e na le thulaganyo e e dirisiwang ga jaana.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Phoso: {0}</value></data>
+  <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} e kopane le phoso. Rekoto ya diagnostics e na le lebaka.</value></data>
+  <data name="Status_EngineFailed" xml:space="preserve"><value>Enjine ya tsenyo e kopane le phoso. Rekoto ya diagnostics e na le lebaka.</value></data>
+  <data name="Status_SdlFailed" xml:space="preserve"><value>SDL ga e a kgona go simolola. Rekoto ya diagnostics e na le lebaka.</value></data>
+  <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>HIDMaestro ga e a kgona go baakanngwa. Rekoto ya diagnostics e na le lebaka.</value></data>
+  <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (ga e a golagana)</value></data>
+  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Sedirisiwa se se seng mo tsebeng ya Didirisiwa</value></data>
   <data name="Status_DeviceRemoved" xml:space="preserve"><value>Sedirisiwa se tlositswe.</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>Gae</value></data>
+  <data name="Home_Hero_Forging" xml:space="preserve"><value>Metshameko e bona controller nngwe le nngwe e e dirang.</value></data>
+  <data name="Home_Hero_Idle" xml:space="preserve"><value>Enjine e butswe mme ga go na controller e e dirang.</value></data>
+  <data name="Home_Hero_Stopped" xml:space="preserve"><value>Simolola enjine go busetsa dicontroller tsa gago.</value></data>
+  <data name="Home_Stat_DevicesConnected" xml:space="preserve"><value>Didirisiwa tse di golaganeng</value></data>
+  <data name="Home_Card_Power" xml:space="preserve"><value>Bulela kgotsa tima controller e</value></data>
+  <data name="Home_Card_StartsWithEngine" xml:space="preserve"><value>E simolola fa enjine e simolola.</value></data>
+  <data name="Home_Card_StartsWhenThis" xml:space="preserve"><value>E simolola fa sedirisiwa se se golagana.</value></data>
+  <data name="Home_Card_StartsWhenOne" xml:space="preserve"><value>E simolola fa sengwe sa didirisiwa tse se golagana.</value></data>
+  <data name="Home_Device_NotConnected" xml:space="preserve"><value>Ga e a golagana</value></data>
+  <data name="Home_Cards" xml:space="preserve"><value>Dikarata</value></data>
+  <data name="Home_Cards_Detailed" xml:space="preserve"><value>Ka botlalo</value></data>
+  <data name="Home_Battery_Low_Format" xml:space="preserve"><value>Betri {0}, e kwa tlase</value></data>
+  <data name="Home_Controllers" xml:space="preserve"><value>Dicontroller</value></data>
+  <data name="Home_ExtrasInUse" xml:space="preserve"><value>Ditlaleletso tse di dirisiwang</value></data>
+  <data name="Home_OpenExtras" xml:space="preserve"><value>Bula Ditlaleletso</value></data>
+  <data name="Home_ShowQr" xml:space="preserve"><value>Bontsha QR</value></data>
+  <data name="Home_Offer_Format" xml:space="preserve"><value>{0} e golagane mme ga e dirisiwe.</value></data>
+  <data name="Home_Offer_Use" xml:space="preserve"><value>E dirise</value></data>
+  <data name="Home_FirstRun_Title" xml:space="preserve"><value>Metshameko e tshwanetse go bona eng?</value></data>
+  <data name="Home_FirstRun_Body" xml:space="preserve"><value>PadForge e fetola controller e go nna e metshameko ya gago e e solofelang. Tlhopha nngwe go simolola. O ka e fetola moragonyana ka go tobetsa gangwe.</value></data>
+  <data name="Home_FirstRun_BodyNoDevice" xml:space="preserve"><value>PadForge e fetola controller ya gago go nna e metshameko ya gago e e solofelang. Tlhopha nngwe go simolola. O ka e fetola moragonyana ka go tobetsa gangwe.</value></data>
+  <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Tshameka metshameko ya keyboard le mouse ka pad.</value></data>
+  <data name="Home_FirstRun_MoreTypes_Format" xml:space="preserve"><value>Mefuta e mengwe: [{0}, {1}, {2} le {3}]</value></data>
 
   <!-- ═══ Dashboard ═══ -->
   <data name="Pad_ScopeDevice" xml:space="preserve"><value>Sedirisiwa</value></data>
@@ -119,9 +155,20 @@
   <data name="Pad_Transport_Ps2" xml:space="preserve"><value>PS/2</value></data>
   <data name="Pad_Transport_I2c" xml:space="preserve"><value>I2C</value></data>
   <data name="Pad_Battery_Low" xml:space="preserve"><value>Kwa tlase</value></data>
+  <data name="Pad_View_Picture" xml:space="preserve"><value>Setshwantsho</value></data>
+  <data name="Pad_View_List" xml:space="preserve"><value>Lenaane</value></data>
+  <data name="Pad_PictureHint" xml:space="preserve"><value>Tobetsa taolo, morago o tobetse tsenyo e e tshwanetseng go e laola.</value></data>
+  <data name="Pad_PictureHint_Kbm" xml:space="preserve"><value>Tobetsa senotlolo kgotsa konopo ya mouse, morago o tobetse tsenyo e e tshwanetseng go e laola.</value></data>
+  <data name="Pad_Listening_Format" xml:space="preserve"><value>E emetse {0}. Tobetsa tsenyo mo sedirisiweng sa gago.</value></data>
+  <data name="Pad_Kind_Button" xml:space="preserve"><value>Konopo</value></data>
+  <data name="Pad_Kind_Key" xml:space="preserve"><value>Konopo ya keyboard</value></data>
+  <data name="Pad_Kind_MouseButton" xml:space="preserve"><value>Konopo ya mouse</value></data>
+  <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, seatla sa molema</value></data>
+  <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, seatla sa moja</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Golaganya</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>E golagantswe</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Gana</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fitlha</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Ga go na sedirisiwa</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -132,9 +179,14 @@
   <data name="Settings_Group_Drivers" xml:space="preserve"><value>Di-driver</value></data>
   <data name="Settings_Group_Data" xml:space="preserve"><value>Data le Sephiri</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Batla dithulaganyo</value></data>
+  <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Ga go na dithulaganyo tse di tsamaisanang le “{0}”.</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Lesedi</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Lefifi</value></data>
+  <data name="Settings_ThemeNew" xml:space="preserve"><value>Thimi e ntšha…</value></data>
+  <data name="Settings_ThemeAdd" xml:space="preserve"><value>Oketsa thimi…</value></data>
+  <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Tsenya faele ya thimi mo lenaneong. PadForge e e bala fa e leng gone mme ga e kopolole sepe.</value></data>
   <data name="Settings_CheckNow" xml:space="preserve"><value>Tlhola jaanong</value></data>
+  <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Database ya dicontroller</value></data>
   <data name="Settings_AddDots" xml:space="preserve"><value>Oketsa…</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Tlosa HIDMaestro</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>E sala: {0}</value></data>
@@ -168,6 +220,7 @@
   <data name="HIDMaestroUninstall_KindAppsEntry" xml:space="preserve"><value>Tseno ya diapo tse di tsentsweng</value></data>
   <data name="HIDMaestroUninstall_KindUsbipImport" xml:space="preserve"><value>Sedirisiwa sa USB/IP</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>Bluetooth ya BthPS3</value></data>
+  <data name="Settings_BthPS3Line" xml:space="preserve"><value>E golaganya dicontroller tsa PlayStation 3 ka Bluetooth.</value></data>
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Tlosa BthPS3</value></data>
   <data name="BthPS3Uninstall_Reading" xml:space="preserve"><value>Go bala se BthPS3 e se tlogetseng mo khomputareng e…</value></data>
   <data name="BthPS3Uninstall_Nothing" xml:space="preserve"><value>BthPS3 ga e a tlogela sepe se se ka tlosiwang mo khomputareng e.</value></data>
@@ -175,6 +228,24 @@
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>E sa ntse e le mo khomputareng e.</value></data>
   <data name="Settings_SteamVR" xml:space="preserve"><value>SteamVR</value></data>
+  <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>E kwala kakaretso…</value></data>
+  <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Dithulaganyo le didirisiwa</value></data>
+  <data name="Recording_Part_Activity" xml:space="preserve"><value>Ditiragalo</value></data>
+  <data name="Review_OneMinute" xml:space="preserve"><value>Motsotso o le 1</value></data>
+  <data name="Review_Minutes_Format" xml:space="preserve"><value>Metsotso e le {0}</value></data>
+  <data name="Review_OneSecond" xml:space="preserve"><value>Motsotswana o le 1</value></data>
+  <data name="Review_Seconds_Format" xml:space="preserve"><value>Metsotswana e le {0}</value></data>
+  <data name="Review_Stop_User" xml:space="preserve"><value>E emisitswe ke wena.</value></data>
+  <data name="Review_Stop_Macro" xml:space="preserve"><value>E emisitswe ke macro.</value></data>
+  <data name="Review_Stop_Program" xml:space="preserve"><value>E emisitswe ke porogeramo kgotsa --record stop.</value></data>
+  <data name="Review_Stop_Closed" xml:space="preserve"><value>E emisitswe fa PadForge e tswalwa.</value></data>
+  <data name="Review_Show_Format" xml:space="preserve"><value>Bontsha {0}</value></data>
+  <data name="Review_Delete" xml:space="preserve"><value>Phimola</value></data>
+  <data name="Review_Copied" xml:space="preserve"><value>E kopolotswe</value></data>
+  <data name="Review_Save" xml:space="preserve"><value>Boloka…</value></data>
+  <data name="Review_SaveFilter" xml:space="preserve"><value>Difaele tsa Zip</value></data>
+  <data name="Review_SaveFailed_Format" xml:space="preserve"><value>Ga e a bolokwa. {0}</value></data>
+  <data name="Review_SaveNotWritten" xml:space="preserve"><value>Windows ga e a letla gore faele e kwalwe foo.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Puo</value></data>
   <data name="Settings_LanguageDesc" xml:space="preserve"><value>Tlhopha puo e o e ratang.</value></data>
 
@@ -187,6 +258,30 @@
   <data name="About_QmkDesc" xml:space="preserve"><value>Mafelo a dikonopo le dikonopo tsa layer ya motheo tsa di-keyboard tse setshwantsho sa Keyboard + Mouse se di bontshang, di tlhagisitswe go tswa mo data ya layout ya QMK le mo fork ya QMK ya Keychron.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Laesense</value></data>
+  <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
+  <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
+  <data name="About_License_Bsd3" xml:space="preserve"><value>BSD 3-Clause</value></data>
+  <data name="About_License_Bsd2" xml:space="preserve"><value>BSD 2-Clause</value></data>
+  <data name="About_License_Bsl1" xml:space="preserve"><value>BSL-1.0</value></data>
+  <data name="About_License_Isc" xml:space="preserve"><value>ISC</value></data>
+  <data name="About_License_Mpl2" xml:space="preserve"><value>MPL-2.0</value></data>
+  <data name="About_License_Unlicense" xml:space="preserve"><value>Unlicense</value></data>
+  <data name="About_License_Zlib" xml:space="preserve"><value>zlib</value></data>
+  <data name="About_License_Gpl2" xml:space="preserve"><value>GPL-2.0</value></data>
+  <data name="About_License_Gpl2OrLater" xml:space="preserve"><value>GPL-2.0-or-later</value></data>
+  <data name="About_License_Gpl3" xml:space="preserve"><value>GPL-3.0</value></data>
+  <data name="About_License_Gpl3OrLater" xml:space="preserve"><value>GPL-3.0-or-later</value></data>
+  <data name="About_License_Agpl3" xml:space="preserve"><value>AGPL-3.0</value></data>
+  <data name="About_License_Lgpl21OrLater" xml:space="preserve"><value>LGPL-2.1-or-later</value></data>
+  <data name="About_License_Lgpl3" xml:space="preserve"><value>LGPL-3.0</value></data>
+  <data name="About_License_Lgpl3OrLater" xml:space="preserve"><value>LGPL-3.0-or-later</value></data>
+  <data name="About_License_CcByNcSa4" xml:space="preserve"><value>CC BY-NC-SA 4.0</value></data>
+  <data name="About_License_CcBy3" xml:space="preserve"><value>CC BY 3.0</value></data>
+  <data name="About_License_CcBy2" xml:space="preserve"><value>CC BY 2.0</value></data>
+  <data name="About_License_CcBySa2" xml:space="preserve"><value>CC BY-SA 2.0</value></data>
+  <data name="About_License_Ofl" xml:space="preserve"><value>OFL-1.1</value></data>
+  <data name="About_License_CgTrader" xml:space="preserve"><value>CGTrader Royalty Free</value></data>
+  <data name="About_License_WyvrnEula" xml:space="preserve"><value>Wyvrn EULA</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -252,6 +347,9 @@
   <data name="Devices_AnalogKeysHint" xml:space="preserve"><value>Tobetsa konopo go bona gore e ya kwa tlase go le kae.</value></data>
   <data name="Devices_DPadPOV" xml:space="preserve"><value>D-Pad / POV</value></data>
   <data name="Devices_POV" xml:space="preserve"><value>POV </value></data>
+  <data name="Devices_Caps_OneButton" xml:space="preserve"><value>Konopo e le 1</value></data>
+  <data name="Devices_Caps_Buttons_Format" xml:space="preserve"><value>Dikonopo di le {0}</value></data>
+  <data name="Devices_Caps_Povs_Format" xml:space="preserve"><value>Di-POV: {0}</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
 
   <!-- ═══ Pad Page ═══ -->
@@ -296,8 +394,11 @@
   <data name="Pad_Lighting" xml:space="preserve"><value>Lesedi</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Lesedi</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Laola lesedi la sedirisiwa se</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Taolo ya lesedi</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Mebala e ya ka tlhamalalo kwa go {0}.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Sedirisiwa sa serial mo {0}</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Mebala e feta ka {0}.</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>di-motherboard le di-graphics card</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_MicLed_Off" xml:space="preserve"><value>Tima</value></data>
   <data name="Pad_ResetSection_Format" xml:space="preserve"><value>Busetsa {0}</value></data>
@@ -324,9 +425,82 @@
   <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Tima</value></data>
 
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Phatsimo</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Mmala wa screen</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Screen</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Screen e kgolo</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Screen {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Screen {0} (ga e a golagangwa)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Karolo ya screen</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Screen yotlhe</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Godimo molema</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Godimo</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Godimo moja</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Molema</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Bogare</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Moja</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Tlase molema</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Tlase</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Tlase moja</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Thoko ya molema</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Thoko ya godimo</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Bophara</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Bogodimo</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Mmala</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Mmala o o tlwaelegileng thata</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Mmala wa palogare</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Go boreledisa</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Busetsa screen</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Busetsa karolo ya screen</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Busetsa thoko ya molema</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Busetsa thoko ya godimo</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Busetsa bophara</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Busetsa bogodimo</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Busetsa mmala</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Busetsa saturation</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Busetsa go boreledisa</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Oketsa mmala</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Mebala ya dikonopo</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>Di-strip tsa LED</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Mebala ya dikarolo</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Tlosa mebala mo layer nngwe le nngwe.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Masedi a mangwe</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Mebala ya layer ya {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Fela jaaka lightbar</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>E timile</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Mmala o le mongwe</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>E tlhophilweng: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Dikonopo tsotlhe</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Mola wa dinomoro</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Dikonopo tsa F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Dikonopo tsa metsu</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Thoko</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Thoko {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Maemo</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Mokgwa wa motshameko</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Masedi otlhe</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Phimola tlhopho</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Tlhopha ka go tobetsa dikonopo</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Diragatsa mmala</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Naya masedi a a tlhophilweng mmala o o kwa godimo.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Tlosa mmala</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Tlosa mebala yotlhe</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Konopo {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Karolo {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Lesedi {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} go tswa mo {2}</value></data>
+  <data name="Pad_Preset_UserGenerated_Format" xml:space="preserve"><value>{0} (e dirilwe ke modirisi)</value></data>
   <data name="Pad_ExtendedButtons" xml:space="preserve"><value>Dikonopo</value></data>
+  <data name="Pad_ExtendedCard_Title" xml:space="preserve"><value>Controller e e atolositsweng</value></data>
+  <data name="ManageProfiles_Imported" xml:space="preserve"><value>Tse di tsentsweng</value></data>
+  <data name="ManageProfiles_ImportFromDevice" xml:space="preserve"><value>Tsenya go tswa mo sedirisiweng se se golagantsweng</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Phimola</value></data>
+  <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="ImportFromDevice_UsageMultiAxis" xml:space="preserve"><value>Controller ya di-axis tse dintsi</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Sepe</value></data>
@@ -361,11 +535,17 @@
   <data name="Pad_Formula_Chip_Subtract" xml:space="preserve"><value>Ntsha</value></data>
   <data name="Pad_Formula_Chip_Multiply" xml:space="preserve"><value>Atisa</value></data>
   <data name="Pad_Formula_Chip_Divide" xml:space="preserve"><value>Kgaoganya</value></data>
+  <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>le</value></data>
+  <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>kgotsa</value></data>
+  <data name="Pad_Formula_Chip_Not_Face" xml:space="preserve"><value>e seng</value></data>
+  <data name="Pad_Formula_Chip_Else_Face" xml:space="preserve"><value>fa go se jalo:</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Motswedi wa ntlha</value></data>
   <data name="Pad_Formula_Var_PositionB" xml:space="preserve"><value>Motswedi wa bobedi</value></data>
   <data name="Pad_Formula_Var_PositionC" xml:space="preserve"><value>Motswedi wa boraro</value></data>
   <data name="Pad_Formula_Var_PositionD" xml:space="preserve"><value>Motswedi wa bone</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Tiego</value></data>
+  <data name="Pad_Stick_Center" xml:space="preserve"><value>Bogare</value></data>
+  <data name="Pad_Stick_Speed" xml:space="preserve"><value>Lebelo</value></data>
   <data name="Pad_ScrollUp" xml:space="preserve"><value>Godimo</value></data>
   <data name="Pad_ScrollDown" xml:space="preserve"><value>Tlase</value></data>
   <data name="Pad_ScrollLeft" xml:space="preserve"><value>Molema</value></data>
@@ -373,11 +553,13 @@
 
   <!-- ═══ Macros ═══ -->
   <data name="Macro_Name" xml:space="preserve"><value>Leina</value></data>
+  <data name="Macro_When_Header" xml:space="preserve"><value>Fa</value></data>
   <data name="Macro_OnPress" xml:space="preserve"><value>Fa o tobetsa</value></data>
   <data name="Macro_OnRelease" xml:space="preserve"><value>Fa o golola</value></data>
   <data name="Macro_WhileHeld" xml:space="preserve"><value>Fa o ntse o tshwara</value></data>
   <data name="Macro_Always" xml:space="preserve"><value>Ka metlha</value></data>
   <data name="Macro_Source" xml:space="preserve"><value>Motswedi</value></data>
+  <data name="Macro_Do_Header" xml:space="preserve"><value>Dira</value></data>
   <data name="Macro_ActionType" xml:space="preserve"><value>Mofuta</value></data>
   <data name="Macro_Cat_Sound" xml:space="preserve"><value>Modumo le volume</value></data>
   <data name="Macro_ButtonPress" xml:space="preserve"><value>Go tobetsa konopo</value></data>
@@ -407,6 +589,7 @@
 
   <data name="Macro_LightbarHold_Label" xml:space="preserve"><value>Tshwara</value></data>
   <data name="Macro_LightbarColorSource_Label" xml:space="preserve"><value>Mmala</value></data>
+  <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>molema {0}%, moja {1}%</value></data>
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Tshwara</value></data>
@@ -467,9 +650,14 @@
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>Godimo (Y+)</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>Motshameki</value></data>
   <data name="Pad_Gyro_Space_World" xml:space="preserve"><value>Lefatshe</value></data>
+  <data name="Pad_Grip_FoldHint" xml:space="preserve"><value>Ka moo controller e tshwarwang ka teng</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Busetsa deadzone</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Fa o ntse o tshwara</value></data>
+  <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Fa o sa tshware</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Lebelo la mouse X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Lebelo la mouse Y</value></data>
+  <data name="Mapping_MouseTravelX" xml:space="preserve"><value>Motsamao wa mouse X</value></data>
+  <data name="Mapping_MouseTravelY" xml:space="preserve"><value>Motsamao wa mouse Y</value></data>
 
   <!-- ═══ Device Object Names (gamepad) ═══ -->
   <data name="DevObj_LeftStickX" xml:space="preserve"><value>Stick ya molema X</value></data>
@@ -504,10 +692,15 @@
 
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_Title" xml:space="preserve"><value>Diporofaele</value></data>
+  <data name="Profiles_Subtitle" xml:space="preserve"><value>Porofaele ke thulaganyo e e feletseng: dicontroller tsa yone, mapping le tuning ya yone.</value></data>
   <data name="Profiles_ActiveProfile" xml:space="preserve"><value>Porofaele e e dirisiwang:</value></data>
+  <data name="Profiles_DropTile" xml:space="preserve"><value>Latlhela faele ya porofaele fano</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows kgotsa DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Porofaele e ntšhwa</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Boloka jaaka…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Boloka thulaganyo ya jaanong fa</value></data>
+  <data name="Profiles_Card_NoGame" xml:space="preserve"><value>Ga go motshameko o o tlhophilweng</value></data>
+  <data name="Profiles_Active" xml:space="preserve"><value>E a dirisiwa</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_SaveAs" xml:space="preserve"><value>Boloka jaaka porofaele</value></data>
@@ -518,6 +711,18 @@
   <data name="CopyFrom_Title" xml:space="preserve"><value>Kopolola go tswa go</value></data>
   <data name="CopyFrom_Subtitle_Format" xml:space="preserve"><value>Emisetsa dikgolagano le dithulaganyo tsa sedirisiwa sengwe le sengwe tsa {0} ka tsa controller e nngwe.</value></data>
   <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Oketsa dimacro tsa controller e nngwe mo go {0}.</value></data>
+  <data name="CopyFrom_Unassigned" xml:space="preserve"><value>Ga e a abelwa, e boloka mapping ya pele</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Porofaele ya PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Diporograma (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Difaele tsa modumo le diphuthego tsa medumo|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Diphuthego tsa medumo (*.pfsounds)|*.pfsounds|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Difaele tsa modumo|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Diphuthego tsa medumo tsa PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Diphuthego tsa di icon tsa PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Porofaele ya AutoEq (*.txt)|*.txt|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Ditshwantsho le diphuthego tsa di icon|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Diphuthego tsa di icon (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Porofaele ya HIDMaestro (*.json)|*.json</value></data>
 
   <!-- ═══ File Dialogs ═══ -->
 
@@ -721,9 +926,38 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_Steering_Orient_Left" xml:space="preserve"><value>Molema</value></data>
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Moja</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Morago</value></data>
+  <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Deadzone ya stick</value></data>
+  <data name="Pad_Steering_Reset_StickDeadZone" xml:space="preserve"><value>Busetsa deadzone ya stick</value></data>
+  <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° go ya go {1}°</value></data>
   <data name="Settings_FlickSnapMode_Forward" xml:space="preserve"><value>Pele fela</value></data>
   <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Mmala wa lightbar</value></data>
   <data name="Pad_ResetWheel" xml:space="preserve"><value>Busetsa wheel</value></data>
+  <data name="Pad_Centering_Mode" xml:space="preserve"><value>Mokgwa</value></data>
+  <data name="Pad_Centering_Mode_Vehicle" xml:space="preserve"><value>Koloi</value></data>
+  <data name="Pad_Centering_Vehicle" xml:space="preserve"><value>Koloi</value></data>
+  <data name="Pad_Centering_Car_Race" xml:space="preserve"><value>Koloi ya peiso</value></data>
+  <data name="Pad_Centering_Car_X1" xml:space="preserve"><value>Stanford X1</value></data>
+  <data name="Pad_Centering_Speed" xml:space="preserve"><value>Lebelo</value></data>
+  <data name="Pad_Centering_FromGame" xml:space="preserve"><value>Go tswa mo motshamekong</value></data>
+  <data name="Pad_Centering_Angle" xml:space="preserve"><value>Sekhutlo</value></data>
+  <data name="Pad_Centering_Grip_Dry" xml:space="preserve"><value>Go omile</value></data>
+  <data name="Pad_Centering_Grip_Wet" xml:space="preserve"><value>Go metsi</value></data>
+  <data name="Pad_Centering_Grip_Snow" xml:space="preserve"><value>Kapoko</value></data>
+  <data name="Pad_Centering_ReleaseTest_Measured" xml:space="preserve"><value>E lekantswe</value></data>
+  <data name="ReleaseTest_Subtitle_Format" xml:space="preserve"><value>Tlosa diatla tsa gago mo lebiling. PadForge e le dikologela kwa {0}°, e le lesa mme e kwala ka moo le boang ka teng.</value></data>
+  <data name="ReleaseTest_Chart_Name_Format" xml:space="preserve"><value>Khutlo ya lebili mo metsotswaneng e le {0} morago ga go lesiwa mongwe le mongwe.</value></data>
+  <data name="ReleaseTest_Before" xml:space="preserve"><value>Pele</value></data>
+  <data name="ReleaseTest_After" xml:space="preserve"><value>Morago</value></data>
+  <data name="ReleaseTest_Running_Format" xml:space="preserve"><value>Go a lekanngwa, {0}%</value></data>
+  <data name="ReleaseTest_Stopped" xml:space="preserve"><value>E emisitswe</value></data>
+  <data name="ReleaseTest_Fail_Moving" xml:space="preserve"><value>Lebili ga le a ema. Tlosa diatla tsa gago mo go lone mme o dire teko gape.</value></data>
+  <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>Lebili le ne la atamela bokhutlo jwa bophara jwa lone. Le baye bogareng mme o dire teko gape.</value></data>
+  <data name="ReleaseTest_Fail_Unreadable" xml:space="preserve"><value>Motsamao wa lebili ga o a kgona go balwa. Dira teko gape.</value></data>
+  <data name="ReleaseTest_Fail_Stalled" xml:space="preserve"><value>Lebili le emisitse go araba. Tlhola gore le golagane le gore engine e a dira.</value></data>
+  <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Lebili le ga le dirisiwe. Le abele controller mme o simolole engine, morago o dire teko.</value></data>
+  <data name="ReleaseTest_Result_Before_Format" xml:space="preserve"><value>Pele, lebili le ne la feta bogare ka {0}°.</value></data>
+  <data name="ReleaseTest_Result_After_Format" xml:space="preserve"><value>Jaanong le feta bogare ka {0}° mme le ema {1}° go tswa bogareng.</value></data>
+  <data name="ReleaseTest_Result_AfterNone_Format" xml:space="preserve"><value>Jaanong le boa le sa fete bogare mme le ema {0}° go tswa bogareng.</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Modumo</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Kwa godimo ga sekirini</value></data>
   <data name="Pad_Pointer_SensorBar_Below" xml:space="preserve"><value>Kwa tlase ga sekirini</value></data>
@@ -734,6 +968,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="MacroAction_Type_SoundStop" xml:space="preserve"><value>Emisa medumo</value></data>
   <data name="Macro_Sound_File_Label" xml:space="preserve"><value>Faele ya modumo</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Ka metlha</value></data>
+  <data name="Pad_Audio_NoSpeakerRoute" xml:space="preserve"><value>PadForge ga e na tsela ya go ya kwa sepikareng mo sedirisiweng se se tlhophilweng ka kgolagano e. Medumo ya macro ya pad e e tshameka ka output ya default ya tsamaiso.</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
   <data name="About_Ds4Audio" xml:space="preserve"><value>DS4AudioStreamer</value></data>
   <data name="Status_ProfileImportFailed" xml:space="preserve"><value>Faele eno ga se porofaele ya PadForge e e ka balwang.</value></data>
@@ -752,9 +987,13 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Common_Reset" xml:space="preserve">
     <value>Busetsa</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>E kwale gape</value></data>
+  <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Baya lefoko la sephiri</value></data>
+  <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Lefoko la sephiri</value></data>
   <data name="PickSound_Title" xml:space="preserve"><value>Tlhopha modumo</value></data>
   <data name="PickSound_Subtitle" xml:space="preserve"><value>Modumo o tshameka ka sebui sa controller, kgotsa sa PC fa e se na sone.</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Dirisa modumo</value></data>
+  <data name="PickSound_Play_Format" xml:space="preserve"><value>Letsa {0}</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
@@ -778,9 +1017,16 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="About_XoneXow" xml:space="preserve"><value>xone / xow</value></data>
   <data name="About_WiimoteLib" xml:space="preserve"><value>WiimoteLib</value></data>
   <data name="About_JoyconSinger" xml:space="preserve"><value>joycon-singer</value></data>
+  <data name="WiiPair_Step1" xml:space="preserve"><value>Bula sekhurumelo sa betri mme o tobetse konopo e khibidu ya SYNC.</value></data>
+  <data name="WiiPair_Step2" xml:space="preserve"><value>Tshwara remote gaufi le PC e fa mabone a yone a ntse a panyapanya.</value></data>
+  <data name="Ds3Pair_Title" xml:space="preserve"><value>Golaganya DualShock 3</value></data>
+  <data name="MovePair_Title" xml:space="preserve"><value>Golaganya Move kgotsa Navigation Controller</value></data>
+  <data name="SerialPair_Title" xml:space="preserve"><value>Oketsa controller ya serial</value></data>
+  <data name="DjiPair_Title" xml:space="preserve"><value>Oketsa remote ya DJI</value></data>
   <data name="About_OpenVR" xml:space="preserve"><value>OpenVR API</value></data>
   <data name="DjiPair_Address" xml:space="preserve"><value>Aterese</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Tswala</value></data>
+  <data name="Nfc_Subtitle" xml:space="preserve"><value>Baya tag mo reader mme o e fe leina. E fetoga konopo e o ka e mapang.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Leina</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>Naya tag e leina</value></data>
   <data name="Nfc_RegisterButton" xml:space="preserve"><value>Kwadisa</value></data>
@@ -814,6 +1060,33 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Handheld_RegisterButton" xml:space="preserve"><value>Kwadisa</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Simolola sešwa</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Dikonopo: {0}</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge e tshuba lebone le le lengwe ka nako. Tobetsa konopo e e fa tlase ga lone.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Sedirisiwa:</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Sedirisiwa se ga se na mabone a dikonopo a PadForge e ka ithutang maina a one.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Start e tshuba lebone la ntlha la konopo le le se nang leina.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Lebone {0} le a tshuba. Tobetsa konopo e e fa tlase ga lone.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Lebone {0} le a tshuba mme le bidiwa {1}. Tobetsa konopo e e fa tlase ga lone go le fa leina gape.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Simolola</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Morago</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Tlola</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Tlogela lebone le le se na leina mme o tshube le le latelang.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Lebala</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Tlosa leina le le ithutilweng la lebone le le tshubang.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Emisa</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Ga go na lebone? Windows Dynamic Lighting kgotsa software ya modiri e ka tswa e tshwere sedirisiwa.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Romela kwa ntle…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Tsenya…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Lebala tsotlhe</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Tlosa maina otlhe a a ithutilweng a model e.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Go romilwe kwa ntle maina a le {0}.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Go romilwe kwa ntle leina le le {0}.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Go tsentswe maina a le {0}.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Go tsentswe leina le le {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Go tsentswe maina a le {0} a model e nngwe, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Go tsentswe leina le le {0} la model e nngwe, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Faele eo ga e na maina a mabone a dikonopo.</value></data>
+  <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Go romilwe kwa ntle konopo e le {0}.</value></data>
+  <data name="Handheld_ImportedOneFormat" xml:space="preserve"><value>Go tsentswe konopo e le {0}.</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Molema</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Moja</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Godimo</value></data>
@@ -825,6 +1098,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_Lighting_GuideLed_Brightness" xml:space="preserve"><value>Phatsimo</value></data>
   <data name="Pad_Mapping_MotionSpeed_Name" xml:space="preserve"><value>Lebelo</value></data>
   <data name="Pad_Mapping_MotionAngle_Name" xml:space="preserve"><value>Sekhutlo</value></data>
+  <data name="Settings_CommunityConfigs_Line" xml:space="preserve"><value>PadForge e golagana le di server tsa Steam fela fa o batla, o bula config, o tlhola di config tse di tsentsweng gore di na le dintšhafatso kgotsa o bona setshwantsho sa motshameko. Ga go na telemetry, ga go na account ya Steam.</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>Batla metshameko</value></data>
   <data name="Workshop_Games" xml:space="preserve"><value>Metshameko</value></data>
   <data name="Workshop_NoGamesFound" xml:space="preserve"><value>Ga go metshameko e e bonweng mo lebenkeleng la Steam.</value></data>
@@ -832,6 +1106,16 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Workshop_TimeToday" xml:space="preserve"><value>gompieno</value></data>
   <data name="Workshop_TagAll" xml:space="preserve"><value>Tsotlhe</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>Leka gape</value></data>
+  <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>Porofaele ya Workshop</value></data>
+  <data name="Workshop_DefaultMacroName" xml:space="preserve"><value>Macro ya Workshop</value></data>
+  <data name="Workshop_Command_SetLed" xml:space="preserve"><value>Baya mmala wa lesedi</value></data>
+  <data name="Workshop_Command_ChangePlayerNumber" xml:space="preserve"><value>Fetola nomoro ya motshameki</value></data>
+  <data name="Workshop_Command_BrightnessUp" xml:space="preserve"><value>Phatsimo godimo</value></data>
+  <data name="Workshop_Command_BrightnessDown" xml:space="preserve"><value>Phatsimo tlase</value></data>
+  <data name="Workshop_Command_PowerOff" xml:space="preserve"><value>Tima controller</value></data>
+  <data name="Workshop_Command_QuitGame" xml:space="preserve"><value>Tswa mo motshamekong</value></data>
+  <data name="Workshop_HoldMacroName_Format" xml:space="preserve"><value>{0} (tshwara)</value></data>
+  <data name="Common_ReleaseMacroName_Format" xml:space="preserve"><value>{0} (golola)</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Boloka porofaele</value></data>
   <data name="Macro_Turbo" xml:space="preserve"><value>Turbo</value></data>
   <data name="Macro_TriggerHoldMs_Label" xml:space="preserve"><value>Nako ya go tshwara</value></data>
@@ -852,6 +1136,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Busetsa trigger ya moja</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Tlhola di shaker</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Emisa</value></data>
+  <data name="Mapping_FilterSearch_Tooltip" xml:space="preserve"><value>E bontsha fela mela le di input tse di tsamaisanang. Tobetsa Ctrl+F go kwala fa.</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Go ne go sa kgonege go dira calibration. Baya controller fa fatshe mme o leke gape.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Boloka</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Tswa</value></data>
@@ -867,6 +1152,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Status_StarterImported_Format" xml:space="preserve"><value>Go okeditswe porofaele ya go simolola "{0}".</value></data>
   <data name="Pad_Audio_Crossfeed_Low" xml:space="preserve"><value>Kwa tlase</value></data>
   <data name="Pad_Audio_Crossfeed_Middle" xml:space="preserve"><value>Magareng</value></data>
@@ -874,14 +1160,18 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_Audio_EqCol_Type" xml:space="preserve"><value>Mofuta</value></data>
   <data name="Pad_Audio_EqCol_Q" xml:space="preserve"><value>Q</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>Phimola</value></data>
+  <data name="Pad_Audio_EqImport_Ok_One_Format" xml:space="preserve"><value>Go tsentswe band e le {0} le preamp ya {1:0.#} dB go tswa go {2}.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Ga go a kgonega go bala faele eo: {0}</value></data>
   <data name="About_DuaLib" xml:space="preserve"><value>duaLib</value></data>
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>E seng jaanong</value></data>
+  <data name="Voice_Subtitle" xml:space="preserve"><value>Bua polelwana mme e tobetsa konopo e o ka e mapang. Maekerofouno nngwe le nngwe e PadForge e ka e fitlhelelang e a reetsa.</value></data>
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Ka metlha</value></data>
+  <data name="Voice_ListeningOff" xml:space="preserve"><value>Go reetsa go tswetswe. Go bulele ka fa tlase ga More.</value></data>
   <data name="Voice_NameLabel" xml:space="preserve"><value>Leina</value></data>
+  <data name="Voice_NamePlaceholder" xml:space="preserve"><value>Leina la konopo</value></data>
   <data name="Voice_RegisterButton" xml:space="preserve"><value>Kwadisa</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
@@ -956,6 +1246,10 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ Runtime</value></data>
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Laeborari ya Corsair, e e tsamayang mo teng ga PadForge mme e tshuba didirisiwa tsa Corsair fa iCUE e ntse e dira.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Laeborari ya MSI, e e tsamayang mo teng ga PadForge mme e tshuba didirisiwa tsa MSI fa Mystic Light e ntse e dira.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
   <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
@@ -973,6 +1267,12 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ThemeArtSonicKronos" xml:space="preserve"><value>Setshwantsho sa theme: Sonic mo Setlhaketlhakeng sa Kronos</value></data>
+  <data name="About_ThemeArtHouseCrests" xml:space="preserve"><value>Setshwantsho sa theme: Matshwao a matlo a mane</value></data>
+  <data name="About_ThemeArtEnterpriseModel" xml:space="preserve"><value>Setshwantsho sa theme: Model ya studio ya USS Enterprise</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Disekirini tsa keyboard</value></data>
   <data name="KeyboardScreens_Configure_Color" xml:space="preserve"><value>Sekirini sa mmala…</value></data>
   <data name="KeyboardScreens_Configure_Arx" xml:space="preserve"><value>Arx Control…</value></data>
@@ -987,6 +1287,15 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Tsotlhe di golagane</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>ka Logitech Gaming Software</value></data>
+  <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Go tlhola di driver tsa PadForge tsa PlayStation Bluetooth…</value></data>
+  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Go bala radio ya Bluetooth ya PC e…</value></data>
+  <data name="Ds3Pair_Step_Usb" xml:space="preserve"><value>Go bula controller ka thapo ya yone ya USB…</value></data>
+  <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Go kwala aterese ya Bluetooth ya PC e mo controller…</value></data>
+  <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>Go kwadisa controller le Windows Bluetooth…</value></data>
+  <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Go simolola Bluetooth gape…</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Go golaganya go emisitswe: Windows e ganne go fa PadForge phitlhelelo ya controller kgotsa dithulaganyo tsa Bluetooth. Log ya diagnostics e na le dintlha.</value></data>
+  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Go golaganya go emisitswe: go bala kgotsa go kwala controller kgotsa radio ya Bluetooth go paletswe. Log ya diagnostics e na le dintlha.</value></data>
+  <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Go golaganya go emisitswe ka phoso e PadForge e neng e sa e lebelela. Log ya diagnostics e na le dintlha.</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>mo mogaleng</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>mo sekirining sa V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, ga go na setshwantsho se se tlhophilweng</value></data>
@@ -998,6 +1307,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Bontsha sekirini sa keyboard</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Sekirini</value></data>
   <data name="Common_Pixels" xml:space="preserve"><value>px</value></data>
+  <data name="Common_To" xml:space="preserve"><value>go ya go</value></data>
   <data name="DeviceType_NovintFalcon" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Devices_FalconHandle" xml:space="preserve"><value>Setshwaro</value></data>
   <data name="Devices_GameModPeripheralLights_Format" xml:space="preserve"><value>{0} e baya masedi a sedirisiwa se.</value></data>
@@ -1021,7 +1331,40 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_Falcon_Button3" xml:space="preserve"><value>Konopo 3</value></data>
   <data name="Pad_Falcon_Button4" xml:space="preserve"><value>Konopo 4</value></data>
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
+  <data name="DeviceType_Program" xml:space="preserve"><value>Porograma</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Motshameko</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Letla batho ba ba lebileng stream ya gago ba tshameke ka go kwala mo chat ya yone. PadForge e bala chat o sa tsena mme ga e ke e kwala sepe mo go yone.</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Leina la channel ya gago kgotsa aterese ya yone ya twitch.tv.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Wena fela</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Wena le di-moderator tsa gago</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Wena, dimoderator tsa gago kgotsa babogi ba bangwe ba babedi</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>E emisa taelo e e tshamekang, e phepafatsa mola mme e itlhokomolosa ditaelo tsa chat go fitlha o tswelela.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Tlola</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>E emisa taelo e e tshamekang. E e latelang mo moleng e a simolola.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>E tlosa ditaelo tse di emetseng mo moleng. E e tshamekang e a fetsa.</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>E fedisa taolo e le esi e mmogi a e tsereng ka !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Tsenya leina la channel ya gago.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Go golagana le chat ya {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Go bala chat ya {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Ga go a kgonega go fitlha chat ya {0}. Go leka gape.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch ga e na chat ya {0}. Tlhola leina la channel.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>E emisitswe.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Oketsa aterese e mo OBS jaaka browser source.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Babogi ba tshameka ka go refosana ka !claim mme ba tlola taelo ka !skip. Ditaelo di le 20 tse dintšha di emela mo moleng, mme taelo e tshameka metsotswana e le 10 fela bogolo.</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Lefoko lengwe le lengwe ke konopo mo moleng wa Twitch Chat. Mmogi o le kwala ka letshwao la kgakgamalo.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Babogi ba kwala ! le lefoko mo chat ya stream ya gago, jaaka !jump. Lefoko lengwe le lengwe ke konopo mo moleng wa Twitch Chat, e e mapiwang jaaka input epe. !a500ms e tshwara A ka 500 ms, !a+b e tobetsa tsoopedi, mme !a b e tobetsa nngwe morago ga e nngwe.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Lefoko</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>tlola</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Oketsa</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Mafoko</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>E busetsa lefe le lefe la mafoko a a beilweng pele a o a tlositseng: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left le right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Lefoko le na le ditlhaka le dinomoro di le {0} fela bogolo.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Lefoko le simolola ka tlhaka mme le na le ditlhaka le dinomoro fela.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Lefoko ga le kgone go fela ka nako jaaka 2s kgotsa 500ms, e chat e e balang jaaka nako ya go tshwara.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Go refosana go dirisa claim, accept, release, skip le skipall, ka jalo ga go lefoko le le ka nnang lengwe la one.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Lenaane le tshwara mafoko a le {0} fela bogolo.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Go okeditswe {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} e setse e le mo lenaaneng.</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport le Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 go ya go F1 25</value></data>
   <data name="Telemetry_Game_Codemasters" xml:space="preserve"><value>DiRT Rally 2.0 le metshameko e mengwe ya Codemasters</value></data>
@@ -1041,6 +1384,8 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Telemetry_Formats_ColMax" xml:space="preserve"><value>Bogolo</value></data>
   <data name="Telemetry_Target_Speed" xml:space="preserve"><value>Lebelo (km/h)</value></data>
   <data name="Telemetry_Target_Driving" xml:space="preserve"><value>Go kgweetsa (e seng 0)</value></data>
+  <data name="Macro_ScriptValue" xml:space="preserve"><value>Boleng jwa skripiti</value></data>
+  <data name="Macro_DeviceConnection" xml:space="preserve"><value>Kgolagano ya sedirisiwa</value></data>
   <data name="Telemetry_Channel_SpeedMph" xml:space="preserve"><value>Lebelo (mph)</value></data>
   <data name="Telemetry_Channel_Driving" xml:space="preserve"><value>Go kgweetsa (1 kgotsa 0)</value></data>
   <data name="MacroAction_TriggerEffect_SideRight" xml:space="preserve"><value>Moja (R2)</value></data>
@@ -1063,7 +1408,47 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Nako</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} mo go {1} fa e santse e tshwerwe</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} mo go {1} go fitlhela e emisiwa</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Baya mebala ya dikonopo</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Phepafatsa mebala ya dikonopo</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Phepafatsa mebala yotlhe ya dikonopo</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Phepafatsa mebala ya dikonopo mo maboneng a le {0}</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Phepafatsa mebala ya dikonopo mo leboneng le le {0}</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>Mabone a le {0} a tshuba {1} ka {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>Lebone le le {0} le tshuba {1} ka {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>Mabone a le {0} a tshuba {1} fa e ntse e tshwerwe</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>Lebone le le {0} le tshuba {1} fa e ntse e tshwerwe</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>Mabone a le {0} a tshuba {1} go fitlha a phepafadiwa</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>Lebone le le {0} le tshuba {1} go fitlha le phepafadiwa</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>Mabone a le {0} a tshuba {1}, a nyelela mo {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>Lebone le le {0} le tshuba {1}, le nyelela mo {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Dikonopo</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Mabone otlhe</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Ga go na dikonopo tse di tlhophilweng, ka jalo action ga e tshube sepe.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Mokgwa</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>E sa fetoge</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Go nyelela</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>E nna</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Ka nako e e beilweng</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Fa Trigger ya Macro e ntse e tshwerwe</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Go fitlha e phepafadiwa</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Nako</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Di boloka mebala ya tsone</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Tse dingwe</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, nomoro {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Overlay ya sekirini</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Setshwantsho, timer, nako kgotsa mmala wa lightbar fa godimo ga difensetere tse dingwe, go sa tlhokege sekirini sa keyboard.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Bulela overlay ya sekirini</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Overlay ya sekirini ya PadForge</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Ga go na sepe se se ka bontshiwang ga jaana. Tlhopha se e se bontshang mo tsebeng ya Overlay ya sekirini, ka fa tlase ga Extras.</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Bulela kgotsa tima overlay ya sekirini</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Overlay ya sekirini</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Overlay ga e bontshe sepe.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Overlay e bontsha leina la porofaele e e dirang mme e latela phetogo nngwe le nngwe ya porofaele.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Overlay e bontsha lefelo la porofaele e e dirang mo lenaaneng la diporofaele. Porofaele ya Default ke 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Overlay e bontsha setshwantsho sa porofaele e e dirang, kgotsa leina la yone fa e se na sepe. Porofaele nngwe le nngwe e boloka setshwantsho sa yone.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Overlay e bontsha nako ya letsatsi.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Ditlaleletso</value></data>
+  <data name="Extras_Subtitle" xml:space="preserve"><value>Dikarolo tse o ka di tlhophang. Nngwe le nngwe ga e go kgoreletse go fitlha o e bulela.</value></data>
   <data name="Main_ProfileLabel" xml:space="preserve"><value>Porofaele</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Batla dithulaganyo, didirisiwa le diporofaele</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Batla</value></data>
@@ -1075,7 +1460,10 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Search_Hint_Anywhere_Format" xml:space="preserve"><value>{0} go tswa gongwe le gongwe</value></data>
   <data name="Search_Group_Pages" xml:space="preserve"><value>Ditsebe</value></data>
   <data name="Search_Group_Actions" xml:space="preserve"><value>Ditiro</value></data>
+  <data name="Search_Group_Docs" xml:space="preserve"><value>Dikwalo</value></data>
+  <data name="Search_WhereSeparator" xml:space="preserve"><value>, </value></data>
   <data name="Pad_Section_Sticks" xml:space="preserve"><value>Di stick le di trigger</value></data>
+  <data name="Pad_Section_Motion" xml:space="preserve"><value>Motsamao le go ama</value></data>
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Lesedi le modumo</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Temoso fa go kgweetsa go fitlha bokhutlo</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Go baakanya ditsenyo tsa Flick Stick</value></data>
@@ -1098,6 +1486,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Dinoto le ditaolo</value></data>
   <data name="Pad_Section_Hands" xml:space="preserve"><value>Diatla</value></data>
   <data name="Common_Rename" xml:space="preserve"><value>Fetola leina</value></data>
+  <data name="Common_SeeAll" xml:space="preserve"><value>Bona tsotlhe</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu e ntšhwa</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Tlosa sele ya bofelo</value></data>
   <data name="Menu_EditCell" xml:space="preserve"><value>Fetola sele</value></data>
@@ -1105,21 +1494,46 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Tiro</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Sedirisiwa se</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller yotlhe</value></data>
+  <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Di stick tsoopedi</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Motshameki kgotsa Lefatshe</value></data>
   <data name="Pad_SteamVr_Installed" xml:space="preserve"><value>SteamVR e tsentswe</value></data>
+  <data name="Pad_SteamVr_NotInstalled" xml:space="preserve"><value>SteamVR ga e a tsenngwa</value></data>
+  <data name="Pad_SteamVr_Running" xml:space="preserve"><value>SteamVR e a dira</value></data>
+  <data name="Pad_SteamVr_DriverConnected" xml:space="preserve"><value>SteamVR e a dira, driver e golagane</value></data>
   <data name="Macro_ClearTrigger" xml:space="preserve"><value>Phepafatsa trigger</value></data>
   <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Bulela telemetry mo motshamekong o bo o e lebisa kwa PC e le kwa port e.</value></data>
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Maemo a tlhogo ke mola wa Head Tracker mo go [Didirisiwa]. Golaganya go retologa ga tlhogo le axis ya stick mo karolong ya Dikgolagano ya controller.</value></data>
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Dipalo tse ke mola wa Game Telemetry mo go [Didirisiwa]. Di golaganye mo karolong ya Dikgolagano ya controller kgotsa o di dirise go simolodisa dimacro.</value></data>
+  <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Metswedi</value></data>
+  <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Metshameko e PadForge e sa e itseng</value></data>
+  <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Leina la porofaele fa porofaele e fetoga.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Kopolola aterese</value></data>
+  <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Golaganya founu</value></data>
+  <data name="Extras_WebController_Step1" xml:space="preserve"><value>Baya mogala mo neteweking e e tshwanang le ya PC e.</value></data>
+  <data name="Extras_WebController_Step3" xml:space="preserve"><value>Tlhopha thulaganyo ya controller.</value></data>
+  <data name="Extras_WebController_Phones" xml:space="preserve"><value>Difounu</value></data>
+  <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ga go na megala e e golaganeng.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Founu e e golaganang e bonala fa le mo tsebeng ya Didirisiwa, kwa o e abelang controller teng.</value></data>
+  <data name="Extras_Crosshair_Style_Cross" xml:space="preserve"><value>Sefapano</value></data>
+  <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Sedikologo</value></data>
+  <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Setshwantsho</value></data>
+  <data name="Extras_Crosshair_DotSize" xml:space="preserve"><value>Bogolo</value></data>
+  <data name="Extras_Crosshair_Picture" xml:space="preserve"><value>Setshwantsho</value></data>
+  <data name="Extras_Crosshair_NoPictureChosen" xml:space="preserve"><value>Ga go setshwantsho se se tlhophilweng</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Batla didirisiwa</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Tsotlhe</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Tse dingwe</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Tse di golaganeng</value></data>
+  <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Tse di sa golaganang</value></data>
+  <data name="Devices_NoMatch" xml:space="preserve"><value>Ga go na didirisiwa tse di tsamaisanang.</value></data>
+  <data name="Devices_NotInUse" xml:space="preserve"><value>Ga e dirisiwe</value></data>
+  <data name="Devices_Line_Battery_Format" xml:space="preserve"><value>betri {0}</value></data>
   <data name="Devices_UsedBy" xml:space="preserve"><value>E dirisiwa ke</value></data>
+  <data name="Devices_UsedBy_New" xml:space="preserve"><value>Controller e ntšha</value></data>
   <data name="Devices_SettingsCard" xml:space="preserve"><value>Dithulaganyo</value></data>
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Axis nngwe le nngwe, konopo le sensor</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Ditaolo tsa sone ka maina a diskripiti di a dirisang</value></data>
+  <data name="Devices_Pressed_Format" xml:space="preserve"><value>E tobeditswe: {0}</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Kopolola dintlha</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>Setlamelwa</value></data>
   <data name="Devices_Detail_Type" xml:space="preserve"><value>Mofuta</value></data>
@@ -1131,21 +1545,41 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>GUID ya SDL</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Tlhabololo</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Boloka keyboard e mo PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Boloka mouse e mo PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Boloka touchpad e mo PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows ga e sa tlhole e kwala ka {0}. Fa o ne o sa batle seo, o se ka wa dira sepe mme e tla boa.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows ga e sa tlhole e sutisa sesupi ka {0}. Fa o ne o sa batle seo, o se ka wa dira sepe mme e tla boa.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows ga e sa tlhole e sutisa sesupi ka {0}. Fa o ne o sa batle seo, o se ka wa dira sepe mme e tla boa.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>E e busetsa mo metsotswaneng e le {0}</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>E e busetsa mo motsotswaneng o le {0}</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>E fetola {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Ke PadForge fela e e balang {0} jaanong.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge ga e a kgona go tsaya {0} mo Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} e boetse kwa Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} ga e a kgona go busediwa kwa Windows.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Tsenya HidHide go dirisa touchpad mo PadForge fela.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Simolola enjine go dirisa touchpad mo PadForge fela.</value></data>
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Go le go oketsegileng ka {0}</value></data>
   <data name="Profiles_SaveHereConfirm_Format" xml:space="preserve"><value>A o batla go emisetsa thulaganyo e e bolokilweng mo go "{0}" ka ya jaanong? Leina la yone le metshameko ya yone di a sala.</value></data>
   <data name="Profiles_SaveHereConfirm_Action" xml:space="preserve"><value>Emisetsa</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>fa</value></data>
   <data name="Profiles_Shortcut_On" xml:space="preserve"><value>mo go</value></data>
   <data name="GetProfiles_Title" xml:space="preserve"><value>Bona diporofaele</value></data>
+  <data name="GetProfiles_Intro" xml:space="preserve"><value>Simolola ka porofaele e e setseng e baakantswe, config ya setšhaba kgotsa faele ya porogeramo e nngwe.</value></data>
   <data name="GetProfiles_Starters" xml:space="preserve"><value>Tsa go simolola</value></data>
+  <data name="GetProfiles_Community" xml:space="preserve"><value>Setšhaba</value></data>
+  <data name="GetProfiles_File" xml:space="preserve"><value>Tsenya faele</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Go boloka go oketsa porofaele e e tlwaelegileng e o ka e fetolang.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>E nna</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Gape roromisa controller, Boeletsa kitsiso nako le nako, Itsise fa betri e tletse</value></data>
+  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Home e botsa gangwe ka sedirisiwa sengwe le sengwe se sesha se se sa dirisiweng ke controller ya virtual. E dirise e e direla controller ya virtual, mme E seng jaanong e fedisa kabo ya sedirisiwa seo.</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Fitlha didirisiwa mo metshamekong, Tswelela go fitlha didirisiwa magareng ga go simolola, Ditiriso tse di letleletsweng</value></data>
   <data name="About_Documentation" xml:space="preserve"><value>Dikwalo</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Batla dintšhwafatso</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Batla ditebogo</value></data>
+  <data name="About_ShowAllCredits" xml:space="preserve"><value>Bontsha ditebogo tsotlhe</value></data>
   <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Ga go tebogo e e tsamaelanang le “{0}”.</value></data>
   <data name="AddController_DrivenBy" xml:space="preserve"><value>E laolwa ke</value></data>
   <data name="AddController_ChooseLater" xml:space="preserve"><value>Tlhopha moragonyana</value></data>
@@ -1159,27 +1593,51 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="AddController_Foot" xml:space="preserve"><value>Go fetola mofuta moragonyana, tobetsa chip ya mofuta mo controller. Go tsaya go tobetsa ga le gongwe fela.</value></data>
   <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>Go tlhokega SteamVR. E tsenye go tswa mo Dithulaganyong, ka fa tlase ga Di-driver.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>Go setse go na le controller ya VR. E le nngwe e laola diatla tsoopedi.</value></data>
+  <data name="AddController_Full_Format" xml:space="preserve"><value>PadForge e setse e na le dicontroller tse dintsi tse e ka di tsamaisang, e leng {0}. Phimola e nngwe go oketsa e nngwe.</value></data>
   <data name="Home_FirstRun_Pair" xml:space="preserve"><value>Golaganya controller ya Bluetooth</value></data>
   <data name="Home_FirstRun_Profile" xml:space="preserve"><value>Simolola ka porofaele e e setseng e baakantswe</value></data>
   <data name="Home_FirstRun_DeviceLine_Format" xml:space="preserve"><value>Bluetooth, betri {0}</value></data>
   <data name="Home_FirstRun_Battery_Format" xml:space="preserve"><value>Betri {0}</value></data>
+  <data name="Home_FirstRun_NoDevice" xml:space="preserve"><value>Ga go na controller e e golaganeng</value></data>
+  <data name="Home_FirstRun_NoDeviceLine" xml:space="preserve"><value>E golaganye ka terata kgotsa ka Bluetooth.</value></data>
   <data name="Search_NoResults_Format" xml:space="preserve"><value>Ga go sepe mo PadForge se se tsamaelanang le “{0}”.</value></data>
   <data name="Search_Docs_Format" xml:space="preserve"><value>Batla “{0}” mo dikwalong</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Fokotsa</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Godisa</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Busetsa</value></data>
+  <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ga e sa golagana</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Phimola {0}?</value></data>
+  <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Porofaele le molao wa yone wa go fetoga ka boyone di a tlosiwa. Se ga se kgone go busediwa morago.</value></data>
+  <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Porofaele e a tlosiwa. Se ga se kgone go busediwa morago.</value></data>
   <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Porofaele e ntšhwa</value></data>
   <data name="ProfileDialog_NewDescription" xml:space="preserve"><value>E simolola e se na di-controller. E itsenya ka boyone fa nngwe ya metshameko ya yone e le fa pele.</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Ga go window epe e nngwe e e buletsweng e e bonweng.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Tlosa {0}</value></data>
+  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Polling rate fa porofaele e e butswe</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Fa porofaele e e dira, PadForge e bontsha setshwantsho le mebala ya motshameko. Theme ya gago e boa fa porofaele e nngwe e dira.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Setshwantsho sa motshameko ga se mo PC e.</value></data>
+  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Bulela Community Configs mo Dithulaganyong go bona setshwantsho sa motshameko go tswa kwa Steam.</value></data>
   <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Leina, setshwantsho le mmala wa layer ya motheo mo Shift Layer Flyout le mo moleng wa di-layer.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Leina, setshwantsho le mmala wa layer ya motheo mo Shift Layer Flyout le mo moleng wa di-layer, le gore flyout e di bontsha lobaka lo lo kae.</value></data>
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>E ithutilwe mo go {0}</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Tlhopha se e se bontshang. Ga go sepe se fetogang go fitlha o boloka.</value></data>
+  <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Setshwantsho se ile kwa sekirining sa controller.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Ga go sepe se fitlhang kwa port go fitlha o boloka.</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>E a dira: {0} ya {1}</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Diporofaele tsa go simolola</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Diporofaele tse di setseng di baakantswe tsa mofuta otlhe wa metshameko. Tlhopha nngwe, abela controller epe fela, mme o tshameke.</value></data>
+  <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Fa pele jaanong: {0}, ga go na porofaele e e e beetsweng</value></data>
+  <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Fa pele jaanong: {0}, e e bulang {1}</value></data>
+  <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Fa pele jaanong: {0}, mme ga go na porofaele e e nang le motshameko ga jaana</value></data>
+  <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>Taolo ya kwa ntle</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Launcher kgotsa script e ka fetola diporofaele ka Automation. Porofaele e e fetotsweng ka tsela e e nna go fitlha porogeramo e e lesa kgotsa o fetola diporofaele ka bowena.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation e butswe: diporogeramo di ka fetola diporofaele</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation e butswe: diporogeramo di ka fetola diporofaele le go bala didirisiwa le dithulaganyo</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation e butswe: diporogeramo di ka fetola diporofaele, tsa bala didirisiwa le dithulaganyo, mme tsa romela di input</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation e butswe: diporogeramo di ka fetola diporofaele, tsa romela di input mme tsa fetola dithulaganyo</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} ya {1} di buletswe</value></data>
+  <data name="Extras_Group_Screen" xml:space="preserve"><value>Mo sekirining</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Diporofaele tse di tsentsweng tse di na le diphetolelo tse dintšhwa mo Steam Workshop. Di tsenye gape go tswa mo Bona diporofaele go bona diphetogo.</value></data>
   <data name="Pad_Mappings" xml:space="preserve"><value>Dikgolagano</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>Flyout</value></data>
@@ -1189,12 +1647,44 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Pad_Shift_Flyout_Tooltip" xml:space="preserve"><value>Fa layer e ntse e dira e tshola flyout mo sekirining go fitlha layer e fetoga. Metsotswana e le 2 e e bontsha fa layer e simolola, e bo e nyelela ka bosi. Ka Le ka motlha, layer e ga e bontshe flyout, mme Base le yona ga e bontshe flyout fa layer e fela.</value></data>
   <data name="Pad_Shift_Flyout_Base_Tooltip" xml:space="preserve"><value>Metsotswana e le 2 e bontsha leina la Base fa shift layer e fela. Ka Le ka motlha, Base ga e bontshe flyout.</value></data>
   <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Ditshwantsho (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="Extras_Crosshair_PictureSize" xml:space="preserve"><value>Bogolo</value></data>
+  <data name="Extras_Crosshair_Width" xml:space="preserve"><value>Bophara</value></data>
+  <data name="Extras_Crosshair_Height" xml:space="preserve"><value>Bogodimo</value></data>
+  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Mmala</value></data>
+  <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>Ga go setshwantsho se se ka bontshiwang</value></data>
+  <data name="Extras_Magnifier_Shape" xml:space="preserve"><value>Sebopego</value></data>
+  <data name="Extras_Magnifier_Shape_Circle" xml:space="preserve"><value>Sedikologo</value></data>
+  <data name="Extras_Magnifier_Size" xml:space="preserve"><value>Bogolo</value></data>
+  <data name="Extras_Magnifier_Width" xml:space="preserve"><value>Bophara</value></data>
+  <data name="Extras_Magnifier_Height" xml:space="preserve"><value>Bogodimo</value></data>
+  <data name="Extras_Magnifier_SpotlightSize" xml:space="preserve"><value>Bogolo jwa sedikologo</value></data>
+  <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Lefifi</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>E bontsha “{0}” mo {1}.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Enjine e emisitswe. Pad e bonala fa e simolola.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad e ntšha</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Sepe</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad e e tlositsweng</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Leina la pad</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Khopi ya {0}</value></data>
   <data name="Pad_Audio_Crossfeed_Bs2bDefault" xml:space="preserve"><value>Default ya bs2b</value></data>
   <data name="FlydigiScreen_Subtitle" xml:space="preserve"><value>Ga go sepe se fitlhang kwa taolong go fitlha o romela.</value></data>
   <data name="FlydigiScreen_Fit_Label" xml:space="preserve"><value>Lekanya</value></data>
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Tlatsa sekirini</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Bontsha setshwantsho sotlhe</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Atolosa go lekana le sekirini</value></data>
+  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Ditshwantsho (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="FlydigiScreen_Send" xml:space="preserve"><value>Romela</value></data>
+  <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>E a simolola…</value></data>
+  <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>E fetola controller…</value></data>
+  <data name="FlydigiScreen_Step_Writing_Format" xml:space="preserve"><value>E romela setshwantsho… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Finishing" xml:space="preserve"><value>E a fetsa…</value></data>
+  <data name="FlydigiScreen_Step_HandingBack" xml:space="preserve"><value>E busetsa controller kwa Windows…</value></data>
+  <data name="FlydigiScreen_Done_Serial" xml:space="preserve"><value>E romeletswe. Controller e bontsha setshwantsho fa e sena go simolola gape.</value></data>
+  <data name="FlydigiScreen_Done_Apex4" xml:space="preserve"><value>E romeletswe. Controller e bontsha setshwantsho.</value></data>
+  <data name="FlydigiScreen_Fail_NotWired" xml:space="preserve"><value>Golaganya controller ka terata. Sekirini sa yone se amogela setshwantsho ka USB fela.</value></data>
+  <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Sekirini se ganne setshwantsho. Romela gape.</value></data>
+  <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Setshwantsho se setse se romelwa kwa controller e. Leta go fitlha se fela.</value></data>
+  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Setshwantsho se sa ntse se romelwa kwa controller. Emisa go romela?</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
@@ -1207,26 +1697,48 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Mapping_Gate2_Tooltip" xml:space="preserve"><value>Tsenyo ya bobedi e motswedi o le one o e emetseng.</value></data>
   <data name="Mapping_Gate_Pick" xml:space="preserve"><value>Fetola tsenyo</value></data>
   <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>E tlhopha tsenyo e nngwe e e emelwang.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Sebopego sa deadzone</value></data>
+  <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>E timile</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Deadzone ya teng</value></data>
+  <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Fa tlase ga bokana jo jwa motsamao, input e balwa jaaka e le bogareng.</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Web pad e o e itiretseng e boloka sekgala sa setlhopha sengwe le sengwe go tswa mo moseleng o o gaufi wa sekirini se se atlhameng go feta, jaaka di-overlay tsa RetroArch di tsamaisa dikarolo tsa tsone tse pedi. E badilwe fela jaaka tshedimosetso, ga go na khoutu ya GPL e e romelwang.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Boloka khopi…</value></data>
+  <data name="Settings_ThemeEdit" xml:space="preserve"><value>Fetola thimi</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Tlosa mo lenaneong. Faele e sala fa e leng gone.</value></data>
+  <data name="Settings_ThemeMissing" xml:space="preserve"><value>Faele ga e a bonwa</value></data>
+  <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Ga e kgone go balwa</value></data>
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Faele ya “{0}” ga e yo kgotsa ga e kgone go balwa. PadForge e bontsha Lefifi go fitlha e boa.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Faele ya “{0}” ga e na setlhogo sa PadForge. PadForge e bontsha Lefifi go fitlha e nna le sone.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Dithimi tsa PadForge (*.pftheme)|*.pftheme</value></data>
+  <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Faele eo ga se thimi ya PadForge.</value></data>
+  <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ga e kgone go bala faele eo.</value></data>
+  <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ga e kgone go bona faele eo.</value></data>
+  <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>Ga se thimi</value></data>
+  <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>Thimi ga e a kgona go bolokwa. {0}</value></data>
+  <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Thimi e ntšha</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>Leina</value></data>
   <data name="ThemeBuilder_DefaultName" xml:space="preserve"><value>Thimi ya me</value></data>
   <data name="ThemeBuilder_Base" xml:space="preserve"><value>Motheo</value></data>
   <data name="ThemeBuilder_BaseTip" xml:space="preserve"><value>Motheo o thimi e theilweng mo go one. Thimi ya lefifi e na le mokwalo o o phatsimang, mme thimi ya lesedi e na le mokwalo o o lefifi.</value></data>
   <data name="ThemeBuilder_Picture" xml:space="preserve"><value>Setshwantsho</value></data>
   <data name="ThemeBuilder_FromGame" xml:space="preserve"><value>Go tswa mo motshamekong wa Steam…</value></data>
+  <data name="ThemeBuilder_FromFile" xml:space="preserve"><value>Go tswa mo faeleng…</value></data>
   <data name="ThemeBuilder_NoPicture" xml:space="preserve"><value>Ga go setshwantsho</value></data>
+  <data name="ThemeBuilder_Fetching" xml:space="preserve"><value>E tsaya setshwantsho go tswa kwa Steam…</value></data>
   <data name="ThemeBuilder_NoArt" xml:space="preserve"><value>Steam ga e na setshwantsho se se namileng sa motshameko o.</value></data>
+  <data name="ThemeBuilder_SearchFailed" xml:space="preserve"><value>Ga e a kgona go fitlha kwa Steam. Tlhola kgolagano ya gago.</value></data>
   <data name="ThemeBuilder_Position" xml:space="preserve"><value>Maemo</value></data>
   <data name="ThemeBuilder_PositionTip" xml:space="preserve"><value>E tsamaisa setshwantsho kwa godimo kgotsa kwa tlase mo fensetereng ya sone.</value></data>
   <data name="ThemeBuilder_ShowLogo" xml:space="preserve"><value>Bontsha logo ya motshameko</value></data>
+  <data name="ThemeBuilder_Colors" xml:space="preserve"><value>Mebala</value></data>
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Tsamaisana le setshwantsho</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>E tsaya mebala e mene mo setshwantshong.</value></data>
+  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Tlhopha mmala</value></data>
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Ditshwantsho (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Difaele tsotlhe (*.*)|*.*</value></data>
+  <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge ga e kgone go bala faele eo jaaka setshwantsho.</value></data>
+  <data name="ThemeBuilder_GameCredits_Format" xml:space="preserve"><value>Setshwantsho: setshwantsho sa laeborari ya Steam sa {0}.</value></data>
+  <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge e tsamaya go tswa mo {0}.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge ga e kgone go bala setshwantsho sa Steam sa motshameko o.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Tswelela o romela</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} e kgaoganye. {1} ga e sa na sedirisiwa.</value></data>
@@ -1241,18 +1753,44 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>E go emetse</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Ditiragalo</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Dirolola</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge ga e a kgona go boloka faele.</value></data>
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Ga go na plugin e e dirang.</value></data>
+  <data name="Plugins_TestController" xml:space="preserve"><value>Leka controller</value></data>
   <data name="Plugins_Replay_File_Format" xml:space="preserve"><value>{0}, boleele {1}</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Tshameka</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Boeletsa</value></data>
   <data name="Plugins_Replay_Position_Format" xml:space="preserve"><value>{0} ya {1}</value></data>
+  <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>PadForge ga e a kgona go bala {0}.</value></data>
+  <data name="Plugins_Add" xml:space="preserve"><value>Oketsa plugin…</value></data>
+  <data name="Plugins_Add_Filter" xml:space="preserve"><value>Diporograma le diskripiti|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Difaele tsotlhe|*.*</value></data>
+  <data name="Plugins_Approve" xml:space="preserve"><value>Dumelela mme o simolole gape…</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>E simolola le enjine</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>E tlhatlhoba faele pele e simolola</value></data>
+  <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>E tswile ka khoutu {0}. E simolola gape morago ga {1} s.</value></data>
+  <data name="Plugins_State_Retry_Format" xml:space="preserve"><value>Ga e a simolola. E leka gape morago ga {0} s.</value></data>
+  <data name="Plugins_Refused_Missing" xml:space="preserve"><value>Ga e a simolola: faele ga e teng</value></data>
+  <data name="Plugins_Refused_NoProgram" xml:space="preserve"><value>Ga e a simolola: Windows ga e na porogeramo ya mofuta o wa faele</value></data>
+  <data name="Plugins_Refused_ProgramMissing" xml:space="preserve"><value>Ga e a simolola: porogeramo e e bulang mofuta o wa faele ga e teng mo PC e</value></data>
+  <data name="Plugins_Refused_NeedsAdministrator" xml:space="preserve"><value>Ga e a simolola: e kopa ditshwanelo tsa administrator</value></data>
+  <data name="Plugins_Refused_Failed_Format" xml:space="preserve"><value>Ga e a simolola: Windows e ganne ka phoso {0}</value></data>
+  <data name="Plugins_Refused_Other" xml:space="preserve"><value>Ga e a simolola</value></data>
+  <data name="Plugins_Log_Started" xml:space="preserve"><value>E simolotse</value></data>
+  <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Oketsa plugin</value></data>
+  <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Dumelela plugin gape</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Porogeramo e e tla dira ka ditshwanelo tsa administrator tsa PadForge nako nngwe le nngwe fa enjine e dira.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Faele e fetogile fa e sale o e dumelela. Porogeramo e e tla dira ka ditshwanelo tsa administrator tsa PadForge nako nngwe le nngwe fa enjine e dira.</value></data>
+  <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Faele: {0}</value></data>
+  <data name="Plugins_Confirm_Add" xml:space="preserve"><value>Oketsa plugin</value></data>
+  <data name="Plugins_Confirm_Approve" xml:space="preserve"><value>Dumelela</value></data>
+  <data name="Plugins_NotRead_Format" xml:space="preserve"><value>PadForge ga e kgone go bala {0}.</value></data>
+  <data name="Plugins_Already_Format" xml:space="preserve"><value>{0} e setse e le mo lenaneong.</value></data>
+  <data name="Plugins_Full" xml:space="preserve"><value>PadForge e tsamaisa go fitlha di-plugin di le 16. Tlosa nngwe go oketsa e nngwe.</value></data>
   <data name="Plugins_Status_Format" xml:space="preserve"><value>Diplugin tse di dirang: {0}. Didirisiwa tse di di okeditseng: {1}.</value></data>
   <data name="Plugins_Problem_Failed_Format" xml:space="preserve"><value>{0} e emile morago ga go palelwa makgetlo a matlhano.</value></data>
   <data name="Plugins_Problem_Changed_Format" xml:space="preserve"><value>{0} e fetogile fa e sale o e letla.</value></data>
   <data name="Plugins_Problem_Refused_Format" xml:space="preserve"><value>{0} ga e a kgona go simolola.</value></data>
   <data name="Plugins_Problem_Restarting_Format" xml:space="preserve"><value>{0} e emile mme e tla simolola gape ka bonako.</value></data>
+  <data name="Plugins_Row_Signed_Format" xml:space="preserve"><value>E saenilwe ke {0}.</value></data>
   <data name="Plugins_Kit" xml:space="preserve"><value>Sephuthelo sa plugin</value></data>
   <data name="Plugins_Kit_Save" xml:space="preserve"><value>Boloka sephuthelo sa plugin…</value></data>
   <data name="Plugins_Kit_Note" xml:space="preserve"><value>Kaelo ya lediri lengwe le lengwe, tiragalo nngwe le nngwe le mofuta mongwe le mongwe wa thulaganyo, skripiti ya go aga plugin ya C#, le plugin e e tshwanang ya AutoHotkey, Python le PowerShell.</value></data>
@@ -1409,6 +1947,9 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>Tobetsa “{0}”</value></data>
   <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>{0} e batla go go bontsha {1}</value></data>
   <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>Mo {0}.</value></data>
+  <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>E simolotswe ke {0}</value></data>
+  <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>E saenilwe ke {0}.</value></data>
+  <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>E simolotswe ke porogeramo e PadForge e sa kgonang go e itse.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>E baya {0} go {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>E reetsa mo neteweking, gore didirisiwa tse dingwe di kgone go fitlhelela PC e.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>tsenyo ya UDP ya Head Tracking</value></data>
@@ -1423,10 +1964,20 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Automation_Prompt_Import_Title" xml:space="preserve"><value>Tlisa porofaele</value></data>
   <data name="Automation_Prompt_Import_Description" xml:space="preserve"><value>Tsenya faele ya porofaele go tswa mo porogerameng e nngwe, morago o bone se se tlileng.</value></data>
   <data name="Automation_Asked_Repeated_Format" xml:space="preserve"><value>{0}, makgetlo: {1}</value></data>
+  <data name="Automation_Library_AutoHotkey" xml:space="preserve"><value>AutoHotkey v2</value></data>
+  <data name="Automation_Library_AutoHotkey_Filter" xml:space="preserve"><value>Diskripiti tsa AutoHotkey v2 (*.ahk)|*.ahk</value></data>
+  <data name="Automation_Library_Python" xml:space="preserve"><value>Python</value></data>
+  <data name="Automation_Library_Python_Filter" xml:space="preserve"><value>Diskripiti tsa Python (*.py)|*.py</value></data>
+  <data name="Automation_Library_PowerShell" xml:space="preserve"><value>PowerShell</value></data>
   <data name="Automation_Request_Allow" xml:space="preserve"><value>Letla</value></data>
   <data name="Automation_Request_Deny" xml:space="preserve"><value>Se letle</value></data>
   <data name="Automation_Request_NotNow" xml:space="preserve"><value>E seng jaanong</value></data>
   <data name="Automation_Request_Show" xml:space="preserve"><value>Bontsha</value></data>
+  <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Kgato {0} ya {1}.</value></data>
+  <data name="Automation_Pointer_ClickToGoOn" xml:space="preserve"><value>E tobetse go tswelela.</value></data>
+  <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>Bula {0}.</value></data>
+  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Bula More.</value></data>
+  <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Tlhopha {0}.</value></data>
   <data name="Automation_Request_From_Format" xml:space="preserve"><value>Go tswa go {0}</value></data>
   <data name="Automation_Request_FromClaimed_Format" xml:space="preserve"><value>Go tswa go {1}, e e ipitsang “{0}”</value></data>
   <data name="Automation_Request_FromClaimedOnly_Format" xml:space="preserve"><value>Go tswa mo porogerameng e e ipitsang “{0}”</value></data>
@@ -1443,10 +1994,15 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="ControllerDatabase_BuiltInUpdatedFrom_One_Format" xml:space="preserve"><value>E agetswe mo teng: dimapo di le {1}, khopi ya setšhaba ya {2}. E tsentswe {3} go tswa kwa {4}: mola o mošwa o le {0}.</value></data>
   <data name="ControllerDatabase_NothingChanged" xml:space="preserve"><value>Database ya setšhaba ga e a fetoga fa e sale e ntšhafatswa la bofelo.</value></data>
   <data name="ControllerDatabase_NothingChangedAt_Format" xml:space="preserve"><value>Faele kwa {0} ga e a fetoga fa e sale e ntšhafatswa la bofelo.</value></data>
+  <data name="ControllerDatabase_NoNetwork_Format" xml:space="preserve"><value>Ga e a kgona go fitlhelela GitHub: {0}</value></data>
+  <data name="ControllerDatabase_NoNetworkAt_Format" xml:space="preserve"><value>Ga e a kgona go fitlhelela {0}: {1}</value></data>
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>dipalo</value></data>
+  <data name="Mapping_MouseTravelCentering_Off" xml:space="preserve"><value>E timile</value></data>
+  <data name="Mapping_MouseTravelReturnTime" xml:space="preserve"><value>Nako ya go boa</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Ka metlha</value></data>
   <data name="Mapping_MouseTravelSteer_Held" xml:space="preserve"><value>Fa o ntse o tshwara mme e boele bogareng</value></data>
   <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Konopo e e letlang mouse go kgweetsa, mo sedirisiweng sefe kgotsa sefe sa slot e. Fa go sa tlhophiwa sepe, mouse e kgweetsa ka metlha.</value></data>
+  <data name="Mapping_MouseTravelSmoothing" xml:space="preserve"><value>Go boreledisa</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Server le client ya Model Context Protocol tse di fa morago ga kgolagano ya mothusi le PadForge.exe --mcp, ka Model Context Protocol a Series of LF Projects, LLC.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
@@ -1454,17 +2010,114 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Didirisiwa di le {0} di golagane: {1}</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>E okeditswe ke {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Dithulaganyo tsa {0}</value></data>
+  <data name="Plugins_Input_Pick" xml:space="preserve"><value>Tlhopha</value></data>
+  <data name="Plugins_Input_Press" xml:space="preserve"><value>Tobetsa taolo…</value></data>
+  <data name="Plugins_Input_None" xml:space="preserve"><value>Ga e a tlhophiwa</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>E a dira.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>E a dira, ka seatla.</value></data>
+  <data name="Plugins_TC_Pattern_Circle" xml:space="preserve"><value>Sedikologo</value></data>
+  <data name="Plugins_TC_PressButtons" xml:space="preserve"><value>Tobetsa dikonopo</value></data>
+  <data name="Plugins_TC_TurnDpad_Help" xml:space="preserve"><value>Ka lebaka le le tshwanang.</value></data>
+  <data name="Plugins_TC_Controllers" xml:space="preserve"><value>Dicontroller</value></data>
+  <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Ka seatla</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Baya letshwao mo rekotong</value></data>
   <data name="Mapping_MouseTravelCounts_Tooltip_Dpi" xml:space="preserve"><value>Fa DPI ya mouse e beilwe mo phaneleng ya sedirisiwa sa yone, motsamao o bontshiwa gape ka disentimitara.</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Fa o ntse o tshwara mme e nne foo</value></data>
+  <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>Boela bogareng</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
+  <data name="Mapping_Preview_Moving" xml:space="preserve"><value>O bona ponelopele. Tsamaisa mouse ya gago.</value></data>
+  <data name="Mapping_Preview_At_Format" xml:space="preserve"><value>Mo {0}</value></data>
+  <data name="Mapping_Preview_Right" xml:space="preserve"><value>{0}% moja</value></data>
+  <data name="Mapping_Preview_Left" xml:space="preserve"><value>{0}% molema</value></data>
+  <data name="Mapping_Preview_Up" xml:space="preserve"><value>{0}% godimo</value></data>
+  <data name="Mapping_Preview_Down" xml:space="preserve"><value>{0}% tlase</value></data>
+  <data name="Mapping_Preview_Center" xml:space="preserve"><value>bogareng</value></data>
+  <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>E tsamaya fa {0} e ntse e tshwerwe.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI ya mouse</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Dipalo tse mouse e di bolelang mo intšheng nngwe le nngwe e e tsamayang, jaaka software ya modiri wa yone e di beile.</value></data>
   <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Fa DPI e beilwe, Motsamao wa mouse o bontsha motsamao wa one gape ka disentimitara. 0 e raya gore ga e a bewa.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Sekirini se bontsha didirisiwa tse di mapilweng tse di sa golaganang, ka maina a tsebe ya Didirisiwa e a bontshang, mme se re Tsotlhe di golagane fa go sa tlhaele sepe.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay e bontsha didirisiwa tse di mapilweng tse di sa golaganang, ka maina a tsebe ya Didirisiwa e a bontshang, mme e re Tsotlhe di golagane fa go sa tlhaele sepe.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay ya sekirini {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Oketsa overlay</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Ga go setshwantsho se se tlhophilweng.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Ga go na mmala wa lightbar ya DualShock 4 kgotsa DualSense o o ka bontshiwang.</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Bulela kgotsa tima overlay ya sekirini {0}</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>E bulela kgotsa e tima Touch Controller mo porofaeleng e e dirisiwang. E baakanye mo tsebeng ya Touch Controller.</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>E bontsha pad ya Touch Controller fa macro e e ntse e tshwerwe. E baakanye mo tsebeng ya Touch Controller.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Rulaganya</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Dikonopo</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Go dirilwe</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Tobetsa</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>E lekanyeditswe sekirini se. Sutisa taolo go e rulaganya fa.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Oketsa bonnye taolo e le nngwe pele.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Pad e tshwara ditaolo di le {0} fela bogolo.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad ga e a bolokwa.</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, faele ya {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>E fetoga porofaele {0}.</value></data>
+  <data name="Import_NeedsALook" xml:space="preserve"><value>E tlhoka go tlhatlhobiwa</value></data>
+  <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Faele e ga e mape sepe se PadForge e ka se dirisang.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Fa o sena go bula porofaele e, abela controller ya gago mo di slot tsa yone mo tsebeng ya Didirisiwa.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Diporofaele</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ga e a kgona go bala faele eo.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Faele eo e kgolo thata go ka nna porofaele.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Faele eo ga se porofaele ya PadForge, reWASD, DS4Windows kgotsa DSX.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Faele eo ga e mo format ya reWASD e PadForge e e balang, schema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge ga e itse input e: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge ga e itse output e: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge ga e na taelo e e ntseng jalo: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Controller ya virtual ga e na konopo e e ntseng jalo: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Macro ga e kgone go tobetsa {0}. Mola o o fa tlase ga Mappings o a kgona.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Jitter le go roroma ga stick ga di a fetisiwa.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Dintlha tsa actuation ya dikonopo tsa analog ga di a fetisiwa.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge e bala di stick di le pedi, mme se se bua ka ya boraro.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Go etsisa lebili la go kgweetsa ga go a fetisiwa. Mapa lebili ka fa tlase ga Mappings.</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Thulaganyo e ga e a fetisiwa: {0}</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Bonako jwa motsamao kgotsa flick ga di a fetisiwa.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tse ga di a fetisiwa. Di baakanye ka fa tlase ga Motsamao le go ama.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ga e fe unit ya se, ka jalo PadForge e dirisa ya yone.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX ga e kwale binding e e ntseng jaana, ka jalo faele e fetotswe kwa ntle ga DSX.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge e boloka {0} mo dithulaganyong tsa app ya yone, kwa ntle ga porofaele epe.</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Simolola porogeramo</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>tshwara</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Mapo ya konopo {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Selo {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Kwa {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>E abela {0} di slot tsa yone fa e bulwa.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>E abela {0} le {1} di slot tsa yone fa e bulwa.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Dikonopo tsa yone di dira tse fa di tobediwa: {0}.</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Go fitlha o tobetsa gape</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} go ya go {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>E simolola porogeramo e fa e bulwa: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD e fitlhile controller e mo metshamekong. Bulela Hide from Games ya yone mo tsebeng ya Didirisiwa.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ga e na thulaganyo e e ntseng jalo: {0}</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Controller ya virtual ya Xbox ga e na motion. Tlhopha mofuta wa controller wa PlayStation kgotsa Nintendo go romela motion.</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Lebili</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Tswala keyboard</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Goga go sutisa keyboard</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Dikonopo</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Sekgala</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Kwala</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Kwala ka molema</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Kwala ka moja</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Sekgala</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Tswala</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Matshwao</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Tshitshinyo</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Tshwara: ditlhaka tse dikgolo</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Tshwara: dinomoro</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Tshwara: dikonopo</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Tshwara: sutisa</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Bontsha kgotsa fitlha</value></data>
   <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>E e fetileng</value></data>
   <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>E tlhopha sele e e kafa molema, e tlola disele tse di senang sepe.</value></data>
@@ -1475,6 +2128,23 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Thulaganyo</value></data>
   <data name="Menu_WordSuggestions" xml:space="preserve"><value>Ditshitshinyo tsa mafoko</value></data>
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Tsebe ya matshwao</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Keyboard ya mo sekirining</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Sekgala</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Tswala</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Tsebe ya matshwao</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Sutisa kwa godimo</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Sutisa kwa tlase</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Sutisa kwa molema</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Sutisa kwa moja</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Tshitshinyo {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Sutisa keyboard (Tshwara)</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Tlhopha bophirima</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Tlhopha bokone</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Tlhopha botlhaba</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Tlhopha borwa</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Ditlhaka tse dikgolo le matshwao (Tshwara)</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, letsogo la molema</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, letsogo la moja</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E bula kgotsa e tswala menu ka bonako fa Opens With e tobetswa.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E bula kgotsa e tswala menu fa Opens With e lesiwa.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>E tswetswe. Ga go na porogeramo e e ka fitlhelelang PadForge.</value></data>
@@ -1515,15 +2185,21 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge e tlositswe mo porogeramong e. Bokgoni jwa yone bo a sala, ka gonne {0} e bala bokgoni go tswa mo foldareng e e tshwanang.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ga e kgone go bala dithulaganyo mo {0}, ka jalo ga e itse gore a PadForge e okeditswe.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>E okeditswe. PadForge ga e a kgona go bala foldara ya bokgoni jwa yone.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Bathusi ba bangwe</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Kopolola molaetsa</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>E kopolotswe.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Ga e a kopololwa. Windows ga e a letla PadForge go dirisa clipboard.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Diporogeramo tse di letleletsweng</value></data>
-  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Porogeramo e e batlang Read kgotsa go feta e botsa gangwe, la ntlha fa e golagana, mme e newa legato le e le kopang, go fitlha kwa legatong le le kwa godimo. Mothusi yo o mo okelelang kwa godimo o letleletswe ka seo.</value></data>
+  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Porogeramo e e batlang Bala kgotsa go feta e botsa gangwe, la ntlha fa e golagana, mme e newa legato le e le kopang, go fitlha kwa legatong le le kwa godimo. Mothusi yo o mo okelelang kwa godimo o letleletswe ka seo.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>E golagane jaanong.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>E dirisitswe la bofelo {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Ga e ise e dirisiwe.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>E golagane: {0}. Tobetsa go bula Automation.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Mo PC e: {0}. Go tswa mo web: {1}. Tobetsa go bula Automation.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>E golagane go tswa mo web: {0}. Tobetsa go bula Automation.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapo ya SDL</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Go tswa kwa</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Joystick. SDL ga e na mapo ya yone.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Joystick. PadForge e e bala e le tala, ka jalo mapo ya SDL ga e dirisiwe.</value></data>
@@ -1614,8 +2290,9 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Se se fetola kafa {0} e balwang ka teng. Ga e mo controller epe, ka jalo ga go mela e e fetogang.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Ditsela tse dikhutshwane tsa porofaele tse di balang {0} di boloka ditsenyo tse di neng di beetswe tsone.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Mola o bolokwa e le wa gago mo PadForge.xml mme o tsewa pele ga metswedi yotlhe e mengwe mo sedirisiweng se. Tlosa wa me e busetsa mola wa kgale le mela ya kgale.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Mela e bolokwa e le ya gago mo PadForge.xml mme e tsewa pele ga metswedi yotlhe e mengwe mo didirisiweng tsa yone. Phepafatsa, ka fa tlase ga More ya mola wa Controller Database, e a e tlosa.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Mela e bolokwa e le ya gago mo PadForge.xml mme e tsewa pele ga metswedi yotlhe e mengwe mo didirisiweng tsa yone. Phepafatsa, ka fa tlase ga More ya mola wa Database ya dicontroller, e a e tlosa.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Mela ya Windows: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Mola o le {0:N0} wa Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Mela yotlhe e le {0:N0} e tla okediwa. PadForge e boloka mela ya gago go fitlha go {1:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>O tla okediwa. PadForge e boloka mela ya gago go fitlha go {1:N0}.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Mela ya gago e e bolokilweng jaanong: {0:N0}. Ka jalo e e tla okediwang: {1:N0}, e e sa okediweng: {2:N0}.</value></data>
@@ -1636,9 +2313,14 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Mela ya gago</value></data>
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Mela e o e okelelang fano, kgotsa o e kgomaretsang mo karateng ya Mapo ya SDL ya sedirisiwa, e tsewa pele ga metswedi yotlhe e mengwe mo didirisiweng tsa yone mme e nna morago ga go busetsa.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Oketsa mela go tswa mo faeleng kgotsa clipboard…</value></data>
+  <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Mela e le {0:N0}, ya gago e tla pele ga metswedi e mengwe yotlhe.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>Mola o le {0:N0}, wa gago o tla pele ga metswedi e mengwe yotlhe.</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Ga go sepe ga jaana.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>E a dirisiwa ka bonako.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Tsenya go tswa kwa</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS fela. Go tswa kwa atereseng e e seng ya setšhaba, PadForge e tsaya mela e mešwa fela.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Fetola…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Dirisa faele ya setšhaba</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Bulela</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Bathusi mo inthaneteng</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tonele</value></data>
@@ -1678,6 +2360,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>E letleletswe {0}, ga e ise e dirisiwe.</value></data>
   <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Tlosa tetla</value></data>
   <data name="Web_Footnote" xml:space="preserve"><value>PadForge e tsenya porogeramo ya tonele fela bakeng sa ChatGPT Secure MCP Tunnel. Mothusi wa inthanete o dira ka legato le le kwa godimo.</value></data>
+  <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Letla {0} go dira le PadForge go tswa mo web?</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>Go tsena ga yone go boela kwa {0}.</value></data>
   <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>E ipitsa {0}.</value></data>
   <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Tobetsa Letla fela fa tsebe ya yone ya go tsena e bontsha khoutu e:</value></data>
@@ -1700,6 +2383,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>E a tsenngwa…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge ga e a kgona go e tlhatlhoba: {0}</value></data>
   <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Tsenya e baya laeborari ya PadForge kwa puo eo e e bonang teng. Skripiti e e e tsenyang e bala didirisiwa mme e laola dimapo ka legato le le kwa godimo.</value></data>
+  <data name="Extras_More_Scripts" xml:space="preserve"><value>Boloka laeborari gongwe le gongwe</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Dikhopi tse di tsentsweng</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Tlosa tsotlhe</value></data>
   <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>E tlositswe.</value></data>
@@ -1710,12 +2394,18 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Diskripiti di bitsa ditaolo tsa yone {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Diskripiti di bitsa dikonopo tsa yone KeyA, KeySpace, KeyLeftShift le tse di jalo, mme konopo nngwe le nngwe ka khoutu ya yone, Vk0 go ya go Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} mo neteweking e go tswa kwa {1}</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Fitlhelela PadForge go tswa mo neteweking e?</value></data>
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} e boile</value></data>
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Didirisiwa di le {0} di boile: {1}</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Bontsha mo foldareng</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} e simolotse mme ga e a ka ya golagana le PadForge.</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>E fetotswe</value></data>
+  <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge ga e a kgona go bala dithulaganyo tsa yone: {0}.</value></data>
+  <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Faele ya yone e fetogile fa e ntse e dira</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Aterese</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge e amogela aterese ya ditlhaka go fitlha go 2 048 e e simololang ka https:// mme e bolela host, mo kgorong ya ka metlha, e se na leina la modirisi, lefoko la sephiri kgotsa karolo morago ga #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Fitlhelela PadForge go tswa mo inthaneteng</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Fitlhelela PadForge go tswa mo web?</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Kgoro</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Fetola…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Dikopo le senotlolo sa tsone di kgabaganya neteweke e di sa sirelediwa ka khoutu. Molao wa Windows Firewall o PadForge e o dirang wa kgoro e o bolela dineteweke tsa poraefete fela.</value></data>
@@ -1728,19 +2418,69 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Net_Keys_Label" xml:space="preserve"><value>Bathusi mo neteweking e</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Senotlolo sa yone se dirilwe {1}, se dirisitswe la bofelo {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Senotlolo sa yone se dirilwe {1}, ga se ise se dirisiwe.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>gompieno ka {0}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>ka {0}</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Leina</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Legato</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Dira senotlolo</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>E fe leina.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge e boloka disenotlolo tsa neteweke di le {0} fela bogolo. Tlosa sengwe pele.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Senotlolo sa {0}</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Senotlolo</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Se o se kgomaretsang</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Se dire mo terminal mo PC e nngwe.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Tlhogo</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Go dirilwe</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Fetola kgoro</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Tlhopha kgoro go tloga ka 1024 go ya go 49151. Aterese e e bolokilweng ya mothusi mongwe le mongwe e bolela kgoro, ka jalo oketsa mongwe le mongwe gape morago ga phetogo.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Kwala kgoro go tloga ka 1024 go ya go 49151.</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>PadForge yotlhe</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>E laola didirisiwa tsa yone le {0}. E sa ntse e bala sedirisiwa sengwe le sengwe.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>E laola didirisiwa tsa yone fela. E sa ntse e bala sedirisiwa sengwe le sengwe.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Ditaelo tse di tswang mo moleng wa ditaelo di sa ntse di fitlhelela PadForge, jaaka di dira mo porogerameng nngwe le nngwe.</value></data>
+  <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>E kopa go laola didirisiwa tsa yone fela.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>E kopa gangwe. O ka e tlosa kgotsa wa fetola phitlhelelo ya yone mo tsebeng ya Automation.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Tlhopha didirisiwa</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Ga go na didirisiwa mo tsebeng ya Didirisiwa.</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Morago oketsa tunnel e mo ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Bula ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge e boloka senotlolo se kwadilwe ka khoutu ya sephiri e le sa gago fela. Lebokose le le se nang sepe le a se lebala. ChatGPT e dira ka legato le le kwa godimo.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Araba go tswa mo sedirisiweng se sengwe</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Araba dipotso tsa PadForge go tswa mo founong kgotsa PC e nngwe fa o le kgakala le e.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>E dira mo neteweking e fela, ka aterese ya web controller.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>gompieno ka {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>ka {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} ka {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Sedirisiwa se se se nang leina</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Khoutu ya go sekena ka khamera ya sedirisiwa</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>E fitlhilwe mo screen capture, ka jalo ke wena fela o ka e sekenang.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Kgotsa bula {0} mo sedirisiweng mme o kwale khoutu e:</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Go simolola aterese ya web controller…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Tsebe ga e kgone go bula: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>PC e ga e na aterese mo neteweking ya poraefete.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge e boloka senotlolo sa neteweke se le {0} fela bogolo. Se tlose pele.</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>E tlhophetswe PC e</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>E tlhophetswe PC e ka boyone.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>E tlhophetswe PC e ka boyone: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>E tlhophetswe PC e gape.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>E tlhophetswe PC e gape: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Ga go na level e e tlhophetsweng PC e.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Dirate tse dikgolwane di araba ka bonako mme di dirisa nako e ntsi ya processor.</value></data>
+  <data name="Settings_PollingPicking" xml:space="preserve"><value>Go lekanya nako ya PC e go tlhopha polling rate ya yone…</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Kafa e tlhophilweng ka teng</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Fitlha kafa e tlhophilweng ka teng</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Tlhopha gape</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Tlhophela PC e</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC e e lekanngwa nako fa engine e simolola.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ga e a kgona go boloka sephuthelo sa plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ditiragalo {0}.txt</value></data>
+  <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Medumo{0}</value></data>
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
+  <data name="Plugins_Missing_NotRunning" xml:space="preserve"><value>Dithulaganyo tsa yone di bonala fa fa e ntse e dira.</value></data>
+  <data name="Plugins_Missing_None" xml:space="preserve"><value>Ga e na dithulaganyo.</value></data>
+  <data name="Plugins_Missing_NotConnected" xml:space="preserve"><value>Dithulaganyo tsa yone di bonala fa fa e golagana le PadForge.</value></data>
+  <data name="Plugins_State_NeverConnected_Format" xml:space="preserve"><value>E simolotse mme ga e a ka ya golagana le PadForge. E simolola gape mo metsotswaneng e le {0}.</value></data>
+  <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>E simolotse mme ga e a ka ya golagana le PadForge. E simolola gape mo motsotswaneng o le {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ga e a kgona go dira loko e e dirang gore go nne le khopi e le nngwe fela e e dirang, ka jalo ga e a simolola.</value></data>
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge e ganne karabo ya GitHub. Ga go sepe se se fetogileng.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge e ganne karabo go tswa kwa {0}. Ga go sepe se se fetogileng.</value></data>
@@ -1762,6 +2502,13 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Go dira ga go a naya lebaka le PadForge e le itseng.</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tlosa pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tlosa “{0}”? Diprofaele tse di e bontsha: {1}. Morago ga moo ga di bontshe pad epe.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Bogolo</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Sepe</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ke mola wa Touch Controller mo go [Didirisiwa], e golagangwa jaaka controller epe fela.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad le Touch Controller (While Held) ke dikgato mo karolong ya [Macros &amp; Menus] ya controller.</value></data>
+  <data name="Extras_Automation_Level" xml:space="preserve"><value>Legato</value></data>
+  <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Ditaelo</value></data>
+  <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Bala</value></data>
+  <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Fetola dithulaganyo</value></data>
 </root>

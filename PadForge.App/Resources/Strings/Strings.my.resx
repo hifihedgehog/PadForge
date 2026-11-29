@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>မှတ်တမ်းတင်</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>မှတ်တမ်းတင်နေသည်…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>ရှင်းလင်း</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>တိုးရန်</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>လျှော့ရန်</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>အပေါ်သို့ လှိမ့်ရန်</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>အောက်သို့ လှိမ့်ရန်</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>ဘယ်သို့ လှိမ့်ရန်</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>ညာသို့ လှိမ့်ရန်</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>စာမျက်နှာ အပေါ်သို့</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>စာမျက်နှာ အောက်သို့</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>စာမျက်နှာ ဘယ်သို့</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>စာမျက်နှာ ညာသို့</value></data>
   <data name="Common_None" xml:space="preserve"><value>မရှိ</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>မိနစ်</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>စာရွက်စာတမ်းတွင် “{0}” ကို ရှာရန်</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာကို ဖျက်ရန်</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>မျက်နှာပြင်အပြည့်</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>အသေးချုံ့ရန်</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>အကြီးချဲ့ရန်</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>မူလအရွယ် ပြန်ထားရန်</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge ကို ပြရန်</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာ {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>အင်ဂျင် ရပ်ထားသည်</value></data>
@@ -477,7 +490,7 @@
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>ချိတ်ဆက်လာသော ဖုန်းသည် ဤနေရာနှင့် စက်ပစ္စည်းများ စာမျက်နှာတွင် ပေါ်လာပြီး ထိုနေရာတွင် ကွန်ထရိုလာတစ်ခုသို့ သတ်မှတ်နိုင်သည်။</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>သင့်ချန်နယ်</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ကြည့်ရှုသူများ ရိုက်နိုင်သော စကားလုံးများ</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ကြည့်ရှုသူက !a ကဲ့သို့ စကားလုံးတစ်ခု ရိုက်လျှင် PadForge သည် စက်ပစ္စည်းများ စာမျက်နှာရှိ Twitch Chat အတန်းတွင် !a ကို မက်ပ်လုပ်ထားသည့်အရာကို နှိပ်သည်။ ထိုအတန်းကို အခြားစက်ပစ္စည်းများကဲ့သို့ ကွန်ထရိုလာတစ်ခုသို့ သတ်မှတ်ပါ။</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ကြည့်ရှုသူက !a ကဲ့သို့ စကားလုံးတစ်ခု ရိုက်လျှင် PadForge သည် စက်ပစ္စည်းများ စာမျက်နှာရှိ Twitch ချတ် အတန်းတွင် !a ကို မက်ပ်လုပ်ထားသည့်အရာကို နှိပ်သည်။ ထိုအတန်းကို အခြားစက်ပစ္စည်းများကဲ့သို့ ကွန်ထရိုလာတစ်ခုသို့ သတ်မှတ်ပါ။</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>တိုက်ရိုက်ထုတ်လွှင့်နေစဉ်</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>သင့်ထုတ်လွှင့်မှုအတွက် ပုံ</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>တွဲချိတ်ထားသော PC မရှိပါ။</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>မှန်ဘီလူးနှင့် မီးမောင်းသည် ဝင်းဒိုးမုဒ်နှင့် နယ်စပ်မဲ့မုဒ် ဂိမ်းများ၏ အပေါ်တွင် ပေါ်ပြီး ကလစ်များသည် ၎င်းတို့ကို ဖြတ်သွားသည်။ “ဖန်သားပြင်အပြည့်” သည် Windows ၏ ဖန်သားပြင်အပြည့် ချဲ့ကြည့်ကိရိယာဖြင့် ဒက်စ်တော့တစ်ခုလုံးကို ချဲ့သည်။ မက်ခရိုတစ်ခုသည် ချဲ့ကြည့်ကိရိယာကို ပြနိုင်၊ ဖျောက်နိုင် သို့မဟုတ် ဖိထားစဉ်သာ ပြနိုင်သည်။</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>ထိတွေ့ဖန်သားပြင်ပေါ်ရှိ ဂိမ်း၏ အပေါ်တွင် ပြသော သင်ကိုယ်တိုင် တည်ဆောက်သည့် ပက်ဒ်။ ၎င်း၏ ထိန်းချုပ်ကွက်များကို အခြားကွန်ထရိုလာများကဲ့သို့ မက်ပ်လုပ်နိုင်သည်။</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာကို ပြရန်</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” ကို {1} ပေါ်တွင် ပြနေသည်။</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” ကို {1} ပေါ်တွင် ဝှက်ထားသည်။ ကိုင်ကွက်ကို တို့လိုက်လျှင် ပြန်ပေါ်လာသည်။</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” ကို {1} ပေါ်တွင် နေရာချနေသည်။</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>အလိုအလျောက်လုပ်ဆောင်ခြင်း</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>ပြင်ပပရိုဂရမ်များကို ခွင့်ပြုရန်</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ပရိုဂရမ်များ လုပ်ခွင့်ရှိသည့်အရာ</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>သင့်ကို စောင့်နေသည်</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>လုပ်ဆောင်ချက်</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>ပြန်ဖျက်ရန်</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge သည် ဖိုင်ကို သိမ်းဆည်း၍ မရပါ။</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>“ဖတ်ရန်” အဆင့် သို့မဟုတ် ထို့ထက်မြင့်သော ပရိုဂရမ် ချိတ်ဆက်ထားစဉ် ၎င်းသည် ကီးဘုတ်များ အပါအဝင် စက်ပစ္စည်းတိုင်းတွင် နှိပ်ထားသည့်အရာကို မြင်သည်။</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>ပလပ်အင်များ</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>ပလပ်အင်များ လည်ပတ်ရန်</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>ပရိုဂရမ်များနှင့် စခရစ်များ|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|ဖိုင်အားလုံး|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>အတည်ပြုပြီး ပြန်စတင်ရန်…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>ဖိုင်တွဲတွင် ပြရန်</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>ဤလက်မှတ်ထိုးသူထံမှ ဗားရှင်းအသစ်များကို ယုံကြည်ရန်</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>အင်ဂျင်နှင့်အတူ စတင်သည်</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>မစတင်မီ ဖိုင်ကို စစ်ဆေးနေသည်</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>ကုဒ် {0} ဖြင့် ထွက်သွားသည်။ {1} စက္ကန့်အတွင်း ပြန်စတင်မည်။</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>စတင်ခဲ့သော်လည်း PadForge သို့ တစ်ကြိမ်မျှ မချိတ်ဆက်ခဲ့ပါ။ {0} စက္ကန့်အတွင်း ပြန်စတင်မည်။</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} သည် စတင်ခဲ့သော်လည်း PadForge သို့ တစ်ကြိမ်မျှ မချိတ်ဆက်ခဲ့ပါ။</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>စတင်ပြီး တစ်မိနစ်အကြာတွင် အဆုံးသတ်လိုက်သည်၊ PadForge သို့ တစ်ကြိမ်မျှ မချိတ်ဆက်ခဲ့ပါ</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>ပြောင်းထားသည်</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge က ၎င်း၏ ဆက်တင်များကို ဖတ်၍ မရပါ: {0}။</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>တစ်မိနစ်ကြာ တုံ့ပြန်မှု မရှိသဖြင့် အဆုံးသတ်လိုက်သည်</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>လည်ပတ်နေစဉ် ၎င်း၏ ဖိုင် ပြောင်းလဲသွားသည်</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>ပရိုဖိုင် “{0}” သည် {1} ကို ဖွင့်သည်</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>အခြားပရိုဂရမ်များနှင့် ဂိမ်းများ မှီခိုသော ဒရိုက်ဗာ သို့မဟုတ် HidHide ကို ပြောင်းသည်။</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>ဖိုင်: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Use Only in PadForge မှတစ်ဆင့် စက်ပစ္စည်းကို မည်သည့်ပရိုဂရမ်များ ဖတ်နိုင်သည်ကို ပြောင်းသည်။</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>PadForge တွင်သာ သုံးရန် မှတစ်ဆင့် စက်ပစ္စည်းကို မည်သည့်ပရိုဂရမ်များ ဖတ်နိုင်သည်ကို ပြောင်းသည်။</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>ကွန်ထရိုလာ တပ်ဆင်ရန်</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>စက်ပစ္စည်းကို ရှာပါ၊ ၎င်းအတွက် ဗာချွယ်ကွန်ထရိုလာ ပြုလုပ်ပါ၊ သတ်မှတ်ပြီး ဂိမ်းလိုအပ်သည့်အရာကို မက်ပင်းလုပ်ပါ။</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>ဂိမ်းက ကျွန်ုပ်၏ ကွန်ထရိုလာကို ဘာကြောင့် မမြင်သနည်း</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ဂိမ်းပက်ဒ် အပြည့်အစုံ</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ကားပြိုင် ပက်ဒ်</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>လက်ကိုင် ပက်ဒ်</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>စက်ပစ္စည်း မရှိ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” ၏ ဖိုင် ပျောက်နေသည် သို့မဟုတ် ဖတ်၍ မရပါ။ ၎င်း ပြန်ရှိလာသည်အထိ PadForge သည် အမှောင် ကို ပြသမည်။</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” ၏ ဖိုင်တွင် PadForge သီမ် မပါပါ။ ပါလာသည်အထိ PadForge သည် အမှောင် ကို ပြသမည်။</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>ပရိုဖိုင် “{0}” သည် ၎င်း၏ ဂိမ်း၏ အသွင်ကို ပြသနေသည်။ အခြား ပရိုဖိုင်တစ်ခု အသက်ဝင်သည့်အခါ သင့်သီမ် ပြန်လာမည်။</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge အပြင်အဆင်များ (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>အဝင် အင်ဂျင်</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>ဖတ်ယူခြင်း အပြုအမူနှင့် နောက်ခံ လုပ်ဆောင်ခြင်းကို စီစဉ်သတ်မှတ်ပါ။</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>ဟာ့ဒ်ဝဲ ပံ့ပိုးမှု</value></data>
@@ -1613,12 +1634,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} ခု ချိတ်ဆက်ထားသည်</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>စက်ပစ္စည်းများ ရှာရန်</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>အားလုံး</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>အခြား</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Chatpad ကို ဖတ်ရန်</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Chatpad များနှင့် uDraw တက်ဘလက်များကို ဖတ်ရန်</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>ဂိမ်းပက်ဒ်များကို ဖတ်ရန်</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>ဂီတကီးများကို ဖတ်ရန်</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>ဤမောက်စ်ပေါ်တွင် တုန်ခါမှု ဖွင့်ရန်</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Windows ဒရိုက်ဗာကို ပြန်ထားရန်</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Windows သို့ ပြန်ပေးရန်</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>PadForge ၏ ဒရိုက်ဗာသို့ ပြောင်းရန်</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge သည် chatpad ကို ဖတ်နိုင်ရန် ဤကွန်ထရိုလာကို Windows ၏ WinUSB ဒရိုက်ဗာသို့ ရွှေ့သည်။ ထို့နောက် ကွန်ထရိုလာသည် PadForge လည်ပတ်နေစဉ်သာ အလုပ်လုပ်ပြီး ဂိမ်းများက ၎င်းကို PadForge ၏ ဗာချွယ်ကွန်ထရိုလာမှတစ်ဆင့် မြင်သည်။ တပ်ဆင်ထားသော ဤမော်ဒယ် ကွန်ထရိုလာအားလုံး အတူ ရွှေ့သွားပြီး တစ်ခုစီကို ၎င်း၏ ဆလော့သို့ ပြန်သတ်မှတ်ရန် လိုသည်။ Windows ဒရိုက်ဗာကို ဤစာမျက်နှာမှ အချိန်မရွေး ပြန်ထားနိုင်သည်။</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge သည် chatpad များနှင့် uDraw တက်ဘလက်များကို ဖတ်နိုင်ရန် ဤလက်ခံကိရိယာကို Windows ၏ WinUSB ဒရိုက်ဗာသို့ ရွှေ့သည်။ လက်ခံကိရိယာပေါ်ရှိ ကွန်ထရိုလာနှင့် နားကြပ်တိုင်း အတူ ရွှေ့သွားပြီး PadForge လည်ပတ်နေစဉ်သာ အလုပ်လုပ်ကာ ၎င်း၏ ဆလော့သို့ ပြန်သတ်မှတ်ရန် လိုသည်။ Windows ဒရိုက်ဗာကို ဤစာမျက်နှာမှ အချိန်မရွေး ပြန်ထားနိုင်သည်။</value></data>
@@ -1633,6 +1656,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} သည် ၎င်း၏ Windows ဒရိုက်ဗာသို့ ပြန်ရောက်ပါပြီ။</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>{0} အတွက် Windows ဒရိုက်ဗာကို ပြန်ထား၍ မရပါ။</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows က {0} ကို ၎င်း၏ ကိုယ်ပိုင်ဒရိုက်ဗာသို့ ပြန်ထားလိုက်သည်။ ထပ်ပြောင်းရန် စက်ပစ္စည်းများ စာမျက်နှာတွင် ၎င်းကို ရွေးပါ။</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} သည် PadForge ၏ ဒရိုက်ဗာပေါ်တွင် မရှိတော့ပါ။</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} သည် PadForge ၏ ဒရိုက်ဗာပေါ်တွင် ရှိနေဆဲ ဖြစ်သည်။ Windows သို့ ပြန်ပေးရန် “စက်ပစ္စည်းများ” စာမျက်နှာတွင် ၎င်းကို ရွေးပါ။</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>PadForge တွင်သာ သုံးရန်</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge သည် ဤကီးဘုတ်ကို Windows ၏ WinUSB ဒရိုက်ဗာသို့ ရွှေ့ပြီး ကိုယ်တိုင် ဖတ်သည်။ ထို့နောက် ဤစာမျက်နှာတွင် ၎င်း၏ Windows ဒရိုက်ဗာကို ပြန်မထားမချင်း PadForge ပိတ်ထားစဉ်တွင်ပင် Windows သည် ပရိုဂရမ်တိုင်းတွင် ၎င်းဖြင့် စာရိုက်ခြင်းကို ရပ်သည်။ PadForge လည်ပတ်နေစဉ် ၎င်း၏ မက်ပင်းများနှင့် မက်ခရိုများ ဆက်အလုပ်လုပ်သည်။</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge သည် ဤမောက်စ်ကို Windows ၏ WinUSB ဒရိုက်ဗာသို့ ရွှေ့ပြီး ကိုယ်တိုင် ဖတ်သည်။ ထို့နောက် ဤစာမျက်နှာတွင် ၎င်း၏ Windows ဒရိုက်ဗာကို ပြန်မထားမချင်း PadForge ပိတ်ထားစဉ်တွင်ပင် Windows သည် ပရိုဂရမ်တိုင်းတွင် ၎င်းဖြင့် ကာဆာ ရွှေ့ခြင်းကို ရပ်သည်။ PadForge လည်ပတ်နေစဉ် ၎င်း၏ မက်ပင်းများနှင့် မက်ခရိုများ ဆက်အလုပ်လုပ်သည်။</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge သည် ဤတာ့ချ်ပက်ကို HidHide ဖြင့် Windows မှ ဝှက်ပြီး ကိုယ်တိုင် ဖတ်သည်။ အင်ဂျင် လည်ပတ်နေစဉ် ၎င်းသည် မည်သည့် ပရိုဂရမ်တွင်မျှ ကာဆာကို မရွှေ့၊ မကလစ်၊ မလှိမ့်ဘဲ ၎င်း၏ မက်ပင်းများသည် PadForge တွင် ဆက်အလုပ်လုပ်သည်။ အင်ဂျင် ရပ်သည့်အခါ သို့မဟုတ် PadForge ပိတ်သည့်အခါ Windows က ၎င်းကို ပြန်ရသည်။</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>ဤအရာများသည် ၎င်းနှင့်အတူ Windows မှ ထွက်သွားသည်: {0}။</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>မောက်စ်</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>ကီးဘုတ်</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>မီဒီယာ ကီးများ</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>ပါဝါနှင့် အိပ်စက်ရန် ကီးများ</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>ဂိမ်း ကွန်ထရိုလာ</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>ထုတ်လုပ်သူ၏ ဆော့ဖ်ဝဲနှင့် ၎င်း၏ ချိတ်ဆက်မှု</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>တူညီသော ချိတ်ဆက်မှုပေါ်ရှိ အခြား ထိန်းချုပ်ကွက်များ</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>ကီးဘုတ် သို့မဟုတ် မောက်စ်</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>မောက်စ် သို့မဟုတ် တာ့ချ်ပက်</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>ပြောင်းပြီးနောက် PadForge သည် ၎င်းကို ဆက်ထားမလား မေးပြီး {0} စက္ကန့်အတွင်း မည်သူမျှ မဖြေလျှင် ကီးဘုတ်ကို Windows သို့ ပြန်ပေးသည်။</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>ပြောင်းပြီးနောက် PadForge သည် ၎င်းကို ဆက်ထားမလား မေးပြီး {0} စက္ကန့်အတွင်း မည်သူမျှ မဖြေလျှင် မောက်စ်ကို Windows သို့ ပြန်ပေးသည်။</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>ပြောင်းပြီးနောက် PadForge သည် ၎င်းကို ဆက်ထားမလား မေးပြီး {0} စက္ကန့်အတွင်း မည်သူမျှ မဖြေလျှင် တာ့ချ်ပက်ကို Windows သို့ ပြန်ပေးသည်။</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>ဤကီးဘုတ်ကို PadForge တွင် ဆက်ထားမလား?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>ဤမောက်စ်ကို PadForge တွင် ဆက်ထားမလား?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>ဤတာ့ချ်ပက်ကို PadForge တွင် ဆက်ထားမလား?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows သည် {0} ဖြင့် စာမရိုက်တော့ပါ။ ထိုသို့ ရည်ရွယ်ခြင်း မဟုတ်ပါက ဘာမှ မလုပ်ပါနှင့်၊ ၎င်း ပြန်ရောက်လာမည်။</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows သည် {0} ဖြင့် ကာဆာကို မရွှေ့တော့ပါ။ ထိုသို့ ရည်ရွယ်ခြင်း မဟုတ်ပါက ဘာမှ မလုပ်ပါနှင့်၊ ၎င်း ပြန်ရောက်လာမည်။</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows သည် {0} ဖြင့် ကာဆာကို မရွှေ့တော့ပါ။ ထိုသို့ ရည်ရွယ်ခြင်း မဟုတ်ပါက ဘာမှ မလုပ်ပါနှင့်၊ ၎င်း ပြန်ရောက်လာမည်။</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>{0} စက္ကန့်အတွင်း ပြန်ပေးမည်</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>{0} စက္ကန့်အတွင်း ပြန်ပေးမည်</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>ထားရန်</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>ပြန်ပေးရန်</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>ဤမော်ဒယ်၏ အခြား ကီးဘုတ်များကို အရင် ဖြုတ်ပါ။ Windows သည် ပလပ်ထိုးထားသော ကီးဘုတ်တိုင်းကို PadForge ၏ ဒရိုက်ဗာသို့ တစ်ပြိုင်နက် ရွှေ့ပြီး တစ်ခုစီဖြင့် စာရိုက်ခြင်းကို ရပ်သည်။</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>ပြောင်းလဲမှုကို ဆက်မထားသောကြောင့် {0} သည် ၎င်း၏ Windows ဒရိုက်ဗာပေါ်သို့ ပြန်ရောက်သွားသည်။</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0} ကို ပြောင်းနေသည်…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>ယခု PadForge သာ {0} ကို ဖတ်သည်။</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge သည် {0} ကို Windows ထံမှ ယူ၍ မရပါ။</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} သည် Windows ထံ ပြန်ရောက်သွားသည်။</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} ကို Windows ထံ ပြန်ပေး၍ မရပါ။</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>ပြောင်းလဲမှုကို ဆက်မထားသောကြောင့် {0} သည် Windows ထံ ပြန်ရောက်သွားသည်။</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge သည် {0} ကို ဖတ်၍ မရသောကြောင့် Windows က ၎င်းကို ပြန်ရသည်။</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>တာ့ချ်ပက်ကို PadForge တွင်သာ အသုံးပြုရန် HidHide ကို ထည့်သွင်းပါ။</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>တာ့ချ်ပက်ကို PadForge တွင်သာ အသုံးပြုရန် ဆက်တင်များတွင် “ဂိမ်းများမှ စက်ပစ္စည်းများကို ဝှက်ရန်” ကို ဖွင့်ပါ။</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>တာ့ချ်ပက်ကို PadForge တွင်သာ အသုံးပြုရန် အင်ဂျင်ကို စတင်ပါ။</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>ဤစက်ပစ္စည်းနှင့် ၎င်း၏ ဆက်တင်များကို ဖယ်ရှားရန်</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>စက်ပစ္စည်း ဖယ်ရှားရန်</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} ကို စက်ပစ္စည်းစာရင်းမှ ဖယ်ရှားပြီး ၎င်း၏ သိမ်းထားသော ဆက်တင်များကို မေ့ပစ်မည်။</value></data>
@@ -1775,6 +1839,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>တုန်ခါမှုကို SteelSeries GG ရှိ ထိတွေ့ခံစားမှု ကိုင်တွယ်ကိရိယာမှတစ်ဆင့် ဖွင့်သည်။</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG သည် ထိတွေ့ခံစားမှုရှိသော Rival အားလုံးကို တစ်ပြိုင်နက် မောင်းနှင်သဖြင့် ဗာချွယ်ကွန်ထရိုလာ {0} ပေါ်ရှိ စက်က ၎င်းတို့၏ တုန်ခါမှုကို သတ်မှတ်သည်။</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>SteelSeries GG ကို စောင့်နေသည်။ GG လည်ပတ်သည်နှင့် တုန်ခါမှု ဖွင့်မည်။</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG လည်ပတ်နေပြီး PadForge ကို မတုံ့ပြန်ပါ။ ၎င်း တုံ့ပြန်သည်နှင့် တုန်ခါမှု ဖွင့်မည်။</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>တုန်ခါမှုကို Razer Synapse မှတစ်ဆင့် သင်၏ Razer Sensa HD စက်ပစ္စည်းများပေါ်တွင် ဖွင့်သည်။</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Razer Synapse 4 ရှိ Sensa HD Haptics ကို စောင့်နေသည်။ Synapse တွင် စက်ပစ္စည်း၏ Haptic Source ကို Sensa HD Games သို့ သတ်မှတ်ပါ။</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>ဘယ် ထရီဂါ</value></data>
@@ -1805,6 +1870,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ကစားသူနံပါတ်သို့ သတ်မှတ်ထားစဉ် ပက်ဒ်သည် အားနေချိန်တွင် ၎င်း၏ ဗာချွယ်ကွန်ထရိုလာ၏ ကစားသူ အမှတ်အသားကို ပြသည်: အလင်းတန်းပေါ်တွင် Sony ကစားသူအရောင် (1 အပြာ၊ 2 အနီ၊ 3 အစိမ်း၊ 4 ပန်းရောင်) နှင့် DualSense ပေါ်ရှိ ကိုက်ညီသော ကစားသူ အစက်များ။ ဗာချွယ်ကွန်ထရိုလာတစ်ခုတည်းပေါ်ရှိ စက်ပစ္စည်းတိုင်းသည် နံပါတ်တူကို ပြသည်။ ဂိမ်းတစ်ခုက မီးအလင်း ရေးသည့်အခါတိုင်း ထိန်းချုပ်ယူသည်။ ဤနေရာတွင် သတ်မှတ်သော အခြားမုဒ်တိုင်းသည် ကစားသူအရောင်ကို အစားထိုးပြီး ပိတ် သည် မီးကို လုံးဝ မှောင်စေသည်။</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ဤဗာချွယ်ကွန်ထရိုလာသည် DualSense အလင်းတန်းတွင် ရှိသော မုဒ်များအတိုင်း စက်ပစ္စည်းကို မီးထွန်းပေးပြီး ဤကွန်ထရိုလာအတွက်သာ ဤနေရာတွင် သတ်မှတ်သည်။ PlayStation ဗာချွယ်ကွန်ထရိုလာတွင် အလင်းတန်းကို ရေးသော ဂိမ်းသည် DualSense တွင်ကဲ့သို့ ထိန်းချုပ်ယူသည်။</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ဤစက်ပစ္စည်း၏ မီးအလင်းကို ထိန်းချုပ်ရန်</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>မီးအလင်း ထိန်းချုပ်မှု</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ပိတ်ထားလျှင် ဤဗာချွယ်ကွန်ထရိုလာသည် စက်ပစ္စည်းကို မီးမထွန်းတော့ပါ။ ထုတ်လုပ်သူ အတန်း သို့မဟုတ် တူညီသော ဆော့ဖ်ဝဲမှတစ်ဆင့် မီးထွန်းသော ထိုအမျိုးအစား အခြားစက်ပစ္စည်းက ၎င်း၏ အရောင်ကို ဆက်သတ်မှတ်နိုင်သည်။ ဤဗာချွယ်ကွန်ထရိုလာပေါ်ရှိ Chroma အရောင် သတ်မှတ်ရန် မက်ခရိုသည် Razer စက်ပစ္စည်းကို ဆက်၍ အရောင်ခြယ်သည်။</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>မီးအလင်း ထိန်းယူမှု</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>အရောင်များသာ</value></data>
@@ -1815,9 +1881,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>အရောင်များကို {0} သို့ တိုက်ရိုက် ပို့သည်။</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>အရောင်များကို {0} သို့ တိုက်ရိုက် ပို့သည်။ မီးထွန်းထားစဉ် ၎င်းသည် ၎င်း၏ မီးများကို ကိုယ်တိုင် မမှိန်ပါ။</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>အရောင်များကို {0} သို့ တိုက်ရိုက် ပို့သည်။ မီးထွန်းထားစဉ် ၎င်း၏ စက်တွင်းမှတ်ဉာဏ်မုဒ် ပိတ်ထားသည်။</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>အရောင်များသည် {0} သို့ တိုက်ရိုက် သွားသည်။ ပြောင်းလဲနေသော အရောင်များသည် ၎င်း၏ Dynamic Lighting အင်တာဖေ့စ်မှတစ်ဆင့် သွားသည်။ မီးများ မပြောင်းလျှင် ထိုအင်တာဖေ့စ်ကို ဖွင့်ပါ: လက်ပ်တော့အချို့တွင် BIOS ၌၊ အချို့တွင် ထုတ်လုပ်သူ၏ မီးအလင်း အက်ပ်တွင် သို့မဟုတ် hotkey ဖြင့် ဖွင့်ရသည်။</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>အရောင်များသည် {0} သို့ တိုက်ရိုက် သွားသည်။ Windows Dynamic Lighting က ၎င်း၏ Dynamic Lighting အင်တာဖေ့စ်ကို ကိုင်ထားသောကြောင့် ပြောင်းလဲနေသော အရောင်များ ၎င်းထံ မရောက်ပါ။ Windows ဆက်တင်များတွင် ဤစက်ပစ္စည်းအတွက် Windows Dynamic Lighting ကို ပိတ်လိုက်လျှင် PadForge က ၎င်းတို့ကို ထိုနေရာသို့ ပို့သည်။</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>အရောင်များသည် {0} သို့ တိုက်ရိုက် သွားသည်။ ၎င်းသည် ပုံတစ်ပုံစီကို ကိုယ်ပိုင်မှတ်ဉာဏ်တွင် သိမ်းထားသောကြောင့် အရောင်လည်ပတ်မှု သို့မဟုတ် အသံကို လိုက်သော အရောင်များကဲ့သို့ ပြောင်းလဲနေသော အရောင်များ မပေါ်ပါ။ မပြောင်းလဲသော အရောင်ကမူ ပေါ်သည်။</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>အရောင်များသည် {0} သို့ တိုက်ရိုက် သွားသည်။ အရောင်လည်ပတ်မှု သို့မဟုတ် အသံကို လိုက်သော အရောင်များကဲ့သို့ ပြောင်းလဲနေသော အရောင်များ ၎င်းထံ မရောက်ပါ။ မပြောင်းလဲသော အရောင်ကမူ ရောက်သည်။</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>အရောင်များသည် {0} သို့ တိုက်ရိုက် သွားသည်။ ၎င်းသည် ပုံတစ်ပုံစီကို ကိုယ်ပိုင်မှတ်ဉာဏ်တွင် သိမ်းထားသောကြောင့် အရောင်လည်ပတ်မှု သို့မဟုတ် အသံကို လိုက်သော အရောင်များကဲ့သို့ ပြောင်းလဲနေသော အရောင်များ မပေါ်ပါ။ မပြောင်းလဲသော အရောင်ကမူ ပေါ်သည်။ ပထမဆုံး ပုံသည် ကီးဘုတ်တွင် သိမ်းထားသော အလင်း အကျိုးသက်ရောက်မှုများကို ထပ်ရေးလိုက်ပြီး အဟောင်းများ ပြန်မလာပါ။</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>{0} ရှိ စီးရီးယယ် စက်ပစ္စည်း</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>ဤစက်ပစ္စည်းသည် ချိတ်ဆက်ထားသော်လည်း PadForge ၏ အရောင်များကို လက်မခံခဲ့ပါ။ PadForge သည် မိနစ်တိုင်း ထပ်ကြိုးစားသည်။</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows သည် ဤစက်ပစ္စည်းကို ကီးဘုတ် သို့မဟုတ် မောက်စ်အဖြစ် ကိုင်ထားပြီး ၎င်း၏ အရောင်များကို သတ်မှတ်သော report ကို ငြင်းပယ်သောကြောင့် PadForge သည် Windows ပေါ်တွင် ၎င်းကို မီးထွန်း၍ မရပါ။</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>အခြား ပရိုဂရမ်တစ်ခုက ဤစက်ပစ္စည်းကို ဖွင့်ထားသောကြောင့် PadForge သည် ၎င်းကို မီးထွန်း၍ မရပါ။ ထိုပရိုဂရမ် ပိတ်သည်နှင့် PadForge က ၎င်းကို မီးထွန်းသည်။</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>ဤစက်ပစ္စည်း မတုံ့ပြန်သေးပါ။ ၎င်း နိုးလာသည်နှင့် ၎င်း၏ အရောင်များ ပေါ်လာမည်။</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>အရောင်များသည် {0} မှတစ်ဆင့် သွားသည်။</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>အရောင်များသည် {0} မှတစ်ဆင့် သွားပြီး ၎င်းက ဤအမျိုးအစား စက်ပစ္စည်းအားလုံးကို တစ်ပြိုင်နက် မီးထွန်းသည်။ {0} မလည်ပတ်နေစဉ် PadForge က ဤစက်ပစ္စည်းကို ကိုယ်တိုင် မီးထွန်းသည်။</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} လည်ပတ်နေစဉ် ၎င်းက ဤစက်ပစ္စည်းကို မီးထွန်းသည်။ {0} မလည်ပတ်နေစဉ် PadForge က ၎င်းကို ကိုယ်တိုင် မီးထွန်းသည်။</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>အရောင်များသည် OpenRGB ၏ SDK Server မှတစ်ဆင့် သွားသည်။ OpenRGB မလည်ပတ်နေစဉ် PadForge က ဤစက်ပစ္စည်းကို ကိုယ်တိုင် မီးထွန်းသည်။</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>အရောင်များသည် OpenRGB ၏ SDK Server မှတစ်ဆင့် သွားသည်။</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB သည် ဤစက်ပစ္စည်းကို ကိုင်ထားပြီး ၎င်းအတွက် Direct မုဒ် မရှိသောကြောင့် ၎င်း၏ မီးအလင်းသည် OpenRGB ထံတွင်သာ ရှိနေသည်။</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB လည်ပတ်နေသော်လည်း ၎င်း၏ SDK Server သည် ပေါ့တ် {0} တွင် မတုံ့ပြန်သောကြောင့် PadForge က ဤစက်ပစ္စည်းကို OpenRGB ထံ ထားခဲ့သည်။ OpenRGB တွင် SDK Server ကို ဖွင့်လိုက်လျှင် PadForge က ၎င်းမှတစ်ဆင့် စက်ပစ္စည်းကို မီးထွန်းသည်။</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE သည် ၎င်း၏ SDK ကို ပိတ်ထား၍ လည်ပတ်နေသည်။ iCUE ၏ ဆက်တင်များတွင် iCUE SDK ကို ဖွင့်လိုက်လျှင် PadForge က ၎င်းမှတစ်ဆင့် စက်ပစ္စည်းကို မီးထွန်းသည်။</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} လည်ပတ်နေပြီး PadForge ကို ၎င်း၏ စက်ပစ္စည်းများ မီးထွန်းခွင့် မပေးပါ။ PadForge သည် ဆက်လက် တောင်းဆိုနေသည်။</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} သည် ဤအမျိုးအစား စက်ပစ္စည်းအားလုံးကို တစ်ပြိုင်နက် မီးထွန်းသဖြင့် ဗာချွယ်ကွန်ထရိုလာ {1} ပေါ်ရှိ စက်က ၎င်းတို့၏ အရောင်ကို သတ်မှတ်သည်။</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} သည် ဤအမျိုးအစား စက်ပစ္စည်းအားလုံးကို တစ်ပြိုင်နက် မီးထွန်းသဖြင့် ဗာချွယ်ကွန်ထရိုလာ {2} ပေါ်ရှိ {1} အတန်းက ၎င်းတို့၏ အရောင်ကို သတ်မှတ်သည်။</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာ {0} ကလည်း ဤစက်ပစ္စည်းကို မီးထွန်းပြီး ၎င်း၏ အရောင် ပေါ်သည်။</value></data>
@@ -1833,6 +1915,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>နားကြပ်များ၊ မောက်စ်ပက်များနှင့် Chroma Link မီးတန်းများ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>နားကြပ်များ၊ မောက်စ်ပက်များနှင့် စပီကာများ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>နားကြပ်များ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>မားသားဘုတ်များ၊ ဂရပ်ဖစ်ကတ်များနှင့် မှတ်ဉာဏ်</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>မားသားဘုတ်များနှင့် ဂရပ်ဖစ်ကတ်များ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>မောက်စ်ပက်များ၊ နားကြပ်များနှင့် နားကြပ် စင်များ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ဂိမ်းများက မီးအလင်း ရေးသည့်အခါတိုင်း ထိန်းချုပ်ယူသည်။</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ဂဏန်းခြောက်လုံး hex အရောင် (RRGGBB သို့မဟုတ် #RRGGBB) ကို ထည့်ပြီး အသုံးချရန် Enter နှိပ်ပါ သို့မဟုတ် အခြားနေရာကို နှိပ်ပါ။</value></data>
@@ -1904,11 +1989,97 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>ကာလ</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>အလင်းအား</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>မျက်နှာပြင် အရောင်</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>သင့်ဖန်သားပြင်ပေါ်ရှိ အရောင်များကို လိုက်သည်။ စက်ပစ္စည်းတစ်ခုက ဤမုဒ်ကို အသုံးပြုနေစဉ် PadForge သည် ပြီးဆုံးသော ပုံကို Windows မှ ဖတ်သည်။ ၎င်းမှ မည်သည့်အရာကိုမျှ မသိမ်းဆည်းဘဲ မည်သည့် ဂိမ်းတွင်မျှ ဘာမှ မပြောင်းလဲပါ။</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>ဖန်သားပြင်</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>ပင်မ ဖန်သားပြင်</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>ဖန်သားပြင် {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>ဖန်သားပြင် {0} (ချိတ်ဆက်မထား)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>မျက်နှာပြင် ဧရိယာ</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>မျက်နှာပြင် တစ်ခုလုံး</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ဘယ်ဘက် အပေါ်</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>အပေါ်</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>ညာဘက် အပေါ်</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>ဘယ်</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>အလယ်</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>ညာ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>ဘယ်ဘက် အောက်</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>အောက်</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>ညာဘက် အောက်</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>စိတ်ကြိုက်</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>ဘယ်ဘက် အစွန်း</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>အပေါ် အစွန်း</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>အနံ</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>အမြင့်</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>အရောင်</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>အများဆုံး တွေ့ရသော အရောင်</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>ပျမ်းမျှ အရောင်</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>အရောင်ပြင်းအား</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>ချောမွေ့စေမှု</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>ဖန်သားပြင်ကို ဤစက်ပစ္စည်း၏ မီးများတစ်လျှောက် ဖြန့်ရန်</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows သည် ယခု ဖန်သားပြင်ကို ကိုင်ထားသောကြောင့် မီးသည် ၎င်း၏ နောက်ဆုံး အရောင်ကို ဆက်ထားသည်။</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge သည် ယခု ဤ PC ပေါ်ရှိ ဖန်သားပြင်ကို ဖတ်၍ မရသေးဘဲ ဆက်ကြိုးစားနေသည်။ ဆက်တင်များရှိ “Snapshot သိမ်းရန်” က အကြောင်းရင်းကို မှတ်တမ်းတင်သည်။</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ဖန်သားပြင်ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>မျက်နှာပြင် ဧရိယာကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>ဘယ်ဘက် အစွန်းကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>အပေါ် အစွန်းကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>အနံကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>အမြင့်ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>အရောင်ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>အရောင်ပြင်းအားကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>ချောမွေ့စေမှုကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>အရောင်အစု</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>အရောင်အစုရှိ အရောင်များကြား ချောမွေ့စွာ ရောနှောရန်</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>အရောင် ထည့်ရန်</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>အရောင်အစုကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>လက်ရှိ အရောင်အစုကို မူလ အရောင်လေးရောင် (အနီ၊ အစိမ်း၊ အပြာ၊ အဝါ) ဖြင့် အစားထိုးရန်။</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>ကီး အရောင်များ</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED ကြိုးတန်းများ</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>လိပ်စာသတ်မှတ်နိုင်သော ဟက်ဒါတစ်ခုစီက LED မည်မျှ မောင်းနှင်သည်။ အရေအတွက် ရှိလျှင် LED တစ်ခုစီသည် ကိုယ်ပိုင်အရောင် ယူသည်။ 0 တွင် ဟက်ဒါသည် အရေအတွက်မပါဘဲ မီးလင်းသည်။</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>ဟက်ဒါ {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>ဤဟက်ဒါတွင် တပ်ထားသည့်အရာပေါ်ရှိ LED အရေအတွက်။ မသိလျှင် 0 တွင် ထားခဲ့ပါ။</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>ဟက်ဒါတိုင်း၏ LED အရေအတွက်ကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>ဇုန် အရောင်များ</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>ပုံပေါ်တွင် ကီးများကို ရွေးပါ သို့မဟုတ် ကီးဘုတ်ပေါ်တွင် နှိပ်ပါ၊ ပြီးလျှင် ၎င်းတို့ကို အရောင်တစ်ခု ပေးပါ။ ရှစ်ဖ် အလွှာတစ်ခုစီတွင် ကိုယ်ပိုင်အရောင်များ ရှိနိုင်ပြီး အလွှာ အသက်ဝင်နေစဉ် ပြသည်။</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>ဇုန်များကို ရွေးပြီး ၎င်းတို့ကို အရောင်တစ်ခု ပေးပါ။ ရှစ်ဖ် အလွှာတစ်ခုစီတွင် ကိုယ်ပိုင်အရောင်များ ရှိနိုင်ပြီး အလွှာ အသက်ဝင်နေစဉ် ပြသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>အလွှာတိုင်းမှ အရောင်များကို ဖယ်ရှားသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>အခြား မီးများ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>ကိုယ်ပိုင်အရောင် မရှိသော မီးများ ဤအလွှာတွင် ပြသည့်အရာ။</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} အလွှာ အရောင်များ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>မီးတန်းနှင့် တူညီ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>ပိတ်</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>အရောင် တစ်မျိုး</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>ကီးများ၏ မီးများကို ရွေးရန် ကီးများကို နှိပ်ပါ၊ ရွေးထားသော ကီးကို ထပ်နှိပ်လျှင် ဖယ်ထုတ်သည်။ Ctrl+Tab ဖြင့် ရှေ့ဆက်သွားသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>မီး မရွေးရသေးပါ။ မီးများကို ရွေးရန် ပုံပေါ်တွင် ကလစ်နှိပ်ပါ သို့မဟုတ် ဆွဲပါ။</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>ရွေးထားသည်: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>ကီး အားလုံး</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>နံပါတ် တန်း</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F ကီးများ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>နံပါတ်ပက်</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>မြှား ကီးများ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>အစွန်း</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>အစွန်း {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>လိုဂို</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>အခြေအနေ</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>ဂိမ်း မုဒ်</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>ပန်ကာ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>မီး အားလုံး</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>ရွေးချယ်မှုကို ရှင်းရန်</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>ကီးများကို နှိပ်၍ ရွေးရန်</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>ဖွင့်ထားစဉ် ပုံကို ရွေးထားလျက် နှိပ်လိုက်သော ကီးက ၎င်း၏ မီးများကို ရွေးပြီး ထပ်နှိပ်လျှင် ဖယ်ထုတ်သည်။ Ctrl+Tab ဖြင့် ပုံမှ ထွက်သည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>အရောင် သုံးရန်</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>ရွေးထားသော မီးများကို အထက်ပါ အရောင် ပေးသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>အရောင် ဖယ်ရှားရန်</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>ဤအလွှာတွင် ရွေးထားသော မီးများ၏ အရောင်များကို ဖယ်ရှားပြီး “အခြား မီးများ” သတ်မှတ်ထားသည့်အတိုင်း ပြစေသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>အရောင် အားလုံး ဖယ်ရှားရန်</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>ဤအလွှာမှ အရောင်အားလုံးကို ဖယ်ရှားပြီး “အခြား မီးများ” ကို အလွှာ၏ အစ အနေအထားသို့ ပြန်ထားသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>ကီး {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>ဇုန် {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>မီး {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {2} မှ {1}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>ပဲလ်စ် ထိန်းချိန်</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>ပဲလ်စ် မှိန်ချိန်</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>ကြိုတင်သတ်မှတ်ချက်</value></data>
@@ -2251,6 +2422,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-မျဉ်းကွေး</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>နှောင့်နှေး</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>စိတ်ကြိုက်</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>အမှတ် {1} ခုအနက် {0}၊ အဝင် {2}%၊ အထွက် {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>ဗဟိုကို ချိန်ညှိရန်</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>ဗဟိုမှတ်</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>ဗဟို</value></data>
@@ -3241,6 +3413,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>ကွန်ထရိုလာ မရှိပါ</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>ပရိုဖိုင် တင်သွင်းရန် ဤနေရာတွင် ချပါ</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>ပရိုဖိုင်ဖိုင်ကို ဤနေရာတွင် ချပါ</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge၊ reWASD၊ DS4Windows သို့မဟုတ် DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>ပရိုဖိုင်အသစ်</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>အမည်သစ်ဖြင့် သိမ်းဆည်း…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>လက်ရှိ စနစ်ထည့်သွင်းမှုကို ဤနေရာတွင် သိမ်းဆည်းရန်</value></data>
@@ -3291,6 +3464,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>ခွင့်ပြုစာရင်းသွင်းရန် အပလီကေးရှင်း ရွေးပါ</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>ဂိမ်း၏ လုပ်ဆောင်နိုင်သောဖိုင် ရွေးပါ</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>လုပ်ဆောင်နိုင်သောဖိုင်များ (*.exe)|*.exe|ဖိုင်အားလုံး (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ဖိုင် အားလုံး (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge ပရိုဖိုင် (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>ပရိုဂရမ်များ (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|ဖိုင် အားလုံး (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>အသံဖိုင်များနှင့် အသံ ပက်ကေ့ချ်များ|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|အသံ ပက်ကေ့ချ်များ (*.pfsounds)|*.pfsounds|ဖိုင် အားလုံး (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>အသံ ဖိုင်များ|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|ဖိုင် အားလုံး (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge အသံ ပက်ကေ့ဂျ်များ (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge အိုင်ကွန် ပက်ကေ့ဂျ်များ (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq ပရိုဖိုင် (*.txt)|*.txt|ဖိုင် အားလုံး (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>ပုံများနှင့် အိုင်ကွန် ပက်ကေ့ချ်များ|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|အိုင်ကွန် ပက်ကေ့ချ်များ (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge လက်ကိုင်စက် ခလုတ်များ (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro ပရိုဖိုင် (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge ကီး မီးများ (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: ပြင်းထန်သော အမှား</value></data>
@@ -4093,6 +4279,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Common_Reset" xml:space="preserve">
     <value>ပြန်လည်သတ်မှတ်</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>ထပ်မံ ရိုက်ထည့်ပါ</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge တာ့ချ်ပက်</value>
   </data>
@@ -4402,6 +4589,34 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Handheld_NoDevice" xml:space="preserve"><value>ဝှက်ထားသော ခလုတ်များကို ပိတ်ထားသည်။ ဦးစွာ ဆက်တင်များတွင် “လက်ကိုင် PC ခလုတ်များကို ဖွင့်ရန်” ကို ဖွင့်ပါ။</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} အလုပ်လုပ်နေသည်။ ၎င်းကို မရပ်မချင်း ဤခလုတ်များကို တုံ့ပြန်နေဆဲ ဖြစ်သည်။</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>ထုတ်ယူရန်…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>ကီး မီးများကို မက်ပင်းလုပ်ရန်</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>ကီး မီးများကို မက်ပင်းလုပ်ရန်</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge သည် မီးတစ်လုံးချင်း ထွန်းသည်။ ၎င်းအောက်ရှိ ကီးကို နှိပ်ပါ။</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>စက်ပစ္စည်း:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>အမည်ပေးပြီး ကီး: {1} ခုအနက် {0} ခု</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>ဤစက်ပစ္စည်းတွင် PadForge အမည်များ သင်ယူနိုင်သော ကီး မီး မရှိပါ။</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>“စတင်ရန်” သည် အမည်မရှိသေးသော ပထမဆုံး ကီး မီးကို ထွန်းသည်။</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>မီး {0} လင်းနေသည်။ ၎င်းအောက်ရှိ ကီးကို နှိပ်ပါ။</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>မီး {0} လင်းနေပြီး {1} ဟု အမည်ပေးထားသည်။ ထပ်မံ အမည်ပေးရန် ၎င်းအောက်ရှိ ကီးကို နှိပ်ပါ။</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>စတင်ရန်</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>နောက်သို့</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>ကျော်ရန်</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>ဤမီးကို အမည်မပေးဘဲ ထားခဲ့ပြီး နောက်တစ်လုံးကို ထွန်းသည်။</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>မေ့ရန်</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>လင်းနေသော မီးအတွက် သင်ယူထားသော အမည်ကို ဖယ်ရှားသည်။</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>ရပ်ရန်</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>မီး မလင်းဘူးလား? Windows Dynamic Lighting သို့မဟုတ် ထုတ်လုပ်သူ၏ ဆော့ဖ်ဝဲက စက်ပစ္စည်းကို ကိုင်ထားနိုင်သည်။</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>ထုတ်ယူရန်…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>တင်သွင်းရန်…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>အားလုံး မေ့ရန်</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>ဤမော်ဒယ်အတွက် သင်ယူထားသော အမည်အားလုံးကို ဖယ်ရှားသည်။</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>အမည် {0} ခု ထုတ်ယူပြီးပါပြီ။</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>အမည် {0} ခု ထုတ်ယူပြီးပါပြီ။</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>အမည် {0} ခု တင်သွင်းပြီးပါပြီ။</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>အမည် {0} ခု တင်သွင်းပြီးပါပြီ။</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>အခြား မော်ဒယ် {1} အတွက် အမည် {0} ခု တင်သွင်းပြီးပါပြီ။</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>အခြား မော်ဒယ် {1} အတွက် အမည် {0} ခု တင်သွင်းပြီးပါပြီ။</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>ထိုဖိုင်တွင် ကီး မီး အမည် မပါဝင်ပါ။</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>တင်သွင်းရန်…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>ခလုတ် {0} ခု ထုတ်ယူပြီးပါပြီ။</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>ခလုတ် {0} ခု ထုတ်ယူပြီးပါပြီ။</value></data>
@@ -4702,6 +4917,13 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>အန်နာလော့ အတွဲမပါသော ထိန်းချုပ်မျက်နှာပြင်ပေါ်ရှိ ဖလစ်စတစ်ကို ကျော်ထားသည်</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>ဒက်ဇုန် အချင်းဝက်များသည် စက်ဝိုင်းပုံ မဟုတ်ဘဲ ဝင်ရိုးအလိုက် သက်ရောက်သည် ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>လှည့်ထားသော ဝင်ရိုးများတွင် မျဉ်းဖြောင့်မဟုတ်သော တုံ့ပြန်မှုကို ချန်ထားသည် ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Laser Pointer ဂိုင်ရိုကို ဘယ်ညာလှည့်ခြင်းအဖြစ် ဖတ်သည် (PadForge တွင် laser pointer ပြောင်းလဲမှု မရှိ)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>ဘေးစောင်းခြင်းကို မိုးကုပ်စက်ဝိုင်းတွင် မဟုတ်ဘဲ အစတွင် သို့မဟုတ် “ဂိုင်ရို ဗဟိုပြန်ထားရန်” တွင် ကွန်ထရိုလာ ငြိမ်နေသည့်နေရာ၌ ဗဟိုထားသည်</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>ရှေ့နောက်စောင်းခြင်းကို အပြားမှ {0}° တွင် မဟုတ်ဘဲ အစတွင် သို့မဟုတ် “ဂိုင်ရို ဗဟိုပြန်ထားရန်” တွင် ကွန်ထရိုလာ ငြိမ်နေသည့်နေရာ၌ ဗဟိုထားသည်</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>စောင်းခြင်း {0}° တွင် မဟုတ်ဘဲ 90° တွင် အပြည့် ရွေ့သည်</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} သည် အတွဲကို မည်သည့် စတစ်သို့မျှ မောက်စ်သို့လည်း မပို့သောကြောင့် ဘာမှ မက်ပင်း မဖြစ်ပါ</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ဦးတည်ချက်တစ်ခုစီကို တွန်းထားစဉ် ဖိထားသည် (Steam ၏ အန်နာလော့ အတုပြုမှုက ၎င်းကို အကြိမ်ကြိမ် နှိပ်ပေးပြီး ပိုတွန်းလေ ပိုကြာလေ ဖြစ်သည်)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>အန်နာလော့ ဖတ်ချက်မရှိသော အဝင်ပေါ်ရှိ ဖွဖွနှိပ် အသက်သွင်းခလုတ် (Steam က ၎င်းကို ဘယ်တော့မှ အလုပ်မလုပ်စေပါ)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>လွှတ်ခြင်းတွင် အခြေခံသော {0} သည် နှိပ်ချိန်တွင် ပြောင်းသည်</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>မောက်စ် ခံစားမှု ဆက်တင်များကို ဖယ်ထားသည် ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>ဝင်ရိုး ပြောင်းပြန်လှန်ခြင်းကို မအသုံးချပါ ({0})</value></data>
@@ -4840,7 +5062,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>သင် လွှတ်လိုက်သည့်အခါ တစ်ကြိမ် အလုပ်လုပ်သည်- လက်ချောင်းကို ပက်ပေါ်မှ ကြွပါ သို့မဟုတ် အကွက်တစ်ခု မီးမောင်းထိုးထားစဉ် စတစ်ကို ဗဟိုသို့ ပြန်ခုန်ပါစေ။</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>အကွက် မီးမောင်းထိုးထားသရွေ့ ဘိုင်းဒင်းကို ဖိထားသည်။ ကလစ် မလိုပါ။</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>စတစ် သို့မဟုတ် လက်ချောင်းသည် “အသက်ဝင် ဒက်ဇုန်” အတွင်း ရှိနေစဉ် ရွေးချယ်ခံရသော ဗဟို အကွက်ကို ထည့်ပေးသည်။</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>စတစ်များအတွက် ကွင်းအကွက်များ မီးမောင်းထိုးရန်နှင့် “Opens With” ဗလာဖြစ်နေစဉ် မီနူး ဖွင့်ရန် တွန်းရမည့် ပမာဏ။ စက်ဝိုင်း မီနူးများတွင် စတစ်နှင့် တာ့ချ်ပက် နှစ်မျိုးလုံးအတွက် ဗဟိုဧရိယာလည်း ဖြစ်သည်- ၎င်းအတွင်းတွင် ဗဟိုအကွက် ရှိလျှင် ၎င်းကို ရွေးသည်။</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>စတစ်များအတွက် ကွင်းအကွက်များ မီးမောင်းထိုးရန်နှင့် “ဖွင့်သည့်အရာ” ဗလာဖြစ်နေစဉ် မီနူး ဖွင့်ရန် တွန်းရမည့် ပမာဏ။ စက်ဝိုင်း မီနူးများတွင် စတစ်နှင့် တာ့ချ်ပက် နှစ်မျိုးလုံးအတွက် ဗဟိုဧရိယာလည်း ဖြစ်သည်- ၎င်းအတွင်းတွင် ဗဟိုအကွက် ရှိလျှင် ၎င်းကို ရွေးသည်။</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>အကွက်တစ်ခုစီ၏ တံဆိပ်ကို ဖန်သားပြင်ပေါ်ရှိ အုပ်ထပ်ပြကွက်တွင် ရေးဆွဲပါ။</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ဝဘ်ကွန်ထရိုလာတွင် ပြရန်</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ဤမီနူးကို ဝဘ်ကွန်ထရိုလာ၏ “ဝဘ် မီနူးများ” အပြင်အဆင်၏ စာမျက်နှာတစ်ခုအဖြစ် ပြသည်။ ထိုနေရာတွင် အကွက်ပြားကို တို့လျှင် ၎င်း၏ အကွက်ကို အလုပ်လုပ်စေသည်။</value></data>
@@ -4853,7 +5075,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Menu_Host_Custom" xml:space="preserve"><value>စိတ်ကြိုက် ဝင်ရိုးများ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ထိန်း X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ထိန်း Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>မီနူးကို ထိန်းရန် ဝင်ရိုး နှစ်ခုကို မှတ်တမ်းတင်ပါ၊ တစ်ခုစီကို “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းပါ။ “Opens With” ဗလာဖြစ်နေစဉ် ထိုတွန်းခြင်းက မီနူးကိုလည်း ဖွင့်သည်။ ဂျွိုင်စတစ်များ၊ စတီယာရင်ဘီးများနှင့် ဂိမ်းပက် မဟုတ်သော အခြား စက်ပစ္စည်းများက မီနူးများကို ဤနည်းဖြင့် ဖွင့်သည်။</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>မီနူးကို ထိန်းရန် ဝင်ရိုး နှစ်ခုကို မှတ်တမ်းတင်ပါ၊ တစ်ခုစီကို “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းပါ။ “ဖွင့်သည့်အရာ” ဗလာဖြစ်နေစဉ် ထိုတွန်းခြင်းက မီနူးကိုလည်း ဖွင့်သည်။ ဂျွိုင်စတစ်များ၊ စတီယာရင်ဘီးများနှင့် ဂိမ်းပက် မဟုတ်သော အခြား စက်ပစ္စည်းများက မီနူးများကို ဤနည်းဖြင့် ဖွင့်သည်။</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ကလစ် အဝင်</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“ကလစ်နှိပ်သည့်အခါ” နှင့် “ကလစ် လွှတ်သည့်အခါ” မုဒ်များ အသုံးပြုသော ခလုတ်၊ သတ်မှတ်ထားသော မည်သည့် စက်ပစ္စည်းမှမဆို မှတ်တမ်းတင်နိုင်သည်။ ဗလာ ဆိုလျှင် ဖွင့်သည့်အရာ၏ မူလကို သုံးသည်- စတစ်ကလစ် သို့မဟုတ် ထရက်ပက်ကလစ်။ “စိတ်ကြိုက် ဝင်ရိုးများ” ဖြင့် ဖွင့်သော မီနူးများတွင် မူလ မရှိသောကြောင့် ထိုမုဒ်များ အသုံးပြုရန် တစ်ခု မှတ်တမ်းတင်ပါ။</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ဖွင့်သည့်အရာ၏ မူလ)</value></data>
@@ -4966,6 +5188,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D ကွန်ထရိုလာပုံကြမ်းများ (Xbox 360၊ Xbox One S၊ Xbox Series၊ DualShock 4၊ DualSense)၊ ရေးဆွဲသူ AL2009man။</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch ချတ် အတန်း၏ အမိန့် သဒ္ဒါနှင့် အလှည့်ကျ စည်းမျဉ်းများကို C# သို့ ပြောင်းရေးထားပြီး ဝဘ်ကွန်ထရိုလာ၏ WLG အပြီးသတ်ပုံစံ၊ ရေးသားသူ Yuriy (KLAVIATURKIN)။</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4 အသံပရိုတိုကော စာရွက်စာတမ်း: SBC ပါရာမီတာများနှင့် packet ပုံစံများ၊ ရေးသားသူ khallmark။ စာရွက်စာတမ်းအဖြစ်သာ။</value>
   </data>
@@ -5113,6 +5337,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>ကွန်ထရိုလာကိုလည်း တုန်ခါစေရန်</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>အသိပေးချက် စမ်းသပ်ရန်</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>အသိပေးချက်ကို စစ်ကြည့်ရန်</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>အသိပေးချက်ကို ပြန်ပြရန် ကြားကာလ</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>အားအပြည့် သွင်းပြီးချိန်တွင် အသိပေးရန်</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>သတ်မှတ်ရန် အကြံပြုချက်များ</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာ၏ စာမျက်နှာ ဖွင့်ထားစဉ် စက်ပစ္စည်းတစ်ခု ချိတ်ဆက်လာလျှင် PadForge က ၎င်းကို ထိုနေရာတွင် သတ်မှတ်ရန် အကြံပြုနိုင်ပြီး ပင်မက စက်ပစ္စည်းအသစ်တစ်ခုကို ၎င်း၏ ကိုယ်ပိုင် ဗာချွယ်ကွန်ထရိုလာတစ်ခု ပေးရန် အကြံပြုနိုင်သည်။ အကြံပြုချက်တစ်ခုကို သင် လက်မခံမချင်း ဘာမှ မသတ်မှတ်ပါ။ ကီးဘုတ်များ၊ မောက်စ်များ၊ တာ့ချ်ပက်များနှင့် မီဒီယာကီးများကို ဘယ်တော့မှ အကြံမပြုပါ။</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>စက်ပစ္စည်းအသစ်များကို ဖွင့်ထားသော ဗာချွယ်ကွန်ထရိုလာသို့ အကြံပြုရန်</value></data>
@@ -5265,7 +5491,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ရွှေ့ရန် အဝင်</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>အလွှာက ဤမီနူးကို ဖွင့်ထားစဉ် မီးမောင်းထိုးထားသော ကွက်ကို ရွှေ့သည့် ရုပ်ပိုင်းဆိုင်ရာ အဝင်။</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ အလွှာက မီနူးကို ဖွင့်ပြီး ဤအဝင်က ၎င်းကို ရွှေ့သည်။ ၎င်း၏ အကွက်များက မီနူး၏ အထွက်ကို ဖော်ပြသည်။</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ဤမီနူးကို ရွှေ့သည့် အဝင်၊ ဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ “Opens With” ဗလာဖြစ်နေစဉ် ၎င်းက မီနူးကိုလည်း ဖွင့်သည်: စတစ်သည် “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းလျှင်၊ တာ့ချ်ပက်သည် ထိလျှင် ဖွင့်သည်။</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ဤမီနူးကို ရွှေ့သည့် အဝင်၊ ဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ “ဖွင့်သည့်အရာ” ဗလာဖြစ်နေစဉ် ၎င်းက မီနူးကိုလည်း ဖွင့်သည်: စတစ်သည် “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းလျှင်၊ တာ့ချ်ပက်သည် ထိလျှင် ဖွင့်သည်။</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>အိုင်ကွန် အရွယ်အစား</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>မီနူး၏ ပုံမှန်အိုင်ကွန်အရွယ်အစားနှင့် နှိုင်းယှဉ်ထားသော အိုင်ကွန်အရွယ်အစား၊ 25% မှ 200% အထိ။ အိုင်ကွန်ကို ရှင်းလင်းလျှင် 100% သို့ ပြန်သတ်မှတ်သည်။</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>“ကလစ်အဝင်” ကို ဖိထားစဉ် မီးမောင်းထိုးထားသော ကွက်၏ ချိတ်ဆက်ချက်ကို ဖိထားသည်။ မီးမောင်းထိုးထားသော အဝိုင်းမီနူး ဗဟိုသည် စတစ် ငြိမ်နေစဉ် အလုပ်လုပ်နိုင်သည်။</value></data>
@@ -5321,8 +5547,10 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Tablet_InputShared" xml:space="preserve"><value>မျှဝေထားသော အဝင်</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>အဝင် ပြောင်းနေသည်</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>တက်ဘလက် အဝင်ကို စောင့်နေသည်</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>တာ့ချ်ပက် အဝင်ကို စောင့်နေသည်</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>PadForge က ဖမ်းယူထားသည်</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>တက်ဘလက် အဝင် မရနိုင်ပါ</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>တာ့ချ်ပက် အဝင် မရနိုင်ပါ</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>{0} ကို ဖမ်းယူ၍ မရပါ</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>အင်ဂျင် လည်ပတ်နေစဉ် “စက်ပစ္စည်း ဝှက်ရန်” သည် တက်ဘလက်၏ ဘောပင်အဝင်ကို ပြန်စတင်ပြီး PadForge တွင်သာ ဖတ်သည်။ ဝှက်ခြင်းကို ပိတ်လျှင် Windows သို့ ပြန်ပေးသည်။ ထားရှိထားသော ဖုံးကွယ်မှုများသည် PadForge ပိတ်ပြီးနောက်တွင်လည်း Windows ၏ ကိုယ်ပိုင် ညွှန်ပြကိရိယာကို ပိတ်ထားဆဲ ဖြစ်သည်။</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>ဘောပင် ဘေးခလုတ်</value></data>
@@ -5435,6 +5663,13 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con နှင့် Pro Controller HID၊ HD တုန်ခါမှုနှင့် home LED မှတ်စုများ၊ ရေးသားသူ dekuNukem၊ Switch 2 အတွက် ndeadly ၏ switch2_controller_research နှင့်အတူ။ ပရိုတိုကော အချက်အလက်များအတွက်သာ ဖတ်ရှုထားသည်။</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>PadForge တိုက်ရိုက် မောင်းနှင်သော မီးအလင်း မျိုးနွယ်များအတွက် ထောက်လှမ်းမှု စည်းမျဉ်းများ၊ report frame များ၊ LED ဇယားများနှင့် ကီး အပြင်အဆင်များကို OpenRGB မှ ပြောင်းရေး၍ ထုတ်လုပ်ထားပြီး DualSense နှင့် DualShock 4 lightbar ဘိုက်များ ပါဝင်သည်။</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>အလင်း ကိုးကားချက်များ</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>တိုက်ရိုက် မီးအလင်း မျိုးနွယ်များအတွက် report frame များ၊ ကီးအမည်များနှင့် ပရိုဂရမ်အမည်များကို အောက်ပါတို့မှ ဖတ်ရှုထားသည်: SignalRGB plugins (အချက်အလက်များသာ)၊ qmk-plugins (GPL-2.0)၊ SRGBmods plugins၊ uchroma (LGPL-3.0)၊ Polychromatic (GPL-3.0)၊ ckb-next (GPL-2.0)၊ libratbag (MIT)၊ tuxedo-drivers၊ vial-qmk (GPL-2.0-or-later)၊ ite8291r3-ctl (GPL-2.0)၊ libcmmk (LGPL-3.0)၊ Eruption (GPL-3.0-or-later)၊ roccat-vulcan-api-rs၊ cherryrgb-rs၊ node-lib (MIT)၊ wooting-rgb-sdk၊ asusctl (MPL-2.0)၊ g-helper၊ Lenovo Legion Toolkit၊ LenovoLegionToolkit-Team၊ L5P-Keyboard-RGB၊ OmenMon၊ Kaleidoscope၊ Dygmalab/Kaleidoscope၊ Bazecor၊ mouse_m908၊ Nexus-Manager (GPL-3.0)၊ legion-spectrum-control၊ alienfx-tools၊ msi-perkeyrgb၊ Aurora၊ Colore၊ cooler_master_sdk၊ BlinkyTape_Arduino၊ LuxaforOnAir၊ elgatosf/cli၊ OpenRGB.NET၊ CSDK_ChromaModSample၊ WyvrnChroma၊ Annemone (MIT)၊ blink1-tool (CC BY-SA 4.0)၊ RGB.NET (LGPL-2.1)၊ mystic-light-sdk၊ Blink1Control2 (Apache-2.0)၊ python-elgato-streamdeck၊ stb_image_write၊ hidapi (BSD-3-Clause)။</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair ၏ library၊ PadForge အတွင်း ထည့်သွင်းထားပြီး iCUE လည်ပတ်နေစဉ် Corsair စက်ပစ္စည်းများကို မီးထွန်းသည်။</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI ၏ library၊ PadForge အတွင်း ထည့်သွင်းထားပြီး Mystic Light လည်ပတ်နေစဉ် MSI စက်ပစ္စည်းများကို မီးထွန်းသည်။</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>အက်ပ်အတွင်း updater ၏ helper နောက်ကွယ်ရှိ elevated update-verb ပုံစံ။ စာရွက်စာတမ်းအဖြစ်သာ ဖတ်ရှုထားပြီး LGPL ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5509,6 +5744,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox impulse-trigger 9-byte report နှင့် ၎င်း၏ ရေးသွင်းလမ်းကြောင်း၊ ရေးသားသူ araghon007။</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 ဟက်ပတစ် PCM ပုံစံ၊ 3 kHz တွင် signed 16-bit၊ ၎င်းက signed 8-bit Bluetooth ဟက်ပတစ် encoding ကို ဆုံးဖြတ်ပေးခဲ့သည်။ စာရွက်စာတမ်းအဖြစ်သာ ဖတ်ရှုထားပြီး AGPL ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ချတ် ကိုးကားချက်များ</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>အကောင့်ဝင်ခြင်းမရှိဘဲ ချတ်ကို ဖတ်ခြင်းနှင့် ! အမိန့် စည်းမျဉ်းကို tmi.js နှင့် ComfyJS မှ ဖတ်ရှုထားပြီး နောက်ဆုံး အမိန့် 20 ခုကိုသာ ထားခြင်းကို DougDoug ၏ TwitchPlays template မှ ယူထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင်များ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech ၏ GamePanel ကီးဘုတ်များနှင့် Mad Catz S.T.R.I.K.E. 7 တွင် ပါဝင်သော မျက်နှာပြင်များပေါ်တွင်လည်းကောင်း၊ Logitech Arx Control မှတစ်ဆင့် ဖုန်းပေါ်တွင်လည်းကောင်း ပြသသည်- ပရိုဖိုင်၊ နာရီ၊ ကစားချိန်၊ စက္ကန့်တိုင်းနာရီ၊ ပုံ သို့မဟုတ် DualShock 4 သို့မဟုတ် DualSense ၏ အလင်းတန်း အရောင်။ မျက်နှာပြင်တစ်ခုစီသည် စက်ပစ္စည်းများ စာမျက်နှာတွင် ကိုယ်ပိုင် အတန်းတစ်ခု ရရှိပြီး ၎င်းပြသမည့်အရာကို ထိုနေရာတွင် သတ်မှတ်သည်။ မျက်နှာပြင်တစ်ခု၏ ဘေးရှိ ကီးများသည် ၎င်း၏ အတန်းရှိ ခလုတ်များ ဖြစ်သည်။</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင်များကို ထိန်းချုပ်ရန်</value></data>
@@ -5598,15 +5835,22 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>S.T.R.I.K.E. 7 SDK ဒေါင်းလုဒ်သည် သိရှိထားသော SHA-256 နှင့် မကိုက်ညီသဖြင့် ၎င်းမှ မည်သည့်အရာကိုမျှ မသိမ်းထားပါ။</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Visual C++ 2008 ရန်တိုင်း၏ ထည့်သွင်းစနစ် လည်ပတ်ပြီးနောက်တွင်လည်း ရန်တိုင်း မရှိသေးပါ။</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင် ပြရန်</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>ဤဆလော့ကို အဝင်ပေးသော ရွေးထားသည့် အမျိုးအစား၏ ကီးဘုတ် မျက်နှာပြင်တိုင်းတွင် ပုံများကို ပြပြီးနောက် မျက်နှာပြင်တစ်ခုစီကို ၎င်း၏ ကိုယ်ပိုင် မုဒ်သို့ ပြန်ထားသည်။ “မျက်နှာပြင် အိုဗာလေး” က မည်သည့် ဆလော့မှမဆို ၎င်းတို့ကို ယူသည်။</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0} ပုံများ ပြရန်- {1} × {2} ms၊ ထပ်ခါအကြိမ်ရေ {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>ပုံများကို မျက်နှာပြင်နှင့် အံကိုက် ချိန်ညှိသည်: monochrome မျက်နှာပြင်တွင် 160 × 43 အနက်အဖြူ ပစ်ဇယ်၊ G19 တွင် 320 × 240 နှင့် Arx Control နှင့် S.T.R.I.K.E. 7 အတွက် 480 × 320။ “မျက်နှာပြင် အိုဗာလေး” သည် ပုံတစ်ပုံစီ၏ ကိုယ်ပိုင် ပုံသဏ္ဌာန်ကို ထိန်းထားပြီး အရှည်ဘက်တွင် ပစ်ဇယ် 800 အထိ ရှိနိုင်သည်။ အတိုဆုံး frame အချိန်မှာ တစ်စက္ကန့်၏ ဆယ်ပုံတစ်ပုံ ဖြစ်သည်။ ထပ်ခါ အရေအတွက် 0 သည် နောက်ထပ် “ကီးဘုတ် မျက်နှာပြင် ပြရန်” သို့မဟုတ် “ကီးဘုတ် မျက်နှာပြင် မုဒ်” မက်ခရို မရောက်မချင်း ဆက်ပြနေသည်။</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင် မုဒ်</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>ဤဆလော့ကို အဝင်ပေးသော ရွေးထားသည့် အမျိုးအစား၏ ကီးဘုတ် မျက်နှာပြင်တိုင်းကို အခြား မုဒ်တစ်ခုသို့ ပြောင်းပြီး ၎င်းကို ထိုမျက်နှာပြင်၏ ဆက်တင်အဖြစ် ထားသည်။ “မျက်နှာပြင် အိုဗာလေး” က မည်သည့် ဆလော့မှမဆို ၎င်းကို ယူသည်။</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} တွင် {1} ကို ပြသည်</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>အခြား မက်ခရို သို့မဟုတ် မျက်နှာပြင်၏ ဒိုင်ယာလော့က မပြောင်းမချင်း မုဒ်သည် ဆက်ရှိနေသည်။</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>စက္ကန့်တိုင်းနာရီ</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>အချိန်မှတ်နာရီ မုဒ်ရှိ ကီးဘုတ် မျက်နှာပြင်များနှင့် မျက်နှာပြင် အိုဗာလေးများ ပြသော အချိန်မှတ်နာရီကို စတင်ခြင်း၊ ခဏရပ်ခြင်း သို့မဟုတ် ပြန်လည်သတ်မှတ်ခြင်း ပြုလုပ်သည်။</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>စက္ကန့်တိုင်းနာရီကို စတင် သို့မဟုတ် ခေတ္တရပ်ရန်</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>စက္ကန့်တိုင်းနာရီကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>“ပြန်လည်သတ်မှတ်ရန်” သည် အချိန်မှတ်နာရီကို ရပ်ပြီး သုညသို့ ပြန်ထားသည်။ အချိန်မှတ်နာရီ မုဒ်ရှိ ကီးဘုတ် မျက်နှာပြင်တိုင်းနှင့် “မျက်နှာပြင် အိုဗာလေး” တိုင်းသည် တူညီသော အချိန်မှတ်နာရီကို ပြသည်။</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင် ပုံကို ရွှေ့ကြည့်ရန်</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>ဤဆလော့ကို အဝင်ပေးသော ကီးဘုတ် မျက်နှာပြင်တိုင်း၏ မြင်ကွင်းဘောင်ကို မြေပုံကဲ့သို့ မျက်နှာပြင်ထက် ပိုကြီးသော ပုံပေါ်တွင် ရွှေ့သည်။ “မျက်နှာပြင် အိုဗာလေး” သည် ၎င်း၏ ချဲ့ကြည့်မှု 100 ရာခိုင်နှုန်းထက် ကျော်လျှင် ထိုနည်းအတိုင်း ရွေ့သည်။</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>ပုံများကို {0}၊ {1} px ရွှေ့ကြည့်ရန်</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>ဤဆလော့ကို အဝင်ပေးပြီး ၎င်းထက် ပိုကြီးသော ရွေးထားသည့် ပုံကို ပြသော မျက်နှာပြင်တိုင်းကို ရွှေ့သည်။ မြင်ကွင်းဘောင်သည် ပုံ၏ အစွန်းများတွင် ရပ်သည်။ “မျက်နှာပြင် အိုဗာလေး” သည် မည်သည့် ဆလော့က မက်ခရိုကို လုပ်ဆောင်သည်ဖြစ်စေ ချဲ့ကြည့်မှု 100 ရာခိုင်နှုန်းထက် ကျော်လျှင် ရွေ့သည်။ အိုဗာလေးတစ်ခုကို အမည်တပ်ထားသော မက်ခရိုသည် ထိုအိုဗာလေးကိုသာ ရွှေ့သည်။</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>မျက်နှာပြင်</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>လုပ်ဆောင်ချက်</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>ဦးတည်ရာ</value></data>
@@ -5702,6 +5946,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Falcon_Calibrate" xml:space="preserve"><value>ရွေ့လျားအကွာအဝေး ချိန်ညှိ</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>လက်ကိုင် မည်မျှ ရွေ့နိုင်သည်ကို တိုင်းတာသည်။ တိုင်းတာမှု ကြာသော လေးစက္ကန့်အတွင်း ၎င်းကို ရွေ့လျားအကွာအဝေး၏ အစွန်းတိုင်းသို့ ရွှေ့ပါ။ ထိုအတောအတွင်း အားများ ရပ်နားထားသည်။</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>ဂိမ်း တယ်လီမီထရီ</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch ချတ်</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>ဂိမ်း တယ်လီမီထရီ</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>ကားမောင်းဂိမ်းများ ပို့သည့် တယ်လီမီထရီနှင့် Assetto Corsa ၏ shared memory ကို စက်ပစ္စည်းများ စာမျက်နှာရှိ ဂိမ်း တယ်လီမီထရီ အတန်းပေါ်တွင် ပြသည်။ ၎င်း၏ အမြန်နှုန်း၊ ခြေနင်းများနှင့် ဂီယာများကို အခြား input များကဲ့သို့ မက်ပင်းလုပ်နိုင်သည်၊ ၎င်းတို့ဖြင့် မက်ခရိုများကို စတင်နိုင်သည် သို့မဟုတ် စိတ်ကြိုက် ဖော်ပြချက်တွင် စမ်းသပ်နိုင်သည်။ နားထောင်နေစဉ် စတီယာရင်ဘီး၏ RPM ဂီယာပြောင်း LED များသည်လည်း ဂိမ်းကို ဤနေရာမှ ဖတ်သည်။</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>ဂိမ်း တယ်လီမီထရီကို နားထောင်ရန်</value></data>
@@ -5715,6 +5960,52 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>စိတ်ကြိုက် ဖော်မတ်များ…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge မသိသော ဂိမ်းတစ်ခု၏ packet များကို အကွက်တစ်ခုချင်းစီ ဖော်ပြသည်။</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>ဂိမ်းတစ်ခုစီတွင် တယ်လီမီထရီ အထွက်ကို ဖွင့်ပြီး ဤ PC နှင့် ပေါ့တ်သို့ ညွှန်ပါ။ F1၊ Codemasters ဂိမ်းများနှင့် EA SPORTS WRC သည် မပြောင်းလဲပါက 20777 ကို သုံးသည်၊ Project CARS 2 နှင့် Automobilista 2 သည် 5606 ကို အမြဲသုံးပြီး ထရပ်ကား simulator များအတွက် MrHokss ၏ plugin သည် 49001 ကို သုံးသည်။ Assetto Corsa နှင့် ACC တွင် ပေါ့တ် မလိုပါ။</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>မည်သည့် အမိန့်မဆို</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch ချတ်</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>သင့် တိုက်ရိုက်ထုတ်လွှင့်မှုကို ကြည့်နေသူများကို ၎င်း၏ ချတ်တွင် စာရိုက်၍ ကစားခွင့်ပေးပါ။ PadForge သည် အကောင့်ဝင်ခြင်းမရှိဘဲ ချတ်ကို ဖတ်ပြီး ၎င်းတွင် ဘယ်တော့မှ စာမတင်ပါ။</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch ချတ်ကို ဖတ်ရန်</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>ချန်နယ်</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>သင့်ချန်နယ်၏ အမည် သို့မဟုတ် ၎င်း၏ twitch.tv လိပ်စာ။</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>!claim ကို အတည်ပြုသူ</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>!claim ဖြင့် ကြည့်ရှုသူတစ်ဦး တောင်းဆိုသော တစ်ဦးတည်း ထိန်းချုပ်ခွင့်ကို !accept @name ဟု ရိုက်၍ ပေးနိုင်သူ။ ကြည့်ရှုသူ နှစ်ဦးသည် အပိုအကောင့်များရှိသော လူတစ်ဦးတည်း ဖြစ်နိုင်သည်။</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>သင်သာ</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>သင်နှင့် သင့် မော်ဒရေတာများ</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>သင်၊ သင့် မော်ဒရေတာများ သို့မဟုတ် အခြား ကြည့်ရှုသူ နှစ်ဦး</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>ခဏရပ်ရန်</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>ဆက်လုပ်ရန်</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>ဖွင့်နေသော အမိန့်ကို ရပ်ပြီး တန်းစီစာရင်းကို ရှင်းကာ သင် ပြန်စသည်အထိ ချတ် အမိန့်များကို လျစ်လျူရှုသည်။</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>ကျော်ရန်</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>ဖွင့်နေသော အမိန့်ကို ရပ်သည်။ တန်းစီထားသော နောက်တစ်ခု စတင်သည်။</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>တန်းစီစာရင်းကို ရှင်းရန်</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>တန်းစီ စောင့်နေသော အမိန့်များကို ဖယ်ထုတ်သည်။ ဖွင့်နေသော တစ်ခုကမူ ပြီးအောင် ဆက်ဖွင့်သည်။</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>ရယူမှုကို အဆုံးသတ်ရန်</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>ကြည့်ရှုသူတစ်ဦး !claim ဖြင့် ယူထားသော တစ်ဦးတည်း ထိန်းချုပ်ခွင့်ကို အဆုံးသတ်သည်။</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>သင့်ချန်နယ်၏ အမည်ကို ထည့်ပါ။</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>{0} ၏ ချတ်သို့ ချိတ်ဆက်နေသည်…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>{0} ၏ ချတ်ကို ဖတ်နေသည်။</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>{0} ၏ ချတ်သို့ မရောက်နိုင်ပါ။ ထပ်ကြိုးစားနေသည်။</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch တွင် {0} အတွက် ချတ် မရှိပါ။ ချန်နယ်၏ အမည်ကို စစ်ဆေးပါ။</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>ခဏရပ်ထားသည်။</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>ဤလိပ်စာကို OBS တွင် browser source အဖြစ် ထည့်ပါ။</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ပုံသည် “ဝဘ်ကွန်ထရိုလာ” နှင့် ၎င်း၏ ရိုးရိုး HTTP လိပ်စာ လိုအပ်သည်။ “ဝဘ်ကွန်ထရိုလာ” စာမျက်နှာရှိ “နောက်ထပ်” အောက်တွင် “ရိုးရိုး HTTP ကိုလည်း ပေးပို့ရန်” ကို ဖွင့်ပါ။ ဤ PC ပေါ်ရှိ OBS အတွက် “ဤ PC သာ” ဖြင့် လုံလောက်သည်။</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ကြည့်ရှုသူများသည် !claim ဖြင့် အလှည့်ကျ ကစားပြီး !skip ဖြင့် အမိန့်တစ်ခုကို ကျော်သည်။ နောက်ဆုံး အမိန့် 20 ခု တန်းစီ စောင့်ပြီး အမိန့်တစ်ခုသည် အများဆုံး 10 စက္ကန့် ဖွင့်သည်။</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>ချတ် အမိန့်များကို စီမံရန်</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>ချတ် အမိန့်များ</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>စကားလုံးတစ်လုံးစီသည် “Twitch ချတ်” အတန်းပေါ်ရှိ ခလုတ်တစ်ခု ဖြစ်သည်။ ကြည့်ရှုသူက ၎င်းကို အာမေဍိတ်အမှတ်ဖြင့် ရိုက်သည်။</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>ကြည့်ရှုသူများသည် သင့် တိုက်ရိုက်ထုတ်လွှင့်မှု၏ ချတ်တွင် ! နှင့် စကားလုံးတစ်လုံးကို !jump ကဲ့သို့ ရိုက်သည်။ စကားလုံးတစ်လုံးစီသည် “Twitch ချတ်” အတန်းပေါ်ရှိ ခလုတ်တစ်ခု ဖြစ်ပြီး အခြား အဝင်များကဲ့သို့ မက်ပင်းလုပ်သည်။ !a500ms သည် A ကို 500 ms ဖိထားသည်၊ !a+b သည် နှစ်ခုလုံးကို နှိပ်သည်၊ !a b သည် တစ်ခုပြီးတစ်ခု နှိပ်သည်။</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>စကားလုံး</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>ခုန်</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>ထည့်ရန်</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>စကားလုံးများ</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>ပုံမှန် စကားလုံးများကို ပြန်ထားရန်</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>သင် ဖယ်ရှားထားသော ကြိုတင်သတ်မှတ် စကားလုံးများကို ပြန်ထည့်သည်: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left နှင့် right။</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>စကားလုံးတစ်လုံးတွင် စာလုံးနှင့် ဂဏန်း အများဆုံး {0} လုံး ရှိသည်။</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>စကားလုံးတစ်လုံးသည် စာလုံးဖြင့် စပြီး စာလုံးနှင့် ဂဏန်းများသာ ပါဝင်သည်။</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>စကားလုံးတစ်လုံးသည် 2s သို့မဟုတ် 500ms ကဲ့သို့ အချိန်ဖြင့် အဆုံးမသတ်နိုင်ပါ၊ ချတ်က ၎င်းကို ဖိထားရမည့် ကြာချိန်အဖြစ် ဖတ်သောကြောင့် ဖြစ်သည်။</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>အလှည့်ကျခြင်းသည် claim, accept, release, skip နှင့် skipall တို့ကို အသုံးပြုသောကြောင့် မည်သည့် စကားလုံးမျှ ၎င်းတို့ထဲမှ တစ်ခု မဖြစ်ရပါ။</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>စာရင်းတွင် စကားလုံး အများဆုံး {0} လုံး ရှိနိုင်သည်။</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} ကို ထည့်ပြီးပါပြီ။</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} သည် စာရင်းထဲတွင် ရှိပြီးသား ဖြစ်သည်။</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>အလိုအလျောက် ရှာဖွေခြင်း</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport နှင့် Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 မှ F1 25 အထိ</value></data>
@@ -5834,6 +6125,58 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>ဖိထားစဉ် {1} ပေါ်တွင် {0}</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>ရပ်သည်အထိ {1} ပေါ်တွင် {0}</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>{0} ပေါ်ရှိ ထရီဂါ အက်ဖက် ရပ်</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>ကီး အရောင်များ သတ်မှတ်ရန်</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>ကီး အရောင်များ ရှင်းရန်</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>ဤဗာချွယ်ကွန်ထရိုလာ မီးထွန်းသော ကီးဘုတ်များနှင့် အခြား စက်ပစ္စည်းများပေါ်ရှိ ကီးများကို အရောင်တစ်ခုဖြင့် ထွန်းသည်: မပြောင်းလဲဘဲ၊ မှိန်သွားစေ၍ သို့မဟုတ် ကီးတစ်ခုချင်း နောက်ပြန်ရေတွက်၍။</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>ဤနေရာတွင် ရွေးထားသော ကီးများထဲမှ တစ်ခုကို ထွန်းနေသည့် ဤဗာချွယ်ကွန်ထရိုလာပေါ်ရှိ “ကီး အရောင်များ သတ်မှတ်ရန်” လုပ်ဆောင်ချက်များကို အဆုံးသတ်သည်၊ မည်သည့်ကီးမျှ မရွေးထားလျှင် အားလုံးကို အဆုံးသတ်သည်။</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>ကီး အရောင် အားလုံးကို ရှင်းရန်</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>မီး {0} လုံးပေါ်ရှိ ကီး အရောင်များကို ရှင်းရန်</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>မီး {0} လုံးပေါ်ရှိ ကီး အရောင်များကို ရှင်းရန်</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့် {2} ms ကြာ</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့် {2} ms ကြာ</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့် ဖိထားစဉ်</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့် ဖိထားစဉ်</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့် ရှင်းသည်အထိ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့် ရှင်းသည်အထိ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့်၊ {2} ms အတွင်း မှိန်သွားသည်</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့်၊ {2} ms အတွင်း မှိန်သွားသည်</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့်၊ {2} ms အတွင်း နောက်ပြန်ရေတွက်သည်</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>မီး {0} လုံးကို {1} ဖြင့်၊ {2} ms အတွင်း နောက်ပြန်ရေတွက်သည်</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>ကီးများ</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>မီး အားလုံး</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ကီး မရွေးထားသောကြောင့် လုပ်ဆောင်ချက်က ဘာမှ မထွန်းပါ။</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>ပုံစံ</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>တည်ငြိမ်</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>မှိန်သွားရန်</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>နောက်ပြန်ရေတွက်</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>ထိန်းထားချိန်</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>သတ်မှတ်ချိန် အတွင်း</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>မက်ခရို၏ အစပျိုးခလုတ်ကို ဖိထားစဉ်</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>ရှင်းသည်အထိ</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>အချိန်</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>၎င်းတို့၏ အရောင်များကို ထားရန်</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>လုပ်ဆောင်ချက်သည် ဤဗာချွယ်ကွန်ထရိုလာ မီးထွန်းသော ကီးဘုတ်တိုင်းပေါ်ရှိ တူညီသော ကီးများကို “မီးအလင်းနှင့် အသံ” အောက်တွင် ၎င်းတို့အတွက် သတ်မှတ်ထားသော အရောင်များအပေါ်မှ ထွန်းသည်။ ဂဏန်းများက ရွေးခဲ့သော အစဉ်ကို ပြသည်။ “နောက်ပြန်ရေတွက်ခြင်း” သည် နောက်ဆုံးရွေးခဲ့သော ကီးမှစ၍ ကီးများကို တစ်ခုချင်း ပိတ်သောကြောင့် ဂဏန်းအတန်းပေါ်တွင် cooldown အတွက် 1 မှ 0 အထိ ရွေးပါ။ ကီးဘုတ် သို့မဟုတ် မောက်စ်သည် ၎င်း၏ “ဤစက်ပစ္စည်း၏ မီးအလင်းကို ထိန်းချုပ်ရန်” ဖွင့်ထားမှသာ မီးလင်းသည်။</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>အခြား</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}၊ နံပါတ် {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေး</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>ကီးဘုတ် မျက်နှာပြင် မလိုဘဲ အခြား ဝင်းဒိုးများအပေါ်တွင် ပုံ၊ အချိန်တိုင်းကိရိယာ၊ အချိန် သို့မဟုတ် lightbar ၏ အရောင်ကို ပြသည်။</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေးကို ဖွင့်ရန်</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>ပြသမည့်အရာ ရွေးရန်…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge မျက်နှာပြင် အိုဗာလေး</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>ပြစရာ မရှိသေးပါ။ “အပိုများ” အောက်ရှိ “မျက်နှာပြင် အိုဗာလေး” စာမျက်နှာတွင် ပြသမည့်အရာကို ရွေးပါ။</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>ချိန်ကွက် အားလုံး</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>ချိန်ကွက်</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေး ဖွင့်ပိတ်ရန်</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေး</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် ဘာမှ မပြပါ။</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် အသက်ဝင်နေသော ပရိုဖိုင်၏ အမည်ကို ပြပြီး ပရိုဖိုင် ပြောင်းတိုင်း လိုက်ပြောင်းသည်။</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် ပရိုဖိုင်စာရင်းတွင် အသက်ဝင်နေသော ပရိုဖိုင်၏ နေရာကို ပြသည်။ “မူလ” ပရိုဖိုင်သည် 0 ဖြစ်သည်။</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် အသက်ဝင်နေသော ပရိုဖိုင်၏ ကိုယ်ပိုင်ပုံကို ပြပြီး ပုံ မရှိလျှင် ၎င်း၏ အမည်ကို ပြသည်။ ပရိုဖိုင်တစ်ခုစီသည် ကိုယ်ပိုင်ပုံကို ထားသည်။</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် လက်ရှိ အချိန်ကို ပြသည်။</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် အသက်ဝင်နေသော ပရိုဖိုင် ပြောင်းဝင်လာပြီးနောက် ကြာချိန်ကို နာရီနှင့် မိနစ်ဖြင့် ပြသည်။ ဂိမ်း၏ ပရိုဂရမ်နှင့် ချိတ်ထားသော ပရိုဖိုင်သည် ဂိမ်း စတင်သည့်အခါ ပြောင်းဝင်လာသောကြောင့် ရေတွက်မှုသည် ထိုကစားချိန် ဖြစ်သည်။ “မူလ” ပရိုဖိုင်အောက်တွင် အင်ဂျင် စတင်ချိန်မှ ရေတွက်သည်။</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် သင်ရွေးသော ပုံကို အချိုးအစား မပျက်ဘဲ ၎င်း၏ ဝင်းဒိုးပြည့်အောင် ချဲ့ချုံ့၍ ပြသည်။ ချဲ့ကြည့်မှု 100 ရာခိုင်နှုန်းထက် ကျော်လျှင် မြေပုံကဲ့သို့ ပုံ၏ အစိတ်အပိုင်းကို ပြသည်။ “ကီးဘုတ် မျက်နှာပြင် ပုံကို ရွှေ့ကြည့်ရန်” မက်ခရိုက ထိုအစိတ်အပိုင်းကို ရွှေ့ပြီး PadForge ရှေ့ဆုံးတွင် ရှိနေစဉ် မောက်စ် ဘယ်ခလုတ်ဖြင့် ဆွဲခြင်းကလည်း ရွှေ့သည်။</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် “အချိန်မှတ်နာရီ” မက်ခရိုက စတင်၊ ခဏရပ်၊ ပြန်လည်သတ်မှတ်သော အချိန်မှတ်နာရီကို ပြသည်။ ၎င်းသည် ကီးဘုတ် မျက်နှာပြင်တိုင်း ပြသော တူညီသည့် အချိန်မှတ်နာရီ ဖြစ်သည်။</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>အိုဗာလေးသည် ဤနေရာတွင် သင်ရွေးသော ဆလော့ရှိ DualShock 4 သို့မဟုတ် DualSense ၏ lightbar အရောင်ကို ပြပြီး မရွေးလျှင် အရောင်ရှိသော အနိမ့်ဆုံး ဆလော့ရှိ အရောင်ကို ပြသည်။ lightbar တစ်ခုသို့ အရောင် မရောက်မချင်း ဘာမှ မပြပါ။</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>ဤစက်ပစ္စည်း၏ မီးအလင်းကို ထိန်းချုပ်ရန်၊ မီးအလင်း ထိန်းယူမှု</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>ချိတ်ဆက်ထားသည်</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>ချိတ်ဆက်မထားပါ</value></data>
@@ -5863,10 +6206,68 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>ဖမ်းဝဲ</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>ပြင်ဆင်မှုအမှတ်</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>ကွန်ထရိုလာကိုလည်း တုန်ခါစေရန်၊ အသိပေးချက်ကို ထပ်ပြရန် ကြားကာလ၊ အားအပြည့်ဖြစ်သည့်အခါ အသိပေးရန်</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>ကွန်ထရိုလာကိုလည်း တုန်ခါစေရန်၊ အသိပေးချက်ကို ပြန်ပြရန် ကြားကာလ၊ အားအပြည့် သွင်းပြီးချိန်တွင် အသိပေးရန်</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>ကွန်ထရိုလာ အားအပြည့် ရှိပြီ</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: အားအပြည့် ရှိပြီ</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>စစ်ကြည့်ရန် လိုသည်</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>ပြည့်စုံစွာ တင်သွင်းပြီး</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}။ {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>ဤဖိုင်သည် PadForge အသုံးပြုနိုင်သည့် မည်သည့်အရာကိုမျှ မက်ပင်းမလုပ်ထားပါ။</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>ဤပရိုဖိုင်ကို ဖွင့်ပြီးနောက် “စက်ပစ္စည်းများ” စာမျက်နှာတွင် သင့်ကွန်ထရိုလာကို ၎င်း၏ ဆလော့များသို့ သတ်မှတ်ပါ။</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>ပရိုဖိုင်များ</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge သည် ထိုဖိုင်ကို ဖတ်၍ မရပါ။</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>ထိုဖိုင်သည် ပရိုဖိုင်တစ်ခု ဖြစ်ရန် ကြီးလွန်းသည်။</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>ထိုဖိုင်သည် PadForge၊ reWASD၊ DS4Windows သို့မဟုတ် DSX ပရိုဖိုင် မဟုတ်ပါ။</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>ထိုဖိုင်သည် ပရိုဖိုင်တစ်ခုတွင် ဘယ်တော့မှ မလိုအပ်သော စာရွက်စာတမ်း အမျိုးအစားတစ်ခုကို ကြေညာထားသောကြောင့် PadForge က ၎င်းကို မဖတ်ခဲ့ပါ။</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>ထိုဖိုင်သည် PadForge ဖတ်သော reWASD ပုံစံ (schema 3) ဖြင့် မဟုတ်ပါ။</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge သည် ဤအဝင်ကို မသိပါ: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge သည် ဤအထွက်ကို မသိပါ: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge တွင် ဤအမိန့် မရှိပါ: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာတွင် ဤခလုတ် မရှိပါ: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>မက်ခရိုသည် {0} ကို နှိပ်၍ မရပါ။ “မက်ပင်းများ” အောက်ရှိ အတန်းတစ်ခုက နှိပ်နိုင်သည်။</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD သည် ၎င်း၏ ခရော့စ်ဟဲများကို config တွင် မဟုတ်ဘဲ ၎င်း၏ ကိုယ်ပိုင် ဆက်တင်များတွင် ထားသည်။ သင့်ဟာကို Crosshair စာမျက်နှာတွင် သတ်မှတ်ပါ။</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>စတစ် တုန်ယင်ခြင်းနှင့် လှုပ်ခါခြင်း ဆက်တင်များ ပါမလာခဲ့ပါ။</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>အန်နာလော့ ကီး၏ အလုပ်စလုပ်မည့် အမှတ်များ ပါမလာခဲ့ပါ။</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD သည် ဤကွန်ထရိုလာကို အဒက်ပ်တာမှတစ်ဆင့် အခြား စက်ပစ္စည်းသို့ ပို့ခဲ့သည်။ PadForge သည် ၎င်းကို ဤ PC ပေါ်တွင် ကစားစေပြီး “အဝေးချိတ်ဆက်မှု” က PadForge လည်ပတ်နေသော အခြား PC သို့ ပို့သည်။</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge သည် စတစ် နှစ်ခုကို ဖတ်ပြီး ဤအရာက တတိယ စတစ်ကို ဖော်ပြထားသည်။</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>စတီယာရင် အတုပြုမှု ပါမလာခဲ့ပါ။ စတီယာရင်ကို “မက်ပင်းများ” အောက်တွင် မက်ပင်းလုပ်ပါ။</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ဤပရိုဖိုင်သည် ၎င်း၏ Profiles ဖိုင်တွဲဘေးရှိ Actions.xml တွင် မပါသော အထူး လုပ်ဆောင်ချက်တစ်ခုကို ဖော်ပြထားသည်: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ဤဆက်တင် ပါမလာခဲ့ပါ: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD သည် ဤအဝင်များ Windows သို့ မရောက်အောင် တားခဲ့သည်။ “စက်ပစ္စည်းများ” စာမျက်နှာတွင် {0} အတွက် “Consume Mapped Inputs” ကို ဖွင့်ပါ၊ ၎င်းက ဤပရိုဖိုင် မက်ပင်းလုပ်ထားသော အဝင်များကို တားသည်။</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD တွင် ဖိုင်က {0} ကို unmap မပါဘဲ မက်ပင်းလုပ်ထားသောကြောင့် ၎င်းသည် Windows သို့ ရောက်နေဆဲ ဖြစ်သည်။ “Consume Mapped Inputs” ဖွင့်ထားလျှင် PadForge က ၎င်းကို တားထားသည်။</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>၎င်း၏ မီနူးခွဲများသည် ကွင်းတစ်ခုတည်းပေါ်ရှိ နောက်ထပ် အကွက်များ ဖြစ်လာသည်။</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>စတစ် ဗဟိုသို့ ပြန်ရောက်သည့်အခါ သို့မဟုတ် အလွှာ ပြီးဆုံးသည့်အခါ အတည်ပြုသည်။ reWASD ၏ Apply ခလုတ်ကို အသုံးမပြုပါ။</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ဤဖိုင်သည် ကွန်ထရိုလာ နှစ်ခုကို ခွဲထားသည်။ PadForge တွင် ဆလော့ပေါ်ရှိ မည်သည့် ကွန်ထရိုလာမဆို ဤမက်ပင်းများကို အလုပ်လုပ်စေသည်။</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ရွေ့လျားမှု အမြန်နှုန်း သို့မဟုတ် ဖလစ် ပါမလာခဲ့ပါ။</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ဤအရာများ ပါမလာခဲ့ပါ။ ၎င်းတို့ကို “လှုပ်ရှားမှုနှင့် ထိတွေ့မှု” အောက်တွင် သတ်မှတ်ပါ။</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ဤဖိုင်ရှိ မည်သည့်အရာကမျှ ဤအလွှာကို မဖွင့်ပါ။ “မက်ပင်းများ” အောက်တွင် အလွှာကို ညာကလစ်နှိပ်ပြီး “အသက်သွင်းခလုတ် ပြင်ဆင်ရန်” ကို ရွေးပါ။</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge သည် Gyro Left and Right ကို ဘေးစောင်းခြင်းမှ၊ Lean ကို ဘယ်ညာလှည့်ခြင်းမှ ဖတ်သည်၊ ၎င်းသည် reWASD ၏ မူလ ဖြစ်သည်။ reWASD ၏ Preferences က နှစ်ခုကို လဲလှယ်နိုင်ပြီး ဤဖိုင်က ၎င်းတို့ကို လဲလှယ်ထားခြင်း ရှိမရှိ မဖော်ပြပါ။</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt မုဒ်တွင် reWASD ၏ Lean သည် ဒေါင်လိုက် ဝင်ရိုးပတ်လည် လှည့်ခြင်း ဖြစ်ပြီး လှုပ်ရှားမှု အာရုံခံကိရိယာသည် ထိုလှည့်ခြင်းအတွက် ထောင့် မပေးပါ။</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge သည် တာ့ချ်ပက် ထောင့်ဖြတ်ကို ဦးတည်ချက် နှစ်ခု တစ်ပြိုင်နက်အဖြစ် ဖတ်ပြီး “လှုပ်ရှားမှုနှင့် ထိတွေ့မှု” အောက်ရှိ ၎င်း၏ “D-pad မုဒ်” သည် 8-Way ဖြစ်မှသာ တာ့ချ်ပက်က ၎င်းကို ပေးပို့သည်။</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge သည် ဂိုင်ရို၏ ဦးတည်ချက်ကို သတ်မှတ်အဆင့် တစ်ခုကို ကျော်မှ ဖတ်ပြီး reWASD သည် ဂိုင်ရို ဇုန်၏ အစွန်းအတွက် ယူနစ် မပေးပါ။</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows သည် စတစ် ညွှန်ပြသည့်နေရာတွင် ကာဆာကို ထားခဲ့သည်။ PadForge တွင်မူ စတစ်က ကာဆာကို ရွှေ့သည်။</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} သည် စတစ်ကို ၎င်း၏ လှည့်ခြင်း မတိုင်မီ ဖတ်သည်။ DS4Windows က လှည့်ပြီးနောက် ဖတ်ခဲ့သည်။</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} သည် စတစ်၏ ထောင့်ကို ၎င်း၏ ဇုန်များနှင့် မျဉ်းကွေး မတိုင်မီ ဖတ်သည်။ DS4Windows က ၎င်းတို့ပြီးနောက် ဖတ်ခဲ့သည်။</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows သည် စက်ဝိုင်းပုံ စတစ်၏ {0} ကို တွန်းသည့် ထောင့်အလိုက် ပုံဖော်သည်။ PadForge ၏ စတစ်ကတ်သည် တည့်တည့်တွန်းခြင်းကို အတူတူ တုံ့ပြန်ပြီး ထောင့်ဖြတ်တွန်းခြင်းကို ကွဲပြားစွာ တုံ့ပြန်သည်။</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows သည် ဝင်ရိုးတစ်ခုစီရှိ ဂိုင်ရို ဒက်ဇုန်ကို ရွေ့လျားမှု၏ ထောင့်အလိုက် ချိန်ညှိသည်။ PadForge သည် ဝင်ရိုးတစ်ခုစီမှ ဒက်ဇုန် အပြည့်ကို နုတ်သောကြောင့် တည့်တည့် ရွေ့လျားမှုသည် အတူတူ တုံ့ပြန်ပြီး နှေးကွေးသော ထောင့်ဖြတ် ရွေ့လျားမှုသည် နောက်ကျမှ စတင်သည်။</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>အလွှာများက {0} ကို ကွဲပြားစွာ ချိန်ညှိထားသောကြောင့် တစ်ခုစီသည် ကိုယ်ပိုင် ချိန်ညှိမှုကို ထားပြီး မျဉ်းကွေးကို အနီးစပ်ဆုံး ထပ်ကိန်း မျဉ်းကွေးအဖြစ် ယူလာသည်။</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX သည် ၎င်းကို {0} အဖြစ် သိမ်းထားပြီး ၎င်း၏ ဂဏန်းများ ဘာကို ကိုယ်စားပြုသည်ကို မထုတ်ပြန်ပါ။</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX သည် ဤအတွက် ယူနစ် မပေးသောကြောင့် PadForge က ၎င်း၏ ကိုယ်ပိုင် ယူနစ်ကို အသုံးပြုသည်။</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX သည် ၎င်း၏ {0} ဆက်တင် ဘာလုပ်သည်ကို မထုတ်ပြန်သောကြောင့် PadForge က ၎င်း၏ ကိုယ်ပိုင်နည်းကို အသုံးပြုသည်။</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX သည် ၎င်း၏ အဝင် နံပါတ်များကို မထုတ်ပြန်ပါ။ ထုတ်ပြန်ထားသော DSX ပရိုဖိုင်များသည် 41 မှ 44 ကို D-pad အဖြစ် အသုံးပြုသောကြောင့် PadForge က ၎င်းတို့ကို ထိုနည်းအတိုင်း ဖတ်သည်။</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX သည် ဤကဲ့သို့ ဘိုင်းဒင်းကို မရေးသောကြောင့် ဖိုင်ကို DSX ပြင်ပတွင် ပြောင်းလဲထားသည်။</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX သည် ဖြတ်လမ်းတစ်ခုမှ ဤကြိုတင်သတ်မှတ်ချက်သို့ ပြောင်းသည်။ ၎င်း၏ မက်ခရိုသည် ကွန်ထရိုလာ၏ “မက်ခရိုနှင့် မီနူးများ” အပိုင်းတွင် ရှိပြီး ခလုတ်တစ်ခုနှင့် ဘိုင်းဒင်းလုပ်ရန် အသင့် ဖြစ်သည်။</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>ထုတ်ပြန်ထားသော မည်သည့် DSX ပရိုဖိုင်မျှ {0} ကို အသုံးမပြုသောကြောင့် PadForge သည် ၎င်း ဘာလုပ်သည်ကို မသိနိုင်ပါ။</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX သည် ၎င်း၏ passthrough ခလုတ် ဖွင့်ထားစဉ် ဂိမ်းကို ဤအရာ သတ်မှတ်ခွင့်ပေးသောကြောင့် PadForge ကလည်း ၎င်းကို ဂိမ်းထံ ထားခဲ့သည်။</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode တွင် Send Data to Device ပိတ်ထားလျှင် DSX သည် ကွန်ထရိုလာသို့ ကိုယ်ပိုင် ဘာမှ မပို့သောကြောင့် PadForge ကလည်း ဤအရာကို ဂိမ်းထံ ထားခဲ့သည်။</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX သည် ၎င်း၏ turbo က နှိပ်ချက်တစ်ခုစီကို မည်သို့ အချိန်ကိုက်သည်ကို မထုတ်ပြန်သောကြောင့် PadForge သည် နှိပ်ချက်များကြား {0} ms စောင့်သည်။</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>ထုတ်ပြန်ထားသော မည်သည့် DSX ပရိုဖိုင်မျှ စိတ်ကြိုက် ကီးကို မပြသောကြောင့် PadForge သည် {0} ကို Windows က ကီးများကို အမည်ပေးသည့်နည်းအတိုင်း ဖတ်သည်။</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX သည် ၎င်း၏ လှုပ်ရှားမှု ဝင်ရိုးများ မည်သည့်ဘက်သို့ လှည့်သည်ကို မထုတ်ပြန်ပါ။ PadForge သည် DualSense ၏ ကိုယ်ပိုင် ဝင်ရိုးများအတိုင်း X ကို ရှေ့နောက်စောင်းခြင်း၊ Y ကို ဘယ်ညာလှည့်ခြင်း၊ Z ကို ဘေးစောင်းခြင်းအဖြစ် ဖတ်သည်။</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge သည် ဂိမ်း၏ DualSense ဟက်ပတစ်ကို ဖြစ်နိုင်လျှင် ကွန်ထရိုလာ၏ ကိုယ်ပိုင် actuator များပေါ်တွင် ဖွင့်ပြီး မဖြစ်နိုင်လျှင် တုန်ခါမှုအဖြစ် ဖွင့်သည်။</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge သည် {0} ကို မည်သည့် ပရိုဖိုင်တွင်မျှ မဟုတ်ဘဲ ၎င်း၏ အက်ပ် ဆက်တင်များတွင် ထားသည်။</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>အလွှာ {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>ရှစ်ဖ် {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>ထရီဂါများ: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>စကားဝှက် သတ်မှတ်ရန်</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>အဝေးချိတ်ဆက်မှုကို သော့ဖွင့်ရန်</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>စကားဝှက်</value></data>
@@ -5883,8 +6284,44 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ (ဖိထားစဉ်)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ဤမက်ခရိုကို ဖိထားစဉ် ထိတွေ့ ကွန်ထရိုလာ၏ ပက်ဒ်ကို ပြသည်။ “ထိတွေ့ ကွန်ထရိုလာ” စာမျက်နှာတွင် သတ်မှတ်ပါ။</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>နေရာချရန်</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>ခလုတ်များ</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>စတစ်များ</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>ဘယ် စတစ်</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>ညာ စတစ်</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ထရီဂါများ</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ဤကိရိယာများကို ရွှေ့ရန်</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ဇယားကွက်</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>အလိုအလျောက် နေရာချ</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>ဤဖန်သားပြင်၏ ကိုယ်ပိုင် နေရာချထားမှုကို ဖယ်ပြီး ဖန်သားပြင်ကို အခြားနည်းဖြင့် ကိုင်ရန် ပြုလုပ်ထားသော နေရာချထားမှုမှ ပက်ကို ဤနေရာတွင် အံကိုက် ချိန်ညှိသည်။</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>ပြီးပြီ</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>အဝိုင်း</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>ဆေးတောင့်ပုံ</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>ပွတ်ဆွဲ</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>နှိပ်</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>အညွှန်း</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ဤဖန်သားပြင်နှင့် အံကိုက် ချိန်ညှိပြီးပါပြီ။ ဤနေရာတွင် နေရာချရန် ထိန်းချုပ်ကွက်တစ်ခုကို ရွှေ့ပါ။</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>ထိန်းချုပ်ကွက် အနည်းဆုံး တစ်ခုကို အရင် ထည့်ပါ။</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ပက်တစ်ခုတွင် ထိန်းချုပ်ကွက် အများဆုံး {0} ခု ရှိနိုင်သည်။</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>ပက်ကို မသိမ်းဆည်းခဲ့ပါ။</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>ပုံ {0} ခု ပြရန်: {1} × {2} ms၊ နောက်ထပ် ပြသခြင်း သို့မဟုတ် မုဒ် မက်ခရို မရောက်မချင်း</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>ပရိုဖိုင် တင်သွင်းရန်</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}၊ {1} ဖိုင်တစ်ခု။</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>၎င်းသည် ပရိုဖိုင် {0} ဖြစ်လာမည်။</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>တင်သွင်းရန်</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ကလင်ဂွန်နှင့် စင်ဒါရင် ကိုးကားချက်များ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ကလင်ဂွန်နှင့် စင်ဒါရင် ဘာသာပြန်ချက်များ၏ စကားလုံးများကို boQwI' ၏ နောက်ကွယ်ရှိ အဘိဓာန် klingon-assistant-data (Apache-2.0) နှင့် Paul Strack ၏ အဲလ်ဗ် ဝေါဟာရစာရင်း Eldamo (CC BY 4.0) တို့နှင့် တိုက်ဆိုင်စစ်ဆေးထားသည်။ အဘိဓာန်ဒေတာအဖြစ်သာ၊ မည်သည့်အပိုင်းမျှ မပါဝင်ပါ။</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ၏ ကစားသမားမီးများပေါ်တွင် ဘက်ထရီအဆင့် ပြသမှုနောက်ကွယ်ရှိ ကစားသမားမီး bit အစီအစဉ်၊ ရေးသားသူ Ludwig Füchsl။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>“မီဒီယာ အဝေးထိန်း” စတင်ပရိုဖိုင်နောက်ကွယ်ရှိ ၎င်း၏ joystick keymap ထဲမှ ဖန်သားပြင်အပြည့် ဗီဒီယို ထိန်းချုပ်ကွက်များ။ စာရွက်စာတမ်းအဖြစ်သာ ဖတ်ရှုထားပြီး GPL ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>မီနူး ကိုးကားချက်များ</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>“မျက်နှာပြင်ပေါ်ရှိ ကီးဘုတ်” ၏ Wheel အပြင်အဆင်နှင့် ၎င်း၏ ပထမ စာလုံးအစု သုံးစုကို daisywheeljs (MIT) မှ၊ စက်ဝိုင်း မီနူး၏ ရွေးချယ်မှုကို အသက်ဝင်စေပြီး လွှတ်ပေးသော စတစ် ရွေ့လျားမှုများကို sc-controller (GPL-2.0) မှ ယူထားသည်။ GPL ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS ၏ browser သည် ၎င်း မယုံကြည်သော certificate ပါသည့် စာမျက်နှာကို ပယ်ဖျက်သောကြောင့် OBS browser source အတွက် ကွန်ထရိုလာပုံ စာမျက်နှာကို ရိုးရိုး လိပ်စာပေါ်တွင် ပေးသည်။ စာရွက်စာတမ်းအဖြစ်သာ ဖတ်ရှုထားပြီး GPL ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>ပရိုဖိုင် တင်သွင်းမှု ကိုးကားချက်များ</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD ပရိုဖိုင် ပုံစံကို hcn1z1 ၏ shunt schema dump (MIT)၊ DatMoshu ၏ reWASD-Powertools docs (MIT) နှင့် reWASD ၏ help မှ၊ DS4Windows ပရိုဖိုင် ပုံစံကို Schmaldeo ၏ DS4Windows fork (GPL-3.0-or-later) မှ၊ DSX ပရိုဖိုင် ပုံစံကို winkywong1998 ၏ DSX-profile-share ရှိ ပရိုဖိုင်များ၊ RAIZ-Zzz ၏ DualSense project (MIT) နှင့် Paliverse ၏ DSX Mod System (Apache-2.0) မှ ဖတ်ရှုထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ ကုဒ် မပါဝင်ပါ။</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>မျက်နှာပြင် အရောင် ကိုးကားချက်များ</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>“မျက်နှာပြင် အရောင်” မီးအလင်းနောက်ကွယ်ရှိ ဖမ်းယူမှုကို Prismatik (GPL-2.0-or-later)၊ AlkaidLab ၏ Sunshine fork ဖြစ်သော foundation-sunshine (GPL-3.0)၊ ScreenCapture.NET (LGPL-2.1)၊ RazerAmbilight (MIT)၊ OpenRGBEffectsPlugin (GPL-2.0-or-later)၊ Aurora (MIT) နှင့် alienfx-tools (MIT) မှ ဖတ်ရှုထားသည်။ စာရွက်စာတမ်းအဖြစ်သာ၊ GPL ကုဒ် မပါဝင်ပါ။</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ထိုဖိုင်သည် PadForge သီမ် မဟုတ်ပါ။</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge သည် ထိုဖိုင်ကို ဖတ်၍ မရပါ။</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge သည် ထိုဖိုင်ကို ရှာ၍ မတွေ့ပါ။</value></data>
@@ -5945,11 +6382,74 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>သီမ် ပုံ: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Star Trek: The Next Generation မှ ရုပ်ကွက်တစ်ကွက်: Star Trek သီမ် Starfleet ၏ ပုံ။ Memory Alpha တွင် တွေ့ရှိသည်။</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>အလင်းတန်း</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0} အပိုများ</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} အလင်းတန်း</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ပရိုဂရမ် စတင်ရန်</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} အပိုင်းအခြား</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>တင်သွင်းထားသော ပရိုဖိုင်</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>တင်သွင်းထားသော မက်ခရို</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ကြိုတင်သတ်မှတ်ချက် {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>အဝိုင်း မီနူး {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>ထိတွေ့ မီနူး {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>မောက်စ် ဧရိယာ</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>တို့</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>ဖိထား</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>နှစ်ချက်တို့</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>ဘယ် ထရီဂါ အာနိသင်</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>ညာ ထရီဂါ အာနိသင်</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>ခလုတ် မက်ပင်း {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>အကွက် {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>ကွန်ထရိုလာ</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>၎င်း၏ ကိုယ်ပိုင် အထွက်များကို ထားသည်</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>{0} သို့</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ဖွင့်သည့်အခါ ၎င်းသည် {0} ကို ၎င်း၏ ဆလော့များသို့ သတ်မှတ်သည်။</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ဖွင့်သည့်အခါ ၎င်းသည် {0} နှင့် {1} ကို ၎င်း၏ ဆလော့များသို့ သတ်မှတ်သည်။</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>၎င်း၏ ခလုတ်များကို နှိပ်လျှင် ဤအရာများကို လုပ်ဆောင်သည်: {0}။</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>ပရိုဖိုင် ဖြတ်လမ်း</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>ပရိုဖိုင် ဖြတ်လမ်းက လုပ်သည့်အရာကို လုပ်သည်: အမည်ပေးထားသော ပရိုဖိုင်၊ နောက်တစ်ခု သို့မဟုတ် ယခင်တစ်ခုကို ဖွင့်ခြင်း၊ ဝင်းဒိုးကို ပြခြင်း သို့မဟုတ် ဝှက်ခြင်း၊ သို့မဟုတ် ဗာချွယ်ကွန်ထရိုလာများကို ပိတ်ခြင်းနှင့် ဖွင့်ခြင်း။</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>ပရိုဖိုင် ဖြတ်လမ်း: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>ပရိုဂရမ်</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>ပြဿနာ မှတ်တမ်းတင်ခြင်း</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>ဂိမ်းမှ မထွက်ဘဲ ပြဿနာ မှတ်တမ်းတင်ခြင်းကို စတင်ခြင်း သို့မဟုတ် ရပ်ခြင်း၊ လည်ပတ်နေသော မှတ်တမ်းကို အမှတ်အသားပြုခြင်း သို့မဟုတ် နောက်ဆုံး 60 စက္ကန့်ကို သိမ်းဆည်းခြင်း ပြုလုပ်သည်။</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>မှတ်တမ်းတင်ခြင်း စတင်ရန် သို့မဟုတ် ရပ်ရန်</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>မှတ်တမ်းတင်ချက်တွင် အမှတ်အသားပြုရန်</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>X အလွဲ</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Y အလွဲ</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>X အလွဲကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Y အလွဲကို ပြန်လည်သတ်မှတ်ရန်</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>နောက်တစ်ကြိမ် နှိပ်သည်အထိ</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}၊ {1} မှ {2}% အထိ</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}၊ {2}၊ {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}၊ {2}</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>ပေါ့ပေါ့ ဆွဲခြင်း</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>အပြည့် ဆွဲခြင်း</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ဖွင့်သည့်အခါ ၎င်းသည် ဤပရိုဂရမ်ကို စတင်သည်: {0}။</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD သည် ဤကွန်ထရိုလာကို ဂိမ်းများမှ ဝှက်ခဲ့သည်။ “စက်ပစ္စည်းများ” စာမျက်နှာတွင် ၎င်းအတွက် “ဂိမ်းများမှ ဝှက်ရန်” ကို ဖွင့်ပါ။</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge တွင် ဤဆက်တင် မရှိပါ: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD သည် မောက်စ် ရွေ့လျားမှုကို Windows သို့ မရောက်အောင် တားခဲ့သည်။ PadForge သည် ကီးများနှင့် မောက်စ်ခလုတ်များကို တားသော်လည်း ရွေ့လျားမှုကို မတားသောကြောင့် ကာဆာ ရွေ့နေဆဲ ဖြစ်သည်။</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ဗာချွယ်ကွန်ထရိုလာတွင် လှုပ်ရှားမှု မရှိပါ။ လှုပ်ရှားမှု ပို့ရန် PlayStation သို့မဟုတ် Nintendo ကွန်ထရိုလာ အမျိုးအစားကို ရွေးပါ။</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows သည် ခလုတ်တစ်ခုဖြင့် {0} မှ ဤပရိုဖိုင်သို့ ပြန်လာခဲ့သည်။ PadForge တွင် ထိုသို့ လုပ်ရန် “ပရိုဖိုင်များ” စာမျက်နှာတွင် ဤပရိုဖိုင်အတွက် “ပရိုဖိုင် ဖြတ်လမ်း” တစ်ခု ထည့်ပါ။</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>ဇယားကွက်</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>ခွဲထား</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>ဘီး</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>ကီးဘုတ်ကို ပိတ်ရန်</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>ကီးဘုတ်ကို ရွှေ့ရန် ဆွဲပါ</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>ကီးများ</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>ရိုက်ရန်</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>ဘယ်ဘက် ရိုက်ရန်</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>ညာဘက် ရိုက်ရန်</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>ပိတ်</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>သင်္ကေတများ</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>ကာဆာ</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>အကြံပြုချက်</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>ဖိထား: စာလုံးကြီးများ</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>ဖိထား: နံပါတ်များ</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>ဖိထား: ကီးများ</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>ဖိထား: ရွှေ့ရန်</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>ကီးဘုတ်</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ဟော့ဘား</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ပြ သို့မဟုတ် ဖျောက်</value></data>
@@ -6011,11 +6511,48 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>ကီးဘုတ်၏ သင်္ကေတ စာမျက်နှာပေါ်ရှိ စာလုံးများ။ ၎င်းတို့ကို Unicode စာလုံးများအဖြစ် ရိုက်သည်။</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>သင်္ကေတ စာမျက်နှာကို ပြန်လည်သတ်မှတ်</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>မီနူးတိုင်းတွင် ရှိပြီးသား အတန်းများ။ ကီးဘုတ်၏ ထိပ်ဘား သို့မဟုတ် ထောင့်ဆွဲကိုင်ရာကို ဆွဲခြင်း၊ သို့မဟုတ် “ကီးဘုတ်ကို ရွှေ့ရန်” ကို ဖိထားခြင်းကလည်း ၎င်းတို့ကို သတ်မှတ်သည်။</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>မျက်နှာပြင်ပေါ်ရှိ ကီးဘုတ်</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>ကီး ရိုက်ရန်</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>ပိတ်ရန်</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>နောက်ကီးအတွက် Shift နှိပ်ရန်</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>နောက်ကီးအတွက် Shift နှိပ်ရန်၊ ဘယ်လက်</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>နောက်ကီးအတွက် Shift နှိပ်ရန်၊ ညာလက်</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>သင်္ကေတ စာမျက်နှာ</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>ကာဆာ ဘယ်သို့</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>ကာဆာ ညာသို့</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>အပေါ်သို့ ရွှေ့ရန်</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>အောက်သို့ ရွှေ့ရန်</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>ဘယ်သို့ ရွှေ့ရန်</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>ညာသို့ ရွှေ့ရန်</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>အကြံပြုချက် {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>ကီးဘုတ်ကို ရွှေ့ရန် (ဖိထား)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>ဘယ်ဘက်တစ်ခြမ်း ရိုက်ရန်</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>ညာဘက်တစ်ခြမ်း ရိုက်ရန်</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>မြှား အပေါ်</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>မြှား အောက်</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>မြှား ဘယ်</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>မြှား ညာ</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>အနောက် ရွေးရန်</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>မြောက် ရွေးရန်</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>အရှေ့ ရွေးရန်</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>တောင် ရွေးရန်</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>စာလုံးကြီးနှင့် သင်္ကေတများ (ဖိထား)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>နံပါတ်နှင့် ကွင်းများ (ဖိထား)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>ဖွင့်သည့် နှိပ်ပုံ</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ကီးဘုတ်ကို ဖွင့်သည့် သို့မဟုတ် ပိတ်သည့် “ဖွင့်သည့်အရာ” ၏ နှိပ်ပုံ။ Steam ၏ Long Press နှင့် Double Press ချိတ်ဆက်မှုများကို “ကြာကြာနှိပ်သည့်အခါ” နှင့် “နှစ်ချက်နှိပ်သည့်အခါ” အဖြစ် တင်သွင်းသောကြောင့် တူညီသော အဝင်ကို ခဏနှိပ်ခြင်းသည် ၎င်း၏ ကိုယ်ပိုင် ချိတ်ဆက်မှုကို ဆက်ထားသည်။</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>ဖွင့်သည့် နှိပ်ပုံကို ပြန်လည်သတ်မှတ်</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို ဖိထားချိန်အထိ ဖိထားသည်နှင့် ကီးဘုတ်ကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။ ထိုထက် တိုသော နှိပ်ခြင်းက ဘာမှ မလုပ်ပါ။</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို နှိပ်ချိန်အတွင်း နှစ်ကြိမ် နှိပ်လျှင် ကီးဘုတ်ကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>အပေါ်သို့ ဦးတည်ရန်</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>အောက်သို့ ဦးတည်ရန်</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>ဘယ်သို့ ဦးတည်ရန်</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>ညာသို့ ဦးတည်ရန်</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}၊ ဘယ်လက်</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}၊ ညာလက်</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>ညွှန်ပြကိရိယာ {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>ညွှန်ပြကိရိယာ {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>ညွှန်ပြကိရိယာ {0} ထိခြင်း</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>ညွှန်ပြကိရိယာ {0} ကလစ်</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>မီးမောင်းထိုး မရွေ့မီ ရွှေ့ရန် ထိန်းချုပ်မှုကို တွန်းရမည့် ပမာဏ။ ခလုတ် သို့မဟုတ် အခြား ဖွင့်/ပိတ် အဝင်က ၎င်းကို ချက်ချင်း ရွှေ့သည်။</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} ဝင်ရိုးမှ ခလုတ်သို့ ဒက်ဇုန်</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော မည်သည့် စက်ပစ္စည်းပေါ်တွင်မဆို ဝင်ရိုးတစ်ခုကို ရွှေ့ပါ</value></data>
@@ -6028,6 +6565,18 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို တစ်ကြိမ် နှိပ်ပြီးနောက် နှိပ်ချိန် ကုန်ဆုံးသည့်အခါ ကီးဘုတ်ကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။ နှိပ်ချိန်အတွင်း ဒုတိယအကြိမ် နှိပ်လျှင် ၎င်းကို ပယ်ဖျက်သည်။</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော စက်ပစ္စည်းပေါ်ရှိ မည်သည့်အဝင်မဆို၊ တာ့ချ်ပက် လက်ဟန် သို့မဟုတ် မီနူးအကွက် အပါအဝင်၊ သို့မဟုတ် အတူ ဖိထားသော နှစ်ခု။ “ဖွင့်သည့် နှိပ်ပုံ” က ၎င်း၏ နှိပ်ခြင်းဖြင့် မီနူးကို ဖွင့်ပုံနှင့် ပိတ်ပုံကို ဆုံးဖြတ်ပြီး ထို့နောက် “ရွှေ့ရန် အဝင်” က မီးမောင်းထိုးကိုသာ ရွှေ့သည်။ ဗလာ ဆိုလျှင် “ရွှေ့ရန် အဝင်” က မီနူးကို ဖွင့်သည်။</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>အုပ်ထပ်ပြကွက်သည် ချိတ်ဆက်မထားသော မက်ပင်းလုပ်ထားသည့် စက်ပစ္စည်းများကို “စက်ပစ္စည်းများ” စာမျက်နှာက ပြသော အမည်များဖြင့် စာရင်းပြုစုပြီး မည်သည့်စက်ပစ္စည်းမျှ မပျောက်သည့်အခါ “အားလုံး ချိတ်ဆက်ထားသည်” ဟု ပြသည်။</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေး {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>အိုဗာလေး ထည့်ရန်</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>အရောင်ပါသော အနိမ့်ဆုံး ဆလော့</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>ချဲ့ကြည့်မှု</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>ပုံ မရွေးရသေးပါ။</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>ပြရန် DualShock 4 သို့မဟုတ် DualSense lightbar အရောင် မရှိပါ။</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>အိုဗာလေး</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>အိုဗာလေး အားလုံး</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေး {0} ဖွင့်ပိတ်ရန်</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>ချိန်ကွက် ဖွင့်ပိတ်ရန်</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>ချိန်ကွက် {0} ဖွင့်ပိတ်ရန်</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>မှန်ဘီလူး ဖွင့်ပိတ်ရန်</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ပိတ်ထားသည်။ မည်သည့်ပရိုဂရမ်မျှ PadForge သို့ မရောက်နိုင်ပါ။</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} နှင့် {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}၊ {1}</value></data>
@@ -6045,7 +6594,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>၎င်း၏ ဆက်တင်ဖိုင်ကို ဖွင့်ရန်</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>သိမ်းပြီးပါပြီ။ {0} တွင် {1} ကို {2} အောက်၌ ထည့်ပါ။</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} တွင် ဆက်တင်ဖိုင် မရှိသေးပါ။ “ထည့်” က တစ်ခု ပြုလုပ်ပေးသည်။</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ထုတ်လုပ်သူက Windows ပေါ်တွင် ထည့်သွင်းနည်း ဖော်ပြထားသော အကူအညီပေး ပရိုဂရမ် မတွေ့ပါ။ “နောက်ထပ်” အောက်ရှိ “Copy Settings” သည် အခြားမည်သည့်ပရိုဂရမ်အတွက်မဆို အလုပ်လုပ်သည်။</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge သည် ဤ PC ပေါ်တွင် ထုတ်လုပ်သူက Windows ပေါ်တွင် ထည့်သွင်းနည်း ဖော်ပြထားသော အကူအညီပေး ပရိုဂရမ် မတွေ့ပါ။ “နောက်ထပ်” အောက်ရှိ “ဆက်တင်များ ကူးယူရန်” သည် အခြားမည်သည့်ပရိုဂရမ်အတွက်မဆို အလုပ်လုပ်သည်။</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge က အကူအညီပေး ပရိုဂရမ်များကို စစ်ဆေး၍ မရပါ: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>မထည့်ရသေးပါ။</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>ထည့်ထားသည်။</value></data>
@@ -6066,8 +6615,14 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge ကို ဤပရိုဂရမ်မှ ဖယ်ရှားပြီးပါပြီ။ {0} က တူညီသော ဖိုင်တွဲမှ skill များကို ဖတ်သဖြင့် ၎င်း၏ skill ကျန်ရှိနေသည်။</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge သည် {0} ရှိ ဆက်တင်များကို ဖတ်၍ မရသဖြင့် PadForge ထည့်ထားခြင်း ရှိမရှိ မသိပါ။</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>ထည့်ထားသည်။ PadForge က ၎င်း၏ skill ဖိုင်တွဲကို ဖတ်၍ မရပါ။</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>အခြား အကူအညီပေး ပရိုဂရမ်များ</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>အထက်တွင် မပါသော အကူအညီပေး ပရိုဂရမ်အတွက်: “ဆက်တင်များ ကူးယူရန်” က ၎င်း၏ MCP ဆက်တင်များအတွက် ထည့်သွင်းချက်ကို ပေးပြီး “မက်ဆေ့ချ် ကူးယူရန်” က မည်သည့် ချတ်တွင်မဆို ချိတ်ဆက်ပုံနှင့် ပထမဆုံး ဘာမေးရမည်ကို ပြောပြသော စာတိုကို ပေးသည်။</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>ဆက်တင်များ ကူးယူရန်</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>မက်ဆေ့ချ် ကူးယူရန်</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>ကူးယူပြီးပါပြီ။</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>မကူးယူရပါ။ Windows က PadForge ကို clipboard အသုံးပြုခွင့် မပေးခဲ့ပါ။</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>PadForge သို့ ချိတ်ဆက်ပါ၊ ၎င်းသည် ကျွန်ုပ်၏ PC ပေါ်ရှိ ကွန်ထရိုလာ မက်ပင်း ပရိုဂရမ် ဖြစ်သည်။ ၎င်းသည် stdio ပေါ်တွင် လည်ပတ်သော local MCP server ဖြစ်သည်: အမိန့်မှာ {0} ဖြစ်ပြီး argument မှာ --mcp ဖြစ်သည်။ JSON ဆက်တင်များအဖြစ်: {1} ချိတ်ဆက်ပြီးသည်နှင့် ၎င်း၏ status tool ကို အရင်ခေါ်ပါ၊ ထို့နောက် ကျွန်ုပ် ဘာကို သတ်မှတ်လိုသည်ကို မေးပါ၊ ဥပမာ: “ကျွန်ုပ်၏ ကွန်ထရိုလာ၏ trigger များကို ဘယ်မှာ မက်ပင်းလုပ်ရမည်ကို ပြပါ။”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>ယခု PadForge ၏ အလိုအလျောက်လုပ်ဆောင်ခြင်း ပိတ်ထားသည်: PadForge တွင် “အပိုများ”၊ “အလိုအလျောက်လုပ်ဆောင်ခြင်း” အောက်တွင် ၎င်းကို အရင် ဖွင့်ပါ။</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>ခွင့်ပြုထားသော ပရိုဂရမ်များ</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>“ဖတ်ရန်” သို့မဟုတ် ထို့ထက်ပို လိုသော ပရိုဂရမ်သည် ပထမဆုံး ချိတ်ဆက်ချိန်တွင် တစ်ကြိမ် မေးပြီး အထက်ပါ အဆင့်အထိ ၎င်း တောင်းသော အဆင့်ကို ရသည်။ အထက်တွင် သင် ထည့်သော အကူအညီပေး ပရိုဂရမ်ကို ထိုနည်းဖြင့် ခွင့်ပြုပြီး ဖြစ်သည်။</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}။ {1}။ {2}</value></data>
@@ -6078,6 +6633,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ဤ PC ပေါ်တွင်: {0}။ ဝဘ်မှ: {1}။ “အလိုအလျောက်လုပ်ဆောင်ခြင်း” ကို ဖွင့်ရန် နှိပ်ပါ။</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ဝဘ်မှ ချိတ်ဆက်ထားသည်: {0}။ “အလိုအလျောက်လုပ်ဆောင်ခြင်း” ကို ဖွင့်ရန် နှိပ်ပါ။</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL မက်ပင်း</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>ဖတ်သည့်ပုံစံ</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>ရင်းမြစ်</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>ဂိမ်းပက်ဒ်၊ “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>ဂျွိုက်စတစ်။ SDL တွင် ၎င်းအတွက် မက်ပင်း မရှိပါ။</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>ဂျွိုက်စတစ်။ PadForge က ၎င်းကို မူရင်းအတိုင်း ဖတ်သဖြင့် SDL ၏ မက်ပင်းကို မသုံးပါ။</value></data>
@@ -6170,6 +6727,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>အတန်းကို PadForge.xml တွင် သင့်ဟာအဖြစ် ထားပြီး ဤစက်ပစ္စည်းအတွက် အခြား ရင်းမြစ်တိုင်းထက် ဦးစားပေးသည်။ “ကျွန်ုပ်ဟာကို ဖယ်ရှားရန်” သည် အတန်းဟောင်းနှင့် အတန်းဟောင်းများကို ပြန်ထားသည်။</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>အတန်းများကို PadForge.xml တွင် သင့်ဟာအဖြစ် ထားပြီး ၎င်းတို့၏ စက်ပစ္စည်းများအတွက် အခြား ရင်းမြစ်တိုင်းထက် ဦးစားပေးသည်။ “ကွန်ထရိုလာ ဒေတာဘေ့စ်” အတန်း၏ “နောက်ထပ်” အောက်ရှိ “ရှင်းလင်း” က ၎င်းတို့ကို ဖယ်ရှားသည်။</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows အတွက် အတန်း {0:N0} ခု။</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windows အတွက် အတန်း {0:N0} ခု။</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>{0:N0} ခုလုံးကို ထည့်မည်။ PadForge သည် သင့် အတန်း {1:N0} ခုအထိ ထားသည်။</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>၎င်းကို ထည့်မည်။ PadForge သည် သင့် အတန်း {1:N0} ခုအထိ ထားသည်။</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>သင့်ဟာ {0:N0} ခုကို ယခု ထားပြီးဖြစ်သဖြင့် ဤအတန်းများထဲမှ {1:N0} ခုကို ထည့်မည်ဖြစ်ပြီး {2:N0} ခုကို မထည့်ပါ။</value></data>
@@ -6191,12 +6749,15 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>ဤနေရာတွင် သင် ထည့်သော သို့မဟုတ် စက်ပစ္စည်း၏ “SDL မက်ပင်း” ကတ်တွင် ကူးထည့်သော အတန်းများသည် ၎င်းတို့၏ စက်ပစ္စည်းများအတွက် အခြား ရင်းမြစ်တိုင်းထက် ဦးစားပေးပြီး ပြန်လည်သတ်မှတ်ပြီးနောက်လည်း ကျန်ရှိသည်။</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>ဖိုင် သို့မဟုတ် clipboard မှ အတန်းများ ထည့်ရန်…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>အတန်း {0:N0} ခု၊ သင့်အတန်းများကို အခြားရင်းမြစ်အားလုံးထက် ဦးစားပေးသည်။</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>အတန်း {0:N0} ခု၊ သင့်ဟာက အခြား အရင်းအမြစ်တိုင်းထက် ဦးစားပေးသည်။</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>မရှိသေးပါ။</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>သင့် SDL_GAMECONTROLLERCONFIG ကိန်းရှင်တွင် PadForge မထားသော အတန်း {0} ခု ရှိသည်။ “ဖိုင် သို့မဟုတ် clipboard မှ အတန်းများ ထည့်ရန်” သည် ၎င်းတို့ဖြင့် ဖွင့်သည်။</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>သင့် SDL_GAMECONTROLLERCONFIG ကိန်းရှင်တွင် PadForge မထားသော အတန်း {0} ခု ရှိသည်။ “ဖိုင် သို့မဟုတ် clipboard မှ အတန်းများ ထည့်ရန်” သည် ၎င်းဖြင့် ဖွင့်သည်။</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>ချက်ချင်း အသုံးပြုနေသည်။</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>ဒေါင်းလုဒ်လုပ်မည့်နေရာ</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS သာ။ အသိုင်းအဝိုင်း၏ လိပ်စာ မဟုတ်သော လိပ်စာမှ PadForge သည် အတန်းအသစ်များကိုသာ ယူသည်။</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>ပြောင်းရန်…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>အသိုင်းအဝိုင်း၏ ဖိုင်ကို သုံးရန်</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>ဖွင့်ရန်</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ဝဘ်ပေါ်ရှိ အကူအညီပေး ပရိုဂရမ်များ</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunnel</value></data>
@@ -6266,14 +6827,28 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>PadForge ၏ library ကို {0} အတွက် ထည့်သွင်းထားပြီး နောက်ဆုံးဗားရှင်း ဖြစ်သည်။ စခရစ်တစ်ခုသည် {1} ဖြင့် စတင်သည်။</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>{0} အတွက် PadForge ၏ library သည် ဤ PadForge ၏ မိတ္တူနှင့် ကွာခြားသည်။</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge ၏ library ကို {0} အတွက် ထည့်သွင်းမထားပါ။</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>PadForge ၏ library သည် {0} အတွက် နောက်ဆုံးဗားရှင်း ဖြစ်သည်။ {1} အတွက် မိတ္တူသည် ဤ PadForge ၏ မိတ္တူနှင့် ကွဲပြားသည်။</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge ၏ library သည် {0} အတွက် နောက်ဆုံးဗားရှင်း ဖြစ်ပြီး {1} အတွက် ထည့်သွင်းမထားပါ။</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} အတွက် PadForge ၏ library သည် ဤ PadForge ၏ မိတ္တူနှင့် ကွဲပြားပြီး {1} အတွက် ထည့်သွင်းမထားပါ။</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge ၏ library သည် {0} အတွက် နောက်ဆုံးဗားရှင်း ဖြစ်သည်။ {1} အတွက် မိတ္တူသည် ဤ PadForge ၏ မိတ္တူနှင့် ကွဲပြားပြီး {2} အတွက် ထည့်သွင်းမထားပါ။</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>စခရစ် ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>စခရစ်များသည် ၎င်း၏ ထိန်းချုပ်ကိရိယာများကို {0} ဟု အမည်ပေးသည်။</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>စခရစ်များသည် ၎င်း၏ ကီးများကို KeyA၊ KeySpace၊ KeyLeftShift စသည်ဖြင့် အမည်ပေးပြီး ကီးတိုင်းကို ၎င်း၏ ကုဒ် Vk0 မှ Vk255 အထိဖြင့်လည်း အမည်ပေးသည်။</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{1} မှ ခေါ်ဆိုသော ဤကွန်ရက်ပေါ်ရှိ {0}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} က ဤကွန်ရက်ပေါ်ရှိ {1} မှ သင် ယနေ့ ပြုလုပ်ခဲ့သော ဝင်ခွင့်ကီးဖြင့် တောင်းဆိုနေသည်။</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} က ဤကွန်ရက်ပေါ်ရှိ {1} မှ သင် {2} တွင် ပြုလုပ်ခဲ့သော ဝင်ခွင့်ကီးဖြင့် တောင်းဆိုနေသည်။</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>ဤကွန်ရက်မှ PadForge သို့ ဝင်ရောက်ရန်</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>ဤကွန်ရက်ပေါ်ရှိ အခြား PC တစ်ခုမှ အကူအညီပေး ပရိုဂရမ်သည် တန်နယ် ပရိုဂရမ် သို့မဟုတ် ပြင်ပ အကောင့် မလိုဘဲ ဤနေရာတွင် သင် ပြုလုပ်သော ဝင်ခွင့်ကီးဖြင့် PadForge သို့ ရောက်သည်။ ဤအရာကို ဖွင့်လျှင် သင့်ကို အရင် မေးသည်။</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>ဤကွန်ရက်မှ PadForge သို့ ဝင်ရောက်ခွင့် ပေးမလား?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge ၏ အကူပရိုဂရမ်သည် PadForge နှင့် တူညီသော အခွင့်အရေးများဖြင့် လည်ပတ်ပြီး ဤ PC ၏ ကွန်ရက် လိပ်စာများပေါ်တွင် နားထောင်သည်။ PadForge သည် ၎င်း၏ ပေါ့တ်ကို ပုဂ္ဂလိက ကွန်ရက်များတွင်သာ ဝင်ခွင့်ပေးသည်။ အခြား PC ပေါ်ရှိ အကူအညီပေး ပရိုဂရမ်သည် ဤနေရာတွင် သင် ပြုလုပ်သော ဝင်ခွင့်ကီးဖြင့်သာ ဝင်ရောက်နိုင်သည်။ ခေါ်ဆိုမှုများနှင့် ၎င်းတို့၏ ဝင်ခွင့်ကီးသည် ကွန်ရက်ကို စာဝှက်မထားဘဲ ဖြတ်သွားသည်။</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0} ၏ အသိအမှတ်ပြုလက်မှတ် key တူတူဖြင့် လက်မှတ်ထိုးထားသော ဗားရှင်းအသစ်သည် “အတည်ပြုပြီး ပြန်စတင်ရန်” မလိုဘဲ ပြန်စတင်သည်။ အခြား ပြောင်းလဲမှုတိုင်းအတွက် သင့်ကို အရင် မေးသည်။</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>အသိအမှတ်ပြုလက်မှတ် key တူတူဖြင့် လက်မှတ်ထိုးထားသော ဗားရှင်းအသစ်ကို လက်ခံခဲ့သည်</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>လိပ်စာ</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge သည် https:// ဖြင့် စတင်ပြီး host တစ်ခုကို ဖော်ပြသော၊ မူလ ပို့တ်ကို သုံးသော၊ အသုံးပြုသူအမည်၊ စကားဝှက် သို့မဟုတ် # နောက်ရှိ အပိုင်း မပါသော စာလုံး 2,048 လုံးအထိ ရှိသည့် လိပ်စာကို လက်ခံသည်။</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>ဝဘ်မှ PadForge သို့ ဝင်ရောက်ရန်</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>ဝဘ်ဆိုက်ပေါ်တွင် လည်ပတ်သော အကူအညီပေး ပရိုဂရမ်သည် ဤ PC ပေါ်ရှိ တန်နယ် ပရိုဂရမ်မှတစ်ဆင့် PadForge သို့ ရောက်သည်။ ဤအရာကို ဖွင့်လျှင် သင့်ကို အရင် မေးသည်။</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ဝဘ်မှ PadForge သို့ ဝင်ရောက်ခွင့် ပေးမလား?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge သည် PadForge နှင့် တူညီသော အခွင့်အရေးများဖြင့် လည်ပတ်ပြီး ဤ PC ပေါ်တွင်သာ နားထောင်သော အကူပရိုဂရမ်တစ်ခုကို စတင်ပြီး သင်ရွေးသော တန်နယ် ပရိုဂရမ်က ၎င်းကို အများသုံး လိပ်စာတစ်ခု ပေးသည်။ ဝဘ် အကူအညီပေး ပရိုဂရမ်သည် PadForge ၏ မေးခွန်းကတ်ပေါ်တွင် ၎င်း၏ အကောင့်ဝင်ခြင်းကို သင် ခွင့်ပြုမှသာ ဝင်ရောက်နိုင်ပြီး အထက်ပါ အဆင့်ဖြင့် အလုပ်လုပ်သည်။</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>ပို့တ်</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>ပြောင်းရန်…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>ခေါ်ဆိုမှုများနှင့် ၎င်းတို့၏ key သည် ဤကွန်ရက်ကို စာဝှက်မထားဘဲ ဖြတ်သန်းသည်။ PadForge က ဤပို့တ်အတွက် ပြုလုပ်သော Windows Firewall စည်းမျဉ်းသည် ပုဂ္ဂလိက ကွန်ရက်များကိုသာ သတ်မှတ်သည်။</value></data>
@@ -6286,23 +6861,86 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Net_Keys_Label" xml:space="preserve"><value>ဤကွန်ရက်ပေါ်ရှိ အကူအညီပေး ပရိုဂရမ်များ</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}။ ၎င်း၏ key ကို {1} တွင် ပြုလုပ်ခဲ့သည်၊ နောက်ဆုံး အသုံးပြုချိန် {2}။</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}။ ၎င်း၏ key ကို {1} တွင် ပြုလုပ်ခဲ့သည်၊ မသုံးရသေးပါ။</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>ယနေ့ {0} တွင်</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} {1} တွင်</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>{0} တွင်</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>အကူအညီပေး ပရိုဂရမ်တစ်ခုစီသည် အမည်နှင့် အထက်ပါ အဆင့်အထိ ရှိသော အဆင့်တစ်ခုပါသည့် ကိုယ်ပိုင် ဝင်ခွင့်ကီးကို ရသည်။ ဝင်ခွင့်ကီးကို တစ်ကြိမ်သာ ပြသည်။ ဤနေရာတွင် ၎င်းကို ပြုလုပ်ခြင်းသည် သင်၏ သဘောတူညီချက် ဖြစ်သောကြောင့် ၎င်း၏ ပထမဆုံး ခေါ်ဆိုမှုက သင့်ကို ဘာမှ မမေးပါ။</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>ကွန်ရက် အကူအညီပေး ပရိုဂရမ် ထည့်ရန်…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>ကွန်ရက် အကူအညီပေး ပရိုဂရမ် ထည့်ရန်</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>အခြား PC သို့မဟုတ် ၎င်း၏ အကူအညီပေး ပရိုဂရမ်ကို အမည်ပေးပြီး ၎င်း လုပ်ခွင့်ရှိသည့်အရာကို ရွေးပါ။ ထို့နောက် PadForge က ၎င်း၏ ဝင်ခွင့်ကီးကို ပြုလုပ်သည်။</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>အမည်</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>အဆင့်</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Key ပြုလုပ်ရန်</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>၎င်းကို အမည်ပေးပါ။</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge သည် ကွန်ရက် ဝင်ခွင့်ကီး အများဆုံး {0} ခု ထားသည်။ တစ်ခုကို အရင် ရုပ်သိမ်းပါ။</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} အတွက် သော့</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>၎င်းကို ဤတစ်ကြိမ်သာ ပြသည်။ PadForge သည် ၎င်း၏ hash ကိုသာ ထားသောကြောင့် ယခု ကူးယူပါ။ “ဤကွန်ရက်ပေါ်ရှိ အကူအညီပေး ပရိုဂရမ်များ” အောက်ရှိ ရုပ်သိမ်းရန်က ၎င်းကို အဆုံးသတ်သည်။</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>သော့</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>အခြား မည်သည့် ဟို့စ်မဆို</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>သို့မဟုတ် ၎င်း၏ ဆက်တင်များတွင် ကူးထည့်ရန် လိပ်စာနှင့် header အတွက် “အခြား မည်သည့် ဟို့စ်မဆို”။</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>ကူးထည့်ရမည့် အရာ</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>၎င်းကို အခြား PC ပေါ်ရှိ terminal တွင် လုပ်ဆောင်ပါ။</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>ဟို့စ်၏ ဆက်တင်များတွင် ဤလိပ်စာနှင့် ဤ header ဖြင့် HTTP ပေါ်မှ MCP server တစ်ခုကို ထည့်ပါ။</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>ခေါင်းစီး</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>ပြီးပါပြီ</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>ပို့တ်ကို ပြောင်းရန်</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>1024 မှ 49151 အတွင်း ပို့တ်တစ်ခု ရွေးပါ။ အကူအညီပေး ပရိုဂရမ်တိုင်း၏ သိမ်းထားသော လိပ်စာတွင် ပို့တ် ပါသဖြင့် ပြောင်းပြီးနောက် တစ်ခုချင်းစီကို ပြန်ထည့်ပါ။</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>1024 မှ 49151 အတွင်း ပို့တ်တစ်ခု ရိုက်ထည့်ပါ။</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>ဝင်ရောက်နိုင်မှု</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>PadForge အားလုံး</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>၎င်း၏ ကိုယ်ပိုင် စက်ပစ္စည်းများနှင့် ဤအရာများသာ</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>စက်ပစ္စည်းများ ရွေးရန်…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>၎င်း၏ ကိုယ်ပိုင် စက်ပစ္စည်းများနှင့် {0} ကို ထိန်းချုပ်သည်။ စက်ပစ္စည်းတိုင်းကို ဆက်ဖတ်နေဆဲ ဖြစ်သည်။</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>၎င်း၏ ကိုယ်ပိုင် စက်ပစ္စည်းများကိုသာ ထိန်းချုပ်သည်။ စက်ပစ္စည်းတိုင်းကို ဆက်ဖတ်နေဆဲ ဖြစ်သည်။</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>ပရိုဂရမ်တိုင်းအတွက်ကဲ့သို့ command line မှ အမိန့်များသည် PadForge သို့ ဆက်ရောက်နေဆဲ ဖြစ်သည်။</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>၎င်းသည် ၎င်း၏ ကိုယ်ပိုင် စက်ပစ္စည်းများကိုသာ ထိန်းချုပ်ရန် တောင်းဆိုသည်။</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>၎င်းသည် တစ်ကြိမ်သာ မေးသည်။ ၎င်းကို “အလိုအလျောက်လုပ်ဆောင်ခြင်း” စာမျက်နှာတွင် ဖယ်ရှားနိုင်သည် သို့မဟုတ် ၎င်း၏ အကျုံးဝင်မှုကို ပြောင်းနိုင်သည်။</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>စက်ပစ္စည်းများ ရွေးရန်</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} သည် ၎င်း၏ ကိုယ်ပိုင် စက်ပစ္စည်းများနှင့် သင် အမှန်ခြစ်ထားသော စက်ပစ္စည်းများကို မောင်းနှင်နိုင်သည်။ ၎င်းသည် စက်ပစ္စည်းတိုင်းကို ဆက်ဖတ်နေဆဲ ဖြစ်သည်။</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>“စက်ပစ္စည်းများ” စာမျက်နှာတွင် စက်ပစ္စည်း မရှိပါ။</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>လည်ပတ်နေပြီး tunnel-client က အသင့်ဖြစ်ကြောင်း ဖော်ပြသည်။ PadForge နှင့်အတူ ပြန်စတင်သည်။</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>လည်ပတ်နေသည်။ tunnel-client က ယခု အသင့်ဖြစ်ကြောင်း မဖော်ပြသေးပါ။</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI ၏ tunnel-client ကို ဒေါင်းလုဒ်လုပ်ပြီး ၎င်း၏ release ၏ SHA-256 sum များနှင့် စစ်ဆေးနေသည်။</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ကို ဒေါင်းလုဒ်လုပ်၍ မရပါ: {0}။ ထပ်ကြိုးစားရန် တန်နယ်ကို ထပ်ရွေးပါ။</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>အောက်တွင် runtime ကီးနှင့် tunnel ID ကို ကူးထည့်လျှင် တန်နယ် စတင်သည်။</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>OpenAI ၏ tunnel-client သည် ဤ PC ပေါ်တွင် မရှိသေးပါ။ ၎င်းကို ဒေါင်းလုဒ်လုပ်ရန် တန်နယ်ကို ထပ်ရွေးပါ။</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Restricted၊ Tunnels Read နှင့် Use ခွင့်ပြုချက်များဖြင့်။</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>တစ်ခု ပြုလုပ်ရန်</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>တန်နယ် ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>ထို့နောက် ဤတန်နယ်ကို ChatGPT တွင် ထည့်ပါ။</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT ကို ဖွင့်ရန်</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge သည် key ကို သင်တစ်ဦးတည်းအတွက် ကုဒ်ဝှက်ပြီး သိမ်းထားသည်။ အကွက် ဗလာဖြစ်လျှင် ၎င်းကို မေ့ပစ်သည်။ ChatGPT သည် အထက်ပါ အဆင့်ဖြင့် အလုပ်လုပ်သည်။</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>ကီးကို မသိမ်းထားပါ: PadForge ၏ ဝဘ် အကူပရိုဂရမ် မလည်ပတ်နေဘဲ ၎င်းတစ်ခုတည်းသာ သင့်အတွက် ကီးကို စာဝှက်နိုင်သည်။</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>ကီးကို မသိမ်းထားပါ: PadForge ၏ ဝဘ် အကူပရိုဂရမ်သည် ကီးကို စာဝှက်ခြင်း မပြီးမီ ရပ်သွားသည်။ ၎င်းကို ထပ်ကူးထည့်ပါ။</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>ကီးကို မသိမ်းထားပါ: Windows က သင့်အတွက် ၎င်းကို စာဝှက်၍ မရခဲ့ပါ။ ၎င်းကို ထပ်ကူးထည့်ပါ။</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>အခြား စက်ပစ္စည်းမှ ဖြေကြားရန်</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>ဤ PC နှင့် ဝေးနေစဉ် ဖုန်း သို့မဟုတ် အခြား PC မှ PadForge ၏ မေးခွန်းများကို ဖြေပါ။</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>ဝဘ်ကွန်ထရိုလာ၏ လိပ်စာမှတစ်ဆင့် ဤကွန်ရက်ပေါ်တွင်သာ အလုပ်လုပ်သည်။</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>စက်ပစ္စည်း တွဲချိတ်ရန်…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>တွဲချိတ်ခဲ့သည်: {0}။</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>နောက်ဆုံး ဖြေခဲ့သည်: {0}။</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>ယနေ့ {0} တွင်</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>{0} တွင်</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} {1} တွင်</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>အမည်မဲ့ စက်ပစ္စည်း</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>စက်ပစ္စည်း တွဲချိတ်ရန်</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>စက်ပစ္စည်း၏ ကင်မရာဖြင့် စကင်ဖတ်ရန် ကုဒ်</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>ဖန်သားပြင် ဖမ်းယူမှုမှ ဝှက်ထားသောကြောင့် သင်သာ စကင်ဖတ်နိုင်သည်။</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>သို့မဟုတ် စက်ပစ္စည်းပေါ်တွင် {0} ကို ဖွင့်ပြီး ဤကုဒ်ကို ရိုက်ထည့်ပါ:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>ကုဒ်သည် {0} အထိ တစ်ကြိမ်သာ အလုပ်လုပ်သည်။ မှားယွင်းသော ကြိုးစားမှု ငါးကြိမ်ဖြင့် ၎င်းကို ပိတ်ပြီး QR ကုဒ်ကမူ ဆက်အလုပ်လုပ်သည်။</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>ဝဘ်ကွန်ထရိုလာ၏ လိပ်စာကို စတင်နေသည်…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>စာမျက်နှာကို ဖွင့်၍ မရပါ: {0}။</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>ဤ PC တွင် ပုဂ္ဂလိက ကွန်ရက်ပေါ်ရှိ လိပ်စာ မရှိပါ။</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows က ဤဝင်းဒိုးကို ဖန်သားပြင် ဖမ်းယူမှုမှ မဝှက်ပေးသောကြောင့် ကုဒ် မပြပါ။</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>မှားယွင်းသော ကြိုးစားမှု ငါးကြိမ်ပြီးနောက် ရိုက်ထည့်ရသော ကုဒ်ကို ပိတ်လိုက်သည်။ QR ကုဒ်သည် {0} အထိ ဆက်အလုပ်လုပ်သည်။</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>ကုဒ် သက်တမ်းကုန်သွားသည်။ “စက်ပစ္စည်း တွဲချိတ်ရန်” က အသစ်တစ်ခု ပြုလုပ်သည်။</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge သည် ကွန်ရက် ဝင်ခွင့်ကီး အများဆုံး {0} ခု ထားသည်။ ၎င်းကို အရင် ရုပ်သိမ်းပါ။</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge က ပလပ်အင် ကိရိယာအစုံကို သိမ်း၍ မရပါ။</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge လုပ်ဆောင်ချက် {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>အသံများ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>အိုင်ကွန်များ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>အခြားစနစ်များအတွက် အတန်း {0:N0} ခုကို ကျော်ထားသည်။</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>အခြားစနစ်အတွက် အတန်း {0:N0} ခုကို ကျော်ထားသည်။</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows က ၎င်းကို မစတင်ခဲ့ပါ။</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>၎င်းသည် {0} စက္ကန့်အတွင်း မပြီးဆုံးခဲ့ပါ။</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>၎င်းသည် ကုဒ် {0} ဖြင့် အဆုံးသတ်ပြီး အကြောင်းရင်း မပေးခဲ့ပါ။</value></data>
@@ -6346,16 +6984,54 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>အင်ဂျင် စတင်သည့်အခါ ဤ PC ကို အချိန်တိုင်းသည်။</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>အနှေးဆုံး အဆင့်ပင်လျှင် ဤ PC ပေါ်တွင် ထိုပမာဏထက် ပို၍ ယူသဖြင့် အနှေးဆုံး အဆင့်ကို ရွေးသည်။</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>သီးသန့် ဖန်သားပြင်အပြည့်မုဒ်ရှိ ဂိမ်းက {1} ပေါ်ရှိ “{0}” ကို ဖုံးကွယ်ထားသည်။ ဂိမ်းကို ဝင်းဒိုးမုဒ် သို့မဟုတ် နယ်စပ်မဲ့မုဒ်ဖြင့် ဖွင့်ပါ။</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ပက်ဒ် ရွေးထားခြင်း မရှိပါ။ Pads အောက်တွင် တစ်ခု ရွေးပါ သို့မဟုတ် ပက်ဒ်အသစ်ဖြင့် တစ်ခု ပြုလုပ်ပါ။</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ပက်ဒ် ရွေးထားခြင်း မရှိပါ။ ပက်ဒ်များ အောက်တွင် တစ်ခု ရွေးပါ သို့မဟုတ် ပက်ဒ်အသစ်ဖြင့် တစ်ခု ပြုလုပ်ပါ။</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ရွေးထားသော ပက် မရှိတော့ပါ။ “ပက်များ” အောက်တွင် နောက်တစ်ခုကို ရွေးပါ။</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>အင်ဂျင် ရပ်ထားသည်။ အင်ဂျင် စတင်သည်နှင့် ပက် ပေါ်လာမည်။</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ပင်မ ဖန်သားပြင်</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ဖန်သားပြင် {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>ပက်ဒ်များ</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ပက်ဒ် မရှိသေးပါ။ ပက်ဒ်အသစ်သည် အစပြုပုံစံတစ်ခုမှ ပက်ဒ်တစ်ခု ပြုလုပ်ပြီး ဖန်သားပြင်ပေါ်တွင် နေရာချရန် ကို ဖွင့်သည်။</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ပက်ဒ်အသစ်</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>ပြသထားသော ပက်ဒ်</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ပရိုဖိုင်တစ်ခုစီသည် ၎င်း၏ ကိုယ်ပိုင်ပက်ဒ်ကို သိမ်းထားသည်။ ပက်ဒ်အသစ်ဖြင့် ပြုလုပ်သော ပက်ဒ်သည် ပြသမည့် ပက်ဒ် ဖြစ်လာသည်။</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>မရှိ</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ဖယ်ရှားထားသော ပက်ဒ်</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>ပက်ဒ် အမည်</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>နေရာချရန်</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} မိတ္တူ</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ပက်ဒ်ကို ဖယ်ရှား</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ကို ဖယ်ရှားမလား။ ဤပရိုဖိုင်များက ၎င်းကို ပြသည်: {1}။ ထို့နောက် ၎င်းတို့သည် မည်သည့် ပက်ဒ်ကိုမျှ မပြတော့ပါ။</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>အသွင်အပြင်</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>အလင်းမပေါက်မှု</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>မထိထားချိန်တွင် ထိန်းချုပ်ကွက်များ မည်မျှ ထင်ရှားသည်။ နှိပ်ထားသော ထိန်းချုပ်ကွက်သည် အပြည့်အဝ လင်းသည်။</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>အသုံးမပြုချိန်တွင် မှိန်ရန်</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>နောက်ဆုံး ထိပြီးနောက် ဤမျှကြာလျှင် ပက် မှိန်သွားသည်။ ပထမဆုံး ထိလိုက်သည်နှင့် ပြန်ပေါ်လာသည်။</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>အခြား စက်ပစ္စည်းဖြင့် ကစားနေစဉ် မှိန်ရန်</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>တူညီသော ဗာချွယ်ကွန်ထရိုလာပေါ်ရှိ အခြား စက်ပစ္စည်းတစ်ခု (ဥပမာ လက်ကိုင်စက်၏ ပါဝင်ပြီးသား ပက်) က အဝင်ပို့နေစဉ် ပက် မှိန်နေသည်။</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>အရွယ်အစား</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>အညွှန်းများ</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>ရေးထားသည့်အတိုင်း</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>မရှိ</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>မက်ပင်းအတိုင်း</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>“မက်ပင်းအတိုင်း” သည် ထိန်းချုပ်ကွက်တစ်ခုစီက ၎င်းကို မက်ပင်းလုပ်ထားသော ကွန်ထရိုလာပေါ်တွင် ဘာလုပ်သည်ကို ထိုကွန်ထရိုလာ၏ ကိုယ်ပိုင် သင်္ကေတများဖြင့် ပြသည်။</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>ထိတွေ့ခံစားမှု</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>စတစ် အသစ်များ</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>ရွေ့လျားနိုင်</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ပုံသေ</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>ရှစ်ဘက်</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>လေးဘက်</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ပက်ဒ်အသစ်နှင့် နေရာချရန် တို့သည် စတစ်နှင့် D-Pad အသစ်များကို ဤတန်ဖိုးများ ပေးသည်။ နေရာချပြီးသော ထိန်းချုပ်ကွက်သည် ၎င်း၏ ကိုယ်ပိုင်တန်ဖိုးများကို ထိန်းထားပြီး ၎င်းတို့ကို နေရာချရန် တွင် ပြောင်းနိုင်သည်။</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>ခလုတ်များကြား ပွတ်ဆွဲရန်</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ခလုတ်တစ်ခုမှ အခြားခလုတ်ပေါ်သို့ လက်မ လျှောသွားလျှင် ပထမခလုတ်ကို လွှတ်ပြီး ဒုတိယခလုတ်ကို နှိပ်သည်။</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>နှိပ်သံ</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>နှိပ်လျှင် တုန်ခါမှု</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>တူညီသော ဗာချွယ်ကွန်ထရိုလာသို့ သတ်မှတ်ထားသော တုန်ခါစက်ပစ္စည်းများ (ဥပမာ လက်ကိုင်စက်၏ ပါဝင်ပြီးသား ပက်) ပေါ်တွင် တိုတောင်းသော တုန်ခါမှုတစ်ချက်။</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ဖန်သားပြင်</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ရိုက်ကူးမှုများမှ ဝှက်ရန်</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>ပက်သည် ဖန်သားပြင်ပေါ်တွင် ရှိနေပြီး ဖန်သားပြင်ဓာတ်ပုံများ၊ ရိုက်ကူးမှုများနှင့် တိုက်ရိုက်ထုတ်လွှင့်မှုများတွင် မပါဝင်ပါ။</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows လက်ဟန်များ</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>ထိတွေ့ ဆက်တင်များကို ဖွင့်ရန်</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows ၏ လက်ချောင်း သုံးချောင်းနှင့် လေးချောင်း လက်ဟန်များသည် ပက်၏ ဝင်းဒိုးအပါအဝင် ဝင်းဒိုးတိုင်းပေါ်တွင် အလုပ်လုပ်သည်။ ၎င်းတို့ကို Windows ၏ ထိတွေ့မှု ဆက်တင်များတွင် ပိတ်ပါ။ စတင်ပုံစံများသည် Windows က အစွန်းပွတ်ဆွဲမှုများကို ယူသည့် ဖန်သားပြင်၏ ဘယ်နှင့် ညာ အစွန်းများမှ ထိန်းချုပ်ကွက်များကို ဝေးဝေးထားသည်။</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>ပက်ဒ်သည် [စက်ပစ္စည်းများ] ရှိ ထိတွေ့ ကွန်ထရိုလာ အတန်း ဖြစ်ပြီး အခြားကွန်ထရိုလာများကဲ့သို့ မက်ပ်လုပ်သည်။</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ အဖွင့်အပိတ်၊ ထိတွေ့ ကွန်ထရိုလာ ပက်ဒ်ကို ပြရန်နှင့် ထိတွေ့ ကွန်ထရိုလာ (ဖိထားစဉ်) တို့သည် ကွန်ထရိုလာ၏ [မက်ခရိုနှင့် မီနူးများ] ရှိ အဆင့်များ ဖြစ်သည်။</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ပက်ဒ်သည် ဝင်းဒိုးမုဒ်နှင့် နယ်စပ်မဲ့မုဒ် ဂိမ်းများ၏ အပေါ်တွင် ပေါ်သည်။ သီးသန့် ဖန်သားပြင်အပြည့်မုဒ်ရှိ ဂိမ်းက ၎င်းကို ဖုံးကွယ်သောကြောင့် ဂိမ်းကို ဝင်းဒိုးမုဒ် သို့မဟုတ် နယ်စပ်မဲ့မုဒ်ဖြင့် ဖွင့်ပါ။</value></data>

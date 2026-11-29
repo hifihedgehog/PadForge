@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Rakam</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Merakam…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Kosongkan</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Tambah</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Kurangkan</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Tatal ke Atas</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Tatal ke Bawah</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Tatal ke Kiri</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Tatal ke Kanan</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Halaman ke Atas</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Halaman ke Bawah</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Halaman ke Kiri</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Halaman ke Kanan</value></data>
   <data name="Common_None" xml:space="preserve"><value>Tiada</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Cari dokumentasi untuk “{0}”</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Padam pengawal maya</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Skrin Penuh</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Minimumkan</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Maksimumkan</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Pulihkan</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Tunjukkan PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Pengawal Maya {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Enjin dihentikan</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Kanta dan lampu sorot ditunjukkan di atas permainan bertetingkap dan tanpa sempadan, dan klik melaluinya. Skrin Penuh menzum seluruh desktop dengan pembesar skrin penuh Windows. Makro boleh menunjukkan atau menyembunyikan pembesar, atau menunjukkannya hanya semasa ditahan.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad yang anda bina, di atas permainan pada skrin sentuh. Kawalannya dipetakan seperti pengawal biasa.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Tunjukkan Pengawal Sentuh</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Memaparkan “{0}” pada {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” disembunyikan pada {1}. Satu ketikan pada pemegang akan memulihkannya.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Menyusun “{0}” pada {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automasi</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Benarkan Program Luar</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Apa yang Boleh Dilakukan Program</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Menunggu Anda</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Aktiviti</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Buat Asal</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge tidak dapat menyimpan fail itu.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Semasa program pada tahap Baca atau lebih tinggi bersambung, ia melihat apa yang ditekan pada setiap peranti, termasuk papan kekunci.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Pemalam</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Jalankan Pemalam</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Program dan skrip|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Semua fail|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Luluskan dan Mulakan Semula…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Tunjuk dalam Folder</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Percayai Versi Baharu Daripada Penandatangan Ini</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Bermula bersama enjin</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Menyemak fail sebelum bermula</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Keluar dengan kod {0}. Bermula semula dalam {1} s.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Bermula tetapi tidak pernah bersambung ke PadForge. Ia bermula semula dalam {0} saat.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} bermula tetapi tidak pernah bersambung ke PadForge.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Ditamatkan seminit selepas bermula, tidak pernah bersambung ke PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Diubah</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge tidak dapat membaca tetapannya: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Ditamatkan selepas seminit tanpa sebarang jawapan</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Failnya berubah semasa ia berjalan</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Profil “{0}” menghidupkan {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Mengubah pemacu atau HidHide, yang menjadi tumpuan program dan permainan lain.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Fail: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Mengubah program yang boleh membaca peranti itu, melalui Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Mengubah program yang boleh membaca peranti itu, melalui Guna dalam PadForge Sahaja.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Sediakan Pengawal</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Cari peranti, buat pengawal maya untuknya, umpukkannya dan petakan apa yang diperlukan permainan.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Sebab Permainan Tidak Nampak Pengawal Saya</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Pengawal Sentuh</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Pad Permainan Penuh</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad Perlumbaan</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pad Genggam</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Tiada peranti</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Fail “{0}” hilang atau tidak dapat dibaca. PadForge memaparkan Gelap sehingga fail itu kembali.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Fail “{0}” tidak mengandungi tema PadForge. PadForge memaparkan Gelap sehingga ia mengandunginya.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Profil “{0}” memakai rupa permainannya. Tema anda kembali apabila profil lain diaktifkan.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Tema PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Enjin Input</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Konfigurasikan tingkah laku pengundian dan pemprosesan latar belakang.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Sokongan Perkakasan</value></data>
@@ -1613,12 +1634,14 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} bersambung</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Cari peranti</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Semua</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Lain-lain</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Baca Chatpad</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Baca Chatpad dan Tablet uDraw</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Baca Pad Permainan</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Baca Kekunci Muzik</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Mainkan Getaran pada Tetikus Ini</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Pulihkan Pemacu Windows</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Serahkan Semula kepada Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Tukar kepada Pemacu PadForge</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge memindahkan pengawal ini ke pemacu WinUSB Windows supaya ia dapat membaca chatpad. Pengawal itu kemudian hanya berfungsi semasa PadForge berjalan, dan permainan melihatnya melalui pengawal maya PadForge. Setiap pengawal model ini yang dipalamkan turut berpindah, dan masing-masing perlu ditetapkan semula ke slotnya. Pulihkan pemacu Windows dari halaman ini pada bila-bila masa.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge memindahkan penerima ini ke pemacu WinUSB Windows supaya ia dapat membaca chatpad dan tablet uDraw. Setiap pengawal dan set kepala pada penerima turut berpindah, berfungsi hanya semasa PadForge berjalan, dan perlu ditetapkan semula ke slotnya. Pulihkan pemacu Windows dari halaman ini pada bila-bila masa.</value></data>
@@ -1633,6 +1656,47 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} kembali pada pemacu Windows-nya.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Pemacu Windows untuk {0} tidak dapat dipulihkan.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows meletakkan {0} kembali pada pemacunya sendiri. Pilihnya pada halaman Peranti untuk menukarnya semula.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} tidak lagi menggunakan pemacu PadForge.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} masih menggunakan pemacu PadForge. Pilihnya pada halaman Peranti untuk memulangkannya kepada Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Guna dalam PadForge Sahaja</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge memindahkan papan kekunci ini ke pemacu WinUSB Windows dan membacanya sendiri. Windows kemudian berhenti menaip dengannya dalam setiap program, malah semasa PadForge ditutup, sehingga pemacu Windows miliknya dipulihkan pada halaman ini. Pemetaan dan makronya terus berfungsi semasa PadForge berjalan.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge memindahkan tetikus ini ke pemacu WinUSB Windows dan membacanya sendiri. Windows kemudian berhenti menggerakkan penuding dengannya dalam setiap program, malah semasa PadForge ditutup, sehingga pemacu Windows miliknya dipulihkan pada halaman ini. Pemetaan dan makronya terus berfungsi semasa PadForge berjalan.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge menyembunyikan pad sentuh ini daripada Windows dengan HidHide dan membacanya sendiri. Semasa enjin berjalan, ia tidak menggerakkan penuding dan tidak mengklik atau menatal apa-apa dalam mana-mana program, dan pemetaannya terus berfungsi dalam PadForge. Windows mendapatnya kembali apabila enjin berhenti atau PadForge ditutup.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Perkara ini keluar daripada Windows bersamanya: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>tetikus</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>papan kekunci</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>kekunci media</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>kekunci kuasa dan tidur</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>pengawal permainan</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>pautannya ke perisian pengeluar</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>kawalan lain pada sambungan yang sama</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>papan kekunci atau tetikus</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>tetikus atau pad sentuh</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Selepas pertukaran, PadForge bertanya sama ada mahu mengekalkannya, dan memulangkan papan kekunci kepada Windows jika tiada jawapan dalam masa {0} saat.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Selepas pertukaran, PadForge bertanya sama ada mahu mengekalkannya, dan memulangkan tetikus kepada Windows jika tiada jawapan dalam masa {0} saat.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Selepas pertukaran, PadForge bertanya sama ada mahu mengekalkannya, dan memulangkan pad sentuh kepada Windows jika tiada jawapan dalam masa {0} saat.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Kekalkan Papan Kekunci Ini dalam PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Kekalkan Tetikus Ini dalam PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Kekalkan Pad Sentuh Ini dalam PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows tidak lagi menaip dengan {0}. Jika itu bukan yang anda maksudkan, jangan buat apa-apa dan ia akan kembali.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows tidak lagi menggerakkan penuding dengan {0}. Jika itu bukan yang anda maksudkan, jangan buat apa-apa dan ia akan kembali.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows tidak lagi menggerakkan penuding dengan {0}. Jika itu bukan yang anda maksudkan, jangan buat apa-apa dan ia akan kembali.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Dipulangkan dalam {0} saat</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Dipulangkan dalam {0} saat</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Kekalkan</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Serahkan Semula</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Cabut dahulu papan kekunci lain model ini. Windows memindahkan setiap yang dipalamkan ke pemacu PadForge serentak, dan berhenti menaip dengan setiap satu.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} kembali kepada pemacu Windows kerana pertukaran tidak dikekalkan.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>Menukar {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Kini hanya PadForge yang membaca {0}.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge tidak dapat mengambil {0} daripada Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} kembali kepada Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} tidak dapat dipulangkan kepada Windows.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} kembali kepada Windows kerana pertukaran tidak dikekalkan.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge tidak dapat membaca {0}, jadi Windows mendapatnya kembali.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Pasang HidHide untuk menggunakan pad sentuh dalam PadForge sahaja.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Hidupkan Sembunyikan Peranti daripada Permainan dalam Tetapan untuk menggunakan pad sentuh dalam PadForge sahaja.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Mulakan enjin untuk menggunakan pad sentuh dalam PadForge sahaja.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Alih keluar peranti ini dan tetapannya</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Alih Keluar Peranti</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} akan dialih keluar daripada senarai peranti dan tetapan tersimpannya dilupakan.</value></data>
@@ -1775,6 +1839,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Getaran dimainkan melalui pengendali taktil dalam SteelSeries GG.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG memacu setiap Rival taktil sekali gus, jadi yang ada pada Pengawal Maya {0} menetapkan getarannya.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>Menunggu SteelSeries GG. Getaran dimainkan sebaik GG berjalan.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG sedang berjalan dan tidak menjawab PadForge. Getaran dimainkan sebaik ia menjawab.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Getaran dimainkan pada peranti Razer Sensa HD anda melalui Razer Synapse.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Menunggu Sensa HD Haptics dalam Razer Synapse 4. Tetapkan Haptic Source peranti kepada Sensa HD Games dalam Synapse.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Pencetus Kiri</value></data>
@@ -1805,6 +1870,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Semasa ditetapkan kepada Nombor Pemain, pad menunjukkan identiti pemain pengawal mayanya ketika melahu: warna pemain Sony pada bar cahaya (1 biru, 2 merah, 3 hijau, 4 merah jambu) dan penunjuk pemain yang sepadan pada DualSense. Setiap peranti pada pengawal maya yang sama menunjukkan nombor yang sama. Permainan mengambil alih apabila ia menulis pencahayaan. Mod lain yang ditetapkan di sini menggantikan warna pemain, dan Mati memadamkan lampu sepenuhnya.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Pengawal maya ini menyalakan peranti dengan mod yang sama seperti bar cahaya DualSense, ditetapkan di sini untuk pengawal ini sahaja. Pada pengawal maya PlayStation, permainan yang menulis bar cahaya mengambil alih seperti pada DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kawal Pencahayaan Peranti Ini</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kawalan Pencahayaan</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Mati menghalang pengawal maya ini daripada menyalakan peranti. Baris vendor, atau peranti lain sejenis yang dinyalakan melalui perisian yang sama, masih boleh menetapkan warnanya. Makro Set Chroma Color pada pengawal maya ini masih mewarnai peranti Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Pegangan Pencahayaan</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Warna Sahaja</value></data>
@@ -1815,9 +1881,25 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Warna terus ke {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Warna terus ke {0}. Ia tidak memalapkan lampunya sendiri semasa dinyalakan.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Warna terus ke {0}. Mod memori dalam perantinya mati semasa ia dinyalakan.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Warna dihantar terus ke {0}. Warna yang berubah melalui antara muka Dynamic Lighting miliknya. Jika lampu tidak berubah, hidupkan antara muka itu: sesetengah komputer riba melakukannya dalam BIOS, sesetengahnya dalam aplikasi pencahayaan pengeluar atau dengan kekunci pintasan.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Warna dihantar terus ke {0}. Windows Dynamic Lighting menguasai antara muka Dynamic Lighting miliknya, jadi warna yang berubah tidak sampai kepadanya. Matikan Windows Dynamic Lighting untuk peranti ini dalam Tetapan Windows dan PadForge menghantarnya ke sana.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Warna dihantar terus ke {0}. Ia menyimpan setiap gambar dalam memorinya sendiri, jadi warna yang berubah, seperti kitaran warna atau warna yang mengikut bunyi, tidak kelihatan. Warna yang kekal sama akan kelihatan.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Warna dihantar terus ke {0}. Warna yang berubah, seperti kitaran warna atau warna yang mengikut bunyi, tidak sampai kepadanya. Warna yang kekal sama akan sampai.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Warna dihantar terus ke {0}. Ia menyimpan setiap gambar dalam memorinya sendiri, jadi warna yang berubah, seperti kitaran warna atau warna yang mengikut bunyi, tidak kelihatan. Warna yang kekal sama akan kelihatan. Gambar pertama menulis ganti kesan yang disimpan pada papan kekunci, dan kesan lama tidak kembali.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Peranti bersiri pada {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Peranti ini disambungkan dan tidak menerima warna PadForge. PadForge mencuba lagi setiap minit.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows menguasai peranti ini sebagai papan kekunci atau tetikus dan menolak laporan yang menetapkan warnanya, jadi PadForge tidak dapat menyalakannya pada Windows.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Program lain membuka peranti ini, jadi PadForge tidak dapat menyalakannya. PadForge menyalakannya sebaik program itu ditutup.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Peranti ini belum menjawab. Warnanya dipaparkan sebaik ia bangun.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Warna melalui {0}.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Warna melalui {0}, yang menyalakan setiap peranti sejenis sekali gus. Semasa {0} tidak berjalan, PadForge menyalakan peranti ini sendiri.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} menyalakan peranti ini semasa ia berjalan. Semasa {0} tidak berjalan, PadForge menyalakannya sendiri.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Warna melalui SDK Server OpenRGB. Semasa OpenRGB tidak berjalan, PadForge menyalakan peranti ini sendiri.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Warna melalui SDK Server OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB menguasai peranti ini dan tiada mod Direct untuknya, jadi pencahayaannya kekal dengan OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB sedang berjalan dan SDK Server miliknya tidak menjawab pada port {0}, jadi PadForge menyerahkan peranti ini kepada OpenRGB. Hidupkan SDK Server dalam OpenRGB dan PadForge menyalakan peranti melaluinya.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE sedang berjalan dengan SDK dimatikan. Hidupkan iCUE SDK dalam tetapan iCUE dan PadForge menyalakan peranti melaluinya.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} sedang berjalan dan tidak membenarkan PadForge menyalakan peranti miliknya. PadForge terus meminta.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} menyalakan setiap peranti sejenis sekali gus, jadi yang ada pada Pengawal Maya {1} menetapkan warnanya.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} menyalakan setiap peranti sejenis sekali gus, jadi baris {1} pada Pengawal Maya {2} menetapkan warnanya.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Pengawal Maya {0} turut menyalakan peranti ini, dan warnanya dipaparkan.</value></data>
@@ -1833,6 +1915,9 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>set kepala, pad tetikus dan jalur Chroma Link</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>set kepala, pad tetikus dan pembesar suara</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>set kepala</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>papan induk, kad grafik dan memori</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>papan induk dan kad grafik</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>pelapik tetikus, fon kepala dan pemegang fon kepala</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Permainan mengambil alih apabila ia menulis pencahayaan.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Masukkan warna hex enam digit (RRGGBB atau #RRGGBB) dan tekan Enter atau klik di tempat lain untuk menggunakannya.</value></data>
@@ -1904,11 +1989,98 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Tempoh</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Kecerahan</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Warna Skrin</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Mengikut warna pada skrin anda. Semasa peranti menggunakan mod ini, PadForge membaca gambar siap daripada Windows. Ia tidak menyimpan apa-apa daripadanya dan tidak mengubah apa-apa dalam mana-mana permainan.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Paparan</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Paparan Utama</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Paparan {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Paparan {0} (tidak bersambung)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Kawasan Skrin</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Seluruh Skrin</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Atas Kiri</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Atas</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Atas Kanan</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Kiri</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Tengah</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Kanan</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Bawah Kiri</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Bawah</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Bawah Kanan</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Tersuai</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Tepi Kiri</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Tepi Atas</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Lebar</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Tinggi</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Warna</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Warna Paling Lazim</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Warna Purata</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Ketepuan</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Pelicinan</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Bentangkan Skrin pada Semua Lampu Peranti Ini</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows sedang menahan skrin buat masa ini, jadi lampu mengekalkan warna terakhirnya.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge tidak dapat membaca skrin pada PC ini sekarang dan terus mencuba. Simpan Syot Kilat dalam Tetapan merekodkan sebabnya.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Tetap Semula Paparan</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Tetap Semula Kawasan Skrin</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Tetap Semula Tepi Kiri</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Tetap Semula Tepi Atas</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Tetap Semula Lebar</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Tetap Semula Tinggi</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Tetap Semula Warna</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Tetap Semula Ketepuan</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Tetap Semula Pelicinan</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palet</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Adun Warna Palet dengan Lancar</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Tambah Warna</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Tetap Semula Palet</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Gantikan palet semasa dengan empat warna lalai (merah, hijau, biru, kuning).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Warna Kekunci</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>Jalur LED</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Berapa banyak LED yang dipacu oleh setiap pengepala boleh alamat. Dengan kiraan, setiap LED mendapat warnanya sendiri. Pada 0, pengepala menyala tanpanya.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Pengepala {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Bilangan LED pada apa yang dipalamkan ke pengepala ini. Biarkan pada 0 jika anda tidak tahu.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Tetapkan semula kiraan LED setiap pengepala</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Warna Zon</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Pilih kekunci pada gambar, atau tekan kekunci itu pada papan kekunci, dan berikan warna. Setiap lapisan alih boleh mempunyai warnanya sendiri, dipaparkan semasa lapisan itu diaktifkan.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Pilih zon dan berikan warna. Setiap lapisan alih boleh mempunyai warnanya sendiri, dipaparkan semasa lapisan itu diaktifkan.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Buang warna daripada setiap lapisan.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Lampu Lain</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Apa yang dipaparkan oleh lampu tanpa warna sendiri pada lapisan ini.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Warna Lapisan {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Sama seperti Bar Cahaya</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Mati</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Satu Warna</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Tekan kekunci untuk memilih lampunya, dan tekan kekunci yang dipilih sekali lagi untuk mengosongkannya. Ctrl+Tab bergerak seterusnya.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Tiada lampu dipilih. Klik atau seret pada gambar untuk memilih lampu.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Dipilih: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Semua Kekunci</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Baris Nombor</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Kekunci F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Pad Nombor</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Kekunci Anak Panah</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Tepi</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Tepi {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Logo</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Mod Permainan</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Kipas</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Semua Lampu</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Kosongkan Pilihan</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Pilih dengan Menekan Kekunci</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Semasa hidup, kekunci yang ditekan dengan gambar difokuskan memilih lampunya, dan menekannya semula mengosongkannya. Ctrl+Tab meninggalkan gambar.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Gunakan Warna</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Berikan lampu yang dipilih warna di atas.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Buang Warna</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Ambil warna lampu yang dipilih pada lapisan ini, supaya ia menunjukkan apa yang dinyatakan oleh Lampu Lain.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Buang Semua Warna</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Buang setiap warna daripada lapisan ini dan tetapkan Lampu Lain semula kepada keadaan permulaan lapisan.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Kekunci {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zon {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Lampu {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} daripada {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Tahanan Denyut</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Susutan Denyut</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Pratetap</value></data>
@@ -2251,6 +2423,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Curve_SCurve" xml:space="preserve"><value>Lengkung-S</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Kelewatan</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Tersuai</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Titik {0} daripada {1}, input {2}%, output {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Tentukur Tengah</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Titik Tengah</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Tengah</value></data>
@@ -3243,6 +3416,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Tiada pengawal</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Lepaskan untuk Mengimport Profil</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Lepaskan fail profil di sini</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows atau DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Profil Baharu</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Simpan sebagai…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Simpan Persediaan Semasa di Sini</value></data>
@@ -3293,6 +3467,19 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Pilih Aplikasi untuk Disenarai Putih</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Pilih Fail Boleh Laku Permainan</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Fail Boleh Laku (*.exe)|*.exe|Semua Fail (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Semua Fail (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Program (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Semua Fail (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Fail audio dan pakej bunyi|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Pakej bunyi (*.pfsounds)|*.pfsounds|Semua Fail (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Fail audio|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Semua Fail (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Pakej bunyi PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Pakej ikon PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Profil AutoEq (*.txt)|*.txt|Semua Fail (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Imej dan pakej ikon|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Pakej ikon (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Butang Genggam PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Profil HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Lampu Kekunci PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: Ralat Maut</value></data>
@@ -4093,6 +4280,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Common_Reset" xml:space="preserve">
     <value>Tetap Semula</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Taip Sekali Lagi</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Pad Sentuh PadForge</value>
   </data>
@@ -4402,6 +4590,34 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Butang tersembunyi dimatikan. Dayakan Butang PC Pegang Tangan dalam Tetapan dahulu.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} sedang berjalan. Ia masih bertindak balas kepada butang ini sehingga anda menghentikannya.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Eksport…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Petakan Lampu Kekunci</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Petakan Lampu Kekunci</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge menyalakan satu lampu pada satu masa. Tekan kekunci di bawahnya.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Peranti:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Kekunci dinamakan: {0} daripada {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Peranti ini tiada lampu kekunci yang namanya boleh dipelajari oleh PadForge.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Mula menyalakan lampu kekunci pertama yang tiada nama.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Lampu {0} menyala. Tekan kekunci di bawahnya.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Lampu {0} menyala dan bernama {1}. Tekan kekunci di bawahnya untuk menamakannya semula.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Mula</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Kembali</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Langkau</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Biarkan lampu ini tanpa nama dan nyalakan yang seterusnya.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Lupakan</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Buang nama yang dipelajari untuk lampu yang menyala.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Berhenti</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Tiada lampu? Windows Dynamic Lighting atau perisian pengeluar mungkin menguasai peranti.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Eksport…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Import…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Lupakan Semua</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Buang setiap nama yang dipelajari untuk model ini.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>{0} nama dieksport.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>{0} nama dieksport.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>{0} nama diimport.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>{0} nama diimport.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>{0} nama diimport untuk model lain, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>{0} nama diimport untuk model lain, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Fail itu tidak mengandungi nama lampu kekunci.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Import…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} butang dieksport.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} butang dieksport.</value></data>
@@ -4703,6 +4919,13 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>flick stick pada permukaan tanpa pasangan analog dilangkau</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>jejari zon mati terpakai bagi setiap paksi, bukan secara jejari ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>sambutan tak linear ditahan pada paksi yang diputar ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Giro Penuding Laser dibaca sebagai yaw (PadForge tiada penukaran penuding laser)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>golek dipusatkan di tempat pengawal berehat pada permulaan atau semasa Pemusatan Semula Giro, bukan pada ufuk</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>pic dipusatkan di tempat pengawal berehat pada permulaan atau semasa Pemusatan Semula Giro, bukan pada {0}° daripada mendatar</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>pesongan penuh pada 90° kecondongan, bukan {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} menghantar pasangan itu kepada kayu bedik mahupun tetikus, jadi tiada apa-apa dipetakan</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>setiap arah ditahan semasa ditolak (emulasi analog Steam mendenyutkannya, lebih lama apabila ditolak lebih jauh)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>pengaktif tekan lembut pada input tanpa bacaan analog (Steam tidak pernah mencetuskannya)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>{0} yang dihoskan pelepasan bertukar semasa tekan sebaliknya</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>tetapan rasa tetikus digugurkan ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>penyongsangan paksi tidak dikenakan ({0})</value></data>
@@ -4841,7 +5064,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Dicetuskan sekali apabila anda melepaskan: angkat jari anda daripada pad, atau biarkan kayu bedik melantun balik ke tengah semasa sel diserlahkan.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Pengikatan ditahan sepanjang masa sel diserlahkan. Tidak perlu klik.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Menambah sel tengah, dipilih semasa kayu bedik atau jari berehat di dalam Zon Mati Penglibatan.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bagi kayu bedik, seberapa jauh perlu ditolak sebelum sel cincin diserlahkan, dan sebelum menu dibuka semasa Opens With kosong. Pada menu jejari ia juga ialah kawasan tengah untuk kayu bedik dan pad sentuh: di dalamnya, sel tengah dipilih apabila ada.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bagi kayu bedik, seberapa jauh perlu ditolak sebelum sel cincin diserlahkan, dan sebelum menu dibuka semasa Dibuka Dengan kosong. Pada menu jejari ia juga ialah kawasan tengah untuk kayu bedik dan pad sentuh: di dalamnya, sel tengah dipilih apabila ada.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Lukis label setiap sel pada tindihan atas skrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tunjukkan pada Pengawal Web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Menunjukkan menu ini sebagai halaman susun atur Menu Web pengawal web, tempat ketikan pada jubin mencetuskan selnya.</value></data>
@@ -4854,7 +5077,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Paksi Tersuai</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Kemudi X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Kemudi Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rakam mana-mana dua paksi untuk mengemudi menu, masing-masing ditolak melepasi Zon Mati Penglibatan. Semasa Opens With kosong, tolakan itu turut membuka menu. Beginilah joystik, roda stereng dan peranti bukan pad permainan lain menghoskan menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rakam mana-mana dua paksi untuk mengemudi menu, masing-masing ditolak melepasi Zon Mati Penglibatan. Semasa Dibuka Dengan kosong, tolakan itu turut membuka menu. Beginilah joystik, roda stereng dan peranti bukan pad permainan lain menghoskan menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input Klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Butang yang digunakan oleh mod cetus Semasa Klik dan Semasa Klik Dilepaskan, boleh dirakam daripada mana-mana peranti yang ditetapkan. Kosong mengekalkan lalai hos: klik kayu bedik atau klik pad jejak. Pembuka Paksi Tersuai tiada lalai, jadi rakam satu untuk menggunakan mod cetus tersebut.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(lalai hos)</value></data>
@@ -4967,6 +5190,8 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>Skema pengawal 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), oleh AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Tatabahasa arahan baris Sembang Twitch dan peraturan giliran, dialihkan ke C#, serta kemasan WLG pengawal web, oleh Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>Dokumentasi protokol audio DualShock 4: parameter SBC dan susun atur paket, oleh khallmark. Dokumentasi sahaja.</value>
   </data>
@@ -5118,6 +5343,8 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Getarkan Pengawal Juga</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Uji Pemberitahuan</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Semak Pemberitahuan</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Ulang Pemberitahuan Setiap</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Beritahu Apabila Dicas Penuh</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Gesaan Umpukan</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Apabila peranti disambungkan semasa halaman pengawal maya dibuka, PadForge boleh menawarkan untuk mengumpukkannya di situ, dan Laman Utama boleh menawarkan pengawal maya tersendiri kepada peranti baharu. Tiada apa-apa diumpukkan sehingga anda menerima tawaran. Papan kekunci, tetikus, pad sentuh dan kekunci media tidak pernah ditawarkan.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Tawarkan Peranti Baharu kepada Pengawal Maya yang Dibuka</value></data>
@@ -5270,7 +5497,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kemudi Dengan</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input fizikal yang mengemudi sel tersorot semasa lapisan mengekalkan menu ini terbuka.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Dibaca daripada pengawal fizikal yang diumpukkan kepada slot ini. Lapisan membuka menu, dan input ini mengemudikannya. Sel menu menyatakan apa yang dikeluarkannya.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input yang mengemudi menu ini, dibaca daripada pengawal fizikal yang ditetapkan kepada slot. Semasa Opens With kosong, input ini turut membuka menu: kayu bedik apabila ditolak melepasi Zon Mati Penglibatan, pad sentuh apabila disentuh.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input yang mengemudi menu ini, dibaca daripada pengawal fizikal yang ditetapkan kepada slot. Semasa Dibuka Dengan kosong, input ini turut membuka menu: kayu bedik apabila ditolak melepasi Zon Mati Penglibatan, pad sentuh apabila disentuh.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Saiz Ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Saiz ikon berbanding saiz ikon biasa menu, dari 25% hingga 200%. Mengosongkan ikon menetapkannya semula kepada 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Menahan ikatan sel tersorot semasa Input Klik ditahan. Pusat jejari yang tersorot boleh mencetus semasa kayu bedik berehat.</value></data>
@@ -5326,8 +5553,10 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Tablet_InputShared" xml:space="preserve"><value>Input Dikongsi</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Input Bertukar</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Menunggu Input Tablet</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Menunggu Input Pad Sentuh</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>Ditangkap oleh PadForge</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Input Tablet Tidak Tersedia</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Input Pad Sentuh Tidak Tersedia</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Tidak Dapat Menangkap {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Dengan enjin berjalan, Sembunyikan Peranti memulakan semula input pen tablet dan membacanya dalam PadForge sahaja. Mematikan penyembunyian mengembalikannya kepada Windows. Penyelubung yang dikekalkan juga mengekalkan penuding asli dilumpuhkan selepas PadForge ditutup.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Butang Tong Pen</value></data>
@@ -5440,6 +5669,13 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Nota HID Joy-Con dan Pro Controller, getaran HD dan LED rumah, oleh dekuNukem, dengan switch2_controller_research ndeadly untuk Switch 2. Dibaca untuk fakta protokol sahaja.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Peraturan pengesanan, bingkai laporan, jadual LED dan susun atur kekunci untuk keluarga pencahayaan yang dipacu terus oleh PadForge, dialihkan dan dijana daripada OpenRGB, serta bait bar cahaya DualSense dan DualShock 4.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Rujukan pencahayaan</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Bingkai laporan, nama kekunci dan nama program untuk keluarga pencahayaan langsung, dibaca daripada: SignalRGB plugins (fakta sahaja), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Pustaka Corsair, yang disertakan dalam PadForge dan menyalakan peranti Corsair semasa iCUE berjalan.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Pustaka MSI, yang disertakan dalam PadForge dan menyalakan peranti MSI semasa Mystic Light berjalan.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Corak kata kerja kemas kini berhak tinggi di sebalik pembantu pengemas kini dalam aplikasi. Dibaca sebagai dokumentasi sahaja, tiada kod LGPL disertakan.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5514,6 +5750,8 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="About_X1nputDesc" xml:space="preserve"><value>Laporan 9 bait pencetus impuls Xbox dan laluan tulisnya, oleh araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Format PCM haptik PS5, 16-bit bertanda pada 3 kHz, yang menyelesaikan pengekodan haptik Bluetooth 8-bit bertanda. Dibaca sebagai dokumentasi sahaja, tiada kod AGPL disertakan.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Rujukan sembang Twitch</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Membaca sembang tanpa log masuk dan peraturan arahan !, dibaca daripada tmi.js dan ComfyJS, serta hanya menyimpan 20 arahan terbaharu, daripada templat TwitchPlays DougDoug. Dokumentasi sahaja, tiada kod disertakan.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Skrin Papan Kekunci</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Melukis pada skrin terbina dalam papan kekunci GamePanel Logitech dan Mad Catz S.T.R.I.K.E. 7, dan pada telefon melalui Logitech Arx Control: profil, jam, masa bermain, jam randik, gambar, atau warna bar cahaya DualShock 4 atau DualSense. Setiap skrin mendapat barisnya sendiri pada halaman Peranti, tempat anda menetapkan apa yang dipaparkannya. Kekunci di sebelah skrin ialah butang baris tersebut.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kawal Skrin Papan Kekunci</value></data>
@@ -5603,15 +5841,22 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Muat turun SDK S.T.R.I.K.E. 7 tidak sepadan dengan SHA-256 yang diketahui, jadi tiada apa-apa daripadanya disimpan.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Masa jalan Visual C++ 2008 masih tiada selepas pemasangnya dijalankan.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Tunjukkan Skrin Papan Kekunci</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Memainkan gambar pada setiap skrin papan kekunci jenis yang dipilih yang menyuap slot ini, kemudian mengembalikan setiap skrin kepada modnya sendiri. Tindanan Skrin mengambilnya daripada mana-mana slot.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Tunjukkan gambar {0}: {1} × {2} ms, bilangan ulangan {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Gambar disesuaikan dengan skrin: 160 kali 43 piksel hitam putih pada skrin monokrom, 320 kali 240 pada skrin G19, dan 480 kali 320 untuk Arx Control dan S.T.R.I.K.E. 7. Tindanan Skrin mengekalkan bentuk asal setiap gambar, sehingga 800 piksel pada sisi yang lebih panjang. Sepersepuluh saat ialah masa bingkai terpendek. Kiraan ulangan 0 terus bermain sehingga makro Tunjukkan Skrin Papan Kekunci atau Mod Skrin Papan Kekunci yang lain.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Mod Skrin Papan Kekunci</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Menukar setiap skrin papan kekunci jenis yang dipilih yang menyuap slot ini kepada mod lain, dan mengekalkannya sebagai tetapan skrin itu. Tindanan Skrin mengambilnya daripada mana-mana slot.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} memaparkan {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Mod kekal sehingga makro lain atau dialog skrin mengubahnya.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Jam Randik</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Memulakan atau menjeda, atau menetapkan semula, jam randik yang dipaparkan oleh skrin papan kekunci dan Tindanan Skrin dalam mod Jam Randik.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Mulakan atau Jedakan Jam Randik</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Tetapkan Semula Jam Randik</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Tetapan semula menghentikan jam randik dan mengembalikannya kepada sifar. Setiap skrin papan kekunci dan Tindanan Skrin dalam mod Jam Randik memaparkan jam randik yang sama.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Pan Gambar Skrin Papan Kekunci</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Menggerakkan tetingkap setiap skrin papan kekunci yang menyuap slot ini ke atas gambar yang lebih besar daripada skrin, untuk peta. Tindanan Skrin bergerak dengan cara yang sama apabila zumnya melebihi 100 peratus.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Pan gambar {0} kali {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Menggerakkan setiap skrin yang menyuap slot ini dan menunjukkan gambar pilihan yang lebih besar daripadanya. Tetingkap berhenti pada tepi gambar. Tindanan Skrin bergerak apabila zumnya melebihi 100 peratus, walau slot mana yang menjalankan makro. Makro yang menamakan satu tindanan hanya menggerakkan tindanan itu.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Skrin</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Tindakan</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Arah</value></data>
@@ -5707,6 +5952,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Tentukur Jangkauan</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Mengukur sejauh mana pemegang bergerak. Gerakkan ke setiap hujung jangkauannya selama empat saat sapuan berjalan. Daya direhatkan sementara itu.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Telemetri Permainan</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Sembang Twitch</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Telemetri Permainan</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Meletakkan telemetri yang dihantar oleh permainan pemanduan, dan memori kongsi Assetto Corsa, pada baris Telemetri Permainan di halaman Peranti. Petakan kelajuan, pedal dan gearnya seperti input biasa, cetuskan makro dengannya, atau uji dalam Ungkapan Tersuai. Semasa mendengar, LED anjakan RPM roda juga membaca permainan dari sini.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Dengar Telemetri Permainan</value></data>
@@ -5720,6 +5966,52 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Format Tersuai…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Menghuraikan paket permainan yang tidak dikenali PadForge, medan demi medan.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Hidupkan output telemetri dalam setiap permainan dan halakannya ke PC dan port ini. F1, permainan Codemasters dan EA SPORTS WRC menggunakan 20777 melainkan diubah, Project CARS 2 dan Automobilista 2 sentiasa menggunakan 5606, dan pemalam MrHokss untuk simulator trak menggunakan 49001. Assetto Corsa dan ACC tidak memerlukan port.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Sebarang Arahan</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Sembang Twitch</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Biarkan orang yang menonton strim anda bermain dengan menaip dalam sembangnya. PadForge membaca sembang tanpa log masuk dan tidak pernah menghantar apa-apa di dalamnya.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Baca Sembang Twitch</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Saluran</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Nama saluran anda atau alamat twitch.tv-nya.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Siapa yang Meluluskan !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Siapa yang boleh memberikan penonton kawalan tunggal yang diminta dengan !claim, dengan menaip !accept @nama. Dua penonton boleh jadi seorang yang sama dengan akaun tambahan.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Anda sahaja</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Anda dan moderator anda</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Anda, moderator anda atau dua penonton lain</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Jeda</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Sambung</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Menghentikan arahan yang dimainkan, mengosongkan barisan dan mengabaikan arahan sembang sehingga anda menyambung semula.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Langkau</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Menghentikan arahan yang dimainkan. Arahan seterusnya dalam barisan bermula.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Kosongkan Baris</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Membuang arahan yang menunggu dalam barisan. Arahan yang sedang dimainkan akan selesai.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Tamatkan Tuntutan</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Menamatkan kawalan tunggal yang diambil penonton dengan !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Masukkan nama saluran anda.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Menyambung ke sembang {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Membaca sembang {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Tidak dapat mencapai sembang {0}. Mencuba lagi.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch tiada sembang untuk {0}. Semak nama saluran.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Dijeda.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Tambahkan alamat ini ke OBS sebagai sumber pelayar.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Gambar memerlukan Pengawal Web dan alamat HTTP biasanya. Hidupkan Sediakan HTTP Biasa Juga pada halaman Pengawal Web, di bawah Lagi. PC Ini Sahaja sudah mencukupi untuk OBS pada PC ini.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Penonton bergilir dengan !claim dan melangkau arahan dengan !skip. 20 arahan terbaharu menunggu dalam barisan, dan satu arahan dimainkan selama 10 saat paling lama.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Urus Arahan Sembang</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Arahan Sembang</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Setiap perkataan ialah butang pada baris Sembang Twitch. Penonton menaipnya dengan tanda seru.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Penonton menaip ! dan satu perkataan dalam sembang strim anda, seperti !jump. Setiap perkataan ialah butang pada baris Sembang Twitch, dipetakan seperti mana-mana input. !a500ms menahan A selama 500 ms, !a+b menekan kedua-duanya, dan !a b menekan satu demi satu.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Perkataan</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>lompat</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Tambah</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Perkataan</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Pulihkan Perkataan Biasa</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Menambah semula mana-mana perkataan pratetap yang anda buang: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left dan right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Satu perkataan paling banyak {0} huruf dan digit.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Satu perkataan bermula dengan huruf dan hanya mengandungi huruf dan digit.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Satu perkataan tidak boleh berakhir dengan masa seperti 2s atau 500ms, yang dibaca sembang sebagai tempoh menahan.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Bergilir menggunakan claim, accept, release, skip dan skipall, jadi tiada perkataan boleh sama dengan salah satu daripadanya.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Senarai memuatkan paling banyak {0} perkataan.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} ditambah.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} sudah ada dalam senarai.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Kesan Automatik</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport dan Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 hingga F1 25</value></data>
@@ -5841,6 +6133,58 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} pada {1} semasa ditahan</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} pada {1} sehingga dihentikan</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Henti kesan pencetus pada {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Tetapkan Warna Kekunci</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Kosongkan Warna Kekunci</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Menyalakan kekunci dalam satu warna pada papan kekunci dan peranti lain yang dinyalakan oleh pengawal maya ini: tetap, memudar, atau mengira detik mundur satu kekunci pada satu masa.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Menamatkan tindakan Tetapkan Warna Kekunci yang berjalan pada pengawal maya ini yang menyalakan salah satu kekunci yang dipilih di sini, atau setiap satu jika tiada yang dipilih.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Kosongkan semua warna kekunci</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Kosongkan warna kekunci pada {0} lampu</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Kosongkan warna kekunci pada {0} lampu</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} lampu dalam {1} selama {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} lampu dalam {1} selama {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} lampu dalam {1} semasa ditahan</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} lampu dalam {1} semasa ditahan</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} lampu dalam {1} sehingga dikosongkan</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} lampu dalam {1} sehingga dikosongkan</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} lampu dalam {1}, memudar dalam {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} lampu dalam {1}, memudar dalam {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} lampu dalam {1}, mengira detik mundur dalam {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} lampu dalam {1}, mengira detik mundur dalam {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Kekunci</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Setiap Lampu</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Tiada kekunci dipilih, jadi tindakan ini tidak menyalakan apa-apa.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Gaya</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Stabil</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Pudar</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Kiraan Detik</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Bertahan</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Untuk Masa Tertentu</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Semasa Pencetus Makro Ditahan</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Sehingga Dikosongkan</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Masa</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Kekalkan Warna Mereka</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Tindakan ini menyalakan kekunci yang sama pada setiap papan kekunci yang dinyalakan oleh pengawal maya ini, di atas warna yang ditetapkannya untuk kekunci itu di bawah Cahaya &amp; Bunyi. Nombor menunjukkan tertib pilihan. Kira detik mundur mematikan kekunci satu demi satu, yang terakhir dipilih dahulu, jadi pilih 1 hingga 0 untuk masa menunggu pada baris nombor. Papan kekunci atau tetikus menyala hanya apabila Kawal Pencahayaan Peranti Ini dihidupkan.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Lain-lain</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, nombor {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Tindanan Skrin</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Gambar, pemasa, waktu atau warna bar cahaya di atas tetingkap lain, tanpa memerlukan skrin papan kekunci.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Dayakan Tindanan Skrin</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Pilih Apa yang Ditunjukkan…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Tindanan Skrin PadForge</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Belum ada apa-apa untuk dipaparkan. Pilih apa yang ditunjukkan pada halaman Tindanan Skrin, di bawah Extras.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Setiap Silang Bidik</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Silang Bidik</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Togol Tindanan Skrin</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Tindanan Skrin</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Tindihan tidak menunjukkan apa-apa.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Tindihan menunjukkan nama profil aktif dan mengikut setiap pertukaran profil.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Tindihan menunjukkan kedudukan profil aktif dalam senarai profil. Profil Default ialah 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Tindihan menunjukkan gambar profil aktif itu sendiri, atau namanya jika tiada gambar. Setiap profil mengekalkan gambarnya sendiri.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Tindihan menunjukkan waktu semasa.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Tindihan menunjukkan jam dan minit sejak profil aktif bertukar masuk. Profil yang terikat pada program permainan bertukar masuk apabila permainan bermula, jadi kiraan itu ialah sesi tersebut. Di bawah profil Default, ia dikira dari permulaan enjin.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Tindihan menunjukkan gambar pilihan anda, diskalakan untuk memenuhi tetingkapnya dengan kadarnya dikekalkan. Di atas zum 100 peratus, ia menunjukkan sebahagian gambar, untuk peta. Makro Pan Gambar Skrin Papan Kekunci menggerakkan bahagian itu, begitu juga seretan dengan butang kiri tetikus semasa PadForge berada di hadapan.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Tindihan menunjukkan jam randik, yang dimulakan, dijeda dan ditetapkan semula oleh makro Jam Randik. Ia jam randik yang sama dengan yang dipaparkan oleh setiap skrin papan kekunci.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Tindihan menunjukkan warna bar cahaya pada DualShock 4 atau DualSense dalam slot yang anda pilih di sini, atau dalam slot terendah yang mempunyai warna. Sehingga warna sampai ke bar cahaya, ia tidak menunjukkan apa-apa.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Kawal Pencahayaan Peranti Ini, Pegangan Pencahayaan</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Bersambung</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Tidak Bersambung</value></data>
@@ -5871,9 +6215,67 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Perisian Tegar</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Semakan</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Getarkan Pengawal Juga, Ulang Pemberitahuan Setiap, Beritahu Apabila Dicas Penuh</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Pengawal Dicas Penuh</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: dicas penuh</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Perlu Dilihat</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Diimport dengan Bersih</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Fail ini tidak memetakan apa-apa yang boleh digunakan PadForge.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Selepas anda memuatkan profil ini, tetapkan pengawal anda kepada slotnya pada halaman Peranti.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profil</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge tidak dapat membaca fail itu.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Fail itu terlalu besar untuk menjadi profil.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Fail itu bukan profil PadForge, reWASD, DS4Windows atau DSX.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Fail itu mengisytiharkan jenis dokumen, yang tidak pernah diperlukan oleh profil, jadi PadForge tidak membacanya.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Fail itu bukan dalam format reWASD yang dibaca PadForge, skema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge tidak mengenali input ini: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge tidak mengenali output ini: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge tiada arahan sedemikian: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Pengawal maya tiada butang sedemikian: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Makro tidak boleh menekan {0}. Baris di bawah Pemetaan boleh.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD menyimpan garis silangnya dalam tetapannya sendiri, bukan dalam konfigurasi. Sediakan milik anda pada halaman Crosshair.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Gegaran dan goncangan kayu bedik tidak turut dibawa masuk.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Titik penggerak kekunci analog tidak turut dibawa masuk.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD menghantar pengawal ini ke peranti lain melalui penyesuai. PadForge memainkannya pada PC ini, dan Pautan Jauh menghantarnya ke PC lain yang menjalankan PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge membaca dua kayu bedik, dan ini menamakan yang ketiga.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulasi roda stereng tidak turut dibawa masuk. Petakan roda di bawah Pemetaan.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profil ini menamakan tindakan khas yang tiada dalam Actions.xml di sebelah folder Profiles: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Tetapan ini tidak turut dibawa masuk: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD menghalang input ini sampai ke Windows. Hidupkan Consume Mapped Inputs untuk {0} pada halaman Peranti, yang menghalang input yang dipetakan oleh profil ini.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Dalam reWASD, {0} masih sampai ke Windows kerana fail memetakannya tanpa nyahpeta. Dengan Consume Mapped Inputs dihidupkan, PadForge menahannya.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Submenunya menjadi lebih banyak slot pada satu cincin.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Disahkan apabila kayu kembali ke tengah atau lapisan tamat. Butang Apply reWASD tidak digunakan.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fail ini mengasingkan dua pengawal. Dalam PadForge, mana-mana pengawal pada slot mencetuskan pemetaan ini.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kelajuan gerakan atau lenturan tidak turut dibawa masuk.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ini tidak turut dibawa masuk. Tetapkannya di bawah Gerakan &amp; Sentuhan.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tiada apa-apa dalam fail ini yang membuka lapisan ini. Di bawah Pemetaan, klik kanan lapisan dan pilih Configure Activator.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge membaca Giro Kiri dan Kanan daripada golek dan Condong daripada yaw, lalai reWASD. Preferences reWASD boleh menukar keduanya, dan fail ini tidak menyatakan sama ada ia ditukar.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Dalam mod Tilt, Condong reWASD ialah pusingan mengelilingi paksi menegak, dan penderia gerakan tidak memberikan sudut untuk pusingan itu.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge membaca pepenjuru pad sentuh sebagai dua arah serentak, yang hanya dilaporkan oleh pad sentuh apabila Mod D-pad di bawah Gerakan &amp; Sentuhan ialah 8-Way.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge membaca arah giro melepasi satu ambang, dan reWASD tidak memberikan unit untuk tepi zon giro.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows meletakkan penuding di tempat kayu bedik menunjuk. Dalam PadForge, kayu bedik menggerakkan penuding sebaliknya.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} membaca kayu bedik sebelum putarannya. DS4Windows membacanya selepas.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} membaca sudut kayu bedik sebelum zon dan lengkungnya. DS4Windows membacanya selepas.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows membentuk {0} kayu bedik jejari mengikut sudut tolakan. Kad kayu bedik PadForge memainkan tolakan lurus dengan cara yang sama dan tolakan pepenjuru dengan cara yang berbeza.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows menskalakan zon mati giro pada setiap paksi mengikut sudut pergerakan. PadForge mengambil seluruh zon mati daripada setiap paksi, jadi pergerakan lurus dimainkan sama dan pergerakan pepenjuru perlahan bermula lebih lewat.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lapisan menala {0} secara berbeza, jadi setiap satu mengekalkan penalaannya sendiri, dan lengkung dibawa masuk sebagai lengkung kuasa yang terdekat.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX menyimpan ini sebagai {0} dan tidak menerbitkan maksud nombornya.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX tidak memberikan unit untuk ini, jadi PadForge menggunakan unitnya sendiri.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX tidak menerbitkan fungsi tetapan {0} miliknya, jadi PadForge menggunakan miliknya sendiri.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX tidak menerbitkan nombor inputnya. Profil DSX yang diterbitkan menggunakan 41 hingga 44 sebagai D-pad, jadi PadForge membacanya begitu.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX tidak menulis pengikatan seperti ini, jadi fail diubah di luar DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX bertukar kepada pratetap ini daripada pintasan. Makronya ada dalam bahagian Makro &amp; Menu pengawal, sedia untuk diikat pada butang.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Tiada profil DSX yang diterbitkan menggunakan {0}, jadi PadForge tidak dapat mengetahui fungsinya.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX membiarkan permainan menetapkan ini semasa suis lalu-langsungnya dihidupkan, jadi PadForge juga menyerahkannya kepada permainan.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Dalam Native Mode dengan Send Data to Device dimatikan, DSX tidak menghantar apa-apa miliknya sendiri kepada pengawal, jadi PadForge juga menyerahkan ini kepada permainan.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX tidak menerbitkan cara turbonya mengira masa setiap tekanan, jadi PadForge menunggu {0} ms antara tekanan.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Tiada profil DSX yang diterbitkan menunjukkan kekunci tersuai, jadi PadForge membaca {0} mengikut cara Windows menamakan kekunci.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX tidak menerbitkan arah putaran paksi gerakannya. PadForge membaca X sebagai pic, Y sebagai yaw dan Z sebagai golek, paksi DualSense sendiri.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge memainkan haptik DualSense permainan pada penggerak pengawal sendiri apabila boleh, dan sebagai getaran apabila tidak boleh.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge menyimpan {0} dalam tetapan aplikasinya, di luar mana-mana profil.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Lapisan {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Alih {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Pencetus: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Tetapkan Kata Laluan</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Buka Kunci Pautan Jauh</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Kata Laluan</value></data>
@@ -5890,8 +6292,44 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Pengawal Sentuh (Semasa Ditahan)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Menunjukkan pad Pengawal Sentuh semasa makro ini ditahan. Sediakannya pada halaman Pengawal Sentuh.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Susun</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Butang</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Kayu Bedik</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Kayu Bedik Kiri</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Kayu Bedik Kanan</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Pencetus</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Alihkan alat ini</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Muat Automatik</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Membuang susunan skrin ini sendiri dan menyesuaikan pad di sini daripada susunan yang dibuat untuk cara lain memegang skrin.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Selesai</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Bulat</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Kapsul</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Gelongsor</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Tekan</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Label</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Disesuaikan dengan skrin ini. Gerakkan kawalan untuk menyusunnya di sini.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Tambah sekurang-kurangnya satu kawalan dahulu.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Satu pad memuatkan paling banyak {0} kawalan.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad tidak disimpan.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Tunjukkan {0} gambar: {1} × {2} ms, sehingga makro tunjuk atau mod yang seterusnya</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Import Profil</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, fail {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Ia menjadi profil {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Import</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Rujukan bahasa Klingon dan Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Perkataan dalam terjemahan Klingon dan Sindarin disemak berdasarkan klingon-assistant-data (Apache-2.0), kamus di sebalik boQwI', dan Eldamo (CC BY 4.0), leksikon Elvish oleh Paul Strack. Data kamus sahaja, tiada yang disertakan.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Tertib bit lampu pemain di sebalik tahap bateri DualSense pada lampu pemainnya, oleh Ludwig Füchsl. Dokumentasi sahaja, tiada kod disertakan.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Kawalan video skrin penuh dalam peta kekunci kayu bediknya, di sebalik profil permulaan Alat Kawalan Media. Dibaca sebagai dokumentasi sahaja, tiada kod GPL disertakan.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Rujukan menu</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Susun atur Wheel Papan Kekunci Pada Skrin dan tiga set aksara pertamanya, daripada daisywheeljs (MIT), serta pesongan kayu yang mengaktifkan dan melepaskan pilihan menu jejari, daripada sc-controller (GPL-2.0). Tiada kod GPL disertakan.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Pelayar OBS membatalkan halaman yang sijilnya tidak dipercayainya, jadi halaman gambar pengawal untuk sumber pelayar OBS dihidangkan pada alamat biasa. Dibaca sebagai dokumentasi sahaja, tiada kod GPL disertakan.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Rujukan import profil</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>Format profil reWASD, dibaca daripada longgokan skema shunt hcn1z1 (MIT), dokumen reWASD-Powertools DatMoshu (MIT) dan bantuan reWASD, format profil DS4Windows, dibaca daripada cabang DS4Windows Schmaldeo (GPL-3.0-or-later), dan format profil DSX, dibaca daripada profil dalam DSX-profile-share winkywong1998, projek DualSense RAIZ-Zzz (MIT) dan Mod System DSX oleh Paliverse (Apache-2.0). Dokumentasi sahaja, tiada kod disertakan.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Rujukan Warna Skrin</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>Tangkapan di sebalik pencahayaan Warna Skrin, dibaca daripada Prismatik (GPL-2.0-or-later), cabang foundation-sunshine AlkaidLab bagi Sunshine (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) dan alienfx-tools (MIT). Dokumentasi sahaja, tiada kod GPL disertakan.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Fail itu bukan tema PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge tidak dapat membaca fail itu.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge tidak dapat menemui fail itu.</value></data>
@@ -5952,11 +6390,99 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Gambar Tema: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Sebuah bingkai Star Trek: The Next Generation: gambar tema Star Trek Starfleet. Ditemui di Memory Alpha.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Bar cahaya</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>Tambahan {0}</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Bar cahaya {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Lancarkan Program</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Julat {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Profil yang diimport</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Makro yang diimport</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Pratetap {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Menu Jejari {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Menu Sentuh {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Kawasan tetikus</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>ketik</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>tahan</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>ketik dua kali</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Kesan pencetus kiri</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Kesan pencetus kanan</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Pemetaan Butang {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Item {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Pengawal</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Mengekalkan outputnya sendiri</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Ke {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Ia menetapkan {0} kepada slotnya apabila dimuatkan.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Ia menetapkan {0} dan {1} kepada slotnya apabila dimuatkan.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Butangnya menjalankan ini apabila ditekan: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Pintasan Profil</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Melakukan apa yang dilakukan pintasan profil: memuatkan profil bernama, yang seterusnya atau yang sebelumnya, menunjukkan atau menyembunyikan tetingkap, atau mematikan dan menghidupkan pengawal maya.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Pintasan Profil: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Program</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Rakaman Masalah</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Memulakan atau menghentikan rakaman masalah, menandakan rakaman yang sedang berjalan, atau menyimpan 60 saat terakhir, tanpa meninggalkan permainan.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Mula atau Henti Merakam</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Tandakan Rakaman</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Ofset X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Ofset Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Tetap Semula Ofset X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Tetap Semula Ofset Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Sehingga Tekanan Seterusnya</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} hingga {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Pencetus Sensitif</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>Tembak Pinggang</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>Tembak Pinggang Eksklusif</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Tarikan Lembut</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Tarikan Penuh</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ia memulakan program ini apabila dimuatkan: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD menyembunyikan pengawal ini daripada permainan. Hidupkan Hide from Games untuknya pada halaman Peranti.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge tiada tetapan sedemikian: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD menghalang pergerakan tetikus sampai ke Windows. PadForge menahan kekunci dan butang tetikus tetapi bukan pergerakan, jadi penuding masih bergerak.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Pengawal maya Xbox tiada gerakan. Pilih jenis pengawal PlayStation atau Nintendo untuk menghantar gerakan.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows kembali ke profil ini daripada {0} pada satu butang. Untuk melakukannya dalam PadForge, tambah Pintasan Profil untuk profil ini pada halaman Profil.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Terbelah</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Roda</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Tutup papan kekunci</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Seret untuk mengalihkan papan kekunci</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Kekunci</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Caps" xml:space="preserve"><value>Caps</value></data>
+  <data name="Osk_Key_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Osk_Key_Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Osk_Key_Ctrl" xml:space="preserve"><value>Ctrl</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Symbols" xml:space="preserve"><value>&amp;123</value></data>
+  <data name="Osk_Key_Letters" xml:space="preserve"><value>abc</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Osk_Key_Esc" xml:space="preserve"><value>Esc</value></data>
+  <data name="Osk_Key_Del" xml:space="preserve"><value>Del</value></data>
+  <data name="Osk_Key_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Osk_Key_End" xml:space="preserve"><value>End</value></data>
+  <data name="Osk_Key_PgUp" xml:space="preserve"><value>PgUp</value></data>
+  <data name="Osk_Key_PgDn" xml:space="preserve"><value>PgDn</value></data>
+  <data name="Osk_Key_Ins" xml:space="preserve"><value>Ins</value></data>
+  <data name="Osk_Key_PrtSc" xml:space="preserve"><value>PrtSc</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Taip</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Taip kiri</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Taip kanan</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>Backspace</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Osk_Hint_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Osk_Hint_Shift" xml:space="preserve"><value>Shift</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Simbol</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Kursor</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Cadangan</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Tahan: huruf besar</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Tahan: nombor</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Tahan: kekunci</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Tahan: alih</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Papan Kekunci</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Bar Pantas</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Tunjuk atau Sorok</value></data>
@@ -6018,11 +6544,53 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Aksara pada halaman simbol papan kekunci. Ia ditaip sebagai aksara Unicode.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Tetap Semula Halaman Simbol</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Baris yang sudah ada pada setiap menu. Menyeret bar atas atau pemegang sudut papan kekunci, atau menahan Alih Papan Kekunci, turut menetapkannya.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Papan Kekunci Pada Skrin</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Taip Kekunci</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>Backspace</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Space</value></data>
+  <data name="Osk_Control_Enter" xml:space="preserve"><value>Enter</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Tutup</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift untuk Kekunci Seterusnya</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift untuk Kekunci Seterusnya, Tangan Kiri</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift untuk Kekunci Seterusnya, Tangan Kanan</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Halaman Simbol</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Kursor ke Kiri</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Kursor ke Kanan</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Alih ke Atas</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Alih ke Bawah</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Alih ke Kiri</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Alih ke Kanan</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Cadangan {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Alihkan Papan Kekunci (Tahan)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Taip Separuh Kiri</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Taip Separuh Kanan</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Anak Panah Atas</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Anak Panah Bawah</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Anak Panah Kiri</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Anak Panah Kanan</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Pilih Barat</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Pilih Utara</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Pilih Timur</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Pilih Selatan</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Huruf Besar dan Simbol (Tahan)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Nombor dan Kurungan (Tahan)</value></data>
+  <data name="Osk_Control_Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Osk_Control_End" xml:space="preserve"><value>End</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Dibuka Pada</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Tekanan Dibuka Dengan yang membuka atau menutup papan kekunci. Pengikatan Tekan Lama dan Tekan Dua Kali Steam diimport sebagai Semasa Tekan Lama dan Semasa Tekan Dua Kali, jadi tekanan pendek pada input yang sama mengekalkan pengikatannya sendiri.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Tetap Semula Dibuka Pada</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Membuka atau menutup papan kekunci sebaik sahaja Dibuka Dengan ditahan selama masa tahan. Tekanan yang lebih pendek tidak melakukan apa-apa.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Membuka atau menutup papan kekunci apabila Dibuka Dengan ditekan dua kali dalam tetingkap tekan.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Kemudi ke Atas</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Kemudi ke Bawah</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Kemudi ke Kiri</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Kemudi ke Kanan</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, Tangan Kiri</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, Tangan Kanan</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Penuding {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Penuding {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Penuding {0} Sentuh</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Penuding {0} Klik</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Seberapa jauh kawalan kemudi ditolak sebelum sorotan bergerak. Butang atau input hidup/mati lain menggerakkannya serta-merta.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Zon Mati Paksi-ke-Butang {0}</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Gerakkan paksi pada mana-mana peranti yang ditetapkan kepada slot ini</value></data>
@@ -6035,6 +6603,18 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Membuka atau menutup papan kekunci apabila tetingkap tekan tamat selepas satu tekanan Dibuka Dengan. Tekanan kedua dalam tetingkap membatalkannya.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Mana-mana input pada peranti yang ditetapkan kepada slot ini, termasuk gerak isyarat pad sentuh atau sel menu, atau dua input ditahan bersama. Dibuka Pada menentukan cara tekanannya membuka dan menutup menu, dan Kemudi Dengan hanya menggerakkan sorotan. Kosong bermakna Kemudi Dengan membuka menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Tindihan menyenaraikan peranti dipetakan yang tidak bersambung, dengan nama yang dipaparkan halaman Peranti, dan menyatakan Semua bersambung apabila tiada yang hilang.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Tindanan Skrin {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Tambah Tindanan</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Slot Terendah dengan Warna</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zum</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Tiada gambar dipilih.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Tiada warna bar cahaya DualShock 4 atau DualSense untuk dipaparkan.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Tindanan</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Setiap Tindanan</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Togol Tindanan Skrin {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Togol Silang Bidik</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Togol Silang Bidik {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Togol Pembesar</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Mati. Tiada program boleh mencapai PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} dan {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6052,7 +6632,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Buka Fail Tetapannya</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Disimpan. Dalam {0}, tambah {1} di bawah {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} belum mempunyai fail tetapan. Tambah membuatnya.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge tidak menemui program pembantu pada PC ini yang pembuatnya mendokumenkan persediaan pada Windows. Copy Settings di bawah Lagi berfungsi untuk yang lain.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge tidak menemui program pembantu pada PC ini yang pembuatnya mendokumenkan persediaan pada Windows. Salin Tetapan di bawah Lagi berfungsi untuk yang lain.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge tidak dapat memeriksa program pembantu: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Belum ditambah.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Ditambah.</value></data>
@@ -6073,8 +6653,14 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge dialih keluar daripada program ini. Kemahirannya kekal, kerana {0} membaca kemahiran daripada folder yang sama.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge tidak dapat membaca tetapan dalam {0}, jadi ia tidak tahu sama ada PadForge telah ditambah.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Ditambah. PadForge tidak dapat membaca folder kemahirannya.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Pembantu Lain</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Untuk pembantu yang tidak disenaraikan di atas: Salin Tetapan memberikan entri untuk tetapan MCPnya, dan Salin Mesej memberikan teks pendek untuk mana-mana sembang yang menyatakan cara menyambung dan apa yang ditanya dahulu.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Salin Tetapan</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Salin Mesej</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Disalin.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Tidak disalin. Windows tidak membenarkan PadForge menggunakan papan keratan.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Sambung ke PadForge, pemeta pengawal pada PC saya. Ia pelayan MCP setempat yang berjalan melalui stdio: arahannya ialah {0}, dengan hujah --mcp. Sebagai tetapan JSON: {1} Setelah bersambung, panggil alat status dahulu, kemudian tanya saya apa yang mahu disediakan, contohnya: “Tunjukkan di mana untuk memetakan pencetus pengawal saya.”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Automasi PadForge dimatikan sekarang: hidupkannya dahulu dalam PadForge di bawah Extras, Automation.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Program Dibenarkan</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Program yang mahu Baca atau lebih bertanya sekali, kali pertama ia bersambung, dan mendapat tahap yang diminta, sehingga tahap di atas. Pembantu yang anda tambah di atas dibenarkan dengan itu.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6085,6 +6671,9 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Pada PC ini: {0}. Dari web: {1}. Klik untuk membuka Automasi.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Bersambung dari web: {0}. Klik untuk membuka Automasi.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Pemetaan SDL</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Dibaca sebagai</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Daripada</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Pad permainan, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Joystick. SDL tidak mempunyai pemetaan untuknya.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Joystick. PadForge membacanya mentah, jadi pemetaan SDL tidak digunakan.</value></data>
@@ -6177,6 +6766,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Baris itu disimpan sebagai milik anda dalam PadForge.xml dan mengatasi setiap sumber lain untuk peranti ini. Alih Keluar Milik Saya mengembalikan baris lama dan baris pengawal lama.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Baris itu disimpan sebagai milik anda dalam PadForge.xml dan diutamakan untuk peranti mereka berbanding setiap sumber lain. Kosongkan, di bawah Lagi pada baris Pangkalan Data Pengawal, mengalih keluarnya.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} baris untuk Windows.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} baris untuk Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Kesemua {0:N0} akan ditambah. PadForge menyimpan sehingga {1:N0} baris milik anda.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Ia akan ditambah. PadForge menyimpan sehingga {1:N0} baris milik anda.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>{0:N0} baris milik anda disimpan kini, jadi {1:N0} daripada ini akan ditambah dan {2:N0} tidak akan ditambah.</value></data>
@@ -6198,12 +6788,15 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Baris yang anda tambah di sini, atau tampal pada kad Pemetaan SDL sesuatu peranti, diutamakan untuk peranti mereka berbanding setiap sumber lain dan kekal selepas set semula.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Tambah Baris Daripada Fail atau Papan Keratan…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} baris, milik anda mengatasi setiap sumber lain.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} baris, milik anda mengatasi setiap sumber lain.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Belum ada.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Pemboleh ubah SDL_GAMECONTROLLERCONFIG anda mengandungi {0} baris yang tidak disimpan oleh PadForge. Tambah Baris Daripada Fail atau Papan Keratan dibuka bersamanya.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Pemboleh ubah SDL_GAMECONTROLLERCONFIG anda mengandungi {0} baris yang tidak disimpan oleh PadForge. Tambah Baris Daripada Fail atau Papan Keratan dibuka bersamanya.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Digunakan dengan segera.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Muat Turun Dari</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS sahaja. Daripada alamat yang bukan milik komuniti, PadForge hanya mengambil baris baharu.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Tukar…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Guna Fail Komuniti</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Hidupkan</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Pembantu di Web</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Terowong</value></data>
@@ -6273,14 +6866,28 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Pustaka PadForge dipasang untuk {0} dan terkini. Skrip bermula dengan {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Pustaka PadForge untuk {0} berbeza daripada salinan PadForge ini.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>Pustaka PadForge tidak dipasang untuk {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>Pustaka PadForge terkini untuk {0}. Salinan untuk {1} berbeza daripada PadForge ini.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Pustaka PadForge terkini untuk {0} dan tidak dipasang untuk {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Pustaka PadForge untuk {0} berbeza daripada salinan PadForge ini, dan tidak dipasang untuk {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Pustaka PadForge terkini untuk {0}. Salinan untuk {1} berbeza daripada PadForge ini, dan tidak dipasang untuk {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID Skrip</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Skrip menamakan kawalannya {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Skrip menamakan kekuncinya KeyA, KeySpace, KeyLeftShift dan seumpamanya, dan setiap kekunci mengikut kodnya, Vk0 hingga Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} pada rangkaian ini dari {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} bertanya, pada rangkaian ini dari {1}, dengan kunci yang anda buat hari ini.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} bertanya, pada rangkaian ini dari {1}, dengan kunci yang anda buat pada {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Capai PadForge dari Rangkaian Ini</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Pembantu pada PC lain dalam rangkaian ini mencapai PadForge dengan kunci yang anda buat di sini, tanpa program terowong atau akaun luar. Menghidupkannya akan bertanya kepada anda dahulu.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Capai PadForge dari rangkaian ini?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Pembantu PadForge berjalan dengan hak yang sama seperti PadForge dan mendengar pada alamat rangkaian PC ini. PadForge membenarkan portnya masuk pada rangkaian peribadi sahaja. Pembantu pada PC lain hanya masuk dengan kunci yang anda buat di sini. Panggilan dan kuncinya merentas rangkaian tanpa penyulitan.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Versi baharu yang ditandatangani dengan kunci sijil {0} yang sama dimulakan semula tanpa Luluskan dan Mulakan Semula. Sebarang perubahan lain bertanya anda dahulu.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Menerima versi baharu yang ditandatangani dengan kunci sijil yang sama</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Alamat</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge menerima alamat sehingga 2,048 aksara yang bermula dengan https:// dan menamakan hos, pada port lalai, tanpa nama pengguna, kata laluan atau bahagian selepas #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Capai PadForge dari Web</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Pembantu yang berjalan pada laman web mencapai PadForge melalui program terowong pada PC ini. Menghidupkannya akan bertanya kepada anda dahulu.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Capai PadForge dari web?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge memulakan pembantu yang berjalan dengan hak yang sama seperti PadForge dan mendengar pada PC ini sahaja, dan program terowong yang anda pilih memberikannya alamat awam. Pembantu web hanya masuk selepas anda membenarkan log masuknya pada kad soalan PadForge, dan ia berfungsi pada tahap di atas.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Tukar…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Panggilan dan kuncinya merentas rangkaian ini tanpa penyulitan. Peraturan Windows Firewall yang dibuat PadForge untuk port ini hanya menamakan rangkaian peribadi.</value></data>
@@ -6293,23 +6900,88 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Net_Keys_Label" xml:space="preserve"><value>Pembantu pada Rangkaian Ini</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Kuncinya dibuat {1}, terakhir digunakan {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Kuncinya dibuat {1}, belum digunakan.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>hari ini pada {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>pada {0} jam {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>pada {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Setiap pembantu mendapat kunci sendiri, dengan nama dan tahap sehingga tahap di atas. Kunci hanya ditunjukkan sekali. Membuatnya di sini ialah persetujuan anda, jadi panggilan pertamanya tidak bertanya apa-apa kepada anda.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Tambah Pembantu Rangkaian…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Tambah Pembantu Rangkaian</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Namakan PC lain atau pembantunya, dan pilih apa yang boleh dilakukannya. PadForge membuat kuncinya seterusnya.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Nama</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Tahap</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Buat Kunci</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Berikan nama.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge menyimpan paling banyak {0} kunci rangkaian. Batalkan satu dahulu.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Kunci untuk {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Ia ditunjukkan sekali ini sahaja. PadForge hanya menyimpan cincangannya, jadi salin sekarang. Batalkan di bawah Pembantu pada Rangkaian Ini menamatkannya.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Kunci</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Untuk</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Mana-mana Hos Lain</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Atau Mana-mana Hos Lain, untuk alamat dan pengepala yang ditampal dalam tetapannya.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Apa yang Perlu Ditampal</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Jalankannya dalam terminal pada PC lain.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Tambah pelayan MCP melalui HTTP dalam tetapan hos dengan alamat ini dan pengepala ini.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Pengepala</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Selesai</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Tukar Port</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Pilih port dari 1024 hingga 49151. Alamat tersimpan setiap pembantu menamakan port itu, jadi tambahkan setiap satu semula selepas perubahan.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Taip port dari 1024 hingga 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Capaian</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Seluruh PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Hanya Peranti Sendiri dan Ini</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Pilih Peranti…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Memacu peranti miliknya sendiri dan {0}. Ia masih membaca setiap peranti.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Memacu peranti miliknya sendiri sahaja. Ia masih membaca setiap peranti.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Arahan daripada baris arahan masih sampai ke PadForge, seperti bagi setiap program.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Ia meminta untuk memacu peranti miliknya sendiri sahaja.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Ia bertanya sekali. Anda boleh mengalih keluarnya atau menukar jangkauannya pada halaman Automasi.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Pilih Peranti</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} boleh memacu peranti sendiri dan yang anda tandakan. Ia masih membaca setiap peranti.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Tiada peranti pada halaman Peranti.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Berjalan, dan tunnel-client melaporkan dirinya sedia. Ia bermula semula bersama PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Berjalan. tunnel-client tidak melaporkan dirinya sedia sekarang.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Memuat turun tunnel-client OpenAI dan menyemaknya dengan jumlah semak SHA-256 keluarannya.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client tidak dapat dimuat turun: {0}. Pilih terowong sekali lagi untuk mencuba semula.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Tampal kunci masa jalan dan ID terowong di bawah, dan terowong bermula.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>tunnel-client OpenAI belum ada pada PC ini. Pilih terowong sekali lagi untuk memuat turunnya.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Kunci Masa Jalan</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Terhad, dengan Tunnels Read dan Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Buat Satu</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>ID Terowong</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Kemudian tambah terowong ini dalam ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Buka ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge menyimpan kunci dalam bentuk disulitkan untuk anda seorang. Kotak kosong melupakannya. ChatGPT berfungsi pada tahap di atas.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Kunci tidak disimpan: pembantu web PadForge tidak berjalan, dan hanya ia yang boleh menyulitkan kunci untuk anda.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Kunci tidak disimpan: pembantu web PadForge tamat sebelum menyulitkan kunci. Tampalkannya semula.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Kunci tidak disimpan: Windows tidak dapat menyulitkannya untuk anda. Tampalkannya semula.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Jawab daripada Peranti Lain</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Jawab soalan PadForge dari telefon atau PC lain semasa anda jauh daripada yang ini.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Berfungsi pada rangkaian ini sahaja, melalui alamat pengawal web.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Gandingkan Peranti…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>{0} digandingkan.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Terakhir menjawab {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>hari ini pada {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>pada {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} jam {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Peranti tanpa nama</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Gandingkan Peranti</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Kod untuk diimbas dengan kamera peranti</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Disembunyikan daripada tangkapan skrin, jadi hanya anda yang boleh mengimbasnya.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Atau buka {0} pada peranti dan taip kod ini:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Kod berfungsi sekali, sehingga {0}. Lima cubaan salah menutupnya, dan kod QR masih berfungsi.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Memulakan alamat pengawal web…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Halaman tidak dapat dibuka: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>PC ini tiada alamat pada rangkaian peribadi.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows tidak mahu menyembunyikan tetingkap ini daripada tangkapan skrin, jadi ia tidak menunjukkan kod.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Kod yang ditaip ditutup selepas lima cubaan salah. Kod QR masih berfungsi sehingga {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kod telah tamat tempoh. Gandingkan Peranti membuat yang baharu.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge menyimpan paling banyak {0} kunci rangkaian. Batalkan satu dahulu.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge tidak dapat menyimpan kit pemalam.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktiviti {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Bunyi{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Ikon{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} baris untuk sistem lain dilangkau.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} baris untuk sistem lain dilangkau.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows tidak memulakannya.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ia tidak tamat dalam {0} saat.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ia tamat dengan kod {0} dan tidak memberi sebab.</value></data>
@@ -6354,15 +7026,55 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Tahap paling perlahan pun memerlukan lebih pada PC ini, jadi ia memilih yang paling perlahan.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Permainan dalam skrin penuh eksklusif menyembunyikan “{0}” pada {1}. Jalankan permainan dalam mod bertetingkap atau tanpa sempadan.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tiada pad dipilih. Pilih satu di bawah Pads, atau buat satu dengan Pad Baharu.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad yang dipilih sudah tiada. Pilih yang lain di bawah Pad.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Enjin dihentikan. Pad dipaparkan apabila enjin bermula.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>paparan utama</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>paparan {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Belum ada pad. Pad Baharu membuat satu daripada pad permulaan dan membuka Susun pada skrin.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad Baharu</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad yang Dipaparkan</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Setiap profil menyimpan pilihannya sendiri. Pad yang dibuat dengan Pad Baharu menjadi pad yang ditunjukkan.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Tiada</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad Dialih Keluar</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Nama Pad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Susun</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Salinan {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Alih Keluar Pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Alih keluar “{0}”? Profil ini menunjukkannya: {1}. Profil itu kemudian tidak menunjukkan sebarang pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Rupa</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Kelegapan</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Seberapa pekat kawalan semasa tidak disentuh. Kawalan yang ditekan menyala pada kekuatan penuh.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Pudar Apabila Melahu</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad pudar selepas tempoh ini bermula dari sentuhan terakhir. Sentuhan pertama memulihkannya.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Pudar Semasa Peranti Lain Bermain</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad pudar semasa peranti lain pada pengawal maya yang sama menghantar input, seperti pad terbina dalam peranti pegang tangan.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Saiz</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Label</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Seperti Tertulis</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Tiada</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Ikut Pemetaan</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Ikut Pemetaan menunjukkan fungsi setiap kawalan pada pengawal yang dipetakan kepadanya, dalam glif pengawal itu sendiri.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Rasa</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Kayu Bedik Baharu</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Terapung</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Tetap</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Lapan Arah</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Empat Arah</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad Baharu dan Susun memberikan ini kepada kayu bedik dan D-pad baharu. Kawalan yang telah diletakkan menyimpan miliknya sendiri, yang diubah oleh Susun.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Gelongsor Antara Butang</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Ibu jari yang menggelongsor dari satu butang ke butang lain melepaskan yang pertama dan menekan yang kedua.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Bunyi Tekan</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Getaran Tekan</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Denyutan singkat pada peranti getaran yang ditetapkan kepada pengawal maya yang sama, seperti pad terbina dalam peranti pegang tangan.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Paparan</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Sembunyikan daripada Rakaman</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad kekal pada skrin dan tidak dimasukkan dalam tangkapan skrin, rakaman dan strim.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gerak Isyarat Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Buka Tetapan Sentuh</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Gerak isyarat tiga dan empat jari Windows bertindak ke atas setiap tetingkap, termasuk pad. Matikannya dalam tetapan sentuh Windows. Pad permulaan menjauhkan kawalan daripada tepi kiri dan kanan skrin, tempat Windows mengambil leretan tepi.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad itu ialah baris Pengawal Sentuh pada [Peranti], dipetakan seperti pengawal biasa.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Togol Pengawal Sentuh, Tunjukkan Pad Pengawal Sentuh dan Pengawal Sentuh (Semasa Ditahan) ialah langkah dalam [Makro &amp; Menu] pengawal.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad ditunjukkan di atas permainan bertetingkap dan tanpa sempadan. Permainan dalam skrin penuh eksklusif menyembunyikannya, jadi jalankan permainan dalam mod bertetingkap atau tanpa sempadan.</value></data>

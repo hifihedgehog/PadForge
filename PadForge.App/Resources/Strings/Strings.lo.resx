@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>ອັດ</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>ກຳລັງອັດ…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>ລ້າງ</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>ເພີ່ມ</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>ຫຼຸດລົງ</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>ເລື່ອນຂຶ້ນ</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>ເລື່ອນລົງ</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>ເລື່ອນໄປຊ້າຍ</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>ເລື່ອນໄປຂວາ</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>ຂຶ້ນໜຶ່ງໜ້າ</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>ລົງໜຶ່ງໜ້າ</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>ໄປຊ້າຍໜຶ່ງໜ້າ</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>ໄປຂວາໜຶ່ງໜ້າ</value></data>
   <data name="Common_None" xml:space="preserve"><value>ບໍ່ມີ</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>ນາທີ</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>ຄົ້ນຫາ “{0}” ໃນເອກະສານ</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>ລຶບຕົວຄວບຄຸມສະເໝືອນ</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>ເຕັມຈໍ</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>ຫຍໍ້ລົງ</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>ຂະຫຍາຍເຕັມຈໍ</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>ຄືນຂະໜາດ</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>ສະແດງ PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນ {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>ເອັນຈິນຢຸດແລ້ວ</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ເລນ ແລະ ໄຟສ່ອງສະແດງເທິງເກມແບບໜ້າຕ່າງ ແລະ ແບບບໍ່ມີຂອບ, ແລະ ການຄລິກຈະຜ່ານມັນໄປ. ເຕັມໜ້າຈໍຈະຂະຫຍາຍເດັສທັອບທັງໝົດດ້ວຍແວ່ນຂະຫຍາຍເຕັມໜ້າຈໍຂອງ Windows. ມາໂຄຣສາມາດສະແດງ ຫຼື ເຊື່ອງແວ່ນຂະຫຍາຍ ຫຼື ສະແດງມັນສະເພາະຂະນະກົດຄ້າງ.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>ແພດທີ່ທ່ານສ້າງເອງ, ຢູ່ເທິງເກມໃນໜ້າຈໍສຳຜັດ. ສ່ວນຄວບຄຸມຂອງມັນແມັບໄດ້ຄືກັບຕົວຄວບຄຸມອື່ນໆ.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>ສະແດງຕົວຄວບຄຸມສຳຜັດ</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>ກຳລັງສະແດງ “{0}” ເທິງ {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” ຖືກເຊື່ອງຢູ່ເທິງ {1}. ແຕະທີ່ດ້າມຈັບເພື່ອເອົາມັນກັບຄືນມາ.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>ກຳລັງຈັດວາງ “{0}” ເທິງ {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ລະບົບອັດຕະໂນມັດ</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>ອະນຸຍາດໂປຣແກຣມພາຍນອກ</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ສິ່ງທີ່ໂປຣແກຣມເຮັດໄດ້</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>ລໍຖ້າທ່ານຢູ່</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>ກິດຈະກຳ</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>ຍ້ອນກັບ</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge ບໍ່ສາມາດບັນທຶກໄຟລ໌ໄດ້.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>ໃນຂະນະທີ່ໂປຣແກຣມໃນລະດັບ ອ່ານ ຫຼື ສູງກວ່າເຊື່ອມຕໍ່ຢູ່, ມັນຈະເຫັນສິ່ງທີ່ກົດໃນທຸກອຸປະກອນ, ລວມທັງແປ້ນພິມ.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>ປລັກອິນ</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>ເປີດໃຊ້ປລັກອິນ</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>ໂປຣແກຣມ ແລະ ສະຄຣິບ|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|ໄຟລ໌ທັງໝົດ|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>ອະນຸມັດ ແລະ ເລີ່ມຄືນໃໝ່…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>ສະແດງໃນໂຟນເດີ</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>ເຊື່ອຖືເວີຊັນໃໝ່ຈາກຜູ້ລົງລາຍເຊັນນີ້</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>ເລີ່ມພ້ອມກັບເອັນຈິນ</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>ກຳລັງກວດໄຟລ໌ກ່ອນເລີ່ມ</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>ອອກດ້ວຍລະຫັດ {0}. ຈະເລີ່ມໃໝ່ໃນ {1} ວິນາທີ.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>ເລີ່ມແລ້ວ ແຕ່ບໍ່ເຄີຍເຊື່ອມຕໍ່ກັບ PadForge. ມັນຈະເລີ່ມໃໝ່ໃນ {0} ວິນາທີ.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} ເລີ່ມແລ້ວ ແຕ່ບໍ່ເຄີຍເຊື່ອມຕໍ່ກັບ PadForge.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>ສິ້ນສຸດ 1 ນາທີຫຼັງຈາກເລີ່ມ, ບໍ່ເຄີຍເຊື່ອມຕໍ່ກັບ PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>ປ່ຽນແລ້ວ</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge ບໍ່ສາມາດອ່ານການຕັ້ງຄ່າຂອງມັນໄດ້: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>ສິ້ນສຸດຫຼັງຈາກບໍ່ມີການຕອບສະໜອງ 1 ນາທີ</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>ໄຟລ໌ຂອງມັນປ່ຽນແປງຂະນະທີ່ມັນເຮັດວຽກ</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>ໂປຣໄຟລ໌ “{0}” ເປີດ {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>ປ່ຽນໄດຣເວີ ຫຼື HidHide, ເຊິ່ງໂປຣແກຣມ ແລະ ເກມອື່ນອາໄສຢູ່.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>ໄຟລ໌: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>ປ່ຽນວ່າໂປຣແກຣມໃດອ່ານອຸປະກອນໄດ້, ຜ່ານ Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>ປ່ຽນວ່າໂປຣແກຣມໃດອ່ານອຸປະກອນໄດ້, ຜ່ານ ໃຊ້ສະເພາະໃນ PadForge.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>ຕັ້ງຄ່າຕົວຄວບຄຸມ</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>ຊອກຫາອຸປະກອນ, ສ້າງຕົວຄວບຄຸມສະເໝືອນໃຫ້ມັນ, ກຳນົດມັນ ແລະ ແມັບສິ່ງທີ່ເກມຕ້ອງການ.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>ເປັນຫຍັງເກມບໍ່ເຫັນຕົວຄວບຄຸມຂອງຂ້ອຍ</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>ຕົວຄວບຄຸມສຳຜັດ</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ເກມແພດເຕັມຮູບແບບ</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ແພດແຂ່ງລົດ</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>ແພດແບບພົກພາ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>ບໍ່ມີອຸປະກອນ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>ໄຟລ໌ຂອງ “{0}” ຫາຍໄປ ຫຼື ອ່ານບໍ່ໄດ້. PadForge ຈະສະແດງ “ມືດ” ຈົນກວ່າໄຟລ໌ຈະກັບມາ.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>ໄຟລ໌ຂອງ “{0}” ບໍ່ມີທີມ PadForge. PadForge ຈະສະແດງ “ມືດ” ຈົນກວ່າໄຟລ໌ຈະມີທີມ.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>ໂປຣໄຟລ໌ “{0}” ກຳລັງໃຊ້ຮູບລັກສະນະຂອງເກມຂອງມັນ. ທີມຂອງທ່ານຈະກັບມາເມື່ອໂປຣໄຟລ໌ອື່ນເປີດໃຊ້ງານ.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>ທີມ PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>ເອັນຈິນອິນພຸດ</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>ຕັ້ງຄ່າພຶດຕິກຳການອ່ານ ແລະ ການປະມວນຜົນໃນພື້ນຫຼັງ.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>ການຮອງຮັບຮາດແວ</value></data>
@@ -1612,12 +1633,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>ເຊື່ອມຕໍ່ແລ້ວ {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>ຄົ້ນຫາອຸປະກອນ</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>ທັງໝົດ</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>ອື່ນໆ</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>ອ່ານ Chatpad</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>ອ່ານ Chatpad ແລະ ແທັບເລັດ uDraw</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>ອ່ານເກມແພດ</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>ອ່ານປຸ່ມດົນຕີ</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>ຫຼິ້ນການສັ່ນເທິງເມົ້ານີ້</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>ກູ້ຄືນໄດຣເວີ Windows</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>ສົ່ງຄືນໃຫ້ Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>ປ່ຽນໄປໃຊ້ໄດຣເວີຂອງ PadForge</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge ຈະຍ້າຍຕົວຄວບຄຸມນີ້ໄປໃຊ້ໄດຣເວີ WinUSB ຂອງ Windows ເພື່ອໃຫ້ອ່ານ Chatpad ໄດ້. ຈາກນັ້ນຕົວຄວບຄຸມຈະເຮັດວຽກສະເພາະຕອນທີ່ PadForge ເປີດຢູ່ ແລະ ເກມຈະເຫັນມັນຜ່ານຕົວຄວບຄຸມສະເໝືອນຂອງ PadForge. ທຸກຕົວຄວບຄຸມລຸ້ນນີ້ທີ່ສຽບຢູ່ຈະຖືກຍ້າຍໄປພ້ອມກັນ ແລະ ແຕ່ລະອັນຕ້ອງກຳນົດໃສ່ຊ່ອງຂອງມັນໃໝ່. ກູ້ຄືນໄດຣເວີ Windows ໄດ້ຈາກໜ້ານີ້ທຸກເວລາ.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge ຈະຍ້າຍຕົວຮັບສັນຍານນີ້ໄປໃຊ້ໄດຣເວີ WinUSB ຂອງ Windows ເພື່ອໃຫ້ອ່ານ Chatpad ແລະ ແທັບເລັດ uDraw ໄດ້. ທຸກຕົວຄວບຄຸມ ແລະ ຫູຟັງເທິງຕົວຮັບສັນຍານຈະຖືກຍ້າຍໄປພ້ອມກັນ, ເຮັດວຽກສະເພາະຕອນທີ່ PadForge ເປີດຢູ່ ແລະ ຕ້ອງກຳນົດໃສ່ຊ່ອງຂອງມັນໃໝ່. ກູ້ຄືນໄດຣເວີ Windows ໄດ້ຈາກໜ້ານີ້ທຸກເວລາ.</value></data>
@@ -1632,6 +1655,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ກັບມາໃຊ້ໄດຣເວີ Windows ຂອງມັນແລ້ວ.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>ບໍ່ສາມາດກູ້ຄືນໄດຣເວີ Windows ສຳລັບ {0} ໄດ້.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows ໄດ້ເອົາ {0} ກັບໄປໃຊ້ໄດຣເວີຂອງມັນເອງ. ເລືອກມັນໃນໜ້າອຸປະກອນເພື່ອປ່ຽນອີກຄັ້ງ.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} ບໍ່ໄດ້ໃຊ້ໄດຣເວີຂອງ PadForge ອີກແລ້ວ.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} ຍັງໃຊ້ໄດຣເວີຂອງ PadForge ຢູ່. ເລືອກມັນໃນໜ້າອຸປະກອນ ເພື່ອສົ່ງມັນຄືນໃຫ້ Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>ໃຊ້ສະເພາະໃນ PadForge</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge ຍ້າຍແປ້ນພິມນີ້ໄປໃຊ້ໄດຣເວີ WinUSB ຂອງ Windows ແລະ ອ່ານມັນເອງ. ຫຼັງຈາກນັ້ນ Windows ຈະເຊົາພິມດ້ວຍມັນໃນທຸກໂປຣແກຣມ ເຖິງແມ່ນວ່າ PadForge ຈະປິດຢູ່ ຈົນກວ່າຈະກູ້ຄືນໄດຣເວີ Windows ຂອງມັນໃນໜ້ານີ້. ການແມັບ ແລະ ມາໂຄຣຂອງມັນຍັງເຮັດວຽກໃນຂະນະທີ່ PadForge ເຮັດວຽກ.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge ຍ້າຍເມົ້ານີ້ໄປໃຊ້ໄດຣເວີ WinUSB ຂອງ Windows ແລະ ອ່ານມັນເອງ. ຫຼັງຈາກນັ້ນ Windows ຈະເຊົາເລື່ອນຕົວຊີ້ດ້ວຍມັນໃນທຸກໂປຣແກຣມ ເຖິງແມ່ນວ່າ PadForge ຈະປິດຢູ່ ຈົນກວ່າຈະກູ້ຄືນໄດຣເວີ Windows ຂອງມັນໃນໜ້ານີ້. ການແມັບ ແລະ ມາໂຄຣຂອງມັນຍັງເຮັດວຽກໃນຂະນະທີ່ PadForge ເຮັດວຽກ.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge ເຊື່ອງທັດແພດນີ້ຈາກ Windows ດ້ວຍ HidHide ແລະ ອ່ານມັນເອງ. ໃນຂະນະທີ່ເອັນຈິນເຮັດວຽກ ມັນຈະບໍ່ເລື່ອນຕົວຊີ້ ແລະ ບໍ່ຄລິກ ຫຼື ເລື່ອນຫຍັງໃນໂປຣແກຣມໃດໆ ແລະ ການແມັບຂອງມັນຍັງເຮັດວຽກໃນ PadForge. Windows ຈະໄດ້ມັນຄືນເມື່ອເອັນຈິນຢຸດ ຫຼື PadForge ປິດ.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>ສິ່ງເຫຼົ່ານີ້ຈະອອກຈາກ Windows ໄປພ້ອມກັບມັນ: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>ເມົ້າ</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>ແປ້ນພິມ</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>ປຸ່ມມີເດຍ</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>ປຸ່ມເປີດປິດເຄື່ອງ ແລະ ປຸ່ມພັກເຄື່ອງ</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>ຕົວຄວບຄຸມເກມ</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>ການເຊື່ອມຕໍ່ກັບຊອບແວຂອງຜູ້ຜະລິດ</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>ການຄວບຄຸມອື່ນໆໃນການເຊື່ອມຕໍ່ດຽວກັນ</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>ແປ້ນພິມ ຫຼື ເມົ້າ</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>ເມົ້າ ຫຼື ທັດແພດ</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>ຫຼັງຈາກການປ່ຽນ, PadForge ຈະຖາມວ່າຈະເກັບມັນໄວ້ບໍ່ ແລະ ຈະສົ່ງແປ້ນພິມຄືນໃຫ້ Windows ຖ້າບໍ່ມີໃຜຕອບພາຍໃນ {0} ວິນາທີ.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>ຫຼັງຈາກການປ່ຽນ, PadForge ຈະຖາມວ່າຈະເກັບມັນໄວ້ບໍ່ ແລະ ຈະສົ່ງເມົ້າຄືນໃຫ້ Windows ຖ້າບໍ່ມີໃຜຕອບພາຍໃນ {0} ວິນາທີ.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>ຫຼັງຈາກການປ່ຽນ, PadForge ຈະຖາມວ່າຈະເກັບມັນໄວ້ບໍ່ ແລະ ຈະສົ່ງທັດແພດຄືນໃຫ້ Windows ຖ້າບໍ່ມີໃຜຕອບພາຍໃນ {0} ວິນາທີ.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>ເກັບແປ້ນພິມນີ້ໄວ້ໃນ PadForge ບໍ່?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>ເກັບເມົ້ານີ້ໄວ້ໃນ PadForge ບໍ່?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>ເກັບທັດແພດນີ້ໄວ້ໃນ PadForge ບໍ່?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows ບໍ່ພິມດ້ວຍ {0} ອີກແລ້ວ. ຖ້າທ່ານບໍ່ໄດ້ຕັ້ງໃຈແບບນັ້ນ ບໍ່ຕ້ອງເຮັດຫຍັງ ແລ້ວມັນຈະກັບຄືນມາ.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows ບໍ່ເລື່ອນຕົວຊີ້ດ້ວຍ {0} ອີກແລ້ວ. ຖ້າທ່ານບໍ່ໄດ້ຕັ້ງໃຈແບບນັ້ນ ບໍ່ຕ້ອງເຮັດຫຍັງ ແລ້ວມັນຈະກັບຄືນມາ.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows ບໍ່ເລື່ອນຕົວຊີ້ດ້ວຍ {0} ອີກແລ້ວ. ຖ້າທ່ານບໍ່ໄດ້ຕັ້ງໃຈແບບນັ້ນ ບໍ່ຕ້ອງເຮັດຫຍັງ ແລ້ວມັນຈະກັບຄືນມາ.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>ຈະສົ່ງຄືນໃນ {0} ວິນາທີ</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>ຈະສົ່ງຄືນໃນ {0} ວິນາທີ</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>ເກັບໄວ້</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>ສົ່ງຄືນ</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>ຖອດແປ້ນພິມລຸ້ນນີ້ອັນອື່ນອອກກ່ອນ. Windows ຈະຍ້າຍທຸກອັນທີ່ສຽບຢູ່ໄປໃຊ້ໄດຣເວີຂອງ PadForge ພ້ອມກັນ ແລະ ເຊົາພິມດ້ວຍແຕ່ລະອັນ.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} ກັບມາໃຊ້ໄດຣເວີ Windows ຂອງມັນແລ້ວ ເພາະບໍ່ໄດ້ເກັບການປ່ຽນໄວ້.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>ກຳລັງປ່ຽນ {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>ຕອນນີ້ມີແຕ່ PadForge ທີ່ອ່ານ {0}.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge ບໍ່ສາມາດເອົາ {0} ມາຈາກ Windows ໄດ້.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} ກັບຄືນໄປຫາ Windows ແລ້ວ.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>ບໍ່ສາມາດສົ່ງ {0} ຄືນໃຫ້ Windows ໄດ້.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} ກັບຄືນໄປຫາ Windows ແລ້ວ ເພາະບໍ່ໄດ້ເກັບການປ່ຽນໄວ້.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge ບໍ່ສາມາດອ່ານ {0} ໄດ້ ສະນັ້ນ Windows ຈຶ່ງໄດ້ມັນຄືນ.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>ຕິດຕັ້ງ HidHide ເພື່ອໃຊ້ທັດແພດສະເພາະໃນ PadForge.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>ເປີດ “ເຊື່ອງອຸປະກອນຈາກເກມ” ໃນການຕັ້ງຄ່າ ເພື່ອໃຊ້ທັດແພດສະເພາະໃນ PadForge.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>ເລີ່ມເອັນຈິນ ເພື່ອໃຊ້ທັດແພດສະເພາະໃນ PadForge.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>ລຶບອຸປະກອນນີ້ ແລະ ການຕັ້ງຄ່າຂອງມັນ</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>ລຶບອຸປະກອນ</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} ຈະຖືກລຶບອອກຈາກລາຍການອຸປະກອນ ແລະ ການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ຂອງມັນຈະຖືກລຶບ.</value></data>
@@ -1774,6 +1838,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>ການສັ່ນຫຼິ້ນຜ່ານຕົວຈັດການການສຳຜັດໃນ SteelSeries GG.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG ຂັບ Rival ແບບສຳຜັດທຸກໂຕພ້ອມກັນ, ສະນັ້ນໂຕທີ່ຢູ່ໃນຕົວຄວບຄຸມສະເໝືອນ {0} ຈະກຳນົດການສັ່ນຂອງທັງໝົດ.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>ກຳລັງລໍຖ້າ SteelSeries GG. ການສັ່ນຈະຫຼິ້ນເມື່ອ GG ເຮັດວຽກ.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG ກຳລັງເຮັດວຽກ ແລະ ບໍ່ຕອບ PadForge. ການສັ່ນຈະເລີ່ມເມື່ອມັນຕອບ.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>ການສັ່ນຫຼິ້ນເທິງອຸປະກອນ Razer Sensa HD ຂອງທ່ານຜ່ານ Razer Synapse.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>ກຳລັງລໍຖ້າ Sensa HD Haptics ໃນ Razer Synapse 4. ຕັ້ງ Haptic Source ຂອງອຸປະກອນເປັນ Sensa HD Games ໃນ Synapse.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>ທຣິກເກີຊ້າຍ</value></data>
@@ -1804,6 +1869,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ເມື່ອຕັ້ງເປັນໝາຍເລກຜູ້ຫຼິ້ນ, ແພດຈະສະແດງຕົວຕົນຜູ້ຫຼິ້ນຂອງຕົວຄວບຄຸມສະເໝືອນຂອງມັນຂະນະບໍ່ໄດ້ໃຊ້ງານ: ສີຜູ້ຫຼິ້ນຂອງ Sony ເທິງແຖບໄຟ (1 ສີຟ້າ, 2 ສີແດງ, 3 ສີຂຽວ, 4 ສີບົວ) ແລະ ໄຟບອກຜູ້ຫຼິ້ນທີ່ກົງກັນເທິງ DualSense. ທຸກອຸປະກອນໃນຕົວຄວບຄຸມສະເໝືອນດຽວກັນຈະສະແດງໝາຍເລກດຽວກັນ. ເກມຈະຄວບຄຸມແທນທຸກຄັ້ງທີ່ມັນຂຽນແສງໄຟ. ໂໝດອື່ນໃດກໍຕາມທີ່ຕັ້ງຢູ່ນີ້ຈະແທນທີ່ສີຜູ້ຫຼິ້ນ, ແລະ ປິດ ຈະເຮັດໃຫ້ໄຟມືດສະນິດ.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນນີ້ເປີດໄຟອຸປະກອນດ້ວຍໂໝດດຽວກັນກັບແຖບໄຟ DualSense ທີ່ຕັ້ງຢູ່ນີ້ສຳລັບຕົວຄວບຄຸມນີ້ເທົ່ານັ້ນ. ເທິງຕົວຄວບຄຸມສະເໝືອນ PlayStation, ເກມທີ່ຂຽນແຖບໄຟຈະຄວບຄຸມແທນ ຄືກັບທີ່ມັນເຮັດເທິງ DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ຄວບຄຸມແສງໄຟຂອງອຸປະກອນນີ້</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ການຄວບຄຸມແສງໄຟ</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ປິດ ຈະຢຸດຕົວຄວບຄຸມສະເໝືອນນີ້ບໍ່ໃຫ້ເປີດໄຟອຸປະກອນ. ແຖວຂອງຜູ້ຜະລິດ ຫຼື ອຸປະກອນອື່ນປະເພດດຽວກັນທີ່ເປີດໄຟຜ່ານຊອບແວດຽວກັນ ຍັງສາມາດຕັ້ງສີຂອງມັນໄດ້. ມາໂຄຣ Set Chroma Color ເທິງຕົວຄວບຄຸມສະເໝືອນນີ້ຍັງທາສີອຸປະກອນ Razer ໄດ້.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ລະດັບການຄວບຄຸມແສງໄຟ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>ສີເທົ່ານັ້ນ</value></data>
@@ -1814,9 +1880,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>ສີຖືກສົ່ງກົງໄປຫາ {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>ສີຖືກສົ່ງກົງໄປຫາ {0}. ມັນຈະບໍ່ຫຼຸດຄວາມສະຫວ່າງໄຟຂອງມັນເອງໃນຂະນະທີ່ເປີດໄຟຢູ່.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>ສີຖືກສົ່ງກົງໄປຫາ {0}. ໂໝດໜ່ວຍຄວາມຈຳໃນເຄື່ອງຂອງມັນປິດຢູ່ໃນຂະນະທີ່ເປີດໄຟ.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>ສີຖືກສົ່ງໄປຫາ {0} ໂດຍກົງ. ສີທີ່ປ່ຽນແປງຈະຜ່ານອິນເຕີເຟດ Dynamic Lighting ຂອງມັນ. ຖ້າໄຟບໍ່ປ່ຽນ ໃຫ້ເປີດອິນເຕີເຟດນັ້ນ: ແລັບທັອບບາງລຸ້ນເປີດໃນ BIOS, ບາງລຸ້ນເປີດໃນແອັບແສງໄຟຂອງຜູ້ຜະລິດ ຫຼື ດ້ວຍປຸ່ມລັດ.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>ສີຖືກສົ່ງໄປຫາ {0} ໂດຍກົງ. Windows Dynamic Lighting ຄອບຄອງອິນເຕີເຟດ Dynamic Lighting ຂອງມັນ ສະນັ້ນສີທີ່ປ່ຽນແປງຈຶ່ງໄປບໍ່ເຖິງມັນ. ປິດ Windows Dynamic Lighting ສຳລັບອຸປະກອນນີ້ໃນການຕັ້ງຄ່າ Windows ແລ້ວ PadForge ຈະສົ່ງສີເຫຼົ່ານັ້ນໄປທາງນັ້ນ.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>ສີຖືກສົ່ງໄປຫາ {0} ໂດຍກົງ. ມັນເກັບແຕ່ລະພາບໄວ້ໃນໜ່ວຍຄວາມຈຳຂອງມັນເອງ ສະນັ້ນສີທີ່ປ່ຽນແປງ ເຊັ່ນ ສີທີ່ໝູນວຽນ ຫຼື ສີທີ່ຕາມສຽງ ຈະບໍ່ສະແດງ. ສີທີ່ຄົງທີ່ຈະສະແດງ.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>ສີຖືກສົ່ງໄປຫາ {0} ໂດຍກົງ. ສີທີ່ປ່ຽນແປງ ເຊັ່ນ ສີທີ່ໝູນວຽນ ຫຼື ສີທີ່ຕາມສຽງ ຈະໄປບໍ່ເຖິງມັນ. ສີທີ່ຄົງທີ່ຈະໄປເຖິງ.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>ສີຖືກສົ່ງໄປຫາ {0} ໂດຍກົງ. ມັນເກັບແຕ່ລະພາບໄວ້ໃນໜ່ວຍຄວາມຈຳຂອງມັນເອງ ສະນັ້ນສີທີ່ປ່ຽນແປງ ເຊັ່ນ ສີທີ່ໝູນວຽນ ຫຼື ສີທີ່ຕາມສຽງ ຈະບໍ່ສະແດງ. ສີທີ່ຄົງທີ່ຈະສະແດງ. ພາບທຳອິດຈະຂຽນທັບເອັບເຟັກທີ່ບັນທຶກໄວ້ໃນແປ້ນພິມ ແລະ ເອັບເຟັກເກົ່າຈະບໍ່ກັບຄືນມາ.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>ອຸປະກອນຊີຣຽວຢູ່ທີ່ {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>ອຸປະກອນນີ້ເຊື່ອມຕໍ່ຢູ່ ແຕ່ບໍ່ຮັບສີຂອງ PadForge. PadForge ຈະລອງໃໝ່ທຸກນາທີ.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows ຄອບຄອງອຸປະກອນນີ້ເປັນແປ້ນພິມ ຫຼື ເມົ້າ ແລະ ປະຕິເສດລາຍງານທີ່ຕັ້ງສີຂອງມັນ ສະນັ້ນ PadForge ຈຶ່ງບໍ່ສາມາດຄວບຄຸມແສງໄຟຂອງມັນໃນ Windows ໄດ້.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>ມີໂປຣແກຣມອື່ນເປີດອຸປະກອນນີ້ຢູ່ ສະນັ້ນ PadForge ຈຶ່ງບໍ່ສາມາດຄວບຄຸມແສງໄຟຂອງມັນໄດ້. PadForge ຈະຄວບຄຸມແສງໄຟຂອງມັນເມື່ອໂປຣແກຣມນັ້ນປິດ.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>ອຸປະກອນນີ້ຍັງບໍ່ໄດ້ຕອບ. ສີຂອງມັນຈະສະແດງເມື່ອມັນຕື່ນຂຶ້ນ.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>ສີຖືກສົ່ງຜ່ານ {0}.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>ສີຖືກສົ່ງຜ່ານ {0} ເຊິ່ງເປີດໄຟທຸກອຸປະກອນປະເພດນີ້ພ້ອມກັນ. ໃນຂະນະທີ່ {0} ບໍ່ໄດ້ເຮັດວຽກ, PadForge ຈະເປີດໄຟອຸປະກອນນີ້ເອງ.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} ຄວບຄຸມແສງໄຟຂອງອຸປະກອນນີ້ໃນຂະນະທີ່ມັນເຮັດວຽກ. ໃນຂະນະທີ່ {0} ບໍ່ໄດ້ເຮັດວຽກ PadForge ຈະຄວບຄຸມແສງໄຟຂອງມັນເອງ.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>ສີຜ່ານ SDK Server ຂອງ OpenRGB. ໃນຂະນະທີ່ OpenRGB ບໍ່ໄດ້ເຮັດວຽກ PadForge ຈະຄວບຄຸມແສງໄຟຂອງອຸປະກອນນີ້ເອງ.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>ສີຜ່ານ SDK Server ຂອງ OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB ຄອບຄອງອຸປະກອນນີ້ ແລະ ບໍ່ມີໂໝດ Direct ສຳລັບມັນ ສະນັ້ນແສງໄຟຂອງມັນຈຶ່ງຢູ່ກັບ OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB ກຳລັງເຮັດວຽກ ແຕ່ SDK Server ຂອງມັນບໍ່ຕອບຢູ່ພອດ {0} ສະນັ້ນ PadForge ຈຶ່ງປະອຸປະກອນນີ້ໃຫ້ OpenRGB. ເປີດ SDK Server ໃນ OpenRGB ແລ້ວ PadForge ຈະຄວບຄຸມແສງໄຟຂອງອຸປະກອນຜ່ານມັນ.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE ກຳລັງເຮັດວຽກໂດຍປິດ SDK ຂອງມັນໄວ້. ເປີດ iCUE SDK ໃນການຕັ້ງຄ່າຂອງ iCUE ແລ້ວ PadForge ຈະຄວບຄຸມແສງໄຟຂອງອຸປະກອນຜ່ານມັນ.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} ກຳລັງເຮັດວຽກ ແລະ ບໍ່ຍອມໃຫ້ PadForge ຄວບຄຸມແສງໄຟຂອງອຸປະກອນຂອງມັນ. PadForge ຈະຂໍຕໍ່ໄປ.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} ເປີດໄຟທຸກອຸປະກອນປະເພດນີ້ພ້ອມກັນ, ສະນັ້ນໂຕທີ່ຢູ່ໃນຕົວຄວບຄຸມສະເໝືອນ {1} ຈະກຳນົດສີຂອງທັງໝົດ.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} ເປີດໄຟທຸກອຸປະກອນປະເພດນີ້ພ້ອມກັນ, ສະນັ້ນແຖວ {1} ໃນຕົວຄວບຄຸມສະເໝືອນ {2} ຈະກຳນົດສີຂອງທັງໝົດ.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນ {0} ກໍເປີດໄຟອຸປະກອນນີ້ເຊັ່ນກັນ ແລະ ສີຂອງມັນຈະສະແດງ.</value></data>
@@ -1832,6 +1914,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>ຫູຟັງ, ແຜ່ນຮອງເມົ້າ ແລະ ແຖບ Chroma Link</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ຫູຟັງ, ແຜ່ນຮອງເມົ້າ ແລະ ລຳໂພງ</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ຫູຟັງ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>ເມນບອດ, ກາດຈໍ ແລະ ໜ່ວຍຄວາມຈຳ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>ເມນບອດ ແລະ ກາດຈໍ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ແຜ່ນຮອງເມົ້າ, ຫູຟັງ ແລະ ຂາຕັ້ງຫູຟັງ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ເກມຈະຄວບຄຸມແທນທຸກຄັ້ງທີ່ມັນຂຽນແສງໄຟ.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ປ້ອນລະຫັດສີ HEX ຫົກຫຼັກ (RRGGBB ຫຼື #RRGGBB) ແລ້ວກົດ Enter ຫຼື ຄລິກບ່ອນອື່ນເພື່ອນຳໃຊ້.</value></data>
@@ -1903,11 +1988,94 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>ຮອບເວລາ</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>ຄວາມສະຫວ່າງ</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>ສີໜ້າຈໍ</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>ຕາມສີເທິງໜ້າຈໍຂອງທ່ານ. ໃນຂະນະທີ່ອຸປະກອນໃຊ້ໂໝດນີ້ PadForge ຈະອ່ານພາບທີ່ສຳເລັດແລ້ວຈາກ Windows. ມັນບໍ່ເກັບພາບນັ້ນໄວ້ ແລະ ບໍ່ປ່ຽນແປງຫຍັງໃນເກມໃດໆ.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>ຈໍສະແດງຜົນ</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>ຈໍສະແດງຜົນຫຼັກ</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>ຈໍສະແດງຜົນ {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>ຈໍສະແດງຜົນ {0} (ບໍ່ໄດ້ເຊື່ອມຕໍ່)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>ພື້ນທີ່ໜ້າຈໍ</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>ທັງໜ້າຈໍ</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ເທິງຊ້າຍ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>ເທິງ</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>ເທິງຂວາ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>ຊ້າຍ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>ກາງ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>ຂວາ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>ລຸ່ມຊ້າຍ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>ລຸ່ມ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>ລຸ່ມຂວາ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>ກຳນົດເອງ</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>ຂອບຊ້າຍ</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>ຂອບເທິງ</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>ຄວາມກວ້າງ</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>ຄວາມສູງ</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>ສີ</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>ສີທີ່ພົບຫຼາຍທີ່ສຸດ</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>ສີສະເລ່ຍ</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>ຄວາມອີ່ມຂອງສີ</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>ການເຮັດໃຫ້ລຽບ</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>ກະຈາຍໜ້າຈໍໄປທົ່ວໄຟຂອງອຸປະກອນນີ້</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>ຕອນນີ້ Windows ກຳລັງຄອບຄອງໜ້າຈໍຢູ່ ສະນັ້ນໄຟຈຶ່ງຄົງສີສຸດທ້າຍໄວ້.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>ຕອນນີ້ PadForge ອ່ານໜ້າຈໍໃນ PC ນີ້ບໍ່ໄດ້ ແລະ ຈະລອງຕໍ່ໄປ. “ບັນທຶກສະແນັບຊັອດ” ໃນການຕັ້ງຄ່າຈະບັນທຶກເຫດຜົນ.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ຄືນຄ່າຈໍສະແດງຜົນ</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>ຄືນຄ່າພື້ນທີ່ໜ້າຈໍ</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>ຄືນຄ່າຂອບຊ້າຍ</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>ຄືນຄ່າຂອບເທິງ</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>ຄືນຄ່າຄວາມກວ້າງ</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>ຄືນຄ່າຄວາມສູງ</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>ຄືນຄ່າສີ</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>ຄືນຄ່າຄວາມອີ່ມຂອງສີ</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>ຄືນຄ່າການເຮັດໃຫ້ລຽບ</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>ຈານສີ</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>ຄ່ອຍໆປ່ຽນລະຫວ່າງສີໃນຈານສີຢ່າງລຽບ</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>ເພີ່ມສີ</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>ຄືນຄ່າຈານສີ</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>ແທນທີ່ຈານສີປັດຈຸບັນດ້ວຍສີຄ່າເລີ່ມຕົ້ນສີ່ສີ (ແດງ, ຂຽວ, ຟ້າ, ເຫຼືອງ).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>ສີປຸ່ມ</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>ແຖບ LED</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>ຈຳນວນ LED ທີ່ແຕ່ລະຫົວຕໍ່ໄຟແບບຄວບຄຸມແຍກດວງໄດ້ຂັບ. ເມື່ອມີຈຳນວນ ແຕ່ລະ LED ຈະມີສີຂອງມັນເອງ. ທີ່ 0 ຫົວຕໍ່ຈະເປີດໄຟໂດຍບໍ່ມີຈຳນວນ.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>ຫົວຕໍ່ {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>ຈຳນວນ LED ໃນສິ່ງທີ່ສຽບເຂົ້າຫົວຕໍ່ນີ້. ປະໄວ້ທີ່ 0 ຖ້າທ່ານບໍ່ຮູ້.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>ຕັ້ງຈຳນວນ LED ຂອງທຸກຫົວຕໍ່ຄືນໃໝ່</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>ສີໂຊນ</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>ເລືອກປຸ່ມໃນຮູບ ຫຼື ກົດພວກມັນເທິງແປ້ນພິມ ແລ້ວໃຫ້ສີພວກມັນ. ແຕ່ລະຊັ້ນສາມາດມີສີຂອງມັນເອງ ເຊິ່ງສະແດງໃນຂະນະທີ່ຊັ້ນນັ້ນເຮັດວຽກ.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>ເລືອກໂຊນ ແລ້ວໃຫ້ສີພວກມັນ. ແຕ່ລະຊັ້ນສາມາດມີສີຂອງມັນເອງ ເຊິ່ງສະແດງໃນຂະນະທີ່ຊັ້ນນັ້ນເຮັດວຽກ.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>ລຶບສີອອກຈາກທຸກຊັ້ນ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>ໄຟອື່ນໆ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>ສິ່ງທີ່ໄຟທີ່ບໍ່ມີສີຂອງຕົນເອງສະແດງໃນຊັ້ນນີ້.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>ສີຂອງຊັ້ນ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>ຄືກັບແຖບໄຟ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>ປິດ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>ສີດຽວ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>ກົດປຸ່ມເພື່ອເລືອກໄຟຂອງພວກມັນ ແລະ ກົດປຸ່ມທີ່ເລືອກແລ້ວອີກຄັ້ງເພື່ອລຶບອອກ. Ctrl+Tab ຈະໄປຕໍ່.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>ບໍ່ໄດ້ເລືອກໄຟ. ຄລິກ ຫຼື ລາກເທິງຮູບເພື່ອເລືອກໄຟ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>ເລືອກແລ້ວ: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>ທຸກປຸ່ມ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>ແຖວຕົວເລກ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>ປຸ່ມ F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>ແປ້ນຕົວເລກ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>ປຸ່ມລູກສອນ</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>ຂອບ</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>ຂອບ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>ໂລໂກ້</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>ສະຖານະ</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>ໂໝດເກມ</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>ພັດລົມ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>ໄຟທັງໝົດ</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>ລ້າງການເລືອກ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>ເລືອກໂດຍການກົດປຸ່ມ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>ເມື່ອເປີດ ປຸ່ມທີ່ກົດໃນຂະນະທີ່ຮູບຖືກໂຟກັສຈະເລືອກໄຟຂອງມັນ ແລະ ການກົດອີກຄັ້ງຈະລຶບພວກມັນອອກ. Ctrl+Tab ຈະອອກຈາກຮູບ.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>ນຳໃຊ້ສີ</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>ໃຫ້ສີຂ້າງເທິງແກ່ໄຟທີ່ເລືອກ.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>ລຶບສີອອກ</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>ເອົາສີຂອງໄຟທີ່ເລືອກອອກໃນຊັ້ນນີ້ ເພື່ອໃຫ້ພວກມັນສະແດງຕາມທີ່ “ໄຟອື່ນໆ” ກຳນົດ.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>ລຶບສີທັງໝົດອອກ</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>ລຶບທຸກສີອອກຈາກຊັ້ນນີ້ ແລະ ຕັ້ງ “ໄຟອື່ນໆ” ຄືນເປັນຄືຕອນທີ່ຊັ້ນເລີ່ມຕົ້ນ.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>ປຸ່ມ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>ໂຊນ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>ໄຟ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} ຈາກ {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>ໄລຍະຄ້າງຂອງຈັງຫວະ</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>ການຈາງຂອງຈັງຫວະ</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>ພຣີເຊັດ</value></data>
@@ -2250,6 +2418,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>ເສັ້ນໂຄ້ງ S</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>ໜ່ວງ</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>ກຳນົດເອງ</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>ຈຸດ {0} ຈາກ {1}, ອິນພຸດ {2}%, ເອົາພຸດ {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>ປັບທຽບຈຸດກາງ</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>ຈຸດກາງ</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>ຈຸດກາງ</value></data>
@@ -3237,6 +3406,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>ບໍ່ມີຕົວຄວບຄຸມ</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>ວາງເພື່ອນຳເຂົ້າໂປຣໄຟລ໌</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>ວາງໄຟລ໌ໂປຣໄຟລ໌ທີ່ນີ້</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows ຫຼື DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>ໂປຣໄຟລ໌ໃໝ່</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>ບັນທຶກເປັນ…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>ບັນທຶກການຕັ້ງຄ່າປັດຈຸບັນໄວ້ທີ່ນີ້</value></data>
@@ -3287,6 +3457,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>ເລືອກແອັບພລິເຄຊັນທີ່ຈະເພີ່ມເຂົ້າລາຍຊື່ອະນຸຍາດ</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>ເລືອກໄຟລ໌ໂປຣແກຣມຂອງເກມ</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>ໄຟລ໌ໂປຣແກຣມ (*.exe)|*.exe|ໄຟລ໌ທັງໝົດ (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ໄຟລ໌ທັງໝົດ (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>ໂປຣໄຟລ໌ PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>ໂປຣແກຣມ (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|ໄຟລ໌ທັງໝົດ (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>ໄຟລ໌ສຽງ ແລະ ແພັກເກັດສຽງ|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|ແພັກເກັດສຽງ (*.pfsounds)|*.pfsounds|ໄຟລ໌ທັງໝົດ (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>ໄຟລ໌ສຽງ|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|ໄຟລ໌ທັງໝົດ (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>ຊຸດສຽງ PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>ຊຸດໄອຄອນ PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>ໂປຣໄຟລ໌ AutoEq (*.txt)|*.txt|ໄຟລ໌ທັງໝົດ (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>ຮູບພາບ ແລະ ແພັກເກັດໄອຄອນ|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|ແພັກເກັດໄອຄອນ (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>ປຸ່ມເຄື່ອງພົກພາ PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>ໂປຣໄຟລ໌ HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>ໄຟປຸ່ມ PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: ຂໍ້ຜິດພາດຮ້າຍແຮງ</value></data>
@@ -4079,6 +4262,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Common_Reset" xml:space="preserve">
     <value>ຄືນຄ່າ</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>ພິມອີກຄັ້ງ</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>ທັດແພດ PadForge</value>
   </data>
@@ -4388,6 +4572,34 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Handheld_NoDevice" xml:space="preserve"><value>ປຸ່ມທີ່ເຊື່ອງຢູ່ຖືກປິດ. ເປີດໃຊ້ ປຸ່ມ PC ແບບພົກພາ ໃນການຕັ້ງຄ່າກ່ອນ.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} ກຳລັງເຮັດວຽກຢູ່. ມັນຍັງຕອບສະໜອງຕໍ່ປຸ່ມເຫຼົ່ານີ້ຈົນກວ່າທ່ານຈະຢຸດມັນ.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>ສົ່ງອອກ…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>ແມັບໄຟປຸ່ມ</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>ແມັບໄຟປຸ່ມ</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge ເປີດໄຟເທື່ອລະດວງ. ກົດປຸ່ມທີ່ຢູ່ກ້ອງມັນ.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>ອຸປະກອນ:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>ປຸ່ມທີ່ຕັ້ງຊື່ແລ້ວ: {0} ຈາກ {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>ອຸປະກອນນີ້ບໍ່ມີໄຟປຸ່ມທີ່ PadForge ສາມາດຮຽນຮູ້ຊື່ໄດ້.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>“ເລີ່ມ” ຈະເປີດໄຟປຸ່ມດວງທຳອິດທີ່ຍັງບໍ່ມີຊື່.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>ໄຟ {0} ເປີດຢູ່. ກົດປຸ່ມທີ່ຢູ່ກ້ອງມັນ.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>ໄຟ {0} ເປີດຢູ່ ແລະ ມີຊື່ວ່າ {1}. ກົດປຸ່ມທີ່ຢູ່ກ້ອງມັນເພື່ອຕັ້ງຊື່ໃໝ່.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>ເລີ່ມ</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>ກັບຄືນ</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>ຂ້າມ</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>ປະໄຟນີ້ໄວ້ໂດຍບໍ່ມີຊື່ ແລ້ວເປີດໄຟດວງຕໍ່ໄປ.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>ລືມ</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>ລຶບຊື່ທີ່ຮຽນຮູ້ໄວ້ສຳລັບໄຟທີ່ເປີດຢູ່.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>ຢຸດ</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>ບໍ່ມີໄຟບໍ່? Windows Dynamic Lighting ຫຼື ຊອບແວຂອງຜູ້ຜະລິດອາດຈະຄອບຄອງອຸປະກອນຢູ່.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>ສົ່ງອອກ…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>ນຳເຂົ້າ…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>ລືມທັງໝົດ</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>ລຶບທຸກຊື່ທີ່ຮຽນຮູ້ໄວ້ສຳລັບລຸ້ນນີ້.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>ສົ່ງອອກແລ້ວ {0} ຊື່.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>ສົ່ງອອກແລ້ວ {0} ຊື່.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>ນຳເຂົ້າແລ້ວ {0} ຊື່.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>ນຳເຂົ້າແລ້ວ {0} ຊື່.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>ນຳເຂົ້າແລ້ວ {0} ຊື່ ສຳລັບລຸ້ນອື່ນ, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>ນຳເຂົ້າແລ້ວ {0} ຊື່ ສຳລັບລຸ້ນອື່ນ, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>ໄຟລ໌ນັ້ນບໍ່ມີຊື່ໄຟປຸ່ມ.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>ນຳເຂົ້າ…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>ສົ່ງອອກ {0} ປຸ່ມແລ້ວ.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>ສົ່ງອອກ {0} ປຸ່ມແລ້ວ.</value></data>
@@ -4688,6 +4900,13 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>ຂ້າມຟລິກສະຕິກໃນພື້ນຜິວທີ່ບໍ່ມີຄູ່ແກນອະນາລັອກ</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>ລັດສະໝີເດດໂຊນໃຊ້ຕໍ່ແກນ, ບໍ່ແມ່ນແບບວົງມົນ ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>ລະງັບການຕອບສະໜອງແບບບໍ່ເປັນເສັ້ນຊື່ໃນແກນທີ່ໝູນ ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>ໄຈໂຣແບບ Laser Pointer ຖືກອ່ານເປັນການຫັນຊ້າຍຂວາ (PadForge ບໍ່ມີການແປງແບບຕົວຊີ້ເລເຊີ)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>ການອຽງຂ້າງຖືກຕັ້ງຈຸດກາງບ່ອນທີ່ຕົວຄວບຄຸມວາງຢູ່ຕອນເລີ່ມ ຫຼື ຕອນ “ຕັ້ງຈຸດກາງໄຈໂຣໃໝ່”, ບໍ່ແມ່ນທີ່ເສັ້ນຂອບຟ້າ</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>ການກົ້ມເງີຍຖືກຕັ້ງຈຸດກາງບ່ອນທີ່ຕົວຄວບຄຸມວາງຢູ່ຕອນເລີ່ມ ຫຼື ຕອນ “ຕັ້ງຈຸດກາງໄຈໂຣໃໝ່”, ບໍ່ແມ່ນທີ່ {0}° ຈາກແນວນອນ</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>ເຕັມຂອບເຂດທີ່ການອຽງ 90°, ບໍ່ແມ່ນ {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} ບໍ່ສົ່ງຄູ່ແກນໄປຫາສະຕິກໃດ ຫຼື ເມົ້າ ສະນັ້ນບໍ່ມີຫຍັງຖືກແມັບ</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ແຕ່ລະທິດທາງຖືກກົດຄ້າງໄວ້ໃນຂະນະທີ່ດັນ (ການຈຳລອງອະນາລັອກຂອງ Steam ກົດມັນເປັນຈັງຫວະ, ຍິ່ງດັນໄກຍິ່ງດົນ)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ຕົວເປີດໃຊ້ແບບກົດເບົາໃນອິນພຸດທີ່ບໍ່ມີຄ່າອະນາລັອກ (Steam ບໍ່ເຄີຍເຮັດໃຫ້ມັນທຳງານ)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>{0} ທີ່ຕັ້ງໄວ້ໃນການປ່ອຍ ຈະປ່ຽນເມື່ອກົດແທນ</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>ຕັດການຕັ້ງຄ່າຄວາມຮູ້ສຶກຂອງເມົ້າອອກ ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>ບໍ່ໄດ້ນຳໃຊ້ການປີ້ນກັບແກນ ({0})</value></data>
@@ -4826,7 +5045,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ທຳງານໜຶ່ງເທື່ອເມື່ອທ່ານປ່ອຍ: ຍົກນິ້ວອອກຈາກແພດ, ຫຼື ປ່ອຍໃຫ້ສະຕິກດີດກັບຈຸດກາງໃນຂະນະທີ່ເຊວຖືກເນັ້ນຢູ່.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ການຜູກຈະຖືກກົດຄ້າງຕະຫຼອດເວລາທີ່ເຊວຖືກເນັ້ນ. ບໍ່ຕ້ອງຄລິກ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ເພີ່ມເຊວກາງ, ເຊິ່ງຖືກເລືອກເມື່ອສະຕິກ ຫຼື ນິ້ວຢູ່ພາຍໃນ ເດດໂຊນເປີດ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ສຳລັບສະຕິກ, ຕ້ອງດັນໄກເທົ່າໃດກ່ອນເຊວໃນວົງຈະຖືກເນັ້ນ ແລະ ກ່ອນເມນູຈະເປີດ ໃນຂະນະທີ່ Opens With ຫວ່າງຢູ່. ໃນເມນູວົງມົນ ມັນຍັງເປັນພື້ນທີ່ກາງສຳລັບທັງສະຕິກ ແລະ ທັດແພດ: ພາຍໃນພື້ນທີ່ນັ້ນ, ເຊວກາງຈະຖືກເລືອກຖ້າມີ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ສຳລັບສະຕິກ, ຕ້ອງດັນໄກເທົ່າໃດກ່ອນເຊວໃນວົງຈະຖືກເນັ້ນ ແລະ ກ່ອນເມນູຈະເປີດ ໃນຂະນະທີ່ ເປີດດ້ວຍ ຫວ່າງຢູ່. ໃນເມນູວົງມົນ ມັນຍັງເປັນພື້ນທີ່ກາງສຳລັບທັງສະຕິກ ແລະ ທັດແພດ: ພາຍໃນພື້ນທີ່ນັ້ນ, ເຊວກາງຈະຖືກເລືອກຖ້າມີ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ສະແດງປ້າຍຂອງແຕ່ລະເຊວໃນໂອເວີເລເທິງໜ້າຈໍ.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ສະແດງໃນຕົວຄວບຄຸມເວັບ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ສະແດງເມນູນີ້ເປັນໜ້າໜຶ່ງໃນໂຄງຮ່າງ ເມນູເວັບ ຂອງຕົວຄວບຄຸມເວັບ, ເຊິ່ງການແຕະທີ່ແຜ່ນໃດໜຶ່ງຈະທຳງານເຊວຂອງມັນ.</value></data>
@@ -4839,7 +5058,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ແກນກຳນົດເອງ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ບັງຄັບ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ບັງຄັບ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ບັນທຶກແກນສອງອັນໃດກໍໄດ້ເພື່ອບັງຄັບເມນູ, ແຕ່ລະອັນດັນເກີນ ເດດໂຊນເປີດ. ໃນຂະນະທີ່ Opens With ຫວ່າງຢູ່, ການດັນນັ້ນກໍເປີດເມນູນຳ. ນີ້ແມ່ນວິທີທີ່ຈອຍສະຕິກ, ພວງມາໄລ ແລະ ອຸປະກອນອື່ນທີ່ບໍ່ແມ່ນເກມແພດໃຊ້ເປີດເມນູ.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ບັນທຶກແກນສອງອັນໃດກໍໄດ້ເພື່ອບັງຄັບເມນູ, ແຕ່ລະອັນດັນເກີນ ເດດໂຊນເປີດ. ໃນຂະນະທີ່ ເປີດດ້ວຍ ຫວ່າງຢູ່, ການດັນນັ້ນກໍເປີດເມນູນຳ. ນີ້ແມ່ນວິທີທີ່ຈອຍສະຕິກ, ພວງມາໄລ ແລະ ອຸປະກອນອື່ນທີ່ບໍ່ແມ່ນເກມແພດໃຊ້ເປີດເມນູ.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ອິນພຸດຄລິກ</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ປຸ່ມທີ່ໂໝດ ເມື່ອຄລິກ ແລະ ເມື່ອປ່ອຍຄລິກ ໃຊ້, ບັນທຶກໄດ້ຈາກອຸປະກອນໃດກໍໄດ້ທີ່ກຳນົດໄວ້. ຖ້າວ່າງ ຈະໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງຕົວເປີດ: ຄລິກສະຕິກ ຫຼື ຄລິກແທຣັກແພດ. ຕົວເປີດແບບ ແກນກຳນົດເອງ ບໍ່ມີຄ່າເລີ່ມຕົ້ນ, ສະນັ້ນໃຫ້ບັນທຶກປຸ່ມໜຶ່ງເພື່ອໃຊ້ໂໝດເຫຼົ່ານັ້ນ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ຄ່າເລີ່ມຕົ້ນຂອງຕົວເປີດ)</value></data>
@@ -4952,6 +5171,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>ແຜນຜັງຕົວຄວບຄຸມ 2D (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense) ໂດຍ AL2009man</value>
   </data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>ໄວຍາກອນຄຳສັ່ງ ແລະ ກົດການຜັດປ່ຽນກັນຂອງແຖວ ແຊັດ Twitch ພອດເປັນ C# ແລະ ການຕົກແຕ່ງ WLG ຂອງຕົວຄວບຄຸມເວັບ ໂດຍ Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>ເອກະສານໂປຣໂຕຄອນສຽງຂອງ DualShock 4: ພາລາມິເຕີ SBC ແລະ ໂຄງສ້າງແພັກເກັດ ໂດຍ khallmark ເປັນເອກະສານເທົ່ານັ້ນ</value>
   </data>
@@ -5103,6 +5323,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>ສັ່ນຕົວຄວບຄຸມນຳ</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>ທົດສອບການແຈ້ງເຕືອນ</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>ກວດເບິ່ງການແຈ້ງເຕືອນ</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>ແຈ້ງເຕືອນຊ້ຳທຸກໆ</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>ແຈ້ງເຕືອນເມື່ອສາກເຕັມ</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>ການສະເໜີກຳນົດອຸປະກອນ</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>ເມື່ອອຸປະກອນເຊື່ອມຕໍ່ໃນຂະນະທີ່ໜ້າຂອງຕົວຄວບຄຸມສະເໝືອນເປີດຢູ່ PadForge ສາມາດສະເໜີໃຫ້ກຳນົດມັນໃສ່ບ່ອນນັ້ນ ແລະ ໜ້າຫຼັກສາມາດສະເໜີຕົວຄວບຄຸມສະເໝືອນຂອງມັນເອງໃຫ້ອຸປະກອນໃໝ່ ຈະບໍ່ມີຫຍັງຖືກກຳນົດຈົນກວ່າທ່ານຈະຍອມຮັບການສະເໜີ ແປ້ນພິມ, ເມົ້າ, ທັດແພດ ແລະ ປຸ່ມມີເດຍຈະບໍ່ຖືກສະເໜີ</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>ສະເໜີອຸປະກອນໃໝ່ໃຫ້ຕົວຄວບຄຸມສະເໝືອນທີ່ເປີດຢູ່</value></data>
@@ -5255,7 +5477,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ບັງຄັບດ້ວຍ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ອິນພຸດທາງກາຍະພາບທີ່ບັງຄັບເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ຊັ້ນເປີດເມນູນີ້ຄ້າງໄວ້</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຊັ້ນເປັນຕົວເປີດເມນູ ແລະ ອິນພຸດນີ້ເປັນຕົວບັງຄັບມັນ. ເຊວຂອງມັນບອກວ່າມັນສົ່ງອອກຫຍັງ.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ອິນພຸດທີ່ບັງຄັບເມນູນີ້, ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຂະນະທີ່ Opens With ຫວ່າງຢູ່, ມັນຍັງເປີດເມນູນຳ: ສະຕິກເມື່ອດັນເກີນ ເດດໂຊນເປີດ, ທັດແພດເມື່ອສຳຜັດ.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ອິນພຸດທີ່ບັງຄັບເມນູນີ້, ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຂະນະທີ່ ເປີດດ້ວຍ ຫວ່າງຢູ່, ມັນຍັງເປີດເມນູນຳ: ສະຕິກເມື່ອດັນເກີນ ເດດໂຊນເປີດ, ທັດແພດເມື່ອສຳຜັດ.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ຂະໜາດໄອຄອນ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ຂະໜາດໄອຄອນທຽບກັບຂະໜາດປົກກະຕິຂອງເມນູ ຈາກ 25% ຫາ 200% ການລຶບໄອຄອນຈະຄືນຄ່າເປັນ 100%</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ກົດຄ້າງການຜູກຂອງເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ກົດຄ້າງ “ອິນພຸດຄລິກ” ຈຸດກາງຂອງເມນູວົງມົນທີ່ຖືກເນັ້ນສາມາດເຮັດວຽກໄດ້ໃນຂະນະທີ່ສະຕິກຢູ່ກັບທີ່</value></data>
@@ -5311,8 +5533,10 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Tablet_InputShared" xml:space="preserve"><value>ອິນພຸດແບບແບ່ງປັນ</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>ກຳລັງສະຫຼັບອິນພຸດ</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>ກຳລັງລໍຖ້າອິນພຸດຈາກແທັບເລັດ</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>ກຳລັງລໍຖ້າອິນພຸດທັດແພດ</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>ຖືກ PadForge ດັກຈັບ</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>ອິນພຸດແທັບເລັດບໍ່ພ້ອມໃຊ້ງານ</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>ອິນພຸດທັດແພດບໍ່ພ້ອມໃຊ້</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>ດັກຈັບ {0} ບໍ່ໄດ້</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>ເມື່ອເອນຈິນກຳລັງເຮັດວຽກ “ເຊື່ອງອຸປະກອນ” ຈະເລີ່ມອິນພຸດປາກກາຂອງແທັບເລັດໃໝ່ ແລະ ອ່ານມັນສະເພາະໃນ PadForge ການປິດການເຊື່ອງຈະສົ່ງມັນຄືນໃຫ້ Windows ການເຊື່ອງທີ່ຄົງໄວ້ຍັງປິດຕົວຊີ້ດັ້ງເດີມໄວ້ຫຼັງຈາກ PadForge ປິດ</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>ປຸ່ມຂ້າງປາກກາ</value></data>
@@ -5424,6 +5648,11 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>ບັນທຶກ HID, ການສັ່ນ HD ແລະ LED ປຸ່ມ Home ຂອງ Joy-Con ແລະ Pro Controller ໂດຍ dekuNukem ພ້ອມ switch2_controller_research ຂອງ ndeadly ສຳລັບ Switch 2 ອ່ານເພື່ອເອົາຂໍ້ເທັດຈິງໂປຣໂຕຄອນເທົ່ານັ້ນ</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>ກົດການກວດຫາ, ເຟຣມລາຍງານ, ຕາຕະລາງ LED ແລະ ໂຄງຮ່າງປຸ່ມ ສຳລັບກຸ່ມແສງໄຟທີ່ PadForge ຂັບໂດຍກົງ ພອດ ແລະ ສ້າງຈາກ OpenRGB ພ້ອມໄບຕ໌ແຖບໄຟຂອງ DualSense ແລະ DualShock 4.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງດ້ານແສງໄຟ</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>ເຟຣມລາຍງານ, ຊື່ປຸ່ມ ແລະ ຊື່ໂປຣແກຣມ ສຳລັບກຸ່ມແສງໄຟແບບກົງ ອ້າງອີງຈາກ: ປລັກອິນ SignalRGB (ຂໍ້ເທັດຈິງເທົ່ານັ້ນ), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write ແລະ hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>ຫ້ອງສະໝຸດຂອງ Corsair ເຊິ່ງມາພ້ອມກັບ PadForge ແລະ ຄວບຄຸມແສງໄຟອຸປະກອນ Corsair ໃນຂະນະທີ່ iCUE ເຮັດວຽກ.</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>ຫ້ອງສະໝຸດຂອງ MSI ເຊິ່ງມາພ້ອມກັບ PadForge ແລະ ຄວບຄຸມແສງໄຟອຸປະກອນ MSI ໃນຂະນະທີ່ Mystic Light ເຮັດວຽກ.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>ຮູບແບບ update-verb ແບບສິດສູງທີ່ຢູ່ເບື້ອງຫຼັງຕົວຊ່ວຍຂອງຕົວອັບເດດໃນແອັບ ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ LGPL ຖືກລວມມາ</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5498,6 +5727,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_X1nputDesc" xml:space="preserve"><value>ລາຍງານ 9 ໄບຕ໌ຂອງທຣິກເກີ impulse ຂອງ Xbox ແລະ ເສັ້ນທາງການຂຽນຂອງມັນ ໂດຍ araghon007</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>ຮູບແບບ PCM ແຮັບຕິກຂອງ PS5 ແບບ 16 ບິດມີເຄື່ອງໝາຍທີ່ 3 kHz ເຊິ່ງໄດ້ຢືນຢັນການເຂົ້າລະຫັດແຮັບຕິກ Bluetooth ແບບ 8 ບິດມີເຄື່ອງໝາຍ ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ AGPL ຖືກລວມມາ</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງແຊັດ Twitch</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ການອ່ານແຊັດໂດຍບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ ແລະ ກົດຄຳສັ່ງ ! ອ້າງອີງຈາກ tmi.js ແລະ ComfyJS ແລະ ການເກັບສະເພາະ 20 ຄຳສັ່ງລ່າສຸດ ຈາກແມ່ແບບ TwitchPlays ຂອງ DougDoug. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>ໜ້າຈໍແປ້ນພິມ</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>ແຕ້ມລົງເທິງໜ້າຈໍທີ່ມີໃນແປ້ນພິມ GamePanel ຂອງ Logitech ແລະ Mad Catz S.T.R.I.K.E. 7, ແລະ ເທິງໂທລະສັບຜ່ານ Logitech Arx Control: ໂປຣໄຟລ໌, ໂມງ, ເວລາຫຼິ້ນ, ໂມງຈັບເວລາ, ຮູບ, ຫຼື ສີແຖບໄຟຂອງ DualShock 4 ຫຼື DualSense. ແຕ່ລະໜ້າຈໍມີແຖວຂອງມັນເອງໃນໜ້າ ອຸປະກອນ, ບ່ອນທີ່ທ່ານກຳນົດສິ່ງທີ່ມັນສະແດງ. ປຸ່ມທີ່ຢູ່ຂ້າງໜ້າຈໍແມ່ນປຸ່ມຂອງແຖວນັ້ນ.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>ຄວບຄຸມໜ້າຈໍແປ້ນພິມ</value></data>
@@ -5587,15 +5818,22 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>ໄຟລ໌ດາວໂຫຼດ SDK S.T.R.I.K.E. 7 ບໍ່ກົງກັບ SHA-256 ທີ່ຮູ້ຈັກ, ສະນັ້ນຈຶ່ງບໍ່ໄດ້ເກັບຫຍັງຈາກມັນໄວ້.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>ຍັງບໍ່ມີຣັນທາມ Visual C++ 2008 ຫຼັງຈາກຕົວຕິດຕັ້ງຂອງມັນເຮັດວຽກແລ້ວ.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>ສະແດງໜ້າຈໍແປ້ນພິມ</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>ຫຼິ້ນຮູບໃນແຕ່ລະໜ້າຈໍແປ້ນພິມຂອງປະເພດທີ່ເລືອກທີ່ສົ່ງອິນພຸດໃຫ້ຊ່ອງນີ້ ແລ້ວສົ່ງແຕ່ລະໜ້າຈໍກັບຄືນສູ່ໂໝດຂອງມັນເອງ. ໂອເວີເລໜ້າຈໍ ຮັບຮູບຈາກຊ່ອງໃດກໍໄດ້.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>ສະແດງຮູບ {0}: {1} × {2} ms, ຈຳນວນເທື່ອຊ້ຳ {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>ຮູບຈະຖືກປັບໃຫ້ພໍດີກັບໜ້າຈໍ: 160 × 43 ພິກເຊວຂາວດຳໃນໜ້າຈໍສີດຽວ, 320 × 240 ໃນໜ້າຈໍຂອງ G19 ແລະ 480 × 320 ສຳລັບ Arx Control ແລະ S.T.R.I.K.E. 7. ໂອເວີເລໜ້າຈໍ ຈະຮັກສາຮູບຮ່າງຂອງແຕ່ລະຮູບໄວ້ ສູງສຸດ 800 ພິກເຊວໃນດ້ານທີ່ຍາວກວ່າ. ໜຶ່ງສ່ວນສິບວິນາທີແມ່ນເວລາເຟຣມທີ່ສັ້ນທີ່ສຸດ. ຈຳນວນການຊ້ຳ 0 ຈະຫຼິ້ນຕໍ່ໄປຈົນກວ່າຈະມີມາໂຄຣ “ສະແດງໜ້າຈໍແປ້ນພິມ” ຫຼື “ໂໝດໜ້າຈໍແປ້ນພິມ” ອື່ນ.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>ໂໝດໜ້າຈໍແປ້ນພິມ</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>ປ່ຽນແຕ່ລະໜ້າຈໍແປ້ນພິມຂອງປະເພດທີ່ເລືອກທີ່ສົ່ງອິນພຸດໃຫ້ຊ່ອງນີ້ໄປເປັນໂໝດອື່ນ ແລະ ເກັບໄວ້ເປັນການຕັ້ງຄ່າຂອງໜ້າຈໍນັ້ນ. ໂອເວີເລໜ້າຈໍ ຮັບມັນຈາກຊ່ອງໃດກໍໄດ້.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} ສະແດງ {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>ໂໝດຈະຄົງຢູ່ຈົນກວ່າມາໂຄຣອື່ນ ຫຼື ກ່ອງໂຕ້ຕອບຂອງໜ້າຈໍຈະປ່ຽນມັນ.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>ໂມງຈັບເວລາ</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>ເລີ່ມ, ຢຸດຊົ່ວຄາວ ຫຼື ຣີເຊັດ ໂມງຈັບເວລາທີ່ໜ້າຈໍແປ້ນພິມ ແລະ ໂອເວີເລໜ້າຈໍໃນໂໝດໂມງຈັບເວລາສະແດງ.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>ເລີ່ມ ຫຼື ຢຸດຊົ່ວຄາວໂມງຈັບເວລາ</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>ຄືນຄ່າໂມງຈັບເວລາ</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>“ຣີເຊັດ” ຈະຢຸດໂມງຈັບເວລາ ແລະ ຕັ້ງມັນຄືນເປັນສູນ. ທຸກໜ້າຈໍແປ້ນພິມ ແລະ ໂອເວີເລໜ້າຈໍ ໃນໂໝດໂມງຈັບເວລາ ສະແດງໂມງຈັບເວລາອັນດຽວກັນ.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>ເລື່ອນຮູບໜ້າຈໍແປ້ນພິມ</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>ເລື່ອນກອບເບິ່ງຂອງແຕ່ລະໜ້າຈໍແປ້ນພິມທີ່ສົ່ງອິນພຸດໃຫ້ຊ່ອງນີ້ ໄປທົ່ວຮູບທີ່ໃຫຍ່ກວ່າໜ້າຈໍ ສຳລັບແຜນທີ່. ໂອເວີເລໜ້າຈໍ ຈະເລື່ອນແບບດຽວກັນເມື່ອການຊູມຂອງມັນເກີນ 100 ເປີເຊັນ.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>ເລື່ອນຮູບ {0}, {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>ເລື່ອນແຕ່ລະໜ້າຈໍທີ່ສົ່ງອິນພຸດໃຫ້ຊ່ອງນີ້ ແລະ ສະແດງຮູບທີ່ເລືອກທີ່ໃຫຍ່ກວ່າໜ້າຈໍ. ກອບເບິ່ງຈະຢຸດທີ່ຂອບຂອງຮູບ. ໂອເວີເລໜ້າຈໍ ຈະເລື່ອນເມື່ອການຊູມຂອງມັນເກີນ 100 ເປີເຊັນ ບໍ່ວ່າຊ່ອງໃດຈະເອີ້ນໃຊ້ມາໂຄຣ. ມາໂຄຣທີ່ລະບຸໂອເວີເລໜຶ່ງ ຈະເລື່ອນສະເພາະໂອເວີເລນັ້ນ.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>ໜ້າຈໍ</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>ການກະທຳ</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>ທິດທາງ</value></data>
@@ -5691,6 +5929,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Falcon_Calibrate" xml:space="preserve"><value>ປັບທຽບໄລຍະເຄື່ອນທີ່</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>ວັດແທກວ່າດ້າມຈັບເຄື່ອນທີ່ໄດ້ໄກເທົ່າໃດ. ເລື່ອນມັນໄປທຸກຂອບຂອງໄລຍະເຄື່ອນທີ່ຕະຫຼອດສີ່ວິນາທີທີ່ການກວາດເຮັດວຽກ. ແຮງຕ່າງໆຈະຢຸດພັກໃນລະຫວ່າງນັ້ນ.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>ເທເລເມທຣີເກມ</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>ແຊັດ Twitch</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>ເທເລເມທຣີເກມ</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>ນຳເທເລເມທຣີທີ່ເກມຂັບລົດສົ່ງອອກມາ ແລະ ໜ່ວຍຄວາມຈຳຮ່ວມຂອງ Assetto Corsa ໄປໃສ່ແຖວ ເທເລເມທຣີເກມ ໃນໜ້າ ອຸປະກອນ. ແມັບຄວາມໄວ, ແປ້ນຢຽບ ແລະ ເກຍຂອງມັນຄືກັບອິນພຸດອື່ນໆ, ໃຊ້ພວກມັນເປີດໃຊ້ມາໂຄຣ ຫຼື ທົດສອບພວກມັນໃນ ສູດກຳນົດເອງ. ໃນຂະນະທີ່ກຳລັງຟັງຢູ່, LED ບອກປ່ຽນເກຍ RPM ຂອງພວງມາໄລກໍອ່ານຂໍ້ມູນເກມຈາກບ່ອນນີ້ເຊັ່ນກັນ.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>ຟັງເທເລເມທຣີເກມ</value></data>
@@ -5704,6 +5943,50 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>ຮູບແບບກຳນົດເອງ…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>ອະທິບາຍແພັກເກັດຂອງເກມທີ່ PadForge ບໍ່ຮູ້ຈັກ ເທື່ອລະຟີລດ໌.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>ເປີດການສົ່ງອອກເທເລເມທຣີໃນແຕ່ລະເກມ ແລະ ຕັ້ງໃຫ້ສົ່ງມາຫາ PC ເຄື່ອງນີ້ ແລະ ພອດນີ້. F1, ເກມຂອງ Codemasters ແລະ EA SPORTS WRC ໃຊ້ 20777 ເວັ້ນເສຍແຕ່ຖືກປ່ຽນ, Project CARS 2 ແລະ Automobilista 2 ໃຊ້ 5606 ສະເໝີ, ແລະ ປລັກອິນຂອງ MrHokss ສຳລັບເກມຈຳລອງລົດບັນທຸກໃຊ້ 49001. Assetto Corsa ແລະ ACC ບໍ່ຕ້ອງໃຊ້ພອດ.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>ຄຳສັ່ງໃດກໍໄດ້</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>ແຊັດ Twitch</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>ໃຫ້ຄົນທີ່ກຳລັງເບິ່ງສະຕຣີມຂອງທ່ານຫຼິ້ນໂດຍການພິມໃນແຊັດ. PadForge ອ່ານແຊັດໂດຍບໍ່ຕ້ອງເຂົ້າສູ່ລະບົບ ແລະ ບໍ່ເຄີຍໂພສໃນແຊັດ.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>ອ່ານແຊັດ Twitch</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>ຊ່ອງ</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>ຊື່ຊ່ອງຂອງທ່ານ ຫຼື ທີ່ຢູ່ twitch.tv ຂອງມັນ.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>ໃຜອະນຸມັດ !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>ຜູ້ທີ່ສາມາດໃຫ້ສິດຄວບຄຸມແຕ່ພຽງຜູ້ດຽວແກ່ຜູ້ຊົມທີ່ຂໍດ້ວຍ !claim ໂດຍພິມ !accept @name. ຜູ້ຊົມສອງຄົນອາດເປັນຄົນດຽວກັນທີ່ມີບັນຊີສຳຮອງ.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>ທ່ານເທົ່ານັ້ນ</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>ທ່ານ ແລະ ຜູ້ດູແລຂອງທ່ານ</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>ທ່ານ, ຜູ້ຄວບຄຸມແຊັດຂອງທ່ານ ຫຼື ຜູ້ຊົມອື່ນສອງຄົນ</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>ຢຸດຊົ່ວຄາວ</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>ສືບຕໍ່</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>ຢຸດຄຳສັ່ງທີ່ກຳລັງຫຼິ້ນ, ລ້າງແຖວລໍຖ້າ ແລະ ບໍ່ສົນໃຈຄຳສັ່ງໃນແຊັດຈົນກວ່າທ່ານຈະສືບຕໍ່.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>ຂ້າມ</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>ຢຸດຄຳສັ່ງທີ່ກຳລັງຫຼິ້ນ. ຄຳສັ່ງຕໍ່ໄປໃນແຖວຈະເລີ່ມ.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>ລຶບຄຳສັ່ງທີ່ລໍຖ້າຢູ່ໃນແຖວອອກ. ຄຳສັ່ງທີ່ກຳລັງຫຼິ້ນຈະຫຼິ້ນຈົນຈົບ.</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>ສິ້ນສຸດສິດຄວບຄຸມແຕ່ພຽງຜູ້ດຽວທີ່ຜູ້ຊົມໄດ້ຮັບດ້ວຍ !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>ປ້ອນຊື່ຊ່ອງຂອງທ່ານ.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>ກຳລັງເຊື່ອມຕໍ່ກັບແຊັດຂອງ {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>ກຳລັງອ່ານແຊັດຂອງ {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>ບໍ່ສາມາດເຂົ້າເຖິງແຊັດຂອງ {0} ໄດ້. ກຳລັງລອງໃໝ່.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch ບໍ່ມີແຊັດສຳລັບ {0}. ກວດເບິ່ງຊື່ຊ່ອງ.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>ຢຸດຊົ່ວຄາວແລ້ວ.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>ເພີ່ມທີ່ຢູ່ນີ້ໃສ່ OBS ເປັນແຫຼ່ງບຣາວເຊີ.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ຮູບນີ້ຕ້ອງການ ຕົວຄວບຄຸມເວັບ ແລະ ທີ່ຢູ່ HTTP ທຳມະດາຂອງມັນ. ເປີດ “ໃຫ້ບໍລິການ HTTP ທຳມະດານຳ” ໃນໜ້າ ຕົວຄວບຄຸມເວັບ ພາຍໃຕ້ ເພີ່ມເຕີມ. “ສະເພາະ PC ນີ້” ກໍພຽງພໍສຳລັບ OBS ໃນ PC ນີ້.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ຜູ້ຊົມຜັດປ່ຽນກັນດ້ວຍ !claim ແລະ ຂ້າມຄຳສັ່ງດ້ວຍ !skip. 20 ຄຳສັ່ງລ່າສຸດຈະລໍຖ້າໃນແຖວ ແລະ ຄຳສັ່ງໜຶ່ງຫຼິ້ນໄດ້ບໍ່ເກີນ 10 ວິນາທີ.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>ຈັດການຄຳສັ່ງແຊັດ</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>ຄຳສັ່ງແຊັດ</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>ແຕ່ລະຄຳແມ່ນປຸ່ມໜຶ່ງໃນແຖວ ແຊັດ Twitch. ຜູ້ຊົມພິມມັນໂດຍມີ ! ຢູ່ທາງໜ້າ.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>ຜູ້ຊົມພິມ ! ແລະ ຄຳໜຶ່ງໃນແຊັດຂອງສະຕຣີມທ່ານ ເຊັ່ນ !jump. ແຕ່ລະຄຳແມ່ນປຸ່ມໜຶ່ງໃນແຖວ ແຊັດ Twitch ເຊິ່ງແມັບໄດ້ຄືກັບອິນພຸດອື່ນໆ. !a500ms ກົດ A ຄ້າງໄວ້ 500 ms, !a+b ກົດທັງສອງ ແລະ !a b ກົດທີລະປຸ່ມ.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>ຄຳ</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>ກະໂດດ</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>ເພີ່ມ</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>ຄຳ</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>ຄືນຄ່າຄຳປົກກະຕິ</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>ເພີ່ມຄຳທີ່ຕັ້ງໄວ້ລ່ວງໜ້າທີ່ທ່ານລຶບອອກກັບຄືນ: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left ແລະ right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>ຄຳໜຶ່ງມີຕົວອັກສອນ ແລະ ຕົວເລກໄດ້ບໍ່ເກີນ {0} ຕົວ.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>ຄຳໜຶ່ງຕ້ອງເລີ່ມດ້ວຍຕົວອັກສອນ ແລະ ມີແຕ່ຕົວອັກສອນ ແລະ ຕົວເລກ.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>ຄຳໜຶ່ງບໍ່ສາມາດລົງທ້າຍດ້ວຍເວລາ ເຊັ່ນ 2s ຫຼື 500ms ເຊິ່ງແຊັດອ່ານເປັນໄລຍະເວລາທີ່ຈະກົດຄ້າງ.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>ການຜັດປ່ຽນກັນໃຊ້ claim, accept, release, skip ແລະ skipall ສະນັ້ນບໍ່ມີຄຳໃດເປັນໜຶ່ງໃນນັ້ນໄດ້.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>ລາຍການມີໄດ້ບໍ່ເກີນ {0} ຄຳ.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>ເພີ່ມ {0} ແລ້ວ.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} ມີຢູ່ໃນລາຍການແລ້ວ.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>ກວດຫາອັດຕະໂນມັດ</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport ແລະ Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 ຫາ F1 25</value></data>
@@ -5825,6 +6108,58 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ທີ່ {1} ໃນຂະນະກົດຄ້າງ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ທີ່ {1} ຈົນກວ່າຈະຖືກຢຸດ</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>ຢຸດເອັບເຟັກທຣິກເກີທີ່ {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>ຕັ້ງສີປຸ່ມ</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>ລ້າງສີປຸ່ມ</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>ເປີດໄຟປຸ່ມເປັນສີໜຶ່ງໃນແປ້ນພິມ ແລະ ອຸປະກອນອື່ນທີ່ຕົວຄວບຄຸມສະເໝືອນນີ້ຄວບຄຸມແສງໄຟ: ຄົງທີ່, ຈາງລົງ ຫຼື ນັບຖອຍຫຼັງເທື່ອລະປຸ່ມ.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>ສິ້ນສຸດການກະທຳ “ຕັ້ງສີປຸ່ມ” ທີ່ກຳລັງເຮັດວຽກໃນຕົວຄວບຄຸມສະເໝືອນນີ້ ທີ່ເປີດໄຟປຸ່ມໃດໜຶ່ງທີ່ເລືອກໄວ້ນີ້ ຫຼື ທຸກອັນເມື່ອບໍ່ໄດ້ເລືອກປຸ່ມໃດ.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>ລ້າງສີປຸ່ມທັງໝົດ</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>ລ້າງສີປຸ່ມໃນໄຟ {0} ດວງ</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>ລ້າງສີປຸ່ມໃນໄຟ {0} ດວງ</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1} ເປັນເວລາ {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1} ເປັນເວລາ {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1} ໃນຂະນະທີ່ກົດຄ້າງ</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1} ໃນຂະນະທີ່ກົດຄ້າງ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1} ຈົນກວ່າຈະລ້າງ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1} ຈົນກວ່າຈະລ້າງ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1}, ຈາງລົງໃນ {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1}, ຈາງລົງໃນ {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1}, ນັບຖອຍຫຼັງໃນ {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>ໄຟ {0} ດວງເປັນ {1}, ນັບຖອຍຫຼັງໃນ {2} ms</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>ປຸ່ມ</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>ທຸກໄຟ</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ບໍ່ໄດ້ເລືອກປຸ່ມ ສະນັ້ນການກະທຳນີ້ຈະບໍ່ເປີດໄຟຫຍັງ.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>ຮູບແບບ</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>ຄົງທີ່</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>ຈາງຫາຍ</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>ນັບຖອຍຫຼັງ</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>ຄົງຢູ່</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>ຕາມເວລາທີ່ກຳນົດ</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>ໃນຂະນະທີ່ກົດຕົວກະຕຸ້ນຂອງມາໂຄຣຄ້າງໄວ້</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>ຈົນກວ່າຈະລ້າງ</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>ເວລາ</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>ຮັກສາສີເດີມ</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>ການກະທຳນີ້ເປີດໄຟປຸ່ມດຽວກັນໃນທຸກແປ້ນພິມທີ່ຕົວຄວບຄຸມສະເໝືອນນີ້ຄວບຄຸມແສງໄຟ ທັບສີທີ່ມັນຕັ້ງໄວ້ໃນ “ແສງໄຟ ແລະ ສຽງ”. ຕົວເລກສະແດງລຳດັບທີ່ເລືອກ. ການນັບຖອຍຫຼັງຈະປິດປຸ່ມເທື່ອລະອັນ ໂດຍປຸ່ມທີ່ເລືອກສຸດທ້າຍປິດກ່ອນ ສະນັ້ນໃຫ້ເລືອກ 1 ຫາ 0 ສຳລັບເວລາພັກໃນແຖວຕົວເລກ. ແປ້ນພິມ ຫຼື ເມົ້າຈະເປີດໄຟກໍຕໍ່ເມື່ອ “ຄວບຄຸມແສງໄຟຂອງອຸປະກອນນີ້” ຂອງມັນເປີດຢູ່.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>ອື່ນໆ</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, ໝາຍເລກ {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>ໂອເວີເລໜ້າຈໍ</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>ຮູບ, ຕົວຈັບເວລາ, ເວລາ ຫຼື ສີຂອງແຖບໄຟ ເໜືອໜ້າຕ່າງອື່ນ ໂດຍບໍ່ຕ້ອງມີໜ້າຈໍແປ້ນພິມ.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>ເປີດໃຊ້ໂອເວີເລໜ້າຈໍ</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>ເລືອກສິ່ງທີ່ມັນສະແດງ…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>ໂອເວີເລໜ້າຈໍ PadForge</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>ຍັງບໍ່ມີຫຍັງໃຫ້ສະແດງ. ເລືອກສິ່ງທີ່ມັນສະແດງໃນໜ້າ ໂອເວີເລໜ້າຈໍ ພາຍໃຕ້ສ່ວນເສີມ.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>ທຸກເປົ້າເລັງ</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>ເປົ້າເລັງ</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>ສະຫຼັບໂອເວີເລໜ້າຈໍ</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>ໂອເວີເລໜ້າຈໍ</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>ໂອເວີເລບໍ່ສະແດງຫຍັງ.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງຊື່ຂອງໂປຣໄຟລ໌ທີ່ໃຊ້ງານຢູ່ ແລະ ປ່ຽນຕາມທຸກການປ່ຽນໂປຣໄຟລ໌.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງລຳດັບຂອງໂປຣໄຟລ໌ທີ່ໃຊ້ງານຢູ່ໃນລາຍການໂປຣໄຟລ໌. ໂປຣໄຟລ໌ “ຄ່າເລີ່ມຕົ້ນ” ແມ່ນ 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງຮູບຂອງໂປຣໄຟລ໌ທີ່ໃຊ້ງານຢູ່ ຫຼື ຊື່ຂອງມັນເມື່ອບໍ່ມີຮູບ. ແຕ່ລະໂປຣໄຟລ໌ເກັບຮູບຂອງມັນເອງ.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງເວລາປັດຈຸບັນ.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງຊົ່ວໂມງ ແລະ ນາທີ ນັບຕັ້ງແຕ່ໂປຣໄຟລ໌ທີ່ໃຊ້ງານຢູ່ຖືກປ່ຽນເຂົ້າມາ. ໂປຣໄຟລ໌ທີ່ຜູກກັບໂປຣແກຣມຂອງເກມຈະປ່ຽນເຂົ້າມາເມື່ອເກມເລີ່ມ ສະນັ້ນການນັບຈຶ່ງເປັນເຊດຊັນນັ້ນ. ພາຍໃຕ້ໂປຣໄຟລ໌ “ຄ່າເລີ່ມຕົ້ນ” ມັນນັບຈາກຕອນທີ່ເອັນຈິນເລີ່ມ.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງຮູບທີ່ທ່ານເລືອກ ປັບຂະໜາດໃຫ້ເຕັມໜ້າຕ່າງໂດຍຮັກສາອັດຕາສ່ວນໄວ້. ເມື່ອຊູມເກີນ 100 ເປີເຊັນ ມັນຈະສະແດງບາງສ່ວນຂອງຮູບ ສຳລັບແຜນທີ່. ມາໂຄຣ “ເລື່ອນຮູບໜ້າຈໍແປ້ນພິມ” ຈະເລື່ອນສ່ວນນັ້ນ ແລະ ການລາກດ້ວຍປຸ່ມຊ້າຍຂອງເມົ້າໃນຂະນະທີ່ PadForge ຢູ່ດ້ານໜ້າກໍເຮັດໄດ້ຄືກັນ.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງໂມງຈັບເວລາ ເຊິ່ງມາໂຄຣ ໂມງຈັບເວລາ ເປັນຕົວເລີ່ມ, ຢຸດຊົ່ວຄາວ ແລະ ຣີເຊັດ. ມັນແມ່ນໂມງຈັບເວລາອັນດຽວກັນທີ່ທຸກໜ້າຈໍແປ້ນພິມສະແດງ.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງສີຂອງແຖບໄຟໃນ DualShock 4 ຫຼື DualSense ໃນຊ່ອງທີ່ທ່ານເລືອກທີ່ນີ້ ຫຼື ໃນຊ່ອງຕ່ຳສຸດທີ່ມີສີ. ຈົນກວ່າສີຈະໄປເຖິງແຖບໄຟ ມັນຈະບໍ່ສະແດງຫຍັງ.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>ຄວບຄຸມແສງໄຟຂອງອຸປະກອນນີ້, ລະດັບການຄວບຄຸມແສງໄຟ</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>ເຊື່ອມຕໍ່ແລ້ວ</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>ບໍ່ໄດ້ເຊື່ອມຕໍ່</value></data>
@@ -5855,9 +6190,66 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>ເຟີມແວ</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>ລຸ້ນປັບປຸງ</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>ສັ່ນຕົວຄວບຄຸມນຳ, ແຈ້ງເຕືອນຊ້ຳທຸກໆ, ແຈ້ງເຕືອນເມື່ອສາກເຕັມ</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>ຕົວຄວບຄຸມສາກເຕັມແລ້ວ</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: ສາກເຕັມແລ້ວ</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>ຕ້ອງກວດເບິ່ງ</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>ນຳເຂົ້າຄົບຖ້ວນ</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>ໄຟລ໌ນີ້ບໍ່ໄດ້ແມັບຫຍັງທີ່ PadForge ໃຊ້ໄດ້.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>ຫຼັງຈາກທ່ານໂຫຼດໂປຣໄຟລ໌ນີ້ ໃຫ້ກຳນົດຕົວຄວບຄຸມຂອງທ່ານໃສ່ຊ່ອງຂອງມັນໃນໜ້າອຸປະກອນ.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>ໂປຣໄຟລ໌</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ບໍ່ສາມາດອ່ານໄຟລ໌ນັ້ນໄດ້.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>ໄຟລ໌ນັ້ນໃຫຍ່ເກີນໄປທີ່ຈະເປັນໂປຣໄຟລ໌.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>ໄຟລ໌ນັ້ນບໍ່ແມ່ນໂປຣໄຟລ໌ PadForge, reWASD, DS4Windows ຫຼື DSX.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>ໄຟລ໌ນັ້ນປະກາດປະເພດເອກະສານ ເຊິ່ງໂປຣໄຟລ໌ບໍ່ເຄີຍຕ້ອງການ ສະນັ້ນ PadForge ຈຶ່ງບໍ່ໄດ້ອ່ານມັນ.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>ໄຟລ໌ນັ້ນບໍ່ໄດ້ຢູ່ໃນຮູບແບບ reWASD ທີ່ PadForge ອ່ານ ເຊິ່ງແມ່ນ schema 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge ບໍ່ຮູ້ຈັກອິນພຸດນີ້: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge ບໍ່ຮູ້ຈັກເອົາພຸດນີ້: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge ບໍ່ມີຄຳສັ່ງນີ້: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນບໍ່ມີປຸ່ມນີ້: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>ມາໂຄຣບໍ່ສາມາດກົດ {0} ໄດ້. ແຖວໃນສ່ວນການແມັບກົດໄດ້.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ເກັບເປົ້າເລັງໄວ້ໃນການຕັ້ງຄ່າຂອງມັນເອງ ບໍ່ແມ່ນໃນຄອນຟິກ. ຕັ້ງຄ່າເປົ້າເລັງຂອງທ່ານໃນໜ້າເປົ້າເລັງ.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>ການຕັ້ງຄ່າ jitter ແລະ shaking ຂອງສະຕິກບໍ່ໄດ້ຖືກນຳເຂົ້າມາ.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>ຈຸດກະຕຸ້ນຂອງປຸ່ມອະນາລັອກບໍ່ໄດ້ຖືກນຳເຂົ້າມາ.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ສົ່ງຕົວຄວບຄຸມນີ້ໄປຫາອຸປະກອນອື່ນຜ່ານອະແດັບເຕີ. PadForge ຫຼິ້ນມັນໃນ PC ນີ້ ແລະ “ການເຊື່ອມຕໍ່ທາງໄກ” ສົ່ງມັນໄປຫາ PC ອື່ນທີ່ໃຊ້ PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ອ່ານສອງສະຕິກ ແຕ່ອັນນີ້ລະບຸສະຕິກທີສາມ.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>ການຈຳລອງພວງມາໄລບໍ່ໄດ້ຖືກນຳເຂົ້າມາ. ແມັບພວງມາໄລໃນສ່ວນການແມັບ.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ໂປຣໄຟລ໌ນີ້ລະບຸການກະທຳພິເສດທີ່ບໍ່ມີໃນ Actions.xml ຂ້າງໂຟລເດີ Profiles ຂອງມັນ: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ການຕັ້ງຄ່ານີ້ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ຢຸດບໍ່ໃຫ້ອິນພຸດເຫຼົ່ານີ້ໄປເຖິງ Windows. ເປີດ “ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້” ສຳລັບ {0} ໃນໜ້າອຸປະກອນ ເຊິ່ງຈະຢຸດອິນພຸດທີ່ໂປຣໄຟລ໌ນີ້ແມັບ.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>ໃນ reWASD, {0} ຍັງໄປເຖິງ Windows ເພາະໄຟລ໌ແມັບມັນໂດຍບໍ່ມີ unmap. ເມື່ອເປີດ “ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້” ໄວ້ PadForge ຈະກັນມັນໄວ້.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ເມນູຍ່ອຍຂອງມັນກາຍເປັນຊ່ອງເພີ່ມເຕີມໃນວົງດຽວ.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ຢືນຢັນເມື່ອສະຕິກກັບຄືນຈຸດກາງ ຫຼື ຊັ້ນສິ້ນສຸດ. ບໍ່ໄດ້ໃຊ້ປຸ່ມ Apply ຂອງ reWASD.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ໄຟລ໌ນີ້ແຍກຕົວຄວບຄຸມສອງອັນອອກຈາກກັນ. ໃນ PadForge ຕົວຄວບຄຸມໃດໆໃນຊ່ອງຈະເຮັດໃຫ້ການແມັບເຫຼົ່ານີ້ທຳງານ.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ຄວາມໄວການເຄື່ອນທີ່ ຫຼື flick ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ສິ່ງເຫຼົ່ານີ້ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ. ຕັ້ງມັນໃນ “ການເຄື່ອນໄຫວ ແລະ ການສຳຜັດ”.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ບໍ່ມີຫຍັງໃນໄຟລ໌ນີ້ເປີດຊັ້ນນີ້. ໃນສ່ວນການແມັບ ຄລິກຂວາທີ່ຊັ້ນ ແລ້ວເລືອກ “ຕັ້ງຄ່າຕົວເປີດໃຊ້”.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ອ່ານ Gyro Left and Right ຈາກການອຽງຂ້າງ ແລະ Lean ຈາກການຫັນຊ້າຍຂວາ ເຊິ່ງເປັນຄ່າເລີ່ມຕົ້ນຂອງ reWASD. Preferences ຂອງ reWASD ສາມາດສະຫຼັບທັງສອງໄດ້ ແລະ ໄຟລ໌ນີ້ບໍ່ໄດ້ບອກວ່າມັນຖືກສະຫຼັບຫຼືບໍ່.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ໃນໂໝດ Tilt, Lean ຂອງ reWASD ແມ່ນການຫັນຮອບແກນຕັ້ງ ແລະ ເຊັນເຊີການເຄື່ອນໄຫວບໍ່ໃຫ້ມຸມສຳລັບການຫັນນັ້ນ.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ອ່ານເສັ້ນທະແຍງຂອງທັດແພດເປັນສອງທິດທາງພ້ອມກັນ ເຊິ່ງທັດແພດຈະລາຍງານກໍຕໍ່ເມື່ອ “ໂໝດປຸ່ມທິດທາງ” ຂອງມັນໃນ “ການເຄື່ອນໄຫວ ແລະ ການສຳຜັດ” ເປັນ 8 ທິດ.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge ອ່ານທິດທາງຂອງໄຈໂຣເມື່ອເກີນເກນໜຶ່ງ ແລະ reWASD ບໍ່ໄດ້ໃຫ້ຫົວໜ່ວຍສຳລັບຂອບຂອງໂຊນໄຈໂຣ.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ວາງຕົວຊີ້ໄວ້ບ່ອນທີ່ສະຕິກຊີ້. ໃນ PadForge ສະຕິກຈະເລື່ອນຕົວຊີ້ແທນ.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ອ່ານສະຕິກກ່ອນການໝູນຂອງມັນ. DS4Windows ອ່ານຫຼັງການໝູນ.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ອ່ານມຸມຂອງສະຕິກກ່ອນໂຊນ ແລະ ເສັ້ນໂຄ້ງຂອງມັນ. DS4Windows ອ່ານຫຼັງຈາກນັ້ນ.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ປັບ {0} ຂອງສະຕິກແບບວົງມົນຕາມມຸມຂອງການດັນ. ບັດສະຕິກຂອງ PadForge ຕອບສະໜອງການດັນຊື່ຄືກັນ ແລະ ການດັນທະແຍງແຕກຕ່າງກັນ.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ປັບເດດໂຊນຂອງໄຈໂຣໃນແຕ່ລະແກນຕາມມຸມຂອງການເຄື່ອນໄຫວ. PadForge ຫັກເດດໂຊນທັງໝົດອອກຈາກແຕ່ລະແກນ ສະນັ້ນການເຄື່ອນໄຫວຊື່ຈະຕອບສະໜອງຄືກັນ ແລະ ການເຄື່ອນໄຫວທະແຍງຊ້າໆຈະເລີ່ມຊ້າກວ່າ.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>ຊັ້ນຕ່າງໆປັບ {0} ແຕກຕ່າງກັນ ສະນັ້ນແຕ່ລະຊັ້ນຈຶ່ງເກັບການປັບຂອງມັນເອງ ແລະ ເສັ້ນໂຄ້ງຖືກນຳເຂົ້າເປັນເສັ້ນໂຄ້ງກຳລັງທີ່ໃກ້ທີ່ສຸດ.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ເກັບຄ່ານີ້ເປັນ {0} ແລະ ບໍ່ໄດ້ເຜີຍແຜ່ວ່າຕົວເລກຂອງມັນໝາຍເຖິງຫຍັງ.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ບໍ່ໄດ້ໃຫ້ຫົວໜ່ວຍສຳລັບຄ່ານີ້ ສະນັ້ນ PadForge ຈຶ່ງໃຊ້ຫົວໜ່ວຍຂອງມັນເອງ.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX ບໍ່ໄດ້ເຜີຍແຜ່ວ່າການຕັ້ງຄ່າ {0} ຂອງມັນເຮັດຫຍັງ ສະນັ້ນ PadForge ຈຶ່ງໃຊ້ແບບຂອງມັນເອງ.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX ບໍ່ໄດ້ເຜີຍແຜ່ຕົວເລກອິນພຸດຂອງມັນ. ໂປຣໄຟລ໌ DSX ທີ່ເຜີຍແຜ່ໃຊ້ 41 ຫາ 44 ເປັນປຸ່ມທິດທາງ ສະນັ້ນ PadForge ຈຶ່ງອ່ານແບບນັ້ນ.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX ບໍ່ໄດ້ຂຽນການຜູກແບບນີ້ ສະນັ້ນໄຟລ໌ນີ້ຖືກແກ້ໄຂຢູ່ນອກ DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX ປ່ຽນໄປພຣີເຊັດນີ້ຈາກປຸ່ມລັດ. ມາໂຄຣຂອງມັນຢູ່ໃນສ່ວນ “ມາໂຄຣ ແລະ ເມນູ” ຂອງຕົວຄວບຄຸມ ພ້ອມໃຫ້ຜູກກັບປຸ່ມ.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>ບໍ່ມີໂປຣໄຟລ໌ DSX ທີ່ເຜີຍແຜ່ໃດໃຊ້ {0} ສະນັ້ນ PadForge ຈຶ່ງບອກບໍ່ໄດ້ວ່າມັນເຮັດຫຍັງ.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX ໃຫ້ເກມຕັ້ງຄ່ານີ້ໃນຂະນະທີ່ສະວິດ passthrough ຂອງມັນເປີດຢູ່ ສະນັ້ນ PadForge ຈຶ່ງປະມັນໃຫ້ເກມເຊັ່ນກັນ.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>ໃນ Native Mode ທີ່ປິດ Send Data to Device ໄວ້, DSX ບໍ່ສົ່ງຫຍັງຂອງມັນເອງໄປຫາຕົວຄວບຄຸມ ສະນັ້ນ PadForge ຈຶ່ງປະສິ່ງນີ້ໃຫ້ເກມເຊັ່ນກັນ.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX ບໍ່ໄດ້ເຜີຍແຜ່ວ່າເທີໂບຂອງມັນຈັບເວລາແຕ່ລະການກົດແນວໃດ ສະນັ້ນ PadForge ຈຶ່ງລໍຖ້າ {0} ms ລະຫວ່າງການກົດ.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>ບໍ່ມີໂປຣໄຟລ໌ DSX ທີ່ເຜີຍແຜ່ໃດສະແດງປຸ່ມກຳນົດເອງ ສະນັ້ນ PadForge ຈຶ່ງອ່ານ {0} ຕາມວິທີທີ່ Windows ຕັ້ງຊື່ປຸ່ມ.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX ບໍ່ໄດ້ເຜີຍແຜ່ວ່າແກນການເຄື່ອນໄຫວຂອງມັນໝູນໄປທາງໃດ. PadForge ອ່ານ X ເປັນການກົ້ມເງີຍ, Y ເປັນການຫັນຊ້າຍຂວາ ແລະ Z ເປັນການອຽງຂ້າງ ເຊິ່ງເປັນແກນຂອງ DualSense ເອງ.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge ຫຼິ້ນແຮັບຕິກ DualSense ຂອງເກມໃນຕົວສັ່ນຂອງຕົວຄວບຄຸມເອງເມື່ອເຮັດໄດ້ ແລະ ເປັນການສັ່ນເມື່ອເຮັດບໍ່ໄດ້.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge ເກັບ {0} ໄວ້ໃນການຕັ້ງຄ່າແອັບຂອງມັນ ຢູ່ນອກໂປຣໄຟລ໌ໃດໆ.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>ຊັ້ນ {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>ທຣິກເກີ: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>ຕັ້ງລະຫັດຜ່ານ</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>ປົດລັອກການເຊື່ອມຕໍ່ທາງໄກ</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>ລະຫັດຜ່ານ</value></data>
@@ -5874,8 +6266,41 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ຕົວຄວບຄຸມສຳຜັດ (ຂະນະກົດຄ້າງ)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ສະແດງແພດຂອງຕົວຄວບຄຸມສຳຜັດຂະນະກົດຄ້າງມາໂຄຣນີ້. ຕັ້ງຄ່າມັນໃນໜ້າຕົວຄວບຄຸມສຳຜັດ.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ຈັດວາງ</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>ປຸ່ມ</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>ສະຕິກ</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>ສະຕິກຊ້າຍ</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>ສະຕິກຂວາ</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ທຣິກເກີ</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ຍ້າຍເຄື່ອງມືເຫຼົ່ານີ້</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ຕາລາງ</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>ປັບໃຫ້ພໍດີອັດຕະໂນມັດ</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>ລຶບການຈັດວາງຂອງໜ້າຈໍນີ້ອອກ ແລະ ປັບແພດໃຫ້ພໍດີທີ່ນີ້ຈາກການຈັດວາງທີ່ເຮັດໄວ້ສຳລັບການຖືໜ້າຈໍອີກທິດທາງໜຶ່ງ.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>ສຳເລັດ</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>ມົນ</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>ຮູບແຄບຊູນ</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>ເລື່ອນ</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>ກົດ</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>ປ້າຍ</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ປັບໃຫ້ພໍດີກັບໜ້າຈໍນີ້ແລ້ວ. ຍ້າຍການຄວບຄຸມເພື່ອຈັດວາງມັນທີ່ນີ້.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>ເພີ່ມການຄວບຄຸມຢ່າງໜ້ອຍໜຶ່ງອັນກ່ອນ.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ແພດໜຶ່ງມີການຄວບຄຸມໄດ້ສູງສຸດ {0} ອັນ.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>ແພດບໍ່ໄດ້ຖືກບັນທຶກ.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>ສະແດງຮູບ {0} ຮູບ: {1} × {2} ms, ຈົນກວ່າຈະມີມາໂຄຣສະແດງ ຫຼື ມາໂຄຣໂໝດຄັ້ງຕໍ່ໄປ</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>ນຳເຂົ້າໂປຣໄຟລ໌</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, ໄຟລ໌ {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>ມັນຈະກາຍເປັນໂປຣໄຟລ໌ {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>ນຳເຂົ້າ</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ແຫຼ່ງອ້າງອີງພາສາຄລິງກອນ ແລະ ຊິນດາຣິນ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ຄຳສັບຂອງການແປພາສາຄລິງກອນ ແລະ ຊິນດາຣິນ, ກວດສອບກັບ klingon-assistant-data (Apache-2.0), ວັດຈະນານຸກົມເບື້ອງຫຼັງ boQwI', ແລະ Eldamo (CC BY 4.0), ພົດຈະນານຸກົມພາສາເອວຟ໌ຂອງ Paul Strack. ເປັນຂໍ້ມູນວັດຈະນານຸກົມເທົ່ານັ້ນ, ບໍ່ມີສ່ວນໃດຖືກລວມມາ.</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>ລຳດັບບິດຂອງໄຟຜູ້ຫຼິ້ນ ທີ່ຢູ່ເບື້ອງຫຼັງການສະແດງລະດັບແບັດເຕີຣີຂອງ DualSense ເທິງໄຟຜູ້ຫຼິ້ນ ໂດຍ Ludwig Füchsl. ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>ການຄວບຄຸມວິດີໂອເຕັມຈໍໃນ keymap ຈອຍສະຕິກຂອງມັນ ທີ່ຢູ່ເບື້ອງຫຼັງໂປຣໄຟລ໌ເລີ່ມຕົ້ນ “ຣີໂໝດມີເດຍ”. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງເມນູ</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>ໂຄງຮ່າງ Wheel ຂອງ ແປ້ນພິມເທິງໜ້າຈໍ ແລະ ຊຸດຕົວອັກສອນສາມຊຸດທຳອິດຂອງມັນ ຈາກ daisywheeljs (MIT) ແລະ ລະດັບການດັນສະຕິກທີ່ເລີ່ມ ແລະ ປ່ອຍການເລືອກຂອງເມນູວົງມົນ ຈາກ sc-controller (GPL-2.0). ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>ບຣາວເຊີຂອງ OBS ຍົກເລີກໜ້າເວັບທີ່ມັນບໍ່ເຊື່ອຖືໃບຢັ້ງຢືນ ສະນັ້ນໜ້າຮູບຕົວຄວບຄຸມສຳລັບແຫຼ່ງບຣາວເຊີຂອງ OBS ຈຶ່ງໃຫ້ບໍລິການຜ່ານທີ່ຢູ່ທຳມະດາ. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງການນຳເຂົ້າໂປຣໄຟລ໌</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>ຮູບແບບໂປຣໄຟລ໌ reWASD ອ້າງອີງຈາກ shunt schema dump ຂອງ hcn1z1 (MIT), ເອກະສານ reWASD-Powertools ຂອງ DatMoshu (MIT) ແລະ ຄູ່ມືຂອງ reWASD, ຮູບແບບໂປຣໄຟລ໌ DS4Windows ອ້າງອີງຈາກ fork DS4Windows ຂອງ Schmaldeo (GPL-3.0-or-later) ແລະ ຮູບແບບໂປຣໄຟລ໌ DSX ອ້າງອີງຈາກໂປຣໄຟລ໌ໃນ DSX-profile-share ຂອງ winkywong1998, ໂປຣເຈັກ DualSense ຂອງ RAIZ-Zzz (MIT) ແລະ Mod System ຂອງ DSX ໂດຍ Paliverse (Apache-2.0). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດໃດຖືກລວມມາ.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>ເອກະສານອ້າງອີງສີໜ້າຈໍ</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>ການດັກຈັບພາບທີ່ຢູ່ເບື້ອງຫຼັງແສງໄຟ “ສີໜ້າຈໍ” ອ້າງອີງຈາກ Prismatik (GPL-2.0-or-later), fork foundation-sunshine ຂອງ Sunshine ໂດຍ AlkaidLab (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) ແລະ alienfx-tools (MIT). ເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ໄຟລ໌ນັ້ນບໍ່ແມ່ນທີມ PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ອ່ານໄຟລ໌ນັ້ນບໍ່ໄດ້.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ບໍ່ພົບໄຟລ໌ນັ້ນ.</value></data>
@@ -5936,11 +6361,71 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>ຮູບທີມ: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>ເຟຣມໜຶ່ງຈາກ Star Trek: The Next Generation: ຮູບຂອງທີມ Starfleet ຂອງ Star Trek. ພົບໃນ Memory Alpha.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>ແຖບໄຟ</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>ສ່ວນເສີມຂອງ {0}</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>ແຖບໄຟ {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ເປີດໂປຣແກຣມ</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>ຂອບເຂດ {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>ໂປຣໄຟລ໌ທີ່ນຳເຂົ້າ</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>ມາໂຄຣທີ່ນຳເຂົ້າ</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ພຣີເຊັດ {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>ເມນູວົງມົນ {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>ເມນູສຳຜັດ {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>ພື້ນທີ່ເມົ້າ</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>ແຕະ</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>ກົດຄ້າງ</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>ແຕະສອງເທື່ອ</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>ເອັບເຟັກທຣິກເກີຊ້າຍ</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>ເອັບເຟັກທຣິກເກີຂວາ</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>ການແມັບປຸ່ມ {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>ລາຍການ {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>ຕົວຄວບຄຸມ</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>ຮັກສາເອົາພຸດຂອງມັນເອງ</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>ໄປຫາ {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ມັນຈະກຳນົດ {0} ໃສ່ຊ່ອງຂອງມັນເມື່ອໂຫຼດ.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ມັນຈະກຳນົດ {0} ແລະ {1} ໃສ່ຊ່ອງຂອງມັນເມື່ອໂຫຼດ.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>ປຸ່ມຂອງມັນຈະເອີ້ນໃຊ້ສິ່ງເຫຼົ່ານີ້ເມື່ອກົດ: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>ທາງລັດໂປຣໄຟລ໌</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>ເຮັດສິ່ງທີ່ທາງລັດໂປຣໄຟລ໌ເຮັດ: ໂຫຼດໂປຣໄຟລ໌ທີ່ລະບຸຊື່, ໂປຣໄຟລ໌ຖັດໄປ ຫຼື ກ່ອນໜ້າ, ສະແດງ ຫຼື ເຊື່ອງໜ້າຕ່າງ ຫຼື ປິດ ແລະ ເປີດຕົວຄວບຄຸມສະເໝືອນ.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>ທາງລັດໂປຣໄຟລ໌: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>ໂປຣແກຣມ</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>ການບັນທຶກບັນຫາ</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>ເລີ່ມ ຫຼື ຢຸດການບັນທຶກບັນຫາ, ໝາຍການບັນທຶກທີ່ກຳລັງເຮັດວຽກ ຫຼື ບັນທຶກ 60 ວິນາທີສຸດທ້າຍ ໂດຍບໍ່ຕ້ອງອອກຈາກເກມ.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>ເລີ່ມ ຫຼື ຢຸດການບັນທຶກ</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ໝາຍການບັນທຶກ</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>ການຊົດເຊີຍ X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>ການຊົດເຊີຍ Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>ຄືນຄ່າການຊົດເຊີຍ X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>ຄືນຄ່າການຊົດເຊີຍ Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>ຈົນກວ່າຈະກົດຄັ້ງຕໍ່ໄປ</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} ຫາ {2}%</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>ດຶງເບົາ</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>ດຶງສຸດ</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ມັນຈະເລີ່ມໂປຣແກຣມນີ້ເມື່ອໂຫຼດ: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ເຊື່ອງຕົວຄວບຄຸມນີ້ຈາກເກມ. ເປີດ “ເຊື່ອງຈາກເກມ” ສຳລັບມັນໃນໜ້າອຸປະກອນ.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ບໍ່ມີການຕັ້ງຄ່ານີ້: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ຢຸດບໍ່ໃຫ້ການເລື່ອນເມົ້າໄປເຖິງ Windows. PadForge ກັນປຸ່ມແປ້ນພິມ ແລະ ປຸ່ມເມົ້າໄວ້ ແຕ່ບໍ່ກັນການເລື່ອນ ສະນັ້ນຕົວຊີ້ຍັງເລື່ອນຢູ່.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນ Xbox ບໍ່ມີການເຄື່ອນໄຫວ. ເລືອກປະເພດຕົວຄວບຄຸມ PlayStation ຫຼື Nintendo ເພື່ອສົ່ງການເຄື່ອນໄຫວ.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ກັບມາໃຊ້ໂປຣໄຟລ໌ນີ້ຈາກ {0} ດ້ວຍປຸ່ມໜຶ່ງ. ເພື່ອເຮັດແບບນັ້ນໃນ PadForge ໃຫ້ເພີ່ມ “ທາງລັດໂປຣໄຟລ໌” ສຳລັບໂປຣໄຟລ໌ນີ້ໃນໜ້າໂປຣໄຟລ໌.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>ຕາລາງ</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>ແຍກ</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>ວົງລໍ້</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>ປິດແປ້ນພິມ</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>ລາກເພື່ອຍ້າຍແປ້ນພິມ</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>ປຸ່ມ</value></data>
+  <data name="Osk_Key_Letters" xml:space="preserve"><value>ກຂຄ</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>ພິມ</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>ພິມເບື້ອງຊ້າຍ</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>ພິມເບື້ອງຂວາ</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>ລຶບຖອຍຫຼັງ</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>ປິດ</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>ສັນຍາລັກ</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>ເຄີເຊີ</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>ຄຳແນະນຳ</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>ກົດຄ້າງ: ຕົວພິມໃຫຍ່</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>ກົດຄ້າງ: ຕົວເລກ</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>ກົດຄ້າງ: ປຸ່ມ</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>ກົດຄ້າງ: ຍ້າຍ</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>ປຸ່ມທິດທາງ</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>ແປ້ນພິມ</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ຮັອດບາ</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ສະແດງ ຫຼື ເຊື່ອງ</value></data>
@@ -6002,11 +6487,49 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>ຕົວອັກສອນໃນໜ້າສັນຍາລັກຂອງແປ້ນພິມ. ພວກມັນຖືກພິມເປັນຕົວອັກສອນ Unicode.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>ຄືນຄ່າໜ້າສັນຍາລັກ</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ແຖວທີ່ທຸກເມນູມີຢູ່ແລ້ວ. ການລາກແຖບດ້ານເທິງ ຫຼື ມຸມຈັບຂອງແປ້ນພິມ, ຫຼື ການກົດຄ້າງ “ຍ້າຍແປ້ນພິມ”, ກໍຕັ້ງຄ່າພວກມັນໄດ້ຄືກັນ.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>ແປ້ນພິມເທິງໜ້າຈໍ</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>ພິມປຸ່ມ</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>ລຶບຖອຍຫຼັງ</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>ປິດ</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift ສຳລັບປຸ່ມຕໍ່ໄປ</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift ສຳລັບປຸ່ມຕໍ່ໄປ, ມືຊ້າຍ</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift ສຳລັບປຸ່ມຕໍ່ໄປ, ມືຂວາ</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>ໜ້າສັນຍາລັກ</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>ເຄີເຊີໄປຊ້າຍ</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>ເຄີເຊີໄປຂວາ</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>ຍ້າຍຂຶ້ນ</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>ຍ້າຍລົງ</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>ຍ້າຍໄປຊ້າຍ</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>ຍ້າຍໄປຂວາ</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>ຄຳແນະນຳ {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>ຍ້າຍແປ້ນພິມ (ກົດຄ້າງ)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>ພິມເຄິ່ງຊ້າຍ</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>ພິມເຄິ່ງຂວາ</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>ລູກສອນຂຶ້ນ</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>ລູກສອນລົງ</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>ລູກສອນຊ້າຍ</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>ລູກສອນຂວາ</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>ເລືອກທິດຕາເວັນຕົກ</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>ເລືອກທິດເໜືອ</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>ເລືອກທິດຕາເວັນອອກ</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>ເລືອກທິດໃຕ້</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>ຕົວພິມໃຫຍ່ ແລະ ສັນຍາລັກ (ກົດຄ້າງ)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>ຕົວເລກ ແລະ ວົງເລັບ (ກົດຄ້າງ)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>ເປີດເມື່ອ</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ແບບການກົດ “ເປີດດ້ວຍ” ທີ່ເປີດ ຫຼື ປິດແປ້ນພິມ. ການຜູກ Long Press ແລະ Double Press ຂອງ Steam ຈະນຳເຂົ້າເປັນ “ເມື່ອກົດຄ້າງດົນ” ແລະ “ເມື່ອກົດສອງເທື່ອ”, ສະນັ້ນການກົດສັ້ນຂອງອິນພຸດດຽວກັນຍັງຄົງການຜູກຂອງມັນເອງ.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>ຄືນຄ່າ “ເປີດເມື່ອ”</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມ ເມື່ອກົດ “ເປີດດ້ວຍ” ຄ້າງໄວ້ຄົບເວລາກົດຄ້າງ. ການກົດທີ່ສັ້ນກວ່ານັ້ນບໍ່ເຮັດຫຍັງ.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມ ເມື່ອກົດ “ເປີດດ້ວຍ” ສອງເທື່ອພາຍໃນຊ່ວງເວລາກົດ.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>ບັງຄັບຂຶ້ນ</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>ບັງຄັບລົງ</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>ບັງຄັບໄປຊ້າຍ</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>ບັງຄັບໄປຂວາ</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, ມືຊ້າຍ</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, ມືຂວາ</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>ຕົວຊີ້ {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>ຕົວຊີ້ {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>ຕົວຊີ້ {0} ສຳຜັດ</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>ຕົວຊີ້ {0} ຄລິກ</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ຕ້ອງດັນປຸ່ມບັງຄັບໄກເທົ່າໃດ ກ່ອນຈຸດເນັ້ນຈະເລື່ອນ. ປຸ່ມ ຫຼື ອິນພຸດເປີດ/ປິດອື່ນໆ ຈະເລື່ອນມັນທັນທີ.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>ເດດໂຊນແກນເປັນປຸ່ມ {0}</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ເລື່ອນແກນໃນອຸປະກອນໃດກໍໄດ້ທີ່ກຳນົດໃຫ້ຊ່ອງນີ້</value></data>
@@ -6019,6 +6542,18 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມເມື່ອຊ່ວງເວລາກົດສິ້ນສຸດລົງ ຫຼັງຈາກກົດ “ເປີດດ້ວຍ” ໜຶ່ງເທື່ອ. ການກົດເທື່ອທີສອງພາຍໃນຊ່ວງເວລານັ້ນຈະຍົກເລີກມັນ.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. “ເປີດເມື່ອ” ກຳນົດວ່າການກົດຂອງມັນເປີດ ແລະ ປິດເມນູແນວໃດ, ແລ້ວ “ບັງຄັບດ້ວຍ” ຈະພຽງແຕ່ເລື່ອນຈຸດເນັ້ນ. ຖ້າວ່າງ ໝາຍຄວາມວ່າ “ບັງຄັບດ້ວຍ” ຈະເປີດເມນູ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງລາຍການອຸປະກອນທີ່ແມັບໄວ້ທີ່ບໍ່ໄດ້ເຊື່ອມຕໍ່, ຕາມຊື່ທີ່ໜ້າ ອຸປະກອນ ສະແດງ, ແລະ ບອກວ່າ ເຊື່ອມຕໍ່ທັງໝົດ ເມື່ອບໍ່ມີອັນໃດຂາດ.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ໂອເວີເລໜ້າຈໍ {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ເພີ່ມໂອເວີເລ</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>ຊ່ອງຕ່ຳສຸດທີ່ມີສີ</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>ຊູມ</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>ຍັງບໍ່ໄດ້ເລືອກຮູບ.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>ບໍ່ມີສີແຖບໄຟຂອງ DualShock 4 ຫຼື DualSense ໃຫ້ສະແດງ.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>ໂອເວີເລ</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>ທຸກໂອເວີເລ</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>ສະຫຼັບໂອເວີເລໜ້າຈໍ {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>ສະຫຼັບເປົ້າເລັງ</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>ສະຫຼັບເປົ້າເລັງ {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>ສະຫຼັບແວ່ນຂະຫຍາຍ</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ປິດ. ບໍ່ມີໂປຣແກຣມໃດເຂົ້າເຖິງ PadForge ໄດ້.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ແລະ {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6036,7 +6571,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>ເປີດໄຟລ໌ການຕັ້ງຄ່າຂອງມັນ</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>ບັນທຶກແລ້ວ. ໃນ {0}, ເພີ່ມ {1} ພາຍໃຕ້ {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} ຍັງບໍ່ມີໄຟລ໌ການຕັ້ງຄ່າ. ເພີ່ມ ຈະສ້າງມັນ.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge ບໍ່ພົບໂປຣແກຣມຜູ້ຊ່ວຍໃນ PC ນີ້ທີ່ຜູ້ຜະລິດມີເອກະສານການຕັ້ງຄ່າໃນ Windows. Copy Settings ພາຍໃຕ້ ເພີ່ມເຕີມ ໃຊ້ໄດ້ກັບໂປຣແກຣມອື່ນທຸກອັນ.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge ບໍ່ພົບໂປຣແກຣມຜູ້ຊ່ວຍໃນ PC ນີ້ທີ່ຜູ້ຜະລິດມີເອກະສານການຕັ້ງຄ່າໃນ Windows. ສຳເນົາການຕັ້ງຄ່າ ພາຍໃຕ້ ເພີ່ມເຕີມ ໃຊ້ໄດ້ກັບໂປຣແກຣມອື່ນທຸກອັນ.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge ບໍ່ສາມາດກວດໂປຣແກຣມຜູ້ຊ່ວຍໄດ້: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>ບໍ່ໄດ້ເພີ່ມ.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>ເພີ່ມແລ້ວ.</value></data>
@@ -6057,8 +6592,14 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge ຖືກເອົາອອກຈາກໂປຣແກຣມນີ້ແລ້ວ. ສະກິລຂອງມັນຍັງຄົງຢູ່, ເພາະ {0} ອ່ານສະກິລຈາກໂຟນເດີດຽວກັນ.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ບໍ່ສາມາດອ່ານການຕັ້ງຄ່າໃນ {0} ໄດ້, ສະນັ້ນມັນບໍ່ຮູ້ວ່າ PadForge ຖືກເພີ່ມແລ້ວຫຼືບໍ່.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>ເພີ່ມແລ້ວ. PadForge ບໍ່ສາມາດອ່ານໂຟນເດີສະກິລຂອງມັນໄດ້.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>ຜູ້ຊ່ວຍອື່ນ</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>ສຳລັບຜູ້ຊ່ວຍທີ່ບໍ່ມີໃນລາຍການຂ້າງເທິງ: “ສຳເນົາການຕັ້ງຄ່າ” ຈະໃຫ້ລາຍການສຳລັບການຕັ້ງຄ່າ MCP ຂອງມັນ ແລະ “ສຳເນົາຂໍ້ຄວາມ” ຈະໃຫ້ຂໍ້ຄວາມສັ້ນໆສຳລັບແຊັດໃດກໍໄດ້ ທີ່ບອກວິທີເຊື່ອມຕໍ່ ແລະ ສິ່ງທີ່ຕ້ອງຖາມກ່ອນ.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>ສຳເນົາການຕັ້ງຄ່າ</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>ສຳເນົາຂໍ້ຄວາມ</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>ສຳເນົາແລ້ວ.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>ບໍ່ໄດ້ສຳເນົາ. Windows ບໍ່ອະນຸຍາດໃຫ້ PadForge ໃຊ້ຄລິບບອດ.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>ເຊື່ອມຕໍ່ກັບ PadForge ເຊິ່ງເປັນໂປຣແກຣມແມັບຕົວຄວບຄຸມໃນ PC ຂອງຂ້ອຍ. ມັນເປັນເຊີບເວີ MCP ໃນເຄື່ອງທີ່ເຮັດວຽກຜ່ານ stdio: ຄຳສັ່ງແມ່ນ {0} ພ້ອມອາກິວເມັນ --mcp. ເປັນການຕັ້ງຄ່າ JSON: {1} ເມື່ອເຊື່ອມຕໍ່ແລ້ວ ໃຫ້ເອີ້ນເຄື່ອງມື status ຂອງມັນກ່ອນ ແລ້ວຖາມຂ້ອຍວ່າຂ້ອຍຢາກຕັ້ງຄ່າຫຍັງ ເຊັ່ນ: “ສະແດງໃຫ້ຂ້ອຍເບິ່ງວ່າຈະແມັບທຣິກເກີຂອງຕົວຄວບຄຸມຂ້ອຍຢູ່ໃສ.”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>ຕອນນີ້ ລະບົບອັດຕະໂນມັດປິດຢູ່ໃນ PadForge: ເປີດມັນໃນ PadForge ພາຍໃຕ້ ສ່ວນເສີມ, ລະບົບອັດຕະໂນມັດ ກ່ອນ.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>ໂປຣແກຣມທີ່ອະນຸຍາດ</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>ໂປຣແກຣມທີ່ຕ້ອງການ ອ່ານ ຂຶ້ນໄປ ຈະຖາມຄັ້ງດຽວ, ໃນຄັ້ງທຳອິດທີ່ມັນເຊື່ອມຕໍ່, ແລະ ໄດ້ຮັບລະດັບທີ່ມັນຂໍ, ບໍ່ເກີນລະດັບຂ້າງເທິງ. ຜູ້ຊ່ວຍທີ່ທ່ານເພີ່ມຂ້າງເທິງຖືກອະນຸຍາດໂດຍການເພີ່ມນັ້ນ.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6069,6 +6610,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ໃນ PC ນີ້: {0}. ຈາກເວັບ: {1}. ຄລິກເພື່ອເປີດ ລະບົບອັດຕະໂນມັດ.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ເຊື່ອມຕໍ່ຈາກເວັບ: {0}. ຄລິກເພື່ອເປີດ ລະບົບອັດຕະໂນມັດ.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>ການແມັບ SDL</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>ອ່ານເປັນ</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>ຈາກ</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>ເກມແພດ, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>ຈອຍສະຕິກ. SDL ບໍ່ມີການແມັບສຳລັບມັນ.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>ຈອຍສະຕິກ. PadForge ອ່ານມັນແບບດິບ, ສະນັ້ນການແມັບຂອງ SDL ບໍ່ຖືກໃຊ້.</value></data>
@@ -6161,6 +6704,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>ແຖວນີ້ຖືກເກັບໄວ້ເປັນຂອງທ່ານໃນ PadForge.xml ແລະ ມີຜົນເໜືອທຸກແຫຼ່ງອື່ນສຳລັບອຸປະກອນນີ້. ເອົາຂອງຂ້ອຍອອກ ຈະຄືນແຖວເກົ່າ ແລະ ແຖວຕ່າງໆເກົ່າ.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>ແຖວເຫຼົ່ານີ້ຖືກເກັບໄວ້ເປັນຂອງທ່ານໃນ PadForge.xml ແລະ ມີຜົນເໜືອທຸກແຫຼ່ງອື່ນສຳລັບອຸປະກອນຂອງພວກມັນ. ລ້າງ, ພາຍໃຕ້ ເພີ່ມເຕີມ ຂອງແຖວ ຖານຂໍ້ມູນຕົວຄວບຄຸມ, ຈະເອົາພວກມັນອອກ.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} ແຖວສຳລັບ Windows.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} ແຖວສຳລັບ Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>ທັງໝົດ {0:N0} ແຖວຈະຖືກເພີ່ມ. PadForge ເກັບແຖວຂອງທ່ານໄດ້ສູງສຸດ {1:N0} ແຖວ.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>ມັນຈະຖືກເພີ່ມ. PadForge ເກັບແຖວຂອງທ່ານໄດ້ສູງສຸດ {1:N0} ແຖວ.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>ຕອນນີ້ແຖວຂອງທ່ານຖືກເກັບໄວ້ {0:N0} ແຖວ, ສະນັ້ນ {1:N0} ແຖວໃນນີ້ຈະຖືກເພີ່ມ ແລະ {2:N0} ແຖວຈະບໍ່ຖືກເພີ່ມ.</value></data>
@@ -6182,12 +6726,15 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>ແຖວທີ່ທ່ານເພີ່ມຢູ່ນີ້, ຫຼື ວາງໃນບັດ ການແມັບ SDL ຂອງອຸປະກອນ, ມີຜົນເໜືອທຸກແຫຼ່ງອື່ນສຳລັບອຸປະກອນຂອງພວກມັນ ແລະ ຍັງຢູ່ຫຼັງການຄືນຄ່າ.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>ເພີ່ມແຖວຈາກໄຟລ໌ ຫຼື ຄລິບບອດ…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} ແຖວ, ຂອງທ່ານມາກ່ອນທຸກແຫຼ່ງອື່ນ.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} ແຖວ, ຂອງທ່ານມີຜົນເໜືອທຸກແຫຼ່ງອື່ນ.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>ຍັງບໍ່ມີ.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>ຕົວແປ SDL_GAMECONTROLLERCONFIG ຂອງທ່ານມີ {0} ແຖວທີ່ PadForge ບໍ່ໄດ້ເກັບ. ເພີ່ມແຖວຈາກໄຟລ໌ ຫຼື ຄລິບບອດ ຈະເປີດພ້ອມກັບແຖວເຫຼົ່ານັ້ນ.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>ຕົວແປ SDL_GAMECONTROLLERCONFIG ຂອງທ່ານມີ {0} ແຖວທີ່ PadForge ບໍ່ໄດ້ເກັບ. ເພີ່ມແຖວຈາກໄຟລ໌ ຫຼື ຄລິບບອດ ຈະເປີດພ້ອມກັບແຖວນັ້ນ.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>ໃຊ້ໄດ້ທັນທີ.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>ດາວໂຫຼດຈາກ</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS ເທົ່ານັ້ນ. ຈາກທີ່ຢູ່ທີ່ບໍ່ແມ່ນຂອງຊຸມຊົນ, PadForge ຮັບພຽງແຖວໃໝ່ເທົ່ານັ້ນ.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>ປ່ຽນ…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>ໃຊ້ໄຟລ໌ຂອງຊຸມຊົນ</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>ເປີດໃຊ້</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ຜູ້ຊ່ວຍເທິງເວັບ</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ອຸໂມງ</value></data>
@@ -6257,14 +6804,28 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>ໄລບຣາຣີຂອງ PadForge ຕິດຕັ້ງແລ້ວສຳລັບ {0} ແລະ ເປັນເວີຊັນປັດຈຸບັນ. ສະຄຣິບເລີ່ມດ້ວຍ {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>ໄລບຣາຣີຂອງ PadForge ສຳລັບ {0} ແຕກຕ່າງຈາກສຳເນົາໃນ PadForge ນີ້.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>ໄລບຣາຣີຂອງ PadForge ບໍ່ໄດ້ຕິດຕັ້ງສຳລັບ {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>ຫ້ອງສະໝຸດຂອງ PadForge ເປັນປັດຈຸບັນສຳລັບ {0}. ສຳເນົາສຳລັບ {1} ແຕກຕ່າງຈາກຂອງ PadForge ນີ້.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>ຫ້ອງສະໝຸດຂອງ PadForge ເປັນປັດຈຸບັນສຳລັບ {0} ແລະ ບໍ່ໄດ້ຕິດຕັ້ງສຳລັບ {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>ຫ້ອງສະໝຸດຂອງ PadForge ສຳລັບ {0} ແຕກຕ່າງຈາກສຳເນົາຂອງ PadForge ນີ້ ແລະ ບໍ່ໄດ້ຕິດຕັ້ງສຳລັບ {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>ຫ້ອງສະໝຸດຂອງ PadForge ເປັນປັດຈຸບັນສຳລັບ {0}. ສຳເນົາສຳລັບ {1} ແຕກຕ່າງຈາກຂອງ PadForge ນີ້ ແລະ ບໍ່ໄດ້ຕິດຕັ້ງສຳລັບ {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID ສະຄຣິບ</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>ສະຄຣິບເອີ້ນການຄວບຄຸມຂອງມັນວ່າ {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>ສະຄຣິບເອີ້ນປຸ່ມຂອງມັນວ່າ KeyA, KeySpace, KeyLeftShift ແລະ ອື່ນໆ, ແລະ ທຸກປຸ່ມຕາມລະຫັດຂອງມັນ, Vk0 ຫາ Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} ໃນເຄືອຂ່າຍນີ້ຈາກ {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} ຂໍເຂົ້າ, ໃນເຄືອຂ່າຍນີ້ຈາກ {1}, ດ້ວຍຄີທີ່ທ່ານສ້າງມື້ນີ້.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} ຂໍເຂົ້າ, ໃນເຄືອຂ່າຍນີ້ຈາກ {1}, ດ້ວຍຄີທີ່ທ່ານສ້າງເມື່ອ {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>ເຂົ້າເຖິງ PadForge ຈາກເຄືອຂ່າຍນີ້</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>ຜູ້ຊ່ວຍໃນ PC ອື່ນໃນເຄືອຂ່າຍນີ້ເຂົ້າເຖິງ PadForge ດ້ວຍຄີທີ່ທ່ານສ້າງທີ່ນີ້ ໂດຍບໍ່ຕ້ອງມີໂປຣແກຣມອຸໂມງ ຫຼື ບັນຊີພາຍນອກ. ການເປີດສິ່ງນີ້ຈະຖາມທ່ານກ່ອນ.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>ເຂົ້າເຖິງ PadForge ຈາກເຄືອຂ່າຍນີ້ບໍ່?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>ຕົວຊ່ວຍຂອງ PadForge ເຮັດວຽກດ້ວຍສິດດຽວກັນກັບ PadForge ແລະ ຮັບຟັງຢູ່ທີ່ຢູ່ເຄືອຂ່າຍຂອງ PC ນີ້. PadForge ເປີດພອດຂອງມັນສະເພາະໃນເຄືອຂ່າຍສ່ວນຕົວ. ຜູ້ຊ່ວຍໃນ PC ອື່ນຈະເຂົ້າໄດ້ກໍຕໍ່ເມື່ອມີຄີທີ່ທ່ານສ້າງທີ່ນີ້. ການເອີ້ນ ແລະ ຄີຂອງມັນຂ້າມເຄືອຂ່າຍໂດຍບໍ່ໄດ້ເຂົ້າລະຫັດ.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>ເວີຊັນໃໝ່ທີ່ລົງນາມດ້ວຍກະແຈໃບຢັ້ງຢືນດຽວກັນຂອງ {0} ຈະເລີ່ມຄືນໃໝ່ໂດຍບໍ່ຕ້ອງ ອະນຸມັດ ແລະ ເລີ່ມຄືນໃໝ່. ການປ່ຽນແປງອື່ນໃດກໍ່ຕາມຈະຖາມທ່ານກ່ອນ.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>ຮັບເວີຊັນໃໝ່ທີ່ລົງນາມດ້ວຍກະແຈໃບຢັ້ງຢືນດຽວກັນ</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>ທີ່ຢູ່</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge ຮັບທີ່ຢູ່ທີ່ຍາວບໍ່ເກີນ 2,048 ຕົວອັກສອນ ທີ່ເລີ່ມດ້ວຍ https:// ແລະ ລະບຸໂຮສ, ໃນພອດເລີ່ມຕົ້ນ, ໂດຍບໍ່ມີຊື່ຜູ້ໃຊ້, ລະຫັດຜ່ານ ຫຼື ສ່ວນຫຼັງ #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>ເຂົ້າເຖິງ PadForge ຈາກເວັບ</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>ຜູ້ຊ່ວຍທີ່ເຮັດວຽກຢູ່ໃນເວັບໄຊເຂົ້າເຖິງ PadForge ຜ່ານໂປຣແກຣມອຸໂມງໃນ PC ນີ້. ການເປີດສິ່ງນີ້ຈະຖາມທ່ານກ່ອນ.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ເຂົ້າເຖິງ PadForge ຈາກເວັບບໍ່?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ຈະເລີ່ມຕົວຊ່ວຍທີ່ເຮັດວຽກດ້ວຍສິດດຽວກັນກັບ PadForge ແລະ ຮັບຟັງສະເພາະໃນ PC ນີ້ ແລະ ໂປຣແກຣມອຸໂມງທີ່ທ່ານເລືອກຈະໃຫ້ທີ່ຢູ່ສາທາລະນະແກ່ມັນ. ຜູ້ຊ່ວຍເວັບຈະເຂົ້າໄດ້ກໍຕໍ່ເມື່ອທ່ານອະນຸຍາດການເຂົ້າສູ່ລະບົບຂອງມັນໃນບັດຄຳຖາມຂອງ PadForge ແລະ ມັນຈະເຮັດວຽກໃນລະດັບຂ້າງເທິງ.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>ພອດ</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>ປ່ຽນ…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>ການເອີ້ນ ແລະ ຄີຂອງມັນຂ້າມເຄືອຂ່າຍນີ້ໂດຍບໍ່ໄດ້ເຂົ້າລະຫັດ. ກົດຂອງ Windows Firewall ທີ່ PadForge ສ້າງສຳລັບພອດນີ້ ລະບຸສະເພາະເຄືອຂ່າຍສ່ວນຕົວເທົ່ານັ້ນ.</value></data>
@@ -6277,23 +6838,86 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Net_Keys_Label" xml:space="preserve"><value>ຜູ້ຊ່ວຍໃນເຄືອຂ່າຍນີ້</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. ກະແຈຂອງມັນຖືກສ້າງ {1}, ໃຊ້ຄັ້ງຫຼ້າສຸດ {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. ກະແຈຂອງມັນຖືກສ້າງ {1}, ຍັງບໍ່ໄດ້ໃຊ້.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>ມື້ນີ້ເວລາ {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} ເວລາ {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>ເວລາ {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>ແຕ່ລະຜູ້ຊ່ວຍຈະໄດ້ຄີຂອງມັນເອງ ພ້ອມຊື່ ແລະ ລະດັບທີ່ບໍ່ເກີນລະດັບຂ້າງເທິງ. ຄີຈະສະແດງພຽງຄັ້ງດຽວ. ການສ້າງມັນທີ່ນີ້ຖືເປັນການຍິນຍອມຂອງທ່ານ ສະນັ້ນການເອີ້ນຄັ້ງທຳອິດຂອງມັນຈະບໍ່ຖາມທ່ານຫຍັງ.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>ເພີ່ມຜູ້ຊ່ວຍເຄືອຂ່າຍ…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>ເພີ່ມຜູ້ຊ່ວຍເຄືອຂ່າຍ</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>ຕັ້ງຊື່ PC ອື່ນ ຫຼື ຜູ້ຊ່ວຍຂອງມັນ ແລະ ເລືອກສິ່ງທີ່ມັນເຮັດໄດ້. ຈາກນັ້ນ PadForge ຈະສ້າງຄີຂອງມັນ.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>ຊື່</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>ລະດັບ</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>ສ້າງກະແຈ</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>ຕັ້ງຊື່ໃຫ້ມັນ.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ເກັບຄີເຄືອຂ່າຍໄດ້ສູງສຸດ {0} ອັນ. ຖອນສິດຄີໜຶ່ງອອກກ່ອນ.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>ກະແຈສຳລັບ {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ມັນສະແດງພຽງຄັ້ງດຽວ. PadForge ເກັບໄວ້ພຽງແຮຊຂອງມັນ ສະນັ້ນໃຫ້ສຳເນົາມັນດຽວນີ້. ການຖອນສິດໃນ “ຜູ້ຊ່ວຍໃນເຄືອຂ່າຍນີ້” ຈະສິ້ນສຸດມັນ.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>ກະແຈ</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>ສຳລັບ</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>ໂຮສອື່ນໃດກໍໄດ້</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>ຫຼື “ໂຮສອື່ນໃດກໍໄດ້” ສຳລັບທີ່ຢູ່ ແລະ ເຮດເດີທີ່ຈະວາງໃນການຕັ້ງຄ່າຂອງມັນ.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>ສິ່ງທີ່ຈະວາງ</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>ແລ່ນມັນໃນໜ້າຕ່າງຄຳສັ່ງຂອງ PC ອື່ນ.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>ເພີ່ມເຊີບເວີ MCP ຜ່ານ HTTP ໃນການຕັ້ງຄ່າຂອງໂຮສ ດ້ວຍທີ່ຢູ່ນີ້ ແລະ ເຮດເດີນີ້.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>ສ່ວນຫົວ</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>ສຳເລັດ</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>ປ່ຽນພອດ</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>ເລືອກພອດຈາກ 1024 ຫາ 49151. ທີ່ຢູ່ທີ່ບັນທຶກໄວ້ຂອງຜູ້ຊ່ວຍແຕ່ລະຕົວລະບຸພອດ, ສະນັ້ນໃຫ້ເພີ່ມແຕ່ລະຕົວຄືນໃໝ່ຫຼັງຈາກປ່ຽນ.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>ພິມພອດຈາກ 1024 ຫາ 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>ການເຂົ້າເຖິງ</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>PadForge ທັງໝົດ</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>ສະເພາະອຸປະກອນຂອງມັນເອງ ແລະ ອຸປະກອນເຫຼົ່ານີ້</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>ເລືອກອຸປະກອນ…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>ຄວບຄຸມອຸປະກອນຂອງມັນເອງ ແລະ {0}. ມັນຍັງອ່ານທຸກອຸປະກອນ.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>ຄວບຄຸມສະເພາະອຸປະກອນຂອງມັນເອງ. ມັນຍັງອ່ານທຸກອຸປະກອນ.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>ຄຳສັ່ງຈາກບັນທັດຄຳສັ່ງຍັງເຂົ້າເຖິງ PadForge, ຄືກັນກັບທຸກໂປຣແກຣມ.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>ມັນຂໍຄວບຄຸມສະເພາະອຸປະກອນຂອງມັນເອງ.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>ມັນຖາມພຽງຄັ້ງດຽວ. ທ່ານສາມາດເອົາມັນອອກ ຫຼື ປ່ຽນຂອບເຂດຂອງມັນໄດ້ໃນໜ້າ ລະບົບອັດຕະໂນມັດ.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>ເລືອກອຸປະກອນ</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} ຂັບອຸປະກອນຂອງມັນເອງ ແລະ ອຸປະກອນທີ່ທ່ານໝາຍໄວ້ໄດ້. ມັນຍັງອ່ານທຸກອຸປະກອນ.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>ບໍ່ມີອຸປະກອນໃນໜ້າອຸປະກອນ.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ ແລະ tunnel-client ລາຍງານວ່າພ້ອມແລ້ວ. ມັນຈະເລີ່ມອີກຄັ້ງພ້ອມກັບ PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>ກຳລັງເຮັດວຽກ. ຕອນນີ້ tunnel-client ຍັງບໍ່ລາຍງານວ່າພ້ອມ.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>ກຳລັງດາວໂຫຼດ tunnel-client ຂອງ OpenAI ແລະ ກວດທຽບກັບຄ່າ SHA-256 ຂອງລຸ້ນເຜີຍແຜ່ຂອງມັນ.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>ບໍ່ສາມາດດາວໂຫຼດ tunnel-client ໄດ້: {0}. ເລືອກອຸໂມງອີກຄັ້ງເພື່ອລອງໃໝ່.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>ວາງຄີຣັນທາມ ແລະ ID ອຸໂມງຂ້າງລຸ່ມ ແລ້ວອຸໂມງຈະເລີ່ມ.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>tunnel-client ຂອງ OpenAI ຍັງບໍ່ມີໃນ PC ນີ້. ເລືອກອຸໂມງອີກຄັ້ງເພື່ອດາວໂຫຼດມັນ.</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Restricted, ພ້ອມ Tunnels Read ແລະ Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>ສ້າງອັນໃໝ່</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>ຈາກນັ້ນເພີ່ມອຸໂມງນີ້ໃນ ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ເປີດ ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge ເກັບກະແຈແບບເຂົ້າລະຫັດໄວ້ສຳລັບທ່ານຜູ້ດຽວ. ຊ່ອງທີ່ຫວ່າງເປົ່າຈະລືມມັນ. ChatGPT ເຮັດວຽກໃນລະດັບຂ້າງເທິງ.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>ຄີບໍ່ໄດ້ຖືກເກັບໄວ້: ຕົວຊ່ວຍເວັບຂອງ PadForge ບໍ່ໄດ້ເຮັດວຽກ ແລະ ມີແຕ່ມັນທີ່ເຂົ້າລະຫັດຄີໃຫ້ທ່ານໄດ້.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>ຄີບໍ່ໄດ້ຖືກເກັບໄວ້: ຕົວຊ່ວຍເວັບຂອງ PadForge ສິ້ນສຸດກ່ອນທີ່ມັນຈະເຂົ້າລະຫັດຄີ. ວາງມັນອີກຄັ້ງ.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>ຄີບໍ່ໄດ້ຖືກເກັບໄວ້: Windows ບໍ່ສາມາດເຂົ້າລະຫັດມັນໃຫ້ທ່ານໄດ້. ວາງມັນອີກຄັ້ງ.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>ຕອບຈາກອຸປະກອນອື່ນ</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>ຕອບຄຳຖາມຂອງ PadForge ຈາກໂທລະສັບ ຫຼື PC ອື່ນ ໃນຂະນະທີ່ທ່ານຢູ່ຫ່າງຈາກເຄື່ອງນີ້.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>ໃຊ້ໄດ້ສະເພາະໃນເຄືອຂ່າຍນີ້ ຜ່ານທີ່ຢູ່ຂອງຕົວຄວບຄຸມເວັບ.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>ຈັບຄູ່ອຸປະກອນ…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>ຈັບຄູ່ເມື່ອ {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>ຕອບຄັ້ງລ່າສຸດເມື່ອ {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>ມື້ນີ້ເວລາ {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>ເວລາ {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} ເວລາ {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>ອຸປະກອນທີ່ບໍ່ມີຊື່</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>ຈັບຄູ່ອຸປະກອນ</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>ລະຫັດສຳລັບສະແກນດ້ວຍກ້ອງຂອງອຸປະກອນ</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>ເຊື່ອງຈາກການບັນທຶກໜ້າຈໍ ສະນັ້ນມີແຕ່ທ່ານທີ່ສະແກນມັນໄດ້.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>ຫຼື ເປີດ {0} ໃນອຸປະກອນ ແລ້ວພິມລະຫັດນີ້:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>ລະຫັດໃຊ້ໄດ້ຄັ້ງດຽວ ຈົນເຖິງ {0}. ການລອງຜິດຫ້າຄັ້ງຈະປິດມັນ ແລະ ລະຫັດ QR ຍັງໃຊ້ໄດ້.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>ກຳລັງເລີ່ມທີ່ຢູ່ຂອງຕົວຄວບຄຸມເວັບ…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>ບໍ່ສາມາດເປີດໜ້າໄດ້: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>PC ນີ້ບໍ່ມີທີ່ຢູ່ໃນເຄືອຂ່າຍສ່ວນຕົວ.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows ບໍ່ຍອມເຊື່ອງໜ້າຕ່າງນີ້ຈາກການບັນທຶກໜ້າຈໍ ສະນັ້ນມັນຈຶ່ງບໍ່ສະແດງລະຫັດ.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>ລະຫັດທີ່ພິມຖືກປິດຫຼັງຈາກລອງຜິດຫ້າຄັ້ງ. ລະຫັດ QR ຍັງໃຊ້ໄດ້ຈົນເຖິງ {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>ລະຫັດໝົດອາຍຸແລ້ວ. “ຈັບຄູ່ອຸປະກອນ” ຈະສ້າງລະຫັດໃໝ່.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ເກັບຄີເຄືອຂ່າຍໄດ້ສູງສຸດ {0} ອັນ. ຖອນສິດມັນອອກກ່ອນ.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ບໍ່ສາມາດບັນທຶກຊຸດພັດທະນາປລັກອິນໄດ້.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge ກິດຈະກຳ {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ສຽງ{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ໄອຄອນ{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} ແຖວສຳລັບລະບົບອື່ນຖືກຂ້າມໄປ.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} ແຖວສຳລັບລະບົບອື່ນຖືກຂ້າມໄປ.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ບໍ່ໄດ້ເລີ່ມມັນ.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>ມັນບໍ່ສິ້ນສຸດພາຍໃນ {0} ວິນາທີ.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>ມັນສິ້ນສຸດດ້ວຍລະຫັດ {0} ແລະ ບໍ່ໄດ້ໃຫ້ເຫດຜົນ.</value></data>
@@ -6338,15 +6962,54 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ແມ່ນແຕ່ລະດັບທີ່ຊ້າທີ່ສຸດກໍຍັງໃຊ້ຫຼາຍກວ່ານັ້ນໃນ PC ນີ້, ສະນັ້ນມັນຈຶ່ງເລືອກລະດັບທີ່ຊ້າທີ່ສຸດ.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ເກມທີ່ເປັນເຕັມໜ້າຈໍແບບສະເພາະຈະບັງ “{0}” ໃນ {1}. ໃຫ້ແລ່ນເກມແບບໜ້າຕ່າງ ຫຼື ແບບບໍ່ມີຂອບ.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ຍັງບໍ່ໄດ້ເລືອກແພດ. ເລືອກແພດໜຶ່ງໃນ Pads, ຫຼື ສ້າງແພດດ້ວຍ ແພດໃໝ່.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ແພດທີ່ເລືອກໄວ້ບໍ່ມີແລ້ວ. ເລືອກແພດອື່ນໃນສ່ວນແພດ.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ເອັນຈິນຢຸດຢູ່. ແພດຈະສະແດງເມື່ອເອັນຈິນເລີ່ມ.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ຈໍສະແດງຜົນຫຼັກ</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ຈໍສະແດງຜົນ {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>ແພດ</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ຍັງບໍ່ມີແພດ. ແພດໃໝ່ ຈະສ້າງແພດຈາກແບບເລີ່ມຕົ້ນ ແລະ ເປີດ ຈັດວາງ ເທິງໜ້າຈໍ.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ແພດໃໝ່</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>ແພດທີ່ສະແດງ</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ແຕ່ລະໂປຣໄຟລ໌ເກັບຂອງຕົນເອງ. ແພດທີ່ສ້າງດ້ວຍ ແພດໃໝ່ ຈະກາຍເປັນແພດທີ່ສະແດງ.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>ບໍ່ມີ</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ແພດທີ່ຖືກລຶບອອກ</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>ຊື່ແພດ</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ຈັດວາງ</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ສຳເນົາ</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ເອົາແພດອອກ</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>ເອົາ “{0}” ອອກບໍ? ໂປຣໄຟລ໌ເຫຼົ່ານີ້ສະແດງມັນ: {1}. ຫຼັງຈາກນັ້ນພວກມັນຈະບໍ່ສະແດງແພດໃດ.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>ຮູບລັກສະນະ</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ຄວາມທຶບ</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>ຄວາມທຶບຂອງສ່ວນຄວບຄຸມຂະນະບໍ່ໄດ້ກົດ. ສ່ວນຄວບຄຸມທີ່ຖືກກົດຈະສະຫວ່າງເຕັມທີ່.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>ຈາງລົງເມື່ອບໍ່ໄດ້ໃຊ້</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>ແພດຈະຈາງຫາຍໄປຕາມໄລຍະເວລານີ້ຫຼັງຈາກການແຕະຄັ້ງສຸດທ້າຍ. ການແຕະຄັ້ງທຳອິດຈະເອົາມັນກັບຄືນມາ.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>ຈາງລົງເມື່ອອຸປະກອນອື່ນກຳລັງຫຼິ້ນ</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>ແພດຈະຈາງຫາຍໄປ ໃນຂະນະທີ່ອຸປະກອນອື່ນໃນຕົວຄວບຄຸມສະເໝືອນດຽວກັນສົ່ງອິນພຸດ ເຊັ່ນ ແພດໃນຕົວຂອງເຄື່ອງພົກພາ.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>ຂະໜາດ</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>ປ້າຍ</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>ຕາມທີ່ຂຽນ</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>ບໍ່ມີ</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>ຕາມການແມັບ</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>“ຕາມການແມັບ” ຈະສະແດງວ່າແຕ່ລະການຄວບຄຸມເຮັດຫຍັງໃນຕົວຄວບຄຸມທີ່ມັນຖືກແມັບໃສ່ ດ້ວຍສັນຍາລັກຂອງຕົວຄວບຄຸມນັ້ນເອງ.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>ຄວາມຮູ້ສຶກ</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>ສະຕິກໃໝ່</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>ແບບລອຍ</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ແບບຄົງທີ່</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>ປຸ່ມທິດທາງ</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>ແປດທິດ</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>ສີ່ທິດ</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ແພດໃໝ່ ແລະ ຈັດວາງ ຈະໃຫ້ຄ່າເຫຼົ່ານີ້ແກ່ສະຕິກ ແລະ ປຸ່ມທິດທາງໃໝ່. ສ່ວນຄວບຄຸມທີ່ວາງແລ້ວຈະເກັບຄ່າຂອງຕົນເອງ, ເຊິ່ງ ຈັດວາງ ປ່ຽນໄດ້.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>ເລື່ອນລະຫວ່າງປຸ່ມ</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ນິ້ວໂປ້ທີ່ເລື່ອນອອກຈາກປຸ່ມໜຶ່ງໄປໃສ່ອີກປຸ່ມໜຶ່ງ ຈະປ່ອຍປຸ່ມທຳອິດ ແລະ ກົດປຸ່ມທີສອງ.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>ສຽງເມື່ອກົດ</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>ສັ່ນເມື່ອກົດ</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>ການສັ່ນສັ້ນໆໃນອຸປະກອນສັ່ນທີ່ກຳນົດໃຫ້ຕົວຄວບຄຸມສະເໝືອນດຽວກັນ ເຊັ່ນ ແພດໃນຕົວຂອງເຄື່ອງພົກພາ.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ຈໍສະແດງຜົນ</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ເຊື່ອງຈາກການບັນທຶກ</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>ແພດຍັງຢູ່ເທິງໜ້າຈໍ ແລະ ຖືກລະເວັ້ນອອກຈາກພາບໜ້າຈໍ, ການບັນທຶກ ແລະ ການສະຕຣີມ.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>ທ່າທາງ Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>ເປີດການຕັ້ງຄ່າສຳຜັດ</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>ທ່າທາງສາມນິ້ວ ແລະ ສີ່ນິ້ວຂອງ Windows ເຮັດວຽກເທິງທຸກໜ້າຕ່າງ ລວມທັງໜ້າຕ່າງຂອງແພດ. ປິດພວກມັນໃນການຕັ້ງຄ່າການສຳຜັດຂອງ Windows. ແພດເລີ່ມຕົ້ນຈະວາງການຄວບຄຸມໃຫ້ຫ່າງຈາກຂອບຊ້າຍ ແລະ ຂວາຂອງໜ້າຈໍ ເຊິ່ງ Windows ໃຊ້ສຳລັບການປັດຈາກຂອບ.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>ແພດແມ່ນແຖວ ຕົວຄວບຄຸມສຳຜັດ ໃນໜ້າ [ອຸປະກອນ], ແມັບໄດ້ຄືກັບຕົວຄວບຄຸມອື່ນໆ.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ສະຫຼັບຕົວຄວບຄຸມສຳຜັດ, ສະແດງແພດຂອງຕົວຄວບຄຸມສຳຜັດ ແລະ ຕົວຄວບຄຸມສຳຜັດ (ຂະນະກົດຄ້າງ) ແມ່ນຂັ້ນຕອນໃນ [ມາໂຄຣ ແລະ ເມນູ] ຂອງຕົວຄວບຄຸມ.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ແພດສະແດງເທິງເກມແບບໜ້າຕ່າງ ແລະ ແບບບໍ່ມີຂອບ. ເກມທີ່ເປັນເຕັມໜ້າຈໍແບບສະເພາະຈະບັງມັນໄວ້, ສະນັ້ນໃຫ້ແລ່ນເກມແບບໜ້າຕ່າງ ຫຼື ແບບບໍ່ມີຂອບ.</value></data>

@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Записати</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Запис…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Очистити</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Збільшити</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Зменшити</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Прокрутити вгору</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Прокрутити вниз</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Прокрутити ліворуч</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Прокрутити праворуч</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Сторінка вгору</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Сторінка вниз</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Сторінка ліворуч</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Сторінка праворуч</value></data>
   <data name="Common_None" xml:space="preserve"><value>Немає</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>мс</value></data>
   <data name="Common_Min" xml:space="preserve"><value>хв</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Шукати в документації «{0}»</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Видалити віртуальний контролер</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>На весь екран</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Згорнути</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Розгорнути</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Відновити</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Показати PadForge</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Віртуальний контролер {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Рушій зупинено</value></data>
@@ -477,7 +490,7 @@
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Телефон, що підключився, з'являється тут і на сторінці «Пристрої», де його призначають контролеру.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ваш канал</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Слова для глядачів</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Глядач пише слово на кшталт !a, а PadForge натискає те, що прив'язано до !a у рядку Twitch Chat на сторінці «Пристрої». Призначте цей рядок контролеру, як будь-який пристрій.</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Глядач пише слово на кшталт !a, а PadForge натискає те, що прив'язано до !a у рядку «Чат Twitch» на сторінці «Пристрої». Призначте цей рядок контролеру, як будь-який пристрій.</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>Під час трансляції</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Зображення для трансляції</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Спарених ПК немає.</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Лінза й прожектор показуються поверх ігор у віконному та безрамковому режимах, а кліки проходять крізь них. Режим «На весь екран» збільшує весь робочий стіл за допомогою екранної лупи Windows. Макрос може показати чи сховати лупу або показувати її лише поки утримується.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Пад, який ви будуєте, поверх гри на сенсорному екрані. Його елементи прив'язуються як у будь-якого контролера.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Показати сенсорний контролер</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Показано «{0}» на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>«{0}» приховано на {1}. Торкніться руків'я, щоб повернути його.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Розміщення «{0}» на {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Автоматизація</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Дозволити сторонні програми</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Що можуть робити програми</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Чекає на вас</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Активність</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Відмінити</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge не зміг зберегти файл.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Поки підключена програма з рівнем «Читання» або вищим, вона бачить, що натиснуто на кожному пристрої, зокрема на клавіатурах.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Плагіни</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Запускати плагіни</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Програми та скрипти|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Усі файли|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Схвалити й перезапустити…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Показати в папці</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Довіряти новим версіям від цього підписувача</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Запускається разом із рушієм</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Перевірка файлу перед запуском</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Завершився з кодом {0}. Запуститься знову через {1} с.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Запустився, але так і не підключився до PadForge. Запуститься знову через {0} с.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} запустився, але так і не підключився до PadForge.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Завершено через хвилину після запуску, так і не підключився до PadForge</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Змінено</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge не зміг прочитати його налаштування: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Завершено після хвилини мовчання</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Його файл змінився, поки він працював</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Профіль «{0}» вмикає {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Змінює драйвер або HidHide, на які покладаються інші програми та ігри.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Змінює, які програми можуть читати пристрій, через Use Only in PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Змінює, які програми можуть читати пристрій, через «Використовувати лише в PadForge».</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Налаштувати контролер</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Знайти пристрій, створити для нього віртуальний контролер, призначити його та зіставити те, що потрібно грі.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Чому гра не бачить мій контролер</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Сенсорний контролер</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Повний геймпад</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Гоночний пад</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Геймпад портативного ПК</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Немає пристрою</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Файл теми «{0}» відсутній або його не вдається прочитати. Доки він не повернеться, PadForge показує тему «Темна».</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Файл теми «{0}» не містить теми PadForge. Доки це не зміниться, PadForge показує тему «Темна».</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Профіль «{0}» має вигляд своєї гри. Ваша тема повернеться, коли активним стане інший профіль.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Теми PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Рушій введення</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Налаштуйте опитування та фонову обробку.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Підтримка обладнання</value></data>
@@ -1613,12 +1634,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>підключено: {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Пошук пристроїв</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Усі</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Інше</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Зчитувати Chatpad</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Зчитувати Chatpad і планшети uDraw</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Зчитувати геймпади</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Зчитувати музичні клавіші</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Відтворювати вібрацію на цій миші</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Відновити драйвер Windows</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Повернути Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>Перейти на драйвер PadForge</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge переведе цей контролер на драйвер WinUSB із Windows, щоб зчитувати Chatpad. Після цього контролер працюватиме, лише поки запущено PadForge, а ігри бачитимуть його через віртуальний контролер PadForge. Разом із ним перейдуть усі підключені контролери цієї моделі, і кожен треба буде знову призначити своєму слоту. Відновити драйвер Windows можна будь-коли з цієї сторінки.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge переведе цей приймач на драйвер WinUSB із Windows, щоб зчитувати Chatpad і планшети uDraw. Разом із ним перейдуть усі контролери й гарнітури на цьому приймачі: вони працюватимуть, лише поки запущено PadForge, і їх треба буде знову призначити слотам. Відновити драйвер Windows можна будь-коли з цієї сторінки.</value></data>
@@ -1633,6 +1656,42 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} знову працює на своєму драйвері Windows.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Не вдалося відновити драйвер Windows для {0}.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows повернула {0} на власний драйвер. Виберіть цей пристрій на сторінці «Пристрої», щоб знову змінити драйвер.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} більше не використовує драйвер PadForge.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} досі використовує драйвер PadForge. Виберіть його на сторінці пристроїв, щоб повернути Windows.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Використовувати лише в PadForge</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge переводить цю клавіатуру на драйвер WinUSB від Windows і зчитує її сам. Після цього Windows перестає вводити текст з неї в усіх програмах, навіть коли PadForge закрито, доки на цій сторінці не буде відновлено її драйвер Windows. Прив'язки й макроси працюють, поки запущено PadForge.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge переводить цю мишу на драйвер WinUSB від Windows і зчитує її сам. Після цього Windows перестає переміщувати вказівник нею в усіх програмах, навіть коли PadForge закрито, доки на цій сторінці не буде відновлено її драйвер Windows. Прив'язки й макроси працюють, поки запущено PadForge.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge приховує цю сенсорну панель від Windows за допомогою HidHide і зчитує її сам. Поки працює рушій, вона не рухає вказівник і нічого не клацає та не прокручує в жодній програмі, а її прив'язки продовжують працювати в PadForge. Windows отримує її назад, коли рушій зупиняється або PadForge закривається.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>З Windows зникають: {0}.</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>її зв'язок із програмою виробника</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>інші елементи керування на тому самому підключенні</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>клавіатура або миша</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>миша або сенсорна панель</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Після перемикання PadForge запитає, чи залишити її, і поверне клавіатуру Windows, якщо ніхто не відповість протягом {0} с.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Після перемикання PadForge запитає, чи залишити її, і поверне мишу Windows, якщо ніхто не відповість протягом {0} с.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Після перемикання PadForge запитає, чи залишити її, і поверне сенсорну панель Windows, якщо ніхто не відповість протягом {0} с.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Залишити цю клавіатуру в PadForge?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Залишити цю мишу в PadForge?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Залишити цю сенсорну панель у PadForge?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows більше не вводить текст із пристрою {0}. Якщо ви цього не хотіли, нічого не робіть, і він повернеться.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows більше не переміщує вказівник за допомогою пристрою {0}. Якщо ви цього не хотіли, нічого не робіть, і він повернеться.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows більше не переміщує вказівник за допомогою пристрою {0}. Якщо ви цього не хотіли, нічого не робіть, і він повернеться.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Повернення через {0} с</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Повернення через {0} с</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Залишити</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Повернути</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Спершу відключіть інші клавіатури цієї моделі. Windows переводить усі підключені на драйвер PadForge одразу й перестає вводити текст з кожної.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} знову на драйвері Windows, бо перемикання не було підтверджено.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>Перемикання {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Тепер {0} зчитує лише PadForge.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge не зміг забрати {0} у Windows.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} знову належить Windows.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>Не вдалося повернути {0} Windows.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} знову належить Windows, бо перемикання не було підтверджено.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge не зміг зчитати {0}, тому Windows знову має його.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Установіть HidHide, щоб використовувати сенсорну панель лише в PadForge.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Увімкніть «Приховувати пристрої від ігор» у налаштуваннях, щоб використовувати сенсорну панель лише в PadForge.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Запустіть рушій, щоб використовувати сенсорну панель лише в PadForge.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Вилучити цей пристрій і його налаштування</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Вилучити пристрій</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} буде вилучено зі списку пристроїв, а збережені налаштування цього пристрою буде забуто.</value></data>
@@ -1775,6 +1834,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Вібрація відтворюється через тактильний обробник у SteelSeries GG.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG керує всіма тактильними Rival одночасно, тому їхню вібрацію задає та миша, що на віртуальному контролері {0}.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>Очікування SteelSeries GG. Вібрація запрацює, щойно GG запуститься.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG працює, але не відповідає PadForge. Вібрація відтворюватиметься, щойно він відповість.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Вібрація відтворюється на ваших пристроях Razer Sensa HD через Razer Synapse.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Очікування Sensa HD Haptics у Razer Synapse 4. У Synapse виберіть для параметра «Haptic Source» пристрою значення «Sensa HD Games».</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Лівий тригер</value></data>
@@ -1805,6 +1865,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>У режимі «Номер гравця» геймпад у стані спокою показує номер гравця свого віртуального контролера: колір гравця Sony на світловій панелі (1 синій, 2 червоний, 3 зелений, 4 рожевий) і відповідні індикатори гравця на DualSense. Усі пристрої на одному віртуальному контролері показують той самий номер. Гра перебирає керування щоразу, коли записує підсвічування. Будь-який інший режим, заданий тут, замінює колір гравця, а «Вимкнено» повністю гасить світло.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Цей віртуальний контролер підсвічує пристрій тими самими режимами, що має світлова панель DualSense, і вони задаються тут лише для цього контролера. На віртуальному контролері PlayStation гра, що записує світлову панель, перебирає керування так само, як на DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Керувати підсвічуванням цього пристрою</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Керування підсвічуванням</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Якщо вимкнено, цей віртуальний контролер не підсвічує пристрій. Рядок виробника або інший пристрій такого самого типу, що підсвічується через те саме програмне забезпечення, і далі може задавати його колір. Макрос «Задати колір Chroma» на цьому віртуальному контролері й далі фарбує пристрій Razer.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Обсяг керування підсвічуванням</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Лише кольори</value></data>
@@ -1815,9 +1876,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Кольори надсилаються просто на {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Кольори надсилаються просто на {0}. Поки пристрій підсвічено, він не приглушує підсвічування сам.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Кольори надсилаються просто на {0}. Поки пристрій підсвічено, його режим вбудованої пам'яті вимкнено.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Кольори надходять на {0} напряму. Змінні кольори йдуть через його інтерфейс Dynamic Lighting. Якщо підсвічування не змінюється, увімкніть цей інтерфейс: на деяких ноутбуках це робиться в BIOS, на деяких у програмі підсвічування від виробника або гарячою клавішею.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Кольори надходять на {0} напряму. Windows Dynamic Lighting утримує його інтерфейс Dynamic Lighting, тому змінні кольори до нього не доходять. Вимкніть Windows Dynamic Lighting для цього пристрою в параметрах Windows, і PadForge надсилатиме їх туди.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Кольори надходять на {0} напряму. Він зберігає кожне зображення у власній пам'яті, тому змінні кольори, як-от циклічна зміна кольорів або кольори, що йдуть за звуком, не відображаються. Незмінний колір відображається.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Кольори надходять на {0} напряму. Змінні кольори, як-от циклічна зміна кольорів або кольори, що йдуть за звуком, до нього не доходять. Незмінний колір доходить.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Кольори надходять на {0} напряму. Він зберігає кожне зображення у власній пам'яті, тому змінні кольори, як-от циклічна зміна кольорів або кольори, що йдуть за звуком, не відображаються. Незмінний колір відображається. Перше зображення перезаписує ефекти, збережені на клавіатурі, і старі не повертаються.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Послідовний пристрій на {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Цей пристрій підключено, але він не прийняв кольори PadForge. PadForge повторює спробу щохвилини.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows утримує цей пристрій як клавіатуру або мишу і відхиляє звіт, що задає його кольори, тож PadForge не може підсвічувати його в Windows.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Інша програма відкрила цей пристрій, тому PadForge не може його підсвічувати. PadForge почне підсвічувати його, щойно ця програма закриється.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Цей пристрій ще не відповів. Його кольори з'являться, щойно він прокинеться.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Кольори надсилаються через {0}.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Кольори надсилаються через {0}, що підсвічує всі пристрої такого типу одночасно. Поки {0} не запущено, PadForge підсвічує цей пристрій самостійно.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} підсвічує цей пристрій, поки працює. Коли {0} не запущено, PadForge підсвічує його самостійно.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Кольори йдуть через SDK Server від OpenRGB. Коли OpenRGB не запущено, PadForge підсвічує цей пристрій самостійно.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Кольори йдуть через SDK Server від OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB утримує цей пристрій і не має для нього режиму Direct, тому його підсвічування залишається за OpenRGB.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB працює, але його SDK Server не відповідає на порту {0}, тому PadForge залишає цей пристрій OpenRGB. Увімкніть SDK Server в OpenRGB, і PadForge підсвічуватиме пристрій через нього.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE працює з вимкненим SDK. Увімкніть iCUE SDK у налаштуваннях iCUE, і PadForge підсвічуватиме пристрій через нього.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} працює і не дозволяє PadForge підсвічувати свої пристрої. PadForge продовжує питати.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} підсвічує всі пристрої такого типу одночасно, тому їхній колір задає той, що на віртуальному контролері {1}.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} підсвічує всі пристрої такого типу одночасно, тому їхній колір задає рядок «{1}» на віртуальному контролері {2}.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>Віртуальний контролер {0} також підсвічує цей пристрій, і показується його колір.</value></data>
@@ -1833,6 +1910,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>гарнітури, килимки для миші та стрічки Chroma Link</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>гарнітури, килимки для миші та колонки</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>гарнітури</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>материнські плати, відеокарти та пам'ять</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>материнські плати та відеокарти</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>килимки для миші, гарнітури та підставки для гарнітур</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ігри перебирають керування щоразу, коли записують підсвічування.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Введіть шестизначний шістнадцятковий колір (RRGGBB або #RRGGBB) і натисніть Enter або клацніть поза полем, щоб застосувати.</value></data>
@@ -1904,11 +1984,98 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Період</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Яскравість</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Колір екрана</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Слідує за кольорами вашого екрана. Поки пристрій у цьому режимі, PadForge зчитує з Windows готове зображення. Він нічого не зберігає і нічого не змінює в жодній грі.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Основний дисплей</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Дисплей {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Дисплей {0} (не підключено)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Область екрана</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Весь екран</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Зверху ліворуч</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Зверху</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Зверху праворуч</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Ліворуч</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Центр</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Праворуч</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Знизу ліворуч</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Знизу</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Знизу праворуч</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Власна</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Лівий край</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Верхній край</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Ширина</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Висота</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Колір</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Найпоширеніший колір</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Середній колір</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Насиченість</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Згладжування</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Розподілити екран по підсвічуванню цього пристрою</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows наразі утримує екран, тому індикатор зберігає останній колір.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge зараз не може зчитати екран цього ПК і продовжує спроби. Збереження знімка в налаштуваннях фіксує причину.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Скинути дисплей</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Скинути область екрана</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Скинути лівий край</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Скинути верхній край</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Скинути ширину</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Скинути висоту</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Скинути колір</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Скинути насиченість</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Скинути згладжування</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Палітра</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Плавно змішувати кольори палітри</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Додати колір</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Скинути палітру</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Замінити поточну палітру чотирма типовими кольорами (червоний, зелений, синій, жовтий).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Кольори клавіш</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED-стрічки</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Скільки LED керує кожен адресований роз'єм. Якщо задано кількість, кожен LED отримує власний колір. За 0 роз'єм підсвічується без цього.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Роз'єм {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Кількість LED у тому, що підключено до цього роз'єму. Залиште 0, якщо не знаєте.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Скинути кількість LED для кожного роз'єму</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Кольори зон</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Виберіть клавіші на зображенні або натисніть їх на клавіатурі й задайте їм колір. Кожен шар зсуву може мати власні кольори, що показуються, поки шар задіяно.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Виберіть зони й задайте їм колір. Кожен шар зсуву може мати власні кольори, що показуються, поки шар задіяно.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Прибрати кольори з усіх шарів.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Інші індикатори</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Що показують індикатори без власного кольору на цьому шарі.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Кольори шару {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Як світлова смуга</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Вимкнено</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Один колір</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Натискайте клавіші, щоб вибрати їхні індикатори, і натисніть вибрану клавішу ще раз, щоб зняти вибір. Ctrl+Tab переходить далі.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Індикатори не вибрано. Клацніть або проведіть по зображенню, щоб вибрати індикатори.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Вибрано: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Усі клавіші</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Ряд цифр</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Клавіші F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Цифровий блок</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Клавіші зі стрілками</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Край</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Край {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Логотип</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Стан</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Ігровий режим</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Вентилятор</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Усі індикатори</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Скасувати вибір</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Вибір натисканням клавіш</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Коли ввімкнено, клавіша, натиснута при фокусі на зображенні, вибирає свої індикатори, а повторне натискання знімає вибір. Ctrl+Tab виводить фокус із зображення.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Застосувати колір</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Задати вибраним індикаторам колір вище.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Вилучити колір</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Прибрати кольори вибраних індикаторів на цьому шарі, щоб вони показували те, що вказано в «Інші індикатори».</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Вилучити всі кольори</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Прибрати всі кольори з цього шару й повернути «Інші індикатори» до початкового стану шару.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Клавіша {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Зона {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Індикатор {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} із {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Утримання імпульсу</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Згасання імпульсу</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Пресет</value></data>
@@ -2251,6 +2418,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-подібна</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Затримка</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Власна</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Точка {0} із {1}, вхід {2}%, вихід {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Калібрувати центр</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Центральна точка</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Центр</value></data>
@@ -3244,6 +3412,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Немає контролерів</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Відпустіть, щоб імпортувати профіль</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Киньте сюди файл профілю</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows або DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Новий профіль</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Зберегти як…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Зберегти поточні налаштування сюди</value></data>
@@ -3294,6 +3463,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Виберіть програму для білого списку</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Виберіть виконуваний файл гри</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Виконувані файли (*.exe)|*.exe|Усі файли (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Усі файли (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профіль PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Програми (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Усі файли (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Аудіофайли та звукові пакети|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Звукові пакети (*.pfsounds)|*.pfsounds|Усі файли (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Аудіофайли|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Усі файли (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Звукові пакети PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Пакети піктограм PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Профіль AutoEq (*.txt)|*.txt|Усі файли (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Зображення та пакети піктограм|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Пакети піктограм (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Кнопки портативного ПК PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Профіль HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Підсвічування клавіш PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: критична помилка</value></data>
@@ -4094,6 +4276,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Common_Reset" xml:space="preserve">
     <value>Скинути</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Введіть ще раз</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Сенсорна панель PadForge</value>
   </data>
@@ -4403,6 +4586,34 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Приховані кнопки вимкнено. Спершу ввімкніть «Кнопки портативного ПК» у налаштуваннях.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} запущено. Ця програма й далі реагує на ці кнопки, доки ви її не зупините.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Експорт…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Зіставити підсвічування клавіш</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Зіставлення підсвічування клавіш</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge підсвічує один індикатор за раз. Натисніть клавішу під ним.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Пристрій:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Клавіш названо: {0} з {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Цей пристрій не має індикаторів клавіш, назви яких PadForge може вивчити.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>«Почати» підсвічує перший індикатор клавіші без назви.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Індикатор {0} світиться. Натисніть клавішу під ним.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Індикатор {0} світиться й має назву {1}. Натисніть клавішу під ним, щоб назвати його ще раз.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Почати</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Залишити цей індикатор без назви й підсвітити наступний.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Забути</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Видалити назву, вивчену для підсвіченого індикатора.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Зупинити</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Немає світла? Можливо, пристрій утримує Windows Dynamic Lighting або програма виробника.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Експорт…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Імпорт…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Забути все</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Видалити всі назви, вивчені для цієї моделі.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Експортовано назв: {0}.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Експортовано назв: {0}.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Імпортовано назв: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Імпортовано назв: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Імпортовано назв для іншої моделі ({1}): {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Імпортовано назв для іншої моделі ({1}): {0}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>У цьому файлі немає назв індикаторів клавіш.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Імпорт…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>Експортовано кнопок: {0}.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Експортовано кнопок: {0}.</value></data>
@@ -4704,6 +4915,13 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>флік-стік на поверхні без аналогової пари пропущено</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>радіуси мертвої зони діють по осях, а не радіально ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>нелінійну реакцію не застосовано на повернутих осях ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>гіроскоп Laser Pointer зчитується як рискання (у PadForge немає перетворення для лазерної указки)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>крен центровано там, де контролер лежить на початку або під час «Центрування гіроскопа», а не по горизонту</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>тангаж центровано там, де контролер лежить на початку або під час «Центрування гіроскопа», а не на {0}° від горизонталі</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>повне відхилення при нахилі на 90°, а не на {0}°</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} надсилає пару ні на стік, ні на мишу, тому нічого не прив'язано</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>кожен напрямок утримується, поки стік відхилено (аналогова емуляція Steam подає імпульси, довші за більшого відхилення)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>активатор м'якого натискання на вході без аналогового значення (Steam його ніколи не запускає)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>дія {0}, розміщена на відпусканні, натомість перемикає під час натискання</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>налаштування поведінки миші відкинуто ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>інверсію осі не застосовано ({0})</value></data>
@@ -4842,7 +5060,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Спрацьовує один раз, коли ви відпускаєте: приберіть палець із панелі або дайте стіку повернутися в центр, поки комірку виділено.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Прив'язка утримується весь час, поки комірку виділено. Клацати не потрібно.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Додає центральну комірку, яка вибирається, поки стік або палець перебуває в межах мертвої зони активації.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стіків: наскільки треба відхилити стік, щоб почали виділятися комірки кільця, а також щоб меню відкрилося, поки Opens With порожнє. У радіальних меню це також центральна область і для стіків, і для сенсорних панелей: у її межах вибирається центральна комірка, якщо вона є.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стіків: наскільки треба відхилити стік, щоб почали виділятися комірки кільця, а також щоб меню відкрилося, поки «Відкривається через» порожнє. У радіальних меню це також центральна область і для стіків, і для сенсорних панелей: у її межах вибирається центральна комірка, якщо вона є.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Показувати підпис кожної комірки на екранному оверлеї.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Показувати на вебконтролері</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Показує це меню як сторінку розкладки «Вебменю» вебконтролера, де дотик до плитки запускає її комірку.</value></data>
@@ -4855,7 +5073,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Власні осі</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Керування X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Керування Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишіть будь-які дві осі для керування меню, кожну з яких відхиляють за мертву зону активації. Поки Opens With порожнє, таке відхилення також відкриває меню. Так меню працюють на джойстиках, кермах та інших пристроях, що не є геймпадами.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишіть будь-які дві осі для керування меню, кожну з яких відхиляють за мертву зону активації. Поки «Відкривається через» порожнє, таке відхилення також відкриває меню. Так меню працюють на джойстиках, кермах та інших пристроях, що не є геймпадами.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Вхід клацання</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка, яку використовують режими спрацьовування «Після клацання» та «Після відпускання клацання»; її можна записати з будь-якого призначеного пристрою. Якщо порожньо, діє типова для входу: клацання стіком або трекпадом. «Власні осі» не мають типової кнопки, тому запишіть її, щоб користуватися цими режимами.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(типово для входу)</value></data>
@@ -4968,6 +5186,8 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D-схеми контролерів (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), від AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Граматика команд і правила черговості рядка «Чат Twitch», перенесені на C#, а також завершальне оформлення WLG вебконтролера, від Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>Документація аудіопротоколу DualShock 4: параметри SBC і структури пакетів, від khallmark. Лише документація.</value>
   </data>
@@ -5118,6 +5338,8 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Також вібрувати контролером</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Перевірити сповіщення</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Перевірити сповіщення</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Повторювати сповіщення кожні</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Сповіщати про повний заряд</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Пропозиції призначення</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Коли пристрій підключається, поки відкрито сторінку віртуального контролера, PadForge може запропонувати призначити його туди, а сторінка «Головна» може запропонувати новому пристрою власний віртуальний контролер. Нічого не призначається, доки ви не приймете пропозицію. Клавіатури, миші, сенсорні панелі та мультимедійні клавіші ніколи не пропонуються.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Пропонувати нові пристрої відкритому віртуальному контролеру</value></data>
@@ -5270,7 +5492,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Керувати через</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізичний вхід, що керує виділеною коміркою, поки шар тримає це меню відкритим.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Зчитується з фізичних контролерів, призначених цьому слоту. Шар відкриває меню, а цей вхід керує ним. Що меню видає, визначають його комірки.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Вхід, який керує цим меню, зчитується з фізичних контролерів, призначених слоту. Поки Opens With порожній, він також відкриває меню: стік, коли його відхилено за мертву зону активації, сенсорна панель дотиком.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Вхід, який керує цим меню, зчитується з фізичних контролерів, призначених слоту. Поки «Відкривається через» порожній, він також відкриває меню: стік, коли його відхилено за мертву зону активації, сенсорна панель дотиком.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Розмір піктограми</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Розмір піктограми відносно звичайного розміру піктограм меню, від 25% до 200%. Очищення піктограми скидає його до 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утримує прив'язку виділеної комірки, поки утримується «Вхід клацання». Виділений центр радіального меню може спрацьовувати, поки стік нерухомий.</value></data>
@@ -5326,8 +5548,10 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Tablet_InputShared" xml:space="preserve"><value>Спільне введення</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Перемикання введення</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Очікування введення з планшета</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Очікування введення з сенсорної панелі</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>Захоплено PadForge</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Введення з планшета недоступне</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Введення з сенсорної панелі недоступне</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>Не вдалося захопити {0}</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Коли рушій працює, приховування пристрою перезапускає введення пера планшета й зчитує його лише в PadForge. Вимкнення приховування повертає його Windows. Збережене маскування також залишає рідний вказівник вимкненим після закриття PadForge.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Бічна кнопка пера</value></data>
@@ -5440,6 +5664,13 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Нотатки про HID, HD-вібрацію та LED-індикатор кнопки Home для Joy-Con і Pro Controller, від dekuNukem, разом із switch2_controller_research від ndeadly для Switch 2. Використано лише заради фактів про протокол.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>Правила виявлення, кадри звітів, таблиці LED і розкладки клавіш для сімейств підсвічування, якими PadForge керує напряму, перенесені й згенеровані з OpenRGB, а також байти світлової смуги DualSense і DualShock 4.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Довідкові матеріали про підсвічування</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Кадри звітів, назви клавіш і назви програм для сімейств прямого підсвічування, вивчені з: SignalRGB plugins (лише факти), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Бібліотека Corsair, що постачається в складі PadForge і підсвічує пристрої Corsair, поки працює iCUE.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Бібліотека MSI, що постачається в складі PadForge і підсвічує пристрої MSI, поки працює Mystic Light.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Схема команди оновлення з підвищеними правами для допоміжної програми вбудованого засобу оновлення. Використано лише як документацію, код під LGPL не постачається.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5514,6 +5745,8 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_X1nputDesc" xml:space="preserve"><value>9-байтовий звіт імпульсних тригерів Xbox і шлях його запису, від araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>Формат тактильного PCM для PS5, знаковий 16-бітний на 3 kHz, який визначив знакове 8-бітне кодування тактильного відгуку через Bluetooth. Використано лише як документацію, код під AGPL не постачається.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Довідкові матеріали про чат Twitch</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Зчитування чату без входу в обліковий запис і правило команд із !, вивчені з tmi.js і ComfyJS, а також збереження лише 20 найновіших команд, із шаблону TwitchPlays від DougDoug. Лише документація, код не постачається.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Екрани клавіатур</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Малює на екранах, вбудованих у клавіатури Logitech GamePanel і Mad Catz S.T.R.I.K.E. 7, а також на телефоні через Logitech Arx Control: профіль, годинник, час гри, секундомір, зображення або колір світлової панелі DualShock 4 чи DualSense. Кожен екран має власний рядок на сторінці «Пристрої», де можна налаштувати, що він показує. Клавіші поруч з екраном є кнопками його рядка.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Керувати екранами клавіатур</value></data>
@@ -5603,15 +5836,22 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Завантажений SDK для S.T.R.I.K.E. 7 не збігається з відомою контрольною сумою SHA-256, тому нічого з нього не збережено.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Середовище виконання Visual C++ 2008 досі відсутнє після роботи його інсталятора.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Показати на екрані клавіатури</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Відтворює зображення на кожному екрані клавіатури вибраного типу, що належить цьому слоту, а потім повертає кожен екран до його власного режиму. «Накладення на екран» бере їх з будь-якого слота.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Показати зображення ({0}): {1} × {2} мс, повторень: {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Зображення підганяються під екран: 160 на 43 чорно-білих пікселі на монохромному екрані, 320 на 240 на екрані G19 і 480 на 320 для Arx Control і S.T.R.I.K.E. 7. «Накладення на екран» зберігає власну форму кожного зображення, до 800 пікселів по довшій стороні. Найкоротший час кадру становить десяту частку секунди. Кількість повторів 0 означає відтворення, доки не спрацює інший макрос «Показати на екрані клавіатури» або «Режим екрана клавіатури».</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Режим екрана клавіатури</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Перемикає кожен екран клавіатури вибраного типу, що належить цьому слоту, в інший режим і зберігає його як налаштування цього екрана. «Накладення на екран» бере його з будь-якого слота.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} показує: {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Режим діє, доки його не змінить інший макрос або діалог екрана.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Секундомір</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Запускає, призупиняє або скидає секундомір, який показують екрани клавіатур і накладення на екран у режимі секундоміра.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Запустити або призупинити секундомір</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Скинути секундомір</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>«Скинути» зупиняє секундомір і повертає його до нуля. Усі екрани клавіатур і накладення на екран у режимі секундоміра показують той самий секундомір.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Зсунути зображення на екрані клавіатури</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Переміщує вікно кожного екрана клавіатури, що належить цьому слоту, по зображенню, більшому за екран, наприклад для карти. «Накладення на екран» переміщується так само, коли його масштаб перевищує 100 відсотків.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Зсув зображень: {0} і {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Переміщує кожен екран, що належить цьому слоту й показує вибране зображення, більше за себе. Вікно зупиняється на краях зображення. «Накладення на екран» переміщується, коли його масштаб перевищує 100 відсотків, незалежно від того, який слот запускає макрос. Макрос, що вказує одне накладення, переміщує лише це накладення.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Екран</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Дія</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Напрямок</value></data>
@@ -5707,6 +5947,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Калібрувати хід</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Вимірює, як далеко проходить рукоятка. Доведіть її до кожного краю ходу протягом чотирьох секунд обходу. Сили тим часом вимкнено.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Ігрова телеметрія</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Чат Twitch</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Ігрова телеметрія</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Виводить телеметрію, яку надсилають гоночні ігри, і спільну пам'ять Assetto Corsa в рядок «Ігрова телеметрія» на сторінці Пристрої. Прив'язуйте її швидкість, педалі та передачі як будь-який вхід, запускайте з ними макроси або перевіряйте їх у власному виразі. Поки вона прослуховує, LED-індикатори обертів керма також беруть дані гри звідси.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Приймати ігрову телеметрію</value></data>
@@ -5720,6 +5961,50 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Власні формати…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Описує пакети гри, якої PadForge не знає, поле за полем.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Увімкніть вивід телеметрії в кожній грі та вкажіть цей ПК і порт. F1, ігри Codemasters і EA SPORTS WRC використовують 20777, якщо не змінити, Project CARS 2 і Automobilista 2 завжди використовують 5606, а плагін MrHokss для симуляторів вантажівок використовує 49001. Assetto Corsa і ACC не потребують порту.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Будь-яка команда</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Чат Twitch</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Дозвольте глядачам вашої трансляції грати, вводячи команди в її чаті. PadForge зчитує чат без входу в обліковий запис і ніколи нічого в ньому не публікує.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Читати чат Twitch</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Канал</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Назва вашого каналу або його адреса twitch.tv.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Хто може дати глядачеві одноосібне керування, яке він просить командою !claim, ввівши !accept @name. Двоє глядачів можуть бути однією людиною з додатковими обліковими записами.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Лише ви</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Ви та ваші модератори</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ви, ваші модератори або двоє інших глядачів</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Продовжити</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Зупиняє поточну команду, очищає чергу й ігнорує команди чату, доки ви не відновите роботу.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Зупиняє поточну команду. Починається наступна в черзі.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Очистити рядок</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Скидає команди, що чекають у черзі. Поточна завершується.</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Завершує одноосібне керування, яке глядач узяв командою !claim.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Введіть назву вашого каналу.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Підключення до чату {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Зчитування чату {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Не вдалося підключитися до чату {0}. Повторна спроба.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>У Twitch немає чату для {0}. Перевірте назву каналу.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Призупинено.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Додайте цю адресу в OBS як джерело браузера.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Зображенню потрібен вебконтролер і його звичайна адреса HTTP. Увімкніть «Також надавати звичайний HTTP» на сторінці вебконтролера, у розділі «Ще». «Лише цей ПК» достатньо для OBS на цьому ПК.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Глядачі чергуються через !claim і пропускають команду через !skip. У черзі чекають 20 найновіших команд, а команда відтворюється щонайбільше 10 секунд.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Керувати командами чату</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Команди чату</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Кожне слово є кнопкою в рядку «Чат Twitch». Глядач вводить його зі знаком оклику.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Глядачі вводять ! і слово в чаті вашої трансляції, наприклад !jump. Кожне слово є кнопкою в рядку «Чат Twitch», яку прив'язують як будь-який вхід. !a500ms утримує A 500 мс, !a+b натискає обидві, а !a b натискає одну за одною.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Слово</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>стрибок</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Додати</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Слова</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Відновити звичні слова</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Повертає будь-які вилучені вами стандартні слова: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left і right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Слово містить щонайбільше {0} літер і цифр.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Слово починається з літери й містить лише літери та цифри.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Слово не може закінчуватися часом на кшталт 2s або 500ms, який чат сприймає як тривалість утримання.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Черговість використовує claim, accept, release, skip і skipall, тому жодне слово не може бути одним із них.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Список вміщує щонайбільше {0} слів.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Додано {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} уже є в списку.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Автовизначення</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport і Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 – F1 25</value></data>
@@ -5841,6 +6126,58 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ({1}), поки утримується</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ({1}), до зупинки</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Зупинити ефект тригера: {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Задати кольори клавіш</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Очистити кольори клавіш</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Підсвічує клавіші кольором на клавіатурах та інших пристроях, які підсвічує цей віртуальний контролер: постійно, з поступовим згасанням або з відліком по одній клавіші.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Завершує дії «Задати кольори клавіш», що виконуються на цьому віртуальному контролері й підсвічують одну з клавіш, вибраних тут, або всі, якщо жодної не вибрано.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Очистити всі кольори клавіш</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Скинути кольори клавіш на індикаторах: {0}</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Скинути кольори клавіш на індикаторах: {0}</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, поки утримується</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, поки утримується</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, до скидання</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, до скидання</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, згасання протягом {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, згасання протягом {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, відлік протягом {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>Індикаторів: {0}, колір {1}, відлік протягом {2} мс</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Клавіші</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Усі індикатори</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Клавіші не вибрано, тому дія нічого не підсвічує.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Стиль</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Постійно</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Згасання</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Зворотний відлік</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Утримання</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Протягом заданого часу</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Поки утримується тригер макросу</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Доки не буде очищено</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Час</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Зберегти їхні кольори</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Дія підсвічує ті самі клавіші на кожній клавіатурі, яку підсвічує цей віртуальний контролер, поверх кольорів, заданих для них у розділі «Підсвічування і звук». Цифри показують порядок вибору. Відлік вимикає клавіші по одній, починаючи з останньої вибраної, тому виберіть від 1 до 0, щоб отримати відлік перезарядки на цифровому ряду. Клавіатура або миша підсвічується лише тоді, коли для неї ввімкнено «Керувати підсвічуванням цього пристрою».</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Інше</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, номер {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Накладення на екран</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Зображення, таймер, час або колір світлової смуги поверх інших вікон, без потреби в екрані клавіатури.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Увімкнути накладення на екран</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Вибрати, що вона показує…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Накладення на екран PadForge</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Поки нічого показувати. Виберіть, що показувати, на сторінці «Накладення на екран» у розділі «Додатково».</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Усі приціли</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Приціл</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Перемкнути накладення на екран</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Накладення на екран</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Накладення нічого не показує.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Накладення показує назву активного профілю й стежить за кожним перемиканням профілю.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Накладення показує місце активного профілю в списку профілів. Типовий профіль має номер 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Накладення показує власне зображення активного профілю або його назву, якщо зображення немає. Кожен профіль зберігає своє зображення.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Накладення показує час доби.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Накладення показує години й хвилини від моменту, коли активний профіль було перемкнено. Профіль, прив'язаний до програми гри, вмикається під час запуску гри, тож лічильник показує поточний сеанс. Під типовим профілем відлік іде від запуску рушія.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Накладення показує вибране вами зображення, масштабоване так, щоб заповнити вікно зі збереженням пропорцій. За масштабу понад 100 відсотків воно показує частину зображення, наприклад для карти. Цю частину пересуває макрос «Зсунути зображення на екрані клавіатури», а також перетягування лівою кнопкою миші, коли PadForge на передньому плані.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Накладення показує секундомір, який запускає, призупиняє і скидає макрос «Секундомір». Це той самий секундомір, що й на кожному екрані клавіатури.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Накладення показує колір світлової смуги на DualShock 4 або DualSense у вибраному тут слоті або в найнижчому слоті з кольором. Поки колір не досяг світлової смуги, воно нічого не показує.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Керувати підсвічуванням цього пристрою, обсяг керування підсвічуванням</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Підключені</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Не підключені</value></data>
@@ -5871,9 +6208,67 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Прошивка</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Ревізія</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Також вібрувати контролером, Повторювати сповіщення кожні, Сповіщати про повну зарядку</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Контролер повністю заряджено</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: повністю заряджено</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Потребує уваги</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Імпортовано без проблем</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Цей файл не містить нічого, що PadForge міг би використати.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Після завантаження цього профілю призначте свій контролер його слотам на сторінці пристроїв.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Профілі</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge не зміг прочитати цей файл.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Цей файл завеликий, щоб бути профілем.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Цей файл не є профілем PadForge, reWASD, DS4Windows або DSX.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Цей файл оголошує тип документа, який профілю ніколи не потрібен, тому PadForge його не читав.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Цей файл не у форматі reWASD, який читає PadForge, схема 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge не розпізнає цей вхід: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge не розпізнає цей вихід: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>У PadForge немає такої команди: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>У віртуального контролера немає такої кнопки: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Макрос не може натиснути {0}. Рядок у розділі «Прив'язки» може.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD зберігає свої приціли у власних налаштуваннях, а не в конфігурації. Налаштуйте свої на сторінці «Приціл».</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Тремтіння й струшування стіка не перенесено.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Точки спрацювання аналогових клавіш не перенесено.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD надсилав цей контролер на інший пристрій через адаптер. PadForge відтворює його на цьому ПК, а «Віддалений зв'язок» надсилає його на інший ПК з PadForge.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge читає два стіки, а тут названо третій.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Емуляцію керма не перенесено. Прив'яжіть кермо в розділі «Прив'язки».</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Цей профіль називає особливу дію, якої немає в Actions.xml поруч із його папкою Profiles: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Це налаштування не перенесено: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD не пускав ці входи до Windows. Увімкніть «Поглинати прив'язані входи» для {0} на сторінці пристроїв, що зупиняє входи, які прив'язує цей профіль.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>У reWASD {0} усе ще доходить до Windows, бо файл прив'язує його без скасування. Коли «Поглинати прив'язані входи» ввімкнено, PadForge його утримує.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Його підменю стали додатковими слотами на одному кільці.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Підтверджується, коли стік повертається в центр або шар завершується. Кнопка Apply у reWASD не використовується.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Цей файл розділяє два контролери. У PadForge ці прив'язки спрацьовує будь-який контролер у слоті.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Швидкість руху або фліку не перенесено.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Це не перенесено. Налаштуйте це в розділі «Рух і дотик».</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ніщо в цьому файлі не відкриває цей шар. У розділі «Прив'язки» клацніть шар правою кнопкою й виберіть «Налаштувати активатор».</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge бере для гіроскопа «Ліворуч і праворуч» із крену, а «Нахил» із рискання, як у reWASD за замовчуванням. Налаштування reWASD можуть поміняти їх місцями, і цей файл не вказує, чи міняли.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>У режимі Tilt «Нахил» reWASD є поворотом навколо вертикальної осі, а датчик руху не дає кута для такого повороту.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge сприймає діагональ сенсорної панелі як два напрямки одночасно, які панель повідомляє лише тоді, коли її «Режим хрестовини» в розділі «Рух і дотик» має значення 8-Way.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge читає напрямок гіроскопа за одним порогом, а reWASD не вказує одиницю для межі зони гіроскопа.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ставив вказівник туди, куди вказує стік. У PadForge стік натомість рухає вказівник.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} читає стік до його повороту. DS4Windows читав його після.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} читає кут стіка до його зон і кривої. DS4Windows читав його після.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows формує {0} радіального стіка за кутом натискання. Картка стіка PadForge однаково відтворює пряме натискання, а діагональне по-іншому.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows масштабує мертву зону гіроскопа на кожній осі за кутом руху. PadForge повністю знімає мертву зону з кожної осі, тому прямий рух відтворюється однаково, а повільний діагональний починається пізніше.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Шари налаштовують {0} по-різному, тому кожен зберігає власне налаштування, а крива переноситься як найближча степенева.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX зберігає це як {0} і не публікує, що означають його числа.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX не вказує одиницю для цього, тому PadForge використовує власну.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX не публікує, що робить його налаштування {0}, тому PadForge використовує власне.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX не публікує номери своїх входів. Опубліковані профілі DSX використовують числа від 41 до 44 як хрестовину, тому PadForge читає їх так.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX не записує такі прив'язки, тож файл змінили поза DSX.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX перемикається на цей пресет за ярликом. Його макрос міститься в розділі «Макроси і меню» контролера, готовий до прив'язки до кнопки.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Жоден опублікований профіль DSX не використовує {0}, тому PadForge не може визначити, що це робить.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX дозволяє грі задавати це, поки його перемикач наскрізної передачі ввімкнено, тому PadForge також залишає це грі.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>У Native Mode з вимкненим Send Data to Device DSX не надсилає на контролер нічого власного, тому PadForge також залишає це грі.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX не публікує, як його турбо розраховує час кожного натискання, тому PadForge чекає {0} мс між натисканнями.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Жоден опублікований профіль DSX не показує власну клавішу, тому PadForge читає {0} так, як Windows називає клавіші.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX не публікує, у який бік обертаються його осі руху. PadForge читає X як тангаж, Y як рискання, а Z як крен, власні осі DualSense.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge відтворює тактильний відгук DualSense гри на власних актуаторах контролера, коли може, а коли не може, як вібрацію.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge зберігає {0} у налаштуваннях програми, поза будь-яким профілем.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Шар {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Shift {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Тригери: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Задати пароль</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Розблокувати Віддалений зв'язок</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Пароль</value></data>
@@ -5890,8 +6285,44 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Сенсорний контролер (поки утримується)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Показує пад сенсорного контролера, поки цей макрос утримується. Налаштуйте його на сторінці «Сенсорний контролер».</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Розташування</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Кнопки</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Стіки</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Лівий стік</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Правий стік</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Тригери</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Перемістити ці інструменти</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Сітка</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Автопідбір</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Скасовує власне розташування для цього екрана й підганяє пад тут за розташуванням, створеним для іншого способу тримання екрана.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Круглі</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Капсула</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Ковзання</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Натискання</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Підпис</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Підігнано під цей екран. Перемістіть елемент керування, щоб розташувати його тут.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Спершу додайте принаймні один елемент керування.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Пад вміщує щонайбільше {0} елементів керування.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Пад не збережено.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Показати зображень: {0}, {1} × {2} мс, до наступного макросу показу або режиму</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Імпорт профілю</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, файл {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Стане профілем {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Імпортувати</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Джерела щодо клінгонської та синдарина</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Слова клінгонського та синдаринського перекладів звірено з klingon-assistant-data (Apache-2.0), словником, на якому працює boQwI', і з Eldamo (CC BY 4.0), ельфійським лексиконом Paul Strack. Лише дані словників, жодні з них не постачаються.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>Порядок бітів індикаторів гравця, за яким рівень заряду DualSense показується на його індикаторах гравця, від Ludwig Füchsl. Лише документація, код не постачається.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Елементи керування повноекранним відео в його розкладці джойстика, на яких ґрунтується стартовий профіль «Медіапульт». Використано лише як документацію, код під GPL не постачається.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Довідкові матеріали про меню</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Розкладка Wheel екранної клавіатури та її перші три набори символів, із daisywheeljs (MIT), а також відхилення стіка, що задіюють і відпускають вибір радіального меню, із sc-controller (GPL-2.0). Код під GPL не постачається.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Браузер OBS скасовує сторінку, сертифікату якої не довіряє, тому сторінка із зображенням контролера для джерела браузера OBS подається на звичайній адресі. Використано лише як документацію, код під GPL не постачається.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Довідкові матеріали про імпорт профілів</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>Формат профілів reWASD, вивчений із дампа схеми shunt від hcn1z1 (MIT), документації reWASD-Powertools від DatMoshu (MIT) і довідки reWASD, формат профілів DS4Windows, вивчений із форку DS4Windows від Schmaldeo (GPL-3.0-or-later), та формат профілів DSX, вивчений із профілів у DSX-profile-share від winkywong1998, проєкту DualSense від RAIZ-Zzz (MIT) і Mod System of DSX від Paliverse (Apache-2.0). Лише документація, код не постачається.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Довідкові матеріали про колір екрана</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>Захоплення екрана для підсвічування «Колір екрана», вивчене з Prismatik (GPL-2.0-or-later), форку foundation-sunshine від AlkaidLab для Sunshine (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) і alienfx-tools (MIT). Лише документація, код під GPL не постачається.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Цей файл не є темою PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge не вдається прочитати цей файл.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge не вдається знайти цей файл.</value></data>
@@ -5952,11 +6383,83 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Зображення теми: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Кадр із «Зоряного шляху: Наступне покоління»: зображення теми «Зоряного шляху» Starfleet. Знайдено на Memory Alpha.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Світлова панель</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0}: додатково</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>Світлова панель {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Запустити програму</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>Діапазон {0}</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Імпортований профіль</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Імпортований макрос</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Пресет {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Радіальне меню {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Сенсорне меню {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Область миші</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>натискання</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>утримання</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>подвійне натискання</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Ефект лівого тригера</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Ефект правого тригера</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Прив'язка кнопки {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Елемент {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Контролер</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Зберігає власні виходи</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>До {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Під час завантаження він призначає {0} своїм слотам.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Під час завантаження він призначає {0} і {1} своїм слотам.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Його кнопки запускають це під час натискання: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Ярлик профілю</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Робить те, що робить ярлик профілю: завантажує названий профіль, наступний або попередній, показує чи приховує вікно, або вимикає й вмикає віртуальні контролери.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Ярлик профілю: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Програма</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Запис проблеми</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Запускає або зупиняє запис проблеми, позначає той, що триває, або зберігає останні 60 секунд, не виходячи з гри.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Почати або зупинити запис</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Позначити запис</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Зміщення X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Зміщення Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Скинути зміщення X</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Скинути зміщення Y</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>До наступного натискання</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, від {1} до {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} мс</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Миттєвий спуск</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>Стрільба від стегна</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>Лише стрільба від стегна</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>М'яке натискання</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Повне натискання</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Під час завантаження він запускає цю програму: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD приховував цей контролер від ігор. Увімкніть для нього «Приховувати від ігор» на сторінці пристроїв.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>У PadForge немає такого налаштування: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD не пускав рух миші до Windows. PadForge утримує клавіші й кнопки миші, але не рух, тому вказівник усе одно рухається.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Віртуальний контролер Xbox не має руху. Виберіть тип контролера PlayStation або Nintendo, щоб надсилати рух.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows повертався до цього профілю з {0} за кнопкою. Щоб зробити це в PadForge, додайте «Ярлик профілю» для цього профілю на сторінці профілів.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Сітка</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Розділена</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Колесо</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Закрити клавіатуру</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Перетягніть, щоб перемістити клавіатуру</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Клавіші</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Letters" xml:space="preserve"><value>абв</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Пробіл</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Ввести</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Ввести ліворуч</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Ввести праворуч</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Пробіл</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Символи</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Курсор</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Підказка</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Утримуйте: великі літери</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Утримуйте: цифри</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Утримуйте: клавіші</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Утримуйте: переміщення</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>Хрестовина</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Клавіатура</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Панель швидкого доступу</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Показати або сховати</value></data>
@@ -6018,11 +6521,51 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Символи на сторінці символів клавіатури. Вони вводяться як символи Unicode.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Скинути сторінку символів</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Рядки, які вже є в кожному меню. Перетягування верхньої смуги чи кутового маркера клавіатури або утримування «Перемістити клавіатуру» також задає їх.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Екранна клавіатура</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Ввести клавішу</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Пробіл</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift для наступної клавіші</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift для наступної клавіші, ліва рука</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift для наступної клавіші, права рука</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Сторінка символів</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Курсор ліворуч</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Курсор праворуч</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Перемістити вгору</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Перемістити вниз</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Перемістити ліворуч</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Перемістити праворуч</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Підказка {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Перемістити клавіатуру (утримуйте)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Ввести ліву половину</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Ввести праву половину</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Стрілка вгору</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Стрілка вниз</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Стрілка ліворуч</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Стрілка праворуч</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Вибрати захід</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Вибрати північ</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Вибрати схід</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Вибрати південь</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Великі літери та символи (утримуйте)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Цифри та дужки (утримуйте)</value></data>
+  <data name="Osk_Control_Home" xml:space="preserve"><value>Початок</value></data>
+  <data name="Osk_Control_End" xml:space="preserve"><value>Кінець</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Відкривається при</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Натискання «Відкривається через», яке відкриває або закриває клавіатуру. Прив'язки Steam «Довге натискання» і «Подвійне натискання» імпортуються як «Після довгого натискання» і «Після подвійного натискання», тож коротке натискання того самого входу зберігає власну прив'язку.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Скинути «Відкривається при»</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» утримується протягом часу утримання. Коротше натискання нічого не робить.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» натиснуто двічі впродовж вікна натискання.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Кермувати вгору</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Кермувати вниз</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Кермувати ліворуч</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Кермувати праворуч</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, ліва рука</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, права рука</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Вказівник {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Вказівник {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Вказівник {0}, дотик</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Вказівник {0}, натискання</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Наскільки треба відхилити елемент керування, щоб виділення зрушило. Кнопка чи інший вхід увімк/вимк зрушує його одразу.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: мертва зона осі як кнопки</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Порухайте віссю на будь-якому пристрої, призначеному цьому слоту</value></data>
@@ -6035,6 +6578,18 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли вікно натискання закінчується після одного натискання «Відкривається через». Друге натискання у вікні скасовує це.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. «Відкривається при» визначає, як його натискання відкриває й закриває меню, а «Керувати через» лише рухає виділення. Порожньо означає, що меню відкриває «Керувати через».</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей перелічує зіставлені пристрої, які не підключені, за назвами зі сторінки «Пристрої» і пише «Усі підключено», коли жодного не бракує.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Накладення на екран {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Додати накладення</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Найнижчий слот із кольором</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Зображення не вибрано.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Немає кольору світлової смуги DualShock 4 або DualSense для показу.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Накладення</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Усі накладення</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Перемкнути накладення на екран {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Перемкнути приціл</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Перемкнути приціл {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Перемкнути лупу</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Вимкнено. Жодна програма не може дістатися до PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} і {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6052,7 +6607,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Відкрити його файл налаштувань</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Збережено. У програмі {0} додайте {1} у розділі {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>У {0} ще немає файлу налаштувань. «Додати» його створює.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge не знаходить на цьому ПК жодної програми асистента, виробник якої описує налаштування у Windows. Для будь-якої іншої підійде «Copy Settings» під «Більше».</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge не знаходить на цьому ПК жодної програми асистента, виробник якої описує налаштування у Windows. Для будь-якої іншої підійде «Копіювати налаштування» під «Більше».</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge не зміг перевірити програми асистентів: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Не додано.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Додано.</value></data>
@@ -6073,8 +6628,14 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge вилучено з цієї програми. Його навичка лишається, бо {0} читає навички з тієї самої папки.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge не може прочитати налаштування в {0}, тож не знає, чи додано PadForge.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Додано. PadForge не зміг прочитати папку своєї навички.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Інші асистенти</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Для асистента, не вказаного вище: «Копіювати налаштування» дає запис для його налаштувань MCP, а «Копіювати повідомлення» дає короткий текст для будь-якого чату, у якому сказано, як підключитися і про що спитати спершу.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Копіювати налаштування</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Копіювати повідомлення</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Скопійовано.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Не скопійовано. Windows не дозволила PadForge користуватися буфером обміну.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Підключись до PadForge, програми зіставлення контролерів на моєму ПК. Це локальний сервер MCP, що працює через stdio: команда {0}, з аргументом --mcp. Як налаштування JSON: {1} Після підключення спершу виклич його інструмент status, а потім запитай мене, що я хочу налаштувати, наприклад: «Покажи, де прив'язати тригери мого контролера.»</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Автоматизацію вимкнено. Спершу ввімкніть її в PadForge: розділ «Додатково», «Автоматизація».</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Дозволені програми</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Програма, якій потрібен рівень «Читання» або вище, питає один раз, під час першого підключення, і отримує рівень, який просить, не вище за рівень угорі. Асистент, якого ви додаєте вище, цим дозволений.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6085,6 +6646,9 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>На цьому ПК: {0}. З вебу: {1}. Клацніть, щоб відкрити «Автоматизація».</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Підключено з вебу: {0}. Клацніть, щоб відкрити «Автоматизація».</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Зіставлення SDL</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Зчитується як</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>З</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Геймпад «{0}»</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Джойстик. SDL не має для нього зіставлення.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Джойстик. PadForge читає його в сирому вигляді, тож зіставлення SDL не використовується.</value></data>
@@ -6177,6 +6741,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Рядок зберігається як ваш у PadForge.xml і має пріоритет над кожним іншим джерелом для цього пристрою. «Вилучити мій рядок» повертає старий рядок і старі рядки.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Рядки зберігаються як ваші у PadForge.xml і мають пріоритет для своїх пристроїв над кожним іншим джерелом. «Очистити» під «Більше» у рядку «База даних контролерів» вилучає їх.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Рядків для Windows: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Рядків для Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Буде додано рядків: {0:N0}. PadForge зберігає до {1:N0} ваших рядків.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Його буде додано. PadForge зберігає до {1:N0} ваших рядків.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Зараз збережено ваших рядків: {0:N0}, тому з цих буде додано {1:N0}, а {2:N0} не буде.</value></data>
@@ -6198,12 +6763,15 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Рядки, які ви додаєте тут або вставляєте на картці «Зіставлення SDL» пристрою, мають пріоритет для своїх пристроїв над кожним іншим джерелом і лишаються після скидання.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Додати рядки з файлу або буфера обміну…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Рядків: {0:N0}, ваші мають перевагу над усіма іншими джерелами.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>Рядків: {0:N0}, ваші мають пріоритет над усіма іншими джерелами.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Поки жодного.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Ваша змінна SDL_GAMECONTROLLERCONFIG містить рядків, яких PadForge не зберігає: {0}. «Додати рядки з файлу або буфера обміну» відкривається з ними.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Ваша змінна SDL_GAMECONTROLLERCONFIG містить {0} рядок, якого PadForge не зберігає. «Додати рядки з файлу або буфера обміну» відкривається з ним.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Використовується одразу.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Звідки завантажувати</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>Лише HTTPS. З адреси, що не належить спільноті, PadForge бере тільки нові рядки.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Змінити…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Використати файл спільноти</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Увімкнути</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Асистенти у вебі</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Тунель</value></data>
@@ -6273,14 +6841,28 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Бібліотека PadForge встановлена для {0} і актуальна. Скрипт починається з {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Бібліотека PadForge для {0} відрізняється від копії в цьому PadForge.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>Бібліотеку PadForge не встановлено для {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>Бібліотека PadForge актуальна для {0}. Копія для {1} відрізняється від копії цього PadForge.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>Бібліотека PadForge актуальна для {0} і не встановлена для {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>Бібліотека PadForge для {0} відрізняється від копії цього PadForge, а для {1} не встановлена.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Бібліотека PadForge актуальна для {0}. Копія для {1} відрізняється від копії цього PadForge, а для {2} не встановлена.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID скрипта</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Скрипти називають його елементи керування так: {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Скрипти називають його клавіші KeyA, KeySpace, KeyLeftShift тощо, а кожну клавішу за її кодом, від Vk0 до Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} у цій мережі з {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} звертається з цієї мережі, з {1}, із ключем, створеним сьогодні.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} звертається з цієї мережі, з {1}, із ключем, створеним {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Доступ до PadForge з цієї мережі</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Асистент на іншому ПК у цій мережі підключається до PadForge за ключем, який ви створюєте тут, без програми тунелю чи стороннього облікового запису. Увімкнення спершу запитує вас.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Відкрити доступ до PadForge з цієї мережі?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Допоміжна програма PadForge працює з тими самими правами, що й PadForge, і слухає мережеві адреси цього ПК. PadForge пропускає її порт лише в приватних мережах. Асистент на іншому ПК потрапляє всередину лише за ключем, який ви створюєте тут. Виклики та їхній ключ передаються мережею без шифрування.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Нова версія, підписана тим самим ключем сертифіката {0}, перезапускається без «Схвалити й перезапустити». Будь-яка інша зміна спершу питає вас.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Прийнято нову версію, підписану тим самим ключем сертифіката</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Адреса</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge приймає адресу до 2048 символів, що починається з https:// і називає вузол, на типовому порту, без імені користувача, пароля чи частини після #.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Доступ до PadForge з вебу</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Асистент, що працює на вебсайті, підключається до PadForge через програму тунелю на цьому ПК. Увімкнення спершу запитує вас.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Відкрити доступ до PadForge з інтернету?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge запускає допоміжну програму з тими самими правами, що й PadForge, яка слухає лише цей ПК, а вибрана вами програма тунелю надає їй публічну адресу. Вебасистент потрапляє всередину лише після того, як ви дозволите його вхід на картці запиту PadForge, і працює на рівні, указаному вище.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Порт</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Змінити…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Виклики та їхній ключ проходять цією мережею без шифрування. Правило брандмауера Windows, яке PadForge створює для цього порту, стосується лише приватних мереж.</value></data>
@@ -6293,23 +6875,88 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Net_Keys_Label" xml:space="preserve"><value>Асистенти в цій мережі</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Його ключ створено {1}, востаннє використано {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Його ключ створено {1}, ще не використовувався.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>сьогодні о {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} о {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>о {0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Кожен асистент отримує власний ключ з іменем і рівнем доступу не вище за вказаний вище. Ключ показується один раз. Створення тут є вашою згодою, тому перший виклик нічого в вас не питає.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Додати мережевого асистента…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Додати мережевого асистента</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Назвіть інший ПК або його асистента й виберіть, що йому дозволено. Далі PadForge створить його ключ.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Рівень</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Створити ключ</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Дайте йому назву.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>Ліміт мережевих ключів у PadForge: {0}. Спершу відкличте один.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Ключ для {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Він показується один раз. PadForge зберігає лише його хеш, тому скопіюйте його зараз. «Відкликати» в розділі «Асистенти в цій мережі» припиняє його дію.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Ключ</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Для</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Будь-який інший хост</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Або «Будь-який інший хост» для адреси й заголовка, які слід вставити в його налаштування.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Що вставити</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Виконайте це в терміналі на іншому ПК.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Додайте сервер MCP через HTTP у налаштуваннях хоста з цією адресою і цим заголовком.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Заголовок</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Готово</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Змінити порт</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Виберіть порт від 1024 до 49151. Збережена адреса кожного асистента містить порт, тож після зміни додайте кожного знову.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Введіть порт від 1024 до 49151.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Доступ</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Увесь PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Лише його власні пристрої та ці</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Вибрати пристрої…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Керує власними пристроями та {0}. Усе одно читає кожен пристрій.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Керує лише власними пристроями. Усе одно читає кожен пристрій.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Команди з командного рядка все одно доходять до PadForge, як і від кожної програми.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Вона просить керувати лише власними пристроями.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Вона питає один раз. Ви можете вилучити її або змінити її охоплення на сторінці «Автоматизація».</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Вибрати пристрої</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} може керувати власними пристроями та тими, які ви позначите. Читати він усе одно може кожен пристрій.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>На сторінці пристроїв немає жодного пристрою.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Працює, і tunnel-client повідомляє, що готовий. Він знову запускається разом із PadForge.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Працює. Зараз tunnel-client не повідомляє, що готовий.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Завантаження tunnel-client від OpenAI і перевірка за сумами SHA-256 його випуску.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>Не вдалося завантажити tunnel-client: {0}. Виберіть тунель ще раз, щоб повторити спробу.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Вставте нижче ключ виконання й ID тунелю, і тунель запуститься.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>tunnel-client від OpenAI ще немає на цьому ПК. Виберіть тунель ще раз, щоб завантажити його.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Ключ виконання</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Обмежений, з правами Tunnels Read і Use.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Створити</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>ID тунелю</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Потім додайте цей тунель у ChatGPT.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Відкрити ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge зберігає ключ зашифрованим лише для вас. Порожнє поле його забуває. ChatGPT працює на рівні, вказаному вище.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Ключ не збережено: вебпомічник PadForge не працює, і лише він може зашифрувати ключ для вас.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Ключ не збережено: вебпомічник PadForge завершив роботу до того, як зашифрував ключ. Вставте його ще раз.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Ключ не збережено: Windows не змогла зашифрувати його для вас. Вставте його ще раз.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Відповідь з іншого пристрою</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Відповідайте на запитання PadForge з телефону чи іншого ПК, поки вас немає біля цього.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Працює лише в цій мережі, через адресу вебконтролера.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Створити пару з пристроєм…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Пару створено: {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Остання відповідь: {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>сьогодні о {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>о {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} о {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Пристрій без назви</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Створити пару з пристроєм</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Код для сканування камерою пристрою</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Приховано від захоплення екрана, тому відсканувати його можете лише ви.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Або відкрийте {0} на пристрої й введіть цей код:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Код діє один раз, до {0}. П'ять невдалих спроб закривають його, а QR-код продовжує працювати.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Запуск адреси вебконтролера…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Сторінку не вдалося відкрити: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>У цього ПК немає адреси в приватній мережі.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows не стала приховувати це вікно від захоплення екрана, тому код не показано.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Введений код закрито після п'яти невдалих спроб. QR-код продовжує працювати до {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Термін дії коду минув. «Створити пару з пристроєм» створює новий.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>Ліміт мережевих ключів у PadForge: {0}. Спершу відкличте один.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge не зміг зберегти набір для плагінів.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Активність {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Звуки{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Піктограми{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Рядків для інших систем, які пропущено: {0:N0}.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Рядків для іншої системи пропущено: {0:N0}.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows не запустила його.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Воно не завершилося за {0} с.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Воно завершилося з кодом {0} і не назвало причини.</value></data>
@@ -6353,16 +7000,56 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Цей ПК буде виміряно, коли рушій запуститься.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Навіть найповільніший рівень на цьому ПК займає більше, тому вибирається найповільніший.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Гра в ексклюзивному повноекранному режимі ховає «{0}», дисплей: {1}. Запустіть гру у віконному або безрамковому режимі.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад не вибрано. Виберіть його в розділі Pads або створіть кнопкою Новий пад.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад не вибрано. Виберіть його в розділі «Геймпади» або створіть кнопкою Новий пад.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Вибраного пада більше немає. Виберіть інший у розділі «Пади».</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Рушій зупинено. Пад з'явиться після його запуску.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>основний дисплей</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>дисплей {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Геймпади</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Падів ще немає. Новий пад створює його зі стартового й відкриває Розташування на екрані.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Новий пад</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Показаний геймпад</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Кожен профіль зберігає свій. Пад, створений кнопкою Новий пад, стає показаним падом.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Немає</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Вилучений геймпад</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Назва геймпада</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Розташування</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0}, копія</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Вилучити пад</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Вилучити «{0}»? Його показують профілі: {1}. Тоді вони не показуватимуть жодного пада.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Вигляд</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Непрозорість</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Наскільки щільні елементи в спокої. Натиснутий елемент світиться на повну силу.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Згасати за бездіяльності</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Пад зникає через цей час після останнього дотику. Перший дотик повертає його.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Згасати, поки грає інший пристрій</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Пад зникає, поки інший пристрій на тому самому віртуальному контролері надсилає введення, наприклад вбудований пад портативного ПК.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Розмір</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Підписи</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Як записано</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Немає</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>За прив'язкою</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>«За прив'язкою» показує, що робить кожен елемент керування на контролері, до якого його прив'язано, власними гліфами цього контролера.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Відчуття</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Нові стіки</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Рухомий</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Фіксований</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Хрестовина</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Вісім напрямків</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Чотири напрямки</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Новий пад і Розташування дають їх новим стікам і хрестовинам. Розміщений елемент зберігає свої, які змінює Розташування.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Ковзати між кнопками</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Великий палець, який зісковзує з однієї кнопки на іншу, відпускає першу й натискає другу.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Звук натискання</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Вібрація натискання</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Короткий імпульс на пристроях вібрації, призначених тому самому віртуальному контролеру, наприклад на вбудованому паді портативного ПК.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Екран</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Приховати із записів</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Пад залишається на екрані, але його немає на знімках екрана, у записах і трансляціях.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Жести Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Відкрити налаштування сенсорного екрана</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Жести Windows трьома й чотирма пальцями діють над усіма вікнами, зокрема над падом. Вимкніть їх у налаштуваннях дотику Windows. Стартові набори тримають елементи керування подалі від лівого й правого країв екрана, де Windows перехоплює свайпи від краю.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пад показується як рядок сенсорного контролера на сторінці [Пристрої] і прив'язується як будь-який контролер.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Перемкнути сенсорний контролер, Показати пад сенсорного контролера і Сенсорний контролер (поки утримується) є кроками в розділі [Макроси і меню] контролера.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пад показується поверх ігор у віконному та безрамковому режимах. Гра в ексклюзивному повноекранному режимі його ховає, тому запускайте її у віконному або безрамковому режимі.</value></data>

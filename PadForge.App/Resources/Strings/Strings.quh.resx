@@ -68,6 +68,8 @@
   <data name="Common_Paste" xml:space="preserve"><value>K'askachiy</value></data>
   <data name="Common_Duplicate" xml:space="preserve"><value>Iskaychay</value></data>
   <data name="Common_Rename" xml:space="preserve"><value>Sutinta t'ikray</value></data>
+  <data name="Common_More" xml:space="preserve"><value>Astawan</value></data>
+  <data name="Common_SeeAll" xml:space="preserve"><value>Tukuyta qhaway</value></data>
   <data name="Common_Installed" xml:space="preserve"><value>Instalasqa</value></data>
   <data name="Common_NotInstalled" xml:space="preserve"><value>Mana instalasqachu</value></data>
   <data name="Common_Ready" xml:space="preserve"><value>Wakichisqa</value></data>
@@ -78,10 +80,17 @@
   <data name="Common_Stop" xml:space="preserve"><value>Sayachiy</value></data>
   <data name="Common_Start" xml:space="preserve"><value>Qallariy</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Pichay</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Wiñachiy</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Pisiyachiy</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Hanaqman kuyuchiy</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Uraman kuyuchiy</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Lluq'iman kuyuchiy</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Pañaman kuyuchiy</value></data>
   <data name="Common_None" xml:space="preserve"><value>Mana imapas</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>segundokuna</value></data>
+  <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = mana hayk'aqpas)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
 
@@ -95,6 +104,7 @@
   <!-- ═══ MainWindow ═══ -->
   <data name="Main_ShuttingDown" xml:space="preserve"><value>PadForge wisq'akuchkan…</value></data>
   <data name="Main_StartingUp" xml:space="preserve"><value>PadForge qallarichkan…</value></data>
+  <data name="AddController_Title" xml:space="preserve"><value>Huk controlta yapay</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge-ta rikuchiy</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor sayachisqa</value></data>
   <data name="Main_AwaitingDevices" xml:space="preserve"><value>Dispositivokunata suyachkan</value></data>
@@ -124,7 +134,28 @@
   <data name="Status_EngineStarted" xml:space="preserve"><value>Motor qallarichisqa.</value></data>
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor sayachisqa.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Pantay: {0}</value></data>
+  <data name="Status_DeviceFailed" xml:space="preserve"><value>Huk dispositivota mana kichayta, ñawinchayta utaq asignayta atikurqanchu. Diagnóstico registroqa sutinta nin.</value></data>
+  <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} nisqapi huk pantay karqan. Diagnóstico registropi imarayku kasqan kachkan.</value></data>
+  <data name="Status_EngineFailed" xml:space="preserve"><value>Entrada motorpi huk pantay karqan. Diagnóstico registropi imarayku kasqan kachkan.</value></data>
+  <data name="Status_SdlFailed" xml:space="preserve"><value>SDL mana qallariyta atirqanchu. Diagnóstico registropi imarayku kasqan kachkan.</value></data>
+  <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>HIDMaestro nisqata mana allichayta atikurqanchu. Diagnóstico registropi imarayku kasqan kachkan.</value></data>
+  <data name="Status_HidMaestroProfileMissing" xml:space="preserve"><value>Huk virtual controlpa HIDMaestro perfilnin mana kanchu. Diagnóstico registroqa sutinta nin.</value></data>
+  <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (mana tinkisqachu)</value></data>
+  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Dispositivokuna paginapi mana kaq dispositivo</value></data>
+  <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
   <data name="Status_DeviceRemoved" xml:space="preserve"><value>Dispositivo urqusqa.</value></data>
+  <data name="Home_Hero_Forging" xml:space="preserve"><value>Pukllaykunaqa llamk'achkaq sapa controlta rikunku.</value></data>
+  <data name="Home_Hero_Idle" xml:space="preserve"><value>Motorqa hap'ichisqa, mana ima controlpas llamk'achkanchu.</value></data>
+  <data name="Home_Hero_Stopped" xml:space="preserve"><value>Motorta qallarichiy controlniykikunata kutichimunaykipaq.</value></data>
+  <data name="Home_Stat_ControllersLive" xml:space="preserve"><value>Llamk'achkaq controlkuna</value></data>
+  <data name="Home_Stat_DevicesConnected" xml:space="preserve"><value>Tinkisqa dispositivokuna</value></data>
+  <data name="Home_Card_Power" xml:space="preserve"><value>Kay controlta hap'ichiy utaq wañuchiy</value></data>
+  <data name="Home_Card_StartsWithEngine" xml:space="preserve"><value>Motor qallariqtin qallarin.</value></data>
+  <data name="Home_Card_StartsWhenThis" xml:space="preserve"><value>Kay dispositivo tinkikuqtin qallarin.</value></data>
+  <data name="Home_Card_StartsWhenOne" xml:space="preserve"><value>Kay dispositivokunamanta huknin tinkikuqtin qallarin.</value></data>
+  <data name="Home_Device_NotConnected" xml:space="preserve"><value>Mana tinkisqachu</value></data>
+  <data name="Home_Cards" xml:space="preserve"><value>Tarjetakuna</value></data>
+  <data name="Home_Cards_Auto" xml:space="preserve"><value>Kikillanmanta</value></data>
 
   <!-- ═══ Dashboard ═══ -->
   <data name="Pad_ScopeDevice" xml:space="preserve"><value>Dispositivo</value></data>
@@ -163,6 +194,9 @@
   <data name="Pad_Kind_AnalogPull" xml:space="preserve"><value>Analógico aysay</value></data>
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, lluq'i maki</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, paña maki</value></data>
+  <data name="Pad_Socd_FoldHint" xml:space="preserve"><value>Iskay botonkuna kuska hap'isqa kaqtinku, mayqin ñit'iyta pukllaykuna rikunku</value></data>
+  <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
+  <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Iskay teclakuna kuska hap'isqa kaqtinku, mayqin ñit'iyta pukllaykuna rikunku</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Chawa</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Lluqsiq</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Curva</value></data>
@@ -233,13 +267,57 @@
 
   <!-- ═══ Settings ═══ -->
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
+  <data name="Settings_MidiLine" xml:space="preserve"><value>Virtual MIDI puertokuna, MIDI entradapas.</value></data>
   <data name="Settings_SteamVR" xml:space="preserve"><value>SteamVR</value></data>
   <data name="Settings_OpenFolder" xml:space="preserve"><value>Carpetata kichay</value></data>
+  <data name="Settings_RecordProblem_Start" xml:space="preserve"><value>Grabayta qallariy</value></data>
+  <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>Grabayta sayachiy ({0})</value></data>
+  <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>Resumenta qillqachkan…</value></data>
+  <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Waqaychasqa {0}</value></data>
+  <data name="Settings_RecordProblem_FileError_Format" xml:space="preserve"><value>Grabayqa mana qallarirqanchu. {0}</value></data>
+  <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Qhipa grabacionqa tukuchikuchkanraq.</value></data>
+  <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Qhipa 60 segundota waqaychay</value></data>
+  <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Ima grabanapaq</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Grabacionqa Home nisqapi ñawinchanaykita suyachkan.</value></data>
+  <data name="Recording_Part_Summary" xml:space="preserve"><value>Pisillapi</value></data>
+  <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Allinchaykuna, dispositivokunapas</value></data>
+  <data name="Recording_Part_Input" xml:space="preserve"><value>Entrada</value></data>
+  <data name="Recording_Part_Output" xml:space="preserve"><value>Salida</value></data>
+  <data name="Recording_Part_WindowAndErrors" xml:space="preserve"><value>Ventana, pantaykunapas</value></data>
+  <data name="Recording_Part_Activity" xml:space="preserve"><value>Ruwasqakuna</value></data>
+  <data name="Review_Title" xml:space="preserve"><value>Grabacionniykita ñawinchay</value></data>
+  <data name="Review_OneMinute" xml:space="preserve"><value>1 minuto</value></data>
+  <data name="Review_Minutes_Format" xml:space="preserve"><value>{0} minuto</value></data>
+  <data name="Review_OneSecond" xml:space="preserve"><value>1 segundo</value></data>
+  <data name="Review_Seconds_Format" xml:space="preserve"><value>{0} segundo</value></data>
+  <data name="Review_Stop_User" xml:space="preserve"><value>Qamwan sayachisqa.</value></data>
+  <data name="Review_Stop_Time_Format" xml:space="preserve"><value>{0} nisqapi kikillanmanta sayarqan.</value></data>
+  <data name="Review_Stop_Macro" xml:space="preserve"><value>Huk macrowan sayachisqa.</value></data>
+  <data name="Review_Stop_Assistant" xml:space="preserve"><value>Qallarichiq asistentewan sayachisqa.</value></data>
+  <data name="Review_Stop_Closed" xml:space="preserve"><value>PadForge wisq'akuchkaqtin sayachisqa.</value></data>
+  <data name="Review_Stop_LastMinute" xml:space="preserve"><value>Qhipa 60 segundo, memoriapi waqaychasqa.</value></data>
+  <data name="Review_Show_Format" xml:space="preserve"><value>{0} nisqata rikuchiy</value></data>
+  <data name="Review_NotRecorded" xml:space="preserve"><value>mana grabasqachu</value></data>
+  <data name="Review_Empty" xml:space="preserve"><value>Grabachkaqtin kay partemanta mana imapas karqanchu.</value></data>
+  <data name="Review_Delete" xml:space="preserve"><value>Chinkachiy</value></data>
+  <data name="Review_Copied" xml:space="preserve"><value>Copiasqa</value></data>
+  <data name="Review_Save" xml:space="preserve"><value>Waqaychay…</value></data>
+  <data name="Review_SaveTitle" xml:space="preserve"><value>Grabacionta waqaychay</value></data>
+  <data name="Review_SaveFilter" xml:space="preserve"><value>Zip archivokuna</value></data>
+  <data name="Review_SaveFailed_Format" xml:space="preserve"><value>Mana waqaychasqachu. {0}</value></data>
+  <data name="Review_SizeKB_Format" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="Review_SizeMB_Format" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Review_SaveNotWritten" xml:space="preserve"><value>Windows nisqaqa chaypi archivota qillqayta mana saqirqanchu.</value></data>
+  <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} nisqamanta huk problema grabacion ñawinchanaykita suyachkan.</value></data>
+  <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Qhaway</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Simi</value></data>
   <data name="Settings_LanguageDesc" xml:space="preserve"><value>Munasqayki simita akllay.</value></data>
+  <data name="About_UpToDate" xml:space="preserve"><value>Musuqyachisqa.</value></data>
 
   <!-- ═══ About ═══ -->
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="About_DotNetDesc" xml:space="preserve"><value>Runtime, WPF frameworkpas.</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
@@ -249,6 +327,30 @@
   <data name="About_QDollar" xml:space="preserve"><value>$Q Recognizer</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
+  <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
+  <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
+  <data name="About_License_Bsd3" xml:space="preserve"><value>BSD 3-Clause</value></data>
+  <data name="About_License_Bsd2" xml:space="preserve"><value>BSD 2-Clause</value></data>
+  <data name="About_License_Bsl1" xml:space="preserve"><value>BSL-1.0</value></data>
+  <data name="About_License_Isc" xml:space="preserve"><value>ISC</value></data>
+  <data name="About_License_Mpl2" xml:space="preserve"><value>MPL-2.0</value></data>
+  <data name="About_License_Unlicense" xml:space="preserve"><value>Unlicense</value></data>
+  <data name="About_License_Zlib" xml:space="preserve"><value>zlib</value></data>
+  <data name="About_License_Gpl2" xml:space="preserve"><value>GPL-2.0</value></data>
+  <data name="About_License_Gpl2OrLater" xml:space="preserve"><value>GPL-2.0-or-later</value></data>
+  <data name="About_License_Gpl3" xml:space="preserve"><value>GPL-3.0</value></data>
+  <data name="About_License_Gpl3OrLater" xml:space="preserve"><value>GPL-3.0-or-later</value></data>
+  <data name="About_License_Agpl3" xml:space="preserve"><value>AGPL-3.0</value></data>
+  <data name="About_License_Lgpl21OrLater" xml:space="preserve"><value>LGPL-2.1-or-later</value></data>
+  <data name="About_License_Lgpl3" xml:space="preserve"><value>LGPL-3.0</value></data>
+  <data name="About_License_Lgpl3OrLater" xml:space="preserve"><value>LGPL-3.0-or-later</value></data>
+  <data name="About_License_CcByNcSa4" xml:space="preserve"><value>CC BY-NC-SA 4.0</value></data>
+  <data name="About_License_CcBy3" xml:space="preserve"><value>CC BY 3.0</value></data>
+  <data name="About_License_CcBy2" xml:space="preserve"><value>CC BY 2.0</value></data>
+  <data name="About_License_CcBySa2" xml:space="preserve"><value>CC BY-SA 2.0</value></data>
+  <data name="About_License_Ofl" xml:space="preserve"><value>OFL-1.1</value></data>
+  <data name="About_License_CgTrader" xml:space="preserve"><value>CGTrader Royalty Free</value></data>
+  <data name="About_License_WyvrnEula" xml:space="preserve"><value>Wyvrn EULA</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -272,8 +374,10 @@
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>"{0}" qillqay</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(mana qillqa kanchu)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Qillqa</value></data>
+  <data name="Devices_IdleDisconnectNever" xml:space="preserve"><value>0 nisqaqa mana hayk'aqpas</value></data>
   <data name="Devices_ReadAsKeyboard" xml:space="preserve"><value>Teclado hina ñawinchay</value></data>
   <data name="Devices_BlissBoxPlayer" xml:space="preserve"><value>Pukllaqpa yupaynin…</value></data>
+  <data name="Devices_FlydigiScreen" xml:space="preserve"><value>Controlpa pantallan…</value></data>
   <data name="BlissBoxPlayer_Title" xml:space="preserve"><value>Pukllaqpa yupaynin</value></data>
   <data name="BlissBoxPlayer_Label" xml:space="preserve"><value>Pukllaq</value></data>
   <data name="BlissBoxPlayer_Action" xml:space="preserve"><value>Pukllaqta churay</value></data>
@@ -286,6 +390,7 @@
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Rikch'ayta akllay…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>{0}paq rikch'ayta akllay…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Perfilpa rikch'ayninta urquy</value></data>
+  <data name="FlydigiScreen_Title" xml:space="preserve"><value>Controlpa pantallan</value></data>
   <data name="BlissBoxPak_RestoreAction" xml:space="preserve"><value>Kutichiy</value></data>
   <data name="BlissBoxJob_WrongController" xml:space="preserve"><value>Kayqa puertopi N64 controlta munan.</value></data>
   <data name="DevObj_ConsumerMenu" xml:space="preserve"><value>Menú</value></data>
@@ -296,6 +401,7 @@
   <data name="DevObj_ConsumerBrowserSearch" xml:space="preserve"><value>Maskhay</value></data>
   <!-- ═══ Devices ═══ -->
   <data name="Devices_Title" xml:space="preserve"><value>Dispositivokuna</value></data>
+  <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} tinkisqa</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Dispositivota urquy</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ejekuna</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>Botonkuna</value></data>
@@ -356,6 +462,7 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>K'anchaykuna</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>K'anchaykuna</value></data>
+  <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Pukllaykunaqa k'anchayta qillqaqtinku, paykuna kamachinku.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_ResetLightbar" xml:space="preserve"><value>Lightbarta ñawpaqman kutichiy</value></data>
   <data name="Pad_ResetForceFeedback" xml:space="preserve"><value>Force feedbackta ñawpaqman kutichiy</value></data>
@@ -370,14 +477,73 @@
   <!-- v3.2+ Input Reactive overlay (separate dropdown layered on top of base mode) -->
 
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>K'anchay</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Pantallap llimp'in</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Pantalla {0} (mana tinkisqachu)</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Tukuy pantalla</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Hanaq lluq'i</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Hanaq</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Hanaq paña</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Lluq'i</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Chawpi</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Paña</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Ura lluq'i</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Ura</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Ura paña</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Kikinchasqa</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Lluq'i pata</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Hanaq pata</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Llimp'i</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Llimp'ita yapay</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Teclakunap llimp'inkuna</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Sapa headerpa LED yupayninta ñawpaqman kutichiy</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Zonakunap llimp'inkuna</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Sapa capamanta llimp'ikunata urquy.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Wak k'anchaykuna</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} capap llimp'inkuna</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Lightbar hina</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Wañuchisqa</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Huk llimp'i</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Akllasqa: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Llapan teclakuna</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F teclakuna</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Teclado numérico</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Flecha teclakuna</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Pukllay modo</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Ventilador</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Llapan k'anchaykuna</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Akllasqata pichay</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Teclakunata ñit'ispa akllay</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Llimp'ita churay</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Akllasqa k'anchaykunaman hanaqpi kaq llimp'ita quy.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Llimp'ita qhichuy</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Llapan llimp'ikunata qhichuy</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Tecla {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zona {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>K'anchay {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Preset_Custom" xml:space="preserve"><value>Personalizasqa</value></data>
+  <data name="Pad_Preset_UserGenerated_Format" xml:space="preserve"><value>{0} (usuario ruwasqan)</value></data>
   <data name="Pad_ExtendedSticks" xml:space="preserve"><value>Palancakuna</value></data>
   <data name="Pad_ExtendedTriggers" xml:space="preserve"><value>Gatillokuna</value></data>
   <data name="Pad_ExtendedButtons" xml:space="preserve"><value>Botonkuna</value></data>
+  <data name="ManageProfiles_Imported" xml:space="preserve"><value>Importasqa</value></data>
+  <data name="ManageProfiles_ImportFromDevice" xml:space="preserve"><value>Tinkikusqa dispositivomanta importay</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Pichay</value></data>
   <data name="ManageProfiles_ProblemRefused_Format" xml:space="preserve"><value>HIDMaestro-qa kay preajusteta {1} nisqapi mana chaskirqanchu: {0}</value></data>
   <data name="ManageProfiles_ProblemNoDescriptor" xml:space="preserve"><value>Kay preajustepiqa mana descriptor HID kanchu, chayrayku mana ima controlpas chaymanta ruwakuyta atinchu.</value></data>
+  <data name="ManageProfiles_StatusChecking" xml:space="preserve"><value>Presetta qhawarichkan…</value></data>
   <data name="ManageProfiles_StatusImportRefused_Format" xml:space="preserve"><value>Mana imapas importakurqanchu. {0}</value></data>
+  <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="ImportFromDevice_UsageKeyboard" xml:space="preserve"><value>Teclado</value></data>
+  <data name="ImportFromDevice_UsageMultiAxis" xml:space="preserve"><value>Achka ejeyuq control</value></data>
+  <data name="ImportFromDevice_StatusFoundOne" xml:space="preserve"><value>1 HID interfaz tarikurqan.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
@@ -407,7 +573,11 @@
   <data name="Pad_Formula_Chip_Multiply" xml:space="preserve"><value>Mirachiy</value></data>
   <data name="Pad_Formula_Chip_Divide" xml:space="preserve"><value>Rakiy</value></data>
   <data name="Pad_Formula_Chip_Half" xml:space="preserve"><value>0.5: kuskan</value></data>
+  <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>utaq</value></data>
+  <data name="Pad_Formula_Chip_Not_Face" xml:space="preserve"><value>mana</value></data>
   <data name="Curve_Linear" xml:space="preserve"><value>Lineal</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Punto {0} / {1}, entrada {2}%, salida {3}%</value></data>
+  <data name="Pad_Stick_Center" xml:space="preserve"><value>Chawpi</value></data>
   <data name="Pad_Sticks_Section_DeadZone" xml:space="preserve"><value>Zona muerta</value></data>
   <data name="Pad_More_Stick" xml:space="preserve"><value>Chawpi allinchaykuna, zona muertapa rikch'aynin, sapa ejepaq chaninkuna, curvakuna, Rango, volante</value></data>
   <data name="Pad_More_Trigger" xml:space="preserve"><value>Rango yupaykunapi, raw chaninkuna</value></data>
@@ -483,6 +653,8 @@
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>Vibración</value></data>
+  <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>lluq'i {0}%, paña {1}%</value></data>
+  <data name="MacroAction_Rumble_Triggers_Format" xml:space="preserve"><value>lluq'i gatillo {0}%, paña gatillo {1}%</value></data>
   <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>Vibraciónta sayachiy</value></data>
   <data name="MacroAction_RumbleStop" xml:space="preserve"><value>Vibraciónta sayachiy</value></data>
   <data name="MacroAction_Type_RumbleTriggerStop" xml:space="preserve"><value>Gatilloq vibraciónninta sayachiy</value></data>
@@ -585,6 +757,7 @@
   <data name="Pad_Touchpad_FiveFinger" xml:space="preserve"><value>Phichqa ruk'anawan llamiy</value></data>
   <data name="Pad_Touchpad_CustomGesture_OneFinger" xml:space="preserve"><value>1 ruk'ana</value></data>
   <data name="Pad_Touchpad_CustomGesture_NFingers_Format" xml:space="preserve"><value>{0} ruk'ana</value></data>
+  <data name="Pad_TouchpadStick_FoldHint" xml:space="preserve"><value>Touchpadta palanca utaq D-pad hina llamk'achiy</value></data>
 
   <!-- Stick / D-pad output card -->
 
@@ -629,6 +802,7 @@
   <data name="Pad_Gyro_Header" xml:space="preserve"><value>Giroscopio</value></data>
   <data name="Pad_Gyro_Calibration_Header" xml:space="preserve"><value>Calibración</value></data>
   <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Unidadkuna, eje t'ikray, Real-World Calibration</value></data>
+  <data name="Pad_Gyro_DegPerTurn_Format" xml:space="preserve"><value>≈ {0}° sapa muyuypi</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>Pitch t'ikray (Y)</value></data>
   <data name="Settings_GyroInvertYaw" xml:space="preserve"><value>Yaw t'ikray (X)</value></data>
   <data name="Settings_GyroInvertRoll" xml:space="preserve"><value>Roll t'ikray (X)</value></data>
@@ -641,6 +815,13 @@
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>Ura (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>Hanaq (Y+)</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Zona muertata ñawpaqman kutichiy</value></data>
+  <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Capa</value></data>
+  <data name="Pad_GyroActivation" xml:space="preserve"><value>Gyro hap'ichisqa</value></data>
+  <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Sapa kuti hap'ichisqa</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Hap'isqa kashaqtin</value></data>
+  <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Mana hap'isqa kashaqtin</value></data>
+  <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Mayqin botónpas</value></data>
+  <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Llapan botonkuna</value></data>
   <data name="Mapping_GyroSensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
   <data name="Mapping_Gate" xml:space="preserve"><value>Ñitisqa kaptinlla</value></data>
   <data name="Mapping_Gate_Tooltip" xml:space="preserve"><value>Kay fuenteqa kay entradapas kikin controlpi ñitisqa hina ñawinchakuptinlla yupakun. Importacionmanta zona pruebaqa palancap utaq gatillop qhawasqan rango hina ñawinchakun.</value></data>
@@ -654,6 +835,9 @@
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Lluqsiyqa kay chhika puriypi hunt'asqaman chayan. 100% nisqapiqa mana llamk'anchu.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti zona muerta</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Entrada kuyuriyta qallarisqanmanta pacha lluqsiyqa kay chhikamanta qallarin. 0 nisqapiqa mana llamk'anchu.</value></data>
+  <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Zona muertap forman</value></data>
+  <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Wañuchisqa</value></data>
+  <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Ukhu zona muerta</value></data>
   <data name="Mapping_MouseCursorSensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
   <data name="Mapping_MouseMotionX" xml:space="preserve"><value>Mouse kuyuy X</value></data>
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Mouse kuyuy Y</value></data>
@@ -703,13 +887,18 @@
 
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_Title" xml:space="preserve"><value>Perfilkuna</value></data>
+  <data name="Profiles_Subtitle" xml:space="preserve"><value>Perfilqa tukuy configuración: controlninkuna, asignacionninkuna, allinchayninpas.</value></data>
   <data name="Profiles_ActiveProfile" xml:space="preserve"><value>Kunan perfil:</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Mana control kanchu</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows utaq DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Musuq perfil</value></data>
+  <data name="Profiles_Card_NoGame" xml:space="preserve"><value>Mana pukllay churasqachu</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Suti</value></data>
   <data name="ProfileDialog_DefaultName" xml:space="preserve"><value>Musuq perfil</value></data>
+  <data name="ProfileDialog_NewDescription" xml:space="preserve"><value>Mana controlniyuq qallarin. Huk pukllaynin ñawpaqpi kaptinqa, kikinmanta cargakun.</value></data>
+  <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Mana huk kichasqa ventanata tarikurqanchu.</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
 
@@ -983,6 +1172,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Lluq'i motor</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Paña motor</value></data>
+  <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>segundokuna (0 = mana hayk'appas)</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Capata yapay</value></data>
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Base</value></data>
@@ -1018,6 +1208,8 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Steering_Orient_Left" xml:space="preserve"><value>Lluq'i</value></data>
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Paña</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Qhipaman</value></data>
+  <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Palancap zona muertan</value></data>
+  <data name="Pad_Steering_Reset_StickDeadZone" xml:space="preserve"><value>Ñawpaqman kutichiy: palancap zona muertan</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick stick (paña palanca)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick stick (lluq'i palanca)</value></data>
   <data name="Mapping_FlickStickTouchpad_Format" xml:space="preserve"><value>Flick stick (touchpad {0})</value></data>
@@ -1027,11 +1219,39 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Lightbarpa llimp'in</value></data>
   <data name="Pad_Wheel" xml:space="preserve"><value>Volante</value></data>
   <data name="Pad_ResetWheel" xml:space="preserve"><value>Volanteta ñawpaqman kutichiy</value></data>
+  <data name="Pad_Centering_Mode" xml:space="preserve"><value>Modo</value></data>
+  <data name="Pad_Centering_Speed" xml:space="preserve"><value>Velocidad</value></data>
+  <data name="Pad_Centering_FromGame" xml:space="preserve"><value>Pukllaymanta</value></data>
+  <data name="Pad_Centering_Weight_Tooltip" xml:space="preserve"><value>Direcciónpa llasan hayk'a kasqan. 100% autopa kikin llasan.</value></data>
+  <data name="Pad_Centering_WheelRange_Tooltip" xml:space="preserve"><value>Kay volante hayk'a karuta muyun, huk k'uchumanta huk k'uchukama. Volantepa kikin configuracionninman churay.</value></data>
+  <data name="Pad_Centering_Angle" xml:space="preserve"><value>Ángulo</value></data>
+  <data name="Pad_Centering_Friction" xml:space="preserve"><value>Fricción</value></data>
+  <data name="Pad_Centering_Grip_Dry" xml:space="preserve"><value>Ch'aki</value></data>
+  <data name="Pad_Centering_Grip_Wet" xml:space="preserve"><value>Huq'u</value></data>
+  <data name="Pad_Centering_Grip_Snow" xml:space="preserve"><value>Rit'i</value></data>
+  <data name="Pad_Centering_Grip_Ice" xml:space="preserve"><value>Chhullunku</value></data>
+  <data name="Pad_Centering_ReleaseTest_Measured" xml:space="preserve"><value>Tupusqa</value></data>
+  <data name="ReleaseTest_Subtitle_Format" xml:space="preserve"><value>Makiykikunata volantemanta hurquy. PadForge {0}° kama muyuchin, kacharin, imayna kutimusqantataq qillqan.</value></data>
+  <data name="ReleaseTest_Chart_Name_Format" xml:space="preserve"><value>Volantepa angulon, sapa kacharisqa qhipata {0} segundopi.</value></data>
+  <data name="ReleaseTest_Before" xml:space="preserve"><value>Ñawpaq</value></data>
+  <data name="ReleaseTest_After" xml:space="preserve"><value>Qhipa</value></data>
+  <data name="ReleaseTest_Running_Format" xml:space="preserve"><value>Tupushan, {0}%</value></data>
+  <data name="ReleaseTest_Stopped" xml:space="preserve"><value>Sayachisqa</value></data>
+  <data name="ReleaseTest_Fail_Moving" xml:space="preserve"><value>Volanteqa mana samarqanchu. Makiykikunata hurquy, pruebatataq yapamanta ruway.</value></data>
+  <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>Volanteqa rangonpa tukukuyninman qayllarqan. Chawpiman churay, pruebatataq yapamanta ruway.</value></data>
+  <data name="ReleaseTest_Fail_Unreadable" xml:space="preserve"><value>Volantepa kuyuyninta mana ñawiriyta atikurqanchu. Pruebata yapamanta ruway.</value></data>
+  <data name="ReleaseTest_Fail_Stalled" xml:space="preserve"><value>Volanteqa manaña kutichirqanchu. Tinkisqa kasqanta, motorpas purishasqanta qhaway.</value></data>
+  <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Kay volanteqa mana llank'achisqachu. Huk controlman asignay, motortataq qallarichiy, chaymanta pruebata ruway.</value></data>
+  <data name="ReleaseTest_Result_Before_Format" xml:space="preserve"><value>Ñawpaqta volanteqa chawpimanta {0}° pasaspa kuyurqan.</value></data>
+  <data name="ReleaseTest_Result_After_Format" xml:space="preserve"><value>Kunanqa chawpimanta {0}° pasaspa kuyun, chawpimanta {1}° karupitaq samarin.</value></data>
+  <data name="ReleaseTest_Result_AfterNone_Format" xml:space="preserve"><value>Kunanqa mana pasaspa kutimun, chawpimanta {0}° karupitaq samarin.</value></data>
+  <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Watiqmanta ruway</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Audio</value></data>
   <data name="Pad_Pointer_Mode_Mouse" xml:space="preserve"><value>Mouse</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Audio</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volumen</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Sapa kuti</value></data>
+  <data name="Pad_Audio_NoSpeakerRoute" xml:space="preserve"><value>PadForge-qa kay conexiónpi akllasqa dispositivopi parlanteman mana ñanniyuqchu. Kay controlpa macro sonidonkunaqa sistemapa predeterminado salidanpi uyarikun.</value></data>
   <data name="About_DsTester" xml:space="preserve"><value>dualsense-tester</value></data>
   <data name="About_Ds4Audio" xml:space="preserve"><value>DS4AudioStreamer</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
@@ -1048,6 +1268,9 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Common_Reset" xml:space="preserve">
     <value>Ñawpaqman kutichiy</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Watiqmanta qillqay</value></data>
+  <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Huk contraseñata churay</value></data>
+  <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Contraseña</value></data>
   <data name="RemoteLink_PasswordEmpty" xml:space="preserve">
     <value>Huk contraseñata qillqay.</value>
   </data>
@@ -1057,6 +1280,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="RemoteLink_PeerPairedSuffix" xml:space="preserve">
     <value>(emparejasqa)</value>
   </data>
+  <data name="PickSound_Subtitle" xml:space="preserve"><value>Sonidoqa controlpa parlantenpi uyarikun, mana kapuptinqa PC-pa parlantenpi.</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
@@ -1099,6 +1323,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="SerialPair_Controller" xml:space="preserve"><value>Control</value></data>
   <data name="SerialPair_NoPorts" xml:space="preserve"><value>Mana COM puerto kanchu.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Wisq'ay</value></data>
+  <data name="Nfc_Subtitle" xml:space="preserve"><value>Huk tagta lectorpi llamiy, sutinta churay. Asignayta atinayki botonman tukun.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Suti</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>Kay etiquetata sutichay</value></data>
   <data name="DeviceType_HeadTracker" xml:space="preserve"><value>Head tracker</value></data>
@@ -1133,6 +1358,30 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Handheld_NoneLearned" xml:space="preserve"><value>Manaraq botonkuna yachakusqachu.</value></data>
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>{0} nisqapi yachasqa</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Teclakuna: {0}</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge sapa kutita huk k'anchayllata k'anchachin. Uranpi kaq teclata ñit'iy.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Dispositivo:</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Kay dispositivoqa mana PadForge sutinkunata yachayta atinan tecla k'anchaykunayuqchu.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>{0} k'anchay k'anchashan. Uranpi kaq teclata ñit'iy.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>{0} k'anchay k'anchashan, {1} sutiyuq. Yapamanta sutichanaykipaq uranpi kaq teclata ñit'iy.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Qallariy</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Kutiy</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Kay k'anchayta mana sutiyuq saqiy, qhipa kaqtataq k'anchachiy.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Qunqay</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>K'anchashaq k'anchaypaq yachasqa sutita qhichuy.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Sayachiy</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Exportay…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Importay…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Llapanta qunqay</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Kay modelopaq yachasqa llapan sutikunata qhichuy.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>{0} suti exportasqa.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>{0} suti exportasqa.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>{0} suti importasqa.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>{0} suti importasqa.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>{0} suti huk modelopaq importasqa, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>{0} suti huk modelopaq importasqa, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Chay archivoqa mana tecla k'anchay sutikunayuqchu.</value></data>
+  <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} boton exportasqa.</value></data>
+  <data name="Handheld_ImportedOneFormat" xml:space="preserve"><value>{0} boton importasqa.</value></data>
   <data name="Pad_MouseGestures_Header" xml:space="preserve"><value>Mouse gestokuna</value></data>
   <data name="Pad_MouseGestures_Button" xml:space="preserve"><value>Gesto botonkuna</value></data>
   <data name="Pad_ResetMouseGestures" xml:space="preserve"><value>Mouse gestokunata ñawpaqman kutichiy</value></data>
@@ -1157,6 +1406,12 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Workshop_TimeToday" xml:space="preserve"><value>kunan p'unchaw</value></data>
   <data name="Workshop_TagAll" xml:space="preserve"><value>Llapan</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>Watiqmanta ruway</value></data>
+  <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>Workshop perfil</value></data>
+  <data name="Workshop_Command_ChangePlayerNumber" xml:space="preserve"><value>Pukllaqpa numerunta t'ikray</value></data>
+  <data name="Workshop_Command_BrightnessUp" xml:space="preserve"><value>K'anchayta yapay</value></data>
+  <data name="Workshop_Command_BrightnessDown" xml:space="preserve"><value>K'anchayta pisiyachiy</value></data>
+  <data name="Workshop_Command_PowerOff" xml:space="preserve"><value>Controlta wañuchiy</value></data>
+  <data name="Workshop_Command_QuitGame" xml:space="preserve"><value>Pukllaymanta lluqsiy</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Perfilta waqaychay</value></data>
   <data name="Workshop_GroupOther" xml:space="preserve"><value>Asignacionkuna</value></data>
   <data name="Workshop_Tr_ShiftLayerEmitted" xml:space="preserve"><value>capa: {0}</value></data>
@@ -1198,11 +1453,13 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Overlaykuna</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Lluq'i gatillo</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerRight" xml:space="preserve"><value>Paña gatillo</value></data>
+  <data name="Pad_RumbleAudio_Frequency" xml:space="preserve"><value>Frecuencia</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceTriggerLeft" xml:space="preserve"><value>Lluq'i gatillota ñawpaqman kutichiy</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Paña gatillota ñawpaqman kutichiy</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Shakerkunata qhaway</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Sayachiy</value></data>
   <data name="Mapping_NfcTagNamed" xml:space="preserve"><value>NFC etiqueta: {0}</value></data>
+  <data name="Mapping_FilterSearch_Tooltip" xml:space="preserve"><value>Tupaq filakunallata entradakunallatawan rikuchin. Kaypi qillqanaykipaq Ctrl+F ñit'iy.</value></data>
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Kunka frase: {0}</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Lluqsiy</value></data>
   <data name="About_Libinput" xml:space="preserve">
@@ -1217,6 +1474,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Starter_Desktop_Name" xml:space="preserve"><value>Escritorio</value></data>
   <data name="Starter_Emulation_Name" xml:space="preserve"><value>Emulación</value></data>
   <data name="Starter_Fighting_Name" xml:space="preserve"><value>Maqanakuy pukllaykuna</value></data>
@@ -1250,6 +1508,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: {1}% batería puchun</value></data>
   <data name="Settings_BatteryNotify" xml:space="preserve"><value>Batería willakuykuna</value></data>
   <data name="Settings_BatteryNotifyEnable" xml:space="preserve"><value>Batería pisiyaptin willay</value></data>
+  <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Willakuyta qhaway</value></data>
   <data name="Pad_AssignOffer_Assign" xml:space="preserve"><value>Asignay</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Mana kunanchu</value></data>
   <data name="Voice_AnyPhrase" xml:space="preserve"><value>Mayqin frasepas</value></data>
@@ -1344,6 +1603,8 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ Runtime</value></data>
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
   <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
@@ -1361,6 +1622,12 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ThemeArtSonicKronos" xml:space="preserve"><value>Tema rikch'ay: Sonic Kronos islapi</value></data>
+  <data name="About_ThemeArtHouseCrests" xml:space="preserve"><value>Tema rikch'ay: Tawa wasipa escudonkuna</value></data>
+  <data name="About_ThemeArtEnterpriseModel" xml:space="preserve"><value>Tema rikch'ay: USS Enterprise estudio modelo</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Teclado pantallakuna</value></data>
   <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Huk llimp'iyuq pantalla…</value></data>
   <data name="KeyboardScreens_Configure_Color" xml:space="preserve"><value>Llimp'iyuq pantalla…</value></data>
@@ -1377,6 +1644,15 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Tukuy tinkisqa</value></data>
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="KeyboardScreens_Status_G19ForeignDriver_Format" xml:space="preserve"><value>G19-pa pantallan huk programapa controladorninpi kashan ({0}), PadForge chayta mana llamiykunchu</value></data>
+  <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>PadForge-pa PlayStation Bluetooth driverninkunata qhawashan…</value></data>
+  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Kay PC-pa Bluetooth radionta ñawirishan…</value></data>
+  <data name="Ds3Pair_Step_Usb" xml:space="preserve"><value>Controlta USB cablenpi kichashan…</value></data>
+  <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Kay PC-pa Bluetooth direccionninta controlman qillqashan…</value></data>
+  <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>Controlta Windows Bluetoothpi registrashan…</value></data>
+  <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Bluetoothta yapamanta qallarichishan…</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Emparejayqa sayarqan: Windows PadForge-ta harkarqan controlman utaq Bluetooth configuraciónman yaykunanta. Diagnóstico logpi detallekuna kashan.</value></data>
+  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Emparejayqa sayarqan: controlta utaq Bluetooth radiota ñawiriy utaq qillqay mana atikurqanchu. Diagnóstico logpi detallekuna kashan.</value></data>
+  <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Emparejayqa PadForge mana suyasqan pantaypi sayarqan. Diagnóstico logpi detallekuna kashan.</value></data>
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>Logitech Gaming Software-ta qallarichiy</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>Arx Control-niyuq celularta suyachkan</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>huk celularpi</value></data>
@@ -1424,6 +1700,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Falcon_Status_OwnDriverNotOpen_Format" xml:space="preserve"><value>Falcon-qa Force Dimension-pa controladorninpi kashan, Force Dimension-pa bibliotecan mana kichayta atirqanchu: {0}. Energiantawan USB cablentawan qhaway.</value></data>
   <data name="Falcon_PickLibrary" xml:space="preserve"><value>dhd64.dll-ta akllay…</value></data>
   <data name="Falcon_LibraryFilter" xml:space="preserve"><value>dhd64.dll|dhd64.dll|Bibliotecakuna (*.dll)|*.dll</value></data>
+  <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Falcon SDK descarga paginaqa mana kicharikurqanchu: {0}.</value></data>
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>Falcon controladorta instalay</value></data>
   <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>Calibrasqa. {0}</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
@@ -1444,6 +1721,36 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Pukllay</value></data>
   <data name="Dashboard_GameTelemetryPort" xml:space="preserve"><value>Pukllay telemetríap puerton</value></data>
   <data name="Dashboard_GameTelemetryForwardPort" xml:space="preserve"><value>Puertoman apachiy</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Streamniykita qhawaqkuna chatninpi qillqaspa pukllachunku. PadForge chatta mana sesiónta qallarispa ñawirin, manataq hayk'appas chaypi qillqanchu.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch chatta ñawiriy</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Canal</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Canalniykipa sutin utaq twitch.tv direccionnin.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Qamlla</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Qam moderadorniykikunawan</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Qam, moderadorniykikuna utaq iskay huk qhawaqkuna</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Pukllashaq comandota sayachin, filata pichan, kutichinaykikamataq chat comandokunata mana uyarinchu.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Pukllashaq comandota sayachin. Filapi qhipa kaqmi qallarin.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Filapi suyashaq comandokunata qhichun. Pukllashaq kaqqa tukun.</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Huk qhawaq !claim nisqawan hap'isqan sapallan kamachiyta tukuchin.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Canalniykipa sutinta qillqay.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>{0} canalpa chatninman tinkikushan…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>{0} canalpa chatninta ñawirishan.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>{0} canalpa chatninman mana chayayta atikurqanchu. Yapamanta intentashan.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch-pi mana {0} canalpaq chat kanchu. Canalpa sutinta qhaway.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Sayachisqa.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Kay direcciónta OBS-man browser source hina yapay.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Qhawaqkuna !claim nisqawan turnota hap'inku, !skip nisqawantaq comandota pasachinku. Aswan musuq 20 comando filapi suyanku, sapa comandotaq 10 segundollakama pukllan.</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Sapa simi Twitch Chat filapi huk boton. Huk qhawaq exclamación signowan qillqan.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Simi</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>p'itay</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Yapay</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Simikuna</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Huk simipiqa {0} letra utaq digitollakama kan.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Huk simiqa letrawan qallarin, letrakunallawan digitokunallawantaq ruwasqa.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Turnokunaqa claim, accept, release, skip, skipall nisqakunata llank'achin, chaymi mana mayqin simipas chaykunamanta kanmanchu.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Listapiqa {0} simillakama kan.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} yapasqa.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} ñan listapi kashan.</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport, Forza Horizon ima</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22-manta F1 25-kama</value></data>
   <data name="Telemetry_Game_Codemasters" xml:space="preserve"><value>DiRT Rally 2.0, wak Codemasters pukllaykuna ima</value></data>
@@ -1514,16 +1821,53 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, {1}-pi, hap'isqa kachkaptin</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, {1}-pi, sayachinankama</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Gatillo efectota {0}-pi sayachiy</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Teclakunap llimp'inkunata churay</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Teclakunap llimp'inkunata pichay</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Llapan teclakunap llimp'inkunata pichay</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>{0} k'anchaypi teclakunap llimp'inkunata pichay</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>{0} k'anchaypi teclakunap llimp'inkunata pichay</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} k'anchay {1} llimp'iwan, {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} k'anchay {1} llimp'iwan, {2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} k'anchay {1} llimp'iwan, hap'isqa kashaptin</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} k'anchay {1} llimp'iwan, hap'isqa kashaptin</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} k'anchay {1} llimp'iwan, pichanakama</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} k'anchay {1} llimp'iwan, pichanakama</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Teclakuna</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Llapan k'anchaykuna</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Mana teclakuna akllasqachu, chaymi accionqa mana imatapas k'anchachinchu.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Llimp'inkunata waqaychay</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Wak</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, número {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Pantalla overlay</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Pantalla overlayta hap'ichiy</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Ima rikuchisqanta akllay…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge pantalla overlay</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Manaraq ima rikuchinapas kanchu. Pantalla overlay paginapi, Extras ukhupi, ima rikuchisqanta akllay.</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Pantalla overlay</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Overlayqa mana imatapas rikuchinchu.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Overlayqa activo perfilpa sutinta rikuchin, sapa perfil cambiaytataq qatin.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Overlayqa activo perfilpa kikin rikch'ayninta rikuchin, mana kaptinqa sutinta. Sapa perfil kikin rikch'ayninta waqaychan.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Overlayqa p'unchaypa horanta rikuchin.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Yapakuna</value></data>
+  <data name="Extras_Subtitle" xml:space="preserve"><value>Akllanalla funcionkuna. Sapakama mana imatapas hark'anchu hap'ichinaykikama.</value></data>
   <data name="Extras_Group_Play" xml:space="preserve"><value>Astawan pukllanapaq ñankuna</value></data>
   <data name="Extras_Group_Send" xml:space="preserve"><value>Huk chiqaman kachay</value></data>
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Pantallapi</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Huk programakunawan</value></data>
+  <data name="Extras_Tile_WebController" xml:space="preserve"><value>Huk celularta utaq tabletta control hina llamk'achiy.</value></data>
+  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Huk head trackerwan utaq VR headsetwan muyuriqta qhaway.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Carro pukllaykunamanta velocidadta, pedalkunata, cambiokunatapas asignay.</value></data>
+  <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Qhawaqkunata chatpi qillqaspa botonkunata ñit'inankupaq saqiy.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Huk PC-pi virtual controlkunata kamachiy.</value></data>
+  <data name="Extras_Tile_MotionServer" xml:space="preserve"><value>Controlpa kuyuyninta emuladorkunaman kachay.</value></data>
+  <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Pukllay modkunamanta gatillo, k'anchay efectokunata hap'iy.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Pukllachkaspa menúkunata, capakunata, perfil t'ikraykunata, dispositivo tinkiykunatapas rikuchiy.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Qam ruwasqayki control, touch pantallapi pukllaypa hawanpi siq'isqa.</value></data>
+  <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Huk rikch'ay, timer utaq reloj huk ventanakunap hawanpi.</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Kikillanmanta watiqmanta tinkiy, puerto, emparejaypa identidadnin, direcciónwan tinkiy</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Puertokuna, Hunt'a velocidad, Kikinchasqa formatokuna</value></data>
+  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Huk head trackerwan utaq VR headsetwan muyuriqta qhaway, iskaynin mama rukanaykikuna botonkunapi qhipakuchkaqtin.</value></data>
   <data name="Main_ProfileLabel" xml:space="preserve"><value>Perfil</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Allinchaykunata, dispositivokunata, perfilkunata maskay</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Maskay</value></data>
@@ -1535,7 +1879,21 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Search_Hint_Anywhere_Format" xml:space="preserve"><value>{0} maymantapas</value></data>
   <data name="Search_Group_Pages" xml:space="preserve"><value>Paginakuna</value></data>
   <data name="Search_Group_Actions" xml:space="preserve"><value>Ruwaykuna</value></data>
+  <data name="Search_Group_Docs" xml:space="preserve"><value>Documentación</value></data>
+  <data name="Search_Where_UnderMore" xml:space="preserve"><value>Astawan ukhupi</value></data>
+  <data name="Search_Where_RowOptions" xml:space="preserve"><value>huk filap opcionninkunapi</value></data>
+  <data name="Search_WhereSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Search_NoResults_Format" xml:space="preserve"><value>PadForge nisqapi mana imapas “{0}” nisqawan tupanchu.</value></data>
+  <data name="Search_Docs_Format" xml:space="preserve"><value>Documentaciónpi “{0}” nisqata maskay</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Huch'uyachiy</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Hatunyachiy</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Ñawpaq hinaman kutichiy</value></data>
   <data name="Home_Offer_Use" xml:space="preserve"><value>Llank'achiy</value></data>
+  <data name="Home_FirstRun_Title" xml:space="preserve"><value>Imatataq pukllaykuna rikunanku?</value></data>
+  <data name="Home_FirstRun_Body" xml:space="preserve"><value>PadForge nisqaqa kay controlta pukllaykunayki suyasqanku controlman tukuchin. Qallarinaykipaq hukta akllay. Qhipaman huk clickllawan t'ikrayta atinki.</value></data>
+  <data name="Home_FirstRun_BodyNoDevice" xml:space="preserve"><value>PadForge nisqaqa controlniykita pukllaykunayki suyasqanku controlman tukuchin. Qallarinaykipaq hukta akllay. Qhipaman huk clickllawan t'ikrayta atinki.</value></data>
+  <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Teclado mouse pukllaykunata huk controlwan pukllay.</value></data>
+  <data name="Home_FirstRun_Mapped" xml:space="preserve"><value>Botonkuna, palancakuna, gatillokunapas 1:1 asignasqa kanku control ruwakuchkaqtin.</value></data>
   <data name="Pad_Section_KeysMouse" xml:space="preserve"><value>Teclakuna &amp; Mouse</value></data>
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Notakuna &amp; Controlkuna</value></data>
   <data name="Pad_Section_Hands" xml:space="preserve"><value>Makikuna</value></data>
@@ -1549,7 +1907,8 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Sistema audiopa bajonmanta gatillo vibración</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Kinrayaypa zona muertankuna, controlpa orientacionnin</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Zona muerta, llamp'uchay, Aceleración, lluqsiy curva</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Punteríata qallarichiq botón, qallarichiy modo, Gyro kicharisqa, Wakmanta chawpichay, Easy Aim umbral</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Punteríata qallarichiq botón, qallarichiy modo, Gyro hap'ichisqa, Wakmanta chawpichay, Easy Aim umbral</value></data>
+  <data name="Pad_Grip_FoldHint" xml:space="preserve"><value>Controlta imayna hap'ina</value></data>
   <data name="Pad_GestureDetection_FoldHint" xml:space="preserve"><value>Kay touchpadpa gestonkunata qallarichin</value></data>
   <data name="Pad_InBoxGestures_FoldHint" xml:space="preserve"><value>Llust'ichiykuna, takyaykuna, ch'apiykuna, rikch'aykuna</value></data>
   <data name="Pad_CustomGestures_FoldHint" xml:space="preserve"><value>Qampa kikiykita grabay</value></data>
@@ -1566,25 +1925,86 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Iskaynin Palancakuna</value></data>
   <data name="Pad_SteamVr_Installed" xml:space="preserve"><value>SteamVR instalasqa</value></data>
   <data name="Pad_SteamVr_NotInstalled" xml:space="preserve"><value>SteamVR mana instalasqachu</value></data>
+  <data name="Pad_SteamVr_Running" xml:space="preserve"><value>SteamVR llamk'ashan</value></data>
+  <data name="Pad_SteamVr_DriverConnected" xml:space="preserve"><value>SteamVR llamk'ashan, driver tinkisqa</value></data>
   <data name="Macro_ClearTrigger" xml:space="preserve"><value>Activadorta pichay</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Auto pukllay kachamusqan velocidadta, pedalkunata, cambiokunatapas huk entrada hina asignay.</value></data>
+  <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Controlpa kuyuyninta DSU kuyuy fuenteta ñawinchaq emuladorkunaman kachay.</value></data>
+  <data name="Extras_PageLine_GameMods" xml:space="preserve"><value>DSX nisqapaq qillqasqa pukllay modkunamanta adaptive gatillo, k'anchay efectokunata hap'iy.</value></data>
   <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Pukllaypi telemetría lluqsiyta hap'ichiy, kay PC-man kay puertomanpas apuntachiy.</value></data>
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Umapa kuyuyninqa [Dispositivokuna] nisqapi Head Tracker filam. Umapa muyuyninta huk palancapa ejenman asignay, huk controlpa Asignacionkuna seccionninpi.</value></data>
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Chaninkunaqa [Dispositivokuna] nisqapi Game Telemetry filam. Huk controlpa Asignacionkuna seccionninpi asignay, utaq macrokunata qallarichinapaq llamk'achiy.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Huk menúpa maypi kasqan, sayaynin, opacidadnin ima menúllapitaq churakun, huk controlpa [Macrokuna &amp; Menúkuna] seccionninpi.</value></data>
+  <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Pukyukuna</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack, UDP formatonta kachaq ima programapas.</value></data>
+  <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Rango</value></data>
+  <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Per-Axis Range. 0 nisqaqa hanaqpi kaq rangota qatin.</value></data>
+  <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>PadForge mana riqsisqan pukllaykuna</value></data>
+  <data name="Extras_GameMods_StandInHint" xml:space="preserve"><value>Manaraq kachachkaspa DSX llamk'achkaqta maskaq modkunapaq.</value></data>
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Imakuna rikhurin</value></data>
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Huk menúpa muyunin, cuadrículan utaq barran kicharisqa kachkaptin.</value></data>
+  <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Perfil t'ikrakuqtin, perfilpa sutin.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Tinkikuq celularqa kaypi, Dispositivokuna paginapipas rikhurin, chaypi huk controlman asignanki.</value></data>
+  <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Canalniyki</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Mana emparejasqa PC kanchu.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Huk PC-ta emparejay</value></data>
   <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>Mana emparejasqa PC qayllapi kanchu.</value></data>
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Huk PC-pi PadForge nisqapi Remote Link hap'ichiy. Kaypi rikhurinqa, iskaynin pantallakunapi huch'uy códigota tupachinki.</value></data>
+  <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>Paña mouse botonwan utaq kimsa rukanakunawan aysay kuyuchinaykipaq.</value></data>
+  <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>Rikuchin</value></data>
+  <data name="Extras_Crosshair_Title" xml:space="preserve"><value>Mira</value></data>
+  <data name="Extras_Crosshair_Add" xml:space="preserve"><value>Mirata yapay</value></data>
+  <data name="Extras_Crosshair_Number_Format" xml:space="preserve"><value>Mira {0}</value></data>
+  <data name="Extras_Crosshair_Show" xml:space="preserve"><value>Mirata rikuchiy</value></data>
+  <data name="Extras_Crosshair_Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="Extras_Crosshair_Style_Cross" xml:space="preserve"><value>Cruz</value></data>
+  <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Muyu</value></data>
+  <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Punto</value></data>
+  <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Rikch'ay</value></data>
+  <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Chawpi punto</value></data>
+  <data name="Extras_Crosshair_Radius" xml:space="preserve"><value>Radio</value></data>
+  <data name="Extras_Crosshair_SidesHint" xml:space="preserve"><value>64 nisqapi anilloqa muyu kachkan.</value></data>
+  <data name="Extras_Crosshair_DotSize" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="Extras_Crosshair_Picture" xml:space="preserve"><value>Rikch'ay</value></data>
+  <data name="Extras_Crosshair_NoPictureChosen" xml:space="preserve"><value>Mana ima rikch'aypas akllasqachu</value></data>
+  <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Rikch'aykuna (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="Extras_Crosshair_PictureSize" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="Extras_Crosshair_OwnSize" xml:space="preserve"><value>Rikch'aypa kikin tamañon</value></data>
+  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Llimp'i</value></data>
+  <data name="Extras_Crosshair_Rotation" xml:space="preserve"><value>Muyuy</value></data>
+  <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>Llimp'i akllanata rikuchiy utaq pakay</value></data>
+  <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>Mana rikuchinapaq rikch'ay kanchu</value></data>
+  <data name="Extras_Magnifier_Title" xml:space="preserve"><value>Lupa</value></data>
+  <data name="Extras_Magnifier_Show" xml:space="preserve"><value>Lupata rikuchiy</value></data>
+  <data name="Extras_Magnifier_Card_Main" xml:space="preserve"><value>Ima rikuchisqan</value></data>
+  <data name="Extras_Magnifier_Mode" xml:space="preserve"><value>Modo</value></data>
+  <data name="Extras_Magnifier_Mode_Lens" xml:space="preserve"><value>Lente</value></data>
+  <data name="Extras_Magnifier_Mode_FullScreen" xml:space="preserve"><value>Hunt'a pantalla</value></data>
+  <data name="Extras_Magnifier_Follow_Center" xml:space="preserve"><value>Pantallap chawpin</value></data>
+  <data name="Extras_Magnifier_Follow_Pointer" xml:space="preserve"><value>Puntero</value></data>
+  <data name="Extras_Magnifier_Follow_Crosshair" xml:space="preserve"><value>Mira</value></data>
+  <data name="Extras_Magnifier_Zoom" xml:space="preserve"><value>Zoom</value></data>
+  <data name="Extras_Magnifier_Shape" xml:space="preserve"><value>Forma</value></data>
+  <data name="Extras_Magnifier_Shape_Circle" xml:space="preserve"><value>Muyu</value></data>
+  <data name="Extras_Magnifier_Shape_Rectangle" xml:space="preserve"><value>Rectángulo</value></data>
+  <data name="Extras_Magnifier_Size" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="Extras_Magnifier_Border" xml:space="preserve"><value>Borde</value></data>
+  <data name="Extras_Magnifier_BorderColor" xml:space="preserve"><value>Bordepa llimp'in</value></data>
+  <data name="Extras_Magnifier_SpotlightSize" xml:space="preserve"><value>Muyup tamañon</value></data>
+  <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows nisqaqa lupata mana qallarichirqanchu.</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” {1} nisqapi rikuchikuchkan.</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Dispositivokunata maskay</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Tukuy</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Huk</value></data>
+  <data name="Devices_Group_Connected" xml:space="preserve"><value>Tinkisqa</value></data>
+  <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Mana tinkisqachu</value></data>
   <data name="Devices_NoMatch" xml:space="preserve"><value>Mana ima dispositivopas tupanchu.</value></data>
+  <data name="Devices_NotInUse" xml:space="preserve"><value>Mana llamk'achisqachu</value></data>
   <data name="Devices_Line_Battery_Format" xml:space="preserve"><value>batería {0}</value></data>
   <data name="Devices_Line_BatteryCharging_Format" xml:space="preserve"><value>batería {0}, cargakuchkan</value></data>
   <data name="Devices_UsedBy" xml:space="preserve"><value>Llamk'achiqkuna</value></data>
+  <data name="Devices_UsedBy_New" xml:space="preserve"><value>Musuq control</value></data>
+  <data name="Devices_SettingsCard" xml:space="preserve"><value>Allinchaykuna</value></data>
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Sapa eje, botón, sensorpas</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Controlninkuna, scriptkuna sutichisqankuman hina</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Ñit'isqa: {0}</value></data>
@@ -1601,11 +2021,44 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Revisión</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Windows-man kutichiy</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} nisqaqa manaña PadForge-pa driverninpichu.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} nisqaqa PadForge-pa driverninpiraq kachkan. Dispositivokuna paginapi akllay Windows nisqaman kutichinaykipaq.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Kaykunaqa paywan Windows nisqamanta ripunku: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>huk mouse</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>huk teclado</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>huk pukllay control</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>ruwaqpa softwarenwan tinkiynin</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>teclado utaq mouse</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>mouse utaq touchpad</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Kay tecladota PadForge nisqapi waqaychankichu?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Kay mouseta PadForge nisqapi waqaychankichu?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Kay touchpadta PadForge nisqapi waqaychankichu?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows nisqaqa manaña {0} nisqawan qillqanchu. Mana chayta munarqankichu chayqa, ama imatapas ruwaychu, kutimunqataq.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows nisqaqa manaña {0} nisqawan punterota kuyuchinchu. Mana chayta munarqankichu chayqa, ama imatapas ruwaychu, kutimunqataq.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows nisqaqa manaña {0} nisqawan punterota kuyuchinchu. Mana chayta munarqankichu chayqa, ama imatapas ruwaychu, kutimunqataq.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>{0} segundopi kutichinqa</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>{0} segundopi kutichinqa</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Kutichiy</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} nisqaqa Windows driverninpiña kachkan, t'ikray mana waqaychasqa kasqanrayku.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0} nisqata t'ikrachkan…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Kunanqa PadForge nisqalla {0} nisqata ñawinchan.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqata Windows nisqamanta mana hap'iyta atirqanchu.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} nisqaqa Windows nisqawanña kachkan.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} nisqata Windows nisqaman mana kutichiyta atikurqanchu.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} nisqaqa Windows nisqawanña kachkan, t'ikray mana waqaychasqa kasqanrayku.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqata mana ñawinchayta atirqanchu, chayrayku Windows nisqaman kutirqan.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Touchpadta PadForge nisqallapi llamk'achinaykipaq HidHide nisqata instalay.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Motorta qallarichiy touchpadta PadForge nisqallapi llamk'achinaykipaq.</value></data>
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>{0} nisqapaq astawan</value></data>
   <data name="Profiles_SaveHereConfirm_Format" xml:space="preserve"><value>“{0}” nisqapi waqaychasqa configuraciónta kunan kaqwan tikrachiychu? Sutin, pukllayninkunapas qhipakunqa.</value></data>
   <data name="Profiles_SaveHereConfirm_Action" xml:space="preserve"><value>Tikrachiy</value></data>
+  <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Musuq perfil</value></data>
   <data name="GetProfiles_Title" xml:space="preserve"><value>Perfilkunata tariy</value></data>
+  <data name="GetProfiles_Intro" xml:space="preserve"><value>Wakichisqa perfilmanta qallariy, huk community configmanta utaq huk herramientapa archivonmanta.</value></data>
   <data name="GetProfiles_Starters" xml:space="preserve"><value>Qallarinakuna</value></data>
+  <data name="GetProfiles_Community" xml:space="preserve"><value>Comunidad</value></data>
+  <data name="GetProfiles_File" xml:space="preserve"><value>Huk archivota importay</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Waqaychaspaqa sapsi perfilta yapanki, chaytaqa allinchayta atinki.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Kayman tukun</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Capakuna</value></data>
@@ -1615,31 +2068,68 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Settings_Group_Drivers" xml:space="preserve"><value>Controladorkuna</value></data>
   <data name="Settings_Group_Data" xml:space="preserve"><value>Willakuykuna &amp; Privacidad</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Allinchaykunata maskay</value></data>
+  <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Mana ima allinchaypas “{0}” nisqawan tupanchu.</value></data>
+  <data name="Settings_ThemeNew" xml:space="preserve"><value>Musuq tema…</value></data>
+  <data name="Settings_ThemeNewTip" xml:space="preserve"><value>Kikiykiq llimp'iykikunawan huk rikch'aywanpas huk temata ruway, Steam pukllaymanta utaq archivomanta.</value></data>
+  <data name="Settings_ThemeAdd" xml:space="preserve"><value>Temata yapay…</value></data>
+  <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Huk tema archivota listaman yapay. PadForge nisqaqa maypichus kashan chaypi ñawinchan, mana imatapas copianchu.</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Controltapas kuyuchiy, Willakuyta kutichiy sapa, Hunt'a cargasqa kaqtin willay</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Dispositivokunata pukllaykunamanta pakay, Dispositivokunata pakasqata waqaychay qallarikuykuna chawpipi, Saqisqa aplicacionkuna</value></data>
+  <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Virtual controlkunata ruwan.</value></data>
   <data name="About_SubtitleState_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="About_Documentation" xml:space="preserve"><value>Documentación</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Créditokunata maskay</value></data>
+  <data name="About_ShowAllCredits" xml:space="preserve"><value>Tukuy créditokunata rikuchiy</value></data>
+  <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Mana ima créditopas “{0}” nisqawan tupanchu.</value></data>
   <data name="AddController_Subtitle" xml:space="preserve"><value>Pukllaykuna ima rikunankuta akllay. Ñit'iqtiykilla control yapakun.</value></data>
   <data name="AddController_DrivenBy" xml:space="preserve"><value>Kamachiq</value></data>
   <data name="AddController_ChooseLater" xml:space="preserve"><value>Qhipaman akllay</value></data>
   <data name="AddController_DeviceLine_Format" xml:space="preserve"><value>Bluetooth, {0}</value></data>
   <data name="AddController_Common" xml:space="preserve"><value>Riqsisqa</value></data>
+  <data name="AddController_MoreOutputs" xml:space="preserve"><value>Astawan salidakuna</value></data>
   <data name="AddController_Xbox_Line" xml:space="preserve"><value>Achkha PC pukllaykuna suyasqan diseño.</value></data>
   <data name="AddController_PlayStation_Line" xml:space="preserve"><value>PlayStation señalniyuq, touchpadniyuq, lightbarniyuq pukllaykunapaq.</value></data>
   <data name="AddController_Nintendo_Line" xml:space="preserve"><value>Switch botonkunapa diseñon, chayta suyaq pukllaykunapaq emuladorkunapaqpas.</value></data>
+  <data name="AddController_Kbm_Line" xml:space="preserve"><value>Huk controlmanta teclakuna, cursor, scrollpas.</value></data>
   <data name="AddController_Midi_Line" xml:space="preserve"><value>Música softwarepaq notakuna, control change nisqakunapas.</value></data>
   <data name="AddController_Vr_Line" xml:space="preserve"><value>SteamVR nisqawan VR virtual controlkuna.</value></data>
   <data name="AddController_Foot" xml:space="preserve"><value>Qhipaman rikch'ayta tikranapaq, controlpi rikch'ay chipta ñit'iy. Huk ñit'iyllam.</value></data>
   <data name="AddController_MidiNotRunning" xml:space="preserve"><value>Windows MIDI Services mana kutichinchu. Allinchaykunapi, Controladorkuna ukhupi qhaway.</value></data>
   <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>SteamVR munakun. Allinchaykunamanta, Controladorkuna ukhumanta instalay.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>Huk VR controlqa kachkanña. Hukllam iskaynin makikunata kamachin.</value></data>
+  <data name="AddController_Full_Format" xml:space="preserve"><value>PadForge nisqapi controlkuna: {0}. Manam astawan llamk'achiyta atinchu. Hukta chinkachiy wakta yapanaykipaq.</value></data>
   <data name="Home_FirstRun_Pair" xml:space="preserve"><value>Bluetooth controlta emparejay</value></data>
   <data name="Home_FirstRun_Profile" xml:space="preserve"><value>Wakichisqa perfilmanta qallariy</value></data>
+  <data name="Home_FirstRun_Connected" xml:space="preserve"><value>Tinkisqa</value></data>
   <data name="Home_FirstRun_DeviceLine_Format" xml:space="preserve"><value>Bluetooth, batería {0}</value></data>
   <data name="Home_FirstRun_Battery_Format" xml:space="preserve"><value>Batería {0}</value></data>
+  <data name="Home_FirstRun_NoDevice" xml:space="preserve"><value>Mana ima controlpas tinkisqachu</value></data>
+  <data name="Home_FirstRun_NoDeviceLine" xml:space="preserve"><value>Hukta cablewan utaq Bluetooth-wan tinkichiy.</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>{0} qulluchiychu?</value></data>
+  <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Perfilqa kikinmanta cambiay kamachiyninwan qhichukun. Kayta mana kutichiyta atikunchu.</value></data>
+  <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Perfilqa qhichukun. Kayta mana kutichiyta atikunchu.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>{0} urqhuy</value></data>
+  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Polling rate kay perfil cargasqa kashaptin</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Kay perfil activo kashaptin, PadForge pukllaypa rikch'ayninta llimp'inkunatawan rikuchin. Huk perfil activo kaptin, temaykiqa kutimun.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Pukllaypa rikch'ayninqa mana kay PC-pichu kashan.</value></data>
+  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Configuraciónpi Community Configs hap'ichiy, pukllaypa rikch'ayninta Steam-manta chaskinaykipaq.</value></data>
+  <data name="CopyFrom_Subtitle_Format" xml:space="preserve"><value>{0} nisqapa asignacionninkunata, sapa dispositivopa ajusteninkunatawan huk controlpa kaqninkunawan reemplazay.</value></data>
+  <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Huk controlpa macronkunata {0} nisqaman yapay.</value></data>
+  <data name="CopyFrom_Unassigned" xml:space="preserve"><value>Mana asignasqachu, ñawpaq asignacionkunata waqaychan</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge perfil (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Programakuna (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Audio archivokuna, sonido paquetekunapas|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Sonido paquetekuna (*.pfsounds)|*.pfsounds|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Audio archivokuna|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge sonido paquetekuna (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge ícono paquetekuna (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq perfil (*.txt)|*.txt|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Rikch'aykuna, icono paquetekunapas|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Icono paquetekuna (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge consola portátilpa botónninkuna (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro perfil (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge tecla k'anchaykuna (*.json)|*.json</value></data>
   <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Base capapa sutin, iconon, llimphin ima Shift Layer Flyout nisqapi capakunapa filanpipas.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Base capapa sutin, iconon, llimphin ima Shift Layer Flyout nisqapi capakunapa filanpipas, flyoutpa hayk'a pacha chaykunata rikuchisqanpas.</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Uyariy hap'isqa utaq wañusqa, modo, confianza</value></data>
@@ -1649,15 +2139,37 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Telemetry_Formats_ByteOrder" xml:space="preserve"><value>Bytekunapa ordenninku</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little Endian</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Ima rikhurinanta akllay. Waqaychanaykikama mana imapas tikrakunchu.</value></data>
+  <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Rikch'ayqa controlpa pantallanman rirqan.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Waqaychanaykikama mana imapas puertoman chayanchu.</value></data>
   <data name="Common_CurveEditor" xml:space="preserve"><value>curva allinchaq</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Kawsaq: {0} / {1}</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Qallarina perfilkuna</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Huk llapan géneropaq wakichisqa perfilkuna. Hukta akllay, mayqin controltapas asignay, pukllaypas.</value></data>
+  <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Kunan ñawpaqpi: {0}, mana perfil churasqayuq</value></data>
+  <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Kunan ñawpaqpi: {0}, {1} nisqata cargan</value></data>
+  <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Kunan ñawpaqpi: {0}, manaraqtaq mayqin perfilpas pukllayniyuqchu</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Huk launcher utaq script Automation nisqawan perfilkunata cambiayta atin. Kay hinata cambiasqa perfilqa kashallan programa kacharinankama utaq qam kikiyki perfilta cambianaykikama.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta atinku</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta, dispositivokunata configuraciónkunatawan ñawiriyta atinku</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta, dispositivokunata configuraciónkunatawan ñawiriyta, entradakunata apachiytawan atinku</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta, entradakunata apachiyta, configuraciónkunata cambiaytawan atinku</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} / {1} hap'isqa</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Kay importasqa perfilkunaqa Steam Workshop nisqapi musuq versionniyuqmi. Perfilkunata tariy nisqamanta watiqmanta importay tikraykunata hap'inaykipaq.</value></data>
   <data name="Pad_Stick_Speed" xml:space="preserve"><value>Utqaylla</value></data>
   <data name="Common_MoreCount_Format" xml:space="preserve"><value>+{0}</value></data>
+  <data name="Home_Device_Sending" xml:space="preserve"><value>Kunan entradata kachachkan</value></data>
+  <data name="Home_Battery_Low_Format" xml:space="preserve"><value>Batería {0}, pisilla</value></data>
+  <data name="Home_Battery_Charging_Format" xml:space="preserve"><value>Batería {0}, cargakuchkan</value></data>
+  <data name="Home_Controllers" xml:space="preserve"><value>Controlkuna</value></data>
+  <data name="Home_ExtrasInUse" xml:space="preserve"><value>Llamk'achisqa yapakuna</value></data>
+  <data name="Home_ExtraOn_Format" xml:space="preserve"><value>Llamk'achkan. {0}</value></data>
+  <data name="Home_Stage_Value_Format" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Lluq'i palanca</value></data>
+  <data name="Home_Stage_RightStick" xml:space="preserve"><value>Paña palanca</value></data>
+  <data name="Home_OpenExtras" xml:space="preserve"><value>Yapakunata kichay</value></data>
+  <data name="Home_ShowQr" xml:space="preserve"><value>QR-ta rikuchiy</value></data>
+  <data name="Home_Offer_Format" xml:space="preserve"><value>{0} tinkisqa kachkan, mana llamk'achisqachu.</value></data>
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Pukllaykunaq rikusqan</value></data>
   <data name="Pad_List_NotConnected_Format" xml:space="preserve"><value>{0} mana conectasqa</value></data>
   <data name="Pad_List_ShowNotConnected_Tooltip" xml:space="preserve"><value>Sapa mana conectasqa dispositivopaq huk columnata rikuchiy</value></data>
@@ -1670,6 +2182,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Row_Modifier" xml:space="preserve"><value>Modificador</value></data>
   <data name="Pad_Row_TrimStick" xml:space="preserve"><value>Allichana palanca</value></data>
   <data name="Pad_Picked_Row" xml:space="preserve"><value>Lluqsiq</value></data>
+  <data name="Pad_Value_Percent_Format" xml:space="preserve"><value>{0}%</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>Flyout</value></data>
   <data name="Pad_Shift_Flyout_Stay" xml:space="preserve"><value>Capa activo kachkaptin</value></data>
   <data name="Pad_Shift_Flyout_Brief" xml:space="preserve"><value>2 segundopaq</value></data>
@@ -1681,6 +2194,30 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Pantallata hunt'achiy</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Tukuy rikch'ayta rikuchiy</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Pantallaman chutay</value></data>
+  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Rikch'aykuna (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="FlydigiScreen_Send" xml:space="preserve"><value>Kachay</value></data>
+  <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Controlta cablewan tinkichiy. Rikch'ay chayaqtin, yaqa 15 segundo qhipanta kikillanmanta wakmanta qallarin.</value></data>
+  <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Qallarichkan…</value></data>
+  <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>Controlta t'ikrachkan…</value></data>
+  <data name="FlydigiScreen_Step_WaitingForPort" xml:space="preserve"><value>Pantallapa puertonta suyachkan…</value></data>
+  <data name="FlydigiScreen_Step_Binding" xml:space="preserve"><value>Controlta WinUSB nisqaman kuyuchichkan…</value></data>
+  <data name="FlydigiScreen_Step_Erasing_Format" xml:space="preserve"><value>Rikch'aypaq sitiota ch'uyanchachkan… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Writing_Format" xml:space="preserve"><value>Rikch'ayta kachachkan… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Finishing" xml:space="preserve"><value>Tukuchkan…</value></data>
+  <data name="FlydigiScreen_Step_HandingBack" xml:space="preserve"><value>Controlta Windows nisqaman kutichichkan…</value></data>
+  <data name="FlydigiScreen_Done_Serial" xml:space="preserve"><value>Kachasqa. Controlqa wakmanta qallarisqanmanta rikch'ayta rikuchinqa.</value></data>
+  <data name="FlydigiScreen_Done_Apex4" xml:space="preserve"><value>Kachasqa. Controlqa rikch'ayta rikuchin.</value></data>
+  <data name="FlydigiScreen_Fail_NotWired" xml:space="preserve"><value>Controlta cablewan tinkichiy. Pantallanqa USB-llawan rikch'ayta chaskin.</value></data>
+  <data name="FlydigiScreen_Fail_SeveralPorts" xml:space="preserve"><value>Huk controlmanta astawan pantallakuna rikch'ayta suyachkanku. Wakkunata desconectay, wakmantataq kachay.</value></data>
+  <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Pantallapa puertonqa mana kichakurqanchu. Flydigi Space Station nisqata wisq'ay, wakmantataq kachay.</value></data>
+  <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Pantallaqa manaña kutichinchu. Controlta kikin switchninwan wañuchiy, hap'ichiy, wakmantataq kachay.</value></data>
+  <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Pantallaqa rikch'ayta mana chaskirqanchu. Wakmanta kachay.</value></data>
+  <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Sayachisqa. Manaraq wakmanta kachachkaspa, controlta kikin switchninwan wañuchiy, hap'ichiypas.</value></data>
+  <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Pantallapa puertonqa mana kichakurqanchu, chayrayku mana imapas kachakurqanchu. Controlta kikin switchninwan wañuchiy, hap'ichiy, wakmantataq kachay.</value></data>
+  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Rikch'ayqa kay controlpa pantallan hap'isqanmanta astawan framekunayuq.</value></data>
+  <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Huk rikch'ayña kay controlman richkan. Tukunankama suyay.</value></data>
+  <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Kachayqa PadForge nisqapi huk errorwan sayarqan. Registro archivopi detallekuna kachkan.</value></data>
+  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Huk rikch'ay controlman richkanraq. Kachayta sayachinkichu?</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
@@ -1693,17 +2230,41 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Kikiykichasqa web pad sapa qutu kontrolkunataqa aswan hatun pantallapi aswan qayllan patanmanta kaq karullapi waqaychan, RetroArch-pa overlaykunan iskaynin chawpinkunata kuyuchisqanman hina. Documentación hinallam ñawirisqa, mana ima GPL códigotapas apachinchu.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Huk kaqninta waqaychay…</value></data>
+  <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Akllasqa temata huk archivoman qillqay, t'ikrayta utaq rakinakuyta atinaykipaq.</value></data>
+  <data name="Settings_ThemeEdit" xml:space="preserve"><value>Temata t'ikray</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Listamanta urquy. Archivoqa maypichus kashan chaypi qhepan.</value></data>
+  <data name="Settings_ThemeMissing" xml:space="preserve"><value>Archivoqa mana tarikunchu</value></data>
+  <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Mana ñawinchayta atikunchu</value></data>
+  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” nisqap archivonqa mana kanchu utaq mana ñawinchayta atikunchu. PadForge nisqaqa Dark nisqata rikuchin kutimunankama.</value></data>
+  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” nisqap archivonpiqa mana PadForge tema kanchu. PadForge nisqaqa Dark nisqata rikuchin chay kanankama.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge temakuna (*.pftheme)|*.pftheme</value></data>
+  <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Chay archivoqa mana PadForge temachu.</value></data>
+  <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge nisqaqa chay archivota mana ñawinchayta atinchu.</value></data>
+  <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge nisqaqa chay archivota mana tariyta atinchu.</value></data>
+  <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>Mana temachu</value></data>
+  <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>Temataqa mana waqaychayta atikurqanchu. {0}</value></data>
+  <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Musuq tema</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>Suti</value></data>
   <data name="ThemeBuilder_DefaultName" xml:space="preserve"><value>Ñuqaq temay</value></data>
+  <data name="ThemeBuilder_Base" xml:space="preserve"><value>Base</value></data>
   <data name="ThemeBuilder_Picture" xml:space="preserve"><value>Rikch'ay</value></data>
   <data name="ThemeBuilder_FromGame" xml:space="preserve"><value>Steam pukllaymanta…</value></data>
+  <data name="ThemeBuilder_FromFile" xml:space="preserve"><value>Archivomanta…</value></data>
   <data name="ThemeBuilder_NoPicture" xml:space="preserve"><value>Mana rikch'ayniyuq</value></data>
+  <data name="ThemeBuilder_Fetching" xml:space="preserve"><value>Steam nisqamanta rikch'ayta apamuchkan…</value></data>
+  <data name="ThemeBuilder_SearchFailed" xml:space="preserve"><value>Steam nisqaman mana chayayta atikurqanchu. Conexionniykita qhaway.</value></data>
+  <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge nisqaqa kay pukllaypaq Steam-pa rikch'ayninta mana ñawinchayta atinchu.</value></data>
   <data name="ThemeBuilder_Position" xml:space="preserve"><value>Maypi kasqan</value></data>
   <data name="ThemeBuilder_PositionTip" xml:space="preserve"><value>Rikch'ayta ventananpi hanaqman utaq uraman kuyuchin.</value></data>
   <data name="ThemeBuilder_ShowLogo" xml:space="preserve"><value>Pukllaypa logonta rikuchiy</value></data>
+  <data name="ThemeBuilder_Colors" xml:space="preserve"><value>Llimp'ikuna</value></data>
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Rikch'aywan tupachiy</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>Tawa llimp'ikunata rikch'aymanta hap'in.</value></data>
+  <data name="ThemeBuilder_Background" xml:space="preserve"><value>Fondo</value></data>
+  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Huk llimp'ita akllay</value></data>
+  <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Rikch'aykuna (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Llapan archivokuna (*.*)|*.*</value></data>
+  <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge nisqaqa chay archivota rikch'ay hina mana ñawinchayta atinchu.</value></data>
+  <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqamanta llamk'an.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Kachachkallay</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} t'aqakurqan</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} t'aqakurqan. {1} manaña dispositivoyuqchu.</value></data>
@@ -1718,8 +2279,20 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Programakunap quwasqan dispositivokunata yapay.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Asignasqa dispositivop sutin, t'aqakuqtin.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Asignasqa dispositivop sutin, tinkikuqtin.</value></data>
+  <data name="Extras_CopyAddress" xml:space="preserve"><value>Direcciónta copiay</value></data>
+  <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Pantallapi churay</value></data>
+  <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Huk celularta tinkiy</value></data>
+  <data name="Extras_WebController_Step1" xml:space="preserve"><value>Celularta kay PC-pa kikin redninman tinkichiy.</value></data>
+  <data name="Extras_WebController_Step2" xml:space="preserve"><value>Códigota camaranwan escaneay.</value></data>
+  <data name="Extras_WebController_Step3" xml:space="preserve"><value>Huk control layoutta akllay.</value></data>
+  <data name="Extras_WebController_Phones" xml:space="preserve"><value>Celularkuna</value></data>
+  <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Mana ima celularpas tinkisqachu.</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Programakuna ima ruwayta atinku</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Nivel</value></data>
+  <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Kamachikuykuna</value></data>
+  <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Ñawinchay</value></data>
+  <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Entradakunata kachay</value></data>
+  <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Allinchaykunata t'ikray</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Asistentekuna</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Yapay PadForge nisqata, skillninwan, chay asistenteman churan. Chaymantaqa hanaq nivelpi llamk'an, siminkunataq rikuchisqan chiqap qayllanpi, sutin uranpi rikukun.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Scriptkuna</value></data>
@@ -1729,18 +2302,46 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Qanta suyakuchkan</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Ruwasqakuna</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Kutichiy</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge nisqaqa archivota mana waqaychayta atirqanchu.</value></data>
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Mana ni mayqin plugin llamk'achkanchu.</value></data>
+  <data name="Plugins_Replay_Recording" xml:space="preserve"><value>Grabación</value></data>
+  <data name="Plugins_Replay_Open" xml:space="preserve"><value>Huk grabacionta kichay…</value></data>
+  <data name="Plugins_Replay_None" xml:space="preserve"><value>Mana ima grabacionpas kichasqachu.</value></data>
   <data name="Plugins_Replay_File_Format" xml:space="preserve"><value>{0}, {1} unay</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Puriy</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Kutipay</value></data>
   <data name="Plugins_Replay_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Sasachakuy grabacionkuna|*.zip;*.log|Tukuy archivokuna|*.*</value></data>
+  <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqata mana ñawinchayta atirqanchu.</value></data>
+  <data name="Plugins_Card_Yours" xml:space="preserve"><value>Pluginniykikuna</value></data>
+  <data name="Plugins_Add" xml:space="preserve"><value>Huk pluginta yapay…</value></data>
+  <data name="Plugins_Add_Filter" xml:space="preserve"><value>Programakuna scriptkunapas|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Tukuy archivokuna|*.*</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Motorwan qallarin</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Manaraq qallarichkaspa archivota qhawachkan</value></data>
+  <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>{0} códigowan tukurqan. {1} s qhipanta wakmanta qallarinqa.</value></data>
+  <data name="Plugins_Refused_Missing" xml:space="preserve"><value>Mana qallarisqachu: archivoqa chinkarqan</value></data>
+  <data name="Plugins_Refused_NoProgram" xml:space="preserve"><value>Mana qallarisqachu: Windows nisqapi mana kanchu kay hina archivopaq programa</value></data>
+  <data name="Plugins_Refused_ProgramMissing" xml:space="preserve"><value>Mana qallarisqachu: kay hina archivota kichaq programaqa mana kay PC-pichu</value></data>
+  <data name="Plugins_Refused_NeedsAdministrator" xml:space="preserve"><value>Mana qallarisqachu: administrador derechokunata mañakun</value></data>
+  <data name="Plugins_Refused_Failed_Format" xml:space="preserve"><value>Mana qallarisqachu: Windows nisqaqa {0} errorwan mana chaskirqanchu</value></data>
+  <data name="Plugins_Refused_Other" xml:space="preserve"><value>Mana qallarisqachu</value></data>
+  <data name="Plugins_Log_Started" xml:space="preserve"><value>Qallarisqa</value></data>
+  <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Huk pluginta yapay</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Kay programaqa PadForge-pa administrador derechonkunawan llamk'anqa, motor llamk'achkaqtin sapa kuti.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Archivoqa aprobasqaykimanta t'ikrakurqan. Kay programaqa PadForge-pa administrador derechonkunawan llamk'anqa, motor llamk'achkaqtin sapa kuti.</value></data>
+  <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Archivo: {0}</value></data>
+  <data name="Plugins_Confirm_Sha_Format" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Plugins_Confirm_Add" xml:space="preserve"><value>Pluginta yapay</value></data>
+  <data name="Plugins_NotRead_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqata mana ñawinchayta atinchu.</value></data>
+  <data name="Plugins_Already_Format" xml:space="preserve"><value>{0} listapiña kachkan.</value></data>
+  <data name="Plugins_Full" xml:space="preserve"><value>PadForge nisqaqa 16 pluginkamalla llamk'achin. Hukta urquy wakta yapanaykipaq.</value></data>
   <data name="Plugins_Status_Format" xml:space="preserve"><value>Llamk'achkaq pluginkuna: {0}. Yapasqanku dispositivokuna: {1}.</value></data>
   <data name="Plugins_Problem_Failed_Format" xml:space="preserve"><value>{0} pichqa kuti pantaspa sayarirqan.</value></data>
   <data name="Plugins_Problem_Changed_Format" xml:space="preserve"><value>{0} t'ikrakurqan ari nisqaykimanta qhipaman.</value></data>
   <data name="Plugins_Problem_Refused_Format" xml:space="preserve"><value>{0} mana qallariyta atirqanchu.</value></data>
   <data name="Plugins_Problem_Restarting_Format" xml:space="preserve"><value>{0} sayarirqan, ratullamanta wakmanta qallarinqa.</value></data>
+  <data name="Plugins_Row_Added_Format" xml:space="preserve"><value>Yapasqa: {0}.</value></data>
+  <data name="Plugins_Row_Signed_Format" xml:space="preserve"><value>Firmasqa: {0}.</value></data>
   <data name="Plugins_Kit" xml:space="preserve"><value>Plugin Kit</value></data>
   <data name="Plugins_Kit_Save" xml:space="preserve"><value>Plugin Kitta waqaychay…</value></data>
   <data name="Plugins_Kit_Note" xml:space="preserve"><value>Sapa verbomanta, eventomanta, configuración layamantapas huk guía, C# pluginpaq huk build script, kikin pluginllataq AutoHotkey, Python, PowerShell nisqapaqpas.</value></data>
@@ -1897,6 +2498,11 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Automation_Ask_TurnsOn_Format" xml:space="preserve"><value>Hap'ichin: {0}</value></data>
   <data name="Automation_Ask_Setting_Format" xml:space="preserve"><value>“{0}” t'ikray</value></data>
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>“{0}” ñit'iy</value></data>
+  <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>{0} qamman {1} nisqata rikuchiyta munan</value></data>
+  <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>{0} nisqapi.</value></data>
+  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>{0} PadForge nisqawan {1} nivelpi llamk'ananta saqinkichu?</value></data>
+  <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Firmasqa: {0}.</value></data>
+  <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>PadForge mana riqsiyta atisqan programawan qallarichisqa.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>{0} nisqata {1} nisqaman churan</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Redpi uyarin, chayrayku huk dispositivokuna kay PC-man chayayta atinku.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Head Tracking-pa UDP yaykuynin</value></data>
@@ -1911,20 +2517,40 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Automation_Prompt_Import_Title" xml:space="preserve"><value>Huk perfilta apamuy</value></data>
   <data name="Automation_Prompt_Import_Description" xml:space="preserve"><value>Huk programamanta perfil archivota importay, chaymanta ima chayamusqanta qhaway.</value></data>
   <data name="Automation_Asked_Repeated_Format" xml:space="preserve"><value>{0}, kutikuna: {1}</value></data>
+  <data name="Automation_Library_AutoHotkey" xml:space="preserve"><value>AutoHotkey v2</value></data>
+  <data name="Automation_Library_AutoHotkey_Filter" xml:space="preserve"><value>AutoHotkey v2 scriptkuna (*.ahk)|*.ahk</value></data>
+  <data name="Automation_Library_Python" xml:space="preserve"><value>Python</value></data>
+  <data name="Automation_Library_Python_Filter" xml:space="preserve"><value>Python scriptkuna (*.py)|*.py</value></data>
+  <data name="Automation_Library_PowerShell" xml:space="preserve"><value>PowerShell</value></data>
+  <data name="Automation_Library_PowerShell_Filter" xml:space="preserve"><value>PowerShell módulokuna (*.psm1)|*.psm1</value></data>
+  <data name="Automation_Request_Allow" xml:space="preserve"><value>Saqiy</value></data>
+  <data name="Automation_Request_Deny" xml:space="preserve"><value>Ama saqiychu</value></data>
+  <data name="Automation_Request_NotNow" xml:space="preserve"><value>Mana kunanchu</value></data>
+  <data name="Automation_Request_Show" xml:space="preserve"><value>Rikuchiy</value></data>
+  <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Paso {0} / {1}.</value></data>
+  <data name="Automation_Pointer_ClickToGoOn" xml:space="preserve"><value>Chayta ñit'iy qatinaykipaq.</value></data>
+  <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>{0} nisqata kichay.</value></data>
+  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>More nisqata kichay.</value></data>
+  <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>{0} nisqata akllay.</value></data>
+  <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Maskana cajata ch'uyanchay.</value></data>
   <data name="Automation_Request_From_Format" xml:space="preserve"><value>{0} nisqamanta</value></data>
   <data name="Automation_Request_FromClaimed_Format" xml:space="preserve"><value>{1} nisqamanta, “{0}” sutichakuq</value></data>
   <data name="Automation_Request_FromClaimedOnly_Format" xml:space="preserve"><value>“{0}” sutichakuq programamanta</value></data>
   <data name="Automation_Request_FromUnknown" xml:space="preserve"><value>Windows mana sutichasqan programamanta</value></data>
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>astawan: {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} ukhupi mana kutichiqtiykiqa, mana nisqa hina kanqa.</value></data>
   <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Update Now nisqa comunidadpa control base de datosninta (SDL_GameControllerDB) GitHub nisqamanta, utaq More ukhupi churasqa direcciónmanta uraykachin, configuración archivopitaq kay PadForge versiónpa mana kapuqnin asignaciónkunata waqaychan. Chaylla llamk'achikunku. Huk direcciónmantaqa musuq asignaciónkunallata waqaychan. Musuq asignaciónqa ñawpaqtaqa SDL nisqa gamepad hina utaq mana ima tipoyuq hina willasqan, mana imapas gamepad hina ñawinchasqan, mana asignasqa, mana Force Raw Joystick Mode nisqapi kaq controlpaqlla llamk'achikun. Llamk'achisqaña kaqtinqa, control asignasqa kaqtinpas llamk'achikullanpuni. Ñawpaqman kutichiyqa uraykachisqa asignaciónkunata qichun, Maymanta uraykachina nisqatataq comunidadpa archivonman kutichin, hamuq Update Now nisqataq chayta uraykachinqa. More ukhupi kaq kikiyki filakunaqa qhipakunku.</value></data>
+  <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Musuqyachichkan…</value></data>
   <data name="ControllerDatabase_BuiltIn_Format" xml:space="preserve"><value>Ukhupi: {0} asignaciónkuna, comunidadpa {1} copian.</value></data>
   <data name="ControllerDatabase_BuiltInUpdated_Format" xml:space="preserve"><value>Ukhupi: {0} asignaciónkuna, comunidadpa {1} copian. {2} uraykachisqa: musuq filakuna {3}, t'ikrasqa {4}.</value></data>
   <data name="ControllerDatabase_BuiltInUpdatedFrom_Format" xml:space="preserve"><value>Ukhupi: {1} asignaciónkuna, comunidadpa {2} copian. {3} {4} nisqamanta uraykachisqa: musuq filakuna {0}.</value></data>
   <data name="ControllerDatabase_BuiltInUpdatedFrom_One_Format" xml:space="preserve"><value>Ukhupi: {1} asignaciónkuna, comunidadpa {2} copian. {3} {4} nisqamanta uraykachisqa: {0} musuq fila.</value></data>
   <data name="ControllerDatabase_NothingChanged" xml:space="preserve"><value>Comunidadpa base de datosninqa qhipa musuqyachiymanta mana t'ikrakunchu.</value></data>
   <data name="ControllerDatabase_NothingChangedAt_Format" xml:space="preserve"><value>{0} nisqapi kaq archivoqa qhipa musuqyachiymanta mana t'ikrakunchu.</value></data>
+  <data name="ControllerDatabase_Refused" xml:space="preserve"><value>PadForge nisqaqa uraykachisqata mana chaskirqanchu, suyasqan control base de datos mana kasqanrayku. Mana imapas t'ikrakurqanchu.</value></data>
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>counts</value></data>
+  <data name="Mapping_MouseTravelCentering_Off" xml:space="preserve"><value>Wañuchisqa</value></data>
   <data name="Mapping_MouseTravelCentering_Telemetry" xml:space="preserve"><value>Telemetríamanta</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Sapa kuti</value></data>
   <data name="Mapping_MouseTravelSteer_Held" xml:space="preserve"><value>Hap'ishaqtin, chawpiman kutin</value></data>
@@ -1941,16 +2567,147 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Control virtualkuna kunallan hap'ichikurqanchus utaq wañuchikurqanchus, atajomanta utaq macromanta.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>{0} nisqap yapasqan.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>{0} nisqap configuraciónninkuna</value></data>
+  <data name="Plugins_Input_Pick" xml:space="preserve"><value>Akllay</value></data>
+  <data name="Plugins_Input_Press" xml:space="preserve"><value>Huk botonta ñit'iy…</value></data>
+  <data name="Plugins_Input_None" xml:space="preserve"><value>Mana akllasqachu</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Llamk'achkan.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Llamk'achkan, makiwan.</value></data>
+  <data name="Plugins_TC_WhatMoves" xml:space="preserve"><value>Ima kuyun</value></data>
+  <data name="Plugins_TC_WhatMoves_Both" xml:space="preserve"><value>Palancakuna, gatillokunapas</value></data>
+  <data name="Plugins_TC_WhatMoves_Sticks" xml:space="preserve"><value>Palancakuna</value></data>
+  <data name="Plugins_TC_WhatMoves_Triggers" xml:space="preserve"><value>Gatillokuna</value></data>
+  <data name="Plugins_TC_Pattern_Circle" xml:space="preserve"><value>Muyu</value></data>
+  <data name="Plugins_TC_PressButtons" xml:space="preserve"><value>Botonkunata ñit'iy</value></data>
+  <data name="Plugins_TC_TurnDpad_Help" xml:space="preserve"><value>Chay kikin rayku.</value></data>
+  <data name="Plugins_TC_Controllers" xml:space="preserve"><value>Controlkuna</value></data>
+  <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Makiwan</value></data>
+  <data name="Plugins_TC_ByHand_Help" xml:space="preserve"><value>Kuyuyta sayachin. Uraypi entradankunata mousewan churay.</value></data>
+  <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Lluq'i palanca</value></data>
+  <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Paña palanca</value></data>
+  <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Lluq'i gatillo</value></data>
+  <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Paña gatillo</value></data>
+  <data name="Plugins_More_Hint" xml:space="preserve"><value>Plugin kit, akllasqayki pluginpa registronpas</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Grabaciónta marcay</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Hap'ishaqtin, kikinpi qhipakun</value></data>
+  <data name="Mapping_MouseSpeedSensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
+  <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>Chawpiman kutiy</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Kamachiy qallarisqan chiqapi qallariy</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Steer Input kaqtin, palancaqa punterop kamachiy qallariqtin kasqan chiqamanta tupun, imaynan celularpa pantallanpi palanca ruk'ana churakusqan chiqapi qallarin hina. Wañusqa kaqtin, punterop monitorninpa chawpinmanta tupun.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
+  <data name="Mapping_Preview_Moving" xml:space="preserve"><value>Ñawpaq qhawaypi. Mouseniykita kuyuchiy.</value></data>
+  <data name="Mapping_Preview_Right" xml:space="preserve"><value>{0}% pañaman</value></data>
+  <data name="Mapping_Preview_Left" xml:space="preserve"><value>{0}% lluq'iman</value></data>
+  <data name="Mapping_Preview_Up" xml:space="preserve"><value>{0}% wichayman</value></data>
+  <data name="Mapping_Preview_Down" xml:space="preserve"><value>{0}% urayman</value></data>
+  <data name="Mapping_Preview_Center" xml:space="preserve"><value>chawpi</value></data>
+  <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>{0} hap'isqa kachkaqtin kuyun.</value></data>
   <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controlkuna hap'ichisqa utaq wañuchisqa</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Pantallaqa mana tinkisqa asignasqa dispositivokunata Dispositivokuna paginap rikuchisqan sutikunawan willan, mana mayqinpas pisiqtintaq Tukuy tinkisqa nin.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlayqa mana tinkisqa asignasqa dispositivokunata Dispositivokuna paginap rikuchisqan sutikunawan willan, mana mayqinpas pisiqtintaq Tukuy tinkisqa nin.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Pantalla overlay {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Overlayta yapay</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Mana ima rikch'aypas akllasqachu.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Mana DualShock 4 utaq DualSense lightbar llimp'i rikuchinapaq kanchu.</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Llapan overlaykuna</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Touch Controllerta llank'ashaq perfilpi hap'ichin utaq wañuchin. Touch Controller paginapi wakichiy.</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Kay macro hap'isqa kashaptin Touch Controllerpa padninta rikuchin. Touch Controller paginapi wakichiy.</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Botonkuna</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Palancakuna</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Lluq'i palanca</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Paña palanca</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Gatillokuna</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Tukusqa</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Ñit'iy</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etiqueta</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Kay pantallaman tupachisqa. Kaypi churanaykipaq huk controlta kuyuchiy.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Ñawpaqta hukllatapas controlta yapay.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Huk padpiqa {0} controllakama kan.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Padqa mana waqaychasqachu karqan.</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Perfilta importay</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, huk {1} archivo.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>{0} perfilman tukun.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Importay</value></data>
+  <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Kay archivoqa mana PadForge llank'achiyta atinan imatapas asignanchu.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Kay perfilta cargasqayki qhipata, controlniykita Dispositivokuna paginapi slotninkunaman asignay.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Perfilkuna</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge chay archivota mana ñawiriyta atirqanchu.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Chay archivoqa perfilpaq nisyu hatun.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Chay archivoqa mana PadForge, reWASD, DS4Windows utaq DSX perfilchu.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge kay entradata mana riqsinchu: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge kay salidata mana riqsinchu: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-pa mana chay hina comandon kanchu: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Virtual controlpa mana chay hina botonnin kanchu: {0}</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Palancapa jitter, chhapchiyninpas mana pasamurqanchu.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge iskay palancata ñawirin, kaytaq kimsa kaqta sutichan.</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Kay configuraciónqa mana pasamurqanchu: {0}</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Sub-menúnkuna huk anillopi aswan slotkunaman tukurqan.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kuyuy velocidad utaq flick mana pasamurqanchu.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Kaykunaqa mana pasamurqanchu. Kuyuy &amp; Llamiy ukhupi churay.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX kayta {0} hina waqaychan, manataq numeronkuna ima niyta munasqanta willanchu.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX kaypaq mana unidadta qunchu, chaymi PadForge kikin unidadninta llank'achin.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX mana {0} configuracionnin ima ruwasqanta willanchu, chaymi PadForge kikinpata llank'achin.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX mana kay hina bindingta qillqanchu, chaymi archivoqa DSX hawapi cambiasqa karqan.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Mana mayqin publicasqa DSX perfilpas {0} llank'achinchu, chaymi PadForge mana ima ruwasqanta yachanchu.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge app configuracionninpi {0} waqaychan, mayqin perfilmanta hawapi.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Capa {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Gatillokuna: {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Programata qallarichiy</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} rango</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Importasqa perfil</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Importasqa macro</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>llamiy</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>hap'iy</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>iskay kuti llamiy</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Lluq'i gatillop efecton</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Paña gatillop efecton</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Botón asignación {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Elemento {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Control</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Kikin salidankunata waqaychan</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>{0} nisqaman</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Cargakuptin {0} slotninkunaman asignan.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Botonninkuna ñit'isqa kaptin kaykunata purichinku: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Perfil atajo</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Perfil atajo: {0}</value></data>
+  <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Sasachakuy grabación</value></data>
+  <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Grabayta qallariy utaq sayachiy</value></data>
+  <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Grabaciónta marcay</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>Desplazamiento X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Desplazamiento Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>Desplazamiento X ñawpaqman kutichiy</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Desplazamiento Y ñawpaqman kutichiy</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Qatiq ñit'iykama</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1}-manta {2}%-kama</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Llamp'u aysay</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Hunt'a aysay</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Cargakuptin kay programata qallarichin: {0}.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-pa mana chay hina configuracionnin kanchu: {0}</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Rak'isqa</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Tecladota wisq'ay</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Tecladota kuyuchinapaq aysay</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Teclakuna</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Espacio</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Qillqay</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Lluq'iwan qillqay</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Pañawan qillqay</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Espacio</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Wisq'ay</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Símbolokuna</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Cursor</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Yuyaychay</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Hap'iy: mayúsculakuna</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Hap'iy: númerokuna</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Hap'iy: teclakuna</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Hap'iy: kuyuchiy</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teclado</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Rikuchiy utaq pakay</value></data>
   <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ñawpaqnin</value></data>
@@ -1960,6 +2717,33 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (kay PC-pi mana kanchu)</value></data>
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Símbolokunap p'anqan</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Símbolokunap p'anqanta ñawpaqman kutichiy</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Pantallapi teclado</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Teclata qillqay</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Espacio</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Wisq'ay</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Símbolokunap paginan</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Cursorta lluq'iman</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Cursorta pañaman</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Hanaqman kuyuchiy</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Uraman kuyuchiy</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Lluq'iman kuyuchiy</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Pañaman kuyuchiy</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Yuyaychay {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Tecladota kuyuchiy (hap'iy)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Lluq'i kuskanwan qillqay</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Paña kuskanwan qillqay</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Hanaq flecha</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Ura flecha</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Lluq'i flecha</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Paña flecha</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Mayúsculakuna símbolokunapas (hap'iy)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Númerokuna corchetekunapas (hap'iy)</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, lluq'i maki</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, paña maki</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Puntero {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Puntero {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Puntero {0} llamiy</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Puntero {0} clic</value></data>
   <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (kay ranurapi mana kanchu)</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Wañusqa. Mana ni mayqin programa PadForge nisqaman chayayta atinchu.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} hinallataq {1}</value></data>
@@ -1978,7 +2762,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Configuración archivonta kichay</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Waqaychasqa. {0} nisqapi, {1} nisqata {2} ukhupi yapay.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} nisqaqa manaraq configuración archivoyuqchu. Yapay hukta ruwan.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge nisqaqa kay PC-pi mana tarinchu ni mayqin asistente programata, ruwaqnin Windows nisqapi churanata qillqasqanta. More ukhupi Copy Settings mayqin hukpaqpas llamk'an.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge nisqaqa kay PC-pi mana tarinchu ni mayqin asistente programata, ruwaqnin Windows nisqapi churanata qillqasqanta. More ukhupi Configuraciónta copiay nisqa mayqin hukpaqpas llamk'an.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge nisqaqa mana asistente programakunata qhawayta atirqanchu: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Mana yapasqachu.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Yapasqa.</value></data>
@@ -1989,7 +2773,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_State_SkillMissing" xml:space="preserve"><value>Yapasqa, mana PadForge skillniyuq.</value></data>
   <data name="Extras_Automation_State_SkillNewer" xml:space="preserve"><value>Yapasqa. PadForge skillninqa aswan musuq PadForge nisqamanta hamun.</value></data>
   <data name="Extras_Automation_State_UploadOnly" xml:space="preserve"><value>Skillkunataqa wicharichisqa hinalla chaskin.</value></data>
-  <data name="Extras_Automation_State_OffNote" xml:space="preserve"><value>Yapasqa asistentekunaqa Automation hap'ichisqa kaqtin PadForge nisqaman chayanku.</value></data>
+  <data name="Extras_Automation_State_OffNote" xml:space="preserve"><value>Yapasqa asistentekunaqa Automatización hap'ichisqa kaqtin PadForge nisqaman chayanku.</value></data>
   <data name="Extras_Automation_State_Adding" xml:space="preserve"><value>Yapachkan…</value></data>
   <data name="Extras_Automation_State_Removing" xml:space="preserve"><value>Urquchkan…</value></data>
   <data name="Extras_Automation_State_Updating" xml:space="preserve"><value>Musuqyachichkan…</value></data>
@@ -1999,14 +2783,23 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge nisqaqa kay programamanta qichusqa. Skillninqa qhipakun, {0} nisqa kikin carpetamanta skillkunata ñawinchasqanrayku.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge nisqaqa mana {0} nisqapi kaq configuraciónta ñawinchayta atinchu, chayrayku mana yachanchu PadForge yapasqa kasqanta utaq mana.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Yapasqa. PadForge nisqaqa mana skill carpetanta ñawinchayta atirqanchu.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Huk asistentekuna</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Configuraciónta copiay</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Huk willakuyta copiay</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Copiasqa.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Mana copiasqachu. Windows mana PadForge nisqata portapapelesta llamk'achiyta saqirqanchu.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Saqisqa programakuna</value></data>
-  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Read utaq aswan munaq programaqa huk kutillata tapun, ñawpaq kuti tinkikuspa, mañakusqan nivelta chaskintaq, hanaq nivelkama. Hanaqpi yapasqayki asistenteqa chaywan saqisqaña.</value></data>
+  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Ñawinchay utaq aswan munaq programaqa huk kutillata tapun, ñawpaq kuti tinkikuspa, mañakusqan nivelta chaskintaq, hanaq nivelkama. Hanaqpi yapasqayki asistenteqa chaywan saqisqaña.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Kunan tinkisqa.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Qhipa kuti llamk'achisqa: {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Manaraq llamk'achisqachu.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Tinkisqa: {0}. Automation kichanapaq click ñit'iy.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kay PC-pi: {0}. Webmanta: {1}. Automation kichanapaq click ñit'iy.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Webmanta tinkisqa: {0}. Automation kichanapaq click ñit'iy.</value></data>
+  <data name="SdlMapping_Title" xml:space="preserve"><value>SDL asignación</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Maymanta</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Huk gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Huk joystick. SDL nisqaqa mana chaypaq asignacionniyuqchu.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Huk joystick. PadForge nisqaqa raw ñawinchan, chayrayku SDL nisqap asignacionninqa mana llamk'achikunchu.</value></data>
@@ -2022,7 +2815,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="SdlMapping_From_Yours_Format" xml:space="preserve"><value>Qampa, yapasqa {0}</value></data>
   <data name="SdlMapping_Copy" xml:space="preserve"><value>SDL Mapping nisqata copiay</value></data>
   <data name="SdlMapping_CopyTip" xml:space="preserve"><value>Dispositivop asignacionninta portapapelesman churan comunidadpa base de datosninpa huk filan hina, dispositivop ID nisqanwan, checksum versiónpas ceroman churasqa.</value></data>
-  <data name="SdlMapping_Paste" xml:space="preserve"><value>SDL Mapping nisqata ch'aqtay…</value></data>
+  <data name="SdlMapping_Paste" xml:space="preserve"><value>SDL asignación nisqata ch'aqtay…</value></data>
   <data name="SdlMapping_PasteTip" xml:space="preserve"><value>Kay dispositivopaq huk filata chaskin, qhawan, qampa hina waqaychan, chayllataq churan.</value></data>
   <data name="SdlMapping_Find" xml:space="preserve"><value>Huk asignaciónta maskay…</value></data>
   <data name="SdlMapping_FindTip" xml:space="preserve"><value>PadForge nisqap apasqan sapa filata sutinmanta maskan, akllasqaykitataq kay dispositivoman churan, ID-nkuna hukniray kaq clonpaq.</value></data>
@@ -2069,6 +2862,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="SdlMappingDialog_FindTitle_Format" xml:space="preserve"><value>{0} nisqapaq huk asignaciónta maskay</value></data>
   <data name="SdlMappingDialog_GuessTitle_Format" xml:space="preserve"><value>{0} nisqapaq huk diseñota yuyaykuy</value></data>
   <data name="SdlMappingDialog_AddTitle" xml:space="preserve"><value>Archivomanta utaq portapapelesmanta filakunata yapay</value></data>
+  <data name="SdlMappingDialog_Paste" xml:space="preserve"><value>Ch'aqtay</value></data>
   <data name="SdlMappingDialog_OpenFile" xml:space="preserve"><value>Huk archivota kichay…</value></data>
   <data name="SdlMappingDialog_FileFilter" xml:space="preserve"><value>Asignación archivokuna (*.txt)</value></data>
   <data name="SdlMappingDialog_FileTooLarge" xml:space="preserve"><value>Archivoqa 4 MB nisqamanta aswan hatun. Comunidadpa tukuy archivonqa yaqa 0.6 MB.</value></data>
@@ -2096,8 +2890,9 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Kayqa {0} imayna ñawinchakusqanta t'ikran. Mana ima controlpipas kanchu, chayrayku mana ima filapas t'ikrakunchu.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>{0} nisqata ñawinchaq perfil atajokunaqa churasqa entradankunata waqaychanku.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Filaqa PadForge.xml nisqapi qampa hina waqaychakun, kay dispositivopaqtaq tukuy huk fuentekunamanta atipan. Ñuqaqta urquy mawk'a filata mawk'a filakunatapas kutichin.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Filakunaqa PadForge.xml nisqapi qampa hina waqaychakun, dispositivonkupaqtaq tukuy huk fuentekunamanta atipanku. Controller Database filap More ukhunpi Pichay chaykunata urqun.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Filakunaqa PadForge.xml nisqapi qampa hina waqaychakun, dispositivonkupaqtaq tukuy huk fuentekunamanta atipanku. Controlkunap base de datosnin nisqa filap More ukhunpi Pichay chaykunata urqun.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows nisqapaq {0:N0} fila.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windowspaq {0:N0} fila.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Tukuy {0:N0} yapakunqa. PadForge nisqaqa {1:N0} filaykikama waqaychan.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Yapakunqa. PadForge nisqaqa {1:N0} filaykikama waqaychan.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Kunan {0:N0} filayki waqaychasqa, chayrayku kaykunamanta {1:N0} yapakunqa, {2:N0} mana yapakunqachu.</value></data>
@@ -2116,11 +2911,14 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="SdlMappingDialog_Refused_NoBindings" xml:space="preserve"><value>Filaqa mana ima controlwanpas tinkinchu.</value></data>
   <data name="Settings_More_ControllerDatabase" xml:space="preserve"><value>Maymanta uraykachin, kikiyki filakuna</value></data>
   <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Filaykikuna</value></data>
-  <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Kaypi yapasqayki filakuna, utaq dispositivop SDL Mapping tarjetanpi ch'aqtasqaykikuna, dispositivonkupaq tukuy huk fuentekunamanta atipanku, ñawpaqman kutichiypipas qhipakunku.</value></data>
+  <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Kaypi yapasqayki filakuna, utaq dispositivop SDL asignación tarjetanpi ch'aqtasqaykikuna, dispositivonkupaq tukuy huk fuentekunamanta atipanku, ñawpaqman kutichiypipas qhipakunku.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Archivomanta utaq portapapelesmanta filakunata yapay…</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Manaraq kanchu.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Chaylla llamk'achikun.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Maymanta uraykachina</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS nisqalla. Mana comunidadpa direcciónninmanta kaqqa, PadForge nisqaqa musuq filakunallata hap'in.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Cambiay…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Comunidadpa archivonta llamk'achiy</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Webpi asistentekuna</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
   <data name="Web_Tunnel_None" xml:space="preserve"><value>Mana imapas</value></data>
@@ -2143,6 +2941,8 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Web_Helper_Retrying_Format" xml:space="preserve"><value>PadForge nisqap web yanapaqninqa sayarqan ({0}). PadForge nisqaqa qallarichiyta kallpachakuchkallanpuni.</value></data>
   <data name="Web_Address_Label" xml:space="preserve"><value>Dirección</value></data>
   <data name="Web_Address_None" xml:space="preserve"><value>Manaraq público direcciónchu kan.</value></data>
+  <data name="Web_Address_AddToClaude" xml:space="preserve"><value>Claude nisqaman yapay</value></data>
+  <data name="Web_Address_Copied" xml:space="preserve"><value>Copiasqa.</value></data>
   <data name="Web_Accept_Label" xml:space="preserve"><value>Musuq web asistenteta chaskiy</value></data>
   <data name="Web_Accept_Start" xml:space="preserve"><value>Chaskiyta qallariy</value></data>
   <data name="Web_Accept_Stop" xml:space="preserve"><value>Chaskiyta sayachiy</value></data>
@@ -2179,6 +2979,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Instalachkan…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge nisqaqa mana qhawayta atirqanchu: {0}</value></data>
   <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Instalay PadForge nisqap bibliotecanta chay simi tarinan chiqaman churan. Chayta cargaq scriptqa dispositivokunata ñawinchan, asignaciónkunatataq hanaq nivelpi kamachin.</value></data>
+  <data name="Extras_More_Scripts" xml:space="preserve"><value>Bibliotecata maypipas waqaychay</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Instalasqa copiakuna</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Tukuyta urquy</value></data>
   <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>Urqusqa.</value></data>
@@ -2187,9 +2988,19 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge nisqap bibliotecanqa {0} nisqapaq mana instalasqachu.</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Carpetapi rikuchiy</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} qallarirqan, ichaqa manapuni PadForge nisqawan tinkikurqanchu.</value></data>
+  <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Qallarisqanmanta huk minuto qhipanta tukurqan, mana hayk'aqpas PadForge nisqaman tinkikurqanchu</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>T'ikrasqa</value></data>
+  <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge nisqaqa allinchaykunanta mana ñawinchayta atirqanchu: {0}.</value></data>
+  <data name="Plugins_Log_Silent" xml:space="preserve"><value>Huk minuto qhipanta mana imatapas nispa tukurqan</value></data>
+  <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Llamk'achkaqtin archivonqa t'ikrakurqan</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Dirección</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge nisqaqa 2,048 caracterkama direcciónta chaskin, https:// nisqawan qallariqta, huk hostta sutichiqta, default puertopi, mana usuariop sutinniyuq, contraseñayuq, # qhipan partiyuqpas.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Webmanta PadForge nisqaman chayay</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Webmanta PadForge-ta aypayta munankichu?</value></data>
+  <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Hap'ichiy</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} kay redpi, {1} nisqamanta</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>Kay redmanta PadForge nisqaman chayay</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Kay redmanta PadForge-ta aypayta munankichu?</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Puerto</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>T'ikray…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Waqyakuna llavenkunapas kay redta mana cifrasqa chimpanku. Kay puertopaq PadForge ruwasqan Firewall de Windows reglaqa privado redkunallata sutichin.</value></data>
@@ -2202,20 +3013,91 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Net_Keys_Label" xml:space="preserve"><value>Kay redpi asistentekuna</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Llavinqa {1} ruwasqa, qhipa kuti llamk'achisqa {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Llavinqa {1} ruwasqa, manaraq llamk'achisqachu.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>kunan p'unchaw {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Red asistenteta yapay…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Red asistenteta yapay</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Huk PC-ta utaq asistententa sutichay, ima ruwayta atinantataq akllay. Chaymanta PadForge llavenninta ruwan.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Suti</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Nivel</value></data>
+  <data name="Net_Add_Make" xml:space="preserve"><value>Llavita ruway</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Sutinta churay.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge {0} red llavellakama waqaychan. Ñawpaqta hukta revocay.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} nisqap llavin</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Llavi</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Pipaq</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Mayqin huk hostpas</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Ima ch'aqtana</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Huk PC-pi terminalpi purichiy.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Cabecera</value></data>
+  <data name="Net_Key_Done" xml:space="preserve"><value>Tukusqa</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Puertota t'ikray</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>1024 nisqamanta 49151 nisqakama huk puertota akllay. Sapa asistentep waqaychasqa direcciónnin puertota sutichan, chayrayku t'ikrasqa qhipaman sapankata hukmanta yapay.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>1024 nisqamanta 49151 nisqakama huk puertota qillqay.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Chayay</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Tukuy PadForge</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Dispositivokunata akllay…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Kikin dispositivonkunata, {0} nisqatawan kamachin. Tukuy dispositivokunata ñawinchallantaq.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Kikin dispositivonkunallata kamachin. Tukuy dispositivokunata ñawinchallantaq.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Línea de comandosmanta kamachiykunaqa PadForge nisqaman chayallantaq, tukuy programakunapaq hina.</value></data>
+  <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Kikin dispositivonkunallata purichiyta mañakun.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Huk kutillata mañakun. Automation paginapi qhichuyta utaq aypayninta cambiayta atinki.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Dispositivokunata akllay</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Dispositivokuna paginapi mana dispositivokuna kanchu.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Hukta ruway</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>Túnel ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Chaymanta kay tunnelta ChatGPT-pi yapay.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT-ta kichay</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge nisqaqa llavita qampaqlla cifrasqata waqaychan. Ch'usaq caja qunqachin. ChatGPT nisqaqa hanaq nivelpi llamk'an.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Llaveqa mana waqaychasqachu karqan: Windows mana qampaq encriptayta atirqanchu. Yapamanta pegay.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Huk dispositivomanta kutichiy</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Huk dispositivota emparejay…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>{0} emparejasqa.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>kunan p'unchaw {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Mana sutiyuq dispositivo</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Huk dispositivota emparejay</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Dispositivopa cámaranwan escaneanapaq código</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Pantalla capturamanta pakasqa, chaymi qamlla escaneayta atinki.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Utaq dispositivopi {0} kichay, kay códigotataq qillqay:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Códigoqa huk kutilla llank'an, {0} kama. Pichqa pantasqa intento wisq'an, QR códigotaq llank'allanpuni.</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Paginaqa mana kicharikuyta atinchu: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Kay PC-qa mana privado redpi direcciónniyuqchu.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Códigoqa tukukurqan. Huk dispositivota emparejay musuqta ruwan.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge {0} red llavellakama waqaychan. Ñawpaqta chayta revocay.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Energía waqaychaq</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Equilibrasqa</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Utqay</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Aswan utqay</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Máximo</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Kay PC-paq akllasqa</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Kay PC-paq akllasqa, kikinmanta.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Kay PC-paq akllasqa, kikinmanta: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Kay PC-paq yapamanta akllasqa.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Kay PC-paq yapamanta akllasqa: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Kay PC-paq manaraq mayqin nivelpas akllasqachu.</value></data>
+  <data name="Settings_PollingPickTail" xml:space="preserve"><value>Aswan hatun ratekuna aswan utqaylla kutichinku, aswan procesador tiempotataq llank'achinku.</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Imayna akllasqa karqan</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Imayna akllasqa kasqanta pakay</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Hukmanta akllay</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kay PC-paq akllay</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesador</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge nisqaqa mana plugin kitta waqaychayta atirqanchu.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ruwasqakuna {0}.txt</value></data>
+  <data name="Extras_Plugins_Title" xml:space="preserve"><value>Pluginkuna</value></data>
+  <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Pluginkunata llamk'achiy</value></data>
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
+  <data name="Plugins_Missing_NotRunning" xml:space="preserve"><value>Llamk'achkaqtin, allinchaykunanqa kaypi rikhurin.</value></data>
+  <data name="Plugins_Missing_None" xml:space="preserve"><value>Mana ima allinchaytapas willanchu.</value></data>
+  <data name="Plugins_Missing_NotConnected" xml:space="preserve"><value>PadForge nisqaman tinkikuqtinña, allinchaykunanqa kaypi rikhurin.</value></data>
+  <data name="Plugins_State_NeverConnected_Format" xml:space="preserve"><value>Qallarirqan, ichaqa PadForge nisqaman mana hayk'aqpas tinkikurqanchu. {0} segundo qhipanta wakmanta qallarinqa.</value></data>
+  <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Qallarirqan, ichaqa PadForge nisqaman mana hayk'aqpas tinkikurqanchu. {0} segundo qhipanta wakmanta qallarinqa.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nisqaqa mana ruwayta atirqanchu huk copialla llamk'ananpaq llaveta, chayrayku mana qallarirqanchu.</value></data>
+  <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Controlkunap base de datosnin</value></data>
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge nisqaqa GitHub nisqap kutichiyninta mana chaskirqanchu. Mana imapas t'ikrakurqanchu.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge nisqaqa {0} nisqamanta kutichiyta mana chaskirqanchu. Mana imapas t'ikrakurqanchu.</value></data>
+  <data name="Settings_HidHideOptions" xml:space="preserve"><value>HidHide opcionkuna</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>bibliotecanta tarirqan, mana llamk'achiyta atirqanchu, diagnóstico logtaq imarayku kasqanta nin</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Huk sistemakunapaq {0:N0} filaqa saqisqa.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows mana qallarichirqanchu.</value></data>
@@ -2231,16 +3113,39 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge nisqaqa mana Python tarinchu: mana ni mayqinpas registrasqachu, Microsoft Store nisqamanta instalasqachu, py launcher nisqawan listasqachu, PATH nisqaykipipas kanchu.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge tarisqan mana ni mayqin Python {0} segundopi kutichirqanchu.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Llamk'ayqa mana PadForge yachasqan razónta qurqanchu.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Mana ima padpas akllasqachu. Pads nisqapi hukta akllay, utaq Musuq pad nisqawan hukta ruway.</value></data>
+  <data name="Devices_ScriptId" xml:space="preserve"><value>Script ID</value></data>
+  <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Scriptkunaqa controlninkunata {0} sutichanku.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Mana ima padpas akllasqachu. Padkuna nisqapi hukta akllay, utaq Musuq pad nisqawan hukta ruway.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motorqa sayachisqa. Padqa motor qallariqtin rikhurinqa.</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>pantalla {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padkuna</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Manaraq padkuna kanchu. Musuq pad nisqaqa huk qallariqmanta hukta ruwan, pantallapitaq Arrange nisqata kichan.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Musuq pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Rikuchisqa pad</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Sapa perfilqa kikinpa kaqninta waqaychan. Musuq pad nisqawan ruwasqa padqa rikuchisqa pad kapun.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Mana imapas</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Urqusqa pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Padpa sutin</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Iskaychasqa</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Padta urquy</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” nisqata urquymankichu? Kay perfilkuna rikuchinku: {1}. Chaymantaqa mana ima padtapas rikuchinqankuchu.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etiquetakuna</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Qillqasqa hina</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Mana imapas</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Asignacionta qatiy</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Musuq palancakuna</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Musuq pad nisqa, Arrange nisqa ima kaykunata musuq palancakunaman, D-padkunamanpas qunku. Churasqa controlqa kikinpa kaqninta waqaychan, chaytaqa Arrange nisqa t'ikran.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Grabacionkunamanta pakay</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Padqa [Dispositivokuna] nisqapi Touch Controller filam, ima controlpas hina asignasqa.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) ima huk controlpa [Macrokuna &amp; Menúkuna] nisqanpi ruwaykuna kanku.</value></data>
+  <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatización</value></data>
+  <data name="Extras_Automation_Switch" xml:space="preserve"><value>Hawa programakunata saqiy</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Hunt'a gamepad</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Carrerakunapaq pad</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Pakay</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Padta t'ikray</value></data>
 </root>

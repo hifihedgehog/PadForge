@@ -69,6 +69,11 @@
   <data name="Common_Refresh" xml:space="preserve"><value>Mbopyahu</value></data>
   <data name="Common_Copy" xml:space="preserve"><value>Monguatia</value></data>
   <data name="Common_Paste" xml:space="preserve"><value>Mboja</value></data>
+  <data name="Common_Rename" xml:space="preserve"><value>Emoambue téra</value></data>
+  <data name="Common_On" xml:space="preserve"><value>Hendy</value></data>
+  <data name="Common_Off" xml:space="preserve"><value>Ogue</value></data>
+  <data name="Common_More" xml:space="preserve"><value>Hetave</value></data>
+  <data name="Common_SeeAll" xml:space="preserve"><value>Ehecha opaite</value></data>
   <data name="Common_Installed" xml:space="preserve"><value>Mohendapyre</value></data>
   <data name="Common_NotInstalled" xml:space="preserve"><value>Noñemohendái</value></data>
   <data name="Common_NotAvailableOnArm64" xml:space="preserve"><value>Ndaipóri ARM64-pe</value></data>
@@ -81,10 +86,13 @@
   <data name="Common_Stop" xml:space="preserve"><value>Mombyta</value></data>
   <data name="Common_Start" xml:space="preserve"><value>Emoñepyrũ</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Mopotĩ</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Mbotuichave</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Momichĩve</value></data>
   <data name="Common_None" xml:space="preserve"><value>Mba'eve</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>min</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>segundo</value></data>
+  <data name="Common_MinutesZeroNever" xml:space="preserve"><value>minuto (0 = araka'eve)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
 
@@ -98,8 +106,18 @@
   <!-- ═══ MainWindow ═══ -->
   <data name="Main_ShuttingDown" xml:space="preserve"><value>Oñembotyhína PadForge…</value></data>
   <data name="Main_StartingUp" xml:space="preserve"><value>Oñepyrũhína PadForge…</value></data>
+  <data name="AddController_Title" xml:space="preserve"><value>Embojoapy peteĩ mando</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>Hechauka PadForge</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Motor opyta</value></data>
+  <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} ndojoajuvéima</value></data>
+  <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} ndojoajuvéima. {1} ndoguerekovéima mba'e'oka.</value></data>
+  <data name="Main_DeviceConnected_Format" xml:space="preserve"><value>{0} ojoaju</value></data>
+  <data name="Main_DeviceConnectedBattery_Format" xml:space="preserve"><value>{0} ojoaju, batería {1}%</value></data>
+  <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>{0} mba'e'oka ndojoajuvéima: {1}</value></data>
+  <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>{0} mba'e'oka ojoaju: {1}</value></data>
+  <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>{0} ojei {1} jey peteĩ minuto ryepýpe</value></data>
+  <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} ou jey</value></data>
+  <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>{0} mba'e'oka ou jey: {1}</value></data>
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox ({0} peve)</value></data>
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation ({0} peve)</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo ({0} peve)</value></data>
@@ -127,6 +145,14 @@
   <data name="Status_EngineStarted" xml:space="preserve"><value>Motor oñepyrũ.</value></data>
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor opyta.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Jejavy: {0}</value></data>
+  <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} ojuhu peteĩ jejavy. Diagnóstico registro ohechauka mba'érepa.</value></data>
+  <data name="Status_EngineFailed" xml:space="preserve"><value>Jeike motor ojuhu peteĩ jejavy. Diagnóstico registro ohechauka mba'érepa.</value></data>
+  <data name="Status_SdlFailed" xml:space="preserve"><value>SDL ndaikatúi oñepyrũ. Diagnóstico registro ohechauka mba'érepa.</value></data>
+  <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>HIDMaestro ndaikatúi oñemboheko. Diagnóstico registro ohechauka mba'érepa.</value></data>
+  <data name="Status_HidMaestroProfileMissing" xml:space="preserve"><value>Peteĩ mando virtual HIDMaestro perfil ndaipóri. Diagnóstico registro ohechauka héra.</value></data>
+  <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (ndojoajúi)</value></data>
+  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Peteĩ mba'e'oka ndaipóriva Mba'e'oka kuéra kuatiaroguépe</value></data>
+  <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
 
   <!-- ═══ Dashboard ═══ -->
   <data name="Dashboard_Slot" xml:space="preserve"><value>Tenda</value></data>
@@ -166,6 +192,7 @@
   <data name="Pad_Kind_AnalogPull" xml:space="preserve"><value>Jopy analógico</value></data>
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, po asu</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, po akatúa</value></data>
+  <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Dashboard_RemoteLink" xml:space="preserve"><value>Remote Link</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Mbojoaju</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Mbotove</value></data>
@@ -178,26 +205,62 @@
   <data name="Settings_Group_Drivers" xml:space="preserve"><value>Driverkuéra</value></data>
   <data name="Settings_Group_Data" xml:space="preserve"><value>Marandu ha privacidad</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Eheka ñemboheko</value></data>
+  <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Ndaipóri ñemboheko ojojáva “{0}” ndive.</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>Ojehechaháicha</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Hesakã</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Iñypytũ</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Tema pyahu…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Ovetã</value></data>
+  <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge omba'apo {0} guive.</value></data>
+  <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Mando aty</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>Opyta: {0}</value></data>
   <data name="HIDMaestroUninstall_NotRemoved_Format" xml:space="preserve"><value>Ndojeipe'ái: {0}</value></data>
   <data name="HIDMaestroUninstall_OutcomeRemoved" xml:space="preserve"><value>Ojeipe'áma</value></data>
   <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Opyta</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>BthPS3 Bluetooth</value></data>
+  <data name="Settings_BthPS3Line" xml:space="preserve"><value>Ombojoaju mando PlayStation 3 Bluetooth rupive.</value></data>
   <data name="BthPS3Uninstall_Nothing" xml:space="preserve"><value>BthPS3 ndohejái mba'eve ko PC-pe ojeipe'a hag̃ua.</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Oĩ gueteri ko PC-pe.</value></data>
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
+  <data name="Settings_MidiLine" xml:space="preserve"><value>Puerto MIDI virtual ha jeike MIDI.</value></data>
   <data name="Settings_SteamVR" xml:space="preserve"><value>SteamVR</value></data>
   <data name="Settings_OpenFolder" xml:space="preserve"><value>Mbojuruja ñongatuha</value></data>
+  <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>Ohaihína resumen…</value></data>
+  <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Oñongatúma {0}</value></data>
+  <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Grabación pahague oñembopahahína gueteri.</value></data>
+  <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Ñemboheko ha mba'e'oka</value></data>
+  <data name="Recording_Part_Activity" xml:space="preserve"><value>Tembiapo</value></data>
+  <data name="Review_OneMinute" xml:space="preserve"><value>1 minuto</value></data>
+  <data name="Review_Minutes_Format" xml:space="preserve"><value>{0} minuto</value></data>
+  <data name="Review_OneSecond" xml:space="preserve"><value>1 segundo</value></data>
+  <data name="Review_Seconds_Format" xml:space="preserve"><value>{0} segundo</value></data>
+  <data name="Review_Stop_User" xml:space="preserve"><value>Nde rejoko.</value></data>
+  <data name="Review_Stop_Time_Format" xml:space="preserve"><value>Ojejoko ijeheguiete {0} jave.</value></data>
+  <data name="Review_Stop_Macro" xml:space="preserve"><value>Peteĩ macro ojoko.</value></data>
+  <data name="Review_Stop_Assistant" xml:space="preserve"><value>Ojoko asistente omoñepyrũva'ekue.</value></data>
+  <data name="Review_Stop_Closed" xml:space="preserve"><value>Ojejoko PadForge oñembotývo.</value></data>
+  <data name="Review_Stop_LastMinute" xml:space="preserve"><value>Umi 60 segundo pahague, oñeñongatúva memoria ryepýpe.</value></data>
+  <data name="Review_Lead" xml:space="preserve"><value>Emoñe'ẽ mba'épa remoherakuãta. Embogue peteĩ pehẽ renohẽ hag̃ua, upéi eñongatu. Mba'eve nosẽi ko PCgui nde remoherakuã'ỹramo.</value></data>
+  <data name="Review_ShowPart_Format" xml:space="preserve"><value>{0}, oñemoherakuãtaháicha</value></data>
+  <data name="Review_Show_Format" xml:space="preserve"><value>Ehechauka {0}</value></data>
+  <data name="Review_PartSize_Format" xml:space="preserve"><value>{0} moñe'ẽrã ramo, {1} zip ryepýpe</value></data>
+  <data name="Review_ScrubValues_Format" xml:space="preserve"><value>{0} valor</value></data>
+  <data name="Review_ScrubOneValue" xml:space="preserve"><value>1 valor</value></data>
+  <data name="Review_Copied" xml:space="preserve"><value>Ojekopia</value></data>
+  <data name="Review_Save" xml:space="preserve"><value>Eñongatu…</value></data>
+  <data name="Review_SaveFilter" xml:space="preserve"><value>Zip marandurenda</value></data>
+  <data name="Review_SaveFailed_Format" xml:space="preserve"><value>Noñongatúi. {0}</value></data>
+  <data name="Review_SizeKB_Format" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="Review_SizeMB_Format" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Review_SaveNotWritten" xml:space="preserve"><value>Windows nomoneĩri marandurenda ojehai upépe.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Ñe'ẽ</value></data>
+  <data name="About_UpToDate" xml:space="preserve"><value>Ipyahúma.</value></data>
 
   <!-- ═══ About ═══ -->
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="About_DotNetDesc" xml:space="preserve"><value>Runtime ha framework WPF.</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
   <data name="About_RawInput" xml:space="preserve"><value>Raw Input</value></data>
   <data name="About_MidiServices" xml:space="preserve"><value>MIDI Services</value></data>
@@ -207,6 +270,30 @@
   <data name="About_QDollar" xml:space="preserve"><value>$Q Recognizer</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
+  <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
+  <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
+  <data name="About_License_Bsd3" xml:space="preserve"><value>BSD 3-Clause</value></data>
+  <data name="About_License_Bsd2" xml:space="preserve"><value>BSD 2-Clause</value></data>
+  <data name="About_License_Bsl1" xml:space="preserve"><value>BSL-1.0</value></data>
+  <data name="About_License_Isc" xml:space="preserve"><value>ISC</value></data>
+  <data name="About_License_Mpl2" xml:space="preserve"><value>MPL-2.0</value></data>
+  <data name="About_License_Unlicense" xml:space="preserve"><value>Unlicense</value></data>
+  <data name="About_License_Zlib" xml:space="preserve"><value>zlib</value></data>
+  <data name="About_License_Gpl2" xml:space="preserve"><value>GPL-2.0</value></data>
+  <data name="About_License_Gpl2OrLater" xml:space="preserve"><value>GPL-2.0-or-later</value></data>
+  <data name="About_License_Gpl3" xml:space="preserve"><value>GPL-3.0</value></data>
+  <data name="About_License_Gpl3OrLater" xml:space="preserve"><value>GPL-3.0-or-later</value></data>
+  <data name="About_License_Agpl3" xml:space="preserve"><value>AGPL-3.0</value></data>
+  <data name="About_License_Lgpl21OrLater" xml:space="preserve"><value>LGPL-2.1-or-later</value></data>
+  <data name="About_License_Lgpl3" xml:space="preserve"><value>LGPL-3.0</value></data>
+  <data name="About_License_Lgpl3OrLater" xml:space="preserve"><value>LGPL-3.0-or-later</value></data>
+  <data name="About_License_CcByNcSa4" xml:space="preserve"><value>CC BY-NC-SA 4.0</value></data>
+  <data name="About_License_CcBy3" xml:space="preserve"><value>CC BY 3.0</value></data>
+  <data name="About_License_CcBy2" xml:space="preserve"><value>CC BY 2.0</value></data>
+  <data name="About_License_CcBySa2" xml:space="preserve"><value>CC BY-SA 2.0</value></data>
+  <data name="About_License_Ofl" xml:space="preserve"><value>OFL-1.1</value></data>
+  <data name="About_License_CgTrader" xml:space="preserve"><value>CGTrader Royalty Free</value></data>
+  <data name="About_License_WyvrnEula" xml:space="preserve"><value>Wyvrn EULA</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -230,7 +317,9 @@
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>Ehai «{0}»</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(ndaipóri moñe'ẽrã)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Moñe'ẽrã</value></data>
+  <data name="Devices_IdleDisconnectNever" xml:space="preserve"><value>0 he'ise araka'eve</value></data>
   <data name="Devices_BlissBoxLine_Format" xml:space="preserve"><value>Bliss-Box puerto {0} · {1} · firmware {2}</value></data>
+  <data name="Devices_FlydigiScreen" xml:space="preserve"><value>Mando pantalla…</value></data>
   <data name="DreamcastScreen_Mode_Label" xml:space="preserve"><value>Hechauka</value></data>
   <data name="DreamcastScreen_Mode_ProfileName" xml:space="preserve"><value>Perfil réra</value></data>
   <data name="DreamcastScreen_Mode_ProfileNumber" xml:space="preserve"><value>Perfil papapy</value></data>
@@ -239,6 +328,7 @@
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Eiporavo ta'ãnga…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>Eiporavo ta'ãnga {0}-pe guarã…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Mboguete perfil ta'ãnga</value></data>
+  <data name="FlydigiScreen_Title" xml:space="preserve"><value>Mando pantalla</value></data>
   <data name="BlissBoxPak_DefaultFileName_Format" xml:space="preserve"><value>Controller Pak puerto {0}.mpk</value></data>
   <data name="DevObj_ConsumerMenu" xml:space="preserve"><value>Menú</value></data>
   <data name="DevObj_ConsumerOk" xml:space="preserve"><value>OK</value></data>
@@ -250,7 +340,24 @@
   <data name="DevObj_ConsumerBrowserBookmarks" xml:space="preserve"><value>Techaukaha</value></data>
   <!-- ═══ Devices ═══ -->
   <data name="Devices_Title" xml:space="preserve"><value>Mba'e'oka kuéra</value></data>
+  <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} ojoaju</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Moambue driver</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} ndaiporivéima PadForge driver ári.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} oĩ gueteri PadForge driver ári. Eiporavo Mba'e'oka kuéra kuatiaroguépe reme'ẽ jey hag̃ua Windows peve.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Eipuru PadForge-pe añoite</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Reñongatúpa ko teclado PadForge ryepýpe?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Reñongatúpa ko mouse PadForge ryepýpe?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Reñongatúpa ko touchpad PadForge ryepýpe?</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Oñeme'ẽ jeýta {0} segundo ryepýpe</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Oñeme'ẽ jeýta {0} segundo ryepýpe</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>Oñemoambuehína {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>PadForge añoite olee {0} ko'ág̃a.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge ndaikatúi oipe'a {0} Windows pógui.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} oĩ jey Windows ndive.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} ndaikatúi oñeme'ẽ jey Windows peve.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge ndaikatúi olee {0}, upévare Windows oguereko jey.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Emoĩ HidHide reiporu hag̃ua peteĩ touchpad PadForge ryepýpe añoite.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Emoñepyrũ motor reiporu hag̃ua peteĩ touchpad PadForge ryepýpe añoite.</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Mboguete mba'e'oka</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Eje kuéra</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>Votõ kuéra</value></data>
@@ -304,6 +411,9 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Tesape</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Tesape</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Ambue programa oguereko ko mba'e'oka ojeipe'áva, upévare PadForge ndaikatúi omyendy. PadForge omyendýta upe programa oñembotývo.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} omyendy ko mba'e'oka omba'apo aja. {0} omba'apo'ỹ jave, PadForge omyendy ijeheguiete.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Sa'y oho OpenRGB SDK Server rupive.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_LedBrightness" xml:space="preserve"><value>LED brillo</value></data>
   <data name="Pad_Lighting_PlayerLed_All" xml:space="preserve"><value>Opaite</value></data>
@@ -312,7 +422,41 @@
   <!-- v3.2+ Input Reactive overlay (separate dropdown layered on top of base mode) -->
 
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Brillo</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Pantalla sa'y</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Pantalla {0} (ndojoajúi)</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Yvate asu</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Yvate</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Yvate akatúa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Asu</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Mbyte</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Akatúa</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Yvýpe asu</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Yvýpe</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Yvýpe akatúa</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Sa'y</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Restablecer sa'y</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Embojuaju sa'y</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Tecla sa'y</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Zona sa'y</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Nohẽ sa'y opaite capágui.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Ambue tesape</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Peteĩ sa'y</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Poravopyre: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Opaite tecla</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Tecla F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Opaite tesape</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Moĩ sa'y</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Enohẽ sa'y</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Enohẽ opaite sa'y</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Tecla {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zona {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Tesape {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Preajuste</value></data>
   <data name="Pad_Preset_Custom" xml:space="preserve"><value>Ñemomba'epyre</value></data>
   <data name="Pad_Preset_UserGenerated_Format" xml:space="preserve"><value>{0} (Puruhára ojapopyre)</value></data>
@@ -320,7 +464,14 @@
   <data name="Pad_ExtendedTriggers" xml:space="preserve"><value>Gatillo kuéra</value></data>
   <data name="Pad_ExtendedPOVs" xml:space="preserve"><value>POV</value></data>
   <data name="Pad_ExtendedButtons" xml:space="preserve"><value>Votõ kuéra</value></data>
+  <data name="ManageProfiles_Imported" xml:space="preserve"><value>Ojegueruva</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Mboguete</value></data>
+  <data name="ManageProfiles_ProblemNotChecked_Format" xml:space="preserve"><value>PadForge ndaikatúi ohecha ko preset: {0}</value></data>
+  <data name="ManageProfiles_StatusChecking" xml:space="preserve"><value>Ohechahína preset…</value></data>
+  <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="ImportFromDevice_UsageKeyboard" xml:space="preserve"><value>Teclado</value></data>
+  <data name="ImportFromDevice_StatusFoundOne" xml:space="preserve"><value>Ojejuhu 1 interfaz HID.</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
@@ -345,7 +496,11 @@
   <data name="Pad_Formula_Chip_GreaterOrEqual" xml:space="preserve"><value>Tuichave térã ojojogua</value></data>
   <data name="Pad_Formula_Chip_Equal" xml:space="preserve"><value>Ojojogua</value></data>
   <data name="Pad_Formula_Chip_NotEqual" xml:space="preserve"><value>Ndojojoguái</value></data>
+  <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>ha</value></data>
+  <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>térã</value></data>
   <data name="Pad_Formula_Preset_BothPressed_Name" xml:space="preserve"><value>Mokõive ojejopy</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Kyta {0} {1} apytégui, jeike {2}%, ñesẽ {3}%</value></data>
+  <data name="Pad_Stick_Center" xml:space="preserve"><value>Mbyte</value></data>
   <data name="Pad_ScrollUp" xml:space="preserve"><value>Yvate</value></data>
   <data name="Pad_ScrollDown" xml:space="preserve"><value>Guýpe</value></data>
   <data name="Pad_ScrollLeft" xml:space="preserve"><value>Asu</value></data>
@@ -398,6 +553,8 @@
   <data name="MacroAction_MouseRelease_Format" xml:space="preserve"><value>Mouse poi {0}</value></data>
 
   <data name="Macro_LightbarColorSource_Label" xml:space="preserve"><value>Sa'y</value></data>
+  <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>asu {0}%, akatúa {1}%</value></data>
+  <data name="MacroAction_Rumble_Triggers_Format" xml:space="preserve"><value>gatillo asu {0}%, gatillo akatúa {1}%</value></data>
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="Macro_SetGyroEngaged_On" xml:space="preserve"><value>Myandy</value></data>
@@ -480,12 +637,14 @@
   <data name="Pad_Touchpad_FiveFinger" xml:space="preserve"><value>Toque po kuã reheve</value></data>
   <data name="Pad_Touchpad_CustomGesture_OneFinger" xml:space="preserve"><value>1 kuã</value></data>
   <data name="Pad_Touchpad_CustomGesture_NFingers_Format" xml:space="preserve"><value>{0} kuã</value></data>
+  <data name="Pad_TouchpadStick_FoldHint" xml:space="preserve"><value>Eiporu touchpad stick térã D-pad ramo</value></data>
 
   <!-- Stick / D-pad output card -->
 
   <!-- Mouse Output card -->
   <data name="Pad_Touchpad_MouseInvertX" xml:space="preserve"><value>Invertir mouse X</value></data>
   <data name="Pad_Touchpad_MouseInvertY" xml:space="preserve"><value>Invertir mouse Y</value></data>
+  <data name="Pad_AbsolutePointer_FoldHint" xml:space="preserve"><value>Pantalla pehẽ pad og̃uahẽha</value></data>
 
   <!-- Absolute Pointer card (#9 B-15) -->
 
@@ -551,6 +710,11 @@
   <data name="Pad_Gyro_Space_World" xml:space="preserve"><value>Arapy</value></data>
   <data name="Pad_ResetGyroInvertPitch" xml:space="preserve"><value>Restablecer invertir pitch</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Restablecer zona muerta</value></data>
+  <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Capa</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Ojejopy aja</value></data>
+  <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Noñejopýi aja</value></data>
+  <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Oimeraẽ votõ</value></data>
+  <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Opaite votõ</value></data>
   <data name="Mapping_GyroSensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
   <data name="Mapping_Gate" xml:space="preserve"><value>Añoite oñeñapytĩ aja</value></data>
   <data name="Mapping_Gate_Tooltip" xml:space="preserve"><value>Ko ñepyrũha oipapa añoite ko ñeikeha oñeñapytĩ avei aja peteĩ control-pe. Peteĩ zona ñeha'ã oúva importación-gui ojelee palanca térã gatillo rango ohecháva ramo.</value></data>
@@ -605,6 +769,7 @@
   <!-- ═══ Profiles ═══ -->
   <data name="Profiles_Title" xml:space="preserve"><value>Perfilkuéra</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Perfil pyahu</value></data>
+  <data name="Profiles_Active" xml:space="preserve"><value>Oikóva</value></data>
 
   <!-- ═══ Profile Dialog ═══ -->
   <data name="ProfileDialog_ProfileName" xml:space="preserve"><value>Téra</value></data>
@@ -616,6 +781,13 @@
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_Error" xml:space="preserve"><value>PadForge: Jejavy</value></data>
+  <data name="App_UnexpectedErrorNotWritten_Format" xml:space="preserve"><value>Oiko peteĩ jejavy oñeha'arõ'ỹva:
+
+{0}
+
+PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag̃ua, eñepyrũ peteĩ ñomongeta {2}-pe, ejopy Ctrl+C ko'ápe emonguatia hag̃ua ko marandu, ha emoĩ upépe.
+
+{1}</value></data>
 
   <!-- ═══ Polling Frequency ═══ -->
   <data name="Dashboard_PollingHz_Format" xml:space="preserve"><value>{0:F0} Hz</value></data>
@@ -811,6 +983,9 @@
   <data name="Pad_Steering_Orient_Left" xml:space="preserve"><value>Asúpe</value></data>
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Akatúape</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Tapykuépe</value></data>
+  <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Palanca zona muerta</value></data>
+  <data name="Pad_Steering_Reset_StickDeadZone" xml:space="preserve"><value>Restablecer palanca zona muerta</value></data>
+  <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° guive {1}° peve</value></data>
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>Flick Stick</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Ñemboheko Flick Stick jeikérã</value></data>
   <data name="Settings_FlickSnapMode_Half" xml:space="preserve"><value>180 grado</value></data>
@@ -818,6 +993,16 @@
   <data name="Settings_FlickSnapMode_Sixths" xml:space="preserve"><value>60 grado</value></data>
   <data name="Settings_FlickSnapMode_Eight" xml:space="preserve"><value>45 grado</value></data>
   <data name="Pad_Wheel" xml:space="preserve"><value>Volante</value></data>
+  <data name="Pad_Centering_Mode" xml:space="preserve"><value>Modo</value></data>
+  <data name="ReleaseTest_Done" xml:space="preserve"><value>Opáma, 2 jey</value></data>
+  <data name="ReleaseTest_Stopped" xml:space="preserve"><value>Ojejoko</value></data>
+  <data name="ReleaseTest_Fail_Moving" xml:space="preserve"><value>Volante ndopytái. Enohẽ nde po hese ha ejapo jey prueba.</value></data>
+  <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>Volante og̃uahẽ hi'aguĩ ipahápe. Emoĩ mbytépe ha ejapo jey prueba.</value></data>
+  <data name="ReleaseTest_Fail_Unreadable" xml:space="preserve"><value>Ndaikatúi ojelee volante ñemongu'e. Ejapo jey prueba.</value></data>
+  <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Ko volante ndojepurúi. Emoĩ peteĩ control-pe ha emoñepyrũ motor, upéi ejapo prueba.</value></data>
+  <data name="ReleaseTest_Result_After_Format" xml:space="preserve"><value>Ko'ág̃a ohasa {0}° mbytégui ha opyta {1}° mbytégui.</value></data>
+  <data name="ReleaseTest_Result_AfterNone_Format" xml:space="preserve"><value>Ko'ág̃a ou jey ohasa'ỹre ha opyta {0}° mbytégui.</value></data>
+  <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Eha'ã jey</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Audio</value></data>
   <data name="Pad_Audio_Header" xml:space="preserve"><value>Audio</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volumen</value></data>
@@ -840,6 +1025,10 @@
   <data name="Common_Reset" xml:space="preserve">
     <value>Restablecer</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Ehai jey</value></data>
+  <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Emoĩ ñe'ẽñemi</value></data>
+  <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Ñe'ẽñemi</value></data>
+  <data name="PickSound_Subtitle" xml:space="preserve"><value>Ñe'ẽpu ipu control altavoz rupi, térã PC mba'e rupi ndorekóiramo.</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
@@ -873,6 +1062,7 @@
   <data name="SerialPair_Port" xml:space="preserve"><value>Puerto</value></data>
   <data name="SerialPair_Controller" xml:space="preserve"><value>Control</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Mboty</value></data>
+  <data name="Nfc_Subtitle" xml:space="preserve"><value>Emopoko peteĩ etiqueta lector ári ha emoĩ téra. Oiko chugui peteĩ votõ ikatúva emapea.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Téra</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>Ehenói ko etiqueta</value></data>
   <data name="DeviceType_HeadTracker" xml:space="preserve"><value>Rastreador de cabeza</value></data>
@@ -903,6 +1093,28 @@
   <data name="Handheld_NameLabel" xml:space="preserve"><value>Téra</value></data>
   <data name="Handheld_NamePlaceholder" xml:space="preserve"><value>Ehenói ko votõ</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Teclakuéra: {0}</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge omyendy tesape peteĩteĩ. Ejopy tecla oĩva iguýpe.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Mba'e'oka:</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Ko mba'e'oka ndorekói tecla tesape PadForge ikatúva oikuaa héra.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Tesape {0} hendy. Ejopy tecla oĩva iguýpe.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Tesape {0} hendy ha héra {1}. Ejopy tecla oĩva iguýpe emoĩ jey hag̃ua héra.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Eñepyrũ</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Ejevy</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Ehasa</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Ejoko</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Ndaipóri tesape? Windows Dynamic Lighting térã ijapoha software ikatu ojokóhína mba'e'oka.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Emondo okápe…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Egueru…</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Emboguete opaite téra oñeikuaáva ko modelo peg̃uarã.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Oñemondo okápe {0} téra.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Oñemondo okápe {0} téra.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Oñegueru {0} téra.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Oñegueru {0} téra.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Oñegueru {0} téra ambue modelo peg̃uarã, {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Oñegueru {0} téra ambue modelo peg̃uarã, {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Upe archivo ndorekói tecla tesape réra.</value></data>
+  <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Oñemondo okápe {0} votõ.</value></data>
+  <data name="Handheld_ImportedOneFormat" xml:space="preserve"><value>Oñegueru {0} votõ.</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Asu</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Akatúa</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Yvate</value></data>
@@ -916,6 +1128,9 @@
   <data name="Workshop_BackToSearch" xml:space="preserve"><value>Eheka ñembosarái</value></data>
   <data name="Workshop_TagAll" xml:space="preserve"><value>Opaite</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>Eha'ã jey</value></data>
+  <data name="Workshop_Macro_Toggle_Format" xml:space="preserve"><value>Alternar {0} ({1})</value></data>
+  <data name="Workshop_Command_QuitGame" xml:space="preserve"><value>Esẽ ñembosaráigui</value></data>
+  <data name="Workshop_Command_ToggleHaptics" xml:space="preserve"><value>Alternar háptica</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Ñongatu perfil</value></data>
   <data name="Workshop_UpdateRow_Format" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>Alternar</value></data>
@@ -946,6 +1161,7 @@
   <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Restablecer gatillo akatúa</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Eha'ã umi shaker</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Pyta</value></data>
+  <data name="Mapping_FilterSearch_Tooltip" xml:space="preserve"><value>Ohechauka umi línea ha input ojojoguáva añoite. Ejopy Ctrl+F rehai hag̃ua ko'ápe.</value></data>
   <data name="Tray_Exit" xml:space="preserve"><value>Ñesẽ</value></data>
   <data name="About_Libinput" xml:space="preserve">
     <value>libinput</value>
@@ -959,6 +1175,7 @@
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Starter_OutputKeyboardMouse" xml:space="preserve"><value>Teclado + Mouse</value></data>
   <data name="Starter_Layer_Hotkeys" xml:space="preserve"><value>Atajo</value></data>
   <data name="Pad_Audio_Crossfeed_Off" xml:space="preserve"><value>Mboguepyre</value></data>
@@ -969,6 +1186,7 @@
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
+  <data name="Battery_UnnamedController" xml:space="preserve"><value>Mando</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Ani ko'ág̃a</value></data>
   <data name="Voice_AnyPhrase" xml:space="preserve"><value>Oimeraẽ ñe'ẽjoapy</value></data>
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Akóinte</value></data>
@@ -1053,6 +1271,10 @@
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ Runtime</value></data>
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair biblioteca, oĩva PadForge ryepýpe ha omyendy Corsair mba'e'oka iCUE oiko aja.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI biblioteca, oĩva PadForge ryepýpe ha omyendy MSI mba'e'oka Mystic Light oiko aja.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
   <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
@@ -1070,6 +1292,10 @@
   <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ThemeArtSonicKronos" xml:space="preserve"><value>Tema ta'ãnga: Sonic Kronos Island-pe</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Teclado mba'erechahakuéra</value></data>
   <data name="KeyboardScreens_Configure_Arx" xml:space="preserve"><value>Arx Control…</value></data>
   <data name="KeyboardScreens_Configure_Strike7" xml:space="preserve"><value>S.T.R.I.K.E. 7…</value></data>
@@ -1084,6 +1310,13 @@
   <data name="KeyboardScreens_Status_Line_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="KeyboardScreens_Status_Off" xml:space="preserve"><value>ogue</value></data>
   <data name="KeyboardScreens_Status_Lgs" xml:space="preserve"><value>Logitech Gaming Software rupi</value></data>
+  <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Ohechahína PadForge PlayStation Bluetooth driver kuéra…</value></data>
+  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Olee ko PC Bluetooth radio…</value></data>
+  <data name="Ds3Pair_Step_Usb" xml:space="preserve"><value>Ombojuruja control USB cable rupi…</value></data>
+  <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Ohai ko PC Bluetooth dirección control-pe…</value></data>
+  <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Omoñepyrũ jey Bluetooth…</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Ñembojoaju opyta: Windows ndohejái PadForge oike control térã Bluetooth configuración-pe. Diagnóstico log oguereko detalle.</value></data>
+  <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Ñembojoaju opyta peteĩ jejavy PadForge noha'arõi va'ekuére. Diagnóstico log oguereko detalle.</value></data>
   <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>oikotevẽ Logitech Gaming Software 8.52 térã ipyahuvéva</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>ojuhu ibiblioteca ha ndaikatúi oiporu, ha diagnóstico registro he'i mba'érepa</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>oha'arõ peteĩ pumbyry Arx Control reheve</value></data>
@@ -1132,7 +1365,31 @@
   <data name="Pad_Falcon_Button3" xml:space="preserve"><value>Votõ 3</value></data>
   <data name="Pad_Falcon_Button4" xml:space="preserve"><value>Votõ 4</value></data>
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
+  <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Ñembosarái</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Eheja umi ohecháva nde stream oha'ã ohaívo ichat-pe. PadForge olee chat oike'ỹre ha araka'eve ndohaíri upépe.</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Canal</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Nde canal réra térã idirección twitch.tv.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Nde añoite</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Nde, nde moderador kuéra térã mokõi ambue ohecháva</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Ehasa</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ojoko comando oñembopúva. Oñepyrũ fila-pe oúva.</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Omohu'ã control peteĩ ohecháva ohupyty va'ekue !claim rupi.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Ehai nde canal réra.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Ojoaju {0} chat-pe…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Olee {0} chat.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Ndaikatúi og̃uahẽ {0} chat-pe. Oñeha'ã jey.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch ndorekói chat {0} peg̃uarã. Ehecha canal réra.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Ojejoko.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Embojuaju ko dirección OBS-pe peteĩ browser source ramo.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Ñe'ẽ</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Embojuaju</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Ñe'ẽkuéra</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Peteĩ ñe'ẽ oguereko {0} letra ha número peve.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Peteĩ ñe'ẽ oñepyrũ letra rupi ha oguereko letra ha número añoite.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Lista oguereko {0} ñe'ẽ peve.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Oñembojuaju {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} oĩma lista-pe.</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport ha Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 guive F1 25 peve</value></data>
   <data name="Telemetry_Game_Codemasters" xml:space="preserve"><value>DiRT Rally 2.0 ha Codemasters ambue ñembosarái</value></data>
@@ -1148,9 +1405,22 @@
   <data name="MacroAction_TriggerEffect_SideRight" xml:space="preserve"><value>Akatúa (R2)</value></data>
   <data name="MacroAction_TriggerEffect_SideLeft" xml:space="preserve"><value>Asu (L2)</value></data>
   <data name="MacroAction_TriggerEffect_SideBoth" xml:space="preserve"><value>Mokõivéva (L2 ha R2)</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Teclakuéra</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Opaite tesape</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Ndaipóri tecla oñeiporavóva, upévare acción ndomyendýi mba'eve.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Ambue</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, papapy {1}</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Overlay ndohechaukái mba'eve.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Overlay ohechauka perfil oñemyendýva réra ha ohapykueho peteĩteĩ perfil ñemoambue.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Overlay ohechauka perfil oñemyendýva ta'ãnga, térã héra ndorekóiramo. Peteĩteĩ perfil oñongatu ita'ãnga.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Overlay ohechauka aravo.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Ñembojoapykuéra</value></data>
   <data name="Extras_Group_Send" xml:space="preserve"><value>Emondo ambue hendápe</value></data>
+  <data name="Extras_Group_Screen" xml:space="preserve"><value>Pantallape</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Emboguata mando virtual kuéra ambue PCpe.</value></data>
+  <data name="Extras_Tile_MotionServer" xml:space="preserve"><value>Emondo mando ñemongu'e emulador kuérape.</value></data>
+  <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Peteĩ ta'ãnga, temporizador térã aravopapaha ambue ovetã ári.</value></data>
+  <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Nde crosshair ñembosarái ári.</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Joaju jey ijeheguíva, puerto, ñembojoaju identidad, joaju direcciónpe</value></data>
   <data name="Pad_Section_KeysMouse" xml:space="preserve"><value>Tecla ha mouse</value></data>
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Nota ha control</value></data>
@@ -1194,20 +1464,49 @@
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Akã jere ojehechauka Head Tracker rysýipe [Mba'e'oka kuéra] kuatiaroguépe. Embojoaju akã jere peteĩ palanca ejépe mando Asignación kuéra pehẽme.</value></data>
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Umi valor ojehechauka Game Telemetry rysýipe [Mba'e'oka kuéra] kuatiaroguépe. Embojoaju umíva mando Asignación kuéra pehẽme térã eipuru macro omoñepyrũ hag̃ua.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Peteĩ menú renda, tamaño ha opacidad oñemboheko menúme voi, mando [Macro ha menúkuéra] pehẽme.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack ha opa mba'e omondóva iformato UDP.</value></data>
+  <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Ñembosarái PadForge oikuaa'ỹva</value></data>
+  <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Mba'épa ojehechauka</value></data>
+  <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Perfil réra perfil oñemoambuévo.</value></data>
+  <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Peteĩ mba'e'oka mapeado réra, ojei vove.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Peteĩ mba'e'oka mapeado réra, ojoaju vove.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Ekopia dirección</value></data>
+  <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Emoĩ pantallape</value></data>
+  <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Embojoaju peteĩ pumbyry</value></data>
+  <data name="Extras_WebController_Step3" xml:space="preserve"><value>Eiporavo peteĩ mando diseño.</value></data>
+  <data name="Extras_WebController_Phones" xml:space="preserve"><value>Pumbyry kuéra</value></data>
+  <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ndaipóri celular ojoajúva.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Pumbyry ojoajúva ojehechauka ko'ápe ha Mba'e'oka kuéra kuatiaroguépe, ha upépe emoĩ peteĩ mandope.</value></data>
+  <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nde canal</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Ndaipóri PC ojoajúva.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Embojoaju ambue PC</value></data>
   <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>Ndaipóri PC ojoaju'ỹva ag̃uietépe.</value></data>
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Emyendy Remote Link PadForge ambue PC pegua rehe. Ojehechaukáta ko'ápe, ha embojoja peteĩ código mbyky mokõive pantállape.</value></data>
+  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay {0}</value></data>
+  <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>Ohechauka</value></data>
+  <data name="Extras_Crosshair_Style" xml:space="preserve"><value>Estilo</value></data>
+  <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Ta'ãnga</value></data>
+  <data name="Extras_Crosshair_TShapeHint" xml:space="preserve"><value>Ndaipóri jyva yvategua.</value></data>
+  <data name="Extras_Crosshair_DotSize" xml:space="preserve"><value>Tuichakue</value></data>
+  <data name="Extras_Crosshair_Picture" xml:space="preserve"><value>Ta'ãnga</value></data>
+  <data name="Extras_Crosshair_NoPictureChosen" xml:space="preserve"><value>Ndaipóri ta'ãnga oñeiporavóva</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Eheka mba'e'oka</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Opaite</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Ambue</value></data>
+  <data name="Devices_Group_Connected" xml:space="preserve"><value>Ojoajúva</value></data>
+  <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Ndojoajúiva</value></data>
+  <data name="Devices_NoMatch" xml:space="preserve"><value>Ndaipóri mba'e'oka ojojáva.</value></data>
+  <data name="Devices_NotInUse" xml:space="preserve"><value>Noñeipurúi</value></data>
+  <data name="Devices_Line_Battery_Format" xml:space="preserve"><value>batería {0}</value></data>
+  <data name="Devices_Line_BatteryCharging_Format" xml:space="preserve"><value>batería {0}, oñemyenyhẽhína</value></data>
   <data name="Devices_UsedBy" xml:space="preserve"><value>Oipurúva</value></data>
+  <data name="Devices_UsedBy_New" xml:space="preserve"><value>Mando pyahu</value></data>
   <data name="Devices_SettingsCard" xml:space="preserve"><value>Ñemboheko</value></data>
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Opaite eje, votõ ha sensor</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Ijeporuha kuéra, script oiporúva héra reheve</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Ojejopýva: {0}</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Ekopia detalle</value></data>
+  <data name="Devices_Detail_Type" xml:space="preserve"><value>Tipo</value></data>
   <data name="Devices_Detail_Capabilities" xml:space="preserve"><value>Ikatúva</value></data>
   <data name="Devices_Detail_PaddlesOff_Format" xml:space="preserve"><value>Paleta tapykuegua oñembogue USB ha Xbox Wireless Adapter rupi. SDL he'iha mba'ére: {0}</value></data>
   <data name="Devices_Detail_PaddlesOffBluetooth_Format" xml:space="preserve"><value>Paleta tapykuegua oñembogue Bluetooth rupi. SDL he'iha mba'ére: {0}</value></data>
@@ -1220,19 +1519,55 @@
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Firmware</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Revisión</value></data>
   <data name="Profiles_SaveHereConfirm_Action" xml:space="preserve"><value>Emyengovia</value></data>
+  <data name="ProfileDialog_NewTitle" xml:space="preserve"><value>Perfil pyahu</value></data>
   <data name="Status_ProfileSetupSaved_Format" xml:space="preserve"><value>Perfil "{0}" oguereko ko'ág̃a ñemboheko ag̃agua.</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>ojejopývo</value></data>
   <data name="Profiles_Shortcut_On" xml:space="preserve"><value>pe</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>Óga</value></data>
+  <data name="Home_Hero_Forging" xml:space="preserve"><value>Ñembosarái ohecha opaite mando omba'apóva.</value></data>
+  <data name="Home_Hero_Idle" xml:space="preserve"><value>Motor hendy ha ndaipóri mando omba'apóva.</value></data>
+  <data name="Home_Hero_Stopped" xml:space="preserve"><value>Emoñepyrũ motor ou jey hag̃ua nde mando kuéra.</value></data>
+  <data name="Home_Stat_ControllersLive" xml:space="preserve"><value>Mando omba'apóva</value></data>
+  <data name="Home_Stat_DevicesConnected" xml:space="preserve"><value>Mba'e'oka ojoajúva</value></data>
+  <data name="Home_Card_Power" xml:space="preserve"><value>Emyendy térã embogue ko mando</value></data>
+  <data name="Home_Card_StartsWithEngine" xml:space="preserve"><value>Oñepyrũ motor oñepyrũvo.</value></data>
+  <data name="Home_Card_StartsWhenThis" xml:space="preserve"><value>Oñepyrũ ko mba'e'oka ojoajúvo.</value></data>
+  <data name="Home_Card_StartsWhenOne" xml:space="preserve"><value>Oñepyrũ peteĩ ko'ã mba'e'oka ojoajúvo.</value></data>
+  <data name="Home_Device_NotConnected" xml:space="preserve"><value>Ndojoajúi</value></data>
+  <data name="Home_Cards_Auto" xml:space="preserve"><value>Ijeheguíva</value></data>
+  <data name="Common_MoreCount_Format" xml:space="preserve"><value>+{0}</value></data>
+  <data name="Home_Battery_Charging_Format" xml:space="preserve"><value>Batería {0}, oñemyenyhẽhína</value></data>
+  <data name="Home_Controllers" xml:space="preserve"><value>Mando kuéra</value></data>
+  <data name="Home_ExtrasInUse" xml:space="preserve"><value>Ñembojoapykuéra ojeporúva</value></data>
+  <data name="Home_ExtraOn_Format" xml:space="preserve"><value>Hendy. {0}</value></data>
+  <data name="Home_Stage_Value_Format" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Stick asu</value></data>
+  <data name="Home_Stage_RightStick" xml:space="preserve"><value>Stick akatúa</value></data>
+  <data name="Home_OpenExtras" xml:space="preserve"><value>Mbojuruja Ñembojoapykuéra</value></data>
+  <data name="Home_ShowQr" xml:space="preserve"><value>Ehechauka QR</value></data>
+  <data name="Home_Offer_Format" xml:space="preserve"><value>{0} ojoaju ha noñeipurúi.</value></data>
+  <data name="Home_Offer_Use" xml:space="preserve"><value>Eipuru</value></data>
+  <data name="Home_FirstRun_Title" xml:space="preserve"><value>Mba'épa ohechava'erã ñembosarái?</value></data>
+  <data name="Home_FirstRun_Body" xml:space="preserve"><value>PadForge omoambue ko mando pe nde ñembosarái oha'arõvape. Eiporavo peteĩ eñepyrũ hag̃ua. Ikatu emoambue upéi peteĩ click rupive.</value></data>
+  <data name="Home_FirstRun_BodyNoDevice" xml:space="preserve"><value>PadForge omoambue nde mando pe nde ñembosarái oha'arõvape. Eiporavo peteĩ eñepyrũ hag̃ua. Ikatu emoambue upéi peteĩ click rupive.</value></data>
+  <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Ehuga ñembosarái teclado ha mouse rehegua peteĩ mando rupive.</value></data>
+  <data name="Home_FirstRun_MoreTypes_Format" xml:space="preserve"><value>Ambue tipo: [{0}, {1}, {2} ha {3}]</value></data>
   <data name="GetProfiles_Title" xml:space="preserve"><value>Ehupyty perfilkuéra</value></data>
   <data name="GetProfiles_Starters" xml:space="preserve"><value>Ñepyrũrã</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Eñongatúvo, oñembojuaju peteĩ perfil ikatúva emoambue.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Oiko</value></data>
+  <data name="Workshop_Becomes_Tip" xml:space="preserve"><value>Oiporavo control virtual ohupytýva config votõ ha palanca kuéra. Itecla ha mouse oho tapiaite peteĩ control Keyboard + Mouse-pe.</value></data>
   <data name="Workshop_Layers" xml:space="preserve"><value>Capakuéra</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Ombovyryry avei mando, Ohechauka jey marandu ára ha ára, Oikuaauka henyhẽmbávo</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Okañy mba'e'oka ñembosaráigui, Okañy mba'e'oka ñepyrũ ha ñepyrũ mbytépe, Aplicación oñemoneĩva</value></data>
+  <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Ojapo mando virtual kuéra.</value></data>
   <data name="About_SubtitleState_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="About_Documentation" xml:space="preserve"><value>Documentación</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Eheka créditokuéra</value></data>
+  <data name="About_ShowAllCredits" xml:space="preserve"><value>Ehechauka opaite crédito</value></data>
+  <data name="About_NoCreditMatch_Format" xml:space="preserve"><value>Ndaipóri crédito ojojáva “{0}” ndive.</value></data>
   <data name="AddController_Subtitle" xml:space="preserve"><value>Eiporavo mba'épa ohecháta ñembosarái. Mando oñembojuaju ejopy vove.</value></data>
   <data name="AddController_DrivenBy" xml:space="preserve"><value>Omboguata</value></data>
   <data name="AddController_ChooseLater" xml:space="preserve"><value>Eiporavo upéi</value></data>
@@ -1241,24 +1576,42 @@
   <data name="AddController_Xbox_Line" xml:space="preserve"><value>Votõ rendakuéra PC ñembosarái oha'arõva.</value></data>
   <data name="AddController_PlayStation_Line" xml:space="preserve"><value>Ñembosarái PlayStation symbol, touchpad ha lightbar reheguánte.</value></data>
   <data name="AddController_Nintendo_Line" xml:space="preserve"><value>Switch votõ renda, ñembosarái ha emulador oha'arõvape g̃uarã.</value></data>
+  <data name="AddController_Kbm_Line" xml:space="preserve"><value>Tecla, cursor ha scroll peteĩ mando rupive.</value></data>
   <data name="AddController_Midi_Line" xml:space="preserve"><value>Nota ha control change música softwarepe g̃uarã.</value></data>
   <data name="AddController_Vr_Line" xml:space="preserve"><value>Mando VR virtual SteamVR rupive.</value></data>
   <data name="AddController_Foot" xml:space="preserve"><value>Emoambue hag̃ua tipo upéi, ejopy tipo chip mando ári. Peteĩ jejopyntevoi.</value></data>
   <data name="AddController_MidiNotRunning" xml:space="preserve"><value>Windows MIDI Services ndombohováiri. Ehecha Ñembohekópe, Driverkuéra guýpe.</value></data>
   <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>Oikotevẽ SteamVR. Emoĩ Ñemboheko guive, Driverkuéra guýpe.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>Oĩma peteĩ mando VR. Peteĩnte omboguata mokõive po.</value></data>
+  <data name="AddController_Full_Format" xml:space="preserve"><value>PadForge oguereko {0} mando, pe hetavéva ikatúva omboguata. Emboguete peteĩ embojoapy hag̃ua ambue.</value></data>
+  <data name="Main_ProfileLabel" xml:space="preserve"><value>Perfil</value></data>
   <data name="Home_FirstRun_Pair" xml:space="preserve"><value>Embojoaju peteĩ mando Bluetooth</value></data>
+  <data name="Home_FirstRun_Profile" xml:space="preserve"><value>Eñepyrũ peteĩ perfil oĩmavagui</value></data>
+  <data name="Home_FirstRun_Connected" xml:space="preserve"><value>Ojoaju</value></data>
   <data name="Home_FirstRun_DeviceLine_Format" xml:space="preserve"><value>Bluetooth, batería {0}</value></data>
   <data name="Home_FirstRun_Battery_Format" xml:space="preserve"><value>Batería {0}</value></data>
+  <data name="Home_FirstRun_NoDevice" xml:space="preserve"><value>Ndaipóri mando ojoajúva</value></data>
+  <data name="Home_FirstRun_NoDeviceLine" xml:space="preserve"><value>Embojoaju peteĩ cable rupive térã Bluetooth rupive.</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Eheka ñemboheko, mba'e'oka ha perfil</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Eheka</value></data>
   <data name="Search_Results" xml:space="preserve"><value>Tembiapokue</value></data>
+  <data name="Search_Key_Up" xml:space="preserve"><value>Yvate gotyo</value></data>
+  <data name="Search_Key_Down" xml:space="preserve"><value>Yvy gotyo</value></data>
   <data name="Search_Hint_Move_Format" xml:space="preserve"><value>{0} {1} eguata hag̃ua</value></data>
   <data name="Search_Hint_Open_Format" xml:space="preserve"><value>{0} eipe'a hag̃ua</value></data>
   <data name="Search_Hint_Anywhere_Format" xml:space="preserve"><value>{0} oimeraẽ kuatiaroguégui</value></data>
   <data name="Search_Group_Pages" xml:space="preserve"><value>Kuatiarogue</value></data>
   <data name="Search_Group_Actions" xml:space="preserve"><value>Tembiapo</value></data>
+  <data name="Search_Group_Docs" xml:space="preserve"><value>Documentación</value></data>
+  <data name="Search_Where_UnderMore" xml:space="preserve"><value>Hetave guýpe</value></data>
+  <data name="Search_WhereSeparator" xml:space="preserve"><value>, </value></data>
+  <data name="Search_NoResults_Format" xml:space="preserve"><value>Ndaipóri mba'eve PadForge ryepýpe ojojáva “{0}” ndive.</value></data>
+  <data name="Search_Docs_Format" xml:space="preserve"><value>Eheka documentación-pe “{0}”</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Momichĩ</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Mbotuicha</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Emboguete {0}?</value></data>
+  <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Perfil oñemboguete. Kóva ndaikatúi oñembojevy.</value></data>
+  <data name="Profiles_SaveHereConfirm_Format" xml:space="preserve"><value>Emyengovia ñemboheko oñeñongatúva “{0}”-pe ko'ág̃agua ndive? Héra ha iñembosaraikuéra opyta.</value></data>
   <data name="HIDMaestroUninstall_OutcomeNotRemoved" xml:space="preserve"><value>Ndojeipe'ái</value></data>
   <data name="HIDMaestroUninstall_KindDevice" xml:space="preserve"><value>Mba'e'oka</value></data>
   <data name="HIDMaestroUninstall_KindInterface" xml:space="preserve"><value>Interfaz ñemboheraguapy</value></data>
@@ -1284,8 +1637,26 @@
   <data name="HIDMaestroUninstall_KindAppsEntry" xml:space="preserve"><value>Aplicaciones instaladas rehegua</value></data>
   <data name="HIDMaestroUninstall_KindUsbipImport" xml:space="preserve"><value>USB/IP mba'e'oka</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Eipuru ryapu</value></data>
+  <data name="PickSound_Play_Format" xml:space="preserve"><value>Embopu {0}</value></data>
   <data name="ProfileDialog_AddRunningGame" xml:space="preserve"><value>Embojuaju ñembosarái oikóva</value></data>
+  <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Ndojejuhúi ambue ventana ijurujáva.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Nohẽ {0}</value></data>
+  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Polling rate ko perfil oñemyendy aja</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Ko perfil oñemyendy aja, PadForge ohechauka ñembosarái ta'ãnga ha sa'y kuéra. Nde tema ou jey ambue perfil oñemyendy vove.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Ñembosarái ta'ãnga ndaipóri ko PCpe.</value></data>
+  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Emyendy Community Configs configuración-pe rehupyty hag̃ua ñembosarái ta'ãnga Steam-gui.</value></data>
+  <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Embojuaju ambue control macro kuéra {0}-pe.</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge perfil (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Programa (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Audio marandurenda ha sonido paquete|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Sonido paquete (*.pfsounds)|*.pfsounds|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Audio marandurenda|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge sonido paquete (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge ícono paquete (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq perfil (*.txt)|*.txt|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Ta'ãnga ha ícono paquete|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Ícono paquete (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro perfil (*.json)|*.json</value></data>
   <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Capa Base réra, icono ha sa'y Shift Layer Flyoutpe ha capakuéra rysýipe.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Capa Base réra, icono ha sa'y Shift Layer Flyoutpe ha capakuéra rysýipe, ha mboy are flyout ohechauka umíva.</value></data>
   <data name="Voice_Subtitle" xml:space="preserve"><value>Ere peteĩ ñe'ẽjoaju ha ojopy peteĩ votõ ikatúva embojoaju. Opaite micrófono PadForge ohupytykuaáva ohendu.</value></data>
@@ -1301,18 +1672,30 @@
   <data name="DjiPair_Title" xml:space="preserve"><value>Embojuaju peteĩ control DJI</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little Endian</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Eiporavo mba'épa ohechauka. Mba'eve noñemoambuéi eñongatu peve.</value></data>
+  <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Ta'ãnga oho control pantalla-pe.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Mba'eve nog̃uahẽi puertope eñongatu peve.</value></data>
   <data name="Pad_More_Trigger" xml:space="preserve"><value>Rango papapýpe, valor ipyrusu</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Perfil inicial</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Perfil oñembosako'íva peteĩ género tuichakuépe g̃uarã. Eiporavo peteĩ, emoĩ oimeraẽ mando ha ehungá.</value></data>
+  <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Tenondépe ko'ág̃a: {0}, ndorekói perfil</value></data>
+  <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Tenondépe ko'ág̃a: {0}, ha ni peteĩ perfil ndorekói gueteri ñembosarái</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Peteĩ lanzador térã script ikatu omoambue perfil Automation rupi. Perfil oñemoambuéva péicha opyta programa opoi peve térã nde emoambue peve perfil.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation oñemyendy: programa kuéra ikatu omoambue perfil</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation oñemyendy: programa kuéra ikatu omoambue perfil ha olee mba'e'oka ha configuración</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} {1} apytégui oñemyendy</value></data>
+  <data name="Extras_Group_Play" xml:space="preserve"><value>Hetave tape ñembosarái hag̃ua</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Ko'ã perfil ojegueru oguereko versión ipyahuvéva Steam Workshoppe. Egueru jey Ehupyty perfilkuéragui ehupyty hag̃ua umi ñemoambue.</value></data>
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Ñembosarái ohecha</value></data>
   <data name="Pad_List_NotConnected_Format" xml:space="preserve"><value>{0} mba'e'oka ndojoajúiva</value></data>
   <data name="Pad_List_ShowNotConnected_Tooltip" xml:space="preserve"><value>Ehechauka peteĩ columna opaite mba'e'oka ndojoajúivape g̃uarã</value></data>
   <data name="Pad_List_Cell_Tooltip" xml:space="preserve"><value>Eikutu, upéi ejopy ko mba'e'okápe pe input omboguatátava {0}</value></data>
   <data name="Pad_List_Scroll" xml:space="preserve"><value>Embosyryry mba'e'oka kuéra yke gotyo</value></data>
+  <data name="Pad_Row_Device" xml:space="preserve"><value>Mba'e'oka</value></data>
+  <data name="Pad_Row_Mode" xml:space="preserve"><value>Modo</value></data>
+  <data name="Pad_Row_Up" xml:space="preserve"><value>Yvate</value></data>
+  <data name="Pad_Row_Down" xml:space="preserve"><value>Yvýpe</value></data>
   <data name="Pad_Picked_Row" xml:space="preserve"><value>Ñesẽha</value></data>
+  <data name="Pad_Value_Percent_Format" xml:space="preserve"><value>{0}%</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>Flyout</value></data>
   <data name="Pad_Shift_Flyout_Stay" xml:space="preserve"><value>Capa oñemyendy aja</value></data>
   <data name="Pad_Shift_Flyout_Brief" xml:space="preserve"><value>2 segundo aja</value></data>
@@ -1320,6 +1703,27 @@
   <data name="Pad_Shift_Flyout_Tooltip" xml:space="preserve"><value>Capa oñemyendy aja omantene flyout ojehechakuaa capa iñambue peve. 2 segundo aja ohechauka chupe capa oñemyendývo, upéi oheja oho. Araka'eve ndive, ko capa ndohechaukái flyout, ha Base avei ndohechaukái mba'eve capa opávo.</value></data>
   <data name="Pad_Shift_Flyout_Base_Tooltip" xml:space="preserve"><value>2 segundo aja ohechauka Base réra peteĩ shift layer opávo. Araka'eve ndive, Base ndohechaukái flyout.</value></data>
   <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Ta'angakuéra (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="Extras_Crosshair_PictureSize" xml:space="preserve"><value>Tuichakue</value></data>
+  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Sa'y</value></data>
+  <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>Ehechauka térã eñomi sa'y poravoha</value></data>
+  <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>Ndaipóri ta'ãnga ojehechaukáva</value></data>
+  <data name="Extras_Magnifier_Mode" xml:space="preserve"><value>Modo</value></data>
+  <data name="Extras_Magnifier_Size" xml:space="preserve"><value>Tuichakue</value></data>
+  <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows nomoñepyrũi lupa.</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Ojehechauka “{0}” {1} ryepýpe.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Oñemohenda “{0}” {1} ryepýpe.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ndaipóri pad poravopyre. Eiporavo peteĩ Pads ryepýpe, térã ejapo peteĩ Pad pyahu rupive.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad poravopyre ndaiporivéima. Eiporavo ambue Pads ryepýpe.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motor ojejoko. Pad ojehechauka oñepyrũ vove.</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>pantalla {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad kuéra</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad pyahu</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad ojehechaukáva</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Mba'eve</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad ojeipe'áva</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad réra</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kópia</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Curva</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Capakuéra Shift</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Invertido</value></data>
@@ -1328,6 +1732,25 @@
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Henyhẽ mba'erechaha</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Ojehechauka ta'ãnga tuichakue</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Oipyso mba'erechaha peve</value></data>
+  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Ta'ãnga (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="FlydigiScreen_Send" xml:space="preserve"><value>Emondo</value></data>
+  <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Oñepyrũhína…</value></data>
+  <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>Oñemoambuehína mando…</value></data>
+  <data name="FlydigiScreen_Step_WaitingForPort" xml:space="preserve"><value>Oha'arõhína pantalla puerto…</value></data>
+  <data name="FlydigiScreen_Step_Binding" xml:space="preserve"><value>Oñemongu'ehína mando WinUSB peve…</value></data>
+  <data name="FlydigiScreen_Step_Writing_Format" xml:space="preserve"><value>Oñemondohína ta'ãnga… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Finishing" xml:space="preserve"><value>Opahína…</value></data>
+  <data name="FlydigiScreen_Step_HandingBack" xml:space="preserve"><value>Oñeme'ẽ jeyhína mando Windows peve…</value></data>
+  <data name="FlydigiScreen_Done_Serial" xml:space="preserve"><value>Oñemondo. Mando ohechaukáta ta'ãnga oñepyrũ jey rire.</value></data>
+  <data name="FlydigiScreen_Done_Apex4" xml:space="preserve"><value>Oñemondo. Mando ohechauka ta'ãnga.</value></data>
+  <data name="FlydigiScreen_Fail_NotWired" xml:space="preserve"><value>Embojoaju mando cable rupive. Ipantalla ohupyty ta'ãnga USB rupive añoite.</value></data>
+  <data name="FlydigiScreen_Fail_SeveralPorts" xml:space="preserve"><value>Hetave peteĩ mando pantalla oha'arõ ta'ãnga. Eipe'a ambue kuéra ha emondo jey.</value></data>
+  <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Pantalla ndombohováivéima. Embogue ha emyendy mando illave rupive ha emondo jey.</value></data>
+  <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Pantalla omboyke ta'ãnga. Emondo jey.</value></data>
+  <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Ojejoko. Embogue ha emyendy mando illave rupive remondo jey mboyve.</value></data>
+  <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Peteĩ ta'ãnga oho ko mandope. Eha'arõ opa peve.</value></data>
+  <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Ñemondo ojejoko peteĩ jejavy rupi PadForge ryepýpe. Registro marandurenda oguereko detalle.</value></data>
+  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Peteĩ ta'ãnga oho gueteri mandope. Rejokose piko ñemondo?</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
@@ -1340,10 +1763,17 @@
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Peteĩ web pad ojejapo porãva omoĩ peteĩteĩ aty mombyrykue pe tembe'y hi'aguĩvévagui pantalla ipe'ãvévape, RetroArch overlay-kuéra omongu'e háicha ijykere mokõivéva. Oñemoñe'ẽ documentación ramónte, ndaipóri código GPL oñemondóva.</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Embojoapy tema…</value></data>
+  <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Emoĩ peteĩ tema marandurenda lístape. PadForge olee oĩháme ha ndokopiái mba'eve.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Eñongatu peteĩ kópia…</value></data>
+  <data name="Settings_ThemeSaveCopyTip" xml:space="preserve"><value>Ehai tema poravopyre peteĩ marandurendápe ikatúva emoambue térã emoherakuã.</value></data>
+  <data name="Settings_ThemeEdit" xml:space="preserve"><value>Emoambue tema</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Nohẽ lístagui. Marandurenda opyta oĩhaguépe.</value></data>
+  <data name="Settings_ThemeMissing" xml:space="preserve"><value>Marandurenda ndojejuhúi</value></data>
+  <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Ndaikatúi ojelee</value></data>
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” marandurenda ndaipóri térã ndaikatúi ojelee. PadForge ohechauka Iñypytũ ojevy peve.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” marandurenda ndoguerekói PadForge tema. PadForge ohechauka Iñypytũ oguereko peve.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge tema (*.pftheme)|*.pftheme</value></data>
+  <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Upe marandurenda ndaha'éi PadForge tema.</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>Téra</value></data>
   <data name="ThemeBuilder_DefaultName" xml:space="preserve"><value>Che tema</value></data>
   <data name="ThemeBuilder_Base" xml:space="preserve"><value>Pyenda</value></data>
@@ -1352,16 +1782,30 @@
   <data name="ThemeBuilder_FromGame" xml:space="preserve"><value>Steam ñembosaráigui…</value></data>
   <data name="ThemeBuilder_FromFile" xml:space="preserve"><value>Marandurendágui…</value></data>
   <data name="ThemeBuilder_NoPicture" xml:space="preserve"><value>Ta'ãnga'ỹ</value></data>
+  <data name="ThemeBuilder_Fetching" xml:space="preserve"><value>Ogueru ta'ãnga Steam guive…</value></data>
+  <data name="ThemeBuilder_NoArt" xml:space="preserve"><value>Steam ndoguerekói ta'ãnga ipe'ãva ko ñembosarái rehegua.</value></data>
+  <data name="ThemeBuilder_SearchFailed" xml:space="preserve"><value>Ndaikatúi og̃uahẽ Steam peve. Ehecha nde ñembojoaju.</value></data>
+  <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge ndaikatúi olee Steam ta'ãnga ko ñembosarái rehegua.</value></data>
   <data name="ThemeBuilder_Position" xml:space="preserve"><value>Tenda</value></data>
   <data name="ThemeBuilder_PositionTip" xml:space="preserve"><value>Omongu'e ta'ãnga yvate térã yvy gotyo ijovetãme.</value></data>
   <data name="ThemeBuilder_ShowLogo" xml:space="preserve"><value>Ehechauka ñembosarái logo</value></data>
+  <data name="ThemeBuilder_Colors" xml:space="preserve"><value>Sa'y kuéra</value></data>
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Embojoja ta'ãngare</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>Ojagarra umi irundy sa'y ta'ãngagui.</value></data>
+  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Eiporavo peteĩ sa'y</value></data>
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Ta'angakuéra (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Opaite marandurenda (*.*)|*.*</value></data>
+  <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge ndaikatúi olee upe marandurenda ta'ãnga ramo.</value></data>
+  <data name="ThemeBuilder_GameCredits_Format" xml:space="preserve"><value>Ta'ãnga: Steam biblioteca ta'ãnga {0} rehegua.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ndaikatúi olee upe marandurenda.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ndojuhúi upe marandurenda.</value></data>
+  <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>Ndaha'éi tema</value></data>
+  <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>Tema ndaikatúi oñeñongatu. {0}</value></data>
+  <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Tema pyahu</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Emondo meme</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ambue programa ndive</value></data>
+  <data name="Extras_Tile_WebController" xml:space="preserve"><value>Eiporu peteĩ celular térã tablet mando ramo.</value></data>
+  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Emaña nde jerére peteĩ head tracker térã VR headset rupive.</value></data>
+  <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Umi ohecháva ikatu ojopy botón ohaívo chat ryepýpe.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Emoheñói lanzador, script ha pytyvõhára omba'apo hag̃ua PadForge ndive.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Embojoapy mba'e'oka programa ome'ẽva.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Pytyvõhára</value></data>
@@ -1373,18 +1817,57 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Oha'arõ ndéve</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Tembiapo</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Embojevy</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge ndaikatúi oñongatu marandurenda.</value></data>
   <data name="Plugins_Replay_File_Format" xml:space="preserve"><value>{0}, ipukukue {1}</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Emboguata</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Ejapo jey</value></data>
   <data name="Plugins_Replay_Position_Format" xml:space="preserve"><value>{0} {1} apytépe</value></data>
+  <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Grabación apañuãi rehegua|*.zip;*.log|Opaite marandurenda|*.*</value></data>
+  <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>PadForge ndaikatúi olee {0}.</value></data>
+  <data name="Plugins_Card_Yours" xml:space="preserve"><value>Nde plugin kuéra</value></data>
+  <data name="Plugins_Add" xml:space="preserve"><value>Embojoapy peteĩ plugin…</value></data>
+  <data name="Plugins_Add_Filter" xml:space="preserve"><value>Programa ha script|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Opaite marandurenda|*.*</value></data>
+  <data name="Plugins_Approve" xml:space="preserve"><value>Emoneĩ ha emoñepyrũ jey…</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Oñepyrũ motor ndive</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Ohecha archivo oñepyrũ mboyve</value></data>
+  <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Osẽ código {0} ndive. Oñepyrũ jey {1} s ryepýpe.</value></data>
+  <data name="Plugins_State_Retry_Format" xml:space="preserve"><value>Noñepyrũi. Oñeha'ã jey {0} s ryepýpe.</value></data>
+  <data name="Plugins_State_Changed" xml:space="preserve"><value>Oñemoambue remoneĩ rire</value></data>
+  <data name="Plugins_Refused_Missing" xml:space="preserve"><value>Noñepyrũi: marandurenda ndaiporivéima</value></data>
+  <data name="Plugins_Refused_NoProgram" xml:space="preserve"><value>Noñepyrũi: Windows ndoguerekói programa ko marandurenda tipo rehegua</value></data>
+  <data name="Plugins_Refused_ProgramMissing" xml:space="preserve"><value>Noñepyrũi: programa ombojurujáva ko marandurenda tipo ndaipóri ko PCpe</value></data>
+  <data name="Plugins_Refused_NeedsAdministrator" xml:space="preserve"><value>Noñepyrũi: ojerure derecho administrador rehegua</value></data>
+  <data name="Plugins_Refused_Failed_Format" xml:space="preserve"><value>Noñepyrũi: Windows omboyke jejavy {0} ndive</value></data>
+  <data name="Plugins_Refused_Other" xml:space="preserve"><value>Noñepyrũi</value></data>
+  <data name="Plugins_Log_Started" xml:space="preserve"><value>Oñepyrũ</value></data>
+  <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Embojoapy peteĩ plugin</value></data>
+  <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Emoneĩ jey plugin</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Ko programa omba'apóta PadForge derecho administrador rehegua ndive motor omba'apo jave.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Marandurenda oñemoambue remoneĩ rire. Ko programa omba'apóta PadForge derecho administrador rehegua ndive motor omba'apo jave.</value></data>
+  <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Marandurenda: {0}</value></data>
+  <data name="Plugins_Confirm_Sha_Format" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Plugins_Confirm_Add" xml:space="preserve"><value>Embojoapy plugin</value></data>
+  <data name="Plugins_Confirm_Approve" xml:space="preserve"><value>Emoneĩ</value></data>
+  <data name="Plugins_NotRead_Format" xml:space="preserve"><value>PadForge ndaikatúi olee {0}.</value></data>
+  <data name="Plugins_Already_Format" xml:space="preserve"><value>{0} oĩma lístape.</value></data>
+  <data name="Plugins_Full" xml:space="preserve"><value>PadForge omboguata 16 plugin peve. Nohẽ peteĩ embojoapy hag̃ua ambue.</value></data>
+  <data name="Plugins_Status_Format" xml:space="preserve"><value>Plugin omba'apóva: {0}. Mba'e'oka hikuái ombojoapýva: {1}.</value></data>
+  <data name="Plugins_Problem_Changed_Format" xml:space="preserve"><value>{0} oñemoambue remoneĩ rire.</value></data>
+  <data name="Plugins_Problem_Refused_Format" xml:space="preserve"><value>{0} ndaikatúi oñepyrũ.</value></data>
+  <data name="Plugins_Problem_Restarting_Format" xml:space="preserve"><value>{0} ojejoko ha oñepyrũ jeýta pya'e.</value></data>
+  <data name="Plugins_Row_Added_Format" xml:space="preserve"><value>Oñembojoapy {0}.</value></data>
+  <data name="Plugins_Row_Signed_Format" xml:space="preserve"><value>Ofirma {0}.</value></data>
   <data name="Plugins_Kit" xml:space="preserve"><value>Plugin ryru</value></data>
   <data name="Plugins_Kit_Save" xml:space="preserve"><value>Eñongatu plugin ryru…</value></data>
   <data name="Plugins_Kit_Note" xml:space="preserve"><value>Peteĩ kuatia opaite verbo, evento ha configuración mba'éichagua rehegua, peteĩ build script C# plugin peg̃uarã, ha upe plugin voi AutoHotkey, Python ha PowerShell peg̃uarã.</value></data>
   <data name="Plugins_Log" xml:space="preserve"><value>Registro</value></data>
   <data name="Plugins_Log_Pick" xml:space="preserve"><value>Eiporavo peteĩ plugin rehecha hag̃ua iregistro.</value></data>
   <data name="Plugins_Log_Empty" xml:space="preserve"><value>Ndaipóri gueteri mba'eve ko plugin registro ryepýpe.</value></data>
+  <data name="Automation_Status_NameTaken_Format" xml:space="preserve"><value>Ambue programa oguereko pipe réra {0}. Emboty upe programa.</value></data>
+  <data name="Automation_Status_Failed_Format" xml:space="preserve"><value>Windows omboyke pipe {0}, upévare programa ndaikatúi ojoaju.</value></data>
+  <data name="Automation_Status_NoPrograms" xml:space="preserve"><value>Hendy. Ndaipóri programa ojoajúva.</value></data>
+  <data name="Automation_Status_Connected_Format" xml:space="preserve"><value>Ojoaju: {0}</value></data>
+  <data name="Automation_Program_Unknown" xml:space="preserve"><value>Programa ojekuaa'ỹva</value></data>
   <data name="Automation_Result_Done" xml:space="preserve"><value>Ojejapóma</value></data>
   <data name="Automation_Result_Held" xml:space="preserve"><value>Ojejoko</value></data>
   <data name="Automation_Result_NotDone" xml:space="preserve"><value>Ndojejapói</value></data>
@@ -1530,13 +2013,18 @@
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>Ejopy “{0}”</value></data>
   <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>{0} ohechaukase ndéve {1}</value></data>
   <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>{0} ryepýpe.</value></data>
+  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>Remoneĩpa {0} omba'apo PadForge ndive {1} ryepýpe?</value></data>
+  <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Omoñepyrũ {0}</value></data>
+  <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Ofirma {0}.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Oporandu peteĩ jey. Ikatu renohẽ Automation kuatiaroguépe.</value></data>
+  <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Omoñepyrũ peteĩ programa PadForge ndaikatúiva oikuaa.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Omoĩ {0} {1} ramo</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Ohendu red rupive, ambue mba'e'oka ikatu hag̃uáicha og̃uahẽ ko PCpe.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Head Tracking jeike UDP rupive</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Perfil “{0}” omyendy {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Omoambue peteĩ driver térã HidHide, ambue programa ha ñembosarái oikotevẽva.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Archivo: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Omoambue mba'e programapa ikatu olee mba'e'oka, Use Only in PadForge rupive.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Omoambue mba'e programapa ikatu olee mba'e'oka, Eipuru PadForge-pe añoite rupive.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Emboheko peteĩ mando</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Eheka mba'e'oka, ejapo peteĩ mando virtual chupe, emoĩ ha emapea ñembosarái oikotevẽva.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Mba'ére ñembosarái ndohechái che mando</value></data>
@@ -1544,42 +2032,187 @@
   <data name="Automation_Prompt_Import_Title" xml:space="preserve"><value>Egueru peteĩ perfil</value></data>
   <data name="Automation_Prompt_Import_Description" xml:space="preserve"><value>Egueru peteĩ perfil archivo ambue programagui, upéi ehecha mba'épa og̃uahẽ.</value></data>
   <data name="Automation_Asked_Repeated_Format" xml:space="preserve"><value>{0}, {1} jey</value></data>
+  <data name="Automation_Library_AutoHotkey" xml:space="preserve"><value>AutoHotkey v2</value></data>
+  <data name="Automation_Library_AutoHotkey_Filter" xml:space="preserve"><value>AutoHotkey v2 script (*.ahk)|*.ahk</value></data>
+  <data name="Automation_Library_Python" xml:space="preserve"><value>Python</value></data>
+  <data name="Automation_Library_Python_Filter" xml:space="preserve"><value>Python script (*.py)|*.py</value></data>
+  <data name="Automation_Library_PowerShell" xml:space="preserve"><value>PowerShell</value></data>
+  <data name="Automation_Library_PowerShell_Filter" xml:space="preserve"><value>PowerShell módulo (*.psm1)|*.psm1</value></data>
   <data name="Automation_Request_Allow" xml:space="preserve"><value>Emoneĩ</value></data>
   <data name="Automation_Request_Deny" xml:space="preserve"><value>Ani emoneĩ</value></data>
   <data name="Automation_Request_NotNow" xml:space="preserve"><value>Ani ko'ág̃a</value></data>
   <data name="Automation_Request_Show" xml:space="preserve"><value>Ehechauka</value></data>
+  <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Paso {0} {1} apytégui.</value></data>
+  <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>Embojuruja {0}.</value></data>
+  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Embojuruja More.</value></data>
+  <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Eiporavo {0}.</value></data>
+  <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Emopotĩ jeheka ryru.</value></data>
+  <data name="Automation_Request_From_Format" xml:space="preserve"><value>{0} guive</value></data>
+  <data name="Automation_Request_FromClaimed_Format" xml:space="preserve"><value>{1} guive, oñembohérava “{0}”</value></data>
+  <data name="Automation_Request_FromClaimedOnly_Format" xml:space="preserve"><value>Peteĩ programa oñembohérava “{0}” guive</value></data>
+  <data name="Automation_Request_FromUnknown" xml:space="preserve"><value>Peteĩ programa Windows ombohéra'ỹva guive</value></data>
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ha {0} hetave</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} {1} apytégui</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ndembohováiramo {0} ryepýpe, ojeipapa nahániri ramo.</value></data>
   <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Update Now omboguejy mando aty tekoha rehegua (SDL_GameControllerDB) GitHub guive, térã dirección oñemoĩva More ryepýpe guive, ha oñongatu, configuración archivo ryepýpe, mapeo ko PadForge versión ndoguerekóiva. Ojeporu pya'e. Ambue dirección guive oñongatu mapeo pyahu añoite. Peteĩ mapeo pyahu ojeporu raẽ añoite peteĩ mando SDL he'íva gamepad térã tipo katu'ỹva ramo, ambue mba'eve nolee'ỹva gamepad ramo, noñemoĩriva ha ndaiporiva Force Raw Joystick Mode ryepýpe. Ojeporúma rire, ojeporu gueteri mando oñemoĩ rire. Restablecer omboguete mapeo ojeboguejy va'ekue ha omoĩ jey Mamógui ojeboguejy tekoha archivo-pe, Update Now oúva omboguejýva. Nde tysýi kuéra, More ryepýpe, opyta.</value></data>
+  <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Oñembopyahuhína…</value></data>
   <data name="ControllerDatabase_BuiltIn_Format" xml:space="preserve"><value>Ijapytepegua: {0} mapeo, tekoha kopia {1} rehegua.</value></data>
   <data name="ControllerDatabase_BuiltInUpdated_Format" xml:space="preserve"><value>Ijapytepegua: {0} mapeo, tekoha kopia {1} rehegua. Ojeboguejy {2}: tysýi pyahu {3}, oñemoambuéva {4}.</value></data>
   <data name="ControllerDatabase_BuiltInUpdatedFrom_Format" xml:space="preserve"><value>Ijapytepegua: {1} mapeo, tekoha kopia {2} rehegua. Ojeboguejy {3} {4} guive: tysýi pyahu {0}.</value></data>
   <data name="ControllerDatabase_BuiltInUpdatedFrom_One_Format" xml:space="preserve"><value>Ijapytepegua: {1} mapeo, tekoha kopia {2} rehegua. Ojeboguejy {3} {4} guive: tysýi pyahu {0}.</value></data>
   <data name="ControllerDatabase_NothingChanged" xml:space="preserve"><value>Mando aty tekoha rehegua noñemoambuéi ipaha ñembopyahu guive.</value></data>
   <data name="ControllerDatabase_NothingChangedAt_Format" xml:space="preserve"><value>Archivo oĩva {0}-pe noñemoambuéi ipaha ñembopyahu guive.</value></data>
+  <data name="ControllerDatabase_Refused" xml:space="preserve"><value>PadForge omboyke ñemboguejy ndaha'éi rupi mando aty oha'arõva. Mba'eve noñemoambuéi.</value></data>
   <data name="Mapping_MouseTravelCounts_Unit" xml:space="preserve"><value>counts</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Akóinte</value></data>
   <data name="Mapping_MouseTravelSteer_Toggle" xml:space="preserve"><value>Alternar</value></data>
   <data name="Mapping_MouseTravelSteerInput_Tooltip" xml:space="preserve"><value>Botõ ombohapéva mouse omboguata hag̃ua, oimeraẽ mba'e'oka ko slot rehegua ári. Ndojeiporavóiramo mba'eve, mouse omboguata akóinte.</value></data>
+  <data name="Mapping_MouseSpeed_Description" xml:space="preserve"><value>Mba'éichapa pya'e oñemongu'e mouse. Opoi po opyta vove.</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
   <data name="About_McpSdkDesc" xml:space="preserve"><value>Model Context Protocol servidor ha cliente oĩva pytyvõhára joaju ha PadForge.exe --mcp rapykuéri, Model Context Protocol a Series of LF Projects, LLC rembiapo.</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ha DependencyInjection.Abstractions, MCP C# SDK oñemopu'ãva hi'ári, Microsoft rembiapo.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Omba'apo.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Omba'apo, pópe.</value></data>
+  <data name="Plugins_TC_TurnDpad_Help" xml:space="preserve"><value>Upe mba'ére avei.</value></data>
+  <data name="Plugins_TC_Controllers" xml:space="preserve"><value>Mando kuéra</value></data>
+  <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Pópe</value></data>
+  <data name="Plugins_TC_ByHand_Help" xml:space="preserve"><value>Ojoko ñemongu'e. Emoĩ ijeike iguýpe mouse rupive.</value></data>
+  <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Stick asu</value></data>
+  <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick akatúa</value></data>
+  <data name="Plugins_More_Hint" xml:space="preserve"><value>Plugin ryru, ha peteĩ plugin reiporavóva registro</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Emarka grabación</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Ojejopy aja ha opyta</value></data>
+  <data name="Mapping_MouseSpeedSensitivity" xml:space="preserve"><value>Sensibilidad</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Eñepyrũ ñemboguata oñepyrũ haguégui</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Steer Input ndive, stick omedi pointer oĩ haguégui ñemboguata oñepyrũ jave, pumbyry pantalla stick oñepyrũháicha kuã opokohápe. Oñembogue jave, omedi pointer monitor mbytégui.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
+  <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Ohechauka mba'éichapa ko aty ohapykueho nde mouse. Mba'eve noñemapeái eiporavo peve.</value></data>
+  <data name="Mapping_Preview_Moving" xml:space="preserve"><value>Ohechaukahína. Emongu'e nde mouse.</value></data>
+  <data name="Mapping_Preview_Right" xml:space="preserve"><value>{0}% akatúape</value></data>
+  <data name="Mapping_Preview_Left" xml:space="preserve"><value>{0}% asúpe</value></data>
+  <data name="Mapping_Preview_Up" xml:space="preserve"><value>{0}% yvate</value></data>
+  <data name="Mapping_Preview_Down" xml:space="preserve"><value>{0}% yvýpe</value></data>
+  <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Oñemongu'e {0} ojejopy aja.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI oñemohenda rire, Mouse Travel ohechauka avei mboy centímetro oho. 0 he'ise noñemohendái.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Pantalla ohechauka mba'e'oka oñemapeáva ojoaju'ỹva, Mba'e'oka kuéra kuatiarogue ohechaukaháicha héra, ha he'i Opavave ojoaju ndaipóriramo mba'eve ofaltáva.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay ohechauka mba'e'oka oñemapeáva ojoaju'ỹva, Mba'e'oka kuéra kuatiarogue ohechaukaháicha héra, ha he'i Opavave ojoaju ndaipóriramo mba'eve ofaltáva.</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Ndaipóri ta'ãnga oñeiporavóva.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Ndaipóri DualShock 4 térã DualSense lightbar sa'y ojehechaukáva.</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Alternar mira</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Alternar mira {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Alternar lupa</value></data>
+  <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (ojejopy aja)</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Alternar mando táctil</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Omyendy térã omboguepa Touch Controller perfil ojepurúvape. Emboheko Touch Controller kuatiarogue-pe.</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Mando táctil (ojejopy aja)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ohechauka Touch Controller pad ko macro ojejopy aja. Emboheko Touch Controller kuatiarogue-pe.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Emohenda</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Votõ kuéra</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Palanca kuéra</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Palanca asu</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Palanca akatúa</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Gatillo kuéra</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Emongu'e ko'ã tembipuru</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Cuadrícula</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Ojejapóma</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Jopy</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etiqueta</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Embojuaju peteĩ control raẽ.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Peteĩ pad oguereko {0} control peve.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad noñeñongatúi.</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Egueru perfil</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, peteĩ archivo {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Oiko chugui perfil {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Egueru</value></data>
+  <data name="Import_ImportedCleanly" xml:space="preserve"><value>Oñegueru porã</value></data>
+  <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Ko archivo ndomapeái mba'eve PadForge ikatúva oipuru.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Ehupyty rire ko perfil, emoĩ nde control islot-pe Mba'e'oka kuéra kuatiarogue-pe.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Perfilkuéra</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ndaikatúi olee upe archivo.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Upe archivo tuichaiterei perfil ramo.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge ndoikuaái ko input: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge ndoikuaái ko output: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge ndorekói ko comando: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Control virtual ndorekói ko votõ: {0}</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge olee mokõi palanca, ha kóva he'i mbohapyha.</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ko configuración nog̃uahẽi: {0}</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ndome'ẽi unidad kóva peg̃uarã, upévare PadForge oipuru imba'e.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge oñongatu {0} iconfiguración app-pe, perfil okaháre.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Capa {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Gatillo kuéra: {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Emoñepyrũ programa</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Perfil oñeguerúva</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Macro oñeguerúva</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Menú radial {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Menú táctil {0}</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>poko</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>jopy</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>poko mokõi jey</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Gatillo asu efecto</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Gatillo akatúa efecto</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Votõ mapeo {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Mando</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>{0}-pe</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Omoĩ {0} islot-pe oñemyendývo.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Omoĩ {0} ha {1} islot-pe oñemyendývo.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Ivotõ kuéra ojapo ko'ã ojejopývo: {0}.</value></data>
+  <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Emoñepyrũ térã ejoko grabación</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Jopy oúva peve</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} guive {2}% peve</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Omoñepyrũ ko programa oñemyendývo: {0}.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ndorekói ko configuración: {0}</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Peteĩ control virtual Xbox ndorekói ñemongu'e. Eiporavo control PlayStation térã Nintendo omondo hag̃ua ñemongu'e.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Cuadrícula</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Emboty teclado</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Tecla kuéra</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Ehai</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Ehai asu gotyo</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Ehai akatúa gotyo</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Emboty</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Símbolo kuéra</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Cursor</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Ejopy: letra tuicha</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Ejopy: papapy</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Ejopy: tecla kuéra</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Ejopy: mongu'e</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tairenda</value></data>
   <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Mboyvegua</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Upeigua</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tairenda</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ndaipóri ko PC-pe)</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Teclado mba'erechahápe</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Ehai tecla</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Emboty</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift for the Next Key, po asu</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift for the Next Key, po akatúa</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Símbolo kuatiarogue</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Cursor asu gotyo</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Cursor akatúa gotyo</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Emongu'e yvate gotyo</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Emongu'e yvy gotyo</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Emongu'e asu gotyo</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Emongu'e akatúa gotyo</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Emongu'e teclado (ejopy)</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Flecha yvate gotyo</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Flecha yvy gotyo</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Flecha asu gotyo</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Flecha akatúa gotyo</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Letra tuicha ha símbolo (ejopy)</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, po asu</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, po akatúa</value></data>
+  <data name="Automation_Status_Off" xml:space="preserve"><value>Mboguepyre. Ni peteĩ programa ndaikatúi og̃uahẽ PadForge rehe.</value></data>
+  <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ha {1}</value></data>
+  <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="Automation_Export_Head_Format" xml:space="preserve"><value>PadForge Tembiapo: {0} jehenói, itujavéva ypy. Jehenói ohasa va'ekue mboyve: {1}.</value></data>
   <data name="Automation_Export_Head_One_Format" xml:space="preserve"><value>PadForge Tembiapo: {0} jehenói. Jehenói ohasa va'ekue mboyve: {1}.</value></data>
   <data name="Extras_Automation_ActivityDropped_Format" xml:space="preserve"><value>{0:N0} jehenói itujavéva oho. Tembiapo oñongatu umi {1:N0} ipyahuvéva.</value></data>
@@ -1594,7 +2227,7 @@
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Embojuruja configuración archivo</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Oñeñongatu. {0} ryepýpe, embojuaju {1} {2} guýpe.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} ndoguerekói gueteri configuración archivo. Mbojuaju ojapo peteĩ.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge ndojuhúi ko PCpe pytyvõhára programa ijapoha ohaíva mba'éicha oñemboheko Windows ári. Copy Settings, More ryepýpe, oiko ambue opavavére.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge ndojuhúi ko PCpe pytyvõhára programa ijapoha ohaíva mba'éicha oñemboheko Windows ári. Emonguatia configuración, More ryepýpe, oiko ambue opavavére.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge ndaikatúi ohecha pytyvõhára programa kuéra: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Noñembojuajúi.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Oñembojuaju.</value></data>
@@ -1615,6 +2248,9 @@
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge oñemboguete ko programa guive. Ikatupyry opyta, {0} olee rupi katupyry upe ñongatuha guive.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ndaikatúi olee configuración {0}-pe, upévare ndoikuaái PadForge oñembojuajúpa.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Oñembojuaju. PadForge ndaikatúi olee ikatupyry ñongatuha.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Ambue pytyvõhára</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Emonguatia configuración</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Emonguatia peteĩ marandu</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Oñemonguatia.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Noñemonguatiái. Windows nomoneĩri PadForge oiporu portapapeles.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Programa oñemoneĩva</value></data>
@@ -1623,6 +2259,9 @@
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Ojoaju ko'ág̃a.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Ipaha jeporu {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Ndojeporúi gueteri.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ojoaju: {0}. Eñatõi embojuruja hag̃ua Automation.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ko PCpe: {0}. Web guive: {1}. Eñatõi embojuruja hag̃ua Automation.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ojoaju web guive: {0}. Eñatõi embojuruja hag̃ua Automation.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL mapeo</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Peteĩ gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Peteĩ joystick. SDL ndoguerekói mapeo chupe.</value></data>
@@ -1714,7 +2353,7 @@
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Kóva omoambue mba'éicha oñelee {0}. Ndaipóri mando ári, upévare ni peteĩ tysýi noñemoambuéi.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Perfil atajo kuéra olee {0} oñongatu umi jeike oñemoĩ haguéicha.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Tysýi oñeñongatu nde mba'e ramo PadForge.xml ryepýpe ha ipu'aka opaite ambue ñepyrũha ári ko mba'e'oka peg̃uarã. Enohẽ che mba'e omoĩ jey tysýi yma ha umi tysýi yma.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Tysýi kuéra oñeñongatu nde mba'e ramo PadForge.xml ryepýpe ha ipu'aka imba'e'oka peg̃uarã opaite ambue ñepyrũha ári. Mopotĩ, Controller Database tysýi More ryepýpe, oipe'a chupekuéra.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Tysýi kuéra oñeñongatu nde mba'e ramo PadForge.xml ryepýpe ha ipu'aka imba'e'oka peg̃uarã opaite ambue ñepyrũha ári. Mopotĩ, Mando aty tysýi More ryepýpe, oipe'a chupekuéra.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} tysýi Windows peg̃uarã.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Oñembojoapýta opaite {0:N0}. PadForge oñongatu {1:N0} peve nde tysýi.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Oñembojoapýta. PadForge oñongatu {1:N0} peve nde tysýi.</value></data>
@@ -1736,9 +2375,12 @@
   <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Nde tysýi kuéra</value></data>
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Tysýi rembojuajúva ápe, térã remboja peteĩ mba'e'oka SDL mapeo tarjeta ári, ipu'aka imba'e'oka peg̃uarã opaite ambue ñepyrũha ári ha opyta restablecer rire.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Embojuaju tysýi peteĩ archivo térã portapapeles guive…</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Ndaipóri gueteri.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Ojeporu pya'e.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Mamógui ojeboguejy</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS añoite. Peteĩ dirección ndaha'éiva tekoha mba'e guive, PadForge ohupyty tysýi pyahu añoite.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Emoambue…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Eiporu tekoha archivo</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Emyendy</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Pytyvõhára Web ári</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Túnel</value></data>
@@ -1778,6 +2420,7 @@
   <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Oñemoneĩ {0}, ndojeporúi gueteri.</value></data>
   <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Eipe'a</value></data>
   <data name="Web_Footnote" xml:space="preserve"><value>PadForge omboguejy túnel programa ChatGPT Secure MCP Tunnel peg̃uarã añoite. Peteĩ Web pytyvõhára omba'apo yvategua nivel-pe.</value></data>
+  <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Ehejápa {0} omba'apo PadForge ndive web guive?</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>Ijeike ojevy {0} peve.</value></data>
   <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>Ohenói ijupe {0}.</value></data>
   <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Emoneĩ añoite ijeike kuatiarogue ohechaukáramo ko código:</value></data>
@@ -1800,6 +2443,7 @@
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Omohenda…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge ndaikatúi ohecha: {0}</value></data>
   <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Mohenda omoĩ PadForge aty upe ñe'ẽ ojuhuhápe. Script ohupíva olee mba'e'oka ha omboguata mapeo yvategua nivel peve.</value></data>
+  <data name="Extras_More_Scripts" xml:space="preserve"><value>Eñongatu peteĩ biblioteca oimeraẽháme</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Kopia oñemohendáva</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Enohẽ opavave</value></data>
   <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>Oñenohẽ.</value></data>
@@ -1825,19 +2469,74 @@
   <data name="Net_Keys_Label" xml:space="preserve"><value>Pytyvõhára ko red-pe</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Illave ojejapo {1}, ipaha jeporu {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Illave ojejapo {1}, ndojeporúi gueteri.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Embojuaju peteĩ red pytyvõhára…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Embojuaju peteĩ red pytyvõhára</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Téra</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Nivel</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Ejapo llave</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Emoĩ chupe téra.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Llave {0} peg̃uarã</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Llave</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Encabezado</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Ojejapóma</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Emoambue puerto</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Eiporavo peteĩ puerto 1024 guive 49151 peve. Opa pytyvõhára dirección oñeñongatúva he'i puerto, upévare embojoapy jey peteĩteĩ moambue rire.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Ehai peteĩ puerto 1024 guive 49151 peve.</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Eiporavo mba'e'oka…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Omoguata imba'e'oka ha {0}. Olee gueteri opaite mba'e'oka.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Omoguata imba'e'oka añoite. Olee gueteri opaite mba'e'oka.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Umi comando línea de comando guive og̃uahẽ gueteri PadForge rehe, opaite programa-pe g̃uarãicha.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Eiporavo mba'e'oka</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Ndaipóri mba'e'oka Mba'e'oka kuéra kuatiarogue-pe.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Ejapo peteĩ</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Embojuruja ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge oñongatu llave ñemíme nde añoite peg̃uarã. Peteĩ caja nandi ohesarái chugui. ChatGPT omba'apo yvategua nivel-pe.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Embohovái ambue mba'e'oka guive</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Embojoaju peteĩ mba'e'oka…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Oñembojoaju {0}.</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Mba'e'oka hera'ỹva</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Embojoaju peteĩ mba'e'oka</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Kuatiarogue ndaikatúi oñembojuruja: {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Código opa. Embojoaju peteĩ mba'e'oka ojapo peteĩ ipyahúva.</value></data>
+  <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Vevúi</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Pya'e</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Pya'eve</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Pya'eitéva</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Máximo</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>Oñeporavo ko PC peg̃uarã</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>Oñeporavo ko PC peg̃uarã ijeheguiete.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>Oñeporavo ko PC peg̃uarã ijeheguiete: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>Oñeporavo jey ko PC peg̃uarã.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>Oñeporavo jey ko PC peg̃uarã: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>Ndojeiporavói gueteri nivel ko PC peg̃uarã.</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Mba'éichapa oñeporavo</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Eñomi mba'éichapa oñeporavo</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Eiporavo jey</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>Eiporavo ko PC peg̃uarã</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesador</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ndaikatúi oñongatu plugin ryru.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Tembiapo {0}.txt</value></data>
+  <data name="Extras_Plugins_Title" xml:space="preserve"><value>Plugin kuéra</value></data>
+  <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Ndaipóri plugin omba'apóva.</value></data>
+  <data name="Plugins_Replay_Open" xml:space="preserve"><value>Embojuruja peteĩ grabación…</value></data>
+  <data name="Plugins_Replay_None" xml:space="preserve"><value>Ndaipóri grabación ojeipe'áva.</value></data>
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
+  <data name="Plugins_Missing_NotRunning" xml:space="preserve"><value>Iñemboheko ojehechauka ko'ápe omba'apo aja.</value></data>
+  <data name="Plugins_Missing_None" xml:space="preserve"><value>Ndoguerekói ñemboheko.</value></data>
+  <data name="Plugins_Missing_NotConnected" xml:space="preserve"><value>Iñemboheko ojehechauka ko'ápe ojoaju vove PadForge ndive.</value></data>
+  <data name="Plugins_State_NeverConnected_Format" xml:space="preserve"><value>Oñepyrũ ha katu araka'eve ndojoajúi PadForge ndive. Oñepyrũ jeýta {0} segundo ryepýpe.</value></data>
+  <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Oñepyrũ ha katu araka'eve ndojoajúi PadForge ndive. Oñepyrũ jeýta {0} segundo ryepýpe.</value></data>
+  <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} oñepyrũ ha katu araka'eve ndojoajúi PadForge ndive.</value></data>
+  <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Opa peteĩ minuto oñepyrũ rire, araka'eve ndojoajúi PadForge ndive</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Oñemoambue</value></data>
+  <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge ndaikatúi olee iñemboheko: {0}.</value></data>
+  <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Imarandurenda oñemoambue omba'apo aja</value></data>
+  <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Ombojoapy {0}.</value></data>
+  <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>{0} ñemboheko</value></data>
+  <data name="Plugins_Input_Pick" xml:space="preserve"><value>Eiporavo</value></data>
+  <data name="Plugins_Input_Press" xml:space="preserve"><value>Ejopy peteĩ control…</value></data>
+  <data name="Plugins_Input_None" xml:space="preserve"><value>Noñeiporavói</value></data>
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge omboyke GitHub mbohovái. Mba'eve noñemoambuéi.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge omboyke mbohovái {0} guive. Mba'eve noñemoambuéi.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} tysýi ambue sistema peg̃uarã oñeheja.</value></data>
@@ -1856,6 +2555,14 @@
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ñemongu'e nome'ẽi mba'érepa PadForge oikuaáva.</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Nohẽ pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Nohẽ “{0}”? Ko'ã perfil ohechauka chupe: {1}. Upe rire ndohechaukavéima mba'eve pad.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Tuichakue</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Mba'eve</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Stick pyahu</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Pantalla</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ojehechauka Touch Controller rysýipe [Mba'e'oka kuéra] kuatiaroguépe, ha oñembojoaju oimeraẽ mando ramo.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ha Touch Controller (While Held) ha'e tembiapo mando [Macro ha menúkuéra] pehẽme.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Alternar mando táctil, Show Touch Controller Pad ha Mando táctil (ojejopy aja) ha'e tembiapo mando [Macro ha menúkuéra] pehẽme.</value></data>
+  <data name="Extras_Automation_Switch" xml:space="preserve"><value>Emoneĩ ambue programa</value></data>
+  <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Mba'épa ikatu ojapo programa kuéra</value></data>
+  <data name="Extras_Automation_Level" xml:space="preserve"><value>Nivel</value></data>
+  <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Emoambue ñemboheko</value></data>
 </root>

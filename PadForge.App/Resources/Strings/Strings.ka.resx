@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>ჩაწერა</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>ჩაწერა…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>გასუფთავება</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>გაზრდა</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>შემცირება</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>გადახვევა ზემოთ</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>გადახვევა ქვემოთ</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>გადახვევა მარცხნივ</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>გადახვევა მარჯვნივ</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>გვერდი ზემოთ</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>გვერდი ქვემოთ</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>გვერდი მარცხნივ</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>გვერდი მარჯვნივ</value></data>
   <data name="Common_None" xml:space="preserve"><value>არცერთი</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>მწმ</value></data>
   <data name="Common_Min" xml:space="preserve"><value>წთ</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>მოძებნეთ დოკუმენტაციაში „{0}“</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>ვირტუალური კონტროლერის წაშლა</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>სრული ეკრანი</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>ჩაკეცვა</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>გაშლა</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>აღდგენა</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge-ის ჩვენება</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>ვირტუალური კონტროლერი {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>ძრავა გაჩერებულია</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ლინზა და პროჟექტორი ჩანს ფანჯრულ და უჩარჩოო თამაშებზე და დაწკაპუნებები მათ გაივლის. მთელი ეკრანის რეჟიმი ზრდის მთელ სამუშაო მაგიდას Windows გამადიდებლის სრულეკრანიანი რეჟიმით. მაკროს შეუძლია გამადიდებლის ჩვენება ან დამალვა, ან ჩვენება მხოლოდ დაჭერისას.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>თქვენ შექმნილი პადი თამაშის თავზე, სენსორულ ეკრანზე. მისი კონტროლები ისევე ებმება, როგორც ნებისმიერი კონტროლერისა.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>სენსორული კონტროლერის ჩვენება</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>{1}: ნაჩვენებია „{0}“.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>{1}: „{0}“ დამალულია. სახელურზე შეხება მას დააბრუნებს.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1}: მიმდინარეობს განლაგება: „{0}“.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ავტომატიზაცია</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>გარე პროგრამების დაშვება</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>რა შეუძლიათ პროგრამებს</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>გელოდებათ</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>აქტივობა</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>გაუქმება</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge-მა ფაილი ვერ შეინახა.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>სანამ წაკითხვის ან უფრო მაღალი დონის პროგრამა დაკავშირებულია, ის ხედავს, რა იჭერება ყველა მოწყობილობაზე, კლავიატურებზეც.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>პლაგინები</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>პლაგინების გაშვება</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>პროგრამები და სკრიპტები|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|ყველა ფაილი|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>დამტკიცება და გადატვირთვა…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>საქაღალდეში ჩვენება</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>ამ ხელმომწერის ახალი ვერსიების ნდობა</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>ძრავასთან ერთად ირთვება</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>ფაილის შემოწმება გაშვებამდე</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>დასრულდა კოდით {0}. ხელახლა დაიწყება {1} წამში.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>დაიწყო, მაგრამ PadForge-თან არასოდეს დაკავშირებულა. ხელახლა დაიწყება {0} წამში.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} დაიწყო, მაგრამ PadForge-თან არასოდეს დაკავშირებულა.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>დასრულდა დაწყებიდან ერთი წუთის შემდეგ, PadForge-თან არასოდეს დაკავშირებულა</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>შეიცვალა</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge-მა ვერ წაიკითხა მისი პარამეტრები: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>დასრულდა ერთი წუთის უპასუხობის შემდეგ</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>მისი ფაილი შეიცვალა მუშაობისას</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>პროფილი „{0}“ რთავს: {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>ცვლის დრაივერს ან HidHide-ს, რომელზეც სხვა პროგრამები და თამაშები არიან დამოკიდებული.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>ფაილი: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>ცვლის, რომელ პროგრამებს შეუძლიათ მოწყობილობის წაკითხვა, პარამეტრით „Use Only in PadForge“.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>ცვლის, რომელ პროგრამებს შეუძლიათ მოწყობილობის წაკითხვა, პარამეტრით „გამოყენება მხოლოდ PadForge-ში“.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>კონტროლერის გამართვა</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>იპოვეთ მოწყობილობა, შექმენით მისთვის ვირტუალური კონტროლერი, მიანიჭეთ და მიაბით ის, რაც თამაშს სჭირდება.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>რატომ ვერ ხედავს თამაში ჩემს კონტროლერს</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>სენსორული კონტროლერი</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>სრული გეიმპადი</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>სარბოლო პადი</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>ხელის გეიმპადი</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>მოწყობილობა არ არის</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>„{0}“ თემის ფაილი არ არის ან ვერ იკითხება. სანამ ის დაბრუნდება, PadForge აჩვენებს მუქ იერს.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>„{0}“ თემის ფაილი PadForge-ის თემას არ შეიცავს. სანამ შეიცავს, PadForge აჩვენებს მუქ იერს.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>პროფილი „{0}“ თავისი თამაშის იერს ატარებს. თქვენი თემა დაბრუნდება, როცა სხვა პროფილი გახდება აქტიური.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge თემები (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>შეყვანის ძრავა</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>გამოკითხვის ქცევისა და ფონური დამუშავების გაწყობა.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>აპარატურის მხარდაჭერა</value></data>
@@ -1613,12 +1634,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} დაკავშირებულია</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>მოწყობილობების ძებნა</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>ყველა</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>სხვა</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Chatpad-ის წაკითხვა</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Chatpad-ებისა და uDraw პლანშეტების წაკითხვა</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>გეიმპადების წაკითხვა</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>მუსიკალური კლავიშების წაკითხვა</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>ამ მაუსზე ვიბრაციის ჩართვა</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Windows-ის დრაივერის აღდგენა</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Windows-ისთვის დაბრუნება</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>PadForge-ის დრაივერზე გადართვა</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge ამ კონტროლერს Windows-ის WinUSB დრაივერზე გადაიყვანს, რათა chatpad-ის წაკითხვა შეძლოს. ამის შემდეგ კონტროლერი მხოლოდ PadForge-ის გაშვებისას მუშაობს და თამაშები მას PadForge-ის ვირტუალური კონტროლერით ხედავენ. ამ მოდელის ყველა შეერთებული კონტროლერი მასთან ერთად გადადის და თითოეულს სლოტზე ხელახლა მიმაგრება სჭირდება. Windows-ის დრაივერი ამ გვერდიდან ნებისმიერ დროს აღადგინეთ.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge ამ მიმღებს Windows-ის WinUSB დრაივერზე გადაიყვანს, რათა chatpad-ებისა და uDraw პლანშეტების წაკითხვა შეძლოს. მიმღებზე მყოფი ყველა კონტროლერი და ჰედსეტი მასთან ერთად გადადის, მხოლოდ PadForge-ის გაშვებისას მუშაობს და თავის სლოტზე ხელახლა მიმაგრება სჭირდება. Windows-ის დრაივერი ამ გვერდიდან ნებისმიერ დროს აღადგინეთ.</value></data>
@@ -1633,6 +1656,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ისევ თავის Windows-ის დრაივერზეა.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>{0}-ის Windows-ის დრაივერის აღდგენა ვერ მოხერხდა.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows-მა {0} თავის საკუთარ დრაივერზე დააბრუნა. ისევ რომ გადართოთ, აირჩიეთ ის მოწყობილობების გვერდზე.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} აღარ არის PadForge-ის დრაივერზე.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} ჯერ კიდევ PadForge-ის დრაივერზეა. აირჩიეთ ის მოწყობილობების გვერდზე, რომ Windows-ს დაუბრუნოთ.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>გამოყენება მხოლოდ PadForge-ში</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge ამ კლავიატურას Windows-ის WinUSB დრაივერზე გადაიყვანს და თავად კითხულობს. ამის შემდეგ Windows ყველა პროგრამაში აღარ აკრეფს მისით, PadForge-ის დახურვისასაც, სანამ ამ გვერდზე მისი Windows-ის დრაივერი არ აღდგება. მისი მიბმები და მაკროები PadForge-ის მუშაობისას აგრძელებს მუშაობას.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge ამ მაუსს Windows-ის WinUSB დრაივერზე გადაიყვანს და თავად კითხულობს. ამის შემდეგ Windows ყველა პროგრამაში აღარ ამოძრავებს მაჩვენებელს მისით, PadForge-ის დახურვისასაც, სანამ ამ გვერდზე მისი Windows-ის დრაივერი არ აღდგება. მისი მიბმები და მაკროები PadForge-ის მუშაობისას აგრძელებს მუშაობას.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge ამ ტაჩპედს HidHide-ით მალავს Windows-ისგან და თავად კითხულობს. ძრავის მუშაობისას ის არც მაჩვენებელს ამოძრავებს, არც რამეს აწკაპუნებს ან ასქროლებს რომელიმე პროგრამაში, მისი მიბმები კი PadForge-ში აგრძელებს მუშაობას. Windows-ს ის უბრუნდება, როცა ძრავა ჩერდება ან PadForge იხურება.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>ეს Windows-ს მასთან ერთად ტოვებს: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>მაუსი</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>კლავიატურა</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>მედია კლავიშები</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>კვებისა და ძილის კლავიშები</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>სათამაშო კონტროლერი</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>მისი კავშირი მწარმოებლის პროგრამასთან</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>სხვა მართვის ელემენტები იმავე კავშირზე</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>კლავიატურა ან მაუსი</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>მაუსი ან ტაჩპედი</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>გადართვის შემდეგ PadForge იკითხავს, დარჩეს თუ არა, და თუ {0} წამში არავინ უპასუხა, კლავიატურას Windows-ს დაუბრუნებს.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>გადართვის შემდეგ PadForge იკითხავს, დარჩეს თუ არა, და თუ {0} წამში არავინ უპასუხა, მაუსს Windows-ს დაუბრუნებს.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>გადართვის შემდეგ PadForge იკითხავს, დარჩეს თუ არა, და თუ {0} წამში არავინ უპასუხა, ტაჩპედს Windows-ს დაუბრუნებს.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>დარჩეს ეს კლავიატურა PadForge-ში?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>დარჩეს ეს მაუსი PadForge-ში?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>დარჩეს ეს ტაჩპედი PadForge-ში?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows აღარ აკრეფს მოწყობილობით {0}. თუ ეს არ გინდოდათ, არაფერი გააკეთოთ და ის დაბრუნდება.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows აღარ ამოძრავებს მაჩვენებელს მოწყობილობით {0}. თუ ეს არ გინდოდათ, არაფერი გააკეთოთ და ის დაბრუნდება.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows აღარ ამოძრავებს მაჩვენებელს მოწყობილობით {0}. თუ ეს არ გინდოდათ, არაფერი გააკეთოთ და ის დაბრუნდება.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>დაბრუნდება {0} წამში</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>დაბრუნდება {0} წამში</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>დატოვება</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>დაბრუნება</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>ჯერ გამოაერთეთ ამ მოდელის დანარჩენი კლავიატურები. Windows ყველა ჩართულს ერთდროულად PadForge-ის დრაივერზე გადაიყვანს და თითოეულით აკრეფას წყვეტს.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} დაუბრუნდა Windows-ის დრაივერს, რადგან გადართვა არ შენარჩუნდა.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>გადართვა: {0}…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>ახლა მხოლოდ PadForge კითხულობს მოწყობილობას {0}.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge-მა ვერ აიღო {0} Windows-სგან.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} Windows-ს დაუბრუნდა.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} Windows-ს ვერ დაუბრუნდა.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} Windows-ს დაუბრუნდა, რადგან გადართვა არ შენარჩუნდა.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge-მა ვერ წაიკითხა {0}, ამიტომ Windows-ს დაუბრუნდა.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>დააყენეთ HidHide, რომ ტაჩპედი მხოლოდ PadForge-ში გამოიყენოთ.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>ჩართეთ მოწყობილობების დამალვა თამაშებისგან პარამეტრებში, რომ ტაჩპედი მხოლოდ PadForge-ში გამოიყენოთ.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>ტაჩპედის მხოლოდ PadForge-ში გამოსაყენებლად საჭიროა ძრავის გაშვება.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>ამ მოწყობილობის და მისი პარამეტრების წაშლა</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>მოწყობილობის წაშლა</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} მოწყობილობების სიიდან წაიშლება და მისი შენახული პარამეტრები დაიკარგება.</value></data>
@@ -1775,6 +1839,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>ვიბრაცია უკრავს SteelSeries GG-ის ტაქტილური დამმუშავებლის მეშვეობით.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG ყველა ტაქტილურ Rival-ს ერთდროულად მართავს, ამიტომ მათ ვიბრაციას ვირტუალურ კონტროლერზე {0} მყოფი ადგენს.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>SteelSeries GG-ს ელოდება. ვიბრაცია GG-ის გაშვებისთანავე ითამაშებს.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG გაშვებულია და PadForge-ს არ პასუხობს. ვიბრაცია ჩაირთვება, როგორც კი უპასუხებს.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>ვიბრაცია უკრავს თქვენს Razer Sensa HD მოწყობილობებზე Razer Synapse-ის მეშვეობით.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Razer Synapse 4-ში Sensa HD Haptics-ს ელოდება. Synapse-ში მოწყობილობის Haptic Source დააყენეთ Sensa HD Games-ზე.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>მარცხენა ტრიგერი</value></data>
@@ -1805,6 +1870,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>როცა დაყენებულია მოთამაშის ნომერზე, გეიმპადი უქმოდ თავისი ვირტუალური კონტროლერის მოთამაშის იდენტობას აჩვენებს: Sony-ის მოთამაშის ფერს შუქის ზოლზე (1 ლურჯი, 2 წითელი, 3 მწვანე, 4 ვარდისფერი) და შესაბამის მოთამაშის ინდიკატორებს DualSense-ზე. ერთსა და იმავე ვირტუალურ კონტროლერზე ყველა მოწყობილობა ერთსა და იმავე ნომერს აჩვენებს. თამაში განათებას ჩაწერისას გადაიბარებს. აქ არჩეული ნებისმიერი სხვა რეჟიმი მოთამაშის ფერს ცვლის, ხოლო გამორთვა შუქს სრულად ბნელს ხდის.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ეს ვირტუალური კონტროლერი მოწყობილობას ანათებს იმავე რეჟიმებით, როგორიც DualSense-ის შუქის ზოლს აქვს, დაყენებულით მხოლოდ ამ კონტროლერისთვის. PlayStation-ის ვირტუალურ კონტროლერზე თამაში, რომელიც შუქის ზოლს წერს, მართვას იღებს ისევე, როგორც DualSense-ზე.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ამ მოწყობილობის განათების მართვა</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>განათების მართვა</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>გამორთვა ხელს უშლის ამ ვირტუალურ კონტროლერს, რომ მოწყობილობა გაანათოს. მწარმოებლის რიგმა, ან იმავე პროგრამით განათებულმა მსგავსმა სხვა მოწყობილობამ, მაინც შეიძლება მისი ფერი დააყენოს. ამ ვირტუალურ კონტროლერზე Set Chroma Color მაკრო Razer-ის მოწყობილობას მაინც ღებავს.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>განათების დაკავება</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>მხოლოდ ფერები</value></data>
@@ -1815,9 +1881,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>ფერები პირდაპირ {0}-ზე მიდის.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>ფერები პირდაპირ {0}-ზე მიდის. განათებისას ის განათებას თავისით არ აბნელებს.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>ფერები პირდაპირ {0}-ზე მიდის. მისი ჩაშენებული მეხსიერების რეჟიმი განათებისას გამორთულია.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>ფერები პირდაპირ გადადის მოწყობილობაზე {0}. ცვალებადი ფერები მისი Dynamic Lighting ინტერფეისით გადის. თუ განათება არ იცვლება, ჩართეთ ეს ინტერფეისი: ზოგ ლეპტოპზე ამას BIOS-ში აკეთებენ, ზოგზე მწარმოებლის განათების აპში ან ცხელი კლავიშით.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>ფერები პირდაპირ გადადის მოწყობილობაზე {0}. Windows Dynamic Lighting ფლობს მის Dynamic Lighting ინტერფეისს, ამიტომ ცვალებადი ფერები მას ვერ აღწევს. გამორთეთ Windows Dynamic Lighting ამ მოწყობილობისთვის Windows-ის პარამეტრებში და PadForge მათ იქ გაგზავნის.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>ფერები პირდაპირ გადადის მოწყობილობაზე {0}. ის თითოეულ სურათს საკუთარ მეხსიერებაში ინახავს, ამიტომ ცვალებადი ფერები, მაგალითად ფერების ციკლი ან ხმაზე მიმყოლი ფერები, არ ჩანს. უცვლელი ფერი კი ჩანს.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>ფერები პირდაპირ გადადის მოწყობილობაზე {0}. ცვალებადი ფერები, მაგალითად ფერების ციკლი ან ხმაზე მიმყოლი ფერები, მას ვერ აღწევს. უცვლელი ფერი აღწევს.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>ფერები პირდაპირ გადადის მოწყობილობაზე {0}. ის თითოეულ სურათს საკუთარ მეხსიერებაში ინახავს, ამიტომ ცვალებადი ფერები, მაგალითად ფერების ციკლი ან ხმაზე მიმყოლი ფერები, არ ჩანს. უცვლელი ფერი კი ჩანს. პირველი სურათი კლავიატურაზე შენახულ ეფექტებს გადააწერს და ძველები აღარ ბრუნდება.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>სერიული მოწყობილობა პორტზე {0}</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>ეს მოწყობილობა ჩართულია და PadForge-ის ფერები არ მიიღო. PadForge ყოველ წუთს ცდილობს ხელახლა.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows ამ მოწყობილობას კლავიატურად ან მაუსად ინახავს და უარყოფს ანგარიშს, რომელიც მის ფერებს ადგენს, ამიტომ PadForge Windows-ზე მის განათებას ვერ ახერხებს.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>ამ მოწყობილობას სხვა პროგრამა ღიად ინახავს, ამიტომ PadForge მას ვერ ანათებს. PadForge გაანათებს, როგორც კი ის პროგრამა დაიხურება.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>ეს მოწყობილობა ჯერ არ გამოხმაურებულა. მისი ფერები გაღვიძებისთანავე გამოჩნდება.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>ფერები {0}-ის გავლით მიდის.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>ფერები {0}-ის გავლით მიდის, რომელიც ამ ტიპის ყველა მოწყობილობას ერთდროულად ანათებს. სანამ {0} არ მუშაობს, PadForge ამ მოწყობილობას თავად ანათებს.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} ანათებს ამ მოწყობილობას, სანამ მუშაობს. როცა {0} არ მუშაობს, PadForge მას თავად ანათებს.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>ფერები OpenRGB-ის SDK Server-ის გავლით გადადის. როცა OpenRGB არ მუშაობს, PadForge ამ მოწყობილობას თავად ანათებს.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>ფერები OpenRGB-ის SDK Server-ის გავლით გადადის.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB ამ მოწყობილობას ფლობს და მისთვის Direct რეჟიმი არ აქვს, ამიტომ მისი განათება OpenRGB-ს რჩება.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB გაშვებულია და მისი SDK Server პორტზე {0} არ პასუხობს, ამიტომ PadForge ამ მოწყობილობას OpenRGB-ს უტოვებს. ჩართეთ SDK Server OpenRGB-ში და PadForge მოწყობილობას მისი მეშვეობით გაანათებს.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE გაშვებულია გამორთული SDK-ით. ჩართეთ iCUE SDK iCUE-ის პარამეტრებში და PadForge მოწყობილობას მისი მეშვეობით გაანათებს.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} გაშვებულია და PadForge-ს თავისი მოწყობილობების გაშუქების უფლებას არ აძლევს. PadForge ისევ ითხოვს.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} ამ ტიპის ყველა მოწყობილობას ერთდროულად ანათებს, ამიტომ მათ ფერს ვირტუალურ კონტროლერზე {1} მყოფი ადგენს.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} ამ ტიპის ყველა მოწყობილობას ერთდროულად ანათებს, ამიტომ მათ ფერს ვირტუალურ კონტროლერზე {2} მყოფი {1} რიგი ადგენს.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>ვირტუალური კონტროლერი {0} ამ მოწყობილობასაც ანათებს და მისი ფერი ჩანს.</value></data>
@@ -1833,6 +1915,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>ჰედსეტები, მაუსპადები და Chroma Link ზოლები</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ჰედსეტები, მაუსპადები და დინამიკები</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ჰედსეტები</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>დედაპლატები, ვიდეობარათები და მეხსიერება</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>დედაპლატები და ვიდეობარათები</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>მაუსის ბალიშები, ყურსასმენები და ყურსასმენების სადგამები</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>თამაშები განათებას ჩაწერისას გადაიბარებენ.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>შეიყვანეთ ექვსნიშნა hex ფერი (RRGGBB ან #RRGGBB) და გამოსაყენებლად დააჭირეთ Enter-ს ან დააწკაპუნეთ გვერდით.</value></data>
@@ -1904,11 +1989,98 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>პერიოდი</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>სიკაშკაშე</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>ეკრანის ფერი</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>მისდევს ფერებს თქვენს ეკრანზე. სანამ მოწყობილობა ამ რეჟიმს იყენებს, PadForge Windows-დან მზა სურათს კითხულობს. ის არაფერს ინახავს და არც ერთ თამაშში არაფერს ცვლის.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>ეკრანი</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>ძირითადი ეკრანი</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>ეკრანი {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>ეკრანი {0} (არ არის დაკავშირებული)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>ეკრანის არე</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>მთელი ეკრანი</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ზევით მარცხნივ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>ზევით</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>ზევით მარჯვნივ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>მარცხნივ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>ცენტრი</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>მარჯვნივ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>ქვევით მარცხნივ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>ქვევით</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>ქვევით მარჯვნივ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>მორგებული</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>მარცხენა კიდე</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>ზედა კიდე</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>სიგანე</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>სიმაღლე</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>ფერი</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>ყველაზე გავრცელებული ფერი</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>საშუალო ფერი</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>ნაჯერობა</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>დაგლუვება</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>ეკრანის გაშლა ამ მოწყობილობის ყველა განათებაზე</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ეკრანს ჯერჯერობით იკავებს, ამიტომ განათება ბოლო ფერს ინარჩუნებს.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge ახლა ვერ კითხულობს ამ კომპიუტერის ეკრანს და ცდას აგრძელებს. „სნეპშოტის შენახვა“ პარამეტრებში მიზეზს ჩაწერს.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ეკრანის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>ეკრანის არის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>მარცხენა კიდის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>ზედა კიდის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>სიგანის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>სიმაღლის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>ფერის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>ნაჯერობის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>დაგლუვების საწყისზე დაბრუნება</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>პალიტრა</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>პალიტრის ფერებს შორის გლუვი გადასვლა</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>ფერის დამატება</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>პალიტრის საწყისზე დაბრუნება</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>მიმდინარე პალიტრას ანაცვლებს ოთხი ნაგულისხმევი ფერით (წითელი, მწვანე, ლურჯი, ყვითელი).</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>კლავიშების ფერები</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED ზოლები</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>რამდენ LED-ს მართავს თითოეული მისამართებადი ჰედერი. რაოდენობის მითითებისას თითოეული LED საკუთარ ფერს იღებს. 0-ის დროს ჰედერი ანათებს ისე, რომ ეს რაოდენობა არ სჭირდება.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>კონექტორი {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>ამ ჰედერზე მიერთებულ მოწყობილობაზე არსებული LED-ების რაოდენობა. თუ არ იცით, დატოვეთ 0.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>ყველა ჰედერის LED-ების რაოდენობის გადაყენება</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>ზონების ფერები</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>აირჩიეთ კლავიშები სურათზე ან დააჭირეთ მათ კლავიატურაზე და მიანიჭეთ მათ ფერი. თითოეულ Shift-შრეს შეიძლება საკუთარი ფერები ჰქონდეს, რომლებიც შრის ჩართვისას ჩანს.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>აირჩიეთ ზონები და მიანიჭეთ მათ ფერი. თითოეულ Shift-შრეს შეიძლება საკუთარი ფერები ჰქონდეს, რომლებიც შრის ჩართვისას ჩანს.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>ყველა შრიდან ფერების მოხსნა.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>სხვა განათება</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>ამ შრეზე საკუთარი ფერის არმქონე განათებები ამ ფერს აჩვენებენ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} შრის ფერები</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>იგივე, რაც სინათლის ზოლზე</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>გამორთული</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>ერთი ფერი</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>დააჭირეთ კლავიშებს მათი განათებების ასარჩევად და არჩეულ კლავიშს ხელახლა დააჭირეთ მის გასასუფთავებლად. Ctrl+Tab გადადის შემდეგზე.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>განათება არჩეული არ არის. დააწკაპუნეთ ან გადაათრიეთ სურათზე განათებების ასარჩევად.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>არჩეულია: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>ყველა კლავიში</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>ციფრების რიგი</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F კლავიშები</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>ციფრული ბლოკი</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>ისრების კლავიშები</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>კიდე</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>კიდე {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>ლოგო</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>სტატუსი</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>თამაშის რეჟიმი</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>ვენტილატორი</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>ყველა განათება</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>არჩევის გასუფთავება</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>არჩევა კლავიშების დაჭერით</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>ჩართულისას სურათზე ფოკუსით დაჭერილი კლავიში თავის განათებებს ირჩევს, ხელახლა დაჭერა კი მათ ასუფთავებს. Ctrl+Tab სურათს ტოვებს.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>ფერის გამოყენება</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>არჩეულ განათებებს ზემოთ მითითებულ ფერს ანიჭებს.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>ფერის მოხსნა</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>ხსნის არჩეული განათებების ფერებს ამ შრეზე, რათა ისინი აჩვენონ იმას, რასაც სხვა განათება ამბობს.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>ყველა ფერის მოხსნა</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>ხსნის ყველა ფერს ამ შრიდან და სხვა განათება ბრუნდება შრის საწყის მდგომარეობაში.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>კლავიში {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>ზონა {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>განათება {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1}, წყარო: {2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>პულსის დაყოვნება</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>პულსის გაქრობა</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>პრესეტი</value></data>
@@ -2251,6 +2423,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-მრუდი</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>დაყოვნება</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>საკუთარი</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>წერტილი {0}/{1}, შეყვანა {2}%, გამოყვანა {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>ცენტრის კალიბრაცია</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>ცენტრალური წერტილი</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>ცენტრი</value></data>
@@ -3244,6 +3417,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>კონტროლერების გარეშე</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>ჩააგდეთ პროფილის იმპორტისთვის</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>ჩააგდეთ პროფილის ფაილი აქ</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows ან DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>ახალი პროფილი</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>შენახვა როგორც…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>მიმდინარე მოწყობის აქ შენახვა</value></data>
@@ -3294,6 +3468,18 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>აირჩიეთ აპლიკაცია თეთრ სიაში დასამატებლად</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>აირჩიეთ თამაშის შესრულებადი ფაილი</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>შესრულებადი ფაილები (*.exe)|*.exe|ყველა ფაილი (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ყველა ფაილი (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge პროფილი (*{0})|*{0}</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>პროგრამები (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|ყველა ფაილი (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>აუდიო ფაილები და ხმის პაკეტები|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|ხმის პაკეტები (*.pfsounds)|*.pfsounds|ყველა ფაილი (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>აუდიო ფაილები|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|ყველა ფაილი (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge ხმის პაკეტები (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge ხატულების პაკეტები (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq პროფილი (*.txt)|*.txt|ყველა ფაილი (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>სურათები და ხატულების პაკეტები|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|ხატულების პაკეტები (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge ხელის კონსოლის ღილაკები (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro პროფილი (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge კლავიშების განათება (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: ფატალური შეცდომა</value></data>
@@ -4095,6 +4281,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Common_Reset" xml:space="preserve">
     <value>საწყისზე დაბრუნება</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>აკრიფეთ ხელახლა</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge ტაჩპედი</value>
   </data>
@@ -4404,6 +4591,34 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Handheld_NoDevice" xml:space="preserve"><value>დამალული ღილაკები გამორთულია. ჯერ პარამეტრებში ჩართეთ „პორტატული PC-ის ღილაკები“.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} გაშვებულია. ის კვლავ რეაგირებს ამ ღილაკებზე, სანამ არ გააჩერებთ.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>ექსპორტი…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>კლავიშების განათების მიბმა</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>კლავიშების განათების მიბმა</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge ერთ განათებას ანათებს ერთდროულად. დააჭირეთ მის ქვეშ მდებარე კლავიშს.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>მოწყობილობა:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>დასახელებულია კლავიშები: {0} / {1}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>ამ მოწყობილობას არ აქვს კლავიშების განათებები, რომელთა სახელებსაც PadForge ისწავლის.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>დაწყება ანათებს პირველ უსახელო კლავიშის განათებას.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>განათება {0} ანთია. დააჭირეთ მის ქვეშ მდებარე კლავიშს.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>განათება {0} ანთია და სახელად აქვს {1}. დააჭირეთ მის ქვეშ მდებარე კლავიშს, რომ ხელახლა დაარქვათ სახელი.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>დაწყება</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>უკან</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>გამოტოვება</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>ამ განათებას სახელს არ აძლევს და შემდეგს ანათებს.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>დავიწყება</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>ანთებული განათებისთვის ნასწავლ სახელს შლის.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>შეჩერება</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>განათება არ ჩანს? შესაძლოა მოწყობილობას Windows Dynamic Lighting ან მწარმოებლის პროგრამა იკავებს.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>ექსპორტი…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>იმპორტი…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>ყველას დავიწყება</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>ამ მოდელისთვის ნასწავლ ყველა სახელს შლის.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>ექსპორტირებულია {0} სახელი.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>ექსპორტირებულია {0} სახელი.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>იმპორტირებულია {0} სახელი.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>იმპორტირებულია {0} სახელი.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>იმპორტირებულია {0} სახელი სხვა მოდელისთვის: {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>იმპორტირებულია {0} სახელი სხვა მოდელისთვის: {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>ამ ფაილში კლავიშების განათების სახელები არ არის.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>იმპორტი…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>ექსპორტირებულია {0} ღილაკი.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>ექსპორტირებულია {0} ღილაკი.</value></data>
@@ -4705,6 +4920,13 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>ფლიკ-სტიკი ზედაპირზე ანალოგური წყვილის გარეშე გამოტოვებულია</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>მკვდარი ზონის რადიუსები მოქმედებს ღერძზე და არა რადიალურად ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>არაწრფივი რეაქცია მობრუნებულ ღერძებზე შეჩერებულია ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>ლაზერული მაჩვენებლის გიროსკოპი წაკითხულია როგორც იაუ (PadForge-ს ლაზერული მაჩვენებლის გარდაქმნა არ აქვს)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>როლი ცენტრირებულია იქ, სადაც კონტროლერი დასაწყისში ისვენებს ან როცა გამოიყენება გიროსკოპის ცენტრირება, და არა ჰორიზონტზე</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>პიჩი ცენტრირებულია იქ, სადაც კონტროლერი დასაწყისში ისვენებს ან როცა გამოიყენება გიროსკოპის ცენტრირება, და არა ბრტყელი მდგომარეობიდან {0}° კუთხით</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>სრული გადახრა 90° დახრისას და არა {0}° დახრისას</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} წყვილს არც სტიკს, არც მაუსს არ უგზავნის, ამიტომ არაფერი არ არის მიბმული</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>თითოეული მიმართულება გადახრისას ნარჩუნდება (Steam-ის ანალოგური ემულაცია მას იმპულსებად აგზავნის, რაც უფრო შორს გადაიხრება, მით უფრო გრძელი)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>რბილი დაჭერის გამშვები შეყვანაზე, რომელსაც ანალოგური მნიშვნელობა არ აქვს (Steam მას არასდროს ააქტიურებს)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>აშვებაზე მოთავსებული {0} ამის ნაცვლად დაჭერისას ირთვება</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>მაუსის შეგრძნების პარამეტრები გამოტოვებულია ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>ღერძის ინვერტირება არ გამოიყენება ({0})</value></data>
@@ -4856,7 +5078,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Host_Custom" xml:space="preserve"><value>მორგებული ღერძები</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>მართვა X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>მართვა Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ჩაწერეთ ნებისმიერი ორი ღერძი მენიუს სამართავად, თითოეული „ჩართვის მკვდარ ზონაზე“ მეტად გადაწეული. სანამ „Opens With“ ცარიელია, ეს გადაწევა მენიუსაც ხსნის. ასე მართავენ მენიუებს ჯოისტიკები, საჭეები და სხვა არაგეიმპადი მოწყობილობები.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ჩაწერეთ ნებისმიერი ორი ღერძი მენიუს სამართავად, თითოეული „ჩართვის მკვდარ ზონაზე“ მეტად გადაწეული. სანამ „იხსნება“ ცარიელია, ეს გადაწევა მენიუსაც ხსნის. ასე მართავენ მენიუებს ჯოისტიკები, საჭეები და სხვა არაგეიმპადი მოწყობილობები.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>დაწკაპუნების შეყვანა</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ღილაკი, რომელსაც „დაწკაპუნებისას“ და „დაწკაპუნების აშვებისას“ გაშვების რეჟიმები იყენებს, ჩაიწერება ნებისმიერი მიბმული მოწყობილობიდან. ცარიელი ტოვებს წყაროს ნაგულისხმევს: სტიკის დაწკაპუნებას ან ტრექპედის დაწკაპუნებას. „მორგებული ღერძების“ გამხსნელებს ნაგულისხმევი არ აქვთ, ამიტომ ამ რეჟიმებისთვის ჩაწერეთ ერთი.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(წყაროს ნაგულისხმევი)</value></data>
@@ -4969,6 +5191,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D კონტროლერის სქემები (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), ავტორი: AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>„Twitch ჩატი“ ხაზის ბრძანებების გრამატიკა და რიგის წესები, გადატანილი C#-ზე, და ვებ-კონტროლერის WLG დასრულება, ავტორი: Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4-ის აუდიო პროტოკოლის დოკუმენტაცია: SBC პარამეტრები და პაკეტების განლაგება, ავტორი: khallmark. მხოლოდ დოკუმენტაცია.</value>
   </data>
@@ -5120,6 +5344,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>ასევე კონტროლერის ვიბრაცია</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>სატესტო შეტყობინება</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>შეტყობინების შემოწმება</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>შეტყობინების გამეორება ყოველ</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>შეტყობინება სრულად დამუხტვისას</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>მინიჭების შეთავაზებები</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>როცა მოწყობილობა უერთდება ვირტუალური კონტროლერის გვერდის გახსნისას, PadForge-ს შეუძლია შესთავაზოს მისი იქ მინიჭება, ხოლო მთავარს შეუძლია ახალ მოწყობილობას შესთავაზოს საკუთარი ვირტუალური კონტროლერი. არაფერი ენიჭება, სანამ შეთავაზებას არ მიიღებთ. კლავიატურები, მაუსები, ტაჩპედები და მედია კლავიშები არასოდეს შემოგთავაზდება.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>ახალი მოწყობილობების შეთავაზება გახსნილ ვირტუალურ კონტროლერზე</value></data>
@@ -5269,7 +5495,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>მართვა ამით</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ფიზიკური შეყვანა, რომელიც მართავს გამოკვეთილ უჯრედს, სანამ შრე მენიუს ღიად ინარჩუნებს.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>იკითხება ამ სლოტზე მიბმული ფიზიკური კონტროლერებიდან. შრე ხსნის მენიუს, ეს შეყვანა კი მართავს მას. მისი უჯრები განსაზღვრავს, რას გასცემს.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>შეყვანა, რომელიც ამ მენიუს მართავს, იკითხება სლოტზე მიბმული ფიზიკური კონტროლერებიდან. სანამ „Opens With“ ცარიელია, ის მენიუს ხსნის კიდეც: სტიკი, როცა „ჩართვის მკვდარ ზონას“ გადააჭარბებს, ტაჩპედი კი შეხებისას.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>შეყვანა, რომელიც ამ მენიუს მართავს, იკითხება სლოტზე მიბმული ფიზიკური კონტროლერებიდან. სანამ „იხსნება“ ცარიელია, ის მენიუს ხსნის კიდეც: სტიკი, როცა „ჩართვის მკვდარ ზონას“ გადააჭარბებს, ტაჩპედი კი შეხებისას.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ხატულის ზომა</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ხატულის ზომა მენიუს ჩვეულებრივ ხატულასთან შედარებით, 25%-დან 200%-მდე. ხატულის გასუფთავება აბრუნებს 100%-ზე.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ინახავს გამოკვეთილი უჯრედის მიბმას, სანამ დაწკაპუნების შეყვანა დაჭერილია. გამოკვეთილ რადიალურ ცენტრს შეუძლია ჩაირთოს, სანამ სტიკი უძრავია.</value></data>
@@ -5325,8 +5551,10 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Tablet_InputShared" xml:space="preserve"><value>გაზიარებული შეყვანა</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>შეყვანა გადადის</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>ტაბლეტის შეყვანის მოლოდინი</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>ტაჩპედის შეყვანის მოლოდინი</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>ჩაჭერილია PadForge-ის მიერ</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>ტაბლეტის შეყვანა მიუწვდომელია</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>ტაჩპედის შეყვანა მიუწვდომელია</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>ვერ ჩაიჭირა {0}</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>კალმის გვერდითი ღილაკი</value></data>
   <data name="Tablet_SecondaryBarrel" xml:space="preserve"><value>კალმის მეორე გვერდითი ღილაკი</value></data>
@@ -5438,6 +5666,13 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con-ისა და Pro Controller-ის HID, HD ვიბრაციისა და home LED-ის შენიშვნები, ავტორი dekuNukem, Switch 2-ისთვის ndeadly-ის switch2_controller_research-ით. წაკითხულია მხოლოდ პროტოკოლის ფაქტებისთვის.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>აღმოჩენის წესები, ანგარიშის ფრეიმები, LED ცხრილები და კლავიშების განლაგებები იმ განათების ოჯახებისთვის, რომლებსაც PadForge პირდაპირ მართავს, გადატანილი და გენერირებული OpenRGB-დან, და DualSense-ისა და DualShock 4-ის ლაითბარის ბაიტები.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>განათების მითითებები</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>ანგარიშის ფრეიმები, კლავიშების სახელები და პროგრამების სახელები პირდაპირი განათების ოჯახებისთვის, წაკითხულია: SignalRGB plugins (მხოლოდ ფაქტები), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair-ის ბიბლიოთეკა, რომელიც PadForge-შია ჩაშენებული და Corsair-ის მოწყობილობებს ანათებს, სანამ iCUE მუშაობს.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI-ის ბიბლიოთეკა, რომელიც PadForge-შია ჩაშენებული და MSI-ის მოწყობილობებს ანათებს, სანამ Mystic Light მუშაობს.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>ამაღლებული განახლების ზმნის მიდგომა აპლიკაციაში განახლების დამხმარეს უკან. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, LGPL კოდი არ შედის.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5502,6 +5737,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox-ის იმპულსური ტრიგერის 9-ბაიტიანი ანგარიში და მისი ჩაწერის გზა, ავტორი araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5-ის ჰაპტიკური PCM ფორმატი, ნიშნიანი 16-ბიტიანი 3 kHz-ზე, რომელმაც ნიშნიანი 8-ბიტიანი Bluetooth ჰაპტიკის კოდირება დაადგინა. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, AGPL კოდი არ შედის.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ჩატის მითითებები</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ჩატის წაკითხვა ავტორიზაციის გარეშე და ! ბრძანების წესი, წაკითხულია tmi.js-დან და ComfyJS-დან, ხოლო მხოლოდ უახლესი 20 ბრძანების შენახვა DougDoug-ის TwitchPlays შაბლონიდან. მხოლოდ დოკუმენტაცია, კოდი არ შედის პროგრამაში.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>კლავიატურის ეკრანები</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>ხატავს Logitech-ის GamePanel კლავიატურებსა და Mad Catz S.T.R.I.K.E. 7-ში ჩაშენებულ ეკრანებზე და ტელეფონზე Logitech Arx Control-ის მეშვეობით: პროფილს, საათს, თამაშის დროს, წამზომს, სურათს ან DualShock 4-ის ან DualSense-ის შუქის ზოლის ფერს. თითოეულ ეკრანს მოწყობილობების გვერდზე თავისი რიგი აქვს, სადაც ირჩევთ, რას აჩვენებს. ეკრანის გვერდით მდებარე კლავიშები მისი რიგის ღილაკებია.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>კლავიატურის ეკრანების მართვა</value></data>
@@ -5591,15 +5828,22 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>S.T.R.I.K.E. 7 SDK-ს ჩამოტვირთვა არ ემთხვევა ცნობილ SHA-256-ს, ამიტომ მისგან არაფერი შენახულა.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Visual C++ 2008 გაშვების გარემო ინსტალერის გაშვების შემდეგაც აკლია.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>კლავიატურის ეკრანის ჩვენება</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>სურათებს უკრავს არჩეული ტიპის თითოეულ კლავიატურის ეკრანზე, რომელიც ამ სლოტს კვებავს, შემდეგ კი თითოეულ ეკრანს თავის რეჟიმს უბრუნებს. ეკრანის გადაფარვა მათ ნებისმიერი სლოტიდან იღებს.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0} სურათების ჩვენება: {1} × {2} მწ, გამეორება {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>სურათები ეკრანს ერგება: 160 × 43 შავი და თეთრი პიქსელი მონოქრომულ ეკრანზე, 320 × 240 G19-ის ეკრანზე და 480 × 320 Arx Control-სა და S.T.R.I.K.E. 7-ისთვის. ეკრანის გადაფარვა თითოეული სურათის საკუთარ ფორმას ინარჩუნებს, გრძელ გვერდზე 800 პიქსელამდე. კადრის უმოკლესი დრო წამის მეათედია. გამეორების რაოდენობა 0 ითამაშებს, სანამ სხვა კლავიატურის ეკრანის ჩვენება ან კლავიატურის ეკრანის რეჟიმი მაკრო არ გაეშვება.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>კლავიატურის ეკრანის რეჟიმი</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>არჩეული ტიპის თითოეულ კლავიატურის ეკრანს, რომელიც ამ სლოტს კვებავს, სხვა რეჟიმზე გადართავს და მას ამ ეკრანის პარამეტრად ინახავს. ეკრანის გადაფარვა მას ნებისმიერი სლოტიდან იღებს.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} აჩვენებს: {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>რეჟიმი რჩება, სანამ სხვა მაკრო ან ეკრანის დიალოგი არ შეცვლის.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>წამზომი</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>იწყებს, აპაუზებს ან განულებს წამზომს, რომელსაც კლავიატურის ეკრანები და ეკრანის გადაფარვები წამზომის რეჟიმში აჩვენებენ.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>წამზომის დაწყება ან პაუზა</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>წამზომის განულება</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>განულება წამზომს აჩერებს და ნულზე აბრუნებს. წამზომის რეჟიმში მყოფი ყველა კლავიატურის ეკრანი და ეკრანის გადაფარვა ერთსა და იმავე წამზომს აჩვენებს.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>კლავიატურის ეკრანის სურათის გადაადგილება</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>ამოძრავებს ამ სლოტის მკვებავი თითოეული კლავიატურის ეკრანის ფანჯარას ეკრანზე დიდ სურათზე, რუკისთვის. ეკრანის გადაფარვა ისევე მოძრაობს, როცა მისი გადიდება 100 პროცენტზე მეტია.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>სურათების გადაადგილება: {0} და {1} px</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>ამოძრავებს ამ სლოტის მკვებავ თითოეულ ეკრანს და აჩვენებს არჩეულ სურათს, რომელიც მასზე დიდია. ფანჯარა სურათის კიდეებზე ჩერდება. ეკრანის გადაფარვა მოძრაობს, როცა მისი გადიდება 100 პროცენტზე მეტია, რომელი სლოტიც არ უნდა უშვებდეს მაკროს. მაკრო, რომელიც ერთ გადაფარვას ასახელებს, მხოლოდ მას ამოძრავებს.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>ეკრანი</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>მოქმედება</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>მიმართულება</value></data>
@@ -5695,6 +5939,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Falcon_Calibrate" xml:space="preserve"><value>დიაპაზონის კალიბრაცია</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>ზომავს, რამდენად შორს გადაადგილდება სახელური. ოთხი წამის განმავლობაში, სანამ გაზომვა მიმდინარეობს, გადაატარეთ ყველა კიდემდე. ძალები ამ დროს ითიშება.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>თამაშის ტელემეტრია</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch ჩატი</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>თამაშის ტელემეტრია</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>სარბოლო თამაშების მიერ გაგზავნილ ტელემეტრიას და Assetto Corsa-ს გაზიარებულ მეხსიერებას აჩენს მოწყობილობების გვერდის „თამაშის ტელემეტრია“ რიგში. მიაბით მისი სიჩქარე, პედლები და გადაცემები ნებისმიერი შესავალივით, გამოიყენეთ ისინი მაკროების გასაშვებად ან გამოსაცდელად საკუთარ გამოსახულებაში. მოსმენისას საჭის RPM-ის გადართვის LED-ები თამაშს აქედანაც კითხულობენ.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>თამაშის ტელემეტრიის მოსმენა</value></data>
@@ -5708,6 +5953,52 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>საკუთარი ფორმატები…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>აღწერს იმ თამაშის პაკეტებს, რომელსაც PadForge არ იცნობს, ველ-ველად.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>ჩართეთ ტელემეტრიის გამოტანა თითოეულ თამაშში და მიუთითეთ ეს კომპიუტერი და პორტი. F1, Codemasters-ის თამაშები და EA SPORTS WRC, ცვლილების გარეშე, იყენებენ 20777-ს, Project CARS 2 და Automobilista 2 ყოველთვის იყენებენ 5606-ს, ხოლო MrHokss-ის დამატება სატვირთო სიმულატორებისთვის იყენებს 49001-ს. Assetto Corsa-სა და ACC-ს პორტი არ სჭირდებათ.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>ნებისმიერი ბრძანება</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch ჩატი</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>მისცით თქვენი სტრიმის მაყურებლებს თამაშის საშუალება მის ჩატში აკრეფით. PadForge ჩატს ავტორიზაციის გარეშე კითხულობს და მასში არასდროს წერს.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch ჩატის წაკითხვა</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>არხი</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>თქვენი არხის სახელი ან მისი twitch.tv მისამართი.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>ვინ ადასტურებს !claim</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>ვის შეუძლია მაყურებელს მისცეს ექსკლუზიური მართვა, რომელსაც ის !claim-ით ითხოვს, !accept @name-ის აკრეფით. ორი მაყურებელი შეიძლება ერთი ადამიანი იყოს დამატებითი ანგარიშებით.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>მხოლოდ თქვენ</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>თქვენ და თქვენი მოდერატორები</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>თქვენ, თქვენი მოდერატორები ან ორი სხვა მაყურებელი</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>პაუზა</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>გაგრძელება</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>აჩერებს ბრძანების თამაშს, ასუფთავებს რიგს და ჩატის ბრძანებებს უგულებელყოფს, სანამ არ განაახლებთ.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>გამოტოვება</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>აჩერებს ბრძანების თამაშს. რიგში შემდეგი იწყება.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>ხაზის გასუფთავება</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>რიგში მყოფ ბრძანებებს აუქმებს. მიმდინარე სრულდება.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>მოთხოვნის დასრულება</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>ამთავრებს ექსკლუზიურ მართვას, რომელიც მაყურებელმა !claim-ით აიღო.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>შეიყვანეთ თქვენი არხის სახელი.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>ჩატთან დაკავშირება: {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>ჩატის კითხვა: {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>ჩატთან დაკავშირება ვერ მოხერხდა: {0}. ხელახლა ვცდილობთ.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch-ს არ აქვს ჩატი არხისთვის {0}. შეამოწმეთ არხის სახელი.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>შეჩერებულია.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>დაამატეთ ეს მისამართი OBS-ში ბრაუზერის წყაროდ.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>სურათს ვებ-კონტროლერი და მისი უბრალო HTTP მისამართი სჭირდება. ჩართეთ ასევე უბრალო HTTP-ის მიწოდება ვებ-კონტროლერის გვერდზე, განყოფილებაში „მეტი“. მხოლოდ ეს კომპიუტერი საკმარისია OBS-ისთვის ამ კომპიუტერზე.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>მაყურებლები !claim-ით რიგრიგობით თამაშობენ და ბრძანებას !skip-ით ტოვებენ. უახლესი 20 ბრძანება რიგში ელოდება და ბრძანება მაქსიმუმ 10 წამს თამაშდება.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>ჩატის ბრძანებების მართვა</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>ჩატის ბრძანებები</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>თითოეული სიტყვა Twitch ჩატი ხაზის ღილაკია. მაყურებელი მას ძახილის ნიშნით კრეფს.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>მაყურებლები თქვენი სტრიმის ჩატში კრეფენ ! და სიტყვას, მაგალითად !jump. თითოეული სიტყვა Twitch ჩატი ხაზის ღილაკია, ნებისმიერი შეყვანის მსგავსად მიბმული. !a500ms A-ს 500 ms-ით აჭერს, !a+b ორივეს აჭერს, !a b კი ერთმანეთის მიყოლებით.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>სიტყვა</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>ხტომა</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>დამატება</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>სიტყვები</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>ჩვეული სიტყვების აღდგენა</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>უბრუნებს წაშლილ წინასწარ დაყენებულ სიტყვებს: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left და right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>სიტყვას მაქსიმუმ {0} ასო და ციფრი აქვს.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>სიტყვა იწყება ასოთი და მხოლოდ ასოებსა და ციფრებს შეიცავს.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>სიტყვა ვერ მთავრდება დროით, როგორიცაა 2s ან 500ms, რომელსაც ჩატი ჭერის ხანგრძლივობად კითხულობს.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>რიგრიგობით თამაშისთვის გამოიყენება claim, accept, release, skip და skipall, ამიტომ სიტყვა მათგან ვერცერთი იქნება.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>სია მაქსიმუმ {0} სიტყვას შეიცავს.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>დაემატა {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} უკვე სიაშია.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>ავტომატური ამოცნობა</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport და Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22-დან F1 25-მდე</value></data>
@@ -5824,6 +6115,58 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}, ტრიგერი: {1}, დაჭერისას</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}, ტრიგერი: {1}, შეჩერებამდე</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>ტრიგერის ეფექტის შეჩერება: {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>კლავიშების ფერების დაყენება</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>კლავიშების ფერების გასუფთავება</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>ანათებს კლავიშებს ფერით კლავიატურებზე და სხვა მოწყობილობებზე, რომლებსაც ეს ვირტუალური კონტროლერი ანათებს: უცვლელად, თანდათან ქრობით ან უკუთვლით, ერთ კლავიშზე ერთდროულად.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>წყვეტს ამ ვირტუალურ კონტროლერზე გაშვებულ კლავიშების ფერების დაყენება მოქმედებებს, რომლებიც აქ არჩეული კლავიშებიდან ერთ-ერთს ანათებს, ან ყველას, თუ არცერთი არ არის არჩეული.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>ყველა კლავიშის ფერის გასუფთავება</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>კლავიშების ფერების გასუფთავება {0} განათებაზე</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>კლავიშების ფერების გასუფთავება {0} განათებაზე</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, {2} ms-ის განმავლობაში</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, {2} ms-ის განმავლობაში</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, სანამ დაჭერილია</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, სანამ დაჭერილია</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, გასუფთავებამდე</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, გასუფთავებამდე</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, თანდათან ქრება {2} ms-ში</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, თანდათან ქრება {2} ms-ში</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, უკუთვლა {2} ms-ში</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} განათება, ფერი {1}, უკუთვლა {2} ms-ში</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>კლავიშები</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>ყველა განათება</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>კლავიშები არჩეული არ არის, ამიტომ მოქმედება არაფერს ანათებს.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>სტილი</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>უცვლელი</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>გაქრობა</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>უკუთვლა</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>გრძელდება</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>განსაზღვრული დროით</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>სანამ მაკროს გამშვები დაჭერილია</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>გასუფთავებამდე</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>დრო</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>ფერების შენარჩუნება</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>მოქმედება ანათებს ერთსა და იმავე კლავიშებს ყველა კლავიატურაზე, რომელსაც ეს ვირტუალური კონტროლერი ანათებს, იმ ფერებზე ზემოთ, რომლებსაც ის მათთვის განათება და ხმა განყოფილებაში აყენებს. რიცხვები არჩევის რიგს აჩვენებს. უკუთვლა კლავიშებს სათითაოდ ჩააქრობს, ბოლოს არჩეული პირველად, ამიტომ რიცხვების რიგზე გაგრილებისთვის აირჩიეთ 1-დან 0-მდე. კლავიატურა ან მაუსი ანათებს მხოლოდ მაშინ, როცა მისი ამ მოწყობილობის განათების მართვა ჩართულია.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>სხვა</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, ნომერი {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>ეკრანის გადაფარვა</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>სურათი, ტაიმერი, დრო ან ლაითბარის ფერი სხვა ფანჯრებზე მაღლა, კლავიატურის ეკრანის გარეშე.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>ეკრანის გადაფარვის ჩართვა</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>აირჩიეთ, რას აჩვენებს…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge ეკრანის გადაფარვა</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>ჯერ საჩვენებელი არაფერია. აირჩიეთ, რას აჩვენებს, გვერდზე ეკრანის გადაფარვა, განყოფილებაში „დამატებითი“.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>ყველა სამიზნე</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>სამიზნე</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>ეკრანის გადაფარვის გადართვა</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>ეკრანის გადაფარვა</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>გადაფარვა არაფერს აჩვენებს.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს აქტიური პროფილის სახელს და მიჰყვება პროფილის ყოველ გადართვას.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს აქტიური პროფილის ადგილს პროფილების სიაში. ნაგულისხმევი პროფილი არის 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს აქტიური პროფილის საკუთარ სურათს, ან მის სახელს, თუ სურათი არ აქვს. თითოეულ პროფილს საკუთარი სურათი აქვს.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს დღის დროს.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს საათებსა და წუთებს აქტიური პროფილის ჩართვიდან. თამაშის პროგრამაზე მიბმული პროფილი თამაშის დაწყებისას ირთვება, ამიტომ მონაცემი ამ სესიისაა. ნაგულისხმევი პროფილის დროს ათვლა ძრავის გაშვებიდან იწყება.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს თქვენ მიერ არჩეულ სურათს, ფანჯრის შესავსებად მასშტაბირებულს პროპორციების შენარჩუნებით. 100 პროცენტზე მეტი გადიდებისას სურათის ნაწილს აჩვენებს, რუკისთვის. კლავიატურის ეკრანის სურათის გადაადგილება მაკრო ამ ნაწილს მოძრაობს, ასევე მაუსის მარცხენა ღილაკით გადათრევა, სანამ PadForge წინა პლანზეა.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს წამზომს, რომელსაც წამზომი მაკრო იწყებს, აჩერებს და განულებს. ეს იგივე წამზომია, რომელსაც ყველა კლავიატურის ეკრანი აჩვენებს.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>გადაფარვა აჩვენებს DualShock 4-ის ან DualSense-ის ლაითბარის ფერს აქ არჩეულ სლოტში, ან ფერის მქონე ყველაზე დაბალ სლოტში. სანამ ფერი ლაითბარს არ მიაღწევს, არაფერს აჩვენებს.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>ამ მოწყობილობის განათების მართვა, განათების დაკავება</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>დაკავშირებული</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>არ არის დაკავშირებული</value></data>
@@ -5853,10 +6196,68 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>ფირმვერი</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>რევიზია</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>ასევე კონტროლერის ვიბრაცია, შეტყობინების გამეორება ყოველ, შეტყობინება სრულ დამუხტვაზე</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>ასევე კონტროლერის ვიბრაცია, შეტყობინების გამეორება ყოველ, შეტყობინება სრულად დამუხტვისას</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>კონტროლერი სრულად დამუხტულია</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: სრულად დამუხტულია</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>საჭიროებს გადახედვას</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>იმპორტირდა სუფთად</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>ამ ფაილში არაფერია მიბმული, რაც PadForge-ს გამოადგებოდა.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>ამ პროფილის ჩატვირთვის შემდეგ მოწყობილობების გვერდზე მიაკუთვნეთ თქვენი კონტროლერი მის სლოტებს.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>პროფილები</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge-მა ვერ წაიკითხა ეს ფაილი.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>ეს ფაილი ძალიან დიდია პროფილისთვის.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>ეს ფაილი არ არის PadForge, reWASD, DS4Windows ან DSX პროფილი.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>ეს ფაილი დოკუმენტის ტიპს აცხადებს, რაც პროფილს არასდროს სჭირდება, ამიტომ PadForge-მა ის არ წაიკითხა.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>ეს ფაილი არ არის reWASD-ის ფორმატში, რომელსაც PadForge კითხულობს, სქემა 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge არ ცნობს ამ შეყვანას: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge არ ცნობს ამ გამოყვანას: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-ს ასეთი ბრძანება არ აქვს: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>ვირტუალურ კონტროლერს ასეთი ღილაკი არ აქვს: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>მაკრო ვერ დააჭერს ღილაკს {0}. ამას მიბმების ქვეშ არსებული რიგი ახერხებს.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD მიზნებს თავის პარამეტრებში ინახავს და არა კონფიგში. თქვენი დააყენეთ გვერდზე „სამიზნე“.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>სტიკის ჯიტერი და შეჯანჯღარება არ გადმოვიდა.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>ანალოგური კლავიშების აქტივაციის წერტილები არ გადმოვიდა.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ამ კონტროლერს ადაპტერის მეშვეობით სხვა მოწყობილობაზე აგზავნიდა. PadForge მას ამ კომპიუტერზე თამაშობს, ხოლო დისტანციური კავშირი მას PadForge-ის მქონე სხვა კომპიუტერზე აგზავნის.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ორ სტიკს კითხულობს, ეს კი მესამეს ასახელებს.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>საჭის ემულაცია არ გადმოვიდა. მიიბით საჭე განყოფილებაში „მიბმები“.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ეს პროფილი ასახელებს სპეციალურ მოქმედებას, რომელიც Actions.xml-ში არ არის, პროფილების საქაღალდის გვერდით: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ეს პარამეტრი არ გადმოვიდა: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ამ შეყვანებს Windows-ამდე არ უშვებდა. ჩართეთ „მიბმული შეყვანების მოხმარება“ მოწყობილობისთვის {0} მოწყობილობების გვერდზე, რომელიც ამ პროფილით მიბმულებს აჩერებს.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-ში {0} მაინც აღწევს Windows-ს, რადგან ფაილი მას მოხსნის გარეშე ამაგრებს. „მიბმული შეყვანების მოხმარების“ ჩართვისას PadForge მას აჩერებს.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>მისი ქვემენიუები ერთ რგოლზე დამატებით სლოტებად იქცა.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>დასტურდება, როცა სტიკი ცენტრში ბრუნდება ან შრე მთავრდება. reWASD-ის Apply ღილაკი არ გამოიყენება.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ეს ფაილი ორ კონტროლერს ერთმანეთისგან ცალკე ინახავს. PadForge-ში სლოტზე ნებისმიერი კონტროლერი ამ მიბმებს ააქტიურებს.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>მოძრაობის სიჩქარე ან ფლიკი არ გადმოვიდა.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ეს არ გადმოვიდა. დააყენეთ ისინი განყოფილებაში „მოძრაობა და შეხება“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ამ ფაილში არაფერი ხსნის ამ შრეს. მიბმებში დააწკაპუნეთ შრეზე მარჯვენა ღილაკით და აირჩიეთ „გამშვების კონფიგურაცია“.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge გიროსკოპის მარცხნივ და მარჯვნივ მიმართულებას როლიდან კითხულობს, ხოლო დახრას იაუდან, reWASD-ის ნაგულისხმევის მიხედვით. reWASD-ის პარამეტრებს ამ ორის გაცვლა შეუძლია, ფაილი კი არ ამბობს, გაცვალეს თუ არა.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>დახრის რეჟიმში reWASD-ის დახრა არის ბრუნვა ვერტიკალური ღერძის გარშემო, მოძრაობის სენსორი კი ამ ბრუნვისთვის კუთხეს არ იძლევა.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ტაჩპედის დიაგონალს ორ მიმართულებად ერთდროულად კითხულობს, რასაც ტაჩპედი მხოლოდ მაშინ აცხადებს, როცა მისი D-pad-ის რეჟიმი განყოფილებაში „მოძრაობა და შეხება“ არის 8-Way.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge გიროსკოპის მიმართულებას ერთი ზღურბლის გადაცდენით კითხულობს, reWASD კი გიროსკოპის ზონის კიდისთვის ერთეულს არ იძლევა.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows მაჩვენებელს იქ ათავსებდა, საითაც სტიკი მიუთითებს. PadForge-ში სტიკი მაჩვენებელს ამოძრავებს.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} სტიკს მობრუნებამდე კითხულობს. DS4Windows მას მის შემდეგ კითხულობდა.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} სტიკის კუთხეს ზონებამდე და მრუდამდე კითხულობს. DS4Windows მას მათ შემდეგ კითხულობდა.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows რადიალური სტიკის პარამეტრს ({0}) დაწოლის კუთხით აყალიბებს. PadForge-ის სტიკის ბარათი სწორ დაწოლას ერთნაირად თამაშობს, დიაგონალურს კი სხვაგვარად.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows გიროსკოპის მკვდარ ზონას თითოეულ ღერძზე მოძრაობის კუთხით ცვლის. PadForge მთელ მკვდარ ზონას თითოეულ ღერძს აკლებს, ამიტომ სწორი მოძრაობა ერთნაირად თამაშდება, ნელი დიაგონალური კი უფრო გვიან იწყება.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>შრეები პარამეტრს {0} სხვადასხვაგვარად არეგულირებს, ამიტომ თითოეული საკუთარ რეგულირებას ინარჩუნებს, მრუდი კი უახლოეს ხარისხოვან მრუდად გადმოდის.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ამას ინახავს როგორც {0} და არ აქვეყნებს, რას ნიშნავს მისი რიცხვები.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ამისთვის ერთეულს არ იძლევა, ამიტომ PadForge საკუთარს იყენებს.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX არ აქვეყნებს, რას აკეთებს მისი პარამეტრი {0}, ამიტომ PadForge საკუთარს იყენებს.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX თავისი შეყვანის ნომრებს არ აქვეყნებს. გამოქვეყნებული DSX პროფილები D-pad-ად 41-დან 44-მდე იყენებს, ამიტომ PadForge მათ ასე კითხულობს.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX ასეთ მიბმას არ წერს, ამიტომ ფაილი DSX-ის გარეთ შეიცვალა.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX ამ პრესეტზე მალსახმობით გადადის. მისი მაკრო კონტროლერის „მაკროები და მენიუები“ განყოფილებაშია, ღილაკზე მისამაგრებლად მზა.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>არცერთი გამოქვეყნებული DSX პროფილი არ იყენებს მნიშვნელობას {0}, ამიტომ PadForge ვერ ამბობს, რას აკეთებს.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX აძლევს თამაშს ამის დაყენების საშუალებას, სანამ მისი passthrough გადამრთველი ჩართულია, ამიტომ PadForge-იც თამაშს უტოვებს.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode-ში, როცა Send Data to Device გამორთულია, DSX კონტროლერს საკუთარს არაფერს აგზავნის, ამიტომ PadForge ამასაც თამაშს უტოვებს.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX არ აქვეყნებს, როგორ ზომავს მისი ტურბო თითოეულ დაჭერას, ამიტომ PadForge დაჭერებს შორის {0} ms ელოდება.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>არცერთი გამოქვეყნებული DSX პროფილი მორგებულ კლავიშს არ აჩვენებს, ამიტომ PadForge კითხულობს მნიშვნელობას {0} ისე, როგორც Windows კლავიშებს ასახელებს.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX არ აქვეყნებს, რა მიმართულებით ბრუნავს მისი მოძრაობის ღერძები. PadForge კითხულობს X-ს როგორც პიჩს, Y-ს როგორც იაუს და Z-ს როგორც როლს, DualSense-ის საკუთარი ღერძების მიხედვით.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge თამაშის DualSense ჰაპტიკას კონტროლერის საკუთარ აქტუატორებზე თამაშობს, როცა შეუძლია, და ვიბრაციად, როცა არ შეუძლია.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge ინახავს პარამეტრს {0} თავის აპის პარამეტრებში, ნებისმიერი პროფილის გარეთ.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>შრე {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Shift {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>ტრიგერები: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>პაროლის დაყენება</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>დისტანციური კავშირის განბლოკვა</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>პაროლი</value></data>
@@ -5873,10 +6274,46 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>სენსორული კონტროლერი (დაჭერისას)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>აჩვენებს სენსორული კონტროლერის პადს, სანამ ეს მაკრო დაჭერილია. დააყენეთ ის სენსორული კონტროლერის გვერდზე.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>განლაგება</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>ღილაკები</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>სტიკები</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>მარცხენა სტიკი</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>მარჯვენა სტიკი</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ტრიგერები</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ამ ხელსაწყოების გადატანა</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ბადე</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>ავტომორგება</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>ამ ეკრანის საკუთარ განლაგებას აუქმებს და პედს აქ ეკრანის მეორე ორიენტაციისთვის შექმნილი განლაგებიდან მოარგებს.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>მზადაა</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>მრგვალი</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>კაფსულა</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>სრიალი</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>დაჭერა</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>წარწერა</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ამ ეკრანზე მორგებულია. გადაადგილეთ მართვის ელემენტი, რომ აქ განალაგოთ.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>ჯერ დაამატეთ მინიმუმ ერთი მართვის ელემენტი.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>პედი მაქსიმუმ {0} მართვის ელემენტს იტევს.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>პედი არ შეინახა.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>აჩვენეთ {0} სურათი: {1} × {2} ms, შემდეგ ჩვენებამდე ან რეჟიმის მაკრომდე</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>პროფილის იმპორტი</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} ფაილი.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>ის გახდება პროფილი {0}.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>იმპორტი</value></data>
   <data name="About_SInputRefs" xml:space="preserve"><value>SInput-ის წყაროები</value></data>
   <data name="About_SInputRefsDesc" xml:space="preserve"><value>ანგარიშები SInput-ის პადების მხარდაჭერისა და SInput-ის პერსონისთვის, წაკითხულია Hand Held Legend-ის SINPUT-LIB-HID-იდან (MIT-0) და HOJA-LIB-RP2040-იდან (CC BY-NC-SA 3.0), ასევე OpenPuck-ის SInput რეჟიმიდან (AGPL-3.0). მხოლოდ დოკუმენტაცია, AGPL კოდი არ შედის.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>კლინგონურისა და სინდარინის წყაროები</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>კლინგონური და სინდარინული თარგმანების სიტყვები შემოწმებულია შემდეგ წყაროებთან: klingon-assistant-data (Apache-2.0), boQwI'-ის ლექსიკონის მონაცემები, და Eldamo (CC BY 4.0), Paul Strack-ის ელფური ლექსიკონი. მხოლოდ ლექსიკონის მონაცემები, არცერთი არ შედის პროგრამაში.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>მოთამაშის განათების ბიტების რიგი, რომელიც DualSense-ის ბატარეის დონეს მის მოთამაშის განათებებზე აჩვენებს, ავტორი Ludwig Füchsl. მხოლოდ დოკუმენტაცია, კოდი არ შედის პროგრამაში.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>სრულეკრანიანი ვიდეოს მართვის ელემენტები მის ჯოისტიკის კეიმაპში, „მედია პულტი“ საწყისი პროფილის უკან. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, GPL კოდი არ შედის.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>მენიუს მითითებები</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>ეკრანული კლავიატურის Wheel განლაგება და მისი პირველი სამი სიმბოლოთა ნაკრები, daisywheeljs-დან (MIT), და სტიკის გადახრები, რომლებიც რადიალური მენიუს არჩევანს ააქტიურებს და უშვებს, sc-controller-დან (GPL-2.0). GPL კოდი არ შედის.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS-ის ბრაუზერი აუქმებს გვერდს, რომლის სერტიფიკატსაც არ ენდობა, ამიტომ OBS-ის ბრაუზერის წყაროსთვის კონტროლერის სურათის გვერდი უბრალო მისამართზე მიეწოდება. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, GPL კოდი არ შედის.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>პროფილის იმპორტის მითითებები</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD-ის პროფილის ფორმატი, წაკითხულია hcn1z1-ის shunt სქემის დამპიდან (MIT), DatMoshu-ს reWASD-Powertools დოკუმენტაციიდან (MIT) და reWASD-ის დახმარებიდან, DS4Windows-ის პროფილის ფორმატი, წაკითხულია Schmaldeo-ს DS4Windows ფორკიდან (GPL-3.0-or-later), და DSX-ის პროფილის ფორმატი, წაკითხულია winkywong1998-ის DSX-profile-share-ის პროფილებიდან, RAIZ-Zzz-ის DualSense პროექტიდან (MIT) და Paliverse-ის DSX-ის Mod System-იდან (Apache-2.0). მხოლოდ დოკუმენტაცია, კოდი არ შედის პროგრამაში.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>ეკრანის ფერის მითითებები</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>„ეკრანის ფერი“ განათების უკან მდგომი ეკრანის გადაღება, წაკითხულია Prismatik-იდან (GPL-2.0-or-later), AlkaidLab-ის foundation-sunshine ფორკიდან, Sunshine-ის (GPL-3.0), ScreenCapture.NET-იდან (LGPL-2.1), RazerAmbilight-იდან (MIT), OpenRGBEffectsPlugin-იდან (GPL-2.0-or-later), Aurora-დან (MIT) და alienfx-tools-იდან (MIT). მხოლოდ დოკუმენტაცია, GPL კოდი არ შედის.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ეს ფაილი PadForge-ის თემა არ არის.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge-ს ამ ფაილის წაკითხვა არ შეუძლია.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge-ს ეს ფაილი ვერ პოულობს.</value></data>
@@ -5937,11 +6374,81 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>თემის სურათი: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>კადრი სერიალიდან ვარსკვლავური გზა: შემდეგი თაობა: ვარსკვლავური გზის თემის Starfleet სურათი. ნაპოვნია Memory Alpha-ზე.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>შუქის ზოლი</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0}: დამატებითი ფუნქციები</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} შუქის ზოლი</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>პროგრამის გაშვება</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0}: დიაპაზონი</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>იმპორტირებული პროფილი</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>იმპორტირებული მაკრო</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>პრესეტი {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>წრიული მენიუ {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>სენსორული მენიუ {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>მაუსის არე</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>შეხება</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>დაჭერა</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>ორმაგი შეხება</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>მარცხენა ტრიგერის ეფექტი</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>მარჯვენა ტრიგერის ეფექტი</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>ღილაკის მიბმა {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>ელემენტი {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>კონტროლერი</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>ინარჩუნებს საკუთარ გამოსავლებს</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>მიზანი: {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ჩატვირთვისას ის თავის სლოტებზე მიაკუთვნებს: {0}.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ჩატვირთვისას ის თავის სლოტებზე მიაკუთვნებს: {0} და {1}.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>მისი ღილაკები დაჭერისას ამას უშვებენ: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>პროფილის მალსახმობი</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>აკეთებს იმას, რასაც პროფილის მალსახმობი: ტვირთავს დასახელებულ პროფილს, შემდეგს ან წინას, აჩვენებს ან მალავს ფანჯარას, ან ვირტუალურ კონტროლერებს ჩართავს და გამორთავს.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>პროფილის მალსახმობი: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>პროგრამა</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>პრობლემის ჩაწერა</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>იწყებს ან წყვეტს პრობლემის ჩაწერას, აღნიშნავს მიმდინარეს ან ინახავს ბოლო 60 წამს თამაშის დატოვების გარეშე.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>ჩაწერის დაწყება ან შეჩერება</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ჩანაწერზე ნიშნულის დასმა</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>წანაცვლება X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>წანაცვლება Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>წანაცვლების X საწყისზე დაბრუნება</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>წანაცვლების Y საწყისზე დაბრუნება</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>შემდეგ დაჭერამდე</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} და {2}% შორის</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} მწ</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>მგრძნობიარე ტრიგერი</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>სროლა წელიდან</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>მხოლოდ წელიდან სროლა</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>რბილი დაჭერა</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>სრული დაჭერა</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ჩატვირთვისას ის ამ პროგრამას უშვებს: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD-მა ეს კონტროლერი თამაშებისგან დამალა. ჩართეთ მისთვის „თამაშებისგან დამალვა“ მოწყობილობების გვერდზე.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-ს ასეთი პარამეტრი არ აქვს: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD მაუსის მოძრაობას Windows-ამდე არ უშვებდა. PadForge კლავიშებსა და მაუსის ღილაკებს აჩერებს, მოძრაობას კი არა, ამიტომ მაჩვენებელი მაინც მოძრაობს.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox-ის ვირტუალურ კონტროლერს მოძრაობა არ აქვს. მოძრაობის გასაგზავნად აირჩიეთ PlayStation-ის ან Nintendo-ს კონტროლერის ტიპი.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ამ პროფილს ღილაკზე პროფილიდან {0} უბრუნდებოდა. PadForge-ში ამისთვის დაამატეთ პროფილის მალსახმობი ამ პროფილისთვის პროფილების გვერდზე.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>ბადე</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>გაყოფილი</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>ბორბალი</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>კლავიატურის დახურვა</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>გადაათრიეთ კლავიატურის გადასაადგილებლად</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>კლავიშები</value></data>
+  <data name="Osk_Key_Letters" xml:space="preserve"><value>აბგ</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>გამოტოვება</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>აკრეფა</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>მარცხნივ აკრეფა</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>მარჯვნივ აკრეფა</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>უკან წაშლა</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>გამოტოვება</value></data>
+  <data name="Osk_Hint_Enter" xml:space="preserve"><value>შეყვანა</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>დახურვა</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>სიმბოლოები</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>კურსორი</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>შემოთავაზება</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>დაიჭირეთ: დიდი ასოები</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>დაიჭირეთ: ციფრები</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>დაიჭირეთ: კლავიშები</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>დაიჭირეთ: გადაადგილება</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>კლავიატურა</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>სწრაფი პანელი</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ჩვენება ან დამალვა</value></data>
@@ -6002,11 +6509,51 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>სიმბოლოები კლავიატურის სიმბოლოების გვერდზე. ისინი Unicode სიმბოლოებად იბეჭდება.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>სიმბოლოების გვერდის საწყისზე დაბრუნება</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>რიგები, რომლებიც ყველა მენიუს უკვე აქვს. კლავიატურის ზედა ზოლის ან კუთხის სახელურის გადათრევაც და კლავიატურის გადასაადგილებელი შეყვანის დაჭერაც მათ ადგენს.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>ეკრანული კლავიატურა</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>კლავიშის აკრეფა</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>უკან წაშლა</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>გამოტოვება</value></data>
+  <data name="Osk_Control_Enter" xml:space="preserve"><value>შეყვანა</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>დახურვა</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Shift შემდეგი კლავიშისთვის</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift შემდეგი კლავიშისთვის, მარცხენა ხელი</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift შემდეგი კლავიშისთვის, მარჯვენა ხელი</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>სიმბოლოების გვერდი</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>კურსორი მარცხნივ</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>კურსორი მარჯვნივ</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>ზემოთ გადაადგილება</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>ქვემოთ გადაადგილება</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>მარცხნივ გადაადგილება</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>მარჯვნივ გადაადგილება</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>შემოთავაზება {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>კლავიატურის გადაადგილება (დაჭერით)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>მარცხენა ნახევრის აკრეფა</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>მარჯვენა ნახევრის აკრეფა</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>ისარი ზემოთ</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>ისარი ქვემოთ</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>ისარი მარცხნივ</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>ისარი მარჯვნივ</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>დასავლეთის არჩევა</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>ჩრდილოეთის არჩევა</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>აღმოსავლეთის არჩევა</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>სამხრეთის არჩევა</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>დიდი ასოები და სიმბოლოები (დაჭერით)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>ციფრები და ფრჩხილები (დაჭერით)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>გახსნის დაჭერა</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>„იხსნება“ შეყვანის დაჭერა, რომელიც კლავიატურას ხსნის ან ხურავს. Steam-ის ხანგრძლივი დაჭერისა და ორმაგი დაჭერის მიბმები შემოდის როგორც „ხანგრძლივი დაჭერისას“ და „ორმაგი დაჭერისას“, ამიტომ იმავე შეყვანის მოკლე დაჭერა თავის მიბმას ინარჩუნებს.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>გახსნის დაჭერის საწყისზე დაბრუნება</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის დროის განმავლობაში დაჭერილია. უფრო მოკლე დაჭერა არაფერს აკეთებს.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის ფანჯარაში ორჯერ იჭერება.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>მართვა ზემოთ</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>მართვა ქვემოთ</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>მართვა მარცხნივ</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>მართვა მარჯვნივ</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, მარცხენა ხელი</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, მარჯვენა ხელი</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>მაჩვენებელი {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>მაჩვენებელი {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>მაჩვენებელი {0} შეხება</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>მაჩვენებელი {0} დაწკაპუნება</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>რამდენად შორს უნდა გადაიწიოს მართვის ელემენტი, რომ გამოკვეთა გადაადგილდეს. ღილაკი ან სხვა ჩართვა/გამორთვის შეყვანა მას მაშინვე ამოძრავებს.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} ღერძ-ღილაკის მკვდარი ზონა</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>გადაწიეთ ღერძი ამ სლოტზე მიბმულ ნებისმიერ მოწყობილობაზე</value></data>
@@ -6019,6 +6566,18 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა დაჭერის ფანჯარა „იხსნება“ შეყვანის ერთი დაჭერის შემდეგ მთავრდება. ფანჯარაში მეორე დაჭერა მას აუქმებს.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. „გახსნის დაჭერა“ განსაზღვრავს, როგორ ხსნის და ხურავს მენიუს ეს დაჭერა, „მართვა ამით“ კი მხოლოდ გამოკვეთას ამოძრავებს. ცარიელი ნიშნავს, რომ მენიუს „მართვა ამით“ ხსნის.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>გადაფარვა ჩამოთვლის მიბმულ მოწყობილობებს, რომლებიც დაკავშირებული არ არის, იმ სახელებით, რომლებსაც გვერდი „მოწყობილობები“ აჩვენებს, და წერს „ყველა დაკავშირებულია“, როცა არცერთი არ აკლია.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ეკრანის გადაფარვა {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>გადაფარვის დამატება</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>უმცირესი სლოტი ფერით</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>მასშტაბი</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>სურათი არჩეული არ არის.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>DualShock 4-ის ან DualSense-ის ლაითბარის საჩვენებელი ფერი არ არის.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>გადაფარვა</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>ყველა გადაფარვა</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>ეკრანის გადაფარვის გადართვა {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>სამიზნის გადართვა</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>სამიზნის გადართვა {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>გამადიდებლის გადართვა</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>გამორთულია. არცერთ პროგრამას არ შეუძლია PadForge-თან დაკავშირება.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} და {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6036,7 +6595,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>მისი პარამეტრების ფაილის გახსნა</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>შეინახა. პროგრამაში {0} დაამატეთ {1} აქ: {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0}-ს პარამეტრების ფაილი ჯერ არ აქვს. „დამატება“ შექმნის მას.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge ამ კომპიუტერზე ვერ პოულობს ასისტენტ პროგრამას, რომლის მწარმოებელიც Windows-ზე დაყენებას აღწერს. ღილაკი Copy Settings განყოფილებაში „მეტი“ ნებისმიერ სხვას ერგება.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge ამ კომპიუტერზე ვერ პოულობს ასისტენტ პროგრამას, რომლის მწარმოებელიც Windows-ზე დაყენებას აღწერს. ღილაკი „პარამეტრების კოპირება“ განყოფილებაში „მეტი“ ნებისმიერ სხვას ერგება.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge-მა ვერ შეამოწმა ასისტენტი პროგრამები: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>არ არის დამატებული.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>დამატებულია.</value></data>
@@ -6057,8 +6616,14 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge ამ პროგრამიდან ამოშლილია. მისი უნარი რჩება, რადგან {0} უნარებს იმავე საქაღალდიდან კითხულობს.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ვერ კითხულობს პარამეტრებს აქ: {0}, ამიტომ არ იცის, დამატებულია თუ არა PadForge.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>დამატებულია. PadForge-მა ვერ წაიკითხა მისი უნარების საქაღალდე.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>სხვა ასისტენტები</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>ასისტენტისთვის, რომელიც ზემოთ არ არის ჩამოთვლილი: პარამეტრების კოპირება აძლევს ჩანაწერს მისი MCP პარამეტრებისთვის, შეტყობინების კოპირება კი მოკლე ტექსტს ნებისმიერი ჩატისთვის, რომელიც ამბობს, როგორ დაუკავშირდეს და რა ჰკითხოს პირველად.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>პარამეტრების კოპირება</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>შეტყობინების კოპირება</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>დაკოპირდა.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>არ დაკოპირდა. Windows-მა PadForge-ს გაცვლის ბუფერის გამოყენების უფლება არ მისცა.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>დაუკავშირდით PadForge-ს, ჩემს კომპიუტერზე არსებულ კონტროლერის მაპერს. ეს ლოკალური MCP სერვერია, რომელიც stdio-თი მუშაობს: ბრძანებაა {0}, არგუმენტით --mcp. JSON პარამეტრების სახით: {1} დაკავშირების შემდეგ ჯერ მისი status ინსტრუმენტი გამოიძახეთ, შემდეგ მკითხეთ, რის დაყენება მსურს, მაგალითად: „მაჩვენე, სად მივაბა ჩემი კონტროლერის ტრიგერები.“</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-ში ავტომატიზაცია გამორთულია: ჯერ ჩართეთ ის PadForge-ში განყოფილებებში „დამატებითი“, „ავტომატიზაცია“.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>დაშვებული პროგრამები</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>პროგრამა, რომელსაც სურს წაკითხვა ან მეტი, ერთხელ ეკითხება, პირველად დაკავშირებისას, და იღებს იმ დონეს, რომელსაც ითხოვს, ზემოთ მითითებულ დონემდე. ზემოთ დამატებული ასისტენტი ამით უკვე დაშვებულია.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6069,6 +6634,9 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ამ კომპიუტერზე: {0}. ვებიდან: {1}. დააწკაპუნეთ ავტომატიზაციის გასახსნელად.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>დაკავშირებულია ვებიდან: {0}. დააწკაპუნეთ ავტომატიზაციის გასახსნელად.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL რუკა</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>წაკითხვა როგორც</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>საიდან</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>გეიმპადი, „{0}“</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>ჯოისტიკი. SDL მისთვის რუკას არ ფლობს.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>ჯოისტიკი. PadForge მას ნედლად კითხულობს, ამიტომ SDL-ის რუკა არ გამოიყენება.</value></data>
@@ -6161,6 +6729,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>რიგი ინახება როგორც თქვენი PadForge.xml-ში და ამ მოწყობილობისთვის ყველა სხვა წყაროზე უპირატესია. „ჩემი რიგის ამოღება“ აბრუნებს ძველ რიგსა და ძველ რიგებს.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>რიგები ინახება როგორც თქვენი PadForge.xml-ში და თავიანთი მოწყობილობებისთვის ყველა სხვა წყაროზე უპირატესია. „მეტი“ განყოფილებაში, კონტროლერების მონაცემთა ბაზის რიგში, „გასუფთავება“ მათ შლის.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} რიგი Windows-ისთვის.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} რიგი Windows-ისთვის.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>დაემატება ყველა {0:N0}. PadForge ინახავს თქვენს მაქსიმუმ {1:N0} რიგს.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>ის დაემატება. PadForge ინახავს თქვენს მაქსიმუმ {1:N0} რიგს.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>თქვენგან ახლა შენახულია {0:N0}, ამიტომ ამათგან დაემატება {1:N0}, ხოლო {2:N0} არ დაემატება.</value></data>
@@ -6182,12 +6751,15 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>რიგები, რომლებსაც აქ დაამატებთ ან მოწყობილობის SDL რუკა ბარათზე ჩასვამთ, თავიანთი მოწყობილობებისთვის ყველა სხვა წყაროზე უპირატესია და საწყისზე დაბრუნებას გადაურჩება.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>რიგების დამატება ფაილიდან ან გაცვლის ბუფერიდან…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} რიგი, თქვენი ყველა სხვა წყაროზე წინ.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} რიგი, თქვენი ყველა სხვა წყაროზე წინ.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>ჯერ არცერთი.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>თქვენი SDL_GAMECONTROLLERCONFIG ცვლადი შეიცავს {0} რიგს, რომელსაც PadForge არ ინახავს. „რიგების დამატება ფაილიდან ან გაცვლის ბუფერიდან“ მათთან ერთად იხსნება.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>თქვენი SDL_GAMECONTROLLERCONFIG ცვლადი შეიცავს {0} რიგს, რომელსაც PadForge არ ინახავს. „რიგების დამატება ფაილიდან ან გაცვლის ბუფერიდან“ მასთან ერთად იხსნება.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>მაშინვე გამოიყენება.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>ჩამოტვირთვის წყარო</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>მხოლოდ HTTPS. საზოგადოების მისამართისგან განსხვავებული მისამართიდან PadForge მხოლოდ ახალ რიგებს იღებს.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>შეცვლა…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>საზოგადოების ფაილის გამოყენება</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>ჩართვა</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ასისტენტები ვებში</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>გვირაბი</value></data>
@@ -6257,14 +6829,28 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა დაყენებულია აქ: {0}, და განახლებულია. სკრიპტი იწყება ასე: {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა აქ: {0} განსხვავდება ამ PadForge-ის ასლისგან.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა დაყენებული არ არის აქ: {0}.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა განახლებულია: {0}. ასლი: {1} ამ PadForge-ის ასლისგან განსხვავდება.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა განახლებულია: {0}, და დაყენებული არ არის: {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა ({0}) ამ PadForge-ის ასლისგან განსხვავდება, ({1}) კი დაყენებული არ არის.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-ის ბიბლიოთეკა განახლებულია: {0}. ასლი: {1} ამ PadForge-ის ასლისგან განსხვავდება და დაყენებული არ არის: {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>სკრიპტის ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>სკრიპტები მის კონტროლებს ასე ეძახიან: {0}.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>სკრიპტები მის კლავიშებს ასე ეძახიან: KeyA, KeySpace, KeyLeftShift და მისთანანი, ხოლო ყველა კლავიშს მისი კოდით, Vk0-დან Vk255-მდე.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} ამ ქსელში მისამართიდან {1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} ითხოვს ამ ქსელში მოწყობილობიდან {1} დღეს შექმნილი გასაღებით.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} ითხოვს ამ ქსელში მოწყობილობიდან {1} გასაღებით, რომელიც შეიქმნა {2}.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge-ზე წვდომა ამ ქსელიდან</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>სხვა კომპიუტერზე ამ ქსელში მყოფი ასისტენტი PadForge-ს აღწევს აქ შექმნილი გასაღებით, გვირაბის პროგრამისა და გარე ანგარიშის გარეშე. ამის ჩართვა ჯერ გეკითხებათ.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge-თან დაკავშირება ამ ქსელიდან?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-ის დამხმარე PadForge-ის იგივე უფლებებით მუშაობს და ამ კომპიუტერის ქსელის მისამართებზე უსმენს. PadForge თავის პორტს მხოლოდ კერძო ქსელებზე უშვებს. სხვა კომპიუტერზე ასისტენტი შედის მხოლოდ აქ შექმნილი გასაღებით. ზარები და მათი გასაღები ქსელში დაუშიფრავად გადის.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>იმავე სერტიფიკატის გასაღებით ხელმოწერილი {0}-ის ახალი ვერსია ჩაირთვება ხელახლა ღილაკის „დამტკიცება და გადატვირთვა“ გარეშე. ნებისმიერი სხვა ცვლილების წინ ის თქვენ გკითხავთ.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>მიიღო ახალი ვერსია, ხელმოწერილი იმავე სერტიფიკატის გასაღებით</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>მისამართი</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge იღებს მისამართს, რომელიც 2,048 სიმბოლომდეა, იწყება https://-ით და მასპინძელს ასახელებს, ნაგულისხმევ პორტზე, მომხმარებლის სახელის, პაროლისა და # შემდეგი ნაწილის გარეშე.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge-ზე წვდომა ვებიდან</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>ვებსაიტზე მომუშავე ასისტენტი PadForge-ს ამ კომპიუტერზე არსებული გვირაბის პროგრამით აღწევს. ამის ჩართვა ჯერ გეკითხებათ.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge-თან დაკავშირება ვებიდან?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge უშვებს დამხმარეს, რომელიც PadForge-ის იგივე უფლებებით მუშაობს და მხოლოდ ამ კომპიუტერზე უსმენს, არჩეული გვირაბის პროგრამა კი მას საჯარო მისამართს აძლევს. ვებ-ასისტენტი შედის მხოლოდ მას შემდეგ, რაც მის შესვლას PadForge-ის კითხვის ბარათზე დაუშვებთ, და მუშაობს ზემოთ მითითებულ დონეზე.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>პორტი</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>შეცვლა…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>ზარები და მათი გასაღები ამ ქსელში დაუშიფრავად გადის. Windows Firewall-ის წესი, რომელსაც PadForge ამ პორტისთვის ქმნის, მხოლოდ კერძო ქსელებს ასახელებს.</value></data>
@@ -6277,23 +6863,88 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Net_Keys_Label" xml:space="preserve"><value>ასისტენტები ამ ქსელში</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. მისი გასაღები შეიქმნა {1}, ბოლოს გამოიყენა {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. მისი გასაღები შეიქმნა {1}, ჯერ არ გამოუყენებია.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>დღეს {0} საათზე</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0}, {1} საათზე</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>{0} საათზე</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>თითოეულ ასისტენტს საკუთარი გასაღები აქვს, სახელითა და ზემოთ მითითებულ დონემდე დონით. გასაღები ერთხელ ჩანს. აქ შექმნა თქვენი თანხმობაა, ამიტომ მისი პირველი ზარი არაფერს გეკითხებათ.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>ქსელური ასისტენტის დამატება…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>ქსელური ასისტენტის დამატება</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>დაარქვით სახელი სხვა კომპიუტერს ან მის ასისტენტს და აირჩიეთ, რა შეუძლია. PadForge შემდეგ მის გასაღებს შექმნის.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>სახელი</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>დონე</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>გასაღების შექმნა</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>მიეცით მას სახელი.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge მაქსიმუმ {0} ქსელურ გასაღებს ინახავს. ჯერ ერთი გააუქმეთ.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>გასაღები: {0}</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ის ერთხელ ჩანს. PadForge მხოლოდ მის ჰეშს ინახავს, ამიტომ ახლავე დააკოპირეთ. გაუქმება განყოფილებაში „ასისტენტები ამ ქსელში“ მას წყვეტს.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>გასაღები</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>ვისთვის</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>ნებისმიერი სხვა ჰოსტი</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>ან ნებისმიერი სხვა ჰოსტი მისამართისა და სათაურისთვის, რომლებიც მის პარამეტრებში უნდა ჩასვათ.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>რა ჩავსვათ</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>გაუშვით ის სხვა კომპიუტერის ტერმინალში.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>დაამატეთ MCP სერვერი HTTP-ით ჰოსტის პარამეტრებში ამ მისამართითა და ამ სათაურით.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>სათაური</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>მზადაა</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>პორტის შეცვლა</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>აირჩიეთ პორტი 1024-დან 49151-მდე. თითოეული ასისტენტის შენახული მისამართი პორტს შეიცავს, ამიტომ ცვლილების შემდეგ თითოეული ხელახლა დაამატეთ.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>აკრიფეთ პორტი 1024-დან 49151-მდე.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>წვდომა</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>მთელი PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>მხოლოდ საკუთარი მოწყობილობები და ესენი</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>მოწყობილობების არჩევა…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>მართავს საკუთარ მოწყობილობებს და {0}. ის მაინც კითხულობს ყველა მოწყობილობას.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>მართავს მხოლოდ საკუთარ მოწყობილობებს. ის მაინც კითხულობს ყველა მოწყობილობას.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>ბრძანების სტრიქონიდან გაცემული ბრძანებები PadForge-ს მაინც აღწევს, როგორც ყველა პროგრამისთვის.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>ის მხოლოდ საკუთარი მოწყობილობების მართვას ითხოვს.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>ის ერთხელ ეკითხება. მისი ამოშლა ან მისი დაშვების შეცვლა შეგიძლიათ ავტომატიზაცია გვერდზე.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>მოწყობილობების არჩევა</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>ასისტენტს {0} შეუძლია საკუთარი მოწყობილობებისა და თქვენ მონიშნულების მართვა. ის მაინც კითხულობს ყველა მოწყობილობას.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>მოწყობილობების გვერდზე მოწყობილობები არ არის.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>მუშაობს და tunnel-client თავს მზადად აცხადებს. ის PadForge-თან ერთად ხელახლა იწყება.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>მუშაობს. tunnel-client ახლა თავს მზადად არ აცხადებს.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI-ს tunnel-client-ის ჩამოტვირთვა და მისი გამოშვების SHA-256 ჯამებთან შემოწმება.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ვერ ჩამოიტვირთა: {0}. ხელახლა სცადეთ გვირაბის ხელახლა არჩევით.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>ქვემოთ ჩასვით runtime გასაღები და გვირაბის ID და გვირაბი დაიწყება.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>OpenAI-ს tunnel-client ამ კომპიუტერზე ჯერ არ არის. ჩამოსატვირთად ხელახლა აირჩიეთ გვირაბი.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>გაშვების გასაღები</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>შეზღუდული, Tunnels Read და Use უფლებებით.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>შექმნა</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>გვირაბის ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>შემდეგ დაამატეთ ეს გვირაბი ChatGPT-ში.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT-ის გახსნა</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge გასაღებს მხოლოდ თქვენთვის დაშიფრულად ინახავს. ცარიელი ველი მას ივიწყებს. ChatGPT ზემოთ მითითებული დონით მუშაობს.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>გასაღები არ შეინახა: PadForge-ის ვებ-დამხმარე არ მუშაობს და მხოლოდ მას შეუძლია თქვენთვის გასაღების დაშიფვრა.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>გასაღები არ შეინახა: PadForge-ის ვებ-დამხმარე გასაღების დაშიფვრამდე დასრულდა. ჩასვით ხელახლა.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>გასაღები არ შეინახა: Windows-მა მისი თქვენთვის დაშიფვრა ვერ შეძლო. ჩასვით ხელახლა.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>პასუხი სხვა მოწყობილობიდან</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>უპასუხეთ PadForge-ის კითხვებს ტელეფონიდან ან სხვა კომპიუტერიდან, სანამ ამ კომპიუტერთან არ ხართ.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>მუშაობს მხოლოდ ამ ქსელში, ვებ-კონტროლერის მისამართით.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>მოწყობილობის დაწყვილება…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>დაწყვილდა {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>ბოლოს უპასუხა {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>დღეს {0} საათზე</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>{0} საათზე</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0}, {1} საათზე</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>უსახელო მოწყობილობა</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>მოწყობილობის დაწყვილება</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>კოდი მოწყობილობის კამერით დასასკანერებლად</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>ეკრანის გადაღებისგან დამალულია, ამიტომ მხოლოდ თქვენ შეგიძლიათ დაასკანიროთ.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>ან გახსენით {0} მოწყობილობაზე და აკრიფეთ ეს კოდი:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>კოდი ერთხელ მუშაობს, ვადამდე: {0}. ხუთი არასწორი ცდა მას ხურავს, QR კოდი კი მაინც მუშაობს.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>ვებ-კონტროლერის მისამართი იწყება…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>გვერდი ვერ იხსნება: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>ამ კომპიუტერს კერძო ქსელში მისამართი არ აქვს.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows-მა ამ ფანჯრის ეკრანის გადაღებისგან დამალვა არ ისურვა, ამიტომ კოდს არ აჩვენებს.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>აკრეფილი კოდი ხუთი არასწორი ცდის შემდეგ იხურება. QR კოდი მაინც მუშაობს ვადამდე: {0}.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>კოდს ვადა გაუვიდა. მოწყობილობის დაწყვილება ახალს ქმნის.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge მაქსიმუმ {0} ქსელურ გასაღებს ინახავს. ჯერ გააუქმეთ ის.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge-მა ვერ შეინახა პლაგინის ნაკრები.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge აქტივობა {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ხმები{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ხატულები{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} რიგი სხვა სისტემებისთვის გამოტოვებულია.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>{0:N0} რიგი სხვა სისტემისთვის გამოტოვებულია.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows-მა ის არ გაუშვა.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>{0} წამში არ დასრულდა.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>დასრულდა კოდით {0} და მიზეზი არ დაასახელა.</value></data>
@@ -6337,16 +6988,56 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ამ კომპიუტერის გაზომვა ძრავის გაშვებისას მოხდება.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ყველაზე ნელი დონეც ამ კომპიუტერზე მეტს იკავებს, ამიტომ PadForge ირჩევს ყველაზე ნელს.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>განსაკუთრებულ სრულეკრანიან რეჟიმში მყოფი თამაში მალავს პადს „{0}“. ეკრანი: {1}. გაუშვით თამაში ფანჯრულ ან უჩარჩოო რეჟიმში.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>პადი არჩეული არ არის. აირჩიეთ ბარათში Pads ან შექმენით ღილაკით ახალი პადი.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>პადი არჩეული არ არის. აირჩიეთ ბარათში გეიმპადები ან შექმენით ღილაკით ახალი პადი.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>არჩეული პედი აღარ არსებობს. აირჩიეთ სხვა განყოფილებაში „პედები“.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ძრავა გაჩერებულია. პედი გაშვებისას გამოჩნდება.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ძირითადი ეკრანი</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ეკრანი {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>გეიმპადები</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>პადები ჯერ არ არის. ახალი პადი ქმნის პადს სტარტერიდან და ეკრანზე ხსნის განლაგებას.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ახალი პადი</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>ნაჩვენები გეიმპადი</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>თითოეულ პროფილს თავისი აქვს. ახალი პადით შექმნილი პადი ხდება ნაჩვენები პადი.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>არცერთი</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>წაშლილი გეიმპადი</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>გეიმპადის სახელი</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>განლაგება</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ასლი</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>პადის ამოღება</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>ამოვიღოთ „{0}“? ამ პროფილებს ის ნაჩვენები აქვთ: {1}. ამის შემდეგ ისინი პადს არ აჩვენებენ.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>იერსახე</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>გაუმჭვირვალობა</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>რამდენად მკვრივია კონტროლები უქმ მდგომარეობაში. დაჭერილი კონტროლი სრული სიკაშკაშით ინთება.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>გაუფერულება უქმობისას</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>პედი ბოლო შეხებიდან ამ დროის შემდეგ ქრება. პირველი შეხება მას აბრუნებს.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>გაუფერულება, სანამ სხვა მოწყობილობა თამაშობს</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>პედი ქრება, სანამ იმავე ვირტუალურ კონტროლერზე სხვა მოწყობილობა შეყვანას აგზავნის, მაგალითად პორტატული კომპიუტერის ჩაშენებული პედი.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>ზომა</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>წარწერები</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>როგორც დაწერილია</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>არცერთი</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>მიბმის მიხედვით</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>„მიბმის მიხედვით“ აჩვენებს, რას აკეთებს თითოეული მართვის ელემენტი იმ კონტროლერზე, რომელზეც არის მიბმული, ამ კონტროლერის საკუთარი გლიფებით.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>შეგრძნება</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>ახალი სტიკები</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>მცურავი</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ფიქსირებული</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>რვა მიმართულება</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>ოთხი მიმართულება</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ახალი პადი და განლაგება ახალ სტიკებსა და D-pad-ებს ამ მნიშვნელობებს აძლევს. განთავსებულ კონტროლს საკუთარი აქვს და მას განლაგება ცვლის.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>სრიალი ღილაკებს შორის</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ცერა თითი, რომელიც ერთი ღილაკიდან მეორეზე გადაცურდება, პირველს უშვებს და მეორეს აჭერს.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>დაჭერის ხმა</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>დაჭერის ვიბრაცია</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>მოკლე იმპულსი იმავე ვირტუალურ კონტროლერზე მიბმულ ვიბრაციის მოწყობილობებზე, მაგალითად პორტატული კომპიუტერის ჩაშენებულ პედზე.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ეკრანი</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ჩანაწერებიდან დამალვა</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>პედი ეკრანზე რჩება და სკრინშოტებში, ჩანაწერებსა და სტრიმებში არ ხვდება.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-ის ჟესტები</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>სენსორის პარამეტრების გახსნა</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows-ის სამი და ოთხი თითით ჟესტები ყველა ფანჯარაზე მოქმედებს, პედზეც. გამორთეთ ისინი Windows-ის სენსორულ პარამეტრებში. საწყისი შაბლონები მართვის ელემენტებს ეკრანის მარცხენა და მარჯვენა კიდეებიდან შორს ინახავს, სადაც Windows კიდიდან გადაჭრებს იჭერს.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>პადი არის სენსორული კონტროლერის რიგი გვერდზე [მოწყობილობები] და ისევე ებმება, როგორც ნებისმიერი კონტროლერი.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>სენსორული კონტროლერის გადართვა, სენსორული კონტროლერის პადის ჩვენება და სენსორული კონტროლერი (დაჭერისას) არის ნაბიჯები კონტროლერის განყოფილებაში [მაკროები და მენიუები].</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>პადი ჩანს ფანჯრულ და უჩარჩოო თამაშებზე. განსაკუთრებულ სრულეკრანიან რეჟიმში მყოფი თამაში მას მალავს, ამიტომ გაუშვით ის ფანჯრულ ან უჩარჩოო რეჟიმში.</value></data>

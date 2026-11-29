@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>Жазу</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Жазылуда…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Тазалау</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Арттыру</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Азайту</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Жоғары айналдыру</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Төмен айналдыру</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Солға айналдыру</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Оңға айналдыру</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>Бетті жоғары</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>Бетті төмен</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>Бетті солға</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>Бетті оңға</value></data>
   <data name="Common_None" xml:space="preserve"><value>Жоқ</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>мс</value></data>
   <data name="Common_Min" xml:space="preserve"><value>мин</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Құжаттамадан «{0}» іздеу</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>Виртуалды контроллерді жою</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Толық экран</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Жиыру</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Жаю</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Қалпына келтіру</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge терезесін көрсету</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>Виртуалды контроллер {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылды</value></data>
@@ -477,7 +490,7 @@
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Қосылған телефон осында және Құрылғылар бетінде көрінеді, онда оны контроллерге тағайындайсыз.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Сіздің арнаңыз</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Көрермендер жаза алатын сөздер</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Көрермен !a сияқты сөзді жазады, ал PadForge Құрылғылар бетіндегі Twitch Chat жолында !a сәйкестендірілген әрекетті басады. Бұл жолды кез келген құрылғы сияқты контроллерге тағайындаңыз.</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Көрермен !a сияқты сөзді жазады, ал PadForge Құрылғылар бетіндегі Twitch чаты жолында !a сәйкестендірілген әрекетті басады. Бұл жолды кез келген құрылғы сияқты контроллерге тағайындаңыз.</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>Эфир кезінде</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Трансляцияға арналған сурет</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Жұптастырылған компьютерлер жоқ.</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Линза мен прожектор терезелі және жиексіз ойындардың үстінде көрінеді, шерту олар арқылы өтіп кетеді. Толық экран режимі бүкіл жұмыс үстелін Windows жүйесінің толық экрандық лупасымен үлкейтеді. Макрос лупаны көрсете немесе жасыра алады, не оны тек ұстап тұрғанда көрсете алады.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Сенсорлы экранда ойынның үстінде көрсетілетін, өзіңіз құрастыратын пэд. Оның басқару элементтері кез келген контроллердікі сияқты сәйкестендіріледі.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Сенсорлық контроллерді көрсету</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>{1} экранында «{0}» көрсетілуде.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>{1} экранында «{0}» жасырылған. Тұтқаны бір рет түртсеңіз, ол қайта шығады.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1} экранында «{0}» орналастырылуда.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Автоматтандыру</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Сыртқы бағдарламаларға рұқсат ету</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Бағдарламалар не істей алады</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Сіздің жауабыңызды күтуде</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Белсенділік</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Қайтару</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge файлды сақтай алмады.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Оқу немесе одан жоғары деңгейдегі бағдарлама қосылып тұрғанда, ол әр құрылғыда не басылғанын көреді, пернетақталарды қоса.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Плагиндер</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Плагиндерді іске қосу</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>Бағдарламалар мен скрипттер|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Барлық файлдар|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>Бекіту және қайта іске қосу…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Қалтада көрсету</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>Осы қол қоюшының жаңа нұсқаларына сену</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Қозғалтқышпен бірге іске қосылады</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Іске қосар алдында файл тексерілуде</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>{0} кодымен аяқталды. {1} с ішінде қайта іске қосылады.</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Іске қосылды, бірақ PadForge бағдарламасына ешқашан қосылмады. {0} секундтан кейін қайта іске қосылады.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} іске қосылды, бірақ PadForge бағдарламасына ешқашан қосылмады.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>Іске қосылғаннан кейін бір минутта аяқталды, PadForge бағдарламасына ешқашан қосылмады</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Өзгертілген</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge оның параметрлерін оқи алмады: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>Бір минут үнсіз тұрғаннан кейін аяқталды</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Оның файлы жұмыс кезінде өзгерді</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>“{0}” профилі мынаны қосады: {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Басқа бағдарламалар мен ойындар сүйенетін драйверді немесе HidHide өзгертеді.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Файл: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Құрылғыны қай бағдарламалар оқи алатынын Use Only in PadForge арқылы өзгертеді.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Құрылғыны қай бағдарламалар оқи алатынын Тек PadForge ішінде пайдалану арқылы өзгертеді.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Контроллерді баптау</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Құрылғыны табу, оған виртуалды контроллер жасау, оны қосу және ойынға керегін тағайындау.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Ойын неге менің контроллерімді көрмейді</value></data>
@@ -980,6 +999,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Сенсорлық контроллер</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Толық геймпад</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Жарыс пэді</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Портативті геймпад</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Құрылғы жоқ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1010,6 +1030,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>«{0}» тақырыбының файлы жоқ немесе оны оқу мүмкін емес. Ол қайта пайда болғанша PadForge Қараңғы тақырыпты көрсетеді.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>«{0}» тақырыбының файлында PadForge тақырыбы жоқ. Ол пайда болғанша PadForge Қараңғы тақырыпты көрсетеді.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>«{0}» профилі өз ойынының келбетін киіп тұр. Басқа профиль белсенді болғанда тақырыбыңыз қайтады.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge тақырыптары (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Кіріс қозғалтқышы</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Сұрау әрекеті мен фондық өңдеуді баптау.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Жабдықты қолдау</value></data>
@@ -1613,12 +1634,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} қосылған</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Құрылғыларды іздеу</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Барлығы</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Басқа</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>Chatpad пернетақтасын оқу</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>Chatpad пен uDraw планшеттерін оқу</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>Геймпадтарды оқу</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>Музыкалық пернелерді оқу</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>Осы тінтуірде діріл ойнату</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Windows драйверін қалпына келтіру</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Windows жүйесіне қайтару</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>PadForge драйверіне ауысу</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge бұл контроллерді chatpad оқу үшін Windows WinUSB драйверіне ауыстырады. Содан кейін контроллер тек PadForge жұмыс істеп тұрғанда ғана жұмыс істейді, ал ойындар оны PadForge виртуалды контроллері арқылы көреді. Осы үлгідегі барлық қосылған контроллерлер онымен бірге ауысады және әрқайсысын өз ұяшығына қайта тағайындау керек болады. Windows драйверін кез келген уақытта осы беттен қалпына келтіре аласыз.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge бұл қабылдағышты chatpad пен uDraw планшеттерін оқу үшін Windows WinUSB драйверіне ауыстырады. Қабылдағыштағы барлық контроллерлер мен гарнитуралар онымен бірге ауысады, тек PadForge жұмыс істеп тұрғанда ғана жұмыс істейді және өз ұяшығына қайта тағайындауды қажет етеді. Windows драйверін кез келген уақытта осы беттен қалпына келтіре аласыз.</value></data>
@@ -1633,6 +1656,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} қайтадан Windows драйверінде жұмыс істейді.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>{0} үшін Windows драйверін қалпына келтіру мүмкін болмады.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows {0} құрылғысын өз драйверіне қайтарды. Қайта ауыстыру үшін оны «Құрылғылар» бетінде таңдаңыз.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} енді PadForge-тың драйверінде емес.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} әлі PadForge-тың драйверінде. Оны Windows жүйесіне қайтару үшін Құрылғылар бетінен таңдаңыз.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Тек PadForge ішінде пайдалану</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge бұл пернетақтаны Windows жүйесінің WinUSB драйверіне ауыстырып, оны өзі оқиды. Содан кейін Windows онымен ешбір бағдарламада теруді тоқтатады, PadForge жабық болса да, оның Windows драйвері осы беттен қалпына келтірілгенше. Оның тағайындаулары мен макростары PadForge жұмыс істеп тұрғанда жұмыс істей береді.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge бұл тінтуірді Windows жүйесінің WinUSB драйверіне ауыстырып, оны өзі оқиды. Содан кейін Windows онымен ешбір бағдарламада меңзерді қозғалтуды тоқтатады, PadForge жабық болса да, оның Windows драйвері осы беттен қалпына келтірілгенше. Оның тағайындаулары мен макростары PadForge жұмыс істеп тұрғанда жұмыс істей береді.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge бұл сенсорлық тақтаны HidHide көмегімен Windows жүйесінен жасырып, оны өзі оқиды. Қозғалтқыш жұмыс істеп тұрғанда ол ешбір бағдарламада меңзерді қозғамайды, басу немесе айналдыру жасамайды, ал оның тағайындаулары PadForge-та жұмыс істей береді. Қозғалтқыш тоқтағанда немесе PadForge жабылғанда Windows оны қайтарып алады.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>Windows жүйесінен мыналар кетеді: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>тінтуір</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>пернетақта</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>медиа пернелері</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>қуат және ұйқы пернелері</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>ойын контроллері</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>оның өндірушінің бағдарламасымен байланысы</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>сол қосылымдағы басқа басқару элементтері</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>пернетақта немесе тінтуір</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>тінтуір немесе сенсорлық тақта</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>Ауыстырғаннан кейін PadForge оны қалдыру керек пе деп сұрайды, ал {0} секунд ішінде ешкім жауап бермесе, пернетақтаны Windows жүйесіне қайтарады.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>Ауыстырғаннан кейін PadForge оны қалдыру керек пе деп сұрайды, ал {0} секунд ішінде ешкім жауап бермесе, тінтуірді Windows жүйесіне қайтарады.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>Ауыстырғаннан кейін PadForge оны қалдыру керек пе деп сұрайды, ал {0} секунд ішінде ешкім жауап бермесе, сенсорлық тақтаны Windows жүйесіне қайтарады.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Бұл пернетақтаны PadForge-та қалдыру керек пе?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Бұл тінтуірді PadForge-та қалдыру керек пе?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Бұл сенсорлық тақтаны PadForge-та қалдыру керек пе?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows енді {0} құрылғысымен теру жасамайды. Мұны қаламасаңыз, ештеңе жасамаңыз, ол қайтып келеді.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows енді {0} құрылғысымен меңзерді қозғалтпайды. Мұны қаламасаңыз, ештеңе жасамаңыз, ол қайтып келеді.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows енді {0} құрылғысымен меңзерді қозғалтпайды. Мұны қаламасаңыз, ештеңе жасамаңыз, ол қайтып келеді.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>{0} секундтан кейін қайтарылады</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>{0} секундтан кейін қайтарылады</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>Қалдыру</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Қайтарып беру</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>Алдымен осы модельдің басқа пернетақталарын ажыратыңыз. Windows жалғанған барлық пернетақтаны бірден PadForge-тың драйверіне ауыстырады да, әрқайсысымен теруді тоқтатады.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>{0} Windows драйверіне қайтарылды, себебі ауыстыру қалдырылмады.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0} ауыстырылуда…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Қазір {0} құрылғысын тек PadForge оқиды.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge {0} құрылғысын Windows жүйесінен ала алмады.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} Windows жүйесіне қайтарылды.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} құрылғысын Windows жүйесіне қайтару мүмкін болмады.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} Windows жүйесіне қайтарылды, себебі ауыстыру қалдырылмады.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge {0} құрылғысын оқи алмады, сондықтан Windows оны қайтарып алды.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Сенсорлық тақтаны тек PadForge-та пайдалану үшін HidHide орнатыңыз.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Сенсорлық тақтаны тек PadForge-та пайдалану үшін Параметрлерде «Құрылғыларды ойындардан жасыру» қосыңыз.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Сенсорлық тақтаны тек PadForge-та пайдалану үшін қозғалтқышты іске қосыңыз.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Бұл құрылғыны және оның параметрлерін алып тастау</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Құрылғыны алып тастау</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} құрылғылар тізімінен алынып тасталады, ал оның сақталған параметрлері жойылады.</value></data>
@@ -1775,6 +1839,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>Діріл SteelSeries GG ішіндегі тактильді өңдегіш арқылы ойнатылады.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG барлық тактильді Rival тінтуірлерін бірге басқарады, сондықтан олардың дірілін {0}-виртуалды контроллердегі тінтуір белгілейді.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>SteelSeries GG күтілуде. GG іске қосылғанда діріл ойнатылады.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG жұмыс істеп тұр, бірақ PadForge-қа жауап бермейді. Ол жауап бергенде діріл ойнатылады.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Діріл Razer Sensa HD құрылғыларыңызда Razer Synapse арқылы ойнатылады.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Razer Synapse 4 ішіндегі Sensa HD Haptics күтілуде. Synapse ішінде құрылғының Haptic Source параметрін Sensa HD Games мәніне орнатыңыз.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Сол триггер</value></data>
@@ -1805,6 +1870,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>«Ойыншы нөмірі» таңдалғанда, геймпад бос тұрғанда өз виртуалды контроллерінің ойыншы нөмірін көрсетеді: жарық жолағында Sony ойыншы түсі (1 көк, 2 қызыл, 3 жасыл, 4 қызғылт) және DualSense контроллерінде сәйкес ойыншы нүктелері. Бір виртуалды контроллердегі барлық құрылғылар бірдей нөмірді көрсетеді. Ойын жарықтандыруды жазған сайын басқаруды өзіне алады. Мұнда таңдалған кез келген басқа режим ойыншы түсін ауыстырады, ал «Өшірулі» шамды толығымен сөндіреді.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Бұл виртуалды контроллер құрылғыны DualSense жарық жолағындағыдай режимдермен жарықтандырады, олар мұнда тек осы контроллер үшін орнатылады. PlayStation виртуалды контроллерінде жарық жолағын жазатын ойын басқаруды DualSense контроллеріндегідей өзіне алады.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Осы құрылғының жарықтандыруын басқару</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Жарықтандыруды басқару</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>«Өшірулі» бұл виртуалды контроллердің құрылғыны жарықтандыруын тоқтатады. Өндіруші жолы немесе сол бағдарлама арқылы жарықтандырылатын осындай басқа құрылғы оның түсін бәрібір орната алады. Бұл виртуалды контроллердегі «Chroma түсін орнату» макросы Razer құрылғысын бәрібір бояйды.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Жарықтандыруды ұстау</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Тек түстер</value></data>
@@ -1815,9 +1881,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Жарық жанып тұрғанда ол шамдарын өздігінен күңгірттемейді.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Жарық жанып тұрғанда оның кірістірілген жад режимі өшірулі болады.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Өзгеретін түстер оның Dynamic Lighting интерфейсі арқылы өтеді. Шамдар өзгермесе, сол интерфейсті қосыңыз: кейбір ноутбуктерде оны BIOS-та, кейбірінде өндірушінің жарықтандыру қолданбасында немесе ыстық пернемен қосады.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Windows Dynamic Lighting оның Dynamic Lighting интерфейсін ұстап тұр, сондықтан өзгеретін түстер оған жетпейді. Осы құрылғы үшін Windows Dynamic Lighting функциясын Windows параметрлерінде өшіріңіз, сонда PadForge оларды сонда жібереді.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Ол әр суретті өз жадында сақтайды, сондықтан өзгеретін түстер, мысалы түс циклі немесе дыбысқа ілесетін түстер, көрінбейді. Өзгермейтін түс көрінеді.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Өзгеретін түстер, мысалы түс циклі немесе дыбысқа ілесетін түстер, оған жетпейді. Өзгермейтін түс жетеді.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Түстер тікелей {0} құрылғысына жіберіледі. Ол әр суретті өз жадында сақтайды, сондықтан өзгеретін түстер, мысалы түс циклі немесе дыбысқа ілесетін түстер, көрінбейді. Өзгермейтін түс көрінеді. Бірінші сурет пернетақтада сақталған эффектілерді қайта жазады, ал ескілері қайтып келмейді.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>{0} портындағы сериялық құрылғы</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Осы құрылғы қосылған, бірақ PadForge-тың түстерін қабылдамады. PadForge әр минут сайын қайта әрекеттенеді.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows бұл құрылғыны пернетақта немесе тінтуір ретінде ұстап тұр және оның түстерін орнататын есепті қабылдамайды, сондықтан PadForge оны Windows жүйесінде жарықтандыра алмайды.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Бұл құрылғыны басқа бағдарлама ашып тұр, сондықтан PadForge оны жарықтандыра алмайды. Ол бағдарлама жабылғанда PadForge оны жарықтандырады.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>Бұл құрылғы әлі жауап бермеді. Ол оянғанда оның түстері көрінеді.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Түстер {0} арқылы жіберіледі.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>Түстер {0} арқылы жіберіледі, ол осы түрдегі барлық құрылғыларды бірден жарықтандырады. {0} жұмыс істемей тұрғанда PadForge бұл құрылғыны өзі жарықтандырады.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} жұмыс істеп тұрғанда осы құрылғыны өзі жарықтандырады. {0} жұмыс істемегенде PadForge оны өзі жарықтандырады.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Түстер OpenRGB SDK Server арқылы өтеді. OpenRGB жұмыс істемегенде PadForge бұл құрылғыны өзі жарықтандырады.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Түстер OpenRGB SDK Server арқылы өтеді.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB бұл құрылғыны ұстап тұр және оған Direct режимі жоқ, сондықтан оның жарықтандыруы OpenRGB басқаруында қалады.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB жұмыс істеп тұр, бірақ оның SDK Server порт {0} бойынша жауап бермейді, сондықтан PadForge бұл құрылғыны OpenRGB басқаруына қалдырады. OpenRGB ішінде SDK Server қосыңыз, сонда PadForge құрылғыны сол арқылы жарықтандырады.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE SDK өшірулі күйде жұмыс істеп тұр. iCUE параметрлерінде iCUE SDK қосыңыз, сонда PadForge құрылғыны сол арқылы жарықтандырады.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} жұмыс істеп тұр және өз құрылғыларын PadForge жарықтандыруына рұқсат бермейді. PadForge сұрай береді.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} осы түрдегі барлық құрылғыларды бірден жарықтандырады, сондықтан олардың түсін {1}-виртуалды контроллердегі құрылғы белгілейді.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} осы түрдегі барлық құрылғыларды бірден жарықтандырады, сондықтан олардың түсін {2}-виртуалды контроллердегі {1} жолы белгілейді.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>{0}-виртуалды контроллер де бұл құрылғыны жарықтандырады және оның түсі көрінеді.</value></data>
@@ -1833,6 +1915,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>гарнитуралар, тінтуір кілемшелері және Chroma Link жолақтары</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>гарнитуралар, тінтуір кілемшелері және динамиктер</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>гарнитуралар</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>аналық платалар, бейнекарталар және жад</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>аналық платалар және бейнекарталар</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>тінтуір кілемшелері, гарнитуралар және гарнитура тіректері</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ойындар жарықтандыруды жазған сайын басқаруды өзіне алады.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Алты таңбалы hex түсті енгізіңіз (RRGGBB немесе #RRGGBB) және қолдану үшін Enter басыңыз немесе басқа жерді басыңыз.</value></data>
@@ -1904,11 +1989,98 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Кезең</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Жарықтық</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Экран түсі</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Экрандағы түстерді қадағалайды. Құрылғы осы режимді пайдаланғанда PadForge дайын суретті Windows жүйесінен оқиды. Оның ешқайсысын сақтамайды және ешбір ойында ештеңені өзгертпейді.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Негізгі дисплей</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>{0}-дисплей ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>{0}-дисплей (қосылмаған)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Экран аймағы</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Бүкіл экран</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Жоғарғы сол жақ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Жоғарғы</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Жоғарғы оң жақ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Сол жақ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Орталық</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Оң жақ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Төменгі сол жақ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Төменгі</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Төменгі оң жақ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Теңшелетін</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Сол жақ жиегі</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Жоғарғы жиегі</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Ені</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Биіктігі</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Түс</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Ең жиі кездесетін түс</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Орташа түс</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Қанықтық</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>Тегістеу</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Экранды осы құрылғының шамдарына жаю</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows экранды әзірге ұстап тұр, сондықтан шам соңғы түсін сақтайды.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge осы компьютерде экранды қазір оқи алмайды және әрекетін жалғастыруда. Себебін Параметрлердегі «Снимокты сақтау» жазады.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Дисплейді қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Экран аймағын қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Сол жақ жиегін қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Жоғарғы жиегін қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Енін қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Биіктігін қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Түсті қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Қанықтықты қалпына келтіру</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Тегістеуді қалпына келтіру</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Палитра</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>Палитра түстері арасында біркелкі ауысу</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Түс қосу</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Палитраны қалпына келтіру</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Ағымдағы палитраны төрт әдепкі түспен (қызыл, жасыл, көк, сары) ауыстыру.</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Перне түстері</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED таспалары</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Әр адрестелетін қосқыш қанша LED басқарады. Саны көрсетілсе, әр LED өз түсін алады. 0 болса, қосқыш санынсыз жанады.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Қосқыш {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Осы қосқышқа жалғанған құрылғыдағы LED саны. Білмесеңіз, 0 күйінде қалдырыңыз.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Әр қосқыштың LED санын бастапқы күйге келтіру</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Аймақ түстері</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Суреттегі пернелерді таңдаңыз немесе оларды пернетақтада басыңыз да, оларға түс беріңіз. Әр ауыстыру қабатының өз түстері болуы мүмкін, олар қабат белсенді болғанда көрсетіледі.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Аймақтарды таңдап, оларға түс беріңіз. Әр ауыстыру қабатының өз түстері болуы мүмкін, олар қабат белсенді болғанда көрсетіледі.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Барлық қабаттардан түстерді алып тастау.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Басқа шамдар</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Өз түсі жоқ шамдардың осы қабатта нені көрсететінін анықтайды.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} қабатының түстері</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Жарық жолағымен бірдей</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Өшірулі</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Бір түс</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Пернелердің шамдарын таңдау үшін пернелерді басыңыз, ал таңдалған пернені қайта бассаңыз, таңдау алынады. Ctrl+Tab келесі элементке өтеді.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Шам таңдалмаған. Шамдарды таңдау үшін суретті басыңыз немесе сүйреңіз.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Таңдалған: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Барлық пернелер</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Сандар қатары</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F пернелері</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>Сан пернетақтасы</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Көрсеткі пернелері</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Жиегі</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Жиек {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Логотип</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Күй</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Ойын режимі</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>Желдеткіш</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Барлық шамдар</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Таңдауды тазалау</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Пернелерді басып таңдау</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Қосулы кезде суретке фокус тұрғанда басылған перне оның шамдарын таңдайды, оны қайта басу таңдауды алады. Ctrl+Tab суреттен шығады.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Түсті қолдану</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Таңдалған шамдарға жоғарыдағы түсті береді.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Түсті алып тастау</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Осы қабатта таңдалған шамдардың түстерін алып тастайды, сонда олар «Басқа шамдар» көрсететінді көрсетеді.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Барлық түстерді алып тастау</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Осы қабаттан барлық түстерді алып тастап, «Басқа шамдар» параметрін қабаттың бастапқы күйіне қайтарады.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Перне {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Аймақ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Шам {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1}, {2} қабатынан</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>Импульсті ұстау</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>Импульстің сөнуі</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Дайын баптау</value></data>
@@ -2251,6 +2423,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-қисық</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>Кідіріс</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>Теңшелетін</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>Нүкте {0}/{1}, кіріс {2}%, шығыс {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>Орталықты калибрлеу</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>Орталық нүкте</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>Орталық</value></data>
@@ -3244,6 +3417,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Контроллерлер жоқ</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>Профильді импорттау үшін осында тастаңыз</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Профиль файлын осында тастаңыз</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows немесе DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Жаңа профиль</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>Басқаша сақтау…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Ағымдағы баптауды осында сақтау</value></data>
@@ -3294,6 +3468,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>Рұқсат етілген тізімге қосылатын қолданбаны таңдаңыз</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>Ойынның орындалатын файлын таңдаңыз</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>Орындалатын файлдар (*.exe)|*.exe|Барлық файлдар (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Барлық файлдар (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge профилі (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Бағдарламалар (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Барлық файлдар (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Аудио файлдар және дыбыс пакеттері|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Дыбыс пакеттері (*.pfsounds)|*.pfsounds|Барлық файлдар (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Аудио файлдар|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Барлық файлдар (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge дыбыс пакеттері (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge белгіше пакеттері (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq профилі (*.txt)|*.txt|Барлық файлдар (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Суреттер және белгіше пакеттері|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Белгіше пакеттері (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge портативті құрылғы түймелері (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro профилі (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge перне шамдары (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: ауыр қате</value></data>
@@ -4094,6 +4281,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Common_Reset" xml:space="preserve">
     <value>Қалпына келтіру</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Қайта теріңіз</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge сенсорлық тақтасы</value>
   </data>
@@ -4403,6 +4591,34 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Handheld_NoDevice" xml:space="preserve"><value>Жасырын түймелер өшірулі. Алдымен «Параметрлер» бөлімінде «Портативті компьютер түймелері» мүмкіндігін қосыңыз.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} жұмыс істеп тұр. Оны тоқтатпайынша ол бұл түймелерге жауап бере береді.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Экспорттау…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>Перне шамдарын тағайындау</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>Перне шамдарын тағайындау</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge бір уақытта бір шамды жағады. Оның астындағы пернені басыңыз.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Құрылғы:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Аталған пернелер: {1} ішінен {0}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Осы құрылғыда PadForge атауларын үйрене алатын перне шамдары жоқ.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Бастау түймесі атауы жоқ бірінші перне шамын жағады.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>{0} шамы жанып тұр. Оның астындағы пернені басыңыз.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>{0} шамы жанып тұр, оның аты {1}. Қайта атау үшін оның астындағы пернені басыңыз.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Бастау</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Артқа</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Өткізу</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Бұл шамды атаусыз қалдырып, келесісін жағады.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Ұмыту</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Жанып тұрған шам үшін үйренілген атауды алып тастайды.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Тоқтату</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>Шам жоқ па? Құрылғыны Windows Dynamic Lighting немесе өндірушінің бағдарламасы ұстап тұрған болуы мүмкін.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Экспорттау…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Импорттау…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Барлығын ұмыту</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Осы модель үшін үйренілген барлық атауларды алып тастайды.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Экспортталған атаулар: {0}.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Экспортталған атаулар: {0}.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Импортталған атаулар: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Импортталған атаулар: {0}.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Басқа модель үшін импортталған атаулар: {0}, модель: {1}.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Басқа модель үшін импортталған атаулар: {0}, модель: {1}.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Бұл файлда перне шамдарының атаулары жоқ.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Импорттау…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} түйме экспортталды.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} түйме экспортталды.</value></data>
@@ -4704,6 +4920,13 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>аналогтық жұбы жоқ беттегі flick stick өткізіп жіберілді</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>өлі аймақ радиустары радиалды емес, әр ось бойынша қолданылады ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>бұрылған осьтерде сызықтық емес жауап қолданылмады ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Laser Pointer гироскопы бұрылу ретінде оқылды (PadForge-та лазерлік көрсеткішке түрлендіру жоқ)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>қисаю көкжиекте емес, контроллер басында немесе «Гироскопты қайта орталықтау» кезінде тұрған жерде орталықталады</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>еңкею жазықтан {0}° емес, контроллер басында немесе «Гироскопты қайта орталықтау» кезінде тұрған жерде орталықталады</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>толық ауытқу {0}° емес, 90° еңкейгенде болады</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} жұпты стикке де, тінтуірге де жібермейді, сондықтан ештеңе тағайындалмады</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>әр бағыт итерілген кезде ұсталады (Steam аналогтық эмуляциясы оны импульспен береді, неғұрлым алысқа итерсе, соғұрлым ұзағырақ)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>аналогтық көрсеткіші жоқ кірістегі жұмсақ басу белсендіргіші (Steam оны ешқашан іске қоспайды)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>жіберуге негізделген {0} оның орнына басқанда ауысады</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>тінтуір сезімі параметрлері алынып тасталды ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>осьті төңкеру қолданылмады ({0})</value></data>
@@ -4842,7 +5065,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Жібергенде бір рет іске қосылады: саусағыңызды тақтадан көтеріңіз немесе торкөз ерекшеленіп тұрғанда стикті ортаға қайтарыңыз.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Торкөз ерекшеленіп тұрған бүкіл уақытта байланыстыру ұсталады. Басу қажет емес.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Стик немесе саусақ «Іске қосылу өлі аймағы» ішінде тұрғанда таңдалатын орталық торкөзді қосады.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стиктер үшін сақина торкөздері ерекшеленуі үшін, сондай-ақ «Opens With» бос болғанда мәзір ашылуы үшін қаншалықты итеру керек. Радиалды мәзірлерде бұл стиктер мен сенсорлық тақталар үшін орталық аймақ та болып табылады: оның ішінде, бар болса, орталық торкөз таңдалады.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стиктер үшін сақина торкөздері ерекшеленуі үшін, сондай-ақ «Ашатын кіріс» бос болғанда мәзір ашылуы үшін қаншалықты итеру керек. Радиалды мәзірлерде бұл стиктер мен сенсорлық тақталар үшін орталық аймақ та болып табылады: оның ішінде, бар болса, орталық торкөз таңдалады.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Әр торкөздің белгісін экрандағы оверлейде көрсету.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Веб-контроллерде көрсету</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Бұл мәзірді веб-контроллердің «Веб-мәзірлер» схемасының беті ретінде көрсетеді, онда тақтайшаны түрту оның торкөзін іске қосады.</value></data>
@@ -4855,7 +5078,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Теңшелетін осьтер</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Басқару X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Басқару Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Мәзірді басқару үшін кез келген екі осьті жазыңыз, әрқайсысын «Іске қосылу өлі аймағынан» асыра итеріңіз. «Opens With» бос болғанда, бұл итеру мәзірді де ашады. Джойстиктер, рөлдер және басқа геймпад емес құрылғылар мәзірлерді осылай басқарады.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Мәзірді басқару үшін кез келген екі осьті жазыңыз, әрқайсысын «Іске қосылу өлі аймағынан» асыра итеріңіз. «Ашатын кіріс» бос болғанда, бұл итеру мәзірді де ашады. Джойстиктер, рөлдер және басқа геймпад емес құрылғылар мәзірлерді осылай басқарады.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Басу кірісі</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Басқанда» және «Басуды жібергенде» іске қосу режимдері пайдаланатын, кез келген тағайындалған құрылғыдан жазуға болатын түйме. Бос қалса, ашатын кірістің әдепкісі сақталады: стикті басу немесе трекпадты басу. «Теңшелетін осьтер» арқылы ашылатын мәзірлерде әдепкі жоқ, сондықтан ол іске қосу режимдерін пайдалану үшін біреуін жазыңыз.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(әдепкі)</value></data>
@@ -4968,6 +5191,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D контроллер сызбалары (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), авторы: AL2009man.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>«Twitch чаты» жолының команда грамматикасы мен кезекпен ойнау ережелері C# тіліне портталған, сондай-ақ веб-контроллердің WLG өңдеуі, авторы: Yuriy (KLAVIATURKIN).</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4 дыбыс протоколының құжаттамасы: SBC параметрлері мен пакет құрылымдары, авторы: khallmark. Тек құжаттама.</value>
   </data>
@@ -5117,6 +5342,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Контроллерді де дірілдету</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Хабарландыруды сынау</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Хабарландыруды тексеру</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>Хабарландыруды қайталау аралығы</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Толық зарядталғанда хабарлау</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Қосу ұсыныстары</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Виртуалды контроллер беті ашық кезде құрылғы қосылса, PadForge оны сонда қосуды ұсына алады, ал Басты бет жаңа құрылғыға жеке виртуалды контроллер ұсына алады. Ұсынысты қабылдағанша ештеңе қосылмайды. Пернетақталар, тінтуірлер, сенсорлық тақталар және медиа пернелер ешқашан ұсынылмайды.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Жаңа құрылғыларды ашық виртуалды контроллерге ұсыну</value></data>
@@ -5325,8 +5552,10 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Tablet_InputShared" xml:space="preserve"><value>Ортақ кіріс</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>Кіріс ауысуда</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>Планшет кірісі күтілуде</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>Сенсорлық тақта кірісі күтілуде</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>PadForge басып алған</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>Планшет кірісі қолжетімсіз</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>Сенсорлық тақта кірісі қолжетімсіз</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>{0} құрылғысын басып алу мүмкін болмады</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>Қозғалтқыш жұмыс істеп тұрғанда Құрылғыны жасыру планшеттің қалам кірісін қайта іске қосады және оны тек PadForge-да оқиды. Жасыруды өшіру оны Windows-қа қайтарады. Сақталған бүркемелер PadForge жабылғаннан кейін де төл меңзерді өшірулі күйде ұстайды.</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>Қалам бүйір түймесі</value></data>
@@ -5439,6 +5668,13 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con және Pro Controller HID, HD діріл және home LED туралы жазбалар, автор dekuNukem, Switch 2 үшін ndeadly-дің switch2_controller_research материалымен. Тек протокол деректері үшін оқылған.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>PadForge тікелей басқаратын жарықтандыру отбасыларына арналған анықтау ережелері, есеп кадрлары, LED кестелері және перне орналасулары, OpenRGB көзінен портталған және жасалған, сондай-ақ DualSense және DualShock 4 жарық жолағының байттары.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Жарықтандыру дереккөздері</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>Тікелей жарықтандыру отбасылары үшін есеп кадрлары, перне атаулары және бағдарлама атаулары. Оқылған көздер: SignalRGB plugins (тек фактілер), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair кітапханасы PadForge ішінде жеткізіледі және iCUE жұмыс істеп тұрғанда Corsair құрылғыларын жарықтандырады.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI кітапханасы PadForge ішінде жеткізіледі және Mystic Light жұмыс істеп тұрғанда MSI құрылғыларын жарықтандырады.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>Қолданбаның ішіндегі жаңартқыш көмекшісінің астарындағы биіктетілген жаңарту-пәрмен үлгісі. Тек құжаттама ретінде оқылған, LGPL коды жеткізілмейді.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5513,6 +5749,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox импульстік триггерінің 9 байттық есебі және оның жазу жолы, автор araghon007.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>PS5 хаптикалық PCM пішімі, 3 kHz жиілігінде таңбалы 16 биттік, ол таңбалы 8 биттік Bluetooth хаптика кодтауын анықтады. Тек құжаттама ретінде оқылған, AGPL коды жеткізілмейді.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch чаты дереккөздері</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Чатты кірмей оқу және ! команда ережесі, tmi.js пен ComfyJS көздерінен оқылған, ал тек соңғы 20 команданы сақтау: DougDoug жасаған TwitchPlays үлгісінен. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Пернетақта экрандары</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech GamePanel пернетақталарына және Mad Catz S.T.R.I.K.E. 7 пернетақтасына орнатылған экрандарда, сондай-ақ Logitech Arx Control арқылы телефонда мыналарды көрсетеді: профиль, сағат, ойын уақыты, секундомер, сурет немесе DualShock 4 не DualSense жарық жолағының түсі. Әр экранның Құрылғылар бетінде өз қатары бар, онда оның нені көрсететінін таңдайсыз. Экранның жанындағы пернелер оның қатарының түймелері болады.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Пернетақта экрандарын басқару</value></data>
@@ -5602,15 +5840,22 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>S.T.R.I.K.E. 7 SDK жүктемесі белгілі SHA-256 мәніне сәйкес келмейді, сондықтан одан ештеңе сақталмады.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Орнатушы жұмыс істегеннен кейін де Visual C++ 2008 орындау ортасы әлі жоқ.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Пернетақта экранын көрсету</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Осы ұяшықты қоректендіретін таңдалған түрдегі әр пернетақта экранында суреттерді ойнатады, содан кейін әр экранды өз режиміне қайтарады. «Экран оверлейі» оларды кез келген ұяшықтан алады.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0} суреттерін көрсету: {1} × {2} мс, қайталау саны {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Суреттер экранға сәйкестендіріледі: монохромды экранда 160 × 43 ақ және қара пиксель, G19 экранында 320 × 240, ал Arx Control және S.T.R.I.K.E. 7 үшін 480 × 320. «Экран оверлейі» әр суреттің өз пішінін сақтайды, ұзын жағы 800 пикселге дейін. Ең қысқа кадр уақыты секундтың оннан бірі. Қайталау саны 0 болса, басқа «Пернетақта экранын көрсету» немесе «Пернетақта экранының режимі» макросына дейін ойнай береді.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Пернетақта экранының режимі</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Осы ұяшықты қоректендіретін таңдалған түрдегі әр пернетақта экранын басқа режимге ауыстырады және оны сол экранның параметрі ретінде сақтайды. «Экран оверлейі» оны кез келген ұяшықтан алады.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} {1} көрсетеді</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Режим басқа макрос немесе экранның диалогы өзгертпейінше сақталады.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Секундомер</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Секундомер режиміндегі пернетақта экрандары мен экран оверлейлері көрсететін секундомерді іске қосады немесе кідіртеді, не қалпына келтіреді.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Секундомерді іске қосу немесе кідірту</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Секундомерді қалпына келтіру</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Қалпына келтіру секундомерді тоқтатып, нөлге қайтарады. Секундомер режиміндегі әр пернетақта экраны мен «Экран оверлейі» бір секундомерді көрсетеді.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Пернетақта экранының суретін жылжыту</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Осы ұяшықты қоректендіретін әр пернетақта экранының терезесін экраннан үлкен сурет үстінде жылжытады, мысалы картаға арналған. «Экран оверлейі» масштабы 100 пайыздан асқанда дәл солай жылжиды.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Суреттерді {0}, {1} px жылжыту</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Осы ұяшықты қоректендіретін әр экранды жылжытады және өзінен үлкен таңдалған суретті көрсетеді. Терезе сурет шетінде тоқтайды. «Экран оверлейі» масштабы 100 пайыздан асқанда, макросты қай ұяшық іске қосса да, жылжиды. Бір оверлейді атайтын макрос тек сол оверлейді жылжытады.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Экран</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Әрекет</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Бағыт</value></data>
@@ -5706,6 +5951,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Ауқымды калибрлеу</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Тұтқаның қаншалықты алысқа жылжитынын өлшейді. Сыпыру жүретін төрт секунд бойы оны ауқымының барлық шетіне жылжытыңыз. Осы кезде күштер тоқтайды.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Ойын телеметриясы</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch чаты</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Ойын телеметриясы</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Жарыс ойындары жіберетін телеметрияны және Assetto Corsa-ның ортақ жадын Құрылғылар бетіндегі Ойын телеметриясы жолына шығарады. Оның жылдамдығын, педальдары мен берілістерін кез келген кіріс сияқты тағайындаңыз, олармен макростарды іске қосыңыз немесе Теңшелетін өрнекте тексеріңіз. Ол тыңдап тұрғанда, рөлдің RPM беріліс ауыстыру LED шамдары да ойынды осы жерден оқиды.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Ойын телеметриясын тыңдау</value></data>
@@ -5719,6 +5965,52 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Теңшелетін пішімдер…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge танымайтын ойынның пакеттерін өріс бойынша сипаттайды.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Әр ойында телеметрия шығысын қосып, оны осы компьютер мен портқа бағыттаңыз. F1, Codemasters ойындары және EA SPORTS WRC өзгертілмесе 20777 портын пайдаланады, Project CARS 2 және Automobilista 2 әрдайым 5606 портын, ал MrHokss-тің жүк көлігі симуляторларына арналған плагині 49001 портын пайдаланады. Assetto Corsa және ACC үшін порт қажет емес.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Кез келген команда</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch чаты</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Ағынды көріп отырғандарға оның чатына теру арқылы ойнауға мүмкіндік беріңіз. PadForge чатты кірмей оқиды және онда ешқашан хабар жазбайды.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch чатын оқу</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Арна</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Арнаңыздың атауы немесе оның twitch.tv мекенжайы.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>!claim командасын кім растайды</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Көрермен !claim арқылы сұрайтын жеке басқаруды !accept @name теру арқылы кім бере алады. Қосымша аккаунттары бар екі көрермен бір адам болуы мүмкін.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Тек сіз</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Сіз және модераторларыңыз</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Сіз, модераторларыңыз немесе тағы екі көрермен</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>Үзіліс</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Жалғастыру</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ойнатылып жатқан команданы тоқтатады, кезекті тазалайды және жалғастырғанша чат командаларын елемейді.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Өткізу</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ойнатылып жатқан команданы тоқтатады. Кезектегі келесісі басталады.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Жолды тазалау</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Кезекте күтіп тұрған командаларды алып тастайды. Ойнатылып жатқаны аяқталады.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Талапты аяқтау</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Көрермен !claim арқылы алған жеке басқаруды аяқтайды.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Арнаңыздың атауын енгізіңіз.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Чатқа қосылуда: {0}…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Чат оқылуда: {0}.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Чатқа жету мүмкін болмады: {0}. Қайта әрекеттенуде.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>{0} арнасында Twitch чаты жоқ. Арна атауын тексеріңіз.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Кідіртілген.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>OBS ішіне браузер көзі ретінде бұл мекенжайды қосыңыз.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Суретке веб-контроллер және оның қарапайым HTTP мекенжайы қажет. «Қосымша» астындағы Веб-контроллер бетінде «Қарапайым HTTP арқылы да ұсыну» қосыңыз. Осы компьютердегі OBS үшін «Тек осы компьютер» жеткілікті.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Көрермендер !claim арқылы кезекпен басқарады және !skip арқылы команданы өткізеді. Кезекте соңғы 20 команда күтеді, ал команда ең көбі 10 секунд ойнатылады.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Чат командаларын басқару</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Чат командалары</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Әр сөз Twitch чаты жолындағы түйме. Көрермен оны леп белгісімен теріп жібереді.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Көрермендер сіздің ағыныңыздың чатына ! және сөз теріп жібереді, мысалы !jump. Әр сөз Twitch чаты жолындағы түйме, кез келген кіріс сияқты тағайындалады. !a500ms A түймесін 500 мс ұстайды, !a+b екеуін бірге басады, ал !a b бірінен кейін бірін басады.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Сөз</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>секіру</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Қосу</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Сөздер</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Әдеттегі сөздерді қалпына келтіру</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>Алып тасталған алдын ала орнатылған сөздердің кез келгенін қайта қосады: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left және right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Сөзде ең көбі {0} әріп пен сан болады.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Сөз әріптен басталады және тек әріптер мен сандардан тұрады.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>Сөз 2s немесе 500ms сияқты уақытпен аяқталмауы керек, оны чат ұстау ұзақтығы деп оқиды.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>Кезекпен ойнау claim, accept, release, skip және skipall сөздерін пайдаланады, сондықтан ешбір сөз олардың бірі бола алмайды.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Тізімде ең көбі {0} сөз болады.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>Қосылды: {0}.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} тізімде бар.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>Авто анықтау</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport және Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 – F1 25</value></data>
@@ -5840,6 +6132,58 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}: {1}, ұсталып тұрғанда</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}: {1}, тоқтатылғанша</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Триггер эффектісін тоқтату: {0}</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Перне түстерін орнату</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Перне түстерін тазалау</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Осы виртуалды контроллер жарықтандыратын пернетақталар мен басқа құрылғыларда пернелерді түспен жағады: тұрақты, баяу өшетін немесе пернелерді бір пернеден кері санақпен өшіретін.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Осы виртуалды контроллерде жұмыс істеп тұрған, мұнда таңдалған пернелердің бірін жарықтандыратын «Перне түстерін орнату» әрекеттерін аяқтайды, ал ештеңе таңдалмаса, барлығын аяқтайды.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Барлық перне түстерін тазалау</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>{0} шамдағы перне түстерін тазалау</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>{0} шамдағы перне түстерін тазалау</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} шам {1} түсімен {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} шам {1} түсімен {2} мс</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} шам {1} түсімен, ұсталып тұрғанда</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} шам {1} түсімен, ұсталып тұрғанда</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} шам {1} түсімен, тазаланғанға дейін</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} шам {1} түсімен, тазаланғанға дейін</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} шам {1} түсімен, {2} мс ішінде өшеді</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} шам {1} түсімен, {2} мс ішінде өшеді</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} шам {1} түсімен, {2} мс ішінде кері санақпен өшеді</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} шам {1} түсімен, {2} мс ішінде кері санақпен өшеді</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Пернелер</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Әрбір шам</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Перне таңдалмаған, сондықтан әрекет ештеңені жарықтандырмайды.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Стиль</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Тұрақты</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>Біртіндеп сөну</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>Кері санақ</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>Ұсталуы</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Белгілі бір уақыт</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>Макростың іске қосқышы ұсталып тұрғанда</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Тазаланғанға дейін</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Уақыт</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Түстерін сақтау</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Әрекет осы виртуалды контроллер жарықтандыратын әр пернетақтада сол пернелерді жағады, олар үшін «Жарық және дыбыс» астында орнатылған түстердің үстінен. Сандар таңдау ретін көрсетеді. Кері санақ пернелерді бір пернеден өшіреді, соңғы таңдалғаны бірінші, сондықтан сан қатарындағы қайта қосылу уақытын көрсету үшін 1 пернесінен 0 пернесіне дейін таңдаңыз. Пернетақта немесе тінтуір «Осы құрылғының жарықтандыруын басқару» қосулы болғанда ғана жанады.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Басқа</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, нөмірі {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Экран оверлейі</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Басқа терезелердің үстінде сурет, таймер, уақыт немесе жарық жолағының түсі, пернетақта экраны қажет емес.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Экран оверлейін қосу</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Не көрсетілетінін таңдау…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge экран оверлейі</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Көрсететін ештеңе жоқ. «Қосымшалар» астындағы «Экран оверлейі» бетінде не көрсетілетінін таңдаңыз.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Әрбір көздеу белгісі</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>Көздеу белгісі</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Экран оверлейін қосу немесе өшіру</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Экран оверлейі</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Оверлей ештеңе көрсетпейді.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Оверлей белсенді профиль атауын көрсетеді және әр профиль ауысқанда соңынан ереді.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Оверлей белсенді профильдің профильдер тізіміндегі орнын көрсетеді. Әдепкі профиль 0 болады.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Оверлей белсенді профильдің өз суретін, ал оның суреті жоқ болса, атауын көрсетеді. Әр профиль өз суретін сақтайды.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Оверлей тәулік уақытын көрсетеді.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Оверлей белсенді профиль қосылғаннан бергі сағаттар мен минуттарды көрсетеді. Ойын бағдарламасына байланған профиль ойын басталғанда қосылады, сондықтан есеп сол сеанс болады. Әдепкі профильде есеп қозғалтқыш іске қосылғаннан басталады.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Оверлей сіз таңдаған суретті көрсетеді, ол пропорциясы сақталып, терезесін толтыратындай масштабталады. 100 пайыздан жоғары масштабта картаға арналған суреттің бір бөлігін көрсетеді. «Пернетақта экранының суретін жылжыту» макросы сол бөлікті жылжытады, PadForge алда тұрғанда тінтуірдің сол жақ түймесімен сүйреу де солай жасайды.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Оверлей секундомерді көрсетеді, оны Секундомер макросы іске қосады, кідіртеді және қалпына келтіреді. Бұл әр пернетақта экраны көрсететін секундомердің өзі.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Оверлей мұнда таңдалған ұяшықтағы немесе түсі бар ең төменгі ұяшықтағы DualShock 4 немесе DualSense жарық жолағының түсін көрсетеді. Жарық жолағына түс жеткенше ештеңе көрсетпейді.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Осы құрылғының жарықтандыруын басқару, Жарықтандыруды ұстау</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Қосылған</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Қосылмаған</value></data>
@@ -5870,9 +6214,67 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>Микробағдарлама</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>Нұсқа</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Контроллерді де дірілдету, хабарландыруды қайталау аралығы, толық зарядталғанда хабарлау</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Контроллер толық зарядталды</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: толық зарядталды</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Тексеруді қажет етеді</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Дұрыс импортталды</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Бұл файл PadForge пайдалана алатын ештеңені тағайындамайды.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Бұл профильді жүктегеннен кейін контроллеріңізді оның ұяшықтарына Құрылғылар бетінде тағайындаңыз.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Профильдер</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge бұл файлды оқи алмады.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Бұл файл профиль болу үшін тым үлкен.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Бұл файл PadForge, reWASD, DS4Windows немесе DSX профилі емес.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>Бұл файл құжат түрін жариялайды, профильге ол ешқашан қажет емес, сондықтан PadForge оны оқымады.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>Бұл файл PadForge оқитын reWASD пішімінде емес: схема 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge бұл кірісті танымайды: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge бұл шығысты танымайды: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-та мұндай команда жоқ: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Виртуалды контроллерде мұндай түйме жоқ: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Макро мынаны баса алмайды: {0}. «Тағайындаулар» астындағы жол баса алады.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD көздеуіштерін конфигте емес, өз параметрлерінде сақтайды. Өзіңіздікін Көздеуіш бетінде орнатыңыз.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Стиктің дірілі мен селкілдеуі тасымалданбады.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Аналогтық перненің іске қосылу нүктелері тасымалданбады.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD бұл контроллерді адаптер арқылы басқа құрылғыға жіберді. PadForge оны осы компьютерде ойнатады, ал «Қашықтан байланыс» оны PadForge жұмыс істеп тұрған басқа компьютерге жібереді.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge екі стик оқиды, ал мұнда үшіншісі аталған.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Рульді эмуляциялау тасымалданбады. Рульді «Тағайындаулар» астында тағайындаңыз.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Бұл профиль Profiles қалтасының жанындағы Actions.xml файлынан жоқ арнайы әрекетті атайды: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Бұл параметр тасымалданбады: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD бұл кірістердің Windows жүйесіне жетуін тоқтатты. Құрылғылар бетінде {0} үшін «Тағайындалған кірістерді тұтыну» қосыңыз, ол осы профиль тағайындайтындарды тоқтатады.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD бағдарламасында {0} әлі Windows жүйесіне жетеді, себебі файл оны бұғаттау белгісінсіз тағайындайды. «Тағайындалған кірістерді тұтыну» қосулы болса, PadForge оны ұстап қалады.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Оның ішкі мәзірлері бір сақинадағы қосымша ұяшықтарға айналды.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Стик қайта ортаға оралғанда немесе қабат аяқталғанда растайды. reWASD Apply түймесі қолданылмайды.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Бұл файл екі контроллерді бөлек ұстайды. PadForge-та ұяшықтағы кез келген контроллер бұл тағайындауларды іске қосады.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Қозғалыс жылдамдығы немесе флик тасымалданбады.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Мыналар тасымалданбады. Оларды «Қозғалыс және сенсор» астында орнатыңыз.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Бұл файлдағы ештеңе осы қабатты ашпайды. «Тағайындаулар» астында қабатты тінтуірдің оң жақ түймесімен басып, «Белсендіргішті баптау» таңдаңыз.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge Gyro Left және Right мәндерін қисаюдан, ал Lean мәнін бұрылудан оқиды, бұл reWASD әдепкісі. reWASD Preferences бұл екеуін ауыстыра алады, ал бұл файлда олар ауыстырылды ма, жоқ па, көрсетілмеген.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt режимінде reWASD Lean тік ось бойымен бұрылу, ал қозғалыс сенсоры бұл бұрылыс үшін бұрыш бермейді.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge сенсорлық тақтаның диагоналін бір мезгілде екі бағыт ретінде оқиды, оны сенсорлық тақта «Қозғалыс және сенсор» астындағы D-pad режимі 8-Way болғанда ғана хабарлайды.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge гироскоптың бағытын бір шектен асқанда оқиды, ал reWASD гироскоп аймағының жиегі үшін бірлік бермейді.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows меңзерді стик көрсеткен жерге қоятын. PadForge-та оның орнына стик меңзерді жылжытады.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} стикті бұрылуына дейін оқиды. DS4Windows оны кейін оқыған.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} стиктің бұрышын оның аймақтары мен қисығына дейін оқиды. DS4Windows оны кейін оқыған.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows радиалды стиктің мына параметрін итеру бұрышына қарай қалыптастырады: {0}. PadForge-тың стик картасы түзу итеруді бірдей, ал диагональді итеруді басқаша ойнатады.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows гироскоптың өлі аймағын әр ось бойынша қозғалыс бұрышына қарай масштабтайды. PadForge әр осьтен өлі аймақтың бәрін алып тастайды, сондықтан түзу қозғалыс бірдей ойнатылады, ал баяу диагональді қозғалыс кейінірек басталады.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Қабаттар мынаны әртүрлі баптайды: {0}, сондықтан әрқайсысы өз баптауын сақтайды, ал қисық ең жақын дәрежелік қисық ретінде тасымалданады.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX мұны {0} ретінде сақтайды және оның сандары нені білдіретінін жарияламайды.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX бұған өлшем бірлігін бермейді, сондықтан PadForge өзінікін пайдаланады.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX оның мына параметрінің не істейтінін жарияламайды: {0}, сондықтан PadForge өзінікін пайдаланады.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX өз кіріс нөмірлерін жарияламайды. Жарияланған DSX профильдері D-pad ретінде 41 мен 44 аралығындағы нөмірлерді пайдаланады, сондықтан PadForge оларды солай оқиды.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX мұндай байланыстыруды жазбайды, сондықтан файл DSX сыртында өзгертілген.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX осы дайын баптауға төте жолмен ауысады. Оның макросы контроллердің «Макростар және мәзірлер» бөлімінде, түймеге байлауға дайын.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Жарияланған ешбір DSX профилі мынаны пайдаланбайды: {0}, сондықтан PadForge оның не істейтінін біле алмайды.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX өту қосқышы қосулы кезде мұны ойынға орнатуға мүмкіндік береді, сондықтан PadForge да мұны ойынға қалдырады.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Send Data to Device өшірулі Native Mode режимінде DSX контроллерге өз деректерін ештеңе жібермейді, сондықтан PadForge да мұны ойынға қалдырады.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX өз турбосы әр басуды қалай уақыттайтынын жарияламайды, сондықтан PadForge басулар арасында {0} мс күтеді.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Жарияланған ешбір DSX профилі арнайы пернені көрсетпейді, сондықтан PadForge мынаны Windows пернелерді атайтындай оқиды: {0}.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX қозғалыс осьтерінің қай жаққа бұрылатынын жарияламайды. PadForge X осін еңкею, Y осін бұрылу, Z осін қисаю деп оқиды, бұл DualSense контроллерінің өз осьтері.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge ойынның DualSense хаптикасын мүмкін болса контроллердің өз актуаторларында, ал мүмкін болмаса дірілмен ойнатады.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge мынаны профильден тыс, өз қолданба параметрлерінде сақтайды: {0}.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Қабат {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>Ауыстыру {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Триггерлер: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Құпия сөзді орнату</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Қашықтан байланысты ашу</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Құпия сөз</value></data>
@@ -5889,8 +6291,44 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Сенсорлық контроллер (ұстап тұрғанда)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Осы макрос ұсталып тұрғанда Сенсорлық контроллердің пэдін көрсетеді. Оны Сенсорлық контроллер бетінде баптаңыз.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Орналастыру</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Түймелер</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Стиктер</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Сол жақ стик</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Оң жақ стик</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Триггерлер</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Бұл құралдарды жылжыту</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Тор</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Автоқондыру</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Осы экранның өз орналасуын алып тастап, падты мұнда экранды ұстаудың басқа тәсілі үшін жасалғаннан сәйкестендіреді.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Дайын</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Дөңгелек</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Сопақ</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Сырғыту</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Басу</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Белгі</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Осы экранға сәйкестендірілді. Мұнда орналастыру үшін басқару элементін жылжытыңыз.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Алдымен кемінде бір басқару элементін қосыңыз.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Падта ең көбі {0} басқару элементі болады.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Пад сақталмады.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} суретті көрсету: {1} × {2} мс, келесі көрсету немесе режим макросына дейін</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Профильді импорттау</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} файлы.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Ол {0} профилі болады.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Импорттау</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Клингон және синдарин тілдерінің сілтемелері</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Клингон және синдарин аудармаларындағы сөздер klingon-assistant-data (Apache-2.0) жобасымен, яғни boQwI' сөздігінің деректерімен, және Paul Strack құрастырған эльф тілдерінің лексиконы Eldamo (CC BY 4.0) жобасымен салыстырылып тексерілді. Тек сөздік деректері, ешқайсысы жеткізілмейді.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ойыншы шамдарындағы батарея деңгейінің артындағы ойыншы шамы биттерінің реті, авторы: Ludwig Füchsl. Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>Джойстик пернелер картасындағы толық экранды бейне басқару элементтері, «Медиа пульт» бастапқы профилінің артында. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Мәзір дереккөздері</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>Экрандағы пернетақтаның Wheel орналасуы және оның алғашқы үш таңба жинағы, daisywheeljs (MIT) көзінен, және радиалды мәзір таңдауын қосатын және жіберетін стик ауытқулары, sc-controller (GPL-2.0) көзінен. GPL коды жеткізілмейді.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS браузері сертификатына сенбейтін бетті тоқтатады, сондықтан OBS браузер көзіне арналған контроллер суреті беті қарапайым мекенжайда ұсынылады. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Профильді импорттау дереккөздері</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD профиль пішімі: hcn1z1 shunt схемасының дампы (MIT), DatMoshu reWASD-Powertools құжаттары (MIT) және reWASD анықтамасы. DS4Windows профиль пішімі: Schmaldeo DS4Windows тармағы (GPL-3.0-or-later). DSX профиль пішімі: winkywong1998 DSX-profile-share ішіндегі профильдер, RAIZ-Zzz DualSense жобасы (MIT) және Paliverse жасаған DSX Mod System (Apache-2.0). Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>Экран түсі дереккөздері</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>«Экран түсі» жарықтандыруының артындағы түсіру. Оқылған көздер: Prismatik (GPL-2.0-or-later), Sunshine жобасының AlkaidLab foundation-sunshine тармағы (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) және alienfx-tools (MIT). Тек құжаттама, GPL коды жеткізілмейді.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Бұл файл PadForge тақырыбы емес.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge бұл файлды оқи алмайды.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge бұл файлды таба алмайды.</value></data>
@@ -5951,11 +6389,82 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Тақырып суреті: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>«Star Trek: The Next Generation» сериалынан кадр: Star Trek тақырыбының Starfleet суреті. Memory Alpha сайтынан табылған.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>Жарық жолағы</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0} қосымшалары</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} жарық жолағы</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Бағдарламаны іске қосу</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} ауқымы</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Импортталған профиль</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Импортталған макрос</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>Алдын ала орнату {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>Радиалды мәзір {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Сенсорлы мәзір {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Тінтуір аймағы</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>түрту</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>ұстап тұру</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>қос түрту</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>Сол триггер эффектісі</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Оң триггер эффектісі</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Түйме тағайындауы {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Элемент {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Контроллер</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>Өз шығыстарын сақтайды</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Қайда: {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Ол жүктелгенде өз ұяшықтарына мынаны тағайындайды: {0}.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Ол жүктелгенде өз ұяшықтарына мыналарды тағайындайды: {0} және {1}.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Оның түймелері басылғанда мыналарды орындайды: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Профиль төте жолы</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Профиль төте жолының істейтінін істейді: аталған профильді, келесіні немесе алдыңғысын жүктейді, терезені көрсетеді немесе жасырады, не виртуалды контроллерлерді өшіреді және қосады.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Профиль төте жолы: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Бағдарлама</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Ақау жазбасы</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Мәселе жазбасын бастайды немесе тоқтатады, жұмыс істеп тұрғанын белгілейді немесе соңғы 60 секундты ойыннан шықпай сақтайды.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Жазуды бастау немесе тоқтату</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Жазбаға белгі қою</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>X ығысуы</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>Y ығысуы</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>X ығысуын қалпына келтіру</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>Y ығысуын қалпына келтіру</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Келесі басуға дейін</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} мен {2}% аралығында</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} мс</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>Жеңіл триггер</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>Беліннен ату</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>Тек беліннен ату</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Жеңіл басу</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>Толық басу</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ол жүктелгенде бұл бағдарламаны іске қосады: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD бұл контроллерді ойындардан жасырды. Құрылғылар бетінде оған «Ойындардан жасыру» қосыңыз.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge-та мұндай параметр жоқ: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD тінтуір қозғалысының Windows жүйесіне жетуін тоқтатты. PadForge пернелер мен тінтуір түймелерін ұстап қалады, бірақ қозғалысты емес, сондықтан меңзер әлі қозғалады.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox виртуалды контроллерінде қозғалыс жоқ. Қозғалыс жіберу үшін PlayStation немесе Nintendo контроллер түрін таңдаңыз.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows түйме арқылы мына профильден осы профильге қайтатын: {0}. PadForge-та мұны істеу үшін Профильдер бетінде осы профиль үшін «Профиль төте жолы» қосыңыз.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>Тор</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>Бөлінген</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>Дөңгелек</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Пернетақтаны жабу</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Пернетақтаны жылжыту үшін сүйреңіз</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Пернелер</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>Бос орын</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Теру</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Солды теру</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Оңды теру</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Бос орын</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Жабу</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Таңбалар</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>Курсор</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Ұсыныс</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Ұстап тұру: бас әріптер</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Ұстап тұру: сандар</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>Ұстап тұру: пернелер</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Ұстап тұру: жылжыту</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Пернетақта</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Жылдам панель</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Көрсету немесе жасыру</value></data>
@@ -6017,11 +6526,49 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Пернетақтаның таңбалар бетіндегі таңбалар. Олар Юникод таңбалары ретінде теріледі.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Таңбалар бетін қалпына келтіру</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Әр мәзірде бұрыннан бар жолдар. Пернетақтаның жоғарғы жолағын немесе бұрыштағы тұтқаны сүйреу, не «Пернетақтаны жылжыту» түймесін ұстау да оларды орнатады.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Экрандағы пернетақта</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Пернені теру</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Бос орын</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Жабу</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>Келесі перне үшін Shift</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Келесі перне үшін Shift, Сол қол</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Келесі перне үшін Shift, Оң қол</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Таңбалар беті</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>Курсор солға</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>Курсор оңға</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Жоғары жылжыту</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Төмен жылжыту</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Солға жылжыту</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Оңға жылжыту</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Ұсыныс {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Пернетақтаны жылжыту (ұстап тұру)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Сол жартысын теру</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Оң жартысын теру</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Жоғары көрсеткі</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Төмен көрсеткі</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Сол көрсеткі</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Оң көрсеткі</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Батысты таңдау</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Солтүстікті таңдау</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Шығысты таңдау</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Оңтүстікті таңдау</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Бас әріптер мен таңбалар (ұстап тұру)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>Сандар мен жақшалар (ұстап тұру)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Ашу сәті</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Пернетақтаны ашатын немесе жабатын «Ашатын кіріс» басылуы. Steam қызметінің «Ұзақ басу» және «Қос басу» байланыстары «Ұзақ басқанда» және «Қос басқанда» ретінде импортталады, сондықтан сол кірістің қысқа басылуы өз байланыстыруын сақтайды.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>«Ашу сәті» параметрін қалпына келтіру</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>«Ашатын кіріс» ұстау уақыты бойы ұсталғанда пернетақтаны ашады немесе жабады. Қысқарақ басу ештеңе істемейді.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>«Ашатын кіріс» басу терезесінде екі рет басылғанда пернетақтаны ашады немесе жабады.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Жоғары бағыттау</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Төмен бағыттау</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Солға бағыттау</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Оңға бағыттау</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, сол қол</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, оң қол</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>Меңзер {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>Меңзер {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>Меңзер {0} жанасу</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>Меңзер {0} басу</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Бөлектеу қозғалғанға дейін басқару элементін қаншалықты итеру керек. Түйме немесе басқа қосу және өшіру кірісі оны бірден жылжытады.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} Ось-түйме өлі аймағы</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Осы ұяшыққа тағайындалған кез келген құрылғыда осьті қозғалтыңыз</value></data>
@@ -6034,6 +6581,18 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>«Ашатын кіріс» бір рет басылғаннан кейін басу терезесі аяқталғанда пернетақтаны ашады немесе жабады. Терезе ішінде екінші рет басу оны болдырмайды.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. «Ашу сәті» оның басылуы мәзірді қалай ашатынын және жабатынын шешеді, ал «Басқару құралы» тек бөлектеуді жылжытады. Бос болса, мәзірді «Басқару құралы» ашады.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей тағайындалған, бірақ қосылмаған құрылғыларды Құрылғылар беті көрсететін аттармен тізімдейді, ал ешқайсысы жетіспесе, Бәрі қосылған деп жазады.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Экран оверлейі {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Оверлей қосу</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Түсі бар ең төменгі ұяшық</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Сурет таңдалмаған.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Көрсететін DualShock 4 немесе DualSense жарық жолағының түсі жоқ.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Оверлей</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Әрбір оверлей</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Экран оверлейін қосу немесе өшіру {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Көздеу белгісін қосу немесе өшіру</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Көздеу белгісін қосу немесе өшіру {0}</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Үлкейткішті қосу немесе өшіру</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Өшірулі. Ешбір бағдарлама PadForge жүйесіне қол жеткізе алмайды.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} және {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6051,7 +6610,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Оның параметрлер файлын ашу</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Сақталды. {0} ішінде {2} астына {1} қосыңыз.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} үшін параметрлер файлы әлі жоқ. Қосу оны жасайды.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge осы компьютерден жасаушысы Windows жүйесінде орнатуды құжаттаған көмекші бағдарламаны таппады. Қалғандары үшін Қосымша астындағы Copy Settings жұмыс істейді.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge осы компьютерден жасаушысы Windows жүйесінде орнатуды құжаттаған көмекші бағдарламаны таппады. Қалғандары үшін Қосымша астындағы Параметрлерді көшіру жұмыс істейді.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge көмекші бағдарламаларды тексере алмады: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Қосылмаған.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Қосылған.</value></data>
@@ -6072,8 +6631,14 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge осы бағдарламадан алынды. Оның дағдысы қалады, өйткені {0} дағдыларды сол қалтадан оқиды.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} ішіндегі параметрлерді оқи алмайды, сондықтан PadForge қосылған-қосылмағанын білмейді.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Қосылған. PadForge оның дағдылар қалтасын оқи алмады.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Басқа көмекшілер</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>Жоғарыда көрсетілмеген көмекші үшін: «Параметрлерді көшіру» оның MCP параметрлеріне арналған жазбаны береді, ал «Хабарламаны көшіру» қосылу жолын және алдымен нені сұрау керегін айтатын кез келген чатқа арналған қысқа мәтінді береді.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Параметрлерді көшіру</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Хабарламаны көшіру</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Көшірілді.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Көшірілмеді. Windows PadForge-қа алмасу буферін пайдалануға рұқсат бермеді.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>PadForge-қа қосылыңыз, ол менің компьютеріммен жұмыс істейтін контроллер тағайындаушы. Бұл stdio арқылы жұмыс істейтін жергілікті MCP сервері: команда {0}, аргумент --mcp. JSON параметрлері ретінде: {1} Қосылғаннан кейін алдымен оның status құралын шақырыңыз, содан кейін менен нені баптағым келетінін сұраңыз, мысалы: «Контроллерімнің триггерлерін қайда тағайындау керектігін көрсет.»</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-тың Автоматтандыруы қазір өшірулі: алдымен оны PadForge ішінде «Қосымшалар», «Автоматтандыру» астында қосыңыз.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Рұқсат етілген бағдарламалар</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Оқу немесе одан жоғарыны қалайтын бағдарлама бірінші рет қосылғанда бір рет сұрайды және сұраған деңгейін алады, жоғарыдағы деңгейге дейін. Жоғарыда қосқан көмекшіңіз осымен рұқсат етіледі.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6084,6 +6649,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Осы компьютерде: {0}. Вебтен: {1}. Автоматтандыру бетін ашу үшін басыңыз.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Вебтен қосылғандар: {0}. Автоматтандыру бетін ашу үшін басыңыз.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL тағайындауы</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Оқылуы</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>Қайдан</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Геймпад, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Джойстик. SDL үшін оның тағайындауы жоқ.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Джойстик. PadForge оны шикі оқиды, сондықтан SDL тағайындауы қолданылмайды.</value></data>
@@ -6176,6 +6743,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Жол PadForge.xml ішінде сіздікі ретінде сақталады және осы құрылғы үшін басқа көздерден басым болады. Менікін алып тастау ескі жол мен ескі жолдарды қайтарады.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Жолдар PadForge.xml ішінде сіздікі ретінде сақталады және өз құрылғылары үшін басқа көздерден басым болады. Контроллер дерекқоры жолының Қосымша астындағы Тазалау оларды алып тастайды.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows үшін {0:N0} жол.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windows үшін {0:N0} жол.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Барлығы, яғни {0:N0} жол қосылады. PadForge сіздің {1:N0} жолға дейін сақтайды.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Ол қосылады. PadForge сіздің {1:N0} жолға дейін сақтайды.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>Қазір сіздің жолдарыңыздан {0:N0} сақталған, сондықтан осылардың {1:N0} жолы қосылады, {2:N0} жолы қосылмайды.</value></data>
@@ -6197,12 +6765,15 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Мұнда қосқан немесе құрылғының SDL тағайындауы картасына қойған жолдарыңыз өз құрылғылары үшін басқа көздерден басым болады және қалпына келтіруден кейін де қалады.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Жолдарды файлдан немесе алмасу буферінен қосу…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} жол, сіздікі басқа көздердің бәрінен жоғары.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} жол, сіздікі барлық басқа көздерден басым.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Әзірше жоқ.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>SDL_GAMECONTROLLERCONFIG айнымалысында PadForge сақтамайтын жолдар бар, саны {0}. Жолдарды файлдан немесе алмасу буферінен қосу түймесі солармен ашылады.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>SDL_GAMECONTROLLERCONFIG айнымалысында PadForge сақтамайтын жол бар, саны {0}. Жолдарды файлдан немесе алмасу буферінен қосу түймесі онымен ашылады.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Бірден қолданылады.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Жүктеу көзі</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>Тек HTTPS. Қауымдастықтікі емес мекенжайдан PadForge тек жаңа жолдарды алады.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Өзгерту…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Қауымдастық файлын пайдалану</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Қосу</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Вебтегі көмекшілер</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Туннель</value></data>
@@ -6272,14 +6843,28 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>PadForge кітапханасы {0} үшін орнатылған және өзекті. Скрипт {1} жолымен басталады.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>{0} үшін PadForge кітапханасы осы PadForge көшірмесінен өзгеше.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge кітапханасы {0} үшін орнатылмаған.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>PadForge-тың кітапханасы {0} үшін өзекті. {1} үшін көшірме осы PadForge көшірмесінен өзгеше.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge-тың кітапханасы {0} үшін өзекті және {1} үшін орнатылмаған.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} үшін PadForge-тың кітапханасы осы PadForge көшірмесінен өзгеше және {1} үшін орнатылмаған.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge-тың кітапханасы {0} үшін өзекті. {1} үшін көшірме осы PadForge көшірмесінен өзгеше және {2} үшін орнатылмаған.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>Скрипт ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Скрипттер оның басқару элементтерін {0} деп атайды.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Скрипттер оның пернелерін KeyA, KeySpace, KeyLeftShift және т.б. деп, ал әр пернені коды бойынша, Vk0 мен Vk255 аралығында атайды.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>Осы желідегі {1} мекенжайынан {0}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} сұрайды: осы желіде {1} мекенжайынан, бүгін жасаған кілтіңізбен.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} сұрайды: осы желіде {1} мекенжайынан, {2} күні жасаған кілтіңізбен.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge-қа осы желіден қол жеткізу</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>Осы желідегі басқа компьютердегі көмекші PadForge-қа сіз осында жасайтын кілтпен жетеді, туннель бағдарламасынсыз және сыртқы аккаунтсыз. Мұны қосу алдымен сізден сұрайды.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge-қа осы желіден жету керек пе?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge-тың көмекші процесі PadForge-тың құқықтарымен жұмыс істейді және осы компьютердің желі мекенжайларында тыңдайды. PadForge өз портын тек жеке желілерде ашады. Басқа компьютердегі көмекші тек сіз осында жасаған кілтпен кіреді. Сұраулар мен олардың кілті желі арқылы шифрланбай жүреді.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0} пайдаланған сертификат кілтімен қол қойылған жаңа нұсқа Бекіту және қайта іске қосусыз қайта іске қосылады. Кез келген басқа өзгеріс алдымен сізден сұрайды.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Дәл сол сертификат кілтімен қол қойылған жаңа нұсқа қабылданды</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Мекенжай</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge ұзындығы 2 048 таңбаға дейінгі, https:// деп басталатын және хост атын беретін мекенжайды қабылдайды, әдепкі портпен, пайдаланушы атынсыз, құпия сөзсіз және # кейінгі бөліксіз.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge-қа вебтен қол жеткізу</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>Веб-сайтта жұмыс істейтін көмекші PadForge-қа осы компьютердегі туннель бағдарламасы арқылы жетеді. Мұны қосу алдымен сізден сұрайды.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge-қа вебтен жету керек пе?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge PadForge-тың құқықтарымен жұмыс істейтін және тек осы компьютерде тыңдайтын көмекші процесті іске қосады, ал сіз таңдаған туннель бағдарламасы оған жария мекенжай береді. Веб көмекші тек PadForge-тың сұрау карточкасында оның кіруіне рұқсат бергеннен кейін ғана кіреді және жоғарыдағы деңгейде жұмыс істейді.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Порт</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Өзгерту…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Шақырулар мен олардың кілті бұл желі арқылы шифрланбай өтеді. PadForge осы порт үшін жасайтын Windows брандмауэрі ережесі тек жеке желілерді атайды.</value></data>
@@ -6292,23 +6877,88 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Net_Keys_Label" xml:space="preserve"><value>Осы желідегі көмекшілер</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Оның кілті {1} жасалды, соңғы қолданылуы {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Оның кілті {1} жасалды, әлі қолданылмаған.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>бүгін {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} күні {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>{0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Әр көмекші өз кілтін алады, оның аты және жоғарыдағы деңгейге дейінгі деңгейі болады. Кілт бір рет көрсетіледі. Оны осында жасау сіздің келісіміңіз, сондықтан оның бірінші шақыруы сізден ештеңе сұрамайды.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>Желілік көмекші қосу…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>Желілік көмекші қосу</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>Басқа компьютердің немесе оның көмекшісінің атын жазыңыз және оған не істеуге болатынын таңдаңыз. Содан кейін PadForge оның кілтін жасайды.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Атауы</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Деңгей</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Кілт жасау</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Атын беріңіз.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ең көбі {0} желі кілтін сақтайды. Алдымен біреуін қайтарып алыңыз.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} кілті</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Ол мұнда бір рет көрсетіледі. PadForge тек оның хэшін сақтайды, сондықтан қазір көшіріп алыңыз. «Осы желідегі көмекшілер» астындағы «Қайтарып алу» оны тоқтатады.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Кілт</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>Кімге</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Кез келген басқа хост</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>Немесе Кез келген басқа хост: оның параметрлеріне қоятын мекенжай мен тақырып үшін.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Нені қою керек</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Оны басқа компьютердегі терминалда іске қосыңыз.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Хост параметрлерінде осы мекенжаймен және осы тақырыппен HTTP арқылы MCP серверін қосыңыз.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Тақырып</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Дайын</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Портты өзгерту</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>1024 мен 49151 аралығынан порт таңдаңыз. Әр көмекшінің сақталған мекенжайында порт көрсетіледі, сондықтан өзгерткеннен кейін әрқайсысын қайта қосыңыз.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>1024 мен 49151 аралығындағы портты теріңіз.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>Қол жеткізу</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>Бүкіл PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>Тек өз құрылғылары және мыналар</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Құрылғыларды таңдау…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Өз құрылғыларын және {0} басқарады. Ол әлі де барлық құрылғыны оқиды.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Тек өз құрылғыларын басқарады. Ол әлі де барлық құрылғыны оқиды.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Пәрмен жолындағы пәрмендер, барлық бағдарлама сияқты, PadForge бағдарламасына әлі де жетеді.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Ол тек өз құрылғыларын басқаруды сұрайды.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Ол бір рет сұрайды. Оны немесе оның қолжетімділігін Автоматтандыру бетінде өзгертуге болады.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Құрылғыларды таңдау</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} өз құрылғыларын және сіз белгілегендерді басқара алады. Ол бәрібір барлық құрылғыны оқиды.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Құрылғылар бетінде құрылғы жоқ.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Жұмыс істеп тұр, tunnel-client өзін дайын деп хабарлайды. Ол PadForge-пен бірге қайта іске қосылады.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Жұмыс істеп тұр. tunnel-client қазір өзін дайын деп хабарламайды.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI компаниясының tunnel-client бағдарламасы жүктелуде және оның шығарылымының SHA-256 сомаларымен тексерілуде.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client жүктелмеді: {0}. Қайталау үшін туннельді қайта таңдаңыз.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Төменге орындау кілтін және туннель ID енгізіңіз, сонда туннель іске қосылады.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>OpenAI компаниясының tunnel-client бағдарламасы бұл компьютерде әлі жоқ. Жүктеу үшін туннельді қайта таңдаңыз.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Орындау кілті</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Шектелген, Tunnels Read және Use рұқсаттарымен.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Жасау</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>Туннель ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Содан кейін ChatGPT ішінде бұл туннельді қосыңыз.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT ашу</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge кілтті тек сіз үшін шифрланған күйде сақтайды. Бос өріс оны ұмытады. ChatGPT жоғарыдағы деңгейде жұмыс істейді.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Кілт сақталмады: PadForge-тың веб көмекші процесі жұмыс істемейді, ал кілтті сіз үшін тек ол шифрлай алады.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Кілт сақталмады: PadForge-тың веб көмекші процесі кілтті шифрламай тұрып аяқталды. Оны қайта қойыңыз.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Кілт сақталмады: Windows оны сіз үшін шифрлай алмады. Оны қайта қойыңыз.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Басқа құрылғыдан жауап беру</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>Бұл компьютерден алыс жүргенде PadForge-тың сұрақтарына телефоннан немесе басқа компьютерден жауап беріңіз.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Тек осы желіде, веб-контроллер мекенжайы арқылы жұмыс істейді.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Құрылғыны жұптастыру…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Жұптастырылды: {0}.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Соңғы жауап: {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>бүгін {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>{0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Атаусыз құрылғы</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Құрылғыны жұптастыру</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>Құрылғы камерасымен сканерлейтін код</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Экранды түсіруден жасырылған, сондықтан оны тек сіз сканерлей аласыз.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Немесе құрылғыда {0} ашып, мына кодты теріңіз:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Код бір рет жұмыс істейді, {0} дейін. Бес қате әрекеттен кейін ол жабылады, ал QR коды әлі жұмыс істейді.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>Веб-контроллер мекенжайы іске қосылуда…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Бет ашылмайды: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Бұл компьютердің жеке желіде мекенжайы жоқ.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows бұл терезені экранды түсіруден жасырмады, сондықтан ол код көрсетпейді.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Терілетін код бес қате әрекеттен кейін жабылды. QR коды {0} дейін әлі жұмыс істейді.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Кодтың мерзімі өтті. «Құрылғыны жұптастыру» жаңасын жасайды.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ең көбі {0} желі кілтін сақтайды. Оны алдымен қайтарып алыңыз.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge плагин жинағын сақтай алмады.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Белсенділік {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Дыбыстар{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>Белгішелер{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Басқа жүйелерге арналған {0:N0} жол өткізіліп жіберіледі.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Басқа жүйеге арналған {0:N0} жол өткізіліп жіберіледі.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows оны іске қоспады.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>Ол {0} секундта аяқталмады.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>Ол {0} кодымен аяқталды және ешқандай себеп бермеді.</value></data>
@@ -6352,16 +7002,56 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Осы компьютер қозғалтқыш іске қосылғанда өлшенеді.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ең баяу деңгейдің өзі осы компьютерде көбірек алады, сондықтан PadForge ең баяуын таңдайды.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Эксклюзивті толық экрандағы ойын {1} дисплейіндегі “{0}” пэдін жасырады. Ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пэд таңдалмаған. Pads бөлімінен таңдаңыз немесе Жаңа пэд арқылы жасаңыз.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пэд таңдалмаған. Геймпадтар бөлімінен таңдаңыз немесе Жаңа пэд арқылы жасаңыз.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Таңдалған пад жоқ. Падтар астынан басқасын таңдаңыз.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылған. Ол іске қосылғанда пад көрінеді.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>негізгі дисплей</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>{0}-дисплей</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Геймпадтар</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Әзірге пэд жоқ. Жаңа пэд оны бастапқы үлгіден жасап, экранда Орналастыру терезесін ашады.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Жаңа пэд</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Көрсетілетін геймпад</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Әр профиль өзінікін сақтайды. Жаңа пэд арқылы жасалған пэд көрсетілетін пэд болады.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Жоқ</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Жойылған геймпад</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Геймпад атауы</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Орналастыру</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} көшірмесі</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Пэдті алып тастау</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” пэдін алып тастау керек пе? Оны мына профильдер көрсетеді: {1}. Одан кейін олар ешқандай пэд көрсетпейді.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Сыртқы түрі</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Мөлдір еместік</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Басқару элементтерінің тыныштық күйіндегі тығыздығы. Басылған элемент толық күшпен жанады.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Әрекетсіз кезде күңгірттеу</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Пад соңғы түртуден кейін осынша уақыттан соң бұлдырайды. Бірінші түрту оны қайтарады.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Басқа құрылғымен ойнағанда күңгірттеу</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Сол виртуалды контроллердегі басқа құрылғы, мысалы қол консолінің кіріктірілген пады, кіріс жібергенде пад бұлдырайды.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Өлшемі</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Белгілер</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Жазылғандай</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Жоқ</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Тағайындауды қадағалау</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>«Тағайындауды қадағалау» әр басқару элементінің өзі тағайындалған контроллердегі әрекетін сол контроллердің өз таңбаларымен көрсетеді.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Сезім</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Жаңа стиктер</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Қалқымалы</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Бекітілген</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Сегіз бағытты</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Төрт бағытты</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Жаңа пэд және Орналастыру жаңа стиктер мен D-pad элементтеріне осыларды береді. Орналастырылған элемент өзінікін сақтайды, оны Орналастыру өзгертеді.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Түймелер арасында сырғыту</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Бас бармақ бір түймеден екіншісіне сырғыса, бірінші түйме жіберіледі де, екіншісі басылады.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Басу дыбысы</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Басу дірілі</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Сол виртуалды контроллерге тағайындалған діріл құрылғыларында, мысалы қол консолінің кіріктірілген падында, қысқа импульс беріледі.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Жазбалардан жасыру</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Пад экранда қалады, бірақ скриншоттарға, жазбаларға және ағындарға кірмейді.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows қимылдары</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Сенсорлық параметрлерді ашу</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows жүйесінің үш және төрт саусақты ым-қимылдары барлық терезеде, пад үстінде де жұмыс істейді. Оларды Windows сенсор параметрлерінен өшіріңіз. Бастапқы үлгілер басқару элементтерін экранның сол және оң жиектерінен аулақ ұстайды, себебі Windows жиектегі сипауды сол жерде алады.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пэд [Құрылғылар] бетіндегі Сенсорлық контроллер жолында көрінеді және кез келген контроллер сияқты сәйкестендіріледі.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Сенсорлық контроллерді қосу/өшіру, Сенсорлық контроллер пэдін көрсету және Сенсорлық контроллер (ұстап тұрғанда) контроллердің [Макростар және мәзірлер] бөліміндегі қадамдар.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пэд терезелі және жиексіз ойындардың үстінде көрінеді. Эксклюзивті толық экрандағы ойын оны жасырады, сондықтан ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>

@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>ቅረጽ</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>በመቅረጽ ላይ…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>አጽዳ</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>ጨምር</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>ቀንስ</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>ወደ ላይ ሸብልል</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>ወደ ታች ሸብልል</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>ወደ ግራ ሸብልል</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>ወደ ቀኝ ሸብልል</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>ገጽ ወደ ላይ</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>ገጽ ወደ ታች</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>ገጽ ወደ ግራ</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>ገጽ ወደ ቀኝ</value></data>
   <data name="Common_None" xml:space="preserve"><value>ምንም</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>ደቂቃ</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>ሰነዶቹን ለ«{0}» ፈልግ</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያን ሰርዝ</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>ሙሉ ማያ ገጽ</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>አሳንስ</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>አስፋ</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>ወደነበረበት መልስ</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForgeን አሳይ</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያ {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>ሞተሩ ቆሟል</value></data>
@@ -477,7 +490,7 @@
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>የሚገናኝ ስልክ እዚህ እና በመሣሪያዎች ገጽ ላይ ይታያል፣ እዚያም ለመቆጣጠሪያ ይመድቡታል።</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>የእርስዎ ቻናል</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ተመልካቾች የሚጽፏቸው ቃላት</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ተመልካች እንደ !a ያለ ቃል ይጽፋል፣ PadForge ደግሞ በመሣሪያዎች ገጽ ላይ ባለው የTwitch ቻት ረድፍ ላይ !a የተዛመደበትን ይጫናል። ያንን ረድፍ እንደማንኛውም መሣሪያ ለመቆጣጠሪያ ይመድቡ።</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ተመልካች እንደ !a ያለ ቃል ይጽፋል፣ PadForge ደግሞ በመሣሪያዎች ገጽ ላይ ባለው የTwitch ውይይት ረድፍ ላይ !a የተዛመደበትን ይጫናል። ያንን ረድፍ እንደማንኛውም መሣሪያ ለመቆጣጠሪያ ይመድቡ።</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>በቀጥታ ስርጭት ላይ ሳሉ</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>ለስርጭትዎ የሚሆን ምስል</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>ምንም የተጣመረ ፒሲ የለም።</value></data>
@@ -562,6 +575,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ሌንሱ እና የትኩረት ብርሃኑ በመስኮት እና ያለ ድንበር በሚሄዱ ጨዋታዎች ላይ ይታያሉ፣ ጠቅታዎችም በውስጣቸው ያልፋሉ። «ሙሉ ማያ ገጽ» መላውን ዴስክቶፕ Windows ባለው የሙሉ ማያ ገጽ ማጉያ ያጎላል። ማክሮ ማጉያውን ሊያሳይ ወይም ሊደብቅ፣ ወይም ተጭኖ ሲያዝ ብቻ ሊያሳየው ይችላል።</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>እርስዎ የሚሠሩት ፓድ፣ በንክኪ ማያ ገጽ ላይ ከጨዋታው በላይ። አካላቱ እንደማንኛውም መቆጣጠሪያ አካላት ይዛመዳሉ።</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>የንክኪ መቆጣጠሪያን አሳይ</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” በ{1} ላይ እየታየ ነው።</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” በ{1} ላይ ተደብቋል። መያዣውን መንካት መልሶ ያመጣዋል።</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}”ን በ{1} ላይ በማደራጀት ላይ።</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>አውቶሜሽን</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>የውጭ ፕሮግራሞችን ፍቀድ</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ፕሮግራሞች ማድረግ የሚችሉት</value></data>
@@ -583,6 +599,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>እርስዎን በመጠበቅ ላይ</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>እንቅስቃሴ</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>ቀልብስ</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge ፋይሉን ማስቀመጥ አልቻለም።</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>በ«ማንበብ» ወይም ከዚያ በላይ ያለ ፕሮግራም ተገናኝቶ ሳለ በእያንዳንዱ መሣሪያ ላይ የሚጫነውን ያያል፣ የቁልፍ ሰሌዳዎችንም ጨምሮ።</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>ተሰኪዎች</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>ተሰኪዎችን አሂድ</value></data>
@@ -611,6 +628,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>ፕሮግራሞች እና ስክሪፕቶች|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|ሁሉም ፋይሎች|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>አጽድቅ እና እንደገና አስጀምር…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>በአቃፊ ውስጥ አሳይ</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>ከዚህ ፈራሚ የሚመጡ አዳዲስ ስሪቶችን እመን</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>ከሞተሩ ጋር ይጀምራል</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>ከመጀመሩ በፊት ፋይሉን በመፈተሽ ላይ</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>በኮድ {0} ወጥቷል። በ{1} ሰከንድ ውስጥ እንደገና ይጀምራል።</value></data>
@@ -657,6 +675,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>ተጀምሯል ግን ከPadForge ጋር በጭራሽ አልተገናኘም። በ{0} ሰከንድ ውስጥ እንደገና ይጀምራል።</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} ተጀምሯል ግን ከPadForge ጋር በጭራሽ አልተገናኘም።</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>ከተጀመረ ከአንድ ደቂቃ በኋላ ተቋርጧል፣ ከPadForge ጋር በጭራሽ አልተገናኘም</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>ተቀይሯል</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge ቅንብሮቹን ማንበብ አልቻለም፦ {0}።</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>ለአንድ ደቂቃ ምንም ምላሽ ሳይሰጥ ተቋርጧል</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>እየሄደ ሳለ ፋይሉ ተቀይሯል</value></data>
@@ -887,7 +906,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>መገለጫው «{0}» {1} ያበራል</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>ሌሎች ፕሮግራሞች እና ጨዋታዎች የሚመኩበትን ሾፌር ወይም HidHide ይቀይራል።</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>ፋይል፦ {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>በ«Use Only in PadForge» በኩል መሣሪያውን የትኞቹ ፕሮግራሞች ማንበብ እንደሚችሉ ይቀይራል።</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>በ«በPadForge ውስጥ ብቻ ተጠቀም» በኩል መሣሪያውን የትኞቹ ፕሮግራሞች ማንበብ እንደሚችሉ ይቀይራል።</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>መቆጣጠሪያ አዘጋጅ</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>መሣሪያውን ፈልግ፣ ምናባዊ መቆጣጠሪያ ፍጠርለት፣ መድበው እና ጨዋታው የሚፈልገውን አዛምድ።</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>ጨዋታ መቆጣጠሪያዬን ለምን አያየውም</value></data>
@@ -979,6 +998,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>የንክኪ መቆጣጠሪያ</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ሙሉ የጨዋታ ፓድ</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>የእሽቅድምድም ፓድ</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>በእጅ የሚያዝ ፓድ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>መሣሪያ የለም</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1009,6 +1029,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>የ«{0}» ፋይል ጠፍቷል ወይም ሊነበብ አይችልም። ፋይሉ እስኪመለስ ድረስ PadForge የ«ጨለማ» ገጽታን ያሳያል።</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>የ«{0}» ፋይል ምንም PadForge ገጽታ አልያዘም። ፋይሉ ገጽታ እስኪይዝ ድረስ PadForge የ«ጨለማ» ገጽታን ያሳያል።</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>መገለጫው «{0}» የጨዋታውን መልክ እያሳየ ነው። ሌላ መገለጫ ንቁ ሲሆን ገጽታዎ ይመለሳል።</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>የPadForge ገጽታዎች (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>የግብዓት ሞተር</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>የንባብ ባህሪን እና የበስተጀርባ ሂደትን ያዋቅሩ።</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>የሃርድዌር ድጋፍ</value></data>
@@ -1612,12 +1633,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>የተገናኘ: {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>መሣሪያዎችን ፈልግ</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>ሁሉም</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>ሌላ</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>ቻትፓዱን አንብብ</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>ቻትፓዶችን እና uDraw ታብሌቶችን አንብብ</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>ጌምፓዶቹን አንብብ</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>የሙዚቃ ቁልፎቹን አንብብ</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>በዚህ መዳፊት ላይ ንዝረት አጫውት</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>የWindows አሽከርካሪውን መልስ</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>ለWindows መልስ</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>ወደ PadForge አሽከርካሪ ቀይር</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge ቻትፓዱን ማንበብ እንዲችል ይህን መቆጣጠሪያ ወደ Windows WinUSB አሽከርካሪ ያዛውረዋል። ከዚያ መቆጣጠሪያው የሚሠራው PadForge ሲሄድ ብቻ ነው፣ ጨዋታዎችም በPadForge ምናባዊ መቆጣጠሪያ በኩል ያዩታል። የዚህ ሞዴል እያንዳንዱ የተሰካ መቆጣጠሪያ አብሮ ይዛወራል፣ እያንዳንዱም እንደገና ለቦታው መመደብ ያስፈልገዋል። የWindows አሽከርካሪውን በማንኛውም ጊዜ ከዚህ ገጽ መመለስ ትችላለህ።</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge ቻትፓዶችን እና uDraw ታብሌቶችን ማንበብ እንዲችል ይህን ተቀባይ ወደ Windows WinUSB አሽከርካሪ ያዛውረዋል። በተቀባዩ ላይ ያለ እያንዳንዱ መቆጣጠሪያ እና ሄድሴት አብሮ ይዛወራል፣ የሚሠራው PadForge ሲሄድ ብቻ ነው፣ እንደገና ለቦታው መመደብም ያስፈልገዋል። የWindows አሽከርካሪውን በማንኛውም ጊዜ ከዚህ ገጽ መመለስ ትችላለህ።</value></data>
@@ -1632,6 +1655,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ወደ Windows አሽከርካሪው ተመልሷል።</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>የ{0} የWindows አሽከርካሪ መመለስ አልተቻለም።</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows {0}ን ወደ የራሱ አሽከርካሪ መለሰው። እንደገና ለመቀየር በመሣሪያዎች ገጽ ላይ ምረጠው።</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} ከአሁን በኋላ በPadForge አሽከርካሪ ላይ አይደለም።</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} አሁንም በPadForge አሽከርካሪ ላይ ነው። ወደ Windows ለመመለስ በመሣሪያዎች ገጽ ላይ ይምረጡት።</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>በPadForge ውስጥ ብቻ ተጠቀም</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge ይህን የቁልፍ ሰሌዳ ወደ Windows WinUSB አሽከርካሪ ያዛውረዋል እና ራሱ ያነበዋል። ከዚያ Windows፣ PadForge ተዘግቶም ቢሆን፣ የWindows አሽከርካሪው በዚህ ገጽ ላይ እስኪመለስ ድረስ በየትኛውም ፕሮግራም ውስጥ በእሱ መተየብ ያቆማል። PadForge በሚሄድበት ጊዜ ማዛመጃዎቹ እና ማክሮዎቹ መሥራታቸውን ይቀጥላሉ።</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge ይህን መዳፊት ወደ Windows WinUSB አሽከርካሪ ያዛውረዋል እና ራሱ ያነበዋል። ከዚያ Windows፣ PadForge ተዘግቶም ቢሆን፣ የWindows አሽከርካሪው በዚህ ገጽ ላይ እስኪመለስ ድረስ በየትኛውም ፕሮግራም ውስጥ ጠቋሚውን በእሱ ማንቀሳቀስ ያቆማል። PadForge በሚሄድበት ጊዜ ማዛመጃዎቹ እና ማክሮዎቹ መሥራታቸውን ይቀጥላሉ።</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge ይህን የመዳሰሻ ሰሌዳ በHidHide ከWindows ይደብቀዋል እና ራሱ ያነበዋል። ሞተሩ በሚሄድበት ጊዜ በየትኛውም ፕሮግራም ውስጥ ጠቋሚ አያንቀሳቅስም፣ ምንም ጠቅ አያደርግም ወይም አያሸበልልም፣ ማዛመጃዎቹም በPadForge ውስጥ መሥራታቸውን ይቀጥላሉ። ሞተሩ ሲቆም ወይም PadForge ሲዘጋ Windows መልሶ ያገኘዋል።</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>እነዚህም ከእሱ ጋር ከWindows ይወጣሉ፦ {0}።</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>መዳፊት</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>የቁልፍ ሰሌዳ</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>የሚዲያ ቁልፎች</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>የኃይል እና የእንቅልፍ ቁልፎች</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>የጨዋታ መቆጣጠሪያ</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>ከአምራቹ ሶፍትዌር ጋር ያለው ግንኙነት</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>በተመሳሳይ ግንኙነት ላይ ያሉ ሌሎች መቆጣጠሪያ ክፍሎች</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>የቁልፍ ሰሌዳ ወይም መዳፊት</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>መዳፊት ወይም የመዳሰሻ ሰሌዳ</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>ከለውጡ በኋላ PadForge ይቆይ እንደሆነ ይጠይቃል፣ ማንም በ{0} ሰከንድ ውስጥ ካልመለሰ ደግሞ የቁልፍ ሰሌዳውን ለWindows ይመልሳል።</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>ከለውጡ በኋላ PadForge ይቆይ እንደሆነ ይጠይቃል፣ ማንም በ{0} ሰከንድ ውስጥ ካልመለሰ ደግሞ መዳፊቱን ለWindows ይመልሳል።</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>ከለውጡ በኋላ PadForge ይቆይ እንደሆነ ይጠይቃል፣ ማንም በ{0} ሰከንድ ውስጥ ካልመለሰ ደግሞ የመዳሰሻ ሰሌዳውን ለWindows ይመልሳል።</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>ይህ የቁልፍ ሰሌዳ በPadForge ውስጥ ይቆይ?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>ይህ መዳፊት በPadForge ውስጥ ይቆይ?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>ይህ የመዳሰሻ ሰሌዳ በPadForge ውስጥ ይቆይ?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows ከአሁን በኋላ በ{0} አይተይብም። ይህን ካላሰቡ ምንም አያድርጉ፣ ይመለሳል።</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows ከአሁን በኋላ ጠቋሚውን በ{0} አያንቀሳቅስም። ይህን ካላሰቡ ምንም አያድርጉ፣ ይመለሳል።</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows ከአሁን በኋላ ጠቋሚውን በ{0} አያንቀሳቅስም። ይህን ካላሰቡ ምንም አያድርጉ፣ ይመለሳል።</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>በ{0} ሰከንድ ውስጥ በመመለስ ላይ</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>በ{0} ሰከንድ ውስጥ በመመለስ ላይ</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>አቆይ</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>መልስ</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>መጀመሪያ የዚህን ሞዴል ሌሎች የቁልፍ ሰሌዳዎች ይንቀሉ። Windows የተሰካውን እያንዳንዱን በአንድ ጊዜ ወደ PadForge አሽከርካሪ ያዛውራል፣ በእያንዳንዱም መተየብ ያቆማል።</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>ለውጡ ስላልተያዘ {0} ወደ Windows አሽከርካሪው ተመልሷል።</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0}ን በመቀየር ላይ…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>አሁን {0}ን የሚያነበው PadForge ብቻ ነው።</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge {0}ን ከWindows መውሰድ አልቻለም።</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} ወደ Windows ተመልሷል።</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} ወደ Windows ሊመለስ አልቻለም።</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>ለውጡ ስላልተያዘ {0} ወደ Windows ተመልሷል።</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge {0}ን ማንበብ አልቻለም፣ ስለዚህ Windows መልሶ ይዞታል።</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>የመዳሰሻ ሰሌዳን በPadForge ውስጥ ብቻ ለመጠቀም HidHideን ይጫኑ።</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>የመዳሰሻ ሰሌዳን በPadForge ውስጥ ብቻ ለመጠቀም በቅንብሮች ውስጥ «መሣሪያዎችን ከጨዋታዎች ደብቅ»ን ያብሩ።</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>የመዳሰሻ ሰሌዳን በPadForge ውስጥ ብቻ ለመጠቀም ሞተሩን ያስጀምሩ።</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>ይህን መሣሪያ እና ቅንብሮቹን አስወግድ</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>መሣሪያ አስወግድ</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} ከመሣሪያ ዝርዝሩ ይወገዳል፣ የተቀመጡ ቅንብሮቹም ይረሳሉ።</value></data>
@@ -1774,6 +1838,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>ንዝረት በSteelSeries GG ውስጥ ባለው የሃፕቲክ ተቆጣጣሪ በኩል ይጫወታል።</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG ሁሉንም የሃፕቲክ Rival መሣሪያዎች በአንድ ጊዜ ስለሚያንቀሳቅስ፣ በምናባዊ መቆጣጠሪያ {0} ላይ ያለው የሁሉንም ንዝረት ያዘጋጃል።</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>SteelSeries GG እስኪሄድ በመጠበቅ ላይ። GG ሲሄድ ንዝረት ይጫወታል።</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG እየሄደ ነው፣ ለPadForge ግን አይመልስም። ሲመልስ ንዝረቱ ይጫወታል።</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>ንዝረት በRazer Sensa HD መሣሪያዎችህ ላይ በRazer Synapse በኩል ይጫወታል።</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>በRazer Synapse 4 ውስጥ Sensa HD Haptics በመጠበቅ ላይ። በSynapse ውስጥ የመሣሪያውን Haptic Source ወደ Sensa HD Games አዘጋጅ።</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>ግራ ትሪገር</value></data>
@@ -1804,6 +1869,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>«የተጫዋች ቁጥር» ሲመረጥ፣ ፓዱ ሥራ ፈት ሆኖ ሳለ የምናባዊ መቆጣጠሪያውን የተጫዋች ማንነት ያሳያል: በብርሃን አሞሌው ላይ የSony ተጫዋች ቀለም (1 ሰማያዊ፣ 2 ቀይ፣ 3 አረንጓዴ፣ 4 ሮዝ) እና በDualSense ላይ ተዛማጅ የተጫዋች ነጥቦችን። በአንድ ምናባዊ መቆጣጠሪያ ላይ ያለ እያንዳንዱ መሣሪያ አንድ አይነት ቁጥር ያሳያል። ጨዋታ መብራት በጻፈ ቁጥር ይቆጣጠራል። እዚህ የምታዘጋጀው ማንኛውም ሌላ ሁነታ የተጫዋች ቀለሙን ይተካል፣ «ጠፍቷል» ደግሞ መብራቱን ሙሉ በሙሉ ያጨልማል።</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ይህ ምናባዊ መቆጣጠሪያ መሣሪያውን የDualSense የብርሃን አሞሌ ባሉት ተመሳሳይ ሁነታዎች ያበራዋል፣ ለዚህ መቆጣጠሪያ ብቻ እዚህ ይዘጋጃሉ። በPlayStation ምናባዊ መቆጣጠሪያ ላይ፣ የብርሃን አሞሌውን የሚጽፍ ጨዋታ በDualSense ላይ እንደሚያደርገው ይቆጣጠራል።</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>የዚህን መሣሪያ መብራት ተቆጣጠር</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>የመብራት ቁጥጥር</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>«ጠፍቷል» ይህ ምናባዊ መቆጣጠሪያ መሣሪያውን እንዳያበራ ያቆመዋል። የአቅራቢ ረድፍ፣ ወይም በተመሳሳይ ሶፍትዌር የሚበራ ሌላ ተመሳሳይ ዓይነት መሣሪያ፣ አሁንም ቀለሙን ሊያዘጋጅ ይችላል። በዚህ ምናባዊ መቆጣጠሪያ ላይ ያለ «የChroma ቀለም አዘጋጅ» ማክሮ አሁንም የRazer መሣሪያን ቀለም ይቀባል።</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>የመብራት ይዞታ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>ቀለሞች ብቻ</value></data>
@@ -1814,9 +1880,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ።</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። በሚበራበት ጊዜ መብራቶቹን በራሱ አያደበዝዝም።</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። በሚበራበት ጊዜ የውስጣዊ ማህደረ ትውስታ ሁነታው ጠፍቷል።</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። ተለዋዋጭ ቀለሞች በDynamic Lighting በይነገጹ በኩል ይሄዳሉ። መብራቶቹ ካልተቀየሩ ያንን በይነገጽ ያብሩ፦ አንዳንድ ላፕቶፖች በBIOS ውስጥ፣ አንዳንዶቹ በአምራቹ የመብራት መተግበሪያ ወይም በአቋራጭ ቁልፍ ያደርጉታል።</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። Windows Dynamic Lighting የDynamic Lighting በይነገጹን ይይዛል፣ ስለዚህ ተለዋዋጭ ቀለሞች አይደርሱበትም። በWindows ቅንብሮች ውስጥ ለዚህ መሣሪያ Windows Dynamic Lightingን ያጥፉ፣ PadForge ደግሞ ወደዚያ ይልካቸዋል።</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። እያንዳንዱን ምስል በራሱ ማህደረ ትውስታ ውስጥ ያከማቻል፣ ስለዚህ እንደ የቀለም ዑደት ወይም ድምጽን የሚከተሉ ቀለሞች ያሉ ተለዋዋጭ ቀለሞች አይታዩም። ሳይቀየር የሚቆይ ቀለም ግን ይታያል።</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። እንደ የቀለም ዑደት ወይም ድምጽን የሚከተሉ ቀለሞች ያሉ ተለዋዋጭ ቀለሞች አይደርሱበትም። ሳይቀየር የሚቆይ ቀለም ግን ይደርሳል።</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>ቀለሞች በቀጥታ ወደ {0} ይሄዳሉ። እያንዳንዱን ምስል በራሱ ማህደረ ትውስታ ውስጥ ያከማቻል፣ ስለዚህ እንደ የቀለም ዑደት ወይም ድምጽን የሚከተሉ ቀለሞች ያሉ ተለዋዋጭ ቀለሞች አይታዩም። ሳይቀየር የሚቆይ ቀለም ግን ይታያል። የመጀመሪያው ምስል በቁልፍ ሰሌዳው ላይ በተቀመጡት ኢፌክቶች ላይ ይጻፋል፣ የቆዩትም አይመለሱም።</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>በ{0} ላይ ያለ የሲሪያል መሣሪያ</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>ይህ መሣሪያ ተገናኝቷል፣ የPadForge ቀለሞችን ግን አልተቀበለም። PadForge በየደቂቃው እንደገና ይሞክራል።</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows ይህን መሣሪያ እንደ የቁልፍ ሰሌዳ ወይም መዳፊት ይይዘዋል፣ ቀለሞቹን የሚያዘጋጀውን ሪፖርትም አይቀበልም፣ ስለዚህ PadForge በWindows ላይ ሊያበራው አይችልም።</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>ሌላ ፕሮግራም ይህን መሣሪያ ከፍቶ ይዟል፣ ስለዚህ PadForge ሊያበራው አይችልም። ያ ፕሮግራም ሲዘጋ PadForge ያበራዋል።</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>ይህ መሣሪያ እስካሁን አልመለሰም። ሲነቃ ቀለሞቹ ይታያሉ።</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>ቀለሞች በ{0} በኩል ይሄዳሉ።</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>ቀለሞች በ{0} በኩል ይሄዳሉ፣ እሱም የዚህን ዓይነት እያንዳንዱን መሣሪያ በአንድ ጊዜ ያበራል። {0} በማይሄድበት ጊዜ PadForge ይህን መሣሪያ በራሱ ያበራዋል።</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} በሚሄድበት ጊዜ ይህን መሣሪያ ያበራዋል። {0} በማይሄድበት ጊዜ PadForge በራሱ ያበራዋል።</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>ቀለሞች በOpenRGB የSDK አገልጋይ በኩል ይሄዳሉ። OpenRGB በማይሄድበት ጊዜ PadForge ይህን መሣሪያ በራሱ ያበራዋል።</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>ቀለሞች በOpenRGB የSDK አገልጋይ በኩል ይሄዳሉ።</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB ይህን መሣሪያ ይይዛል፣ ለእሱም Direct ሁነታ የለውም፣ ስለዚህ መብራቱ ከOpenRGB ጋር ይቆያል።</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB እየሄደ ነው፣ የSDK አገልጋዩ ግን በወደብ {0} ላይ አይመልስም፣ ስለዚህ PadForge ይህን መሣሪያ ለOpenRGB ይተዋል። በOpenRGB ውስጥ የSDK አገልጋዩን ያብሩ፣ PadForge ደግሞ መሣሪያውን በእሱ በኩል ያበራዋል።</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE SDKው ጠፍቶ እየሄደ ነው። በiCUE ቅንብሮች ውስጥ iCUE SDKን ያብሩ፣ PadForge ደግሞ መሣሪያውን በእሱ በኩል ያበራዋል።</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} እየሄደ ነው፣ PadForge መሣሪያዎቹን እንዲያበራ ግን አልፈቀደም። PadForge መጠየቁን ይቀጥላል።</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} የዚህን ዓይነት እያንዳንዱን መሣሪያ በአንድ ጊዜ ስለሚያበራ፣ በምናባዊ መቆጣጠሪያ {1} ላይ ያለው የሁሉንም ቀለም ያዘጋጃል።</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} የዚህን ዓይነት እያንዳንዱን መሣሪያ በአንድ ጊዜ ስለሚያበራ፣ በምናባዊ መቆጣጠሪያ {2} ላይ ያለው የ{1} ረድፍ የሁሉንም ቀለም ያዘጋጃል።</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያ {0} ደግሞ ይህን መሣሪያ ያበራዋል፣ የሚታየውም የእሱ ቀለም ነው።</value></data>
@@ -1832,6 +1914,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>ሄድሴቶች፣ የመዳፊት ሰሌዳዎች እና Chroma Link ስትሪፖች</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ሄድሴቶች፣ የመዳፊት ሰሌዳዎች እና ድምጽ ማጉያዎች</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ሄድሴቶች</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>ማዘርቦርዶች፣ የግራፊክስ ካርዶች እና ማህደረ ትውስታ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>ማዘርቦርዶች እና የግራፊክስ ካርዶች</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>የመዳፊት ምንጣፎች፣ ሄድሴቶች እና የሄድሴት መቆሚያዎች</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ጨዋታዎች መብራት በጻፉ ቁጥር ይቆጣጠራሉ።</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>ሄክስ</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ባለ ስድስት አሃዝ hex ቀለም (RRGGBB ወይም #RRGGBB) አስገባና ለመተግበር Enter ተጫን ወይም ሌላ ቦታ ጠቅ አድርግ።</value></data>
@@ -1903,11 +1988,95 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>የዑደት ጊዜ</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>ብሩህነት</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>የማያ ቀለም</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>በማያ ገጽዎ ላይ ያሉትን ቀለሞች ይከተላል። አንድ መሣሪያ ይህን ሁነታ በሚጠቀምበት ጊዜ PadForge የተጠናቀቀውን ምስል ከWindows ያነባል። ምንም አያከማችም፣ በየትኛውም ጨዋታ ውስጥም ምንም አይቀይርም።</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>ማሳያ</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>ዋና ማሳያ</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>ማሳያ {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>ማሳያ {0} (አልተገናኘም)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>የማያ ክልል</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>ሙሉ ማያ</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ላይ ግራ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>ላይ</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>ላይ ቀኝ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>ግራ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>መሃል</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>ቀኝ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>ታች ግራ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>ታች</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>ታች ቀኝ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>ብጁ</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>የግራ ጠርዝ</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>የላይ ጠርዝ</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>ስፋት</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>ቁመት</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>ቀለም</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>በብዛት የሚገኘው ቀለም</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>አማካይ ቀለም</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>ሙሌት</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>ማለስለስ</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>ማያ ገጹን በዚህ መሣሪያ መብራቶች ላይ ዘርጋ</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ለጊዜው ማያ ገጹን ይዞታል፣ ስለዚህ መብራቱ የመጨረሻ ቀለሙን ይይዛል።</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge አሁን በዚህ ፒሲ ላይ ማያ ገጹን ማንበብ አይችልም፣ መሞከሩንም ይቀጥላል። በቅንብሮች ውስጥ ያለው «ቅጽበታዊ ቅጂ አስቀምጥ» ምክንያቱን ይመዘግባል።</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ማሳያን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>የማያ ክልልን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>የግራ ጠርዝን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>የላይ ጠርዝን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>ስፋትን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>ቁመትን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>ቀለምን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>ሙሌትን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>ማለስለስን ዳግም አስጀምር</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>የቀለም ስብስብ</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>በቀለም ስብስቡ ቀለሞች መካከል በለስላሳ ቀላቅል</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>ቀለም አክል</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>የቀለም ስብስቡን ዳግም አስጀምር</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>የአሁኑን የቀለም ስብስብ በአራቱ ነባሪ ቀለሞች (ቀይ፣ አረንጓዴ፣ ሰማያዊ፣ ቢጫ) ተካ።</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>የቁልፍ ቀለሞች</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>እያንዳንዱ አድራሻ ሊሰጠው የሚችል ማገናኛ ስንት LED እንደሚያበራ። ብዛቱ ሲሰጥ እያንዳንዱ LED የራሱን ቀለም ይወስዳል። በ0 ላይ ማገናኛው ያለ ብዛት ያበራል።</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>በዚህ ማገናኛ ላይ በተሰካው ነገር ላይ ያሉ የLED ብዛት። ካላወቁ በ0 ይተዉት።</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>የእያንዳንዱን ማገናኛ የLED ብዛት ዳግም አስጀምር</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>የዞን ቀለሞች</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>በምስሉ ላይ ቁልፎችን ይምረጡ፣ ወይም በቁልፍ ሰሌዳው ላይ ይጫኗቸው፣ እና ቀለም ይስጧቸው። እያንዳንዱ የሺፍት ንብርብር የራሱ ቀለሞች ሊኖሩት ይችላሉ፣ ንብርብሩ ሲነቃም ይታያሉ።</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>ዞኖችን ይምረጡ እና ቀለም ይስጧቸው። እያንዳንዱ የሺፍት ንብርብር የራሱ ቀለሞች ሊኖሩት ይችላሉ፣ ንብርብሩ ሲነቃም ይታያሉ።</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>ከእያንዳንዱ ንብርብር ቀለሞቹን ያስወግዳል።</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>ሌሎች መብራቶች</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>የራሳቸው ቀለም የሌላቸው መብራቶች በዚህ ንብርብር ላይ የሚያሳዩት።</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>የ{0} ንብርብር ቀለሞች</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>ጠፍቷል</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>አንድ ቀለም</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>መብራቶቻቸውን ለመምረጥ ቁልፎችን ይጫኑ፣ ለማጽዳት ደግሞ የተመረጠ ቁልፍን እንደገና ይጫኑ። Ctrl+Tab ወደ ቀጣዩ ይሄዳል።</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>ምንም መብራት አልተመረጠም። መብራቶችን ለመምረጥ በምስሉ ላይ ጠቅ ያድርጉ ወይም ይጎትቱ።</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>የተመረጠው፦ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>ሁሉም ቁልፎች</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>የቁጥር ረድፍ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>የF ቁልፎች</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>የቁጥር ሰሌዳ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>የቀስት ቁልፎች</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>ጠርዝ</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>ጠርዝ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>አርማ</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>ሁኔታ</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>የጨዋታ ሁነታ</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>ማራገቢያ</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>ሁሉም መብራቶች</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>ምርጫን አጽዳ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>ቁልፎችን በመጫን ምረጥ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>ሲበራ፣ ምስሉ ትኩረት ላይ ሳለ የተጫነ ቁልፍ መብራቶቹን ይመርጣል፣ እንደገና መጫን ደግሞ ያጸዳቸዋል። Ctrl+Tab ከምስሉ ይወጣል።</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>ቀለም ተግብር</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>ለተመረጡት መብራቶች ከላይ ያለውን ቀለም ይሰጣል።</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>ቀለም አስወግድ</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>በዚህ ንብርብር ላይ የተመረጡትን መብራቶች ቀለሞች ያስወግዳል፣ ስለዚህ «ሌሎች መብራቶች» የሚለውን ያሳያሉ።</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>ሁሉንም ቀለሞች አስወግድ</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>እያንዳንዱን ቀለም ከዚህ ንብርብር ያስወግዳል እና «ሌሎች መብራቶች»ን ንብርብሩ ወደሚጀምርበት ሁኔታ ይመልሳል።</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>ቁልፍ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>ዞን {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>መብራት {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}፦ {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}፦ {1} ከ{2}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>የምት ቆይታ</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>የምት መደብዘዝ</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>ቅድመ-ቅንብር</value></data>
@@ -2250,6 +2419,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-ኩርባ</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>መዘግየት</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>ብጁ</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>ነጥብ {0} ከ{1}፣ ግብዓት {2}%፣ ውፅዓት {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>መሃልን አስተካክል</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>የመሃል ነጥብ</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>መሃል</value></data>
@@ -3237,6 +3407,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>መቆጣጠሪያ የለም</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>መገለጫ ለማስመጣት እዚህ ጣል</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>የመገለጫ ፋይል እዚህ ጣል</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge፣ reWASD፣ DS4Windows ወይም DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>አዲስ መገለጫ</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>አስቀምጥ እንደ…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>የአሁኑን ማዋቀር እዚህ አስቀምጥ</value></data>
@@ -3287,6 +3458,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>በፈቃድ ዝርዝር ውስጥ የሚገባ መተግበሪያ ምረጥ</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>የጨዋታ ተፈጻሚ ፋይል ምረጥ</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>ተፈጻሚ ፋይሎች (*.exe)|*.exe|ሁሉም ፋይሎች (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ሁሉም ፋይሎች (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>የPadForge መገለጫ (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>ፕሮግራሞች (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|ሁሉም ፋይሎች (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>የድምጽ ፋይሎች እና የድምጽ ጥቅሎች|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|የድምጽ ጥቅሎች (*.pfsounds)|*.pfsounds|ሁሉም ፋይሎች (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>የድምጽ ፋይሎች|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|ሁሉም ፋይሎች (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>የPadForge የድምጽ ጥቅሎች (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>የPadForge የአዶ ጥቅሎች (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>የAutoEq መገለጫ (*.txt)|*.txt|ሁሉም ፋይሎች (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>ምስሎች እና የአዶ ጥቅሎች|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|የአዶ ጥቅሎች (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>የPadForge የእጅ ኮምፒውተር አዝራሮች (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>የHIDMaestro መገለጫ (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>የPadForge የቁልፍ መብራቶች (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: ከባድ ስህተት</value></data>
@@ -4061,6 +4245,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Common_Reset" xml:space="preserve">
     <value>ዳግም አስጀምር</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>እንደገና ይተይቡት</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge የመዳሰሻ ሰሌዳ</value>
   </data>
@@ -4370,6 +4555,34 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Handheld_NoDevice" xml:space="preserve"><value>የተደበቁ አዝራሮች ጠፍተዋል። መጀመሪያ በቅንብሮች ውስጥ «የእጅ ኮምፒውተር አዝራሮችን አንቃ»ን ያብሩ።</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} እየሠራ ነው። እስኪያቆሙት ድረስ ለእነዚህ አዝራሮች ምላሽ መስጠቱን ይቀጥላል።</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>ወደ ውጪ ላክ…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>የቁልፍ መብራቶችን አዛምድ</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>የቁልፍ መብራቶችን አዛምድ</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge መብራቶችን አንድ በአንድ ያበራል። ከሥሩ ያለውን ቁልፍ ይጫኑ።</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>መሣሪያ፦</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>የተሰየሙ ቁልፎች፦ ከ{1} {0}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>ይህ መሣሪያ PadForge ስሞቻቸውን ሊማር የሚችል የቁልፍ መብራቶች የሉትም።</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>«ጀምር» ስም የሌለውን የመጀመሪያውን የቁልፍ መብራት ያበራል።</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>መብራት {0} በርቷል። ከሥሩ ያለውን ቁልፍ ይጫኑ።</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>መብራት {0} በርቷል፣ ስሙም {1} ነው። እንደገና ለመሰየም ከሥሩ ያለውን ቁልፍ ይጫኑ።</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>ጀምር</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>ተመለስ</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>ዝለል</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>ይህን መብራት ያለ ስም ትቶ ቀጣዩን ያበራል።</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>እርሳ</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>ለበራው መብራት የተማረውን ስም ያስወግዳል።</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>አቁም</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>መብራት የለም? Windows Dynamic Lighting ወይም የአምራቹ ሶፍትዌር መሣሪያውን ይዞት ሊሆን ይችላል።</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>ወደ ውጭ ላክ…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>አስመጣ…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>ሁሉንም እርሳ</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>ለዚህ ሞዴል የተማሩትን ስሞች በሙሉ ያስወግዳል።</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>{0} ስም ወደ ውጭ ተልኳል።</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>{0} ስም ወደ ውጭ ተልኳል።</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>{0} ስም ገብቷል።</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>{0} ስም ገብቷል።</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>ለሌላ ሞዴል፣ ለ{1}፣ {0} ስም ገብቷል።</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>ለሌላ ሞዴል፣ ለ{1}፣ {0} ስም ገብቷል።</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>ያ ፋይል ምንም የቁልፍ መብራት ስሞችን አልያዘም።</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>አስገባ…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} አዝራሮች ወደ ውጪ ተልከዋል።</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} አዝራር ወደ ውጪ ተልኳል።</value></data>
@@ -4671,6 +4884,13 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>አናሎግ ጥንድ በሌለው ወለል ላይ ያለ ፍሊክ ስቲክ ተዘሏል</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>የሞተ ቀጠና ራዲየሶች በየዘንጉ ይሠራሉ፣ በክብ አይደለም ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>በተዞሩ ዘንጎች ላይ ቀጥተኛ ያልሆነ ምላሽ አልተተገበረም ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>የLaser Pointer ጋይሮ እንደ ያው ተነቧል (PadForge የሌዘር ጠቋሚ ልወጣ የለውም)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>ሮል የሚማከለው መቆጣጠሪያው በመጀመሪያ ወይም በ«ጋይሮን እንደገና አማክል» ላይ በሚያርፍበት ቦታ ነው፣ በአድማሱ ላይ አይደለም</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>ፒች የሚማከለው መቆጣጠሪያው በመጀመሪያ ወይም በ«ጋይሮን እንደገና አማክል» ላይ በሚያርፍበት ቦታ ነው፣ ከጠፍጣፋ {0}° ላይ አይደለም</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>ሙሉ መዛባት በ90° ዘንበል ላይ ነው፣ በ{0}° አይደለም</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} ጥንዱን ወደ የትኛውም ስቲክ ወይም ወደ መዳፊቱ አይልክም፣ ስለዚህ ምንም አልተዛመደም</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>እያንዳንዱ አቅጣጫ ሲገፋ ተይዞ ይቆያል (የSteam አናሎግ ማስመሰል በምት ያስኬደዋል፣ በበለጠ በተገፋ ቁጥር ምቱ ይረዝማል)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>የአናሎግ ንባብ በሌለው ግብዓት ላይ ያለ የለስላሳ መጫን አንቂ (Steam በፍጹም አያስነሳውም)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>በመልቀቅ ላይ የሚሠራው {0} በምትኩ በመጫን ላይ ይቀይራል</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>የመዳፊት ስሜት ቅንብሮች ተጥለዋል ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>የዘንግ መገልበጥ አልተተገበረም ({0})</value></data>
@@ -4809,7 +5029,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ሲለቁ አንድ ጊዜ ይፈጸማል፦ ጣትዎን ከሰሌዳው ያንሱ፣ ወይም ሕዋስ ደምቆ እያለ ስቲኩ ወደ መሃል እንዲመለስ ይተዉት።</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ሕዋሱ ደምቆ እስካለ ድረስ ማሰሪያው ተይዞ ይቆያል። ጠቅታ አያስፈልግም።</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ስቲኩ ወይም ጣቱ በመክፈቻ የሞተ ቀጠናው ውስጥ ሲያርፍ የሚመረጥ የመሃል ሕዋስ ያክላል።</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ለስቲኮች፣ የቀለበት ሕዋሶች ከመድመቃቸው በፊት፣ እንዲሁም «Opens With» ባዶ ሆኖ ሳለ ምናሌው ከመከፈቱ በፊት ምን ያህል መግፋት እንዳለበት። በክብ ምናሌዎች ላይ ለስቲኮችም ለመዳሰሻ ሰሌዳዎችም የመሃል አካባቢ ነው፦ በውስጡ የመሃል ሕዋስ ካለ ይመረጣል።</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ለስቲኮች፣ የቀለበት ሕዋሶች ከመድመቃቸው በፊት፣ እንዲሁም «የሚከፈተው በ» ባዶ ሆኖ ሳለ ምናሌው ከመከፈቱ በፊት ምን ያህል መግፋት እንዳለበት። በክብ ምናሌዎች ላይ ለስቲኮችም ለመዳሰሻ ሰሌዳዎችም የመሃል አካባቢ ነው፦ በውስጡ የመሃል ሕዋስ ካለ ይመረጣል።</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>በማያ ላይ ባለው ተደራቢ ላይ የእያንዳንዱን ሕዋስ መለያ ያሳያል።</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>በድር መቆጣጠሪያ ላይ አሳይ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ይህን ምናሌ በየድር መቆጣጠሪያው «የድር ምናሌዎች» አቀማመጥ ውስጥ እንደ ገጽ ያሳያል፣ በዚያም ሰድርን መታ ማድረግ ሕዋሱን ይፈጽማል።</value></data>
@@ -4822,7 +5042,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ብጁ ዘንጎች</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>መምሪያ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>መምሪያ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ምናሌውን ለመምራት ማንኛቸውንም ሁለት ዘንጎች ይቅዱ፣ እያንዳንዳቸው ከመክፈቻ የሞተ ቀጠናው በላይ ይገፋሉ። «Opens With» ባዶ ሆኖ ሳለ ያ መግፋት ምናሌውንም ይከፍታል። ጆይስቲኮች፣ መሪዎች እና ሌሎች ጌምፓድ ያልሆኑ መሣሪያዎች ምናሌዎችን የሚያስተናግዱት በዚህ መንገድ ነው።</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ምናሌውን ለመምራት ማንኛቸውንም ሁለት ዘንጎች ይቅዱ፣ እያንዳንዳቸው ከመክፈቻ የሞተ ቀጠናው በላይ ይገፋሉ። «የሚከፈተው በ» ባዶ ሆኖ ሳለ ያ መግፋት ምናሌውንም ይከፍታል። ጆይስቲኮች፣ መሪዎች እና ሌሎች ጌምፓድ ያልሆኑ መሣሪያዎች ምናሌዎችን የሚያስተናግዱት በዚህ መንገድ ነው።</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>የጠቅታ ግብዓት</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«በጠቅታ» እና «ጠቅታ ሲለቀቅ» የመፈጸሚያ ሁነታዎች የሚጠቀሙበት አዝራር፣ ከማንኛውም የተመደበ መሣሪያ ሊቀዳ ይችላል። ባዶ ከሆነ የአስተናጋጁን ነባሪ ይጠቀማል፦ የስቲክ ጠቅታ ወይም የመዳሰሻ ሰሌዳ ጠቅታ። በብጁ ዘንጎች የሚከፈቱ ምናሌዎች ነባሪ የላቸውም፣ ስለዚህ እነዚያን የመፈጸሚያ ሁነታዎች ለመጠቀም አንድ ይቅዱ።</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(የአስተናጋጅ ነባሪ)</value></data>
@@ -4935,6 +5155,8 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D የመቆጣጠሪያ ንድፎች (Xbox 360፣ Xbox One S፣ Xbox Series፣ DualShock 4፣ DualSense)፣ በAL2009man።</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>የTwitch ውይይት ረድፍ የትዕዛዝ ሰዋስው እና የተራ ደንቦች፣ ወደ C# የተወሰዱ፣ እና የድር መቆጣጠሪያው የWLG አጨራረስ፣ በYuriy (KLAVIATURKIN)።</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>የDualShock 4 የድምጽ ፕሮቶኮል ሰነድ: የSBC መለኪያዎች እና የፓኬት አቀማመጦች፣ በkhallmark። ሰነድ ብቻ።</value>
   </data>
@@ -5086,6 +5308,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>መቆጣጠሪያውንም አንዝር</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>የሙከራ ማሳወቂያ</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>ማሳወቂያውን ፈትሽ</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>ሙሉ በሙሉ ሲሞላ አሳውቅ</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>የመመደብ ጥያቄዎች</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>የምናባዊ መቆጣጠሪያ ገጽ ክፍት ሆኖ ሳለ መሣሪያ ሲገናኝ PadForge እዚያ እንዲመድበው ሊጠይቅ ይችላል፣ መነሻም ለአዲስ መሣሪያ የራሱ የሆነ ምናባዊ መቆጣጠሪያ ሊያቀርብ ይችላል። አንድ ቅናሽ እስኪቀበሉ ድረስ ምንም አይመደብም። የቁልፍ ሰሌዳዎች፣ መዳፊቶች፣ የመዳሰሻ ሰሌዳዎች እና የሚዲያ ቁልፎች በፍጹም አይቀርቡም።</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>አዳዲስ መሣሪያዎችን ለተከፈተው ምናባዊ መቆጣጠሪያ አቅርብ</value></data>
@@ -5238,7 +5461,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>መምሪያ ግብዓት</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ንብርብሩ ይህን ምናሌ ክፍት በሚያቆይበት ጊዜ የደመቀውን ሕዋስ የሚመራው አካላዊ ግብዓት።</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ ከተመደቡት አካላዊ መቆጣጠሪያዎች ይነበባል። ንብርብሩ ምናሌውን ይከፍታል፣ ይህ ግብዓት ደግሞ ይመራዋል። የምናሌው ሕዋሶች ምን እንደሚያወጣ ይገልጻሉ።</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ይህን ምናሌ የሚመራ ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። Opens With ባዶ ሳለ ምናሌውንም ይከፍታል፦ ስቲክ ከመክፈቻ የሞተ ቀጠናው በላይ ሲገፋ፣ የመዳሰሻ ሰሌዳ ሲነካ።</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ይህን ምናሌ የሚመራ ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። «የሚከፈተው በ» ባዶ ሳለ ምናሌውንም ይከፍታል፦ ስቲክ ከመክፈቻ የሞተ ቀጠናው በላይ ሲገፋ፣ የመዳሰሻ ሰሌዳ ሲነካ።</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>የአዶ መጠን</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ከምናሌው መደበኛ የአዶ መጠን አንጻር የአዶ መጠን፣ ከ25% እስከ 200%። አዶውን ማጽዳት ወደ 100% ይመልሰዋል።</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>«የጠቅታ ግብዓት» ተጭኖ እስካለ ድረስ የደመቀውን ሕዋስ ማያያዣ ተጭኖ ይይዛል። የደመቀ የክብ ምናሌ መሃል ስቲኩ ባረፈ ጊዜ ሊነሳ ይችላል።</value></data>
@@ -5294,8 +5517,10 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Tablet_InputShared" xml:space="preserve"><value>የተጋራ ግብዓት</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>ግብዓት በመቀየር ላይ</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>የታብሌት ግብዓትን በመጠበቅ ላይ</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>የመዳሰሻ ሰሌዳ ግብዓትን በመጠበቅ ላይ</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>በPadForge ተይዟል</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>የታብሌት ግብዓት አይገኝም</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>የመዳሰሻ ሰሌዳ ግብዓት አይገኝም</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>{0} ሊያዝ አልቻለም</value></data>
   <data name="Tablet_HideHelp" xml:space="preserve"><value>ኢንጂኑ እየሠራ ሳለ «መሣሪያ ደብቅ» የታብሌቱን የብዕር ግብዓት እንደገና ያስጀምራል እና በPadForge ውስጥ ብቻ ያነበዋል። መደበቅን ማጥፋት ወደ Windows ይመልሰዋል። የተያዙ መደበቂያዎች PadForge ከተዘጋ በኋላም ቤተኛውን ጠቋሚ እንደተሰናከለ ያቆያሉ።</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>የብዕር ጎን አዝራር</value></data>
@@ -5408,6 +5633,13 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>የJoy-Con እና Pro Controller HID፣ HD ንዝረት እና የመነሻ LED ማስታወሻዎች፣ በdekuNukem፣ ለSwitch 2 ደግሞ የndeadly switch2_controller_research። ለፕሮቶኮል እውነታዎች ብቻ ተነቧል።</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>PadForge በቀጥታ ለሚያበራቸው የመብራት ቤተሰቦች የማወቂያ ደንቦች፣ የሪፖርት ፍሬሞች፣ የLED ሰንጠረዦች እና የቁልፍ አቀማመጦች፣ ከOpenRGB የተወሰዱ እና የተፈጠሩ፣ እንዲሁም የDualSense እና DualShock 4 የብርሃን አሞሌ ባይቶች።</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>የመብራት ማጣቀሻዎች</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>ለቀጥታ የመብራት ቤተሰቦች የሪፖርት ፍሬሞች፣ የቁልፍ ስሞች እና የፕሮግራም ስሞች፣ ከእነዚህ የተነበቡ፦ SignalRGB ተሰኪዎች (እውነታዎች ብቻ)፣ qmk-plugins (GPL-2.0)፣ SRGBmods ተሰኪዎች፣ uchroma (LGPL-3.0)፣ Polychromatic (GPL-3.0)፣ ckb-next (GPL-2.0)፣ libratbag (MIT)፣ tuxedo-drivers፣ vial-qmk (GPL-2.0-or-later)፣ ite8291r3-ctl (GPL-2.0)፣ libcmmk (LGPL-3.0)፣ Eruption (GPL-3.0-or-later)፣ roccat-vulcan-api-rs፣ cherryrgb-rs፣ node-lib (MIT)፣ wooting-rgb-sdk፣ asusctl (MPL-2.0)፣ g-helper፣ Lenovo Legion Toolkit፣ LenovoLegionToolkit-Team፣ L5P-Keyboard-RGB፣ OmenMon፣ Kaleidoscope፣ Dygmalab/Kaleidoscope፣ Bazecor፣ mouse_m908፣ Nexus-Manager (GPL-3.0)፣ legion-spectrum-control፣ alienfx-tools፣ msi-perkeyrgb፣ Aurora፣ Colore፣ cooler_master_sdk፣ BlinkyTape_Arduino፣ LuxaforOnAir፣ elgatosf/cli፣ OpenRGB.NET፣ CSDK_ChromaModSample፣ WyvrnChroma፣ Annemone (MIT)፣ blink1-tool (CC BY-SA 4.0)፣ RGB.NET (LGPL-2.1)፣ mystic-light-sdk፣ Blink1Control2 (Apache-2.0)፣ python-elgato-streamdeck፣ stb_image_write፣ hidapi (BSD-3-Clause)።</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>በPadForge ውስጥ ተካቶ የሚመጣ እና iCUE በሚሄድበት ጊዜ የCorsair መሣሪያዎችን የሚያበራ የCorsair ቤተ መጻሕፍት።</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>በPadForge ውስጥ ተካቶ የሚመጣ እና Mystic Light በሚሄድበት ጊዜ የMSI መሣሪያዎችን የሚያበራ የMSI ቤተ መጻሕፍት።</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>ከመተግበሪያው ውስጥ ማዘመኛ ረዳት በስተጀርባ ያለው ከፍ ያለ ፈቃድ ያለው የማዘመኛ-ግስ ንድፍ። እንደ ሰነድ ብቻ ተነቧል፣ ምንም የLGPL ኮድ አይካተትም።</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5485,12 +5717,27 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="About_GameModRefs" xml:space="preserve"><value>የDSX የጨዋታ ሞድ ማጣቀሻዎች</value></data>
   <data name="About_GameModRefsDesc" xml:space="preserve"><value>ከጨዋታ ሞዶች በስተጀርባ ያሉት የUDP መመሪያዎች፣ ምላሾች፣ የወደብ ፋይሎች እና የትሪገር ተፅዕኖ ባይቶች፣ ከPaliverse ይፋዊ የDSX v3.1 እና DualSenseX v2 የሞድ ምሳሌዎች፣ ከDualSenseY እና ከDualSense4Rockstar (ምንም ፈቃድ አልታተመም)፣ ከDualSenseY-v2፣ DSZ እና pydualsense (MIT)፣ እንዲሁም ከWujek Dualsense API እና በhbashton DS4Windows ቅርንጫፍ (GPL-3.0) ውስጥ ካለው የDSX አገልጋይ የተነበቡ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_Ds4HeadsetRefs" xml:space="preserve"><value>የDualShock 4 ሄድሴት ማጣቀሻዎች</value></data>
+  <data name="About_Ds4HeadsetRefsDesc" xml:space="preserve"><value>ከDualShock 4 Bluetooth ድምጽ በስተጀርባ ያሉት የጆሮ ማዳመጫ እና የድምጽ ማጉያ መስመር፣ ከፍተኛ የድምጽ መጠኖች፣ የማይክሮፎን ፍሬሚንግ እና የሪፖርት ሁነታ፣ ከDS4-Sound-Link (MIT)፣ ds4mac (GPL-2.0)፣ ds4drv (MIT) እና ከhbashton DS4Windows ቅርንጫፍ (GPL-3.0) የተነበቡ፣ የSBC ዲኮደሩ የውህደት መስኮቶች ከGoogle libsbc (Apache-2.0) ጋር የተረጋገጡ፣ እና የሁለተኛው ሞዴል የUSB ጆሮ ማዳመጫዎች እና የSony አስማሚ ከDJm00n ControllersInfo የመግለጫ ቅጂዎች (ምንም ፈቃድ አልታተመም) እና ከlinux-hardware.org LsUSB ፍተሻዎች (CC BY 4.0) የተነበቡ። በገመድ ላይ ያለ DualShock 4 የድምጽ ማጉያ መስመር ከControllers Wiki (CC BY-SA) እና ከmihaits NFSU2-SplitScreen (MIT) የመጣ ነው። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>የTwitch ውይይት ማጣቀሻዎች</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ሳይገቡ ቻትን ማንበብ እና የ! ትዕዛዝ ደንብ፣ ከtmi.js እና ComfyJS የተነበቡ፣ እና አዲሶቹን 20 ትዕዛዞች ብቻ ማቆየት፣ ከDougDoug TwitchPlays አብነት። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጽ ማጣቀሻዎች</value></data>
   <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>ከቁልፍ ሰሌዳ ማያ ገጾች በስተጀርባ ያሉት ቤተ-መጻሕፍት፣ ፍሬሞች እና ቁልፎች፣ ከLogitech LCD እና Arx Control SDKs እና ከMad Catz S.T.R.I.K.E. 7 SDK የተነበቡ፣ እና ከlogitech-lcd (MIT ወይም Apache-2.0)፣ dcspy (MIT)፣ foo_logitech_lcd (LGPL-2.1)፣ LogitechStuff እና ArxWidgetManager (ምንም ፈቃድ አልታተመም)፣ የLinux hid-lg-g15 አሽከርካሪ (GPL-2.0-or-later)፣ libg15፣ G15Interface እና lcdproc (GPL-2.0)፣ gnome15 (GPL-3.0) እና G19USB (Apache-2.0) ጋር የተረጋገጡ። PadForge የLogitech Gaming Software ቤተ-መጻሕፍትን እና እርስዎ የሚያወርዱትን ወይም የሚመርጡትን Strike7API.dll ይጭናል፣ እና ከአንዳቸውም ምንም ኮድ አያካትትም።</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>የክሊንጎን እና የሲንዳሪን ማጣቀሻዎች</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>የክሊንጎን እና የሲንዳሪን ትርጉሞች ቃላት ከklingon-assistant-data (Apache-2.0)፣ boQwI' የሚጠቀመው መዝገበ ቃላት፣ እና ከEldamo (CC BY 4.0)፣ የPaul Strack የኤልፍኛ ቃላት ስብስብ ጋር ተረጋግጠዋል። የመዝገበ ቃላት መረጃ ብቻ፣ ከእሱ ምንም አይካተትም።</value></data>
   <data name="About_FalconRefs" xml:space="preserve"><value>የNovint Falcon ማጣቀሻዎች</value></data>
   <data name="About_FalconRefsDesc" xml:space="preserve"><value>ከNovint Falcon ድጋፍ በስተጀርባ ያሉት የቤተ-መጽሐፍት ጥሪዎች፣ ስሜቶች እና የጨዋታ ኃይሎች፣ ከForce Dimension SDK ራስጌዎች፣ ሰነዶች እና ምሳሌዎች የተነበቡ ናቸው። የጆይስቲክ ስሜት ከFalconJoystick፣ የማነጣጠር ስሜት እና ንዝረት ደግሞ ከFalconJoyForce (ሁለቱም በCyclops-11B፣ ምንም ፈቃድ አልታተመም) የመጡ ሲሆን፣ ከCHAI3D (BSD 3-Clause) እና libnifalcon (BSD) ጋር ተረጋግጠዋል። የForce Dimension ፈቃድ እንደገና የማሰራጨት መብት ስለማይሰጥ PadForge እርስዎ የሚጭኑትን የForce Dimension ቤተ-መጽሐፍት ይጭናል፣ እና ከአንዳቸውም ምንም ኮድ አያካትትም።</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>በDualSense የተጫዋች መብራቶች ላይ ከሚታየው የባትሪ ደረጃ በስተጀርባ ያለው የተጫዋች መብራት የቢት ቅደም ተከተል፣ በLudwig Füchsl። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>በጆይስቲክ ቁልፍ ካርታው ውስጥ ያሉት የሙሉ ማያ ቪዲዮ መቆጣጠሪያዎች፣ ከ«የሚዲያ ሪሞት» መነሻ መገለጫ በስተጀርባ። እንደ ሰነድ ብቻ ተነቧል፣ ምንም የGPL ኮድ አይካተትም።</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>የምናሌ ማጣቀሻዎች</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>የ«የማያ ላይ የቁልፍ ሰሌዳ» የጎማ አቀማመጥ እና የመጀመሪያዎቹ ሦስት የቁምፊ ስብስቦቹ፣ ከdaisywheeljs (MIT)፣ እና የክብ ምናሌ ምርጫን የሚያነቁ እና የሚለቁ የስቲክ መዛባቶች፣ ከsc-controller (GPL-2.0)። ምንም የGPL ኮድ አይካተትም።</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>የOBS አሳሽ የምስክር ወረቀቱን የማያምነውን ገጽ ይሰርዛል፣ ስለዚህ ለOBS የአሳሽ ምንጭ የመቆጣጠሪያ ምስል ገጹ በተራ አድራሻው ይቀርባል። እንደ ሰነድ ብቻ ተነቧል፣ ምንም የGPL ኮድ አይካተትም።</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>የመገለጫ ማስመጫ ማጣቀሻዎች</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>የreWASD መገለጫ ቅርጸት፣ ከhcn1z1 shunt የስኪማ ቅጂ (MIT)፣ ከDatMoshu reWASD-Powertools ሰነዶች (MIT) እና ከreWASD እገዛ የተነበበ፣ የDS4Windows መገለጫ ቅርጸት፣ ከSchmaldeo DS4Windows ቅርንጫፍ (GPL-3.0-or-later) የተነበበ፣ እና የDSX መገለጫ ቅርጸት፣ ከwinkywong1998 DSX-profile-share ውስጥ ካሉት መገለጫዎች፣ ከRAIZ-Zzz DualSense ፕሮጀክት (MIT) እና በPaliverse ከተሠራው የDSX Mod System (Apache-2.0) የተነበበ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>የማያ ቀለም ማጣቀሻዎች</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>ከ«የማያ ቀለም» መብራት በስተጀርባ ያለው ቀረጻ፣ ከPrismatik (GPL-2.0-or-later)፣ ከAlkaidLab foundation-sunshine የSunshine ቅርንጫፍ (GPL-3.0)፣ ScreenCapture.NET (LGPL-2.1)፣ RazerAmbilight (MIT)፣ OpenRGBEffectsPlugin (GPL-2.0-or-later)፣ Aurora (MIT) እና alienfx-tools (MIT) የተነበበ። ሰነድ ብቻ፣ ምንም የGPL ኮድ አይካተትም።</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጾች</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>በLogitech GamePanel የቁልፍ ሰሌዳዎች እና በMad Catz S.T.R.I.K.E. 7 ውስጥ በተሠሩት ማያ ገጾች ላይ፣ እንዲሁም በLogitech Arx Control በኩል በስልክ ላይ ይስላል፦ መገለጫውን፣ ሰዓትን፣ የጨዋታ ጊዜን፣ የሩጫ ሰዓትን፣ ምስልን ወይም የDualShock 4 ወይም DualSense የብርሃን አሞሌ ቀለምን። እያንዳንዱ ማያ ገጽ በ«መሣሪያዎች» ገጽ ላይ የራሱ ረድፍ አለው፣ እዚያም የሚያሳየውን ይመርጣሉ። ከማያ ገጹ አጠገብ ያሉት ቁልፎች የረድፉ አዝራሮች ናቸው።</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጾችን ተቆጣጠር</value></data>
@@ -5580,15 +5827,22 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>የS.T.R.I.K.E. 7 SDK ማውረጃው ከሚታወቀው SHA-256 ጋር አይዛመድም፣ ስለዚህ ከእሱ ምንም አልተቀመጠም።</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>ጫኚው ከሠራ በኋላም የVisual C++ 2008 ራንታይም አሁንም የለም።</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጽ አሳይ</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>ይህን ቦታ በሚመግቡት በተመረጠው ዓይነት የቁልፍ ሰሌዳ ማያ ገጾች ሁሉ ላይ ምስሎችን ያጫውታል፣ ከዚያም እያንዳንዱን ማያ ገጽ ወደ ራሱ ሁነታ ይመልሳል። «የማያ ተደራቢ» ከየትኛውም ቦታ ይወስዳቸዋል።</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>የ{0} ስዕሎችን አሳይ፦ {1} × {2} ms፣ የድግግሞሽ ብዛት {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>ምስሎች ከማያ ገጹ ጋር እንዲስማሙ ይደረጋሉ፦ በአንድ ቀለም ማያ ገጽ ላይ 160 በ43 ጥቁርና ነጭ ፒክሰሎች፣ በG19 ማያ ገጽ ላይ 320 በ240፣ ለArx Control እና ለS.T.R.I.K.E. 7 ደግሞ 480 በ320። «የማያ ተደራቢ» የእያንዳንዱን ምስል የራሱን ቅርጽ ይይዛል፣ በረጅሙ ጎኑ እስከ 800 ፒክሰል። አጭሩ የፍሬም ጊዜ የሰከንድ አንድ አሥረኛ ነው። የ0 የድግግሞሽ ብዛት ሌላ «የቁልፍ ሰሌዳ ማያ ገጽ አሳይ» ወይም «የቁልፍ ሰሌዳ ማያ ገጽ ሁነታ» ማክሮ እስኪመጣ ድረስ ማጫወቱን ይቀጥላል።</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጽ ሁነታ</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>ይህን ቦታ የሚመግቡትን የተመረጠውን ዓይነት የቁልፍ ሰሌዳ ማያ ገጾች ሁሉ ወደ ሌላ ሁነታ ይቀይራል፣ እንደ ያንን ማያ ገጽ ቅንብርም ያቆየዋል። «የማያ ተደራቢ» ከየትኛውም ቦታ ይወስደዋል።</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} {1} ያሳያል</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>ሁነታው ሌላ ማክሮ ወይም የማያ ገጹ መገናኛ ሳጥን እስኪቀይረው ድረስ ይቆያል።</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>የሩጫ ሰዓት</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>በ«የሩጫ ሰዓት» ሁነታ ያሉ የቁልፍ ሰሌዳ ማያ ገጾች እና የማያ ተደራቢዎች የሚያሳዩትን የሩጫ ሰዓት ያስጀምራል ወይም ባለበት ያቆማል፣ ወይም ዳግም ያስጀምራል።</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>የሩጫ ሰዓትን አስጀምር ወይም ለአፍታ አቁም</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>የሩጫ ሰዓትን ዳግም አስጀምር</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>«ዳግም አስጀምር» የሩጫ ሰዓቱን ያቆማል እና ወደ ዜሮ ይመልሰዋል። በ«የሩጫ ሰዓት» ሁነታ ያለ እያንዳንዱ የቁልፍ ሰሌዳ ማያ ገጽ እና «የማያ ተደራቢ» ተመሳሳዩን የሩጫ ሰዓት ያሳያል።</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጽ ምስልን አንቀሳቅስ</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>ይህን ቦታ የሚመግበውን የእያንዳንዱን የቁልፍ ሰሌዳ ማያ ገጽ መስኮት ከማያ ገጹ በሚበልጥ ምስል ላይ ያንቀሳቅሳል፣ ለካርታ። «የማያ ተደራቢ» ማጉላቱ ከ100 በመቶ በላይ ሲሆን በተመሳሳይ መንገድ ይንቀሳቀሳል።</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>ስዕሎችን {0} በ{1} px አንቀሳቅስ</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>ይህን ቦታ የሚመግበውን እና ከራሱ የሚበልጥ የተመረጠ ምስል የሚያሳየውን እያንዳንዱን ማያ ገጽ ያንቀሳቅሳል። መስኮቱ በምስሉ ጠርዞች ላይ ይቆማል። «የማያ ተደራቢ» ማጉላቱ ከ100 በመቶ በላይ ሲሆን ይንቀሳቀሳል፣ ማክሮውን የትኛውም ቦታ ቢያሄደው። አንድ ተደራቢን የሚሰይም ማክሮ ያንን ተደራቢ ብቻ ያንቀሳቅሳል።</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>ማያ ገጽ</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>እርምጃ</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>አቅጣጫ</value></data>
@@ -5684,6 +5938,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Falcon_Calibrate" xml:space="preserve"><value>ርቀትን አስተካክል</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>እጀታው ምን ያህል እንደሚጓዝ ይለካል። ልኬቱ በሚሄድባቸው አራት ሰከንዶች ውስጥ ወደ እያንዳንዱ የርቀቱ ጠርዝ አንቀሳቅሰው። በዚህ ጊዜ ኃይሎቹ ያርፋሉ።</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>የጨዋታ ቴሌሜትሪ</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch ውይይት</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>የጨዋታ ቴሌሜትሪ</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>የማሽከርከር ጨዋታዎች የሚልኩትን ቴሌሜትሪ እና የAssetto Corsa የጋራ ማህደረ ትውስታን በመሣሪያዎች ገጽ ላይ ባለው የጨዋታ ቴሌሜትሪ ረድፍ ላይ ያስቀምጣል። ፍጥነቱን፣ ፔዳሎቹን እና ማርሾቹን እንደማንኛውም ግብዓት አዛምድ፣ በእነሱ ማክሮዎችን አስነሳ፣ ወይም በብጁ አገላለጽ ውስጥ ሞክራቸው። በሚያዳምጥበት ጊዜ የመሪ RPM የማርሽ LED መብራቶችም ጨዋታውን ከዚህ ያነባሉ።</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>የጨዋታ ቴሌሜትሪን አዳምጥ</value></data>
@@ -5697,6 +5952,50 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>ብጁ ቅርጸቶች…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge የማያውቀውን ጨዋታ ፓኬቶች መስክ በመስክ ይገልጻል።</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>በእያንዳንዱ ጨዋታ ውስጥ የቴሌሜትሪ ውፅዓትን አብራ እና ወደዚህ ኮምፒውተር እና ወደብ እንዲልክ አዘጋጀው። F1፣ የCodemasters ጨዋታዎች እና EA SPORTS WRC ካልተቀየረ በስተቀር 20777ን ይጠቀማሉ፣ Project CARS 2 እና Automobilista 2 ሁልጊዜ 5606ን ይጠቀማሉ፣ የMrHokss ተሰኪ ለጭነት መኪና ሲሙሌተሮች ደግሞ 49001ን ይጠቀማል። Assetto Corsa እና ACC ወደብ አያስፈልጋቸውም።</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>ማንኛውም ትዕዛዝ</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch ውይይት</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>ስርጭትዎን የሚመለከቱ ሰዎች በቻቱ ውስጥ በመጻፍ እንዲጫወቱ ይፍቀዱ። PadForge ሳይገባ ቻቱን ያነባል፣ በውስጡም በፍጹም አይለጥፍም።</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>የTwitch ውይይትን አንብብ</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>ቻናል</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>የእርስዎ ቻናል ስም ወይም የtwitch.tv አድራሻው።</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>!claimን ማን ያጸድቃል</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>ተመልካች በ!claim የሚጠይቀውን ብቸኛ ቁጥጥር !accept @name በመጻፍ ማን ሊሰጠው እንደሚችል። ሁለት ተመልካቾች ተጨማሪ መለያዎች ያሉት አንድ ሰው ሊሆኑ ይችላሉ።</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>እርስዎ ብቻ</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>እርስዎ እና አወያዮችዎ</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>እርስዎ፣ አወያዮችዎ ወይም ሌሎች ሁለት ተመልካቾች</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>ለአፍታ አቁም</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>ቀጥል</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>እየተጫወተ ያለውን ትዕዛዝ ያቆማል፣ ሰልፉን ያጸዳል እና እስኪቀጥሉ ድረስ የቻት ትዕዛዞችን ችላ ይላል።</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>ዝለል</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>እየተጫወተ ያለውን ትዕዛዝ ያቆማል። በሰልፉ ያለው ቀጣዩ ይጀምራል።</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>በሰልፍ የሚጠብቁትን ትዕዛዞች ይጥላል። እየተጫወተ ያለው ይጨርሳል።</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>ተመልካች በ!claim የወሰደውን ብቸኛ ቁጥጥር ያበቃል።</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>የቻናልዎን ስም ያስገቡ።</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>ከ{0} ቻት ጋር በመገናኘት ላይ…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>የ{0} ቻትን በማንበብ ላይ።</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>የ{0} ቻት ላይ መድረስ አልተቻለም። እንደገና በመሞከር ላይ።</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch ለ{0} ቻት የለውም። የቻናሉን ስም ያረጋግጡ።</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>ባለበት ቆሟል።</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>ይህን አድራሻ ወደ OBS እንደ የአሳሽ ምንጭ ያክሉ።</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ምስሉ «የድር መቆጣጠሪያ»ን እና ተራ የHTTP አድራሻውን ይፈልጋል። በ«የድር መቆጣጠሪያ» ገጽ ላይ፣ በ«ተጨማሪ» ስር፣ «ተራ HTTPንም አቅርብ»ን ያብሩ። በዚህ ፒሲ ላይ ላለ OBS «ይህ ፒሲ ብቻ» በቂ ነው።</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ተመልካቾች በ!claim ይፈራረቃሉ፣ በ!skip ደግሞ ትዕዛዝን ይዘላሉ። አዲሶቹ 20 ትዕዛዞች በሰልፍ ይጠብቃሉ፣ አንድ ትዕዛዝም ቢበዛ ለ10 ሰከንድ ይጫወታል።</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>የውይይት ትዕዛዞችን አስተዳድር</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>የውይይት ትዕዛዞች</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>እያንዳንዱ ቃል በ«Twitch ውይይት» ረድፍ ላይ ያለ አዝራር ነው። ተመልካች በቃለ አጋኖ ምልክት ይጽፈዋል።</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>ተመልካቾች በስርጭትዎ ቻት ውስጥ ! እና ቃል ይጽፋሉ፣ ለምሳሌ !jump። እያንዳንዱ ቃል በ«Twitch ውይይት» ረድፍ ላይ ያለ አዝራር ነው፣ እንደማንኛውም ግብዓት ይዛመዳል። !a500ms Aን ለ500 ms ይይዛል፣ !a+b ሁለቱንም ይጫናል፣ !a b ደግሞ አንዱን ከሌላው በኋላ ይጫናል።</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>ቃል</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>ዝለል</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>አክል</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>ቃላት</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>የተለመዱትን ቃላት መልስ</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>ያስወገዷቸውን ማንኛውንም የተዘጋጁ ቃላት መልሶ ያክላል፦ a፣ b፣ x፣ y፣ lb፣ rb፣ lt፣ rt፣ select፣ start፣ ls፣ rs፣ up፣ down፣ left እና right።</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>የአንድ ቃል ከፍተኛ የፊደልና የአሃዝ ብዛት፦ {0}።</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>ቃል በፊደል ይጀምራል፣ ፊደላትና አሃዞችን ብቻ ይይዛል።</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>ቻቱ እንደዚህ ያለውን ጊዜ ለምን ያህል ጊዜ መያዝ እንዳለበት አድርጎ ስለሚያነበው ቃል እንደ 2s ወይም 500ms ባለ ጊዜ ሊያልቅ አይችልም።</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>መፈራረቅ claim፣ accept፣ release፣ skip እና skipallን ይጠቀማል፣ ስለዚህ የትኛውም ቃል ከእነርሱ አንዱ ሊሆን አይችልም።</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>የዝርዝሩ ከፍተኛ የቃላት ብዛት፦ {0}።</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} ታክሏል።</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} አስቀድሞ በዝርዝሩ ውስጥ አለ።</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>ራስ-ሰር ማወቂያ</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport እና Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>ከF1 22 እስከ F1 25</value></data>
@@ -5817,6 +6116,58 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} በ{1} ላይ ተጭኖ እያለ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} በ{1} ላይ እስኪቆም ድረስ</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>በ{0} ላይ የትሪገር ተፅዕኖ አቁም</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>የቁልፍ ቀለሞችን አዘጋጅ</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>የቁልፍ ቀለሞችን አጽዳ</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>ይህ ምናባዊ መቆጣጠሪያ በሚያበራቸው የቁልፍ ሰሌዳዎች እና ሌሎች መሣሪያዎች ላይ ቁልፎችን በአንድ ቀለም ያበራል፦ ቋሚ፣ እየደበዘዘ ወይም በቁልፍ በቁልፍ ወደ ኋላ እየቆጠረ።</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>እዚህ ከተመረጡት ቁልፎች አንዱን የሚያበሩትን፣ ምንም ካልተመረጠ ደግሞ ሁሉንም፣ በዚህ ምናባዊ መቆጣጠሪያ ላይ የሚሄዱትን «የቁልፍ ቀለሞችን አዘጋጅ» ተግባራት ያበቃል።</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>ሁሉንም የቁልፍ ቀለሞች አጽዳ</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>በ{0} መብራት ላይ የቁልፍ ቀለሞችን አጽዳ</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>በ{0} መብራት ላይ የቁልፍ ቀለሞችን አጽዳ</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} መብራት በ{1} ለ{2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} መብራት በ{1} ለ{2} ms</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ ተይዞ ሳለ</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ ተይዞ ሳለ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ እስኪጸዳ ድረስ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ እስኪጸዳ ድረስ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ በ{2} ms ውስጥ እየደበዘዘ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ በ{2} ms ውስጥ እየደበዘዘ</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ በ{2} ms ውስጥ ወደ ኋላ እየቆጠረ</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} መብራት በ{1}፣ በ{2} ms ውስጥ ወደ ኋላ እየቆጠረ</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>ቁልፎች</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>ሁሉም መብራቶች</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ምንም ቁልፍ አልተመረጠም፣ ስለዚህ ተግባሩ ምንም አያበራም።</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>ስልት</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>ቋሚ</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>ቀስ በቀስ መደብዘዝ</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>ወደኋላ ቆጠራ</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>ይቆያል</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>ለተወሰነ ጊዜ</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>የማክሮው ቀስቅሴ ተይዞ ሳለ</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>እስኪጸዳ ድረስ</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>ጊዜ</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>ቀለሞቻቸውን አቆይ</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>ተግባሩ ይህ ምናባዊ መቆጣጠሪያ በሚያበራው እያንዳንዱ የቁልፍ ሰሌዳ ላይ ተመሳሳዮቹን ቁልፎች ያበራል፣ በ«መብራት እና ድምጽ» ስር ለእነርሱ ከሚያዘጋጃቸው ቀለሞች በላይ። ቁጥሮቹ የተመረጡበትን ቅደም ተከተል ያሳያሉ። የወደ ኋላ ቆጠራ ሁነታ ቁልፎቹን አንድ በአንድ ያጠፋል፣ መጨረሻ የተመረጠውን መጀመሪያ፣ ስለዚህ በቁጥር ረድፉ ላይ ለእረፍት ጊዜ ቆጠራ ከ1 እስከ 0 ይምረጡ። የቁልፍ ሰሌዳ ወይም መዳፊት የሚያበራው «የዚህን መሣሪያ መብራት ተቆጣጠር» ሲበራ ብቻ ነው።</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>ሌላ</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}፣ ቁጥር {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>የማያ ተደራቢ</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>ከሌሎች መስኮቶች በላይ የሚታይ ምስል፣ ሰዓት ቆጣሪ፣ ሰዓት ወይም የብርሃን አሞሌ ቀለም፣ ምንም የቁልፍ ሰሌዳ ማያ ገጽ ሳያስፈልግ።</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>የማያ ተደራቢን አንቃ</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>የሚያሳየውን ምረጥ…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge የማያ ተደራቢ</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>እስካሁን የሚታይ ነገር የለም። በ«ተጨማሪዎች» ስር ባለው «የማያ ተደራቢ» ገጽ ላይ የሚያሳየውን ይምረጡ።</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>ሁሉም የማነጣጠሪያ ምልክቶች</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>የማነጣጠሪያ ምልክት</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>የማያ ተደራቢን ቀያይር</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>የማያ ተደራቢ</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>ተደራቢው ምንም አያሳይም።</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>ተደራቢው የንቁውን መገለጫ ስም ያሳያል፣ እያንዳንዱን የመገለጫ ለውጥም ይከተላል።</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>ተደራቢው ንቁው መገለጫ በመገለጫ ዝርዝሩ ውስጥ ያለበትን ቦታ ያሳያል። ነባሪው መገለጫ 0 ነው።</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>ተደራቢው የንቁውን መገለጫ የራሱን ምስል ያሳያል፣ ምስል ከሌለው ደግሞ ስሙን። እያንዳንዱ መገለጫ የራሱን ምስል ይይዛል።</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>ተደራቢው የቀኑን ሰዓት ያሳያል።</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>ተደራቢው ንቁው መገለጫ ከገባ ወዲህ ያሉትን ሰዓታት እና ደቂቃዎች ያሳያል። ከጨዋታ ፕሮግራም ጋር የተሳሰረ መገለጫ ጨዋታው ሲጀምር ይገባል፣ ስለዚህ ቆጠራው ያ ክፍለ ጊዜ ነው። በነባሪው መገለጫ ስር ከሞተሩ መጀመር ጀምሮ ይቆጥራል።</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>ተደራቢው እርስዎ የሚመርጡትን ምስል ያሳያል፣ ተመጣጣኝነቱ ተጠብቆ መስኮቱን እንዲሞላ ተለክቶ። ከ100 በመቶ በላይ ማጉላት የምስሉን ክፍል ያሳያል፣ ለካርታ። «የቁልፍ ሰሌዳ ማያ ገጽ ምስልን አንቀሳቅስ» ማክሮ ያንን ክፍል ያንቀሳቅሳል፣ PadForge ፊት ለፊት ሲሆን በግራ የመዳፊት አዝራር መጎተትም እንዲሁ።</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>ተደራቢው የሩጫ ሰዓቱን ያሳያል፣ እሱንም «የሩጫ ሰዓት» ማክሮ ያስጀምራል፣ ባለበት ያቆማል እና ዳግም ያስጀምራል። እያንዳንዱ የቁልፍ ሰሌዳ ማያ ገጽ የሚያሳየው ተመሳሳይ የሩጫ ሰዓት ነው።</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>ተደራቢው እዚህ በሚመርጡት ቦታ፣ ወይም ቀለም ባለው ዝቅተኛው ቦታ፣ ያለውን የDualShock 4 ወይም DualSense የብርሃን አሞሌ ቀለም ያሳያል። ቀለም የብርሃን አሞሌ ላይ እስኪደርስ ድረስ ምንም አያሳይም።</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>የዚህን መሣሪያ መብራት ተቆጣጠር፣ የመብራት ይዞታ</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>የተገናኙ</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>ያልተገናኙ</value></data>
@@ -5846,10 +6197,67 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Devices_Detail_SdlGuid" xml:space="preserve"><value>SDL GUID</value></data>
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>ፈርምዌር</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>ክለሳ</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>መቆጣጠሪያውንም አንዝር፣ ማሳወቂያውን በየጊዜው ድገም፣ ሙሉ ሲሞላ አሳውቅ</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>መቆጣጠሪያውንም አንዝር፣ ማሳወቂያውን በየጊዜው ድገም፣ ሙሉ በሙሉ ሲሞላ አሳውቅ</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>መቆጣጠሪያው ሙሉ በሙሉ ተሞልቷል</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}፦ ሙሉ በሙሉ ተሞልቷል</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>መታየት ያለባቸው</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>በትክክል የገቡ</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}። {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>ይህ ፋይል PadForge ሊጠቀምበት የሚችል ምንም ነገር አያዛምድም።</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>ይህን መገለጫ ከጫኑ በኋላ መቆጣጠሪያዎን በመሣሪያዎች ገጽ ላይ ለቦታዎቹ ይመድቡ።</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>መገለጫዎች</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ያንን ፋይል ማንበብ አልቻለም።</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>ያ ፋይል መገለጫ ለመሆን በጣም ትልቅ ነው።</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>ያ ፋይል የPadForge፣ reWASD፣ DS4Windows ወይም DSX መገለጫ አይደለም።</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>ያ ፋይል የሰነድ ዓይነት ያውጃል፣ መገለጫ ደግሞ በፍጹም አያስፈልገውም፣ ስለዚህ PadForge አላነበበውም።</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>ያ ፋይል PadForge በሚያነበው የreWASD ቅርጸት፣ ስኪማ 3፣ ውስጥ አይደለም።</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge ይህን ግብዓት አያውቀውም፦ {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge ይህን ውፅዓት አያውቀውም፦ {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge እንደዚህ ያለ ትዕዛዝ የለውም፦ {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያው እንደዚህ ያለ አዝራር የለውም፦ {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>ማክሮ {0}ን መጫን አይችልም። በ«ማዛመጃዎች» ስር ያለ ረድፍ ይችላል።</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ማነጣጠሪያዎቹን በውቅሩ ውስጥ ሳይሆን በራሱ ቅንብሮች ውስጥ ያቆያል። የእርስዎን በ«ማነጣጠሪያ» ገጽ ላይ ያዘጋጁ።</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>የስቲክ ጂተር እና መንቀጥቀጥ አልገቡም።</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>የአናሎግ ቁልፍ መንቂያ ነጥቦች አልገቡም።</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ይህን መቆጣጠሪያ በአስማሚ በኩል ወደ ሌላ መሣሪያ ልኮታል። PadForge በዚህ ፒሲ ላይ ያጫውተዋል፣ «የርቀት ትስስር» ደግሞ PadForge ወደሚያሄድ ሌላ ፒሲ ይልከዋል።</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ሁለት ስቲኮችን ያነባል፣ ይህ ደግሞ ሦስተኛን ይጠቅሳል።</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>የመሪ ማስመሰል አልገባም። መሪውን በ«ማዛመጃዎች» ስር ያዛምዱ።</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ይህ መገለጫ ከProfiles አቃፊው አጠገብ ካለው Actions.xml ውስጥ የሌለ ልዩ ተግባር ይጠቅሳል፦ {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ይህ ቅንብር አልገባም፦ {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD እነዚህ ግብዓቶች Windows ላይ እንዳይደርሱ አግዷል። በመሣሪያዎች ገጽ ላይ ለ{0} «የተዛመዱ ግብዓቶችን ዋጥ»ን ያብሩ፣ ይህም ይህ መገለጫ የሚያዛምዳቸውን ያግዳል።</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>በreWASD ውስጥ ፋይሉ {0}ን ያለ ማስወገጃ ስለሚያዛምደው አሁንም Windows ላይ ይደርሳል። «የተዛመዱ ግብዓቶችን ዋጥ» ሲበራ PadForge ይይዘዋል።</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ንዑስ ምናሌዎቹ በአንድ ቀለበት ላይ ተጨማሪ ቦታዎች ሆነዋል።</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ስቲኩ ወደ መሃል ሲመለስ ወይም ንብርብሩ ሲያበቃ ይፈጸማል። የreWASD Apply አዝራር ጥቅም ላይ አይውልም።</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ይህ ፋይል ሁለት መቆጣጠሪያዎችን ለያይቶ ያስቀምጣል። በPadForge ውስጥ በቦታው ላይ ያለ ማንኛውም መቆጣጠሪያ እነዚህን ማዛመጃዎች ያስነሳል።</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>የእንቅስቃሴ ፍጥነቱ ወይም ፍሊኩ አልገባም።</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>እነዚህ አልገቡም። በ«እንቅስቃሴ እና ንክኪ» ስር ያዘጋጇቸው።</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>በዚህ ፋይል ውስጥ ይህን ንብርብር የሚከፍት ምንም ነገር የለም። በ«ማዛመጃዎች» ስር ንብርብሩን በቀኝ ጠቅ ያድርጉ እና «አንቂ አዋቅር»ን ይምረጡ።</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>በTilt ሁነታ የreWASD Lean በቋሚው ዘንግ ዙሪያ መዞር ነው፣ የእንቅስቃሴ ዳሳሽ ደግሞ ለዚያ መዞር ምንም ማዕዘን አይሰጥም።</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge የመዳሰሻ ሰሌዳ ሰያፍን በአንድ ጊዜ እንደ ሁለት አቅጣጫዎች ያነበዋል፣ ይህንንም የመዳሰሻ ሰሌዳው የሚዘግበው በ«እንቅስቃሴ እና ንክኪ» ስር ያለው «የአቅጣጫ ቁልፍ ሁነታ» 8 አቅጣጫ ሲሆን ብቻ ነው።</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge የጋይሮውን አቅጣጫ ከአንድ ገደብ ባለፈ ጊዜ ያነባል፣ reWASD ደግሞ ለጋይሮ ዞን ጠርዝ ምንም አሃድ አይሰጥም።</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ጠቋሚውን ስቲኩ ወደሚጠቁምበት ቦታ ያስቀምጥ ነበር። በPadForge ውስጥ በምትኩ ስቲኩ ጠቋሚውን ያንቀሳቅሳል።</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ስቲኩን ከማዞሪያው በፊት ያነባል። DS4Windows ከዚያ በኋላ ያነበው ነበር።</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} የስቲኩን ማዕዘን ከዞኖቹ እና ከኩርባው በፊት ያነባል። DS4Windows ከዚያ በኋላ ያነበው ነበር።</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows የክብ ስቲክን {0} በግፊቱ ማዕዘን ይቀርጻል። የPadForge የስቲክ ካርድ ቀጥ ያለ ግፊትን በተመሳሳይ፣ ሰያፍን ደግሞ በተለየ መንገድ ያስተናግዳል።</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows በእያንዳንዱ ዘንግ ላይ ያለውን የጋይሮ የሞተ ቀጠና በእንቅስቃሴው ማዕዘን ይለካዋል። PadForge ሙሉውን የሞተ ቀጠና ከእያንዳንዱ ዘንግ ይቀንሳል፣ ስለዚህ ቀጥ ያለ እንቅስቃሴ በተመሳሳይ ይሠራል፣ ቀርፋፋ ሰያፍ እንቅስቃሴ ደግሞ ዘግይቶ ይጀምራል።</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>ንብርብሮቹ {0}ን በተለያየ መንገድ ያስተካክላሉ፣ ስለዚህ እያንዳንዱ የራሱን ማስተካከያ ይይዛል፣ ኩርባውም እንደ ቅርብ የኃይል ኩርባ ይገባል።</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ይህን እንደ {0} ያከማቻል፣ ቁጥሮቹ ምን እንደሚወክሉም አያትምም።</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ለዚህ ምንም አሃድ አይሰጥም፣ ስለዚህ PadForge የራሱን ይጠቀማል።</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX የ{0} ቅንብሩ ምን እንደሚያደርግ አያትምም፣ ስለዚህ PadForge የራሱን ይጠቀማል።</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX የግብዓት ቁጥሮቹን አያትምም። የታተሙ የDSX መገለጫዎች ከ41 እስከ 44ን እንደ የአቅጣጫ ቁልፍ ይጠቀማሉ፣ ስለዚህ PadForge በዚያ መንገድ ያነባቸዋል።</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX እንደዚህ ያለ ማሰሪያ አይጽፍም፣ ስለዚህ ፋይሉ ከDSX ውጭ ተቀይሯል።</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX ወደዚህ ቅድመ ቅንብር የሚቀይረው ከአቋራጭ ነው። ማክሮው በመቆጣጠሪያው «ማክሮዎች እና ምናሌዎች» ክፍል ውስጥ አለ፣ ከአዝራር ጋር ለመያያዝ ዝግጁ።</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>የትኛውም የታተመ የDSX መገለጫ {0}ን አይጠቀምም፣ ስለዚህ PadForge ምን እንደሚያደርግ ማወቅ አይችልም።</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX የማሳለፊያ መቀየሪያው በርቶ ሳለ ጨዋታው ይህን እንዲያዘጋጅ ይፈቅዳል፣ ስለዚህ PadForgeም ለጨዋታው ይተወዋል።</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode ሲሆን እና Send Data to Device ሲጠፋ DSX የራሱን ምንም ነገር ወደ መቆጣጠሪያው አይልክም፣ ስለዚህ PadForgeም ይህን ለጨዋታው ይተወዋል።</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX ተርቦው እያንዳንዱን መጫን እንዴት እንደሚያስተካክል አያትምም፣ ስለዚህ PadForge በመጫኖች መካከል {0} ms ይጠብቃል።</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>የትኛውም የታተመ የDSX መገለጫ ብጁ ቁልፍ አያሳይም፣ ስለዚህ PadForge {0}ን Windows ቁልፎችን በሚሰይምበት መንገድ ያነበዋል።</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX የእንቅስቃሴ ዘንጎቹ ወደ የትኛው አቅጣጫ እንደሚዞሩ አያትምም። PadForge Xን እንደ ፒች፣ Yን እንደ ያው፣ Zን ደግሞ እንደ ሮል ያነባል፣ እነዚህም የDualSense የራሱ ዘንጎች ናቸው።</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>PadForge የጨዋታን DualSense ሃፕቲክስ በሚችልበት ጊዜ በመቆጣጠሪያው የራሱ አንቀሳቃሾች ላይ፣ በማይችልበት ጊዜ ደግሞ እንደ ንዝረት ያጫውታል።</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge {0}ን ከማንኛውም መገለጫ ውጭ በመተግበሪያ ቅንብሮቹ ውስጥ ያቆያል።</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>ንብርብር {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>ሺፍት {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>ትሪገሮች፦ {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>የይለፍ ቃል አዘጋጅ</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>የርቀት ትስስርን ክፈት</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>የይለፍ ቃል</value></data>
@@ -5866,6 +6274,29 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>የንክኪ መቆጣጠሪያ (ተጭኖ ሲያዝ)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ይህ ማክሮ ተጭኖ ሲያዝ የንክኪ መቆጣጠሪያውን ፓድ ያሳያል። በ«የንክኪ መቆጣጠሪያ» ገጽ ላይ ያዘጋጁት።</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>አደራጅ</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>አዝራሮች</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>ስቲኮች</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>የግራ ስቲክ</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>የቀኝ ስቲክ</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ትሪገሮች</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ፍርግርግ</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>ራስ-ሰር አስማማ</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>የዚህን ማያ ገጽ የራሱን አደረጃጀት ትቶ ፓዱን ለሌላው የማያ ገጽ አያያዝ ከተሠራው አደረጃጀት እዚህ ያስማማል።</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>ተከናውኗል</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>ክብ</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>ሞላላ</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>ማንሸራተት</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>መጫን</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>መለያ</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ከዚህ ማያ ገጽ ጋር ተስማምቷል። እዚህ ለማደራጀት አንድ አካል ያንቀሳቅሱ።</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>መጀመሪያ ቢያንስ አንድ አካል ያክሉ።</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>የአንድ ፓድ ከፍተኛ የአካላት ብዛት፦ {0}።</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>ፓዱ አልተቀመጠም።</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} ምስል አሳይ፦ {1} × {2} ms፣ እስከ ቀጣዩ የማሳያ ወይም የሁነታ ማክሮ</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>መገለጫ አስመጣ</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}፣ የ{1} ፋይል።</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>መገለጫው {0} ይሆናል።</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>አስመጣ</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ያ ፋይል PadForge የሚጠቀምበት ገጽታ አይደለም።</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ያንን ፋይል ማንበብ አይችልም።</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ያንን ፋይል ማግኘት አይችልም።</value></data>
@@ -5926,11 +6357,77 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>የገጽታ ምስል፦ USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>ከስታር ትሬክ፦ ዘ ኔክስት ጀነሬሽን የተወሰደ ፍሬም፦ የስታር ትሬክ ገጽታ Starfleet ምስል። በMemory Alpha ላይ የተገኘ።</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>የብርሃን አሞሌ</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>የ{0} ተጨማሪዎች</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>የ{0} የብርሃን አሞሌ</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ፕሮግራም አስጀምር</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>የ{0} ክልል</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>የገባ መገለጫ</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>የገባ ማክሮ</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>ክብ ምናሌ {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>የንክኪ ምናሌ {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>የመዳፊት ክልል</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>መንካት</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>መያዝ</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>ሁለቴ መንካት</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>የግራ ትሪገር ውጤት</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>የቀኝ ትሪገር ውጤት</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>የአዝራር ማዛመጃ {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>ንጥል {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>መቆጣጠሪያ</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>የራሱን ውጽዓቶች ይይዛል</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>ወደ {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ሲጫን {0}ን ለቦታዎቹ ይመድባል።</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ሲጫን {0}ን እና {1}ን ለቦታዎቹ ይመድባል።</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>አዝራሮቹ ሲጫኑ እነዚህን ያሄዳሉ፦ {0}።</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>የመገለጫ አቋራጭ</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>የመገለጫ አቋራጭ የሚያደርገውን ያደርጋል፦ የተሰየመ መገለጫን፣ ቀጣዩን ወይም ቀዳሚውን ይጭናል፣ መስኮቱን ያሳያል ወይም ይደብቃል፣ ወይም ምናባዊ መቆጣጠሪያዎቹን ያጠፋል እና ያበራል።</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>የመገለጫ አቋራጭ፦ {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>ፕሮግራም</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>የችግር ቀረጻ</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>ጨዋታውን ሳይለቁ የችግር ቀረጻን ያስጀምራል ወይም ያቆማል፣ እየሄደ ያለውን ምልክት ያደርጋል፣ ወይም የመጨረሻዎቹን 60 ሰከንዶች ያስቀምጣል።</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>መቅዳት ጀምር ወይም አቁም</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ቀረጻውን ምልክት አድርግ</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>ማካካሻ X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>ማካካሻ Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>ማካካሻ Xን ዳግም አስጀምር</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>ማካካሻ Yን ዳግም አስጀምር</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>እስከሚቀጥለው መጫን ድረስ</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}፣ ከ{1} እስከ {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}፦ {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}፦ {1}፣ {2}፣ {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}፦ {1}፣ {2}</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>ለስላሳ መሳብ</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>ሙሉ መሳብ</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ሲጫን ይህን ፕሮግራም ያስጀምራል፦ {0}።</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ይህን መቆጣጠሪያ ከጨዋታዎች ደብቆታል። በመሣሪያዎች ገጽ ላይ ለእሱ «ከጨዋታዎች ደብቅ»ን ያብሩ።</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge እንደዚህ ያለ ቅንብር የለውም፦ {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD የመዳፊት እንቅስቃሴ Windows ላይ እንዳይደርስ አግዷል። PadForge ቁልፎችን እና የመዳፊት አዝራሮችን ይይዛል እንጂ እንቅስቃሴን አይደለም፣ ስለዚህ ጠቋሚው አሁንም ይንቀሳቀሳል።</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>የXbox ምናባዊ መቆጣጠሪያ እንቅስቃሴ የለውም። እንቅስቃሴ ለመላክ የPlayStation ወይም የNintendo መቆጣጠሪያ ዓይነት ይምረጡ።</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ከ{0} በአዝራር ወደዚህ መገለጫ ይመለስ ነበር። ይህን በPadForge ውስጥ ለማድረግ በ«መገለጫዎች» ገጽ ላይ ለዚህ መገለጫ «የመገለጫ አቋራጭ» ያክሉ።</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>ፍርግርግ</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>የተከፈለ</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>ጎማ</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>የቁልፍ ሰሌዳውን ዝጋ</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>የቁልፍ ሰሌዳውን ለማንቀሳቀስ ይጎትቱ</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>ቁልፎች</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>ክፍተት</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>ተይብ</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>በግራ ተይብ</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>በቀኝ ተይብ</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>ክፍተት</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>ዝጋ</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>ምልክቶች</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>ጠቋሚ</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>ጥቆማ</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>ያዝ፦ ትልልቅ ፊደሎች</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>ያዝ፦ ቁጥሮች</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>ያዝ፦ ቁልፎች</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>ያዝ፦ አንቀሳቅስ</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>የቁልፍ ሰሌዳ</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ሆትባር</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>አሳይ ወይም ደብቅ</value></data>
@@ -5992,11 +6489,48 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>በቁልፍ ሰሌዳው የምልክቶች ገጽ ላይ ያሉት ቁምፊዎች። እንደ Unicode ቁምፊዎች ይተየባሉ።</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>የምልክቶች ገጽን ዳግም አስጀምር</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ሁሉም ምናሌዎች አስቀድመው ያሏቸው ረድፎች። የቁልፍ ሰሌዳውን የላይኛው አሞሌ ወይም የማዕዘን መያዣ መጎተት፣ ወይም «የቁልፍ ሰሌዳውን አንቀሳቅስ»ን መያዝም ያዘጋጃቸዋል።</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>የማያ ላይ የቁልፍ ሰሌዳ</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>ቁልፍ ተይብ</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>ክፍተት</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>ዝጋ</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift for the Next Key፣ ግራ እጅ</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift for the Next Key፣ ቀኝ እጅ</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>የምልክቶች ገጽ</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>ጠቋሚ ወደ ግራ</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>ጠቋሚ ወደ ቀኝ</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>ወደ ላይ አንቀሳቅስ</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>ወደ ታች አንቀሳቅስ</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>ወደ ግራ አንቀሳቅስ</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>ወደ ቀኝ አንቀሳቅስ</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>ጥቆማ {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>የቁልፍ ሰሌዳውን አንቀሳቅስ (ያዝ)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>የግራውን ግማሽ ተይብ</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>የቀኙን ግማሽ ተይብ</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>ቀስት ወደ ላይ</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>ቀስት ወደ ታች</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>ቀስት ወደ ግራ</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>ቀስት ወደ ቀኝ</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>ምዕራብን ምረጥ</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>ሰሜንን ምረጥ</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>ምሥራቅን ምረጥ</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>ደቡብን ምረጥ</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>ትልልቅ ፊደሎችና ምልክቶች (ያዝ)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>ቁጥሮችና ቅንፎች (ያዝ)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>የሚከፈትበት መጫን</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>የቁልፍ ሰሌዳውን የሚከፍተው ወይም የሚዘጋው የ«የሚከፈተው በ» መጫን። የSteam የረጅም መጫን እና የድርብ መጫን ማሰሪያዎች ሲገቡ «በረጅም መጫን» እና «በድርብ መጫን» ይሆናሉ፣ ስለዚህ የዚያው ግብዓት አጭር መጫን የራሱን ማሰሪያ ይይዛል።</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>የሚከፈትበትን መጫን ዳግም አስጀምር</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ለመያዣ ጊዜው ከተያዘ በኋላ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። አጭር መጫን ምንም አያደርግም።</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>«የሚከፈተው በ» በመጫኛ ጊዜ ገደቡ ውስጥ ሁለት ጊዜ ሲጫን የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>ወደ ላይ ምራ</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>ወደ ታች ምራ</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>ወደ ግራ ምራ</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>ወደ ቀኝ ምራ</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}፣ የግራ እጅ</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}፣ የቀኝ እጅ</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>ጠቋሚ {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>ጠቋሚ {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>ጠቋሚ {0} ንክኪ</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>ጠቋሚ {0} ጠቅታ</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ማድመቂያው ከመንቀሳቀሱ በፊት የመምሪያ መቆጣጠሪያ ምን ያህል መገፋት እንዳለበት። አዝራር ወይም ሌላ የአብራ/አጥፋ ግብዓት ወዲያውኑ ያንቀሳቅሰዋል።</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} የዘንግ-ወደ-አዝራር የሞተ ቀጠና</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ በማንኛውም መሣሪያ ላይ ዘንግ ያንቀሳቅሱ</value></data>
@@ -6009,6 +6543,18 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ከአንድ የ«የሚከፈተው በ» መጫን በኋላ የመጫኛ ጊዜ ገደቡ ሲያበቃ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። በጊዜ ገደቡ ውስጥ ሁለተኛ መጫን ይሰርዘዋል።</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። «የሚከፈትበት መጫን» መጫኑ ምናሌውን እንዴት እንደሚከፍትና እንደሚዘጋ ይወስናል፣ «መምሪያ ግብዓት» ደግሞ ከዚያ ማድመቂያውን ብቻ ያንቀሳቅሳል። ባዶ ከሆነ «መምሪያ ግብዓት» ምናሌውን ይከፍታል።</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ተደራቢው ያልተገናኙትን የተዛመዱ መሣሪያዎች «መሣሪያዎች» ገጹ በሚያሳያቸው ስሞች ይዘረዝራል፣ ምንም የጎደለ ከሌለ ደግሞ «ሁሉም ተገናኝተዋል» ይላል።</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>የማያ ተደራቢ {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ተደራቢ አክል</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>ቀለም ያለው ዝቅተኛው ማስገቢያ</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>ማጉላት</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>ምንም ምስል አልተመረጠም።</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>የሚታይ የDualShock 4 ወይም DualSense የብርሃን አሞሌ ቀለም የለም።</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>ተደራቢ</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>ሁሉም ተደራቢዎች</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>የማያ ተደራቢ {0}ን ቀያይር</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>የማነጣጠሪያ ምልክትን ቀያይር</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>የማነጣጠሪያ ምልክት {0}ን ቀያይር</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>ማጉያን ቀያይር</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ጠፍቷል። ምንም ፕሮግራም PadForge ላይ መድረስ አይችልም።</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} እና {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}፣ {1}</value></data>
@@ -6026,7 +6572,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>የቅንብሮች ፋይሉን ክፈት</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>ተቀምጧል። በ{0} ውስጥ፣ {1} የተባለውን ፋይል በ{2} ስር ያክሉ።</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} እስካሁን የቅንብሮች ፋይል የለውም። «አክል» አንድ ይፈጥራል።</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge በዚህ ፒሲ ላይ አምራቹ በWindows ላይ ማዋቀርን የሚገልጽለት ምንም የረዳት ፕሮግራም አላገኘም። በ«ተጨማሪ» ስር ያለው «Copy Settings» ለሌሎች ሁሉ ይሠራል።</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge በዚህ ፒሲ ላይ አምራቹ በWindows ላይ ማዋቀርን የሚገልጽለት ምንም የረዳት ፕሮግራም አላገኘም። በ«ተጨማሪ» ስር ያለው «ቅንብሮችን ቅዳ» ለሌሎች ሁሉ ይሠራል።</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge የረዳት ፕሮግራሞቹን መፈተሽ አልቻለም፦ {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>አልታከለም።</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>ታክሏል።</value></data>
@@ -6047,8 +6593,13 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge ከዚህ ፕሮግራም ተወግዷል። {0} ክህሎቶችን ከተመሳሳዩ አቃፊ ስለሚያነብ ክህሎቱ ይቆያል።</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge በ{0} ውስጥ ያሉትን ቅንብሮች ማንበብ አይችልም፣ ስለዚህ PadForge መታከሉን አያውቅም።</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>ታክሏል። PadForge የክህሎት አቃፊውን ማንበብ አልቻለም።</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>ሌሎች ረዳቶች</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>ከላይ ላልተዘረዘረ ረዳት፦ «ቅንብሮችን ቅዳ» ለMCP ቅንብሮቹ የሚሆነውን ግቤት ይሰጣል፣ «መልዕክት ቅዳ» ደግሞ እንዴት እንደሚገናኝ እና መጀመሪያ ምን እንደሚጠይቅ የሚገልጽ ለማንኛውም ቻት የሚሆን አጭር ጽሑፍ ይሰጣል።</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>ቅንብሮችን ቅዳ</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>መልዕክት ቅዳ</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>ተቀድቷል።</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>አልተቀዳም። Windows PadForge ቅንጥብ ሰሌዳውን እንዲጠቀም አልፈቀደም።</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>የPadForge አውቶሜሽን አሁን ጠፍቷል፦ መጀመሪያ በPadForge ውስጥ በተጨማሪዎች፣ አውቶሜሽን ስር ያብሩት።</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>የተፈቀዱ ፕሮግራሞች</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>«ማንበብ» ወይም ከዚያ በላይ የሚፈልግ ፕሮግራም ለመጀመሪያ ጊዜ ሲገናኝ አንድ ጊዜ ይጠይቃል፣ የጠየቀውንም ደረጃ እስከ ላይኛው ደረጃ ድረስ ያገኛል። ከላይ የሚያክሉት ረዳት በዚያ ይፈቀዳል።</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}። {1}። {2}</value></data>
@@ -6059,6 +6610,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>በዚህ ፒሲ ላይ፦ {0}። ከድር፦ {1}። የ«አውቶሜሽን» ገጹን ለመክፈት ጠቅ ያድርጉ።</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ከድር የተገናኙ፦ {0}። የ«አውቶሜሽን» ገጹን ለመክፈት ጠቅ ያድርጉ።</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL ማዛመጃ</value></data>
+  <data name="SdlMapping_Id" xml:space="preserve"><value>መለያ</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>ጌምፓድ፣ «{0}»</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>ጆይስቲክ። SDL ለእሱ ማዛመጃ የለውም።</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>ጆይስቲክ። PadForge በጥሬው ያነበዋል፣ ስለዚህ የSDL ማዛመጃ ጥቅም ላይ አይውልም።</value></data>
@@ -6151,6 +6703,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>ረድፉ እንደ እርስዎ በPadForge.xml ውስጥ ይቀመጣል፣ ለዚህ መሣሪያም ከሌሎች ምንጮች ሁሉ በላይ ቅድሚያ ያገኛል። «የእኔን አስወግድ» የቀድሞውን ረድፍ እና የቀድሞዎቹን ረድፎች ይመልሳል።</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>ረድፎቹ እንደ እርስዎ በPadForge.xml ውስጥ ይቀመጣሉ፣ ለመሣሪያዎቻቸውም ከሌሎች ምንጮች ሁሉ በላይ ቅድሚያ ያገኛሉ። በ«የመቆጣጠሪያ ውሂብ ጎታ» ረድፍ «ተጨማሪ» ስር ያለው «አጽዳ» ያስወግዳቸዋል።</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>ለWindows {0:N0} ረድፎች።</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>ለWindows {0:N0} ረድፍ።</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>ሁሉም {0:N0} ይታከላሉ። PadForge እስከ {1:N0} የእርስዎ ረድፎችን ያስቀምጣል።</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>ይታከላል። PadForge እስከ {1:N0} የእርስዎ ረድፎችን ያስቀምጣል።</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>አሁን {0:N0} የእርስዎ ረድፎች ተቀምጠዋል፣ ስለዚህ ከእነዚህ {1:N0} ይታከላሉ፣ {2:N0} ግን አይታከሉም።</value></data>
@@ -6172,12 +6725,15 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>እዚህ የሚያክሏቸው፣ ወይም በመሣሪያ «SDL ማዛመጃ» ካርድ ላይ የሚለጥፏቸው ረድፎች ለመሣሪያዎቻቸው ከሌሎች ምንጮች ሁሉ በላይ ቅድሚያ ያገኛሉ፣ ዳግም ከማስጀመሩም በኋላ ይቆያሉ።</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>ከፋይል ወይም ከቅንጥብ ሰሌዳ ረድፎችን አክል…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} ረድፎች፣ የእርስዎ ከሌሎች ምንጮች ሁሉ ይቀድማሉ።</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} ረድፍ፣ የእርስዎ ከሌሎቹ ምንጮች ሁሉ በላይ።</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>እስካሁን የለም።</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>የእርስዎ SDL_GAMECONTROLLERCONFIG ተለዋዋጭ PadForge የማያስቀምጣቸውን {0} ረድፎች ይዟል። «ከፋይል ወይም ከቅንጥብ ሰሌዳ ረድፎችን አክል» ከእነሱ ጋር ይከፈታል።</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>የእርስዎ SDL_GAMECONTROLLERCONFIG ተለዋዋጭ PadForge የማያስቀምጠውን {0} ረድፍ ይዟል። «ከፋይል ወይም ከቅንጥብ ሰሌዳ ረድፎችን አክል» ከእሱ ጋር ይከፈታል።</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>ወዲያውኑ ጥቅም ላይ ውሏል።</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>የማውረጃ ምንጭ</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS ብቻ። የማኅበረሰቡ ካልሆነ አድራሻ PadForge አዲስ ረድፎችን ብቻ ይወስዳል።</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>ቀይር…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>የማኅበረሰቡን ፋይል ተጠቀም</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>አብራ</value></data>
   <data name="Web_Header" xml:space="preserve"><value>በድር ላይ ያሉ ረዳቶች</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ዋሻ</value></data>
@@ -6247,14 +6803,28 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>የPadForge ቤተ መጻሕፍት ለ{0} ተጭኗል፣ ወቅታዊም ነው። ስክሪፕት በ{1} ይጀምራል።</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>ለ{0} ያለው የPadForge ቤተ መጻሕፍት ከዚህ PadForge ቅጂ ይለያል።</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>የPadForge ቤተ መጻሕፍት ለ{0} አልተጫነም።</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>የPadForge ቤተ መጻሕፍት ለ{0} ወቅታዊ ነው። የ{1} ቅጂ ከዚህ PadForge ቅጂ ይለያል።</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>የPadForge ቤተ መጻሕፍት ለ{0} ወቅታዊ ነው፣ ለ{1} ግን አልተጫነም።</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>ለ{0} ያለው የPadForge ቤተ መጻሕፍት ከዚህ PadForge ቅጂ ይለያል፣ ለ{1} ደግሞ አልተጫነም።</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>የPadForge ቤተ መጻሕፍት ለ{0} ወቅታዊ ነው። የ{1} ቅጂ ከዚህ PadForge ቅጂ ይለያል፣ ለ{2} ደግሞ አልተጫነም።</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>የስክሪፕት መለያ</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>ስክሪፕቶች መቆጣጠሪያ ክፍሎቹን {0} ብለው ይሰይማሉ።</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>ስክሪፕቶች ቁልፎቹን KeyA፣ KeySpace፣ KeyLeftShift እና የመሳሰሉትን ብለው ይሰይማሉ፣ እያንዳንዱንም ቁልፍ በኮዱ፣ ከVk0 እስከ Vk255።</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} በዚህ አውታረ መረብ ላይ ከ{1}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} በዚህ አውታረ መረብ ላይ ከ{1}፣ ዛሬ በሠሩት ቁልፍ ይጠይቃል።</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} በዚህ አውታረ መረብ ላይ ከ{1}፣ በ{2} በሠሩት ቁልፍ ይጠይቃል።</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>PadForgeን ከዚህ አውታረ መረብ መድረስ</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>በዚህ አውታረ መረብ ላይ ባለ ሌላ ፒሲ ላይ ያለ ረዳት ያለ ዋሻ ፕሮግራም ወይም የውጭ መለያ እዚህ በሚሠሩት ቁልፍ PadForge ላይ ይደርሳል። ይህን ማብራት መጀመሪያ እርስዎን ይጠይቃል።</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>ከዚህ አውታረ መረብ PadForge ላይ ይደረስ?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>የPadForge አጋዥ ከPadForge ጋር ተመሳሳይ መብቶች ይዞ ይሄዳል፣ በዚህ ፒሲ የአውታረ መረብ አድራሻዎች ላይም ያዳምጣል። PadForge ወደቡን የሚያስገባው በግል አውታረ መረቦች ላይ ብቻ ነው። በሌላ ፒሲ ላይ ያለ ረዳት የሚገባው እዚህ በሚሠሩት ቁልፍ ብቻ ነው። ጥሪዎች እና ቁልፋቸው አውታረ መረቡን ሳይመሰጠሩ ያቋርጣሉ።</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>በዚያው የ{0} የሰርቲፊኬት ቁልፍ የተፈረመ አዲስ ስሪት ያለ «አጽድቅ እና እንደገና አስጀምር» እንደገና ይጀምራል። ማንኛውም ሌላ ለውጥ መጀመሪያ እርስዎን ይጠይቃል።</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>በዚያው የሰርቲፊኬት ቁልፍ የተፈረመ አዲስ ስሪት ተቀብሏል</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>አድራሻ</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge በhttps:// የሚጀምር፣ አስተናጋጅ የሚሰይም፣ በነባሪው ወደብ ላይ ያለ እና የተጠቃሚ ስም፣ የይለፍ ቃል ወይም ከ# በኋላ ያለ ክፍል የሌለው እስከ 2,048 ቁምፊዎች ያለው አድራሻ ይቀበላል።</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>PadForgeን ከድር መድረስ</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>በድር ጣቢያ ላይ የሚሄድ ረዳት በዚህ ፒሲ ላይ ባለ የዋሻ ፕሮግራም በኩል PadForge ላይ ይደርሳል። ይህን ማብራት መጀመሪያ እርስዎን ይጠይቃል።</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ከድር PadForge ላይ ይደረስ?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ከPadForge ጋር ተመሳሳይ መብቶች ያሉት እና በዚህ ፒሲ ላይ ብቻ የሚያዳምጥ አጋዥ ያስጀምራል፣ እርስዎ የሚመርጡት የዋሻ ፕሮግራም ደግሞ ይፋዊ አድራሻ ይሰጠዋል። የድር ረዳት የሚገባው በPadForge የጥያቄ ካርድ ላይ መግቢያውን ከፈቀዱ በኋላ ብቻ ነው፣ ከላይ ባለው ደረጃም ይሠራል።</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>ወደብ</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>ቀይር…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>ጥሪዎች እና ቁልፋቸው ይህንን አውታረ መረብ ሳይመሰጠሩ ያቋርጣሉ። PadForge ለዚህ ወደብ የሚፈጥረው የWindows ፋየርዎል ደንብ የግል አውታረ መረቦችን ብቻ ይሰይማል።</value></data>
@@ -6267,23 +6837,84 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Net_Keys_Label" xml:space="preserve"><value>በዚህ አውታረ መረብ ላይ ያሉ ረዳቶች</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}። ቁልፉ የተሠራው {1}፣ መጨረሻ ጥቅም ላይ የዋለው {2}።</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}። ቁልፉ የተሠራው {1}፣ እስካሁን ጥቅም ላይ አልዋለም።</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>ዛሬ በ{0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} በ{1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>በ{0}</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>እያንዳንዱ ረዳት የራሱን ቁልፍ ያገኛል፣ ከስም እና ከላይ እስካለው ድረስ ካለ ደረጃ ጋር። ቁልፉ አንድ ጊዜ ይታያል። እዚህ መሥራቱ የእርስዎ ፈቃድ ነው፣ ስለዚህ የመጀመሪያው ጥሪው ምንም አይጠይቅዎትም።</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>የአውታረ መረብ ረዳት አክል…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>የአውታረ መረብ ረዳት አክል</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>ሌላውን ፒሲ ወይም ረዳቱን ይሰይሙ፣ ምን ማድረግ እንደሚችልም ይምረጡ። ቀጥሎ PadForge ቁልፉን ይሠራል።</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>ስም</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>ደረጃ</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>ቁልፍ ፍጠር</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>ስም ይስጡት።</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge የሚያቆየው ከፍተኛ የአውታረ መረብ ቁልፍ ብዛት፦ {0}። መጀመሪያ አንዱን ይሻሩ።</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>የ{0} ቁልፍ</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ይህን አንድ ጊዜ ብቻ ያሳያል። PadForge የሚያቆየው ሃሹን ብቻ ነው፣ ስለዚህ አሁን ይቅዱት። በ«በዚህ አውታረ መረብ ላይ ያሉ ረዳቶች» ስር ያለው «ሻር» ያበቃዋል።</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>ቁልፍ</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>ማንኛውም ሌላ አስተናጋጅ</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>ወይም «ማንኛውም ሌላ አስተናጋጅ»፣ በቅንብሮቹ ውስጥ የሚለጠፉትን አድራሻ እና ራስጌ ለማግኘት።</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>የሚለጠፈው</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>በሌላው ፒሲ ላይ በተርሚናል ውስጥ ያሂዱት።</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>በአስተናጋጁ ቅንብሮች ውስጥ በዚህ አድራሻ እና በዚህ ራስጌ በHTTP ላይ MCP አገልጋይ ያክሉ።</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>ራስጌ</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>ተጠናቋል</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>ወደቡን ቀይር</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>ከ1024 እስከ 49151 ያለ ወደብ ይምረጡ። የእያንዳንዱ ረዳት የተቀመጠ አድራሻ ወደቡን ይጠቅሳል፣ ስለዚህ ከለውጡ በኋላ እያንዳንዱን እንደገና ያክሉ።</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>ከ1024 እስከ 49151 ያለ ወደብ ይተይቡ።</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>መዳረሻ</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>መላው PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>የራሱ መሣሪያዎች እና እነዚህ ብቻ</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>መሣሪያዎችን ምረጥ…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>የራሱን መሣሪያዎች እና {0}ን ይቆጣጠራል። አሁንም እያንዳንዱን መሣሪያ ያነባል።</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>የራሱን መሣሪያዎች ብቻ ይቆጣጠራል። አሁንም እያንዳንዱን መሣሪያ ያነባል።</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>ከትዕዛዝ መስመሩ የሚመጡ ትዕዛዞች ለእያንዳንዱ ፕሮግራም እንደሚያደርጉት አሁንም PadForge ላይ ይደርሳሉ።</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>የራሱን መሣሪያዎች ብቻ ለመቆጣጠር ይጠይቃል።</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>አንድ ጊዜ ብቻ ይጠይቃል። በ«አውቶሜሽን» ገጽ ላይ ሊያስወግዱት ወይም የሚደርስበትን ወሰን ሊቀይሩ ይችላሉ።</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>መሣሪያዎችን ምረጥ</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} የራሱን መሣሪያዎች እና እርስዎ ምልክት የሚያደርጉባቸውን መቆጣጠር ይችላል። አሁንም እያንዳንዱን መሣሪያ ያነባል።</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>በመሣሪያዎች ገጽ ላይ ምንም መሣሪያ የለም።</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>በመሄድ ላይ፣ tunnel-client ዝግጁ መሆኑን ይዘግባል። ከPadForge ጋር እንደገና ይጀምራል።</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>በመሄድ ላይ። tunnel-client አሁን ዝግጁ መሆኑን አይዘግብም።</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>የOpenAI tunnel-clientን በማውረድ እና ከልቀቱ SHA-256 ድምሮች ጋር በማረጋገጥ ላይ።</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ሊወርድ አልቻለም፦ {0}። እንደገና ለመሞከር ዋሻውን እንደገና ይምረጡ።</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>ከታች የራንታይም ቁልፍ እና የዋሻ መታወቂያ ይለጥፉ፣ ዋሻውም ይጀምራል።</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>የOpenAI tunnel-client እስካሁን በዚህ ፒሲ ላይ የለም። ለማውረድ ዋሻውን እንደገና ይምረጡ።</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>አንድ ፍጠር</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>ከዚያ ይህን ዋሻ በChatGPT ውስጥ ያክሉ።</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPTን ክፈት</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge ቁልፉን ለእርስዎ ብቻ ተመስጥሮ ያስቀምጣል። ባዶ ሳጥን ቁልፉን ይረሳል። ChatGPT ከላይ ባለው ደረጃ ይሠራል።</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>ቁልፉ አልተቀመጠም፦ የPadForge የድር አጋዥ እየሄደ አይደለም፣ ቁልፉን ለእርስዎ መመስጠር የሚችለው ደግሞ እሱ ብቻ ነው።</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>ቁልፉ አልተቀመጠም፦ የPadForge የድር አጋዥ ቁልፉን ከመመስጠሩ በፊት አብቅቷል። እንደገና ይለጥፉት።</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>ቁልፉ አልተቀመጠም፦ Windows ለእርስዎ ሊመሰጥረው አልቻለም። እንደገና ይለጥፉት።</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>ከሌላ መሣሪያ መልስ</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>ከዚህ ኮምፒውተር ርቀው ሳሉ የPadForge ጥያቄዎችን ከስልክ ወይም ከሌላ ፒሲ ይመልሱ።</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>በድር መቆጣጠሪያው አድራሻ በኩል፣ በዚህ አውታረ መረብ ላይ ብቻ ይሠራል።</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>መሣሪያ አጣምር…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>የተጣመረው {0}።</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>መጨረሻ የመለሰው {0}።</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>ዛሬ በ{0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>በ{0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} በ{1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>ስም የሌለው መሣሪያ</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>መሣሪያ አጣምር</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>በመሣሪያው ካሜራ የሚቃኝ ኮድ</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>ከማያ ገጽ ቀረጻ ተደብቋል፣ ስለዚህ ሊቃኙት የሚችሉት እርስዎ ብቻ ነዎት።</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>ወይም በመሣሪያው ላይ {0}ን ይክፈቱ እና ይህን ኮድ ይተይቡ፦</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>ኮዱ እስከ {0} ድረስ አንድ ጊዜ ይሠራል። አምስት የተሳሳቱ ሙከራዎች ይዘጉታል፣ የQR ኮዱ ግን አሁንም ይሠራል።</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>የድር መቆጣጠሪያውን አድራሻ በማስጀመር ላይ…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>ገጹ ሊከፈት አይችልም፦ {0}።</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>ይህ ፒሲ በግል አውታረ መረብ ላይ አድራሻ የለውም።</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows ይህን መስኮት ከማያ ገጽ ቀረጻ ሊደብቀው አልቻለም፣ ስለዚህ ምንም ኮድ አያሳይም።</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>የሚተየበው ኮድ ከአምስት የተሳሳቱ ሙከራዎች በኋላ ተዘግቷል። የQR ኮዱ እስከ {0} ድረስ አሁንም ይሠራል።</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>ኮዱ ጊዜው አልፎበታል። «መሣሪያ አጣምር» አዲስ ይሠራል።</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge የሚያቆየው ከፍተኛ የአውታረ መረብ ቁልፍ ብዛት፦ {0}። መጀመሪያ እሱን ይሻሩ።</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge የተሰኪ ኪቱን ማስቀመጥ አልቻለም።</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge እንቅስቃሴ {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ድምጾች{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>አዶዎች{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>ለሌሎች ስርዓቶች የሆኑ {0:N0} ረድፎች ታልፈዋል።</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>ለሌላ ሥርዓት የሆነ {0:N0} ረድፍ ታልፏል።</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows አላስጀመረውም።</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>በ{0} ሰከንድ ውስጥ አላበቃም።</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>በኮድ {0} አብቅቷል፣ ምንም ምክንያትም አልሰጠም።</value></data>
@@ -6327,14 +6958,53 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ሞተሩ ሲጀምር ይህ ኮምፒውተር ይለካል።</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>በዚህ ኮምፒውተር ላይ በጣም ቀርፋፋው ደረጃ እንኳ ከዚያ በላይ ይወስዳል፣ ስለዚህ በጣም ቀርፋፋውን ይመርጣል።</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ በ{1} ላይ “{0}” የተባለውን ፓድ ይደብቃል። ጨዋታውን በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ምንም ፓድ አልተመረጠም። በ«Pads» ስር አንዱን ይምረጡ፣ ወይም በ«አዲስ ፓድ» አንዱን ይሥሩ።</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ምንም ፓድ አልተመረጠም። በ«ፓዶች» ስር አንዱን ይምረጡ፣ ወይም በ«አዲስ ፓድ» አንዱን ይሥሩ።</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>የተመረጠው ፓድ የለም። በ«Pads» ስር ሌላ ይምረጡ።</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ሞተሩ ቆሟል። ሲጀምር ፓዱ ይታያል።</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ዋናው ማሳያ</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ማሳያ {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>ፓዶች</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>እስካሁን ምንም ፓድ የለም። «አዲስ ፓድ» ከመነሻ ፓድ አንዱን ሠርቶ «አደራጅ»ን በማያ ገጹ ላይ ይከፍታል።</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>አዲስ ፓድ</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>የሚታየው ፓድ</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>እያንዳንዱ መገለጫ የራሱን ይይዛል። በ«አዲስ ፓድ» የተሠራ ፓድ የሚታየው ፓድ ይሆናል።</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>ምንም</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>የተወገደ ፓድ</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>የፓድ ስም</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>አደራጅ</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ቅጂ</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ፓድን አስወግድ</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ይወገድ? እነዚህ መገለጫዎች ያሳዩታል፦ {1}። ከዚያ በኋላ ምንም ፓድ አያሳዩም።</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>ገጽታ</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>አካላቱ ሳይነኩ ምን ያህል ደምቀው እንደሚታዩ። የተጫነ አካል በሙሉ ጥንካሬ ያበራል።</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>ሥራ ሲፈታ ደብዝዝ</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>ፓዱ ከመጨረሻው ንክኪ ይህን ያህል ጊዜ በኋላ ይደበዝዛል። የመጀመሪያው ንክኪ መልሶ ያመጣዋል።</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>ሌላ መሣሪያ ጥቅም ላይ ሲውል ደብዝዝ</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>በተመሳሳይ ምናባዊ መቆጣጠሪያ ላይ ያለ ሌላ መሣሪያ ግብዓት ሲልክ ፓዱ ይደበዝዛል፣ ለምሳሌ የእጅ ኮምፒውተር አብሮ የተሠራ ፓድ።</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>መጠን</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>መለያዎች</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>እንደተጻፈው</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>ምንም</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>ማዛመጃውን ተከተል</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>«ማዛመጃውን ተከተል» እያንዳንዱ አካል በተዛመደበት መቆጣጠሪያ ላይ የሚያደርገውን በዚያው መቆጣጠሪያ የራሱ ምልክቶች ያሳያል።</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>አዲስ ስቲኮች</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>ተንሳፋፊ</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ቋሚ</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>ስምንት አቅጣጫ</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>አራት አቅጣጫ</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>«አዲስ ፓድ» እና «አደራጅ» ለአዲስ ስቲኮች እና የአቅጣጫ ቁልፎች እነዚህን ይሰጣሉ። የተቀመጠ አካል የራሱን ይይዛል፣ ይህንንም «አደራጅ» ይቀይራል።</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>በአዝራሮች መካከል ማንሸራተት</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ከአንድ አዝራር ወደ ሌላው የሚንሸራተት አውራ ጣት የመጀመሪያውን ለቆ ሁለተኛውን ይጫናል።</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>የመጫን ድምጽ</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>የመጫን ንዝረት</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>ለተመሳሳይ ምናባዊ መቆጣጠሪያ በተመደቡት የንዝረት መሣሪያዎች ላይ አጭር ምት፣ ለምሳሌ የእጅ ኮምፒውተር አብሮ የተሠራ ፓድ።</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ማሳያ</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ከቀረጻዎች ደብቅ</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>ፓዱ በማያ ገጹ ላይ ይቆያል፣ በቅጽበታዊ ገጽ እይታዎች፣ በቀረጻዎች እና በስርጭቶች ውስጥ ግን አይካተትም።</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>የWindows የእጅ ምልክቶች</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>የንክኪ ቅንብሮችን ክፈት</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>የWindows የሦስት እና የአራት ጣት የእጅ ምልክቶች በእያንዳንዱ መስኮት ላይ ይሠራሉ፣ በፓድም ላይ። በWindows የንክኪ ቅንብሮች ውስጥ ያጥፏቸው። መነሻ ፓዶቹ Windows የጠርዝ ማንሸራተትን በሚወስድበት በማያ ገጹ ግራና ቀኝ ጠርዞች ላይ አካላትን አያስቀምጡም።</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>ፓዱ በ[መሣሪያዎች] ላይ ያለው የንክኪ መቆጣጠሪያ ረድፍ ነው፣ እንደማንኛውም መቆጣጠሪያ ይዛመዳል።</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>«የንክኪ መቆጣጠሪያን ቀያይር»፣ «የንክኪ መቆጣጠሪያ ፓድን አሳይ» እና «የንክኪ መቆጣጠሪያ (ተጭኖ ሲያዝ)» በመቆጣጠሪያ የ[ማክሮዎች እና ምናሌዎች] ውስጥ ያሉ ደረጃዎች ናቸው።</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ፓዱ በመስኮት እና ያለ ድንበር በሚሄዱ ጨዋታዎች ላይ ይታያል። በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ ይደብቀዋል፣ ስለዚህ በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>

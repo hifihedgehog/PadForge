@@ -107,6 +107,16 @@
   <data name="Common_Record" xml:space="preserve"><value>ರೆಕಾರ್ಡ್ ಮಾಡಿ</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>ಹೆಚ್ಚಿಸಿ</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>ಕಡಿಮೆ ಮಾಡಿ</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>ಮೇಲಕ್ಕೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>ಕೆಳಕ್ಕೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>ಎಡಕ್ಕೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>ಬಲಕ್ಕೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ</value></data>
+  <data name="Common_PageUp" xml:space="preserve"><value>ಪೇಜ್ ಅಪ್</value></data>
+  <data name="Common_PageDown" xml:space="preserve"><value>ಪೇಜ್ ಡೌನ್</value></data>
+  <data name="Common_PageLeft" xml:space="preserve"><value>ಪೇಜ್ ಎಡ</value></data>
+  <data name="Common_PageRight" xml:space="preserve"><value>ಪೇಜ್ ಬಲ</value></data>
   <data name="Common_None" xml:space="preserve"><value>ಯಾವುದೂ ಇಲ್ಲ</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ಮಿ.ಸೆ.</value></data>
   <data name="Common_Min" xml:space="preserve"><value>ನಿಮಿಷ</value></data>
@@ -168,6 +178,9 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>“{0}” ಗಾಗಿ ದಸ್ತಾವೇಜು ಹುಡುಕಿ</value></data>
   <data name="Main_DeleteVC" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಅಳಿಸಿ</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>ಪೂರ್ಣ ಪರದೆ</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>ಕಿರಿದಾಗಿಸಿ</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>ಹಿಗ್ಗಿಸಿ</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>ಮರುಸ್ಥಾಪಿಸಿ</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge ತೋರಿಸಿ</value></data>
   <data name="Main_VirtualController_Format" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ {0}</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>ಎಂಜಿನ್ ನಿಂತಿದೆ</value></data>
@@ -471,7 +484,7 @@
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>ಸಂಪರ್ಕಿಸುವ ಫೋನ್ ಇಲ್ಲಿ ಮತ್ತು ಸಾಧನಗಳು ಪುಟದಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ, ಅಲ್ಲಿ ಅದನ್ನು ಕಂಟ್ರೋಲರ್‌ಗೆ ನಿಯೋಜಿಸುತ್ತೀರಿ.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ನಿಮ್ಮ ಚಾನಲ್</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ವೀಕ್ಷಕರು ಟೈಪ್ ಮಾಡಬಹುದಾದ ಪದಗಳು</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ವೀಕ್ಷಕರು !a ಎಂಬ ಪದವನ್ನು ಟೈಪ್ ಮಾಡುತ್ತಾರೆ, ಮತ್ತು PadForge ಸಾಧನಗಳು ಪುಟದ Twitch Chat ಸಾಲಿನಲ್ಲಿ !a ಗೆ ಮ್ಯಾಪ್ ಮಾಡಿದ್ದನ್ನು ಒತ್ತುತ್ತದೆ. ಆ ಸಾಲನ್ನು ಯಾವುದೇ ಸಾಧನದಂತೆ ಕಂಟ್ರೋಲರ್‌ಗೆ ನಿಯೋಜಿಸಿ.</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ವೀಕ್ಷಕರು !a ಎಂಬ ಪದವನ್ನು ಟೈಪ್ ಮಾಡುತ್ತಾರೆ, ಮತ್ತು PadForge ಸಾಧನಗಳು ಪುಟದ Twitch ಚಾಟ್ ಸಾಲಿನಲ್ಲಿ !a ಗೆ ಮ್ಯಾಪ್ ಮಾಡಿದ್ದನ್ನು ಒತ್ತುತ್ತದೆ. ಆ ಸಾಲನ್ನು ಯಾವುದೇ ಸಾಧನದಂತೆ ಕಂಟ್ರೋಲರ್‌ಗೆ ನಿಯೋಜಿಸಿ.</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>ನೀವು ಲೈವ್ ಇರುವಾಗ</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>ನಿಮ್ಮ ಪ್ರಸಾರಕ್ಕಾಗಿ ಚಿತ್ರ</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>ಜೋಡಿಸಿದ PC ಗಳಿಲ್ಲ.</value></data>
@@ -556,6 +569,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ಲೆನ್ಸ್ ಮತ್ತು ಸ್ಪಾಟ್‌ಲೈಟ್ ವಿಂಡೋ ಮತ್ತು ಬಾರ್ಡರ್‌ಲೆಸ್ ಆಟಗಳ ಮೇಲೆ ಕಾಣಿಸುತ್ತವೆ, ಮತ್ತು ಕ್ಲಿಕ್‌ಗಳು ಅವುಗಳ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತವೆ. ಪೂರ್ಣ ಪರದೆ ಮೋಡ್ ವಿಂಡೋಸ್‌ನ ಪೂರ್ಣ ಪರದೆಯ ಭೂತಗನ್ನಡಿಯಿಂದ ಇಡೀ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಜೂಮ್ ಮಾಡುತ್ತದೆ. ಮ್ಯಾಕ್ರೋ ಭೂತಗನ್ನಡಿಯನ್ನು ತೋರಿಸಬಹುದು ಅಥವಾ ಮರೆಮಾಡಬಹುದು, ಅಥವಾ ಹಿಡಿದಿರುವಾಗ ಮಾತ್ರ ತೋರಿಸಬಹುದು.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>ನೀವು ರಚಿಸುವ ಪ್ಯಾಡ್, ಟಚ್ ಪರದೆಯ ಮೇಲೆ ಆಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿ. ಇದರ ಕಂಟ್ರೋಲ್‌ಗಳು ಯಾವುದೇ ಕಂಟ್ರೋಲರ್‌ನಂತೆ ಮ್ಯಾಪ್ ಆಗುತ್ತವೆ.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ತೋರಿಸಿ</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” ಅನ್ನು {1} ಮೇಲೆ ತೋರಿಸಲಾಗುತ್ತಿದೆ.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” {1} ಮೇಲೆ ಅಡಗಿದೆ. ಗ್ರಿಪ್ ಮೇಲೆ ಒಂದು ಟ್ಯಾಪ್ ಅದನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” ಅನ್ನು {1} ಮೇಲೆ ಜೋಡಿಸಲಾಗುತ್ತಿದೆ.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ಸ್ವಯಂಚಾಲನೆ</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>ಹೊರಗಿನ ಪ್ರೋಗ್ರಾಂಗಳಿಗೆ ಅನುಮತಿಸಿ</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂಗಳು ಏನು ಮಾಡಬಹುದು</value></data>
@@ -577,6 +593,7 @@
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>ನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>ಚಟುವಟಿಕೆ</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>ರದ್ದುಮಾಡಿ</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge ಗೆ ಫೈಲ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>ಓದು ಅಥವಾ ಅದಕ್ಕಿಂತ ಮೇಲಿನ ಹಂತದ ಪ್ರೋಗ್ರಾಂ ಸಂಪರ್ಕದಲ್ಲಿರುವಾಗ, ಅದು ಕೀಬೋರ್ಡ್‌ಗಳೂ ಸೇರಿ ಪ್ರತಿ ಸಾಧನದಲ್ಲಿ ಒತ್ತಿದದ್ದನ್ನು ನೋಡುತ್ತದೆ.</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>ಪ್ಲಗಿನ್‌ಗಳು</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>ಪ್ಲಗಿನ್‌ಗಳನ್ನು ಚಲಾಯಿಸಿ</value></data>
@@ -605,6 +622,7 @@
   <data name="Plugins_Add_Filter" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂಗಳು ಮತ್ತು ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು|*.*</value></data>
   <data name="Plugins_Approve" xml:space="preserve"><value>ಅನುಮೋದಿಸಿ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಿ…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ತೋರಿಸಿ</value></data>
+  <data name="Plugins_Trust" xml:space="preserve"><value>ಈ ಸಹಿದಾರರ ಹೊಸ ಆವೃತ್ತಿಗಳನ್ನು ನಂಬಿ</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>ಎಂಜಿನ್‌ನೊಂದಿಗೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಫೈಲ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ</value></data>
   <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>ಕೋಡ್ {0} ನೊಂದಿಗೆ ನಿರ್ಗಮಿಸಿತು. {1} ಸೆಕೆಂಡಿನಲ್ಲಿ ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
@@ -651,6 +669,7 @@
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>ಪ್ರಾರಂಭವಾಯಿತು ಆದರೆ PadForge ಗೆ ಎಂದಿಗೂ ಸಂಪರ್ಕಗೊಳ್ಳಲಿಲ್ಲ. ಅದು {0} ಸೆಕೆಂಡಿನಲ್ಲಿ ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} ಪ್ರಾರಂಭವಾಯಿತು ಆದರೆ PadForge ಗೆ ಎಂದಿಗೂ ಸಂಪರ್ಕಗೊಳ್ಳಲಿಲ್ಲ.</value></data>
   <data name="Plugins_Log_NeverConnected" xml:space="preserve"><value>ಪ್ರಾರಂಭವಾಗಿ ಒಂದು ನಿಮಿಷದ ನಂತರ ಕೊನೆಗೊಂಡಿತು, PadForge ಗೆ ಎಂದಿಗೂ ಸಂಪರ್ಕಗೊಳ್ಳಲಿಲ್ಲ</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>ಬದಲಾಗಿದೆ</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge ಅದರ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನು ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {0}.</value></data>
   <data name="Plugins_Log_Silent" xml:space="preserve"><value>ಒಂದು ನಿಮಿಷ ಉತ್ತರಿಸದ ಕಾರಣ ಕೊನೆಗೊಳಿಸಲಾಯಿತು</value></data>
   <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>ಅದು ಚಲಿಸುತ್ತಿರುವಾಗ ಅದರ ಫೈಲ್ ಬದಲಾಯಿತು</value></data>
@@ -881,7 +900,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>“{0}” ಪ್ರೊಫೈಲ್ {1} ಅನ್ನು ಆನ್ ಮಾಡುತ್ತದೆ</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>ಇತರ ಪ್ರೋಗ್ರಾಂಗಳು ಮತ್ತು ಆಟಗಳು ಅವಲಂಬಿಸಿರುವ ಡ್ರೈವರ್ ಅಥವಾ HidHide ಅನ್ನು ಬದಲಿಸುತ್ತದೆ.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>ಫೈಲ್: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Use Only in PadForge ಮೂಲಕ, ಸಾಧನವನ್ನು ಯಾವ ಪ್ರೋಗ್ರಾಂಗಳು ಓದಬಹುದು ಎಂಬುದನ್ನು ಬದಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>PadForge ನಲ್ಲಿ ಮಾತ್ರ ಬಳಸಿ ಆಯ್ಕೆಯ ಮೂಲಕ, ಸಾಧನವನ್ನು ಯಾವ ಪ್ರೋಗ್ರಾಂಗಳು ಓದಬಹುದು ಎಂಬುದನ್ನು ಬದಲಿಸುತ್ತದೆ.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಸೆಟ್ ಅಪ್ ಮಾಡಿ</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>ಸಾಧನವನ್ನು ಹುಡುಕಿ, ಅದಕ್ಕೆ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಮಾಡಿ, ನಿಯೋಜಿಸಿ ಮತ್ತು ಆಟಕ್ಕೆ ಬೇಕಾದದ್ದನ್ನು ಮ್ಯಾಪ್ ಮಾಡಿ.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>ಆಟಕ್ಕೆ ನನ್ನ ಕಂಟ್ರೋಲರ್ ಕಾಣಿಸದಿರಲು ಕಾರಣ</value></data>
@@ -974,6 +993,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ಪೂರ್ಣ ಗೇಮ್‌ಪ್ಯಾಡ್</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ರೇಸಿಂಗ್ ಪ್ಯಾಡ್</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್ ಪ್ಯಾಡ್</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>ಸಾಧನವಿಲ್ಲ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1004,6 +1024,7 @@
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” ಥೀಮ್‌ನ ಫೈಲ್ ಕಾಣೆಯಾಗಿದೆ ಅಥವಾ ಓದಲಾಗುತ್ತಿಲ್ಲ. ಅದು ಮರಳಿ ಬರುವವರೆಗೆ PadForge ಗಾಢ ಥೀಮ್ ತೋರಿಸುತ್ತದೆ.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” ಥೀಮ್‌ನ ಫೈಲ್‌ನಲ್ಲಿ PadForge ಥೀಮ್ ಇಲ್ಲ. ಅದು ಸರಿಯಾಗುವವರೆಗೆ PadForge ಗಾಢ ಥೀಮ್ ತೋರಿಸುತ್ತದೆ.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>“{0}” ಪ್ರೊಫೈಲ್ ತನ್ನ ಆಟದ ನೋಟವನ್ನು ಧರಿಸಿದೆ. ಬೇರೆ ಪ್ರೊಫೈಲ್ ಸಕ್ರಿಯವಾದಾಗ ನಿಮ್ಮ ಥೀಮ್ ಮರಳುತ್ತದೆ.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge ಥೀಮ್‌ಗಳು (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>ಇನ್‌ಪುಟ್ ಎಂಜಿನ್</value></data>
   <data name="Settings_InputEngineDesc" xml:space="preserve"><value>ಪೋಲಿಂಗ್ ವರ್ತನೆ ಮತ್ತು ಹಿನ್ನೆಲೆ ಸಂಸ್ಕರಣೆಯನ್ನು ಸಂರಚಿಸಿ.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>ಹಾರ್ಡ್‌ವೇರ್ ಬೆಂಬಲ</value></data>
@@ -1367,6 +1388,8 @@
   <data name="About_Bs2bDesc" xml:space="preserve"><value>ಹೆಡ್‌ಫೋನ್ ಔಟ್‌ಪುಟ್‌ಗಾಗಿ ಬಾಯರ್ ಸ್ಟೀರಿಯೊಫೋನಿಕ್-ಟು-ಬೈನೌರಲ್ ಕ್ರಾಸ್‌ಫೀಡ್.</value></data>
   <data name="About_Concentus" xml:space="preserve"><value>Concentus</value></data>
   <data name="About_ConcentusDesc" xml:space="preserve"><value>ಬ್ಲೂಟೂತ್ ಮೂಲಕ DualSense ಸ್ಪೀಕರ್ ಆಡಿಯೊವನ್ನು ನಡೆಸುವ ಶುದ್ಧ C# Opus ಎನ್‌ಕೋಡರ್. Logan Stromberg ಅವರಿಂದ.</value></data>
+  <data name="About_CrosshairRefs" xml:space="preserve"><value>ಕ್ರಾಸ್‌ಹೇರ್ ಮತ್ತು ಮ್ಯಾಗ್ನಿಫೈಯರ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_CrosshairRefsDesc" xml:space="preserve"><value>Skarbo ಅವರ CSGOCrosshair ನಿಂದ ಕ್ರಾಸ್ ಮತ್ತು ಅದರ ಚುಕ್ಕೆ (ಪರವಾನಗಿ ಪ್ರಕಟಿಸಿಲ್ಲ), Crosshair-Overlay ನಿಂದ ಸರ್ಕಲ್, ಚಿತ್ರ ಮತ್ತು ಔಟ್‌ಲೈನ್ ಶೈಲಿಗಳು (MIT), ಮತ್ತು Microsoft ನ Windows-classic-samples ನಿಂದ ಮ್ಯಾಗ್ನಿಫೈಯರ್‌ನ ಲೆನ್ಸ್ ಮತ್ತು ಪೂರ್ಣ ಪರದೆಯ ಜೂಮ್ (MIT). ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_SAxense" xml:space="preserve"><value>SAxense</value></data>
   <data name="About_SAxenseDesc" xml:space="preserve"><value>egormanga ಅವರ DualSense ಬ್ಲೂಟೂತ್ ಆಡಿಯೊ ಸಂಶೋಧನೆ: ಕಂಟ್ರೋಲರ್ ಸ್ಪೀಕರ್ ಸ್ಟ್ರೀಮ್ ಸಾಗುವ ಪ್ಯಾಕೆಟ್ ಸಾರಿಗೆ. apps.sdore.me/SAxense.</value></data>
   <data name="About_DsBtHaptics" xml:space="preserve"><value>dualsense-bt-haptics</value></data>
@@ -1602,12 +1625,14 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>{0} ಸಂಪರ್ಕಗೊಂಡಿವೆ</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>ಸಾಧನಗಳನ್ನು ಹುಡುಕಿ</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>ಎಲ್ಲವೂ</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>ಇತರೆ</value></data>
   <data name="Devices_DriverBind_Xbox360Pad" xml:space="preserve"><value>ಚಾಟ್‌ಪ್ಯಾಡ್ ಓದು</value></data>
   <data name="Devices_DriverBind_Xbox360Receiver" xml:space="preserve"><value>ಚಾಟ್‌ಪ್ಯಾಡ್‌ಗಳು ಮತ್ತು uDraw ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳನ್ನು ಓದು</value></data>
   <data name="Devices_DriverBind_IntelBaseStation" xml:space="preserve"><value>ಗೇಮ್‌ಪ್ಯಾಡ್‌ಗಳನ್ನು ಓದು</value></data>
   <data name="Devices_DriverBind_Prodikeys" xml:space="preserve"><value>ಮ್ಯೂಸಿಕ್ ಕೀಗಳನ್ನು ಓದು</value></data>
   <data name="Devices_DriverBind_TouchSenseMouse" xml:space="preserve"><value>ಈ ಮೌಸ್‌ನಲ್ಲಿ ಕಂಪನ ಪ್ಲೇ ಮಾಡು</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Windows ಡ್ರೈವರ್ ಮರುಸ್ಥಾಪಿಸಿ</value></data>
+  <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>Windows ಗೆ ಹಿಂತಿರುಗಿಸಿ</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>PadForge ನ ಡ್ರೈವರ್‌ಗೆ ಬದಲಿಸಿ</value></data>
   <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge ಈ ಕಂಟ್ರೋಲರ್ ಅನ್ನು Windows ನ WinUSB ಡ್ರೈವರ್‌ಗೆ ಸರಿಸುತ್ತದೆ, ಇದರಿಂದ ಅದು ಚಾಟ್‌ಪ್ಯಾಡ್ ಅನ್ನು ಓದಬಹುದು. ನಂತರ ಕಂಟ್ರೋಲರ್ PadForge ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಆಟಗಳು ಅದನ್ನು PadForge ನ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಮೂಲಕ ಕಾಣುತ್ತವೆ. ಈ ಮಾದರಿಯ ಪ್ಲಗ್ ಆಗಿರುವ ಪ್ರತಿ ಕಂಟ್ರೋಲರ್ ಅದರೊಂದಿಗೆ ಸರಿಯುತ್ತದೆ, ಮತ್ತು ಪ್ರತಿಯೊಂದನ್ನೂ ಅದರ ಸ್ಲಾಟ್‌ಗೆ ಮತ್ತೆ ನಿಯೋಜಿಸಬೇಕು. Windows ಡ್ರೈವರ್ ಅನ್ನು ಈ ಪುಟದಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಮರುಸ್ಥಾಪಿಸಬಹುದು.</value></data>
   <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge ಈ ರಿಸೀವರ್ ಅನ್ನು Windows ನ WinUSB ಡ್ರೈವರ್‌ಗೆ ಸರಿಸುತ್ತದೆ, ಇದರಿಂದ ಅದು ಚಾಟ್‌ಪ್ಯಾಡ್‌ಗಳು ಮತ್ತು uDraw ಟ್ಯಾಬ್ಲೆಟ್‌ಗಳನ್ನು ಓದಬಹುದು. ರಿಸೀವರ್‌ನಲ್ಲಿರುವ ಪ್ರತಿ ಕಂಟ್ರೋಲರ್ ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಅದರೊಂದಿಗೆ ಸರಿಯುತ್ತದೆ, PadForge ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಅದರ ಸ್ಲಾಟ್‌ಗೆ ಮತ್ತೆ ನಿಯೋಜಿಸಬೇಕು. Windows ಡ್ರೈವರ್ ಅನ್ನು ಈ ಪುಟದಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಮರುಸ್ಥಾಪಿಸಬಹುದು.</value></data>
@@ -1622,6 +1647,47 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ಮತ್ತೆ ತನ್ನ Windows ಡ್ರೈವರ್‌ನಲ್ಲಿದೆ.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>{0} ಗಾಗಿ Windows ಡ್ರೈವರ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಲಾಗಲಿಲ್ಲ.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows {0} ಅನ್ನು ಮತ್ತೆ ತನ್ನದೇ ಡ್ರೈವರ್‌ಗೆ ಹಾಕಿತು. ಅದನ್ನು ಮತ್ತೆ ಬದಲಿಸಲು ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ ಆರಿಸಿ.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} ಇನ್ನು PadForge ನ ಡ್ರೈವರ್‌ನಲ್ಲಿ ಇಲ್ಲ.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} ಇನ್ನೂ PadForge ನ ಡ್ರೈವರ್‌ನಲ್ಲಿದೆ. ಅದನ್ನು Windows ಗೆ ಹಿಂತಿರುಗಿಸಲು ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ ಆರಿಸಿ.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>PadForge ನಲ್ಲಿ ಮಾತ್ರ ಬಳಸಿ</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge ಈ ಕೀಬೋರ್ಡ್ ಅನ್ನು Windows ನ WinUSB ಡ್ರೈವರ್‌ಗೆ ಸರಿಸಿ ತಾನೇ ಓದುತ್ತದೆ. ಆಗ ಈ ಪುಟದಲ್ಲಿ ಅದರ Windows ಡ್ರೈವರ್ ಮರುಸ್ಥಾಪಿಸುವವರೆಗೆ, PadForge ಮುಚ್ಚಿದ್ದರೂ ಸಹ, Windows ಯಾವುದೇ ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ ಅದರಿಂದ ಟೈಪ್ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. PadForge ಚಾಲನೆಯಲ್ಲಿರುವವರೆಗೆ ಅದರ ಮ್ಯಾಪಿಂಗ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಕ್ರೋಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge ಈ ಮೌಸ್ ಅನ್ನು Windows ನ WinUSB ಡ್ರೈವರ್‌ಗೆ ಸರಿಸಿ ತಾನೇ ಓದುತ್ತದೆ. ಆಗ ಈ ಪುಟದಲ್ಲಿ ಅದರ Windows ಡ್ರೈವರ್ ಮರುಸ್ಥಾಪಿಸುವವರೆಗೆ, PadForge ಮುಚ್ಚಿದ್ದರೂ ಸಹ, Windows ಯಾವುದೇ ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ ಅದರಿಂದ ಪಾಯಿಂಟರ್ ಚಲಿಸುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. PadForge ಚಾಲನೆಯಲ್ಲಿರುವವರೆಗೆ ಅದರ ಮ್ಯಾಪಿಂಗ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಕ್ರೋಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ.</value></data>
+  <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge ಈ ಟಚ್‌ಪ್ಯಾಡ್ ಅನ್ನು HidHide ಮೂಲಕ Windows ನಿಂದ ಅಡಗಿಸಿ ತಾನೇ ಓದುತ್ತದೆ. ಎಂಜಿನ್ ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಅದು ಯಾವುದೇ ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ ಪಾಯಿಂಟರ್ ಚಲಿಸುವುದಿಲ್ಲ, ಕ್ಲಿಕ್ ಅಥವಾ ಸ್ಕ್ರಾಲ್ ಮಾಡುವುದಿಲ್ಲ, ಮತ್ತು ಅದರ ಮ್ಯಾಪಿಂಗ್‌ಗಳು PadForge ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಎಂಜಿನ್ ನಿಲ್ಲಿಸಿದಾಗ ಅಥವಾ PadForge ಮುಚ್ಚಿದಾಗ ಅದು Windows ಗೆ ಮರಳುತ್ತದೆ.</value></data>
+  <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>ಇವು ಅದರೊಂದಿಗೆ Windows ನಿಂದ ಹೊರಹೋಗುತ್ತವೆ: {0}.</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>ಒಂದು ಮೌಸ್</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>ಒಂದು ಕೀಬೋರ್ಡ್</value></data>
+  <data name="Devices_DriverTakes_MediaKeys" xml:space="preserve"><value>ಮೀಡಿಯಾ ಕೀಗಳು</value></data>
+  <data name="Devices_DriverTakes_SystemKeys" xml:space="preserve"><value>ಪವರ್ ಮತ್ತು ಸ್ಲೀಪ್ ಕೀಗಳು</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>ಒಂದು ಗೇಮ್ ಕಂಟ್ರೋಲರ್</value></data>
+  <data name="Devices_DriverTakes_VendorControls" xml:space="preserve"><value>ತಯಾರಕರ ಸಾಫ್ಟ್‌ವೇರ್‌ಗೆ ಅದರ ಸಂಪರ್ಕ</value></data>
+  <data name="Devices_DriverTakes_Other" xml:space="preserve"><value>ಅದೇ ಸಂಪರ್ಕದಲ್ಲಿರುವ ಇತರ ನಿಯಂತ್ರಣಗಳು</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಅಥವಾ ಮೌಸ್</value></data>
+  <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>ಮೌಸ್ ಅಥವಾ ಟಚ್‌ಪ್ಯಾಡ್</value></data>
+  <data name="Devices_DriverKeepNote_Format" xml:space="preserve"><value>ಬದಲಾವಣೆಯ ನಂತರ PadForge ಅದನ್ನು ಉಳಿಸಿಕೊಳ್ಳಬೇಕೇ ಎಂದು ಕೇಳುತ್ತದೆ, ಮತ್ತು {0} ಸೆಕೆಂಡ್‌ನೊಳಗೆ ಯಾರೂ ಉತ್ತರಿಸದಿದ್ದರೆ ಕೀಬೋರ್ಡ್ ಅನ್ನು Windows ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Devices_DriverKeepNote_Mouse_Format" xml:space="preserve"><value>ಬದಲಾವಣೆಯ ನಂತರ PadForge ಅದನ್ನು ಉಳಿಸಿಕೊಳ್ಳಬೇಕೇ ಎಂದು ಕೇಳುತ್ತದೆ, ಮತ್ತು {0} ಸೆಕೆಂಡ್‌ನೊಳಗೆ ಯಾರೂ ಉತ್ತರಿಸದಿದ್ದರೆ ಮೌಸ್ ಅನ್ನು Windows ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Devices_TouchpadKeepNote_Format" xml:space="preserve"><value>ಬದಲಾವಣೆಯ ನಂತರ PadForge ಅದನ್ನು ಉಳಿಸಿಕೊಳ್ಳಬೇಕೇ ಎಂದು ಕೇಳುತ್ತದೆ, ಮತ್ತು {0} ಸೆಕೆಂಡ್‌ನೊಳಗೆ ಯಾರೂ ಉತ್ತರಿಸದಿದ್ದರೆ ಟಚ್‌ಪ್ಯಾಡ್ ಅನ್ನು Windows ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>ಈ ಕೀಬೋರ್ಡ್ ಅನ್ನು PadForge ನಲ್ಲಿ ಉಳಿಸಿಕೊಳ್ಳಬೇಕೇ?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>ಈ ಮೌಸ್ ಅನ್ನು PadForge ನಲ್ಲಿ ಉಳಿಸಿಕೊಳ್ಳಬೇಕೇ?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>ಈ ಟಚ್‌ಪ್ಯಾಡ್ ಅನ್ನು PadForge ನಲ್ಲಿ ಉಳಿಸಿಕೊಳ್ಳಬೇಕೇ?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>{0} ನೊಂದಿಗೆ Windows ಇನ್ನು ಟೈಪ್ ಮಾಡುವುದಿಲ್ಲ. ನೀವು ಹೀಗೆ ಬಯಸಿರದಿದ್ದರೆ, ಏನೂ ಮಾಡಬೇಡಿ, ಅದು ಮರಳುತ್ತದೆ.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>{0} ನೊಂದಿಗೆ Windows ಇನ್ನು ಪಾಯಿಂಟರ್ ಚಲಿಸುವುದಿಲ್ಲ. ನೀವು ಹೀಗೆ ಬಯಸಿರದಿದ್ದರೆ, ಏನೂ ಮಾಡಬೇಡಿ, ಅದು ಮರಳುತ್ತದೆ.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>{0} ನೊಂದಿಗೆ Windows ಇನ್ನು ಪಾಯಿಂಟರ್ ಚಲಿಸುವುದಿಲ್ಲ. ನೀವು ಹೀಗೆ ಬಯಸಿರದಿದ್ದರೆ, ಏನೂ ಮಾಡಬೇಡಿ, ಅದು ಮರಳುತ್ತದೆ.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>ಹಿಂತಿರುಗಿಸಲು {0} ಸೆಕೆಂಡ್</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>ಹಿಂತಿರುಗಿಸಲು {0} ಸೆಕೆಂಡ್</value></data>
+  <data name="Devices_DriverKeep" xml:space="preserve"><value>ಉಳಿಸಿಕೊಳ್ಳಿ</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>ಹಿಂತಿರುಗಿಸಿ</value></data>
+  <data name="Status_DriverBindOthersPluggedIn_Keyboard" xml:space="preserve"><value>ಈ ಮಾದರಿಯ ಇತರ ಕೀಬೋರ್ಡ್‌ಗಳನ್ನು ಮೊದಲು ಅನ್‌ಪ್ಲಗ್ ಮಾಡಿ. ಪ್ಲಗ್ ಮಾಡಿರುವ ಎಲ್ಲವನ್ನೂ Windows ಒಮ್ಮೆಲೇ PadForge ನ ಡ್ರೈವರ್‌ಗೆ ಸರಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರತಿಯೊಂದರಿಂದ ಟೈಪ್ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳದ ಕಾರಣ {0} ಮತ್ತೆ ತನ್ನ Windows ಡ್ರೈವರ್‌ನಲ್ಲಿದೆ.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0} ಅನ್ನು ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>ಈಗ PadForge ಮಾತ್ರ {0} ಅನ್ನು ಓದುತ್ತದೆ.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge ಗೆ Windows ನಿಂದ {0} ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} ಮತ್ತೆ Windows ನೊಂದಿಗೆ ಇದೆ.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} ಅನ್ನು Windows ಗೆ ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳದ ಕಾರಣ {0} ಮತ್ತೆ Windows ನೊಂದಿಗೆ ಇದೆ.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge ಗೆ {0} ಅನ್ನು ಓದಲಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು Windows ಗೆ ಮರಳಿದೆ.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>ಟಚ್‌ಪ್ಯಾಡ್ ಅನ್ನು PadForge ನಲ್ಲಿ ಮಾತ್ರ ಬಳಸಲು HidHide ಸ್ಥಾಪಿಸಿ.</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>ಟಚ್‌ಪ್ಯಾಡ್ ಅನ್ನು PadForge ನಲ್ಲಿ ಮಾತ್ರ ಬಳಸಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆಟಗಳಿಂದ ಸಾಧನಗಳನ್ನು ಮರೆಮಾಡಿ ಆನ್ ಮಾಡಿ.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>ಟಚ್‌ಪ್ಯಾಡ್ ಅನ್ನು PadForge ನಲ್ಲಿ ಮಾತ್ರ ಬಳಸಲು ಎಂಜಿನ್ ಪ್ರಾರಂಭಿಸಿ.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>ಈ ಸಾಧನ ಮತ್ತು ಅದರ ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆಗೆದುಹಾಕಿ</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>ಸಾಧನ ತೆಗೆದುಹಾಕಿ</value></data>
   <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} ಅನ್ನು ಸಾಧನ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ ಮತ್ತು ಅದರ ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮರೆತುಹೋಗುತ್ತವೆ.</value></data>
@@ -1764,6 +1830,7 @@
   <data name="Pad_ForceFeedback_RouteGameSense" xml:space="preserve"><value>ಕಂಪನವು SteelSeries GG ಯಲ್ಲಿನ ಸ್ಪರ್ಶ ಹ್ಯಾಂಡ್ಲರ್ ಮೂಲಕ ಪ್ಲೇ ಆಗುತ್ತದೆ.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseShared" xml:space="preserve"><value>SteelSeries GG ಎಲ್ಲಾ ಸ್ಪರ್ಶ Rival ಗಳನ್ನು ಒಮ್ಮೆಲೇ ನಡೆಸುತ್ತದೆ, ಆದ್ದರಿಂದ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ {0} ರಲ್ಲಿರುವುದು ಅವುಗಳ ಕಂಪನವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_ForceFeedback_RouteGameSenseWaiting" xml:space="preserve"><value>SteelSeries GG ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ. GG ಚಾಲನೆಯಾದ ನಂತರ ಕಂಪನ ಪ್ಲೇ ಆಗುತ್ತದೆ.</value></data>
+  <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>SteelSeries GG ಚಾಲನೆಯಲ್ಲಿದೆ ಮತ್ತು PadForge ಗೆ ಉತ್ತರಿಸುತ್ತಿಲ್ಲ. ಅದು ಉತ್ತರಿಸಿದ ತಕ್ಷಣ ರಂಬಲ್ ಪ್ಲೇ ಆಗುತ್ತದೆ.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>ಕಂಪನವು Razer Synapse ಮೂಲಕ ನಿಮ್ಮ Razer Sensa HD ಸಾಧನಗಳಲ್ಲಿ ಪ್ಲೇ ಆಗುತ್ತದೆ.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Razer Synapse 4 ನಲ್ಲಿ Sensa HD Haptics ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ. Synapse ನಲ್ಲಿ ಸಾಧನದ Haptic Source ಅನ್ನು Sensa HD Games ಗೆ ಹೊಂದಿಸಿ.</value></data>
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>ಎಡ ಟ್ರಿಗರ್</value></data>
@@ -1794,6 +1861,7 @@
   <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ಪ್ಲೇಯರ್ ಸಂಖ್ಯೆಗೆ ಹೊಂದಿಸಿದಾಗ, ಪ್ಯಾಡ್ ನಿಷ್ಕ್ರಿಯವಾಗಿರುವಾಗ ತನ್ನ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ಲೇಯರ್ ಗುರುತನ್ನು ತೋರಿಸುತ್ತದೆ: ಲೈಟ್ ಬಾರ್‌ನಲ್ಲಿ Sony ಪ್ಲೇಯರ್ ಬಣ್ಣ (1 ನೀಲಿ, 2 ಕೆಂಪು, 3 ಹಸಿರು, 4 ಗುಲಾಬಿ) ಮತ್ತು DualSense ನಲ್ಲಿ ಹೊಂದುವ ಪ್ಲೇಯರ್ ಸೂಚಕ ದೀಪಗಳು. ಒಂದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ರತಿ ಸಾಧನವೂ ಅದೇ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಆಟವು ಬೆಳಕನ್ನು ಬರೆದಾಗಲೆಲ್ಲಾ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ಇಲ್ಲಿ ಹೊಂದಿಸಿದ ಬೇರೆ ಯಾವುದೇ ಮೋಡ್ ಪ್ಲೇಯರ್ ಬಣ್ಣವನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ, ಮತ್ತು ಆಫ್ ಬೆಳಕನ್ನು ಸಂಪೂರ್ಣ ಕತ್ತಲಾಗಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ DualSense ಲೈಟ್ ಬಾರ್ ಹೊಂದಿರುವ ಅದೇ ಮೋಡ್‌ಗಳಲ್ಲಿ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ, ಈ ಕಂಟ್ರೋಲರ್‌ಗೆ ಮಾತ್ರ ಇಲ್ಲಿ ಹೊಂದಿಸಲಾಗುತ್ತದೆ. PlayStation ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ, ಲೈಟ್ ಬಾರ್ ಬರೆಯುವ ಆಟವು DualSense ನಲ್ಲಿ ಮಾಡುವಂತೆಯೇ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ಈ ಸಾಧನದ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸಿ</value></data>
+  <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ಬೆಳಕಿನ ನಿಯಂತ್ರಣ</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ಆಫ್ ಮಾಡಿದರೆ ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುವುದು ನಿಲ್ಲುತ್ತದೆ. ತಯಾರಕರ ಸಾಲು, ಅಥವಾ ಅದೇ ಸಾಫ್ಟ್‌ವೇರ್ ಮೂಲಕ ಬೆಳಗುವ ಅದೇ ಬಗೆಯ ಮತ್ತೊಂದು ಸಾಧನ, ಇನ್ನೂ ಅದರ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸಬಹುದು. ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ Set Chroma Color ಮ್ಯಾಕ್ರೋ ಇನ್ನೂ Razer ಸಾಧನಕ್ಕೆ ಬಣ್ಣ ಹಚ್ಚುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>ಬೆಳಕಿನ ಹಿಡಿತ</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>ಬಣ್ಣಗಳು ಮಾತ್ರ</value></data>
@@ -1804,9 +1872,25 @@
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. ಅದು ಬೆಳಗಿರುವಾಗ ತಾನಾಗಿಯೇ ದೀಪಗಳನ್ನು ಮಂದಗೊಳಿಸುವುದಿಲ್ಲ.</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. ಅದು ಬೆಳಗಿರುವಾಗ ಅದರ ಆನ್-ಬೋರ್ಡ್ ಮೆಮೊರಿ ಮೋಡ್ ಆಫ್ ಆಗಿರುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. ಬದಲಾಗುವ ಬಣ್ಣಗಳು ಅದರ Dynamic Lighting ಇಂಟರ್ಫೇಸ್ ಮೂಲಕ ಹೋಗುತ್ತವೆ. ಬೆಳಕು ಬದಲಾಗದಿದ್ದರೆ ಆ ಇಂಟರ್ಫೇಸ್ ಆನ್ ಮಾಡಿ: ಕೆಲವು ಲ್ಯಾಪ್‌ಟಾಪ್‌ಗಳಲ್ಲಿ ಇದನ್ನು BIOS ನಲ್ಲಿ, ಕೆಲವರಲ್ಲಿ ತಯಾರಕರ ಲೈಟಿಂಗ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಅಥವಾ ಹಾಟ್‌ಕೀ ಮೂಲಕ ಮಾಡಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. Windows Dynamic Lighting ತನ್ನ Dynamic Lighting ಇಂಟರ್ಫೇಸ್ ಅನ್ನು ಹಿಡಿದಿಟ್ಟುಕೊಂಡಿದೆ, ಆದ್ದರಿಂದ ಬದಲಾಗುವ ಬಣ್ಣಗಳು ಅದನ್ನು ತಲುಪುವುದಿಲ್ಲ. Windows ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ಸಾಧನಕ್ಕೆ Windows Dynamic Lighting ಆಫ್ ಮಾಡಿ, ಆಗ PadForge ಅವುಗಳನ್ನು ಅಲ್ಲಿಗೆ ಕಳುಹಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. ಅದು ಪ್ರತಿ ಚಿತ್ರವನ್ನು ತನ್ನದೇ ಮೆಮೊರಿಯಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಬಣ್ಣ ಚಕ್ರ ಅಥವಾ ಧ್ವನಿಯನ್ನು ಅನುಸರಿಸುವ ಬಣ್ಣಗಳಂತಹ ಬದಲಾಗುವ ಬಣ್ಣಗಳು ತೋರಿಸುವುದಿಲ್ಲ. ಬದಲಾಗದ ಬಣ್ಣ ತೋರಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. ಬಣ್ಣ ಚಕ್ರ ಅಥವಾ ಧ್ವನಿಯನ್ನು ಅನುಸರಿಸುವ ಬಣ್ಣಗಳಂತಹ ಬದಲಾಗುವ ಬಣ್ಣಗಳು ಅದನ್ನು ತಲುಪುವುದಿಲ್ಲ. ಬದಲಾಗದ ಬಣ್ಣ ತಲುಪುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>ಬಣ್ಣಗಳು ನೇರವಾಗಿ {0} ಗೆ ಹೋಗುತ್ತವೆ. ಅದು ಪ್ರತಿ ಚಿತ್ರವನ್ನು ತನ್ನದೇ ಮೆಮೊರಿಯಲ್ಲಿ ಸಂಗ್ರಹಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಬಣ್ಣ ಚಕ್ರ ಅಥವಾ ಧ್ವನಿಯನ್ನು ಅನುಸರಿಸುವ ಬಣ್ಣಗಳಂತಹ ಬದಲಾಗುವ ಬಣ್ಣಗಳು ತೋರಿಸುವುದಿಲ್ಲ. ಬದಲಾಗದ ಬಣ್ಣ ತೋರಿಸುತ್ತದೆ. ಮೊದಲ ಚಿತ್ರ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಉಳಿಸಿದ ಎಫೆಕ್ಟ್‌ಗಳ ಮೇಲೆ ಬರೆಯುತ್ತದೆ, ಮತ್ತು ಹಳೆಯವು ಮರಳುವುದಿಲ್ಲ.</value></data>
+  <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>{0} ನಲ್ಲಿ ಸೀರಿಯಲ್ ಸಾಧನ</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>ಈ ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡಿದೆ ಆದರೆ PadForge ನ ಬಣ್ಣಗಳನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ. PadForge ಪ್ರತಿ ನಿಮಿಷ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows ಈ ಸಾಧನವನ್ನು ಕೀಬೋರ್ಡ್ ಅಥವಾ ಮೌಸ್ ಆಗಿ ಹಿಡಿದಿದೆ ಮತ್ತು ಅದರ ಬಣ್ಣಗಳನ್ನು ಹೊಂದಿಸುವ ವರದಿಯನ್ನು ನಿರಾಕರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ PadForge ಗೆ Windows ನಲ್ಲಿ ಅದನ್ನು ಬೆಳಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>ಬೇರೊಂದು ಪ್ರೋಗ್ರಾಂ ಈ ಸಾಧನವನ್ನು ತೆರೆದಿದೆ, ಆದ್ದರಿಂದ PadForge ಗೆ ಅದನ್ನು ಬೆಳಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಆ ಪ್ರೋಗ್ರಾಂ ಮುಚ್ಚಿದ ತಕ್ಷಣ PadForge ಅದನ್ನು ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>ಈ ಸಾಧನ ಇನ್ನೂ ಉತ್ತರಿಸಿಲ್ಲ. ಅದು ಎಚ್ಚರಗೊಂಡ ನಂತರ ಅದರ ಬಣ್ಣಗಳು ತೋರಿಸುತ್ತವೆ.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>ಬಣ್ಣಗಳು {0} ಮೂಲಕ ಹೋಗುತ್ತವೆ.</value></data>
   <data name="Pad_Lighting_RouteThroughOrDirect" xml:space="preserve"><value>ಬಣ್ಣಗಳು {0} ಮೂಲಕ ಹೋಗುತ್ತವೆ, ಅದು ಈ ಬಗೆಯ ಪ್ರತಿ ಸಾಧನವನ್ನು ಒಮ್ಮೆಲೇ ಬೆಳಗಿಸುತ್ತದೆ. {0} ಚಾಲನೆಯಲ್ಲಿಲ್ಲದಿದ್ದಾಗ PadForge ಈ ಸಾಧನವನ್ನು ತಾನೇ ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteLeftToProgram" xml:space="preserve"><value>{0} ಚಾಲನೆಯಲ್ಲಿರುವಾಗ ಅದು ಈ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ. {0} ಚಾಲನೆಯಲ್ಲಿಲ್ಲದಿದ್ದಾಗ PadForge ಅದನ್ನು ತಾನೇ ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>ಬಣ್ಣಗಳು OpenRGB ನ SDK Server ಮೂಲಕ ಹೋಗುತ್ತವೆ. OpenRGB ಚಾಲನೆಯಲ್ಲಿಲ್ಲದಿದ್ದಾಗ PadForge ಈ ಸಾಧನವನ್ನು ತಾನೇ ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>ಬಣ್ಣಗಳು OpenRGB ನ SDK Server ಮೂಲಕ ಹೋಗುತ್ತವೆ.</value></data>
+  <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB ಈ ಸಾಧನವನ್ನು ಹಿಡಿದಿದೆ ಮತ್ತು ಅದಕ್ಕೆ Direct ಮೋಡ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದರ ಬೆಳಕು OpenRGB ಬಳಿಯೇ ಉಳಿಯುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB ಚಾಲನೆಯಲ್ಲಿದೆ ಮತ್ತು ಅದರ SDK Server ಪೋರ್ಟ್ {0} ನಲ್ಲಿ ಉತ್ತರಿಸುತ್ತಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ಈ ಸಾಧನವನ್ನು OpenRGB ಗೆ ಬಿಡುತ್ತದೆ. OpenRGB ನಲ್ಲಿ SDK Server ಆನ್ ಮಾಡಿ, ಆಗ PadForge ಅದರ ಮೂಲಕ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE ತನ್ನ SDK ಆಫ್ ಮಾಡಿ ಚಾಲನೆಯಲ್ಲಿದೆ. iCUE ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ iCUE SDK ಆನ್ ಮಾಡಿ, ಆಗ PadForge ಅದರ ಮೂಲಕ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} ಚಾಲನೆಯಲ್ಲಿದೆ ಮತ್ತು PadForge ಗೆ ತನ್ನ ಸಾಧನಗಳನ್ನು ಬೆಳಗಿಸಲು ಬಿಡಲಿಲ್ಲ. PadForge ಕೇಳುತ್ತಲೇ ಇರುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} ಈ ಬಗೆಯ ಪ್ರತಿ ಸಾಧನವನ್ನು ಒಮ್ಮೆಲೇ ಬೆಳಗಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ {1} ರಲ್ಲಿರುವುದು ಅವುಗಳ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} ಈ ಬಗೆಯ ಪ್ರತಿ ಸಾಧನವನ್ನು ಒಮ್ಮೆಲೇ ಬೆಳಗಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ {2} ರಲ್ಲಿರುವ {1} ಸಾಲು ಅವುಗಳ ಬಣ್ಣವನ್ನು ಹೊಂದಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_RouteOtherController" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ {0} ಸಹ ಈ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ, ಮತ್ತು ಅದರ ಬಣ್ಣ ತೋರಿಸುತ್ತದೆ.</value></data>
@@ -1822,6 +1906,9 @@
   <data name="Pad_Lighting_VendorRowExamples_Chroma" xml:space="preserve"><value>ಹೆಡ್‌ಸೆಟ್‌ಗಳು, ಮೌಸ್‌ಪ್ಯಾಡ್‌ಗಳು ಮತ್ತು Chroma Link ಪಟ್ಟಿಗಳು</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>ಹೆಡ್‌ಸೆಟ್‌ಗಳು, ಮೌಸ್‌ಪ್ಯಾಡ್‌ಗಳು ಮತ್ತು ಸ್ಪೀಕರ್‌ಗಳು</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>ಹೆಡ್‌ಸೆಟ್‌ಗಳು</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Aura" xml:space="preserve"><value>ಮದರ್‌ಬೋರ್ಡ್‌ಗಳು, ಗ್ರಾಫಿಕ್ಸ್ ಕಾರ್ಡ್‌ಗಳು ಮತ್ತು ಮೆಮೊರಿ</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_MysticLight" xml:space="preserve"><value>ಮದರ್‌ಬೋರ್ಡ್‌ಗಳು ಮತ್ತು ಗ್ರಾಫಿಕ್ಸ್ ಕಾರ್ಡ್‌ಗಳು</value></data>
+  <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ಮೌಸ್‌ಪ್ಯಾಡ್‌ಗಳು, ಹೆಡ್‌ಸೆಟ್‌ಗಳು ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಸ್ಟ್ಯಾಂಡ್‌ಗಳು</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ಆಟಗಳು ಬೆಳಕನ್ನು ಬರೆದಾಗಲೆಲ್ಲಾ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>ಹೆಕ್ಸ್</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ಆರು-ಅಂಕಿಯ ಹೆಕ್ಸ್ ಬಣ್ಣ (RRGGBB ಅಥವಾ #RRGGBB) ನಮೂದಿಸಿ, ಅನ್ವಯಿಸಲು Enter ಒತ್ತಿ ಅಥವಾ ಹೊರಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
@@ -1893,11 +1980,98 @@
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>ಅವಧಿ</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>ಪ್ರಕಾಶಮಾನತೆ</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>ಪರದೆಯ ಬಣ್ಣ</value></data>
+  <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>ನಿಮ್ಮ ಪರದೆಯ ಮೇಲಿನ ಬಣ್ಣಗಳನ್ನು ಅನುಸರಿಸುತ್ತದೆ. ಸಾಧನವೊಂದು ಈ ಮೋಡ್ ಬಳಸುವಾಗ, PadForge Windows ನಿಂದ ಸಿದ್ಧ ಚಿತ್ರವನ್ನು ಓದುತ್ತದೆ. ಅದರಲ್ಲಿ ಯಾವುದನ್ನೂ ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ ಮತ್ತು ಯಾವುದೇ ಆಟದಲ್ಲಿ ಏನನ್ನೂ ಬದಲಾಯಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ</value></data>
+  <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>ಪ್ರಾಥಮಿಕ ಡಿಸ್‌ಪ್ಲೇ</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ {0} (ಸಂಪರ್ಕಿಸಿಲ್ಲ)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>ಪರದೆಯ ಪ್ರದೇಶ</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>ಇಡೀ ಪರದೆ</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>ಮೇಲಿನ ಎಡ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>ಮೇಲೆ</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>ಮೇಲಿನ ಬಲ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>ಎಡ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>ಮಧ್ಯ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>ಬಲ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>ಕೆಳಗಿನ ಎಡ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>ಕೆಳಗೆ</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>ಕೆಳಗಿನ ಬಲ</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>ಕಸ್ಟಮ್</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>ಎಡ ಅಂಚು</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>ಮೇಲಿನ ಅಂಚು</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>ಅಗಲ</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>ಎತ್ತರ</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>ಬಣ್ಣ</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>ಅತ್ಯಂತ ಸಾಮಾನ್ಯ ಬಣ್ಣ</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>ಸರಾಸರಿ ಬಣ್ಣ</value></data>
+  <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>ಸ್ಯಾಚುರೇಶನ್</value></data>
+  <data name="Pad_Lighting_ScreenSmoothing" xml:space="preserve"><value>ಸ್ಮೂತಿಂಗ್</value></data>
+  <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>ಪರದೆಯನ್ನು ಈ ಸಾಧನದ ಲೈಟ್‌ಗಳಾದ್ಯಂತ ಹರಡಿ</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ಸದ್ಯಕ್ಕೆ ಪರದೆಯನ್ನು ಹಿಡಿದಿಟ್ಟುಕೊಂಡಿದೆ, ಆದ್ದರಿಂದ ಲೈಟ್ ತನ್ನ ಕೊನೆಯ ಬಣ್ಣವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>ಈ PC ಯಲ್ಲಿ PadForge ಗೆ ಈಗ ಪರದೆಯನ್ನು ಓದಲಾಗುತ್ತಿಲ್ಲ ಮತ್ತು ಅದು ಪ್ರಯತ್ನಿಸುತ್ತಲೇ ಇದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಉಳಿಸಿ ಕಾರಣವನ್ನು ದಾಖಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>ಪರದೆಯ ಪ್ರದೇಶ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>ಎಡ ಅಂಚು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>ಮೇಲಿನ ಅಂಚು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>ಅಗಲ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>ಎತ್ತರ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>ಬಣ್ಣ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>ಸ್ಯಾಚುರೇಶನ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>ಸ್ಮೂತಿಂಗ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>ಪ್ಯಾಲೆಟ್</value></data>
   <data name="Pad_Lighting_ColorCycleSmooth" xml:space="preserve"><value>ಪ್ಯಾಲೆಟ್ ಬಣ್ಣಗಳ ನಡುವೆ ಮೃದುವಾಗಿ ಬೆರೆಸಿ</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>ಬಣ್ಣ ಸೇರಿಸಿ</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>ಪ್ಯಾಲೆಟ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>ಪ್ರಸ್ತುತ ಪ್ಯಾಲೆಟ್ ಅನ್ನು ನಾಲ್ಕು ಡೀಫಾಲ್ಟ್ ಬಣ್ಣಗಳಿಂದ (ಕೆಂಪು, ಹಸಿರು, ನೀಲಿ, ಹಳದಿ) ಬದಲಾಯಿಸಿ.</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>ಕೀ ಬಣ್ಣಗಳು</value></data>
+  <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED ಸ್ಟ್ರಿಪ್‌ಗಳು</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>ಪ್ರತಿ ಅಡ್ರೆಸೇಬಲ್ ಹೆಡರ್ ಎಷ್ಟು LED ಗಳನ್ನು ನಡೆಸುತ್ತದೆ. ಸಂಖ್ಯೆ ನೀಡಿದರೆ ಪ್ರತಿ LED ತನ್ನದೇ ಬಣ್ಣ ಪಡೆಯುತ್ತದೆ. 0 ಆಗಿದ್ದರೆ ಹೆಡರ್ ಸಂಖ್ಯೆ ಇಲ್ಲದೆ ಬೆಳಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>ಹೆಡರ್ {0}</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>ಈ ಹೆಡರ್‌ಗೆ ಜೋಡಿಸಿರುವುದರ ಮೇಲಿನ LED ಗಳ ಸಂಖ್ಯೆ. ನಿಮಗೆ ತಿಳಿಯದಿದ್ದರೆ 0 ಆಗಿಯೇ ಬಿಡಿ.</value></data>
+  <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>ಪ್ರತಿ ಹೆಡರ್‌ನ LED ಸಂಖ್ಯೆಯನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>ವಲಯ ಬಣ್ಣಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>ಚಿತ್ರದ ಮೇಲೆ ಕೀಗಳನ್ನು ಆರಿಸಿ ಅಥವಾ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಒತ್ತಿ, ಮತ್ತು ಅವಕ್ಕೆ ಬಣ್ಣ ನೀಡಿ. ಪ್ರತಿ ಶಿಫ್ಟ್ ಲೇಯರ್‌ಗೆ ತನ್ನದೇ ಬಣ್ಣಗಳಿರಬಹುದು, ಲೇಯರ್ ತೊಡಗಿರುವಾಗ ಅವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>ವಲಯಗಳನ್ನು ಆರಿಸಿ ಮತ್ತು ಅವಕ್ಕೆ ಬಣ್ಣ ನೀಡಿ. ಪ್ರತಿ ಶಿಫ್ಟ್ ಲೇಯರ್‌ಗೆ ತನ್ನದೇ ಬಣ್ಣಗಳಿರಬಹುದು, ಲೇಯರ್ ತೊಡಗಿರುವಾಗ ಅವನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಲೇಯರ್‌ನಿಂದ ಬಣ್ಣಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>ಇತರೆ ಬೆಳಕುಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>ತಮ್ಮದೇ ಬಣ್ಣವಿಲ್ಲದ ಲೈಟ್‌ಗಳು ಈ ಲೇಯರ್‌ನಲ್ಲಿ ತೋರಿಸುವ ಬಣ್ಣ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>{0} ಲೇಯರ್ ಬಣ್ಣಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>ಲೈಟ್‌ಬಾರ್‌ನಂತೆಯೇ</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>ಆಫ್</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>ಒಂದು ಬಣ್ಣ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>ಲೈಟ್‌ಗಳನ್ನು ಆರಿಸಲು ಕೀಗಳನ್ನು ಒತ್ತಿ, ಮತ್ತು ಆರಿಸಿದ ಕೀಯನ್ನು ಮತ್ತೊಮ್ಮೆ ಒತ್ತಿದರೆ ಅದು ತೆರವಾಗುತ್ತದೆ. Ctrl+Tab ಮುಂದೆ ಸಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>ಯಾವುದೇ ಲೈಟ್ ಆರಿಸಿಲ್ಲ. ಲೈಟ್‌ಗಳನ್ನು ಆರಿಸಲು ಚಿತ್ರದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ ಅಥವಾ ಎಳೆಯಿರಿ.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>ಆಯ್ಕೆ: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>ಎಲ್ಲಾ ಕೀಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>ಸಂಖ್ಯೆ ಸಾಲು</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>F ಕೀಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberPad" xml:space="preserve"><value>ನಂಬರ್ ಪ್ಯಾಡ್</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>ಬಾಣದ ಕೀಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>ಅಂಚು</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>ಅಂಚು {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>ಲೋಗೋ</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>ಸ್ಥಿತಿ</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>ಗೇಮ್ ಮೋಡ್</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Fan" xml:space="preserve"><value>ಫ್ಯಾನ್</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>ಎಲ್ಲಾ ಬೆಳಕುಗಳು</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>ಆಯ್ಕೆ ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>ಕೀಗಳನ್ನು ಒತ್ತಿ ಆಯ್ಕೆ ಮಾಡಿ</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>ಆನ್ ಇರುವಾಗ, ಚಿತ್ರ ಫೋಕಸ್‌ನಲ್ಲಿರುವಾಗ ಒತ್ತಿದ ಕೀ ಅದರ ಲೈಟ್‌ಗಳನ್ನು ಆರಿಸುತ್ತದೆ, ಮತ್ತೆ ಒತ್ತಿದರೆ ಅವು ತೆರವಾಗುತ್ತವೆ. Ctrl+Tab ಚಿತ್ರದಿಂದ ಹೊರಹೋಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>ಬಣ್ಣ ಅನ್ವಯಿಸಿ</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>ಆರಿಸಿದ ಲೈಟ್‌ಗಳಿಗೆ ಮೇಲಿನ ಬಣ್ಣ ನೀಡಿ.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>ಬಣ್ಣ ತೆಗೆದುಹಾಕಿ</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>ಈ ಲೇಯರ್‌ನಲ್ಲಿ ಆರಿಸಿದ ಲೈಟ್‌ಗಳ ಬಣ್ಣಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಆಗ ಅವು ಇತರೆ ಬೆಳಕುಗಳು ಹೇಳುವುದನ್ನು ತೋರಿಸುತ್ತವೆ.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>ಎಲ್ಲಾ ಬಣ್ಣಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>ಈ ಲೇಯರ್‌ನಿಂದ ಪ್ರತಿ ಬಣ್ಣವನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಇತರೆ ಬೆಳಕುಗಳು ಅನ್ನು ಲೇಯರ್ ಪ್ರಾರಂಭವಾಗುವ ಸ್ಥಿತಿಗೆ ಮರಳಿ ಹೊಂದಿಸಿ.</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>ಕೀ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>ವಲಯ {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>ಬೆಳಕು {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {2} ನಿಂದ {1}</value></data>
   <data name="Pad_Lighting_InputHold" xml:space="preserve"><value>ಪಲ್ಸ್ ಹಿಡಿತ</value></data>
   <data name="Pad_Lighting_InputDecay" xml:space="preserve"><value>ಪಲ್ಸ್ ಕ್ಷೀಣತೆ</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>ಪ್ರೀಸೆಟ್</value></data>
@@ -2240,6 +2414,7 @@
   <data name="Curve_SCurve" xml:space="preserve"><value>S-ವಕ್ರರೇಖೆ</value></data>
   <data name="Curve_Delay" xml:space="preserve"><value>ವಿಳಂಬ</value></data>
   <data name="Curve_Custom" xml:space="preserve"><value>ಕಸ್ಟಮ್</value></data>
+  <data name="CurveEditor_PointFormat" xml:space="preserve"><value>ಬಿಂದು {0} (ಒಟ್ಟು {1}), ಇನ್‌ಪುಟ್ {2}%, ಔಟ್‌ಪುಟ್ {3}%</value></data>
   <data name="Pad_CalibrateCenter" xml:space="preserve"><value>ಕೇಂದ್ರವನ್ನು ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ</value></data>
   <data name="Pad_Sticks_Section_CenterPoint" xml:space="preserve"><value>ಕೇಂದ್ರ ಬಿಂದು</value></data>
   <data name="Pad_Stick_Center" xml:space="preserve"><value>ಕೇಂದ್ರ</value></data>
@@ -3232,6 +3407,7 @@
   <data name="Profiles_NoSlots" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್‌ಗಳಿಲ್ಲ</value></data>
   <data name="Profiles_DropToImport" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಆಮದು ಮಾಡಲು ಬಿಡಿ</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>ಇಲ್ಲಿ ಪ್ರೊಫೈಲ್ ಫೈಲ್ ಬಿಡಿ</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows ಅಥವಾ DSX</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>ಹೊಸ ಪ್ರೊಫೈಲ್</value></data>
   <data name="Profiles_SaveAs" xml:space="preserve"><value>ಹೀಗೆ ಉಳಿಸು…</value></data>
   <data name="Profiles_SaveHere" xml:space="preserve"><value>ಪ್ರಸ್ತುತ ಸೆಟಪ್ ಅನ್ನು ಇಲ್ಲಿ ಉಳಿಸಿ</value></data>
@@ -3282,6 +3458,19 @@
   <data name="FileDialog_SelectWhitelist" xml:space="preserve"><value>ವೈಟ್‌ಲಿಸ್ಟ್ ಮಾಡಲು ಅಪ್ಲಿಕೇಶನ್ ಆಯ್ಕೆಮಾಡಿ</value></data>
   <data name="FileDialog_SelectGameExe" xml:space="preserve"><value>ಗೇಮ್ ಎಕ್ಸಿಕ್ಯೂಟಬಲ್ ಆಯ್ಕೆಮಾಡಿ</value></data>
   <data name="FileDialog_ExeFilter" xml:space="preserve"><value>ಎಕ್ಸಿಕ್ಯೂಟಬಲ್‌ಗಳು (*.exe)|*.exe|ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು (*.*)|*.*</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge ಪ್ರೊಫೈಲ್ (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂಗಳು (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>ಆಡಿಯೊ ಫೈಲ್‌ಗಳು ಮತ್ತು ಧ್ವನಿ ಪ್ಯಾಕೇಜ್‌ಗಳು|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|ಧ್ವನಿ ಪ್ಯಾಕೇಜ್‌ಗಳು (*.pfsounds)|*.pfsounds|ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>ಆಡಿಯೊ ಫೈಲ್‌ಗಳು|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>PadForge ಧ್ವನಿ ಪ್ಯಾಕೇಜ್‌ಗಳು (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>PadForge ಐಕಾನ್ ಪ್ಯಾಕೇಜ್‌ಗಳು (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>AutoEq ಪ್ರೊಫೈಲ್ (*.txt)|*.txt|ಎಲ್ಲಾ ಫೈಲ್‌ಗಳು (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>ಚಿತ್ರಗಳು ಮತ್ತು ಐಕಾನ್ ಪ್ಯಾಕೇಜ್‌ಗಳು|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|ಐಕಾನ್ ಪ್ಯಾಕೇಜ್‌ಗಳು (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>PadForge ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್ ಬಟನ್‌ಗಳು (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro ಪ್ರೊಫೈಲ್ (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge ಕೀ ಲೈಟ್‌ಗಳು (*.json)|*.json</value></data>
 
   <!-- ═══ App-Level Messages ═══ -->
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: ಗಂಭೀರ ದೋಷ</value></data>
@@ -4074,6 +4263,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Common_Reset" xml:space="preserve">
     <value>ಮರುಹೊಂದಿಸು</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>ಮತ್ತೊಮ್ಮೆ ಟೈಪ್ ಮಾಡಿ</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>PadForge ಟಚ್‌ಪ್ಯಾಡ್</value>
   </data>
@@ -4383,6 +4573,34 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Handheld_NoDevice" xml:space="preserve"><value>ಮರೆಯಾದ ಬಟನ್‌ಗಳು ಆಫ್ ಆಗಿವೆ. ಮೊದಲು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್ PC ಬಟನ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} ಚಾಲನೆಯಲ್ಲಿದೆ. ನೀವು ಅದನ್ನು ನಿಲ್ಲಿಸುವವರೆಗೆ ಅದು ಈ ಬಟನ್‌ಗಳಿಗೆ ಇನ್ನೂ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>ರಫ್ತು ಮಾಡಿ…</value></data>
+  <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>ಕೀ ಲೈಟ್‌ಗಳನ್ನು ಮ್ಯಾಪ್ ಮಾಡಿ</value></data>
+  <data name="MapKeyLights_Title" xml:space="preserve"><value>ಕೀ ಲೈಟ್‌ಗಳನ್ನು ಮ್ಯಾಪ್ ಮಾಡಿ</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge ಒಂದು ಬಾರಿಗೆ ಒಂದು ಲೈಟ್ ಬೆಳಗಿಸುತ್ತದೆ. ಅದರ ಕೆಳಗಿನ ಕೀಯನ್ನು ಒತ್ತಿ.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>ಸಾಧನ:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>ಹೆಸರಿಸಿದ ಕೀಗಳು: {1} ರಲ್ಲಿ {0}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>ಈ ಸಾಧನದಲ್ಲಿ PadForge ಹೆಸರುಗಳನ್ನು ಕಲಿಯಬಹುದಾದ ಕೀ ಲೈಟ್‌ಗಳಿಲ್ಲ.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>ಪ್ರಾರಂಭಿಸಿ ಹೆಸರಿಲ್ಲದ ಮೊದಲ ಕೀ ಲೈಟ್ ಅನ್ನು ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>ಲೈಟ್ {0} ಬೆಳಗುತ್ತಿದೆ. ಅದರ ಕೆಳಗಿನ ಕೀಯನ್ನು ಒತ್ತಿ.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>ಲೈಟ್ {0} ಬೆಳಗುತ್ತಿದೆ ಮತ್ತು ಅದಕ್ಕೆ {1} ಎಂದು ಹೆಸರಿದೆ. ಮತ್ತೆ ಹೆಸರಿಸಲು ಅದರ ಕೆಳಗಿನ ಕೀಯನ್ನು ಒತ್ತಿ.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>ಪ್ರಾರಂಭಿಸಿ</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>ಹಿಂದೆ</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>ಬಿಟ್ಟುಬಿಡಿ</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>ಈ ಲೈಟ್ ಅನ್ನು ಹೆಸರಿಲ್ಲದೆ ಬಿಟ್ಟು ಮುಂದಿನದನ್ನು ಬೆಳಗಿಸಿ.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>ಮರೆತುಬಿಡಿ</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>ಬೆಳಗುತ್ತಿರುವ ಲೈಟ್‌ಗೆ ಕಲಿತ ಹೆಸರನ್ನು ತೆಗೆದುಹಾಕಿ.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>ನಿಲ್ಲಿಸಿ</value></data>
+  <data name="MapKeyLights_NoLightHint" xml:space="preserve"><value>ಲೈಟ್ ಇಲ್ಲವೇ? Windows Dynamic Lighting ಅಥವಾ ತಯಾರಕರ ಸಾಫ್ಟ್‌ವೇರ್ ಸಾಧನವನ್ನು ಹಿಡಿದಿರಬಹುದು.</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>ರಫ್ತು ಮಾಡಿ…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>ಆಮದು ಮಾಡಿ…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>ಎಲ್ಲವನ್ನೂ ಮರೆತುಬಿಡಿ</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>ಈ ಮಾದರಿಗೆ ಕಲಿತ ಪ್ರತಿ ಹೆಸರನ್ನು ತೆಗೆದುಹಾಕಿ.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>{0} ಹೆಸರುಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>{0} ಹೆಸರನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>{0} ಹೆಸರುಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>{0} ಹೆಸರನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>ಮತ್ತೊಂದು ಮಾದರಿ {1} ಗೆ {0} ಹೆಸರುಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>ಮತ್ತೊಂದು ಮಾದರಿ {1} ಗೆ {0} ಹೆಸರನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>ಆ ಫೈಲ್‌ನಲ್ಲಿ ಕೀ ಲೈಟ್ ಹೆಸರುಗಳಿಲ್ಲ.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>ಆಮದು ಮಾಡಿ…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>{0} ಬಟನ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>{0} ಬಟನ್ ಅನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.</value></data>
@@ -4684,6 +4902,13 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Workshop_Tr_FlickStickSurfaceNotSupported" xml:space="preserve"><value>ಅನಲಾಗ್ ಜೋಡಿ ಇಲ್ಲದ ಮೇಲ್ಮೈಯಲ್ಲಿ ಫ್ಲಿಕ್ ಸ್ಟಿಕ್ ಅನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ</value></data>
   <data name="Workshop_Tr_DeadZoneRadialResidual" xml:space="preserve"><value>ಡೆಡ್ ಜೋನ್ ತ್ರಿಜ್ಯಗಳು ಪ್ರತಿ ಅಕ್ಷಕ್ಕೆ ಅನ್ವಯಿಸುತ್ತವೆ, ತ್ರಿಜ್ಯೀಯವಾಗಿ ಅಲ್ಲ ({0})</value></data>
   <data name="Workshop_Tr_RotationNonlinearWithheld" xml:space="preserve"><value>ತಿರುಗಿಸಿದ ಅಕ್ಷಗಳಲ್ಲಿ ರೇಖೀಯವಲ್ಲದ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ತಡೆಹಿಡಿಯಲಾಗಿದೆ ({0})</value></data>
+  <data name="Workshop_Tr_GyroLaserPointer" xml:space="preserve"><value>Laser Pointer ಜೈರೋ ಅನ್ನು ಯಾ ಆಗಿ ಓದಲಾಗಿದೆ (PadForge ನಲ್ಲಿ ಲೇಸರ್ ಪಾಯಿಂಟರ್ ಪರಿವರ್ತನೆ ಇಲ್ಲ)</value></data>
+  <data name="Workshop_Tr_GyroRollFromHorizon" xml:space="preserve"><value>ರೋಲ್ ಕೇಂದ್ರವು ಆರಂಭದಲ್ಲಿ ಅಥವಾ ಜೈರೋ ಮರುಕೇಂದ್ರೀಕರಣ ಮಾಡಿದಾಗ ಕಂಟ್ರೋಲರ್ ವಿಶ್ರಾಂತಿಯಲ್ಲಿರುವ ಸ್ಥಳದಲ್ಲಿದೆ, ಹಾರಿಜಾನ್‌ನಲ್ಲಿ ಅಲ್ಲ</value></data>
+  <data name="Workshop_Tr_GyroPitchFromHorizon" xml:space="preserve"><value>ಪಿಚ್ ಕೇಂದ್ರವು ಆರಂಭದಲ್ಲಿ ಅಥವಾ ಜೈರೋ ಮರುಕೇಂದ್ರೀಕರಣ ಮಾಡಿದಾಗ ಕಂಟ್ರೋಲರ್ ವಿಶ್ರಾಂತಿಯಲ್ಲಿರುವ ಸ್ಥಳದಲ್ಲಿದೆ, ಸಮತಟ್ಟಿನಿಂದ {0}° ಕೋನದಲ್ಲಿ ಅಲ್ಲ</value></data>
+  <data name="Workshop_Tr_GyroTiltRangeCapped" xml:space="preserve"><value>ಪೂರ್ಣ ವಿಚಲನ 90° ಓರೆಯಲ್ಲಿ, {0}° ನಲ್ಲಿ ಅಲ್ಲ</value></data>
+  <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} ಜೋಡಿಯನ್ನು ಸ್ಟಿಕ್‌ಗೂ ಮೌಸ್‌ಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಏನೂ ಮ್ಯಾಪ್ ಆಗಿಲ್ಲ</value></data>
+  <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ತಳ್ಳಿದಾಗ ಪ್ರತಿ ದಿಕ್ಕನ್ನು ಹಿಡಿದಿಡಲಾಗುತ್ತದೆ (Steam ನ ಅನಲಾಗ್ ಎಮ್ಯುಲೇಶನ್ ಅದನ್ನು ಪಲ್ಸ್ ಮಾಡುತ್ತದೆ, ಹೆಚ್ಚು ತಳ್ಳಿದಷ್ಟೂ ಹೆಚ್ಚು ಹೊತ್ತು)</value></data>
+  <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ಅನಲಾಗ್ ಓದುವಿಕೆ ಇಲ್ಲದ ಇನ್‌ಪುಟ್ ಮೇಲೆ ಸಾಫ್ಟ್ ಪ್ರೆಸ್ ಆಕ್ಟಿವೇಟರ್ (Steam ಅದನ್ನು ಎಂದಿಗೂ ಪ್ರಚೋದಿಸುವುದಿಲ್ಲ)</value></data>
   <data name="Workshop_Tr_LayerReleaseEdgeApproximated" xml:space="preserve"><value>ಬಿಡುವಿಕೆಯಲ್ಲಿ ಹೋಸ್ಟ್ ಮಾಡಿದ {0} ಬದಲಿಗೆ ಒತ್ತಿದಾಗ ಬದಲಾಗುತ್ತದೆ</value></data>
   <data name="Workshop_Tr_MouseModeTuningDropped" xml:space="preserve"><value>ಮೌಸ್ ಅನುಭವ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಕೈಬಿಡಲಾಗಿದೆ ({0})</value></data>
   <data name="Workshop_Tr_AxisInversionNotApplied" xml:space="preserve"><value>ಅಕ್ಷ ವಿಲೋಮವನ್ನು ಅನ್ವಯಿಸಿಲ್ಲ ({0})</value></data>
@@ -4822,7 +5047,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ನೀವು ಬಿಟ್ಟಾಗ ಒಮ್ಮೆ ನಡೆಯುತ್ತದೆ: ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವಾಗ ಬೆರಳನ್ನು ಪ್ಯಾಡ್‌ನಿಂದ ಎತ್ತಿ, ಅಥವಾ ಸ್ಟಿಕ್ ಅನ್ನು ಕೇಂದ್ರಕ್ಕೆ ಮರಳಲು ಬಿಡಿ.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವ ಎಲ್ಲಾ ಸಮಯ ಬೈಂಡಿಂಗ್ ಹಿಡಿದಿರುತ್ತದೆ. ಕ್ಲಿಕ್ ಅಗತ್ಯವಿಲ್ಲ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ಕೇಂದ್ರ ಕೋಶವನ್ನು ಸೇರಿಸುತ್ತದೆ, ಸ್ಟಿಕ್ ಅಥವಾ ಬೆರಳು ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ಒಳಗೆ ಇರುವಾಗ ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳಿಗೆ, ರಿಂಗ್ ಕೋಶಗಳು ಹೈಲೈಟ್ ಆಗುವ ಮೊದಲು ಮತ್ತು Opens With ಖಾಲಿಯಾಗಿರುವಾಗ ಮೆನು ತೆರೆಯುವ ಮೊದಲು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ರೇಡಿಯಲ್ ಮೆನುಗಳಲ್ಲಿ ಇದು ಸ್ಟಿಕ್‌ಗಳು ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳೆರಡಕ್ಕೂ ಕೇಂದ್ರ ಪ್ರದೇಶವೂ ಆಗಿದೆ: ಅದರೊಳಗೆ, ಕೇಂದ್ರ ಕೋಶ ಇದ್ದರೆ ಅದು ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳಿಗೆ, ರಿಂಗ್ ಕೋಶಗಳು ಹೈಲೈಟ್ ಆಗುವ ಮೊದಲು ಮತ್ತು ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿಯಾಗಿರುವಾಗ ಮೆನು ತೆರೆಯುವ ಮೊದಲು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ರೇಡಿಯಲ್ ಮೆನುಗಳಲ್ಲಿ ಇದು ಸ್ಟಿಕ್‌ಗಳು ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳೆರಡಕ್ಕೂ ಕೇಂದ್ರ ಪ್ರದೇಶವೂ ಆಗಿದೆ: ಅದರೊಳಗೆ, ಕೇಂದ್ರ ಕೋಶ ಇದ್ದರೆ ಅದು ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಓವರ್‌ಲೇಯಲ್ಲಿ ಪ್ರತಿ ಕೋಶದ ಲೇಬಲ್ ಬರೆಯಿರಿ.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ತೋರಿಸಿ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ ವೆಬ್ ಮೆನುಗಳ ಲೇಔಟ್‌ನ ಒಂದು ಪುಟವಾಗಿ ತೋರಿಸುತ್ತದೆ, ಅಲ್ಲಿ ಟೈಲ್ ಮೇಲಿನ ಟ್ಯಾಪ್ ಅದರ ಕೋಶವನ್ನು ನಡೆಸುತ್ತದೆ.</value></data>
@@ -4835,7 +5060,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ಕಸ್ಟಮ್ ಅಕ್ಷಗಳು</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ಸ್ಟೀರ್ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ಸ್ಟೀರ್ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ಮೆನು ಸ್ಟೀರ್ ಮಾಡಲು ಯಾವುದೇ ಎರಡು ಅಕ್ಷಗಳನ್ನು ದಾಖಲಿಸಿ, ಪ್ರತಿಯೊಂದನ್ನೂ ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿ. Opens With ಖಾಲಿಯಾಗಿರುವಾಗ ಆ ತಳ್ಳುವಿಕೆ ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ. ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳು, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ಗಳು ಮತ್ತು ಇತರ ಗೇಮ್‌ಪ್ಯಾಡ್ ಅಲ್ಲದ ಸಾಧನಗಳು ಮೆನುಗಳನ್ನು ಹೀಗೆ ಹೋಸ್ಟ್ ಮಾಡುತ್ತವೆ.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ಮೆನು ಸ್ಟೀರ್ ಮಾಡಲು ಯಾವುದೇ ಎರಡು ಅಕ್ಷಗಳನ್ನು ದಾಖಲಿಸಿ, ಪ್ರತಿಯೊಂದನ್ನೂ ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿಯಾಗಿರುವಾಗ ಆ ತಳ್ಳುವಿಕೆ ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ. ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳು, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ಗಳು ಮತ್ತು ಇತರ ಗೇಮ್‌ಪ್ಯಾಡ್ ಅಲ್ಲದ ಸಾಧನಗಳು ಮೆನುಗಳನ್ನು ಹೀಗೆ ಹೋಸ್ಟ್ ಮಾಡುತ್ತವೆ.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್ಪುಟ್</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಮತ್ತು ಕ್ಲಿಕ್ ಬಿಟ್ಟಾಗ ನಡೆಸುವ ಮೋಡ್‌ಗಳು ಬಳಸುವ ಬಟನ್, ನಿಯೋಜಿಸಿದ ಯಾವುದೇ ಸಾಧನದಿಂದ ದಾಖಲಿಸಬಹುದು. ಖಾಲಿ ಬಿಟ್ಟರೆ ಹೋಸ್ಟ್‌ನ ಡೀಫಾಲ್ಟ್: ಸ್ಟಿಕ್ ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ರ್ಯಾಕ್‌ಪ್ಯಾಡ್ ಕ್ಲಿಕ್. ಕಸ್ಟಮ್ ಅಕ್ಷಗಳ ತೆರೆಯುವಿಕೆಗಳಿಗೆ ಡೀಫಾಲ್ಟ್ ಇಲ್ಲ, ಆ ಮೋಡ್‌ಗಳನ್ನು ಬಳಸಲು ಒಂದನ್ನು ದಾಖಲಿಸಿ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ಹೋಸ್ಟ್ ಡೀಫಾಲ್ಟ್)</value></data>
@@ -4948,6 +5173,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_GamepadAssetPackDesc" xml:space="preserve">
     <value>2D ಕಂಟ್ರೋಲರ್ ರೇಖಾಚಿತ್ರಗಳು (Xbox 360, Xbox One S, Xbox Series, DualShock 4, DualSense), AL2009man ಅವರಿಂದ.</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
+  <data name="About_ForgePlayDesc" xml:space="preserve"><value>Twitch ಚಾಟ್ ಸಾಲಿನ ಕಮಾಂಡ್ ವ್ಯಾಕರಣ ಮತ್ತು ಸರದಿ ನಿಯಮಗಳು, C# ಗೆ ಪೋರ್ಟ್ ಮಾಡಲಾಗಿದೆ, ಮತ್ತು ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ WLG ಫಿನಿಶ್, Yuriy (KLAVIATURKIN) ಅವರಿಂದ.</value></data>
   <data name="About_Ds4MacDesc" xml:space="preserve">
     <value>DualShock 4 ಆಡಿಯೊ ಪ್ರೋಟೋಕಾಲ್ ದಾಖಲೆ: SBC ನಿಯತಾಂಕಗಳು ಮತ್ತು ಪ್ಯಾಕೆಟ್ ವಿನ್ಯಾಸಗಳು, khallmark ಅವರಿಂದ. ದಾಖಲೆ ಮಾತ್ರ.</value>
   </data>
@@ -5099,6 +5326,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಸಹ ಕಂಪಿಸು</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>ಪರೀಕ್ಷಾ ಅಧಿಸೂಚನೆ</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>ಸೂಚನೆ ಪರಿಶೀಲಿಸಿ</value></data>
+  <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>ಸೂಚನೆ ಪುನರಾವರ್ತನೆ ಅಂತರ</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>ಪೂರ್ಣ ಚಾರ್ಜ್ ಆದಾಗ ಸೂಚಿಸಿ</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>ನಿಯೋಜನೆ ಪ್ರಾಂಪ್ಟ್‌ಗಳು</value></data>
   <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪುಟ ತೆರೆದಿರುವಾಗ ಸಾಧನ ಸಂಪರ್ಕಗೊಂಡರೆ, PadForge ಅದನ್ನು ಅಲ್ಲಿ ನಿಯೋಜಿಸಲು ಸೂಚಿಸಬಹುದು, ಮತ್ತು ಮುಖಪುಟವು ಹೊಸ ಸಾಧನಕ್ಕೆ ಅದರದೇ ಆದ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಸೂಚಿಸಬಹುದು. ನೀವು ಸೂಚನೆಯನ್ನು ಒಪ್ಪಿಕೊಳ್ಳುವವರೆಗೆ ಏನನ್ನೂ ನಿಯೋಜಿಸಲಾಗುವುದಿಲ್ಲ. ಕೀಬೋರ್ಡ್‌ಗಳು, ಮೌಸ್‌ಗಳು, ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳು ಮತ್ತು ಮೀಡಿಯಾ ಕೀಗಳನ್ನು ಎಂದಿಗೂ ಸೂಚಿಸುವುದಿಲ್ಲ.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>ತೆರೆದಿರುವ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗೆ ಹೊಸ ಸಾಧನಗಳನ್ನು ಸೂಚಿಸು</value></data>
@@ -5250,7 +5479,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ಲೇಯರ್ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಟ್ಟಿರುವಾಗ ಹೈಲೈಟ್ ಆದ ಕೋಶವನ್ನು ನಿರ್ದೇಶಿಸುವ ಭೌತಿಕ ಇನ್‌ಪುಟ್.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಈ ಇನ್‌ಪುಟ್ ಅದನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಅದು ಏನನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಅದರ ಕೋಶಗಳು ಹೇಳುತ್ತವೆ.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ನಿರ್ದೇಶಿಸುವ ಇನ್ಪುಟ್, ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. Opens With ಖಾಲಿ ಇದ್ದಾಗ ಅದು ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ: ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿದಾಗ ಸ್ಟಿಕ್, ಸ್ಪರ್ಶಿಸಿದಾಗ ಟಚ್‌ಪ್ಯಾಡ್.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ನಿರ್ದೇಶಿಸುವ ಇನ್ಪುಟ್, ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿ ಇದ್ದಾಗ ಅದು ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ: ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿದಾಗ ಸ್ಟಿಕ್, ಸ್ಪರ್ಶಿಸಿದಾಗ ಟಚ್‌ಪ್ಯಾಡ್.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ಐಕಾನ್ ಗಾತ್ರ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ಮೆನುವಿನ ಸಾಮಾನ್ಯ ಐಕಾನ್ ಗಾತ್ರಕ್ಕೆ ಹೋಲಿಸಿದ ಐಕಾನ್ ಗಾತ್ರ, 25% ರಿಂದ 200%. ಐಕಾನ್ ತೆರವುಗೊಳಿಸಿದರೆ ಅದು 100% ಗೆ ಮರುಹೊಂದುತ್ತದೆ.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವವರೆಗೆ ಹೈಲೈಟ್ ಆದ ಕೋಶದ ಬೈಂಡಿಂಗ್ ಅನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ. ಸ್ಟಿಕ್ ವಿಶ್ರಾಂತಿಯಲ್ಲಿರುವಾಗಲೂ ಹೈಲೈಟ್ ಆದ ರೇಡಿಯಲ್ ಕೇಂದ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸಬಹುದು.</value></data>
@@ -5306,8 +5535,10 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Tablet_InputShared" xml:space="preserve"><value>ಹಂಚಿದ ಇನ್‌ಪುಟ್</value></data>
   <data name="Tablet_InputSwitching" xml:space="preserve"><value>ಇನ್‌ಪುಟ್ ಬದಲಾಯಿಸಲಾಗುತ್ತಿದೆ</value></data>
   <data name="Tablet_InputWaiting" xml:space="preserve"><value>ಟ್ಯಾಬ್ಲೆಟ್ ಇನ್‌ಪುಟ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</value></data>
+  <data name="Touchpad_InputWaiting" xml:space="preserve"><value>ಟಚ್‌ಪ್ಯಾಡ್ ಇನ್ಪುಟ್‌ಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</value></data>
   <data name="Tablet_InputCaptured" xml:space="preserve"><value>PadForge ವಶಪಡಿಸಿಕೊಂಡಿದೆ</value></data>
   <data name="Tablet_InputFailed" xml:space="preserve"><value>ಟ್ಯಾಬ್ಲೆಟ್ ಇನ್‌ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ</value></data>
+  <data name="Touchpad_InputFailed" xml:space="preserve"><value>ಟಚ್‌ಪ್ಯಾಡ್ ಇನ್ಪುಟ್ ಲಭ್ಯವಿಲ್ಲ</value></data>
   <data name="Tablet_CaptureFailed_Format" xml:space="preserve"><value>{0} ಅನ್ನು ವಶಪಡಿಸಿಕೊಳ್ಳಲಾಗಲಿಲ್ಲ</value></data>
   <data name="Tablet_Barrel" xml:space="preserve"><value>ಪೆನ್ ಬ್ಯಾರೆಲ್ ಬಟನ್</value></data>
   <data name="Tablet_SecondaryBarrel" xml:space="preserve"><value>ಪೆನ್ ಎರಡನೇ ಬ್ಯಾರೆಲ್ ಬಟನ್</value></data>
@@ -5419,6 +5650,13 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_SwitchResearchDesc" xml:space="preserve"><value>Joy-Con ಮತ್ತು Pro Controller HID, HD ಕಂಪನ ಮತ್ತು ಹೋಮ್ LED ಟಿಪ್ಪಣಿಗಳು, dekuNukem ಅವರಿಂದ, Switch 2 ಗಾಗಿ ndeadly ಅವರ switch2_controller_research ಜೊತೆಗೆ. ಪ್ರೋಟೋಕಾಲ್ ಸಂಗತಿಗಳಿಗಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ.</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_OpenRgbDesc" xml:space="preserve"><value>PadForge ನೇರವಾಗಿ ನಡೆಸುವ ಬೆಳಕಿನ ಕುಟುಂಬಗಳ ಪತ್ತೆ ನಿಯಮಗಳು, ರಿಪೋರ್ಟ್ ಫ್ರೇಮ್‌ಗಳು, LED ಕೋಷ್ಟಕಗಳು ಮತ್ತು ಕೀ ವಿನ್ಯಾಸಗಳು, OpenRGB ನಿಂದ ಪೋರ್ಟ್ ಮಾಡಿ ರಚಿಸಲಾಗಿದೆ, ಜೊತೆಗೆ DualSense ಮತ್ತು DualShock 4 ಲೈಟ್‌ಬಾರ್ ಬೈಟ್‌ಗಳು.</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>ಬೆಳಕಿನ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_LightingRefsDesc" xml:space="preserve"><value>ನೇರ ಬೆಳಕಿನ ಕುಟುಂಬಗಳ ರಿಪೋರ್ಟ್ ಫ್ರೇಮ್‌ಗಳು, ಕೀ ಹೆಸರುಗಳು ಮತ್ತು ಪ್ರೋಗ್ರಾಂ ಹೆಸರುಗಳು, ಇವುಗಳಿಂದ ಓದಲಾಗಿದೆ: SignalRGB plugins (ಸತ್ಯಾಂಶಗಳು ಮಾತ್ರ), qmk-plugins (GPL-2.0), SRGBmods plugins, uchroma (LGPL-3.0), Polychromatic (GPL-3.0), ckb-next (GPL-2.0), libratbag (MIT), tuxedo-drivers, vial-qmk (GPL-2.0-or-later), ite8291r3-ctl (GPL-2.0), libcmmk (LGPL-3.0), Eruption (GPL-3.0-or-later), roccat-vulcan-api-rs, cherryrgb-rs, node-lib (MIT), wooting-rgb-sdk, asusctl (MPL-2.0), g-helper, Lenovo Legion Toolkit, LenovoLegionToolkit-Team, L5P-Keyboard-RGB, OmenMon, Kaleidoscope, Dygmalab/Kaleidoscope, Bazecor, mouse_m908, Nexus-Manager (GPL-3.0), legion-spectrum-control, alienfx-tools, msi-perkeyrgb, Aurora, Colore, cooler_master_sdk, BlinkyTape_Arduino, LuxaforOnAir, elgatosf/cli, OpenRGB.NET, CSDK_ChromaModSample, WyvrnChroma, Annemone (MIT), blink1-tool (CC BY-SA 4.0), RGB.NET (LGPL-2.1), mystic-light-sdk, Blink1Control2 (Apache-2.0), python-elgato-streamdeck, stb_image_write, hidapi (BSD-3-Clause).</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Corsair ನ ಲೈಬ್ರರಿ, ಇದು PadForge ಒಳಗೆ ಸೇರಿದ್ದು iCUE ಚಾಲನೆಯಲ್ಲಿರುವಾಗ Corsair ಸಾಧನಗಳನ್ನು ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>MSI ನ ಲೈಬ್ರರಿ, ಇದು PadForge ಒಳಗೆ ಸೇರಿದ್ದು Mystic Light ಚಾಲನೆಯಲ್ಲಿರುವಾಗ MSI ಸಾಧನಗಳನ್ನು ಬೆಳಗಿಸುತ್ತದೆ.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_OpenTabletDriverDesc" xml:space="preserve"><value>ಆ್ಯಪ್‌ನೊಳಗಿನ ಅಪ್‌ಡೇಟರ್‌ನ ಸಹಾಯಕದ ಹಿಂದಿನ ಎತ್ತರಿಸಿದ ಅಪ್‌ಡೇಟ್-ಕ್ರಿಯಾಪದ ಮಾದರಿ. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ LGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
@@ -5464,6 +5702,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_IForceRefsDesc" xml:space="preserve"><value>USB ಮತ್ತು ಸೀರಿಯಲ್ I-Force ವೀಲ್‌ಗಳು ಹಾಗೂ ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳಿಗಾಗಿ SDL ಫೋರ್ಕ್‌ನ ಡ್ರೈವರ್‌ನ ಹಿಂದಿನ I-Force ಆದೇಶಗಳು ಮತ್ತು ರಿಪೋರ್ಟ್‌ಗಳು, forcers, iforce-binary-driver, iforce-feedback-wheel-driver-port (MIT/GPL-2.0-or-later), JUa9Win11Driver, linuxconsole (GPL-2.0-or-later) ಮತ್ತು Linux (GPL-2.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_RingConRefs" xml:space="preserve"><value>Ring-Con ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_RingConRefsDesc" xml:space="preserve"><value>SDL ಫೋರ್ಕ್‌ನ Switch ಡ್ರೈವರ್‌ನ ಹಿಂದಿನ Ring-Con ಪ್ರಾರಂಭ ಮತ್ತು ನಿಲುಗಡೆ ಅನುಕ್ರಮಗಳು ಹಾಗೂ PadForge ಓದುವ ಒತ್ತಡ ಮಾಪನ, demo-of-ring-con-with-web-hid, Eden (GPL-3.0-or-later), Yamakaky ಅವರ joy (MIT), joy-con-webhid (Apache-2.0), Nintendo_Switch_Reverse_Engineering, osc-ringcon (MIT), Ringcon-Driver (MIT) ಮತ್ತು RingconProtocolDebug (Apache-2.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_SInputRefs" xml:space="preserve"><value>SInput ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_SInputRefsDesc" xml:space="preserve"><value>SInput ಪ್ಯಾಡ್ ಬೆಂಬಲ ಮತ್ತು SInput ಪರ್ಸೋನಾದ ಹಿಂದಿನ ರಿಪೋರ್ಟ್‌ಗಳು, Hand Held Legend ನ SINPUT-LIB-HID (MIT-0) ಮತ್ತು HOJA-LIB-RP2040 (CC BY-NC-SA 3.0) ಹಾಗೂ OpenPuck ನ SInput ಮೋಡ್ (AGPL-3.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ AGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_TrainControllerRefs" xml:space="preserve"><value>ರೈಲು ಕಂಟ್ರೋಲರ್ ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_Libwdi" xml:space="preserve"><value>libwdi</value></data>
   <data name="About_LibwdiDesc" xml:space="preserve"><value>ಸ್ವಯಂಚಾಲಿತ WinUSB ಬೈಂಡಿಂಗ್‌ನ ಹಿಂದಿನ ಪ್ರತಿ-ಸಾಧನ-ಒಂದು-INF ಪ್ಯಾಕೇಜಿಂಗ್ ಮತ್ತು ಸಾಧನ ಪಟ್ಟಿ, Pete Batard ಅವರಿಂದ. ದಾಖಲೆ ಮಾತ್ರ. ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
@@ -5479,6 +5719,22 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_X1nputDesc" xml:space="preserve"><value>Xbox ಇಂಪಲ್ಸ್-ಟ್ರಿಗರ್ 9-ಬೈಟ್ ರಿಪೋರ್ಟ್ ಮತ್ತು ಅದರ ಬರವಣಿಗೆ ಮಾರ್ಗ, araghon007 ಅವರಿಂದ.</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
   <data name="About_ChiakiNgDesc" xml:space="preserve"><value>3 kHz ನಲ್ಲಿ ಸಹಿ ಮಾಡಿದ 16-ಬಿಟ್ PS5 ಹ್ಯಾಪ್ಟಿಕ್ PCM ಸ್ವರೂಪ, ಇದು ಸಹಿ ಮಾಡಿದ 8-ಬಿಟ್ ಬ್ಲೂಟೂತ್ ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಎನ್‌ಕೋಡಿಂಗ್ ಅನ್ನು ನಿರ್ಧರಿಸಿತು. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ AGPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Twitch ಚಾಟ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>ಸೈನ್ ಇನ್ ಮಾಡದೆ ಚಾಟ್ ಓದುವುದು ಮತ್ತು ! ಕಮಾಂಡ್ ನಿಯಮ, tmi.js ಮತ್ತು ComfyJS ನಿಂದ ಓದಲಾಗಿದೆ, ಹಾಗೂ ಹೊಸ 20 ಕಮಾಂಡ್‌ಗಳನ್ನು ಮಾತ್ರ ಉಳಿಸುವುದು, DougDoug ನ TwitchPlays ಟೆಂಪ್ಲೇಟ್‌ನಿಂದ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_LanguageRefs" xml:space="preserve"><value>ಕ್ಲಿಂಗನ್ ಮತ್ತು ಸಿಂಡಾರಿನ್ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ಕ್ಲಿಂಗನ್ ಮತ್ತು ಸಿಂಡರಿನ್ ಅನುವಾದಗಳ ಪದಗಳನ್ನು, boQwI' ಹಿಂದಿನ ನಿಘಂಟು klingon-assistant-data (Apache-2.0) ಮತ್ತು Paul Strack ಅವರ ಎಲ್ವಿಶ್ ಪದಕೋಶ Eldamo (CC BY 4.0) ವಿರುದ್ಧ ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ನಿಘಂಟು ಡೇಟಾ ಮಾತ್ರ, ಯಾವುದೂ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_DualSenseWindowsDesc" xml:space="preserve"><value>DualSense ನ ಪ್ಲೇಯರ್ ಲೈಟ್‌ಗಳ ಮೇಲೆ ಅದರ ಬ್ಯಾಟರಿ ಮಟ್ಟದ ಹಿಂದಿನ ಪ್ಲೇಯರ್ ಲೈಟ್ ಬಿಟ್ ಕ್ರಮ, Ludwig Füchsl ಅವರಿಂದ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_KodiDesc" xml:space="preserve"><value>ಅದರ ಜಾಯ್‌ಸ್ಟಿಕ್ ಕೀಮ್ಯಾಪ್‌ನಲ್ಲಿರುವ ಫುಲ್‌ಸ್ಕ್ರೀನ್ ವೀಡಿಯೊ ನಿಯಂತ್ರಣಗಳು, ಮೀಡಿಯಾ ರಿಮೋಟ್ ಸ್ಟಾರ್ಟರ್ ಪ್ರೊಫೈಲ್‌ನ ಹಿಂದೆ ಇರುವವು. ಹೀಗೆ ಓದಲಾಗಿದೆ: ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>ಮೆನು ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_MenuRefsDesc" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಕೀಬೋರ್ಡ್‌ನ ವೀಲ್ ವಿನ್ಯಾಸ ಮತ್ತು ಅದರ ಮೊದಲ ಮೂರು ಅಕ್ಷರ ಸೆಟ್‌ಗಳು, daisywheeljs (MIT) ನಿಂದ, ಹಾಗೂ ರೇಡಿಯಲ್ ಮೆನುವಿನ ಆಯ್ಕೆಯನ್ನು ತೊಡಗಿಸುವ ಮತ್ತು ಬಿಡುಗಡೆ ಮಾಡುವ ಸ್ಟಿಕ್ ವಿಚಲನಗಳು, sc-controller (GPL-2.0) ನಿಂದ. ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS ನ ಬ್ರೌಸರ್ ತನಗೆ ನಂಬಿಕೆಯಿಲ್ಲದ ಪ್ರಮಾಣಪತ್ರವಿರುವ ಪುಟವನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ OBS ಬ್ರೌಸರ್ ಸೋರ್ಸ್‌ಗಾಗಿ ಕಂಟ್ರೋಲರ್ ಚಿತ್ರ ಪುಟವನ್ನು ಸರಳ ವಿಳಾಸದಲ್ಲಿ ನೀಡಲಾಗುತ್ತದೆ. ಹೀಗೆ ಓದಲಾಗಿದೆ: ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಆಮದು ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD ಪ್ರೊಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್, hcn1z1 ಅವರ shunt ಸ್ಕೀಮಾ ಡಂಪ್ (MIT), DatMoshu ಅವರ reWASD-Powertools ದಾಖಲೆಗಳು (MIT) ಮತ್ತು reWASD ಸಹಾಯದಿಂದ ಓದಲಾಗಿದೆ. DS4Windows ಪ್ರೊಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್, Schmaldeo ಅವರ DS4Windows ಫೋರ್ಕ್ (GPL-3.0-or-later) ನಿಂದ ಓದಲಾಗಿದೆ. DSX ಪ್ರೊಫೈಲ್ ಫಾರ್ಮ್ಯಾಟ್, winkywong1998 ರ DSX-profile-share ನಲ್ಲಿನ ಪ್ರೊಫೈಲ್‌ಗಳು, RAIZ-Zzz ರ DualSense ಯೋಜನೆ (MIT) ಮತ್ತು Paliverse ಅವರ DSX ನ Mod System (Apache-2.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_ScreenColorRefs" xml:space="preserve"><value>ಪರದೆಯ ಬಣ್ಣ ಉಲ್ಲೇಖಗಳು</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>ಪರದೆಯ ಬಣ್ಣ ಬೆಳಕಿನ ಹಿಂದಿನ ಕ್ಯಾಪ್ಚರ್, Prismatik (GPL-2.0-or-later), Sunshine ನ AlkaidLab ಅವರ foundation-sunshine ಫೋರ್ಕ್ (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) ಮತ್ತು alienfx-tools (MIT) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆಗಳು</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech ನ GamePanel ಕೀಬೋರ್ಡ್‌ಗಳು ಮತ್ತು Mad Catz S.T.R.I.K.E. 7 ನಲ್ಲಿ ಅಳವಡಿಸಿದ ಪರದೆಗಳ ಮೇಲೆ, ಹಾಗೂ Logitech Arx Control ಮೂಲಕ ಫೋನ್‌ನಲ್ಲಿ ಚಿತ್ರಿಸುತ್ತದೆ: ಪ್ರೊಫೈಲ್, ಗಡಿಯಾರ, ಆಟದ ಸಮಯ, ಸ್ಟಾಪ್‌ವಾಚ್, ಚಿತ್ರ, ಅಥವಾ DualShock 4 ಅಥವಾ DualSense ಲೈಟ್ ಬಾರ್‌ನ ಬಣ್ಣ. ಪ್ರತಿ ಪರದೆಗೆ ಸಾಧನಗಳು ಪುಟದಲ್ಲಿ ತನ್ನದೇ ಸಾಲು ಇರುತ್ತದೆ, ಅಲ್ಲಿ ಅದು ಏನನ್ನು ತೋರಿಸಬೇಕೆಂದು ಹೊಂದಿಸಬಹುದು. ಪರದೆಯ ಪಕ್ಕದ ಕೀಗಳು ಅದರ ಸಾಲಿನ ಬಟನ್‌ಗಳಾಗಿವೆ.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ</value></data>
@@ -5568,15 +5824,22 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>S.T.R.I.K.E. 7 SDK ಡೌನ್‌ಲೋಡ್ ಅದರ ತಿಳಿದ SHA-256 ಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದರಿಂದ ಏನನ್ನೂ ಉಳಿಸಿಕೊಂಡಿಲ್ಲ.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>ಇನ್‌ಸ್ಟಾಲರ್ ಚಲಿಸಿದ ನಂತರವೂ Visual C++ 2008 ರನ್‌ಟೈಮ್ ಕಾಣೆಯಾಗಿದೆ.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆ ತೋರಿಸಿ</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ಆಹಾರ ನೀಡುವ ಆಯ್ದ ಬಗೆಯ ಪ್ರತಿ ಕೀಬೋರ್ಡ್ ಪರದೆಯ ಮೇಲೆ ಚಿತ್ರಗಳನ್ನು ಪ್ಲೇ ಮಾಡುತ್ತದೆ, ನಂತರ ಪ್ರತಿ ಪರದೆಯನ್ನು ಅದರದೇ ಮೋಡ್‌ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಪರದೆ ಓವರ್‌ಲೇ ಅವನ್ನು ಯಾವುದೇ ಸ್ಲಾಟ್‌ನಿಂದ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0} ಚಿತ್ರಗಳನ್ನು ತೋರಿಸಿ: {1} × {2} ms, ಪುನರಾವರ್ತನೆ ಎಣಿಕೆ {3}</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>ಚಿತ್ರಗಳನ್ನು ಪರದೆಗೆ ಹೊಂದಿಸಲಾಗುತ್ತದೆ: ಮೊನೊಕ್ರೋಮ್ ಪರದೆಯಲ್ಲಿ 160 ಬೈ 43 ಕಪ್ಪು ಬಿಳುಪು ಪಿಕ್ಸೆಲ್‌ಗಳು, G19 ನ ಪರದೆಯಲ್ಲಿ 320 ಬೈ 240, ಮತ್ತು Arx Control ಹಾಗೂ S.T.R.I.K.E. 7 ಗೆ 480 ಬೈ 320. ಪರದೆ ಓವರ್‌ಲೇ ಪ್ರತಿ ಚಿತ್ರದ ತನ್ನದೇ ಆಕಾರವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ, ಅದರ ಉದ್ದದ ಬದಿಯಲ್ಲಿ 800 ಪಿಕ್ಸೆಲ್‌ವರೆಗೆ. ಒಂದು ಸೆಕೆಂಡಿನ ಹತ್ತನೇ ಭಾಗ ಅತಿ ಕಡಿಮೆ ಫ್ರೇಮ್ ಸಮಯ. ಪುನರಾವರ್ತನೆ ಸಂಖ್ಯೆ 0 ಆಗಿದ್ದರೆ ಮತ್ತೊಂದು ಕೀಬೋರ್ಡ್ ಪರದೆ ತೋರಿಸಿ ಅಥವಾ ಕೀಬೋರ್ಡ್ ಪರದೆ ಮೋಡ್ ಮ್ಯಾಕ್ರೋ ಬರುವವರೆಗೆ ಪ್ಲೇ ಆಗುತ್ತಲೇ ಇರುತ್ತದೆ.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆ ಮೋಡ್</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ಆಹಾರ ನೀಡುವ ಆಯ್ದ ಬಗೆಯ ಪ್ರತಿ ಕೀಬೋರ್ಡ್ ಪರದೆಯನ್ನು ಬೇರೊಂದು ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಆ ಪರದೆಯ ಸೆಟ್ಟಿಂಗ್ ಆಗಿ ಉಳಿಸುತ್ತದೆ. ಪರದೆ ಓವರ್‌ಲೇ ಅದನ್ನು ಯಾವುದೇ ಸ್ಲಾಟ್‌ನಿಂದ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} {1} ತೋರಿಸುತ್ತದೆ</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>ಇನ್ನೊಂದು ಮ್ಯಾಕ್ರೋ ಅಥವಾ ಪರದೆಯ ಡೈಲಾಗ್ ಅದನ್ನು ಬದಲಿಸುವವರೆಗೆ ಮೋಡ್ ಹಾಗೆಯೇ ಇರುತ್ತದೆ.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>ಸ್ಟಾಪ್‌ವಾಚ್</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>ಸ್ಟಾಪ್‌ವಾಚ್ ಮೋಡ್‌ನಲ್ಲಿರುವ ಕೀಬೋರ್ಡ್ ಪರದೆಗಳು ಮತ್ತು ಪರದೆ ಓವರ್‌ಲೇಗಳು ತೋರಿಸುವ ಸ್ಟಾಪ್‌ವಾಚ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ವಿರಾಮಗೊಳಿಸುತ್ತದೆ ಅಥವಾ ಮರುಹೊಂದಿಸುತ್ತದೆ.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>ಸ್ಟಾಪ್‌ವಾಚ್ ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ ವಿರಾಮಗೊಳಿಸಿ</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>ಸ್ಟಾಪ್‌ವಾಚ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>ಮರುಹೊಂದಿಸು ಸ್ಟಾಪ್‌ವಾಚ್ ಅನ್ನು ನಿಲ್ಲಿಸಿ ಸೊನ್ನೆಗೆ ಹೊಂದಿಸುತ್ತದೆ. ಸ್ಟಾಪ್‌ವಾಚ್ ಮೋಡ್‌ನಲ್ಲಿರುವ ಪ್ರತಿ ಕೀಬೋರ್ಡ್ ಪರದೆ ಮತ್ತು ಪರದೆ ಓವರ್‌ಲೇ ಒಂದೇ ಸ್ಟಾಪ್‌ವಾಚ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆ ಚಿತ್ರವನ್ನು ಪ್ಯಾನ್ ಮಾಡಿ</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ಆಹಾರ ನೀಡುವ ಪ್ರತಿ ಕೀಬೋರ್ಡ್ ಪರದೆಯ ವಿಂಡೋವನ್ನು, ಪರದೆಗಿಂತ ದೊಡ್ಡದಾದ ಚಿತ್ರದ ಮೇಲೆ ನಕ್ಷೆಗಾಗಿ ಚಲಿಸುತ್ತದೆ. ಪರದೆ ಓವರ್‌ಲೇ ಜೂಮ್ 100 ಪ್ರತಿಶತಕ್ಕಿಂತ ಹೆಚ್ಚಿರುವಾಗ ಅದೇ ರೀತಿ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>ಚಿತ್ರಗಳನ್ನು {0} ಬೈ {1} px ಪ್ಯಾನ್ ಮಾಡಿ</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ಆಹಾರ ನೀಡುವ ಪ್ರತಿ ಪರದೆಯನ್ನು ಚಲಿಸುತ್ತದೆ ಮತ್ತು ತನಗಿಂತ ದೊಡ್ಡದಾದ ಆಯ್ದ ಚಿತ್ರವನ್ನು ತೋರಿಸುತ್ತದೆ. ವಿಂಡೋ ಚಿತ್ರದ ಅಂಚುಗಳಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ. ಯಾವ ಸ್ಲಾಟ್ ಮ್ಯಾಕ್ರೋ ಚಲಾಯಿಸಿದರೂ ಪರದೆ ಓವರ್‌ಲೇ ಜೂಮ್ 100 ಪ್ರತಿಶತಕ್ಕಿಂತ ಹೆಚ್ಚಿರುವಾಗ ಚಲಿಸುತ್ತದೆ. ಒಂದು ಓವರ್‌ಲೇಯನ್ನು ಹೆಸರಿಸುವ ಮ್ಯಾಕ್ರೋ ಆ ಓವರ್‌ಲೇಯನ್ನು ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>ಪರದೆ</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>ಕ್ರಿಯೆ</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>ದಿಕ್ಕು</value></data>
@@ -5672,6 +5935,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Falcon_Calibrate" xml:space="preserve"><value>ವ್ಯಾಪ್ತಿ ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ</value></data>
   <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>ಹ್ಯಾಂಡಲ್ ಎಷ್ಟು ದೂರ ಚಲಿಸುತ್ತದೆ ಎಂದು ಅಳೆಯುತ್ತದೆ. ಸ್ವೀಪ್ ನಡೆಯುವ ನಾಲ್ಕು ಸೆಕೆಂಡ್ ಕಾಲ ಅದನ್ನು ವ್ಯಾಪ್ತಿಯ ಪ್ರತಿ ಅಂಚಿಗೂ ಸರಿಸಿ. ಈ ನಡುವೆ ಬಲಗಳು ವಿರಮಿಸುತ್ತವೆ.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>ಗೇಮ್ ಟೆಲಿಮೆಟ್ರಿ</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch ಚಾಟ್</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>ಗೇಮ್ ಟೆಲಿಮೆಟ್ರಿ</value></data>
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>ಡ್ರೈವಿಂಗ್ ಗೇಮ್‌ಗಳು ಕಳುಹಿಸುವ ಟೆಲಿಮೆಟ್ರಿಯನ್ನು ಮತ್ತು Assetto Corsa ದ ಹಂಚಿಕೆಯ ಮೆಮೊರಿಯನ್ನು ಸಾಧನಗಳ ಪುಟದ ಗೇಮ್ ಟೆಲಿಮೆಟ್ರಿ ಸಾಲಿನಲ್ಲಿ ತೋರಿಸುತ್ತದೆ. ಅದರ ವೇಗ, ಪೆಡಲ್‌ಗಳು ಮತ್ತು ಗಿಯರ್‌ಗಳನ್ನು ಯಾವುದೇ ಇನ್‌ಪುಟ್‌ನಂತೆ ಮ್ಯಾಪ್ ಮಾಡಿ, ಅವುಗಳಿಂದ ಮ್ಯಾಕ್ರೋಗಳನ್ನು ಪ್ರಚೋದಿಸಿ, ಅಥವಾ ಕಸ್ಟಮ್ ಅಭಿವ್ಯಕ್ತಿಯಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ. ಇದು ಆಲಿಸುತ್ತಿರುವಾಗ, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ನ RPM ಶಿಫ್ಟ್ LED ಗಳೂ ಗೇಮ್ ಅನ್ನು ಇಲ್ಲಿಂದಲೇ ಓದುತ್ತವೆ.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>ಗೇಮ್ ಟೆಲಿಮೆಟ್ರಿಗಾಗಿ ಆಲಿಸಿ</value></data>
@@ -5685,6 +5949,52 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>ಕಸ್ಟಮ್ ಫಾರ್ಮ್ಯಾಟ್‌ಗಳು…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge ಗೆ ತಿಳಿಯದ ಗೇಮ್‌ನ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಕ್ಷೇತ್ರ ಕ್ಷೇತ್ರವಾಗಿ ವಿವರಿಸುತ್ತದೆ.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>ಪ್ರತಿ ಗೇಮ್‌ನಲ್ಲಿ ಟೆಲಿಮೆಟ್ರಿ ಔಟ್‌ಪುಟ್ ಆನ್ ಮಾಡಿ ಮತ್ತು ಅದನ್ನು ಈ ಪಿಸಿ ಹಾಗೂ ಪೋರ್ಟ್‌ಗೆ ಸೂಚಿಸಿ. F1, Codemasters ಗೇಮ್‌ಗಳು ಮತ್ತು EA SPORTS WRC ಬದಲಾಯಿಸದ ಹೊರತು 20777 ಬಳಸುತ್ತವೆ, Project CARS 2 ಮತ್ತು Automobilista 2 ಯಾವಾಗಲೂ 5606 ಬಳಸುತ್ತವೆ, ಟ್ರಕ್ ಸಿಮ್ಯುಲೇಟರ್‌ಗಳಿಗಾಗಿ MrHokss ಅವರ ಪ್ಲಗಿನ್ 49001 ಬಳಸುತ್ತದೆ. Assetto Corsa ಮತ್ತು ACC ಗೆ ಪೋರ್ಟ್ ಬೇಕಾಗಿಲ್ಲ.</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>ಯಾವುದೇ ಆಜ್ಞೆ</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch ಚಾಟ್</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>ನಿಮ್ಮ ಸ್ಟ್ರೀಮ್ ನೋಡುತ್ತಿರುವವರು ಅದರ ಚಾಟ್‌ನಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ ಆಡಲು ಬಿಡಿ. PadForge ಸೈನ್ ಇನ್ ಮಾಡದೆ ಚಾಟ್ ಓದುತ್ತದೆ ಮತ್ತು ಅದರಲ್ಲಿ ಎಂದಿಗೂ ಪೋಸ್ಟ್ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch ಚಾಟ್ ಓದಿ</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>ಚಾನಲ್</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>ನಿಮ್ಮ ಚಾನಲ್‌ನ ಹೆಸರು ಅಥವಾ ಅದರ twitch.tv ವಿಳಾಸ.</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>!claim ಅನ್ನು ಯಾರು ಅನುಮೋದಿಸುತ್ತಾರೆ</value></data>
+  <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>ವೀಕ್ಷಕರು !claim ಮೂಲಕ ಕೇಳುವ ಏಕೈಕ ನಿಯಂತ್ರಣವನ್ನು !accept @name ಎಂದು ಟೈಪ್ ಮಾಡಿ ಯಾರು ನೀಡಬಹುದು. ಇಬ್ಬರು ವೀಕ್ಷಕರು ಹೆಚ್ಚುವರಿ ಖಾತೆಗಳಿರುವ ಒಬ್ಬರೇ ವ್ಯಕ್ತಿಯಾಗಿರಬಹುದು.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>ನೀವು ಮಾತ್ರ</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>ನೀವು ಮತ್ತು ನಿಮ್ಮ ಮಾಡರೇಟರ್‌ಗಳು</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>ನೀವು, ನಿಮ್ಮ ಮಾಡರೇಟರ್‌ಗಳು ಅಥವಾ ಇಬ್ಬರು ಇತರ ವೀಕ್ಷಕರು</value></data>
+  <data name="TwitchChat_Pause" xml:space="preserve"><value>ವಿರಾಮ</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>ಮುಂದುವರಿಸಿ</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>ಆಡುತ್ತಿರುವ ಕಮಾಂಡ್ ಅನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ, ಸರದಿಯನ್ನು ತೆರವುಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ನೀವು ಮುಂದುವರಿಸುವವರೆಗೆ ಚಾಟ್ ಕಮಾಂಡ್‌ಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>ಬಿಟ್ಟುಬಿಡಿ</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>ಆಡುತ್ತಿರುವ ಕಮಾಂಡ್ ಅನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ. ಸರದಿಯಲ್ಲಿನ ಮುಂದಿನದು ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_ClearLine" xml:space="preserve"><value>ಸಾಲು ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>ಸರದಿಯಲ್ಲಿ ಕಾಯುತ್ತಿರುವ ಕಮಾಂಡ್‌ಗಳನ್ನು ಕೈಬಿಡುತ್ತದೆ. ಆಡುತ್ತಿರುವುದು ಮುಗಿಯುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_EndClaim" xml:space="preserve"><value>ಕ್ಲೇಮ್ ಕೊನೆಗೊಳಿಸಿ</value></data>
+  <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>ವೀಕ್ಷಕರು !claim ಮೂಲಕ ತೆಗೆದುಕೊಂಡ ಏಕೈಕ ನಿಯಂತ್ರಣವನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>ನಿಮ್ಮ ಚಾನಲ್‌ನ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>{0} ಅವರ ಚಾಟ್‌ಗೆ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>{0} ಅವರ ಚಾಟ್ ಓದಲಾಗುತ್ತಿದೆ.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>{0} ಅವರ ಚಾಟ್ ತಲುಪಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>{0} ಗೆ Twitch ನಲ್ಲಿ ಚಾಟ್ ಇಲ್ಲ. ಚಾನಲ್‌ನ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>ಈ ವಿಳಾಸವನ್ನು OBS ಗೆ ಬ್ರೌಸರ್ ಸೋರ್ಸ್ ಆಗಿ ಸೇರಿಸಿ.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ಚಿತ್ರಕ್ಕೆ ವೆಬ್ ಕಂಟ್ರೋಲರ್ ಮತ್ತು ಅದರ ಸರಳ HTTP ವಿಳಾಸ ಬೇಕು. ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿರುವ ವೆಬ್ ಕಂಟ್ರೋಲರ್ ಪುಟದಲ್ಲಿ ಸರಳ HTTP ಸಹ ಒದಗಿಸಿ ಆನ್ ಮಾಡಿ. ಈ PC ಯಲ್ಲಿರುವ OBS ಗೆ ಈ PC ಮಾತ್ರ ಸಾಕು.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ವೀಕ್ಷಕರು !claim ಮೂಲಕ ಸರದಿಯಂತೆ ಆಡುತ್ತಾರೆ ಮತ್ತು !skip ಮೂಲಕ ಕಮಾಂಡ್ ಬಿಟ್ಟುಬಿಡುತ್ತಾರೆ. ಹೊಸ 20 ಕಮಾಂಡ್‌ಗಳು ಸರದಿಯಲ್ಲಿ ಕಾಯುತ್ತವೆ, ಮತ್ತು ಒಂದು ಕಮಾಂಡ್ ಗರಿಷ್ಠ 10 ಸೆಕೆಂಡ್ ಆಡುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>ಚಾಟ್ ಆಜ್ಞೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>ಚಾಟ್ ಆಜ್ಞೆಗಳು</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>ಪ್ರತಿ ಪದವೂ Twitch ಚಾಟ್ ಸಾಲಿನ ಒಂದು ಬಟನ್. ವೀಕ್ಷಕರು ಅದನ್ನು ಆಶ್ಚರ್ಯಸೂಚಕ ಚಿಹ್ನೆಯೊಂದಿಗೆ ಟೈಪ್ ಮಾಡುತ್ತಾರೆ.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>ವೀಕ್ಷಕರು ನಿಮ್ಮ ಸ್ಟ್ರೀಮ್‌ನ ಚಾಟ್‌ನಲ್ಲಿ ! ಮತ್ತು ಒಂದು ಪದವನ್ನು ಟೈಪ್ ಮಾಡುತ್ತಾರೆ, ಉದಾಹರಣೆಗೆ !jump. ಪ್ರತಿ ಪದವೂ Twitch ಚಾಟ್ ಸಾಲಿನ ಒಂದು ಬಟನ್, ಯಾವುದೇ ಇನ್‌ಪುಟ್‌ನಂತೆ ಮ್ಯಾಪ್ ಮಾಡಲಾಗುತ್ತದೆ. !a500ms A ಅನ್ನು 500 ms ಹಿಡಿಯುತ್ತದೆ, !a+b ಎರಡನ್ನೂ ಒತ್ತುತ್ತದೆ, ಮತ್ತು !a b ಒಂದರ ನಂತರ ಒಂದನ್ನು ಒತ್ತುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>ಪದ</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>ಜಂಪ್</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>ಸೇರಿಸಿ</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>ಪದಗಳು</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>ಸಾಮಾನ್ಯ ಪದಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ</value></data>
+  <data name="TwitchChat_RestoreButton_Tooltip" xml:space="preserve"><value>ನೀವು ತೆಗೆದುಹಾಕಿದ ಪೂರ್ವನಿಗದಿ ಪದಗಳನ್ನು ಮರಳಿ ಸೇರಿಸುತ್ತದೆ: a, b, x, y, lb, rb, lt, rt, select, start, ls, rs, up, down, left ಮತ್ತು right.</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>ಒಂದು ಪದದಲ್ಲಿ ಗರಿಷ್ಠ {0} ಅಕ್ಷರಗಳು ಮತ್ತು ಅಂಕೆಗಳಿರಬಹುದು.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>ಪದ ಅಕ್ಷರದಿಂದ ಪ್ರಾರಂಭವಾಗಬೇಕು ಮತ್ತು ಅಕ್ಷರಗಳು ಹಾಗೂ ಅಂಕೆಗಳನ್ನು ಮಾತ್ರ ಹೊಂದಿರಬೇಕು.</value></data>
+  <data name="TwitchChat_Problem_EndsInTime" xml:space="preserve"><value>ಪದವು 2s ಅಥವಾ 500ms ನಂತಹ ಸಮಯದಲ್ಲಿ ಕೊನೆಗೊಳ್ಳಬಾರದು, ಏಕೆಂದರೆ ಚಾಟ್ ಅದನ್ನು ಎಷ್ಟು ಹೊತ್ತು ಹಿಡಿಯಬೇಕೆಂದು ಓದುತ್ತದೆ.</value></data>
+  <data name="TwitchChat_Problem_Reserved" xml:space="preserve"><value>ಸರದಿ ತೆಗೆದುಕೊಳ್ಳುವುದು claim, accept, release, skip ಮತ್ತು skipall ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಯಾವುದೇ ಪದ ಅವುಗಳಲ್ಲಿ ಒಂದಾಗಿರಬಾರದು.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>ಪಟ್ಟಿಯಲ್ಲಿ ಗರಿಷ್ಠ {0} ಪದಗಳಿರಬಹುದು.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} ಸೇರಿಸಲಾಗಿದೆ.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} ಈಗಾಗಲೇ ಪಟ್ಟಿಯಲ್ಲಿದೆ.</value></data>
   <data name="Telemetry_Game_Auto" xml:space="preserve"><value>ಸ್ವಯಂ-ಪತ್ತೆ</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport ಮತ್ತು Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 ರಿಂದ F1 25</value></data>
@@ -5806,6 +6116,58 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} ನಲ್ಲಿ {0}, ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} ನಲ್ಲಿ {0}, ನಿಲ್ಲಿಸುವವರೆಗೆ</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>{0} ನಲ್ಲಿ ಟ್ರಿಗರ್ ಪರಿಣಾಮ ನಿಲ್ಲಿಸಿ</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>ಕೀ ಬಣ್ಣಗಳನ್ನು ಹೊಂದಿಸಿ</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>ಕೀ ಬಣ್ಣಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಬೆಳಗಿಸುವ ಕೀಬೋರ್ಡ್‌ಗಳು ಮತ್ತು ಇತರ ಸಾಧನಗಳಲ್ಲಿ ಕೀಗಳನ್ನು ಒಂದು ಬಣ್ಣದಲ್ಲಿ ಬೆಳಗಿಸುತ್ತದೆ: ಸ್ಥಿರವಾಗಿ, ಮಸುಕಾಗುತ್ತಾ, ಅಥವಾ ಒಂದು ಬಾರಿಗೆ ಒಂದು ಕೀಯಂತೆ ಕೆಳಗೆ ಎಣಿಸುತ್ತಾ.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>ಇಲ್ಲಿ ಆರಿಸಿದ ಕೀಗಳಲ್ಲಿ ಒಂದನ್ನು ಬೆಳಗಿಸುವ, ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿರುವ ಕೀ ಬಣ್ಣಗಳನ್ನು ಹೊಂದಿಸಿ ಕ್ರಿಯೆಗಳನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ, ಯಾವುದನ್ನೂ ಆರಿಸದಿದ್ದರೆ ಎಲ್ಲವನ್ನೂ.</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>ಎಲ್ಲಾ ಕೀ ಬಣ್ಣಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ಗಳ ಕೀ ಬಣ್ಣಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ನ ಕೀ ಬಣ್ಣಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ಗಳು {1} ನಲ್ಲಿ {2} ms ಗೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Timed_One_Format" xml:space="preserve"><value>{0} ಲೈಟ್ {1} ನಲ್ಲಿ {2} ms ಗೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Held_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ಗಳು {1} ನಲ್ಲಿ ಹಿಡಿದಿರುವವರೆಗೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Held_One_Format" xml:space="preserve"><value>{0} ಲೈಟ್ {1} ನಲ್ಲಿ ಹಿಡಿದಿರುವವರೆಗೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ಗಳು {1} ನಲ್ಲಿ ತೆರವುಗೊಳಿಸುವವರೆಗೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Sticky_One_Format" xml:space="preserve"><value>{0} ಲೈಟ್ {1} ನಲ್ಲಿ ತೆರವುಗೊಳಿಸುವವರೆಗೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ಗಳು {1} ನಲ್ಲಿ, {2} ms ಮೇಲೆ ಮಸುಕಾಗುತ್ತವೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Fade_One_Format" xml:space="preserve"><value>{0} ಲೈಟ್ {1} ನಲ್ಲಿ, {2} ms ಮೇಲೆ ಮಸುಕಾಗುತ್ತದೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_Format" xml:space="preserve"><value>{0} ಲೈಟ್‌ಗಳು {1} ನಲ್ಲಿ, {2} ms ಮೇಲೆ ಕೆಳಗೆ ಎಣಿಸುತ್ತವೆ</value></data>
+  <data name="MacroAction_SetKeyColors_Countdown_One_Format" xml:space="preserve"><value>{0} ಲೈಟ್ {1} ನಲ್ಲಿ, {2} ms ಮೇಲೆ ಕೆಳಗೆ ಎಣಿಸುತ್ತದೆ</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>ಕೀಗಳು</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>ಪ್ರತಿ ಬೆಳಕು</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>ಯಾವುದೇ ಕೀ ಆರಿಸಿಲ್ಲ, ಆದ್ದರಿಂದ ಕ್ರಿಯೆ ಏನನ್ನೂ ಬೆಳಗಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>ಶೈಲಿ</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>ಸ್ಥಿರ</value></data>
+  <data name="MacroAction_KeyColors_Fade" xml:space="preserve"><value>ಮಸುಕಾಗಿಸಿ</value></data>
+  <data name="MacroAction_KeyColors_Countdown" xml:space="preserve"><value>ಕೌಂಟ್‌ಡೌನ್</value></data>
+  <data name="MacroAction_KeyColors_Hold" xml:space="preserve"><value>ಹಿಡಿದಿಡುವುದು</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>ನಿಗದಿತ ಸಮಯಕ್ಕೆ</value></data>
+  <data name="MacroAction_KeyColors_HoldRelease" xml:space="preserve"><value>ಮ್ಯಾಕ್ರೋದ ಟ್ರಿಗರ್ ಹಿಡಿದಿರುವಾಗ</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>ತೆರವುಗೊಳಿಸುವವರೆಗೆ</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>ಸಮಯ</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>ಅವುಗಳ ಬಣ್ಣಗಳನ್ನು ಉಳಿಸಿ</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ಬೆಳಗಿಸುವ ಪ್ರತಿ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಕ್ರಿಯೆ ಅದೇ ಕೀಗಳನ್ನು ಬೆಳಗಿಸುತ್ತದೆ, ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ಅಡಿಯಲ್ಲಿ ಅವುಗಳಿಗೆ ಹೊಂದಿಸಿದ ಬಣ್ಣಗಳ ಮೇಲೆ. ಸಂಖ್ಯೆಗಳು ಆರಿಸಿದ ಕ್ರಮವನ್ನು ತೋರಿಸುತ್ತವೆ. ಕೌಂಟ್‌ಡೌನ್ ಕೀಗಳನ್ನು ಒಂದೊಂದಾಗಿ ಆಫ್ ಮಾಡುತ್ತದೆ, ಕೊನೆಯದಾಗಿ ಆರಿಸಿದ್ದನ್ನು ಮೊದಲು, ಆದ್ದರಿಂದ ಸಂಖ್ಯೆ ಸಾಲಿನಲ್ಲಿ ಕೂಲ್‌ಡೌನ್‌ಗಾಗಿ 1 ರಿಂದ 0 ಆರಿಸಿ. ಕೀಬೋರ್ಡ್ ಅಥವಾ ಮೌಸ್ ತನ್ನ ಈ ಸಾಧನದ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸಿ ಆನ್ ಇರುವಾಗ ಮಾತ್ರ ಬೆಳಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>ಇತರೆ</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, ಸಂಖ್ಯೆ {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆಯ ಅಗತ್ಯವಿಲ್ಲದೆ, ಇತರ ವಿಂಡೋಗಳ ಮೇಲೆ ಒಂದು ಚಿತ್ರ, ಟೈಮರ್, ಸಮಯ ಅಥವಾ ಲೈಟ್‌ಬಾರ್‌ನ ಬಣ್ಣ.</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ ಸಕ್ರಿಯಗೊಳಿಸಿ</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>ಅದು ಏನು ತೋರಿಸುತ್ತದೆ ಎಂದು ಆರಿಸಿ…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge ಪರದೆ ಓವರ್‌ಲೇ</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>ತೋರಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ. ಹೆಚ್ಚುವರಿ ಅಡಿಯಲ್ಲಿರುವ ಪರದೆ ಓವರ್‌ಲೇ ಪುಟದಲ್ಲಿ ಅದು ಏನು ತೋರಿಸುತ್ತದೆ ಎಂದು ಆರಿಸಿ.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>ಪ್ರತಿ ಕ್ರಾಸ್‌ಹೇರ್</value></data>
+  <data name="Macro_Crosshair" xml:space="preserve"><value>ಕ್ರಾಸ್‌ಹೇರ್</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ ಟಾಗಲ್ ಮಾಡಿ</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಏನನ್ನೂ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್‌ನ ಹೆಸರನ್ನು ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರತಿ ಪ್ರೊಫೈಲ್ ಬದಲಾವಣೆಯನ್ನು ಅನುಸರಿಸುತ್ತದೆ.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಪ್ರೊಫೈಲ್ ಪಟ್ಟಿಯಲ್ಲಿ ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್‌ನ ಸ್ಥಾನವನ್ನು ತೋರಿಸುತ್ತದೆ. ಡೀಫಾಲ್ಟ್ ಪ್ರೊಫೈಲ್ 0 ಆಗಿದೆ.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್‌ನ ತನ್ನದೇ ಚಿತ್ರವನ್ನು ತೋರಿಸುತ್ತದೆ, ಅಥವಾ ಅದಕ್ಕೆ ಚಿತ್ರವಿಲ್ಲದಿದ್ದರೆ ಅದರ ಹೆಸರನ್ನು. ಪ್ರತಿ ಪ್ರೊಫೈಲ್ ತನ್ನದೇ ಚಿತ್ರವನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ದಿನದ ಸಮಯವನ್ನು ತೋರಿಸುತ್ತದೆ.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್ ಬದಲಾದಾಗಿನಿಂದ ಕಳೆದ ಗಂಟೆಗಳು ಮತ್ತು ನಿಮಿಷಗಳನ್ನು ಓವರ್‌ಲೇ ತೋರಿಸುತ್ತದೆ. ಆಟದ ಪ್ರೋಗ್ರಾಂಗೆ ಜೋಡಿಸಿದ ಪ್ರೊಫೈಲ್ ಆಟ ಪ್ರಾರಂಭವಾದಾಗ ಬದಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಎಣಿಕೆ ಆ ಸೆಷನ್‌ನದು. ಡೀಫಾಲ್ಟ್ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಅದು ಎಂಜಿನ್ ಪ್ರಾರಂಭದಿಂದ ಎಣಿಸುತ್ತದೆ.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ನೀವು ಆರಿಸಿದ ಚಿತ್ರವನ್ನು ತೋರಿಸುತ್ತದೆ, ಅದರ ಅನುಪಾತ ಉಳಿಸಿ ವಿಂಡೋವನ್ನು ತುಂಬುವಂತೆ ಮಾಪಿಸಲಾಗುತ್ತದೆ. 100 ಪ್ರತಿಶತ ಜೂಮ್‌ಗಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ನಕ್ಷೆಗಾಗಿ ಚಿತ್ರದ ಒಂದು ಭಾಗವನ್ನು ತೋರಿಸುತ್ತದೆ. ಕೀಬೋರ್ಡ್ ಪರದೆ ಚಿತ್ರವನ್ನು ಪ್ಯಾನ್ ಮಾಡಿ ಮ್ಯಾಕ್ರೋ ಆ ಭಾಗವನ್ನು ಚಲಿಸುತ್ತದೆ, PadForge ಮುಂಭಾಗದಲ್ಲಿರುವಾಗ ಎಡ ಮೌಸ್ ಬಟನ್‌ನಿಂದ ಎಳೆಯುವುದೂ ಹಾಗೆಯೇ.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸ್ಟಾಪ್‌ವಾಚ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ, ಅದನ್ನು ಸ್ಟಾಪ್‌ವಾಚ್ ಮ್ಯಾಕ್ರೋ ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ವಿರಾಮಗೊಳಿಸುತ್ತದೆ ಮತ್ತು ಮರುಹೊಂದಿಸುತ್ತದೆ. ಇದು ಪ್ರತಿ ಕೀಬೋರ್ಡ್ ಪರದೆ ತೋರಿಸುವ ಅದೇ ಸ್ಟಾಪ್‌ವಾಚ್.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>ಇಲ್ಲಿ ನೀವು ಆರಿಸುವ ಸ್ಲಾಟ್‌ನಲ್ಲಿರುವ, ಅಥವಾ ಬಣ್ಣವಿರುವ ಅತಿ ಕೆಳಗಿನ ಸ್ಲಾಟ್‌ನಲ್ಲಿರುವ DualShock 4 ಅಥವಾ DualSense ನ ಲೈಟ್‌ಬಾರ್‌ನ ಬಣ್ಣವನ್ನು ಓವರ್‌ಲೇ ತೋರಿಸುತ್ತದೆ. ಲೈಟ್‌ಬಾರ್‌ಗೆ ಬಣ್ಣ ತಲುಪುವವರೆಗೆ ಅದು ಏನನ್ನೂ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>ಈ ಸಾಧನದ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸಿ, ಬೆಳಕಿನ ಹಿಡಿತ</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>ಸಂಪರ್ಕಗೊಂಡಿವೆ</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>ಸಂಪರ್ಕವಿಲ್ಲ</value></data>
@@ -5836,9 +6198,67 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Devices_Detail_Firmware" xml:space="preserve"><value>ಫರ್ಮ್‌ವೇರ್</value></data>
   <data name="Devices_Detail_Revision" xml:space="preserve"><value>ಪರಿಷ್ಕರಣೆ</value></data>
   <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಸಹ ಕಂಪಿಸು, ಸೂಚನೆಯನ್ನು ಪುನರಾವರ್ತಿಸುವ ಅಂತರ, ಪೂರ್ಣ ಚಾರ್ಜ್ ಆದಾಗ ತಿಳಿಸು</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಪೂರ್ಣ ಚಾರ್ಜ್ ಆಗಿದೆ</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: ಪೂರ್ಣ ಚಾರ್ಜ್ ಆಗಿದೆ</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>ಗಮನಿಸಬೇಕಾದವು</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>ಸರಿಯಾಗಿ ಆಮದಾದವು</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>ಈ ಫೈಲ್ PadForge ಬಳಸಬಹುದಾದ ಯಾವುದನ್ನೂ ಮ್ಯಾಪ್ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>ಈ ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಮಾಡಿದ ನಂತರ, ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಅದರ ಸ್ಲಾಟ್‌ಗಳಿಗೆ ನಿಯೋಜಿಸಿ.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್‌ಗಳು</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ಗೆ ಆ ಫೈಲ್ ಓದಲಾಗಲಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>ಆ ಫೈಲ್ ಪ್ರೊಫೈಲ್ ಆಗಲು ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>ಆ ಫೈಲ್ PadForge, reWASD, DS4Windows ಅಥವಾ DSX ಪ್ರೊಫೈಲ್ ಅಲ್ಲ.</value></data>
+  <data name="Import_Tr_FileHasDtd" xml:space="preserve"><value>ಆ ಫೈಲ್ ಡಾಕ್ಯುಮೆಂಟ್ ಪ್ರಕಾರವನ್ನು ಘೋಷಿಸುತ್ತದೆ, ಪ್ರೊಫೈಲ್‌ಗೆ ಅದು ಎಂದಿಗೂ ಬೇಕಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ಅದನ್ನು ಓದಲಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_RewasdOtherVersion" xml:space="preserve"><value>ಆ ಫೈಲ್ PadForge ಓದುವ reWASD ಫಾರ್ಮ್ಯಾಟ್‌ನಲ್ಲಿಲ್ಲ, ಅದು ಸ್ಕೀಮಾ 3.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge ಗೆ ಈ ಇನ್‌ಪುಟ್ ಗುರುತಾಗುತ್ತಿಲ್ಲ: {0}</value></data>
+  <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge ಗೆ ಈ ಔಟ್‌ಪುಟ್ ಗುರುತಾಗುತ್ತಿಲ್ಲ: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge ನಲ್ಲಿ ಅಂತಹ ಕಮಾಂಡ್ ಇಲ್ಲ: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಅಂತಹ ಬಟನ್ ಇಲ್ಲ: {0}</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>ಮ್ಯಾಕ್ರೋ {0} ಅನ್ನು ಒತ್ತಲಾಗದು. ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿರುವ ಸಾಲು ಒತ್ತಬಲ್ಲದು.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ತನ್ನ ಕ್ರಾಸ್‌ಹೇರ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗ್‌ನಲ್ಲಿ ಅಲ್ಲ, ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ನಿಮ್ಮದನ್ನು ಕ್ರಾಸ್‌ಹೇರ್ ಪುಟದಲ್ಲಿ ಹೊಂದಿಸಿ.</value></data>
+  <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಜಿಟರ್ ಮತ್ತು ಶೇಕಿಂಗ್ ಬರಲಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>ಅನಲಾಗ್ ಕೀ ಪ್ರಚೋದನಾ ಬಿಂದುಗಳು ಬರಲಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ಈ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಅಡಾಪ್ಟರ್ ಮೂಲಕ ಮತ್ತೊಂದು ಸಾಧನಕ್ಕೆ ಕಳುಹಿಸಿತು. PadForge ಅದನ್ನು ಈ PC ಯಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ, ಮತ್ತು ರಿಮೋಟ್ ಲಿಂಕ್ ಅದನ್ನು PadForge ಚಾಲನೆಯಲ್ಲಿರುವ ಮತ್ತೊಂದು PC ಗೆ ಕಳುಹಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ಎರಡು ಸ್ಟಿಕ್‌ಗಳನ್ನು ಓದುತ್ತದೆ, ಆದರೆ ಇದು ಮೂರನೆಯದನ್ನು ಹೆಸರಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>ಸ್ಟೀರಿಂಗ್ ವೀಲ್ ಎಮ್ಯುಲೇಶನ್ ಬರಲಿಲ್ಲ. ವೀಲ್ ಅನ್ನು ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಮ್ಯಾಪ್ ಮಾಡಿ.</value></data>
+  <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ಈ ಪ್ರೊಫೈಲ್ ತನ್ನ Profiles ಫೋಲ್ಡರ್ ಪಕ್ಕದ Actions.xml ನಲ್ಲಿ ಇಲ್ಲದ ವಿಶೇಷ ಕ್ರಿಯೆಯನ್ನು ಹೆಸರಿಸುತ್ತದೆ: {0}</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ಈ ಸೆಟ್ಟಿಂಗ್ ಬರಲಿಲ್ಲ: {0}</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ಈ ಇನ್‌ಪುಟ್‌ಗಳು Windows ಗೆ ತಲುಪುವುದನ್ನು ನಿಲ್ಲಿಸಿತು. ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ {0} ಗೆ ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಬಳಸಿಬಿಡಿ ಆನ್ ಮಾಡಿ, ಅದು ಈ ಪ್ರೊಫೈಲ್ ಮ್ಯಾಪ್ ಮಾಡುವವನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD ನಲ್ಲಿ, ಫೈಲ್ {0} ಅನ್ನು ಅನ್‌ಮ್ಯಾಪ್ ಇಲ್ಲದೆ ಮ್ಯಾಪ್ ಮಾಡುವ ಕಾರಣ ಅದು ಇನ್ನೂ Windows ಗೆ ತಲುಪುತ್ತದೆ. ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಬಳಸಿಬಿಡಿ ಆನ್ ಇರುವಾಗ PadForge ಅದನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ಅದರ ಉಪ ಮೆನುಗಳು ಒಂದು ರಿಂಗ್‌ನಲ್ಲಿ ಹೆಚ್ಚುವರಿ ಸ್ಲಾಟ್‌ಗಳಾದವು.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಮತ್ತೆ ಕೇಂದ್ರಕ್ಕೆ ಬಂದಾಗ ಅಥವಾ ಲೇಯರ್ ಕೊನೆಗೊಂಡಾಗ ದೃಢೀಕರಿಸುತ್ತದೆ. reWASD ಯ ಅನ್ವಯಿಸು ಬಟನ್ ಬಳಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ಈ ಫೈಲ್ ಎರಡು ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ಇಡುತ್ತದೆ. PadForge ನಲ್ಲಿ, ಸ್ಲಾಟ್‌ನ ಯಾವುದೇ ಕಂಟ್ರೋಲರ್ ಈ ಮ್ಯಾಪಿಂಗ್‌ಗಳನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ಚಲನೆಯ ವೇಗ ಅಥವಾ ಫ್ಲಿಕ್ ಬರಲಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ಇವು ಬರಲಿಲ್ಲ. ಅವನ್ನು ಚಲನೆ ಮತ್ತು ಸ್ಪರ್ಶ ಅಡಿಯಲ್ಲಿ ಹೊಂದಿಸಿ.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ಈ ಫೈಲ್‌ನಲ್ಲಿ ಯಾವುದೂ ಈ ಲೇಯರ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಲೇಯರ್ ಮೇಲೆ ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು Configure Activator ಆರಿಸಿ.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ಜೈರೋ ಎಡ ಮತ್ತು ಬಲವನ್ನು ರೋಲ್‌ನಿಂದ ಮತ್ತು ವಾಲುವಿಕೆಯನ್ನು ಯಾದಿಂದ ಓದುತ್ತದೆ, ಇದು reWASD ಯ ಡೀಫಾಲ್ಟ್. reWASD ಯ ಆದ್ಯತೆಗಳು ಇವೆರಡನ್ನು ಅದಲುಬದಲು ಮಾಡಬಹುದು, ಮತ್ತು ಈ ಫೈಲ್ ಅದನ್ನು ಮಾಡಲಾಗಿತ್ತೇ ಎಂದು ಹೇಳುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ಟಿಲ್ಟ್ ಮೋಡ್‌ನಲ್ಲಿ, reWASD ಯ ವಾಲುವಿಕೆ ಲಂಬ ಅಕ್ಷದ ಸುತ್ತ ತಿರುಗುವಿಕೆ, ಮತ್ತು ಮೋಷನ್ ಸೆನ್ಸರ್ ಆ ತಿರುಗುವಿಕೆಗೆ ಕೋನ ನೀಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ಟಚ್‌ಪ್ಯಾಡ್ ಕರ್ಣವನ್ನು ಒಮ್ಮೆಲೇ ಎರಡು ದಿಕ್ಕುಗಳಾಗಿ ಓದುತ್ತದೆ, ಚಲನೆ ಮತ್ತು ಸ್ಪರ್ಶ ಅಡಿಯಲ್ಲಿ ಅದರ ಡಿ-ಪ್ಯಾಡ್ ಮೋಡ್ 8-Way ಆಗಿದ್ದಾಗ ಮಾತ್ರ ಟಚ್‌ಪ್ಯಾಡ್ ಇದನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge ಜೈರೋದ ದಿಕ್ಕನ್ನು ಒಂದು ಮಿತಿಯ ನಂತರ ಓದುತ್ತದೆ, ಮತ್ತು reWASD ಜೈರೋ ವಲಯದ ಅಂಚಿಗೆ ಯಾವುದೇ ಏಕಮಾನ ನೀಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ಸ್ಟಿಕ್ ತೋರಿಸುವ ಸ್ಥಳದಲ್ಲಿ ಪಾಯಿಂಟರ್ ಇಡುತ್ತಿತ್ತು. PadForge ನಲ್ಲಿ ಬದಲಿಗೆ ಸ್ಟಿಕ್ ಪಾಯಿಂಟರ್ ಅನ್ನು ಚಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ಸ್ಟಿಕ್ ಅನ್ನು ಅದರ ತಿರುಗುವಿಕೆಯ ಮೊದಲು ಓದುತ್ತದೆ. DS4Windows ನಂತರ ಓದುತ್ತಿತ್ತು.</value></data>
+  <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ಸ್ಟಿಕ್‌ನ ಕೋನವನ್ನು ಅದರ ವಲಯಗಳು ಮತ್ತು ವಕ್ರರೇಖೆಯ ಮೊದಲು ಓದುತ್ತದೆ. DS4Windows ನಂತರ ಓದುತ್ತಿತ್ತು.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ರೇಡಿಯಲ್ ಸ್ಟಿಕ್‌ನ {0} ಅನ್ನು ತಳ್ಳುವಿಕೆಯ ಕೋನದಿಂದ ರೂಪಿಸುತ್ತದೆ. PadForge ನ ಸ್ಟಿಕ್ ಕಾರ್ಡ್ ನೇರ ತಳ್ಳುವಿಕೆಯನ್ನು ಒಂದೇ ರೀತಿ ಮತ್ತು ಕರ್ಣ ತಳ್ಳುವಿಕೆಯನ್ನು ಬೇರೆ ರೀತಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ಪ್ರತಿ ಅಕ್ಷದ ಜೈರೋ ಡೆಡ್ ಜೋನ್ ಅನ್ನು ಚಲನೆಯ ಕೋನದಿಂದ ಮಾಪಿಸುತ್ತದೆ. PadForge ಪ್ರತಿ ಅಕ್ಷದಿಂದ ಸಂಪೂರ್ಣ ಡೆಡ್ ಜೋನ್ ಅನ್ನು ತೆಗೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ನೇರ ಚಲನೆ ಒಂದೇ ರೀತಿ ಪ್ಲೇ ಆಗುತ್ತದೆ ಮತ್ತು ನಿಧಾನ ಕರ್ಣ ಚಲನೆ ತಡವಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>ಲೇಯರ್‌ಗಳು {0} ಅನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ಟ್ಯೂನ್ ಮಾಡುತ್ತವೆ, ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದೂ ತನ್ನದೇ ಟ್ಯೂನಿಂಗ್ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ವಕ್ರರೇಖೆ ಹತ್ತಿರದ ಪವರ್ ಕರ್ವ್ ಆಗಿ ಬರುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ಇದನ್ನು {0} ಎಂದು ಸಂಗ್ರಹಿಸುತ್ತದೆ ಮತ್ತು ಅದರ ಸಂಖ್ಯೆಗಳು ಏನನ್ನು ಸೂಚಿಸುತ್ತವೆ ಎಂದು ಪ್ರಕಟಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ಇದಕ್ಕೆ ಯಾವುದೇ ಏಕಮಾನ ನೀಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ತನ್ನದನ್ನು ಬಳಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX ತನ್ನ {0} ಸೆಟ್ಟಿಂಗ್ ಏನು ಮಾಡುತ್ತದೆ ಎಂದು ಪ್ರಕಟಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ತನ್ನದನ್ನು ಬಳಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX ತನ್ನ ಇನ್‌ಪುಟ್ ಸಂಖ್ಯೆಗಳನ್ನು ಪ್ರಕಟಿಸುವುದಿಲ್ಲ. ಪ್ರಕಟಿತ DSX ಪ್ರೊಫೈಲ್‌ಗಳು 41 ರಿಂದ 44 ಅನ್ನು ಡಿ-ಪ್ಯಾಡ್ ಆಗಿ ಬಳಸುತ್ತವೆ, ಆದ್ದರಿಂದ PadForge ಅವನ್ನು ಹಾಗೆ ಓದುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX ಇಂತಹ ಬೈಂಡಿಂಗ್ ಅನ್ನು ಬರೆಯುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಫೈಲ್ ಅನ್ನು DSX ಹೊರಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ.</value></data>
+  <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX ಒಂದು ಶಾರ್ಟ್‌ಕಟ್‌ನಿಂದ ಈ ಪ್ರೀಸೆಟ್‌ಗೆ ಬದಲಾಗುತ್ತದೆ. ಅದರ ಮ್ಯಾಕ್ರೋ ಕಂಟ್ರೋಲರ್‌ನ ಮ್ಯಾಕ್ರೋಗಳು ಮತ್ತು ಮೆನುಗಳು ವಿಭಾಗದಲ್ಲಿದೆ, ಬಟನ್‌ಗೆ ಬೈಂಡ್ ಮಾಡಲು ಸಿದ್ಧ.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>ಯಾವ ಪ್ರಕಟಿತ DSX ಪ್ರೊಫೈಲ್ ಕೂಡ {0} ಬಳಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಏನು ಮಾಡುತ್ತದೆ ಎಂದು PadForge ಗೆ ಹೇಳಲಾಗದು.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX ತನ್ನ ಪಾಸ್‌ಥ್ರೂ ಸ್ವಿಚ್ ಆನ್ ಇರುವಾಗ ಇದನ್ನು ಆಟಕ್ಕೆ ಹೊಂದಿಸಲು ಬಿಡುತ್ತದೆ, ಆದ್ದರಿಂದ PadForge ಕೂಡ ಇದನ್ನು ಆಟಕ್ಕೆ ಬಿಡುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Send Data to Device ಆಫ್ ಇರುವ Native Mode ನಲ್ಲಿ, DSX ಕಂಟ್ರೋಲರ್‌ಗೆ ತನ್ನದೇ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ಕೂಡ ಇದನ್ನು ಆಟಕ್ಕೆ ಬಿಡುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX ತನ್ನ ಟರ್ಬೊ ಪ್ರತಿ ಒತ್ತುವಿಕೆಯ ಸಮಯವನ್ನು ಹೇಗೆ ನಿರ್ಧರಿಸುತ್ತದೆ ಎಂದು ಪ್ರಕಟಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ಒತ್ತುವಿಕೆಗಳ ನಡುವೆ {0} ms ಕಾಯುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>ಯಾವ ಪ್ರಕಟಿತ DSX ಪ್ರೊಫೈಲ್ ಕೂಡ ಕಸ್ಟಮ್ ಕೀ ತೋರಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge {0} ಅನ್ನು Windows ಕೀಗಳಿಗೆ ಹೆಸರಿಸುವ ರೀತಿಯಲ್ಲಿ ಓದುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX ತನ್ನ ಚಲನೆಯ ಅಕ್ಷಗಳು ಯಾವ ದಿಕ್ಕಿಗೆ ತಿರುಗುತ್ತವೆ ಎಂದು ಪ್ರಕಟಿಸುವುದಿಲ್ಲ. PadForge X ಅನ್ನು ಪಿಚ್ ಆಗಿ, Y ಅನ್ನು ಯಾ ಆಗಿ ಮತ್ತು Z ಅನ್ನು ರೋಲ್ ಆಗಿ ಓದುತ್ತದೆ, ಇವು DualSense ನ ತನ್ನದೇ ಅಕ್ಷಗಳು.</value></data>
+  <data name="Import_Tr_DsxHaptics" xml:space="preserve"><value>ಸಾಧ್ಯವಾದಾಗ PadForge ಆಟದ DualSense ಹ್ಯಾಪ್ಟಿಕ್ಸ್ ಅನ್ನು ಕಂಟ್ರೋಲರ್‌ನ ತನ್ನದೇ ಆಕ್ಚುಯೇಟರ್‌ಗಳಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ, ಸಾಧ್ಯವಿಲ್ಲದಿದ್ದಾಗ ರಂಬಲ್ ಆಗಿ.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge {0} ಅನ್ನು ಯಾವುದೇ ಪ್ರೊಫೈಲ್‌ನ ಹೊರಗೆ, ತನ್ನ ಆ್ಯಪ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>ಲೇಯರ್ {0}</value></data>
+  <data name="Import_ShiftLayerName_Format" xml:space="preserve"><value>ಶಿಫ್ಟ್ {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>ಟ್ರಿಗರ್‌ಗಳು: {0}</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>ರಿಮೋಟ್ ಲಿಂಕ್ ಅನ್‌ಲಾಕ್ ಮಾಡಿ</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>ಪಾಸ್‌ವರ್ಡ್</value></data>
@@ -5855,6 +6275,30 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ (ಹಿಡಿದಿರುವಾಗ)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ಈ ಮ್ಯಾಕ್ರೋ ಹಿಡಿದಿರುವಾಗ ಟಚ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ಯಾಡ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪುಟದಲ್ಲಿ ಅದನ್ನು ಹೊಂದಿಸಿ.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ಜೋಡಿಸಿ</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>ಬಟನ್‌ಗಳು</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳು</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>ಎಡ ಸ್ಟಿಕ್</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>ಬಲ ಸ್ಟಿಕ್</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ಟ್ರಿಗರ್‌ಗಳು</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ಈ ಉಪಕರಣಗಳನ್ನು ಸರಿಸಿ</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ಗ್ರಿಡ್</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>ಸ್ವಯಂ ಹೊಂದಾಣಿಕೆ</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>ಈ ಪರದೆಯ ತನ್ನದೇ ಜೋಡಣೆಯನ್ನು ಕೈಬಿಟ್ಟು, ಪರದೆಯನ್ನು ಹಿಡಿಯುವ ಇನ್ನೊಂದು ವಿಧಾನಕ್ಕಾಗಿ ಮಾಡಿದ ಜೋಡಣೆಯಿಂದ ಇಲ್ಲಿ ಪ್ಯಾಡ್ ಅನ್ನು ಹೊಂದಿಸುತ್ತದೆ.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>ಮುಗಿಯಿತು</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>ವೃತ್ತಾಕಾರ</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>ಮಾತ್ರೆ ಆಕಾರ</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>ಜಾರಿಸಿ</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>ಒತ್ತಿ</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>ಲೇಬಲ್</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ಈ ಪರದೆಗೆ ಹೊಂದಿಸಲಾಗಿದೆ. ಇಲ್ಲಿ ಜೋಡಿಸಲು ಒಂದು ನಿಯಂತ್ರಣವನ್ನು ಸರಿಸಿ.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>ಮೊದಲು ಕನಿಷ್ಠ ಒಂದು ನಿಯಂತ್ರಣ ಸೇರಿಸಿ.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ಒಂದು ಪ್ಯಾಡ್ ಗರಿಷ್ಠ {0} ನಿಯಂತ್ರಣಗಳನ್ನು ಹೊಂದಿರಬಹುದು.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಅನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} ಚಿತ್ರಗಳನ್ನು ತೋರಿಸಿ: {1} × {2} ms, ಮುಂದಿನ ತೋರಿಸು ಅಥವಾ ಮೋಡ್ ಮ್ಯಾಕ್ರೋ ಬರುವವರೆಗೆ</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಆಮದು ಮಾಡಿ</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, ಒಂದು {1} ಫೈಲ್.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>ಇದು ಪ್ರೊಫೈಲ್ {0} ಆಗುತ್ತದೆ.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>ಆಮದು ಮಾಡಿ</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>ವಕ್ರರೇಖೆ</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>ಶಿಫ್ಟ್ ಲೇಯರ್‌ಗಳು</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>ವಿಲೋಮ</value></data>
@@ -5919,11 +6363,86 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>ಥೀಮ್ ಚಿತ್ರ: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>ಸ್ಟಾರ್ ಟ್ರೆಕ್: ದ ನೆಕ್ಸ್ಟ್ ಜನರೇಶನ್‌ನ ಒಂದು ಫ್ರೇಮ್: ಸ್ಟಾರ್ ಟ್ರೆಕ್ ಥೀಮ್ Starfleet ನ ಚಿತ್ರ. Memory Alpha ದಲ್ಲಿ ಸಿಕ್ಕಿದೆ.</value></data>
   <data name="Import_LightbarMacro" xml:space="preserve"><value>ಲೈಟ್ ಬಾರ್</value></data>
+  <data name="Import_ExtrasMacro_Format" xml:space="preserve"><value>{0} ಹೆಚ್ಚುವರಿ</value></data>
   <data name="Import_LightbarMacro_Format" xml:space="preserve"><value>{0} ಲೈಟ್ ಬಾರ್</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂ ಪ್ರಾರಂಭಿಸಿ</value></data>
+  <data name="Import_StickRangeMacro_Format" xml:space="preserve"><value>{0} ವ್ಯಾಪ್ತಿ</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>ಆಮದು ಮಾಡಿದ ಪ್ರೊಫೈಲ್</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>ಆಮದು ಮಾಡಿದ ಮ್ಯಾಕ್ರೋ</value></data>
+  <data name="Import_UnnamedPreset_Format" xml:space="preserve"><value>ಪ್ರಿಸೆಟ್ {0}</value></data>
+  <data name="Import_UnnamedRadialMenu_Format" xml:space="preserve"><value>ರೇಡಿಯಲ್ ಮೆನು {0}</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>ಟಚ್ ಮೆನು {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>ಮೌಸ್ ಪ್ರದೇಶ</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>ಟ್ಯಾಪ್</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>ಹಿಡಿದಿಡಿ</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>ಡಬಲ್ ಟ್ಯಾಪ್</value></data>
+  <data name="Import_LeftTriggerEffectMacro" xml:space="preserve"><value>ಎಡ ಟ್ರಿಗರ್ ಪರಿಣಾಮ</value></data>
+  <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>ಬಲ ಟ್ರಿಗರ್ ಪರಿಣಾಮ</value></data>
+  <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>ಬಟನ್ ಮ್ಯಾಪಿಂಗ್ {0}</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>ಐಟಂ {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್</value></data>
+  <data name="Import_Line_Native" xml:space="preserve"><value>ತನ್ನದೇ ಔಟ್‌ಪುಟ್‌ಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>{0} ಗೆ</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>ಇದು ಲೋಡ್ ಆದಾಗ {0} ಅನ್ನು ತನ್ನ ಸ್ಲಾಟ್‌ಗಳಿಗೆ ನಿಯೋಜಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>ಇದು ಲೋಡ್ ಆದಾಗ {0} ಮತ್ತು {1} ಅನ್ನು ತನ್ನ ಸ್ಲಾಟ್‌ಗಳಿಗೆ ನಿಯೋಜಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>ಇದರ ಬಟನ್‌ಗಳು ಒತ್ತಿದಾಗ ಇವನ್ನು ಚಲಾಯಿಸುತ್ತವೆ: {0}.</value></data>
+  <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಶಾರ್ಟ್‌ಕಟ್</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಶಾರ್ಟ್‌ಕಟ್ ಮಾಡುವುದನ್ನು ಮಾಡುತ್ತದೆ: ಹೆಸರಿಸಿದ ಪ್ರೊಫೈಲ್, ಮುಂದಿನದು ಅಥವಾ ಹಿಂದಿನದನ್ನು ಲೋಡ್ ಮಾಡುತ್ತದೆ, ವಿಂಡೋವನ್ನು ತೋರಿಸುತ್ತದೆ ಅಥವಾ ಮರೆಮಾಡುತ್ತದೆ, ಅಥವಾ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಆಫ್ ಮತ್ತು ಆನ್ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>ಪ್ರೊಫೈಲ್ ಶಾರ್ಟ್‌ಕಟ್: {0}</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂ</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>ಸಮಸ್ಯೆ ರೆಕಾರ್ಡಿಂಗ್</value></data>
+  <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>ಆಟವನ್ನು ಬಿಡದೆ ಸಮಸ್ಯೆ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ ಅಥವಾ ನಿಲ್ಲಿಸುತ್ತದೆ, ಚಾಲನೆಯಲ್ಲಿರುವದನ್ನು ಗುರುತಿಸುತ್ತದೆ, ಅಥವಾ ಕೊನೆಯ 60 ಸೆಕೆಂಡ್ ಉಳಿಸುತ್ತದೆ.</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ ನಿಲ್ಲಿಸಿ</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಗುರುತು ಹಾಕಿ</value></data>
+  <data name="Macro_CursorClampOffsetX_Label" xml:space="preserve"><value>ಆಫ್‌ಸೆಟ್ X</value></data>
+  <data name="Macro_CursorClampOffsetY_Label" xml:space="preserve"><value>ಆಫ್‌ಸೆಟ್ Y</value></data>
+  <data name="Macro_Reset_OffsetX" xml:space="preserve"><value>ಆಫ್‌ಸೆಟ್ X ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Macro_Reset_OffsetY" xml:space="preserve"><value>ಆಫ್‌ಸೆಟ್ Y ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>ಮುಂದಿನ ಒತ್ತುವವರೆಗೆ</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} ರಿಂದ {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Mapping_Stage_HairTrigger" xml:space="preserve"><value>ಹೇರ್ ಟ್ರಿಗರ್</value></data>
+  <data name="Mapping_Stage_HipFire" xml:space="preserve"><value>ಹಿಪ್ ಫೈರ್</value></data>
+  <data name="Mapping_Stage_HipFireExclusive" xml:space="preserve"><value>ಹಿಪ್ ಫೈರ್ ಮಾತ್ರ</value></data>
+  <data name="Mapping_Stage_Soft" xml:space="preserve"><value>ಮೃದು ಎಳೆತ</value></data>
+  <data name="Mapping_Stage_Full" xml:space="preserve"><value>ಪೂರ್ಣ ಎಳೆತ</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>ಇದು ಲೋಡ್ ಆದಾಗ ಈ ಪ್ರೋಗ್ರಾಂ ಅನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ: {0}.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ಈ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಆಟಗಳಿಂದ ಅಡಗಿಸಿತ್ತು. ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ ಅದಕ್ಕೆ ಆಟಗಳಿಂದ ಮರೆಮಾಡಿ ಆನ್ ಮಾಡಿ.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ನಲ್ಲಿ ಅಂತಹ ಸೆಟ್ಟಿಂಗ್ ಇಲ್ಲ: {0}</value></data>
+  <data name="Import_Tr_MouseMovement" xml:space="preserve"><value>reWASD ಮೌಸ್ ಚಲನೆ Windows ಗೆ ತಲುಪುವುದನ್ನು ನಿಲ್ಲಿಸಿತು. PadForge ಕೀಗಳು ಮತ್ತು ಮೌಸ್ ಬಟನ್‌ಗಳನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ ಆದರೆ ಚಲನೆಯನ್ನಲ್ಲ, ಆದ್ದರಿಂದ ಪಾಯಿಂಟರ್ ಇನ್ನೂ ಚಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗೆ ಚಲನೆ ಇಲ್ಲ. ಚಲನೆಯನ್ನು ಕಳುಹಿಸಲು PlayStation ಅಥವಾ Nintendo ಕಂಟ್ರೋಲರ್ ಪ್ರಕಾರವನ್ನು ಆರಿಸಿ.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ಬಟನ್ ಮೇಲೆ {0} ನಿಂದ ಈ ಪ್ರೊಫೈಲ್‌ಗೆ ಮರಳುತ್ತಿತ್ತು. PadForge ನಲ್ಲಿ ಹಾಗೆ ಮಾಡಲು, ಪ್ರೊಫೈಲ್‌ಗಳ ಪುಟದಲ್ಲಿ ಈ ಪ್ರೊಫೈಲ್‌ಗೆ ಪ್ರೊಫೈಲ್ ಶಾರ್ಟ್‌ಕಟ್ ಸೇರಿಸಿ.</value></data>
+  <data name="Osk_Style_Grid" xml:space="preserve"><value>ಗ್ರಿಡ್</value></data>
+  <data name="Osk_Style_Split" xml:space="preserve"><value>ವಿಭಜಿತ</value></data>
+  <data name="Osk_Style_Wheel" xml:space="preserve"><value>ಚಕ್ರ</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಮುಚ್ಚಿ</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಸರಿಸಲು ಎಳೆಯಿರಿ</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>ಕೀಗಳು</value></data>
+  <data name="Osk_Key_Caps" xml:space="preserve"><value>ಕ್ಯಾಪ್ಸ್</value></data>
+  <data name="Osk_Key_Enter" xml:space="preserve"><value>ಎಂಟರ್</value></data>
+  <data name="Osk_Key_Shift" xml:space="preserve"><value>ಶಿಫ್ಟ್</value></data>
+  <data name="Osk_Key_Space" xml:space="preserve"><value>ಸ್ಪೇಸ್</value></data>
+  <data name="Osk_Key_Home" xml:space="preserve"><value>ಹೋಮ್</value></data>
+  <data name="Osk_Key_End" xml:space="preserve"><value>ಎಂಡ್</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>ಟೈಪ್ ಮಾಡಿ</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>ಎಡ ಟೈಪ್</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>ಬಲ ಟೈಪ್</value></data>
+  <data name="Osk_Hint_Backspace" xml:space="preserve"><value>ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>ಸ್ಪೇಸ್</value></data>
+  <data name="Osk_Hint_Enter" xml:space="preserve"><value>ಎಂಟರ್</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>ಮುಚ್ಚು</value></data>
+  <data name="Osk_Hint_Shift" xml:space="preserve"><value>ಶಿಫ್ಟ್</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>ಚಿಹ್ನೆಗಳು</value></data>
+  <data name="Osk_Hint_Cursor" xml:space="preserve"><value>ಕರ್ಸರ್</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>ಸಲಹೆ</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>ಹಿಡಿದಿಡಿ: ಕ್ಯಾಪಿಟಲ್‌ಗಳು</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>ಹಿಡಿದಿಡಿ: ಸಂಖ್ಯೆಗಳು</value></data>
+  <data name="Osk_Hint_Keys" xml:space="preserve"><value>ಹಿಡಿದಿಡಿ: ಕೀಗಳು</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>ಹಿಡಿದಿಡಿ: ಸರಿಸಿ</value></data>
+  <data name="Osk_Input_Dpad" xml:space="preserve"><value>ಡಿ ಪ್ಯಾಡ್</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್</value></data>
   <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ಹಾಟ್‌ಬಾರ್</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ</value></data>
@@ -5985,11 +6504,53 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್‌ನ ಚಿಹ್ನೆಗಳ ಪುಟದಲ್ಲಿರುವ ಅಕ್ಷರಗಳು. ಅವು Unicode ಅಕ್ಷರಗಳಾಗಿ ಟೈಪ್ ಆಗುತ್ತವೆ.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>ಚಿಹ್ನೆಗಳ ಪುಟವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ಪ್ರತಿ ಮೆನುವಿಗೂ ಈಗಾಗಲೇ ಇರುವ ಸಾಲುಗಳು. ಕೀಬೋರ್ಡ್‌ನ ಮೇಲಿನ ಪಟ್ಟಿ ಅಥವಾ ಮೂಲೆಯ ಹಿಡಿಕೆಯನ್ನು ಎಳೆದರೂ, ಅಥವಾ ಕೀಬೋರ್ಡ್ ಸರಿಸಿ ಹಿಡಿದರೂ ಇವು ಹೊಂದುತ್ತವೆ.</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಕೀಬೋರ್ಡ್</value></data>
+  <data name="Osk_Control_TypeKey" xml:space="preserve"><value>ಕೀ ಟೈಪ್ ಮಾಡಿ</value></data>
+  <data name="Osk_Control_Backspace" xml:space="preserve"><value>ಬ್ಯಾಕ್‌ಸ್ಪೇಸ್</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>ಸ್ಪೇಸ್</value></data>
+  <data name="Osk_Control_Enter" xml:space="preserve"><value>ಎಂಟರ್</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>ಮುಚ್ಚು</value></data>
+  <data name="Osk_Control_ShiftNextKey" xml:space="preserve"><value>ಮುಂದಿನ ಕೀಗೆ ಶಿಫ್ಟ್</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>ಮುಂದಿನ ಕೀಗೆ ಶಿಫ್ಟ್, ಎಡ ಕೈ</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>ಮುಂದಿನ ಕೀಗೆ ಶಿಫ್ಟ್, ಬಲ ಕೈ</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>ಚಿಹ್ನೆಗಳ ಪುಟ</value></data>
+  <data name="Osk_Control_CursorLeft" xml:space="preserve"><value>ಕರ್ಸರ್ ಎಡಕ್ಕೆ</value></data>
+  <data name="Osk_Control_CursorRight" xml:space="preserve"><value>ಕರ್ಸರ್ ಬಲಕ್ಕೆ</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>ಮೇಲಕ್ಕೆ ಸರಿಸಿ</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>ಕೆಳಕ್ಕೆ ಸರಿಸಿ</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>ಎಡಕ್ಕೆ ಸರಿಸಿ</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>ಬಲಕ್ಕೆ ಸರಿಸಿ</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>ಸಲಹೆ {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಸರಿಸಿ (ಹಿಡಿದಿಡಿ)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>ಎಡ ಅರ್ಧ ಟೈಪ್ ಮಾಡಿ</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>ಬಲ ಅರ್ಧ ಟೈಪ್ ಮಾಡಿ</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>ಮೇಲಿನ ಬಾಣ</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>ಕೆಳಗಿನ ಬಾಣ</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>ಎಡ ಬಾಣ</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>ಬಲ ಬಾಣ</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>ಪಶ್ಚಿಮ ಆರಿಸಿ</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>ಉತ್ತರ ಆರಿಸಿ</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>ಪೂರ್ವ ಆರಿಸಿ</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>ದಕ್ಷಿಣ ಆರಿಸಿ</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>ಕ್ಯಾಪಿಟಲ್ ಮತ್ತು ಚಿಹ್ನೆಗಳು (ಹಿಡಿದಿಡಿ)</value></data>
+  <data name="Osk_Control_Numbers" xml:space="preserve"><value>ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಆವರಣಗಳು (ಹಿಡಿದಿಡಿ)</value></data>
+  <data name="Osk_Control_Home" xml:space="preserve"><value>ಹೋಮ್</value></data>
+  <data name="Osk_Control_End" xml:space="preserve"><value>ಎಂಡ್</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುವ ಅಥವಾ ಮುಚ್ಚುವ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ. Steam ನ ದೀರ್ಘ ಒತ್ತುವಿಕೆ ಮತ್ತು ಡಬಲ್ ಒತ್ತುವಿಕೆ ಬೈಂಡಿಂಗ್‌ಗಳು ದೀರ್ಘ ಒತ್ತುವಿಕೆಯಲ್ಲಿ ಮತ್ತು ಡಬಲ್ ಒತ್ತುವಿಕೆಯಲ್ಲಿ ಆಗಿ ಆಮದಾಗುತ್ತವೆ, ಹಾಗಾಗಿ ಅದೇ ಇನ್‌ಪುಟ್‌ನ ಚಿಕ್ಕ ಒತ್ತುವಿಕೆ ತನ್ನದೇ ಬೈಂಡಿಂಗ್ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಹಿಡಿತದ ಸಮಯದವರೆಗೆ ಹಿಡಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಚಿಕ್ಕ ಒತ್ತುವಿಕೆ ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ ಕಿಟಕಿಯೊಳಗೆ ಎರಡು ಬಾರಿ ಒತ್ತಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>ಮೇಲಕ್ಕೆ ತಿರುಗಿಸಿ</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>ಕೆಳಕ್ಕೆ ತಿರುಗಿಸಿ</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, ಎಡಗೈ</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, ಬಲಗೈ</value></data>
+  <data name="Osk_Control_PointerX_Format" xml:space="preserve"><value>ಪಾಯಿಂಟರ್ {0} X</value></data>
+  <data name="Osk_Control_PointerY_Format" xml:space="preserve"><value>ಪಾಯಿಂಟರ್ {0} Y</value></data>
+  <data name="Osk_Control_PointerTouch_Format" xml:space="preserve"><value>ಪಾಯಿಂಟರ್ {0} ಸ್ಪರ್ಶ</value></data>
+  <data name="Osk_Control_PointerClick_Format" xml:space="preserve"><value>ಪಾಯಿಂಟರ್ {0} ಕ್ಲಿಕ್</value></data>
   <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ಹೈಲೈಟ್ ಚಲಿಸುವ ಮೊದಲು ನಿರ್ದೇಶನ ನಿಯಂತ್ರಣವನ್ನು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ಬಟನ್ ಅಥವಾ ಇತರ ಆನ್/ಆಫ್ ಇನ್‌ಪುಟ್ ಅದನ್ನು ತಕ್ಷಣ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} ಅಕ್ಷದಿಂದ-ಬಟನ್ ಡೆಡ್ ಜೋನ್</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಯಾವುದೇ ಸಾಧನದಲ್ಲಿ ಅಕ್ಷವನ್ನು ಚಲಿಸಿ</value></data>
@@ -6002,6 +6563,18 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒಂದು ಬಾರಿ ಒತ್ತಿದ ನಂತರ ಒತ್ತುವಿಕೆ ಕಿಟಕಿ ಮುಗಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಕಿಟಕಿಯೊಳಗೆ ಎರಡನೇ ಒತ್ತುವಿಕೆ ಅದನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಅದರ ಒತ್ತುವಿಕೆ ಮೆನುವನ್ನು ಹೇಗೆ ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಮುಚ್ಚುತ್ತದೆ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ, ಆಗ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಹೈಲೈಟ್ ಅನ್ನು ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸಂಪರ್ಕದಲ್ಲಿಲ್ಲದ ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನಗಳನ್ನು ಸಾಧನಗಳು ಪುಟ ತೋರಿಸುವ ಹೆಸರುಗಳಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ, ಯಾವುದೂ ಕಾಣೆಯಾಗದಿದ್ದಾಗ ಎಲ್ಲವೂ ಸಂಪರ್ಕಿತ ಎಂದು ಹೇಳುತ್ತದೆ.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸೇರಿಸಿ</value></data>
+  <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>ಬಣ್ಣ ಇರುವ ಅತಿ ಕೆಳಗಿನ ಸ್ಲಾಟ್</value></data>
+  <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>ಝೂಮ್</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>ಚಿತ್ರವನ್ನು ಆರಿಸಿಲ್ಲ.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>ತೋರಿಸಲು DualShock 4 ಅಥವಾ DualSense ಲೈಟ್‌ಬಾರ್ ಬಣ್ಣವಿಲ್ಲ.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>ಪ್ರತಿ ಓವರ್‌ಲೇ</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ {0} ಟಾಗಲ್ ಮಾಡಿ</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>ಕ್ರಾಸ್‌ಹೇರ್ ಟಾಗಲ್ ಮಾಡಿ</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>ಕ್ರಾಸ್‌ಹೇರ್ {0} ಟಾಗಲ್ ಮಾಡಿ</value></data>
+  <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>ಮ್ಯಾಗ್ನಿಫೈಯರ್ ಟಾಗಲ್ ಮಾಡಿ</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ಆಫ್. ಯಾವ ಪ್ರೋಗ್ರಾಂ ಕೂಡ PadForge ಅನ್ನು ತಲುಪಲಾಗದು.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ಮತ್ತು {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -6019,7 +6592,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>ಅದರ ಸೆಟ್ಟಿಂಗ್ಸ್ ಫೈಲ್ ತೆರೆಯಿರಿ</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>ಉಳಿಸಲಾಗಿದೆ. {0} ನಲ್ಲಿ, {2} ಅಡಿಯಲ್ಲಿ {1} ಸೇರಿಸಿ.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} ಗೆ ಇನ್ನೂ ಸೆಟ್ಟಿಂಗ್ಸ್ ಫೈಲ್ ಇಲ್ಲ. ಸೇರಿಸಿ ಒಂದನ್ನು ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>ಈ PC ಯಲ್ಲಿ ತಯಾರಕರು Windows ನಲ್ಲಿ ಸೆಟಪ್ ದಾಖಲಿಸಿರುವ ಯಾವುದೇ ಸಹಾಯಕ ಪ್ರೋಗ್ರಾಂ PadForge ಗೆ ಸಿಗಲಿಲ್ಲ. ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿರುವ ಸೆಟ್ಟಿಂಗ್ಸ್ ನಕಲಿಸಿ ಇತರ ಯಾವುದಕ್ಕೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>ಈ PC ಯಲ್ಲಿ ತಯಾರಕರು Windows ನಲ್ಲಿ ಸೆಟಪ್ ದಾಖಲಿಸಿರುವ ಯಾವುದೇ ಸಹಾಯಕ ಪ್ರೋಗ್ರಾಂ PadForge ಗೆ ಸಿಗಲಿಲ್ಲ. ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿರುವ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಕಲಿಸಿ ಇತರ ಯಾವುದಕ್ಕೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge ಸಹಾಯಕ ಪ್ರೋಗ್ರಾಂಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>ಸೇರಿಸಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>ಸೇರಿಸಲಾಗಿದೆ.</value></data>
@@ -6040,8 +6613,14 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge ಅನ್ನು ಈ ಪ್ರೋಗ್ರಾಂನಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಅದರ ಸ್ಕಿಲ್ ಉಳಿಯುತ್ತದೆ, ಏಕೆಂದರೆ {0} ಅದೇ ಫೋಲ್ಡರ್‌ನಿಂದ ಸ್ಕಿಲ್‌ಗಳನ್ನು ಓದುತ್ತದೆ.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} ನಲ್ಲಿನ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನು ಓದಲು ಸಾಧ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ಸೇರಿಸಲಾಗಿದೆಯೇ ಎಂದು ಅದಕ್ಕೆ ತಿಳಿದಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>ಸೇರಿಸಲಾಗಿದೆ. PadForge ಗೆ ಅದರ ಸ್ಕಿಲ್ ಫೋಲ್ಡರ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>ಇತರ ಸಹಾಯಕಗಳು</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>ಮೇಲೆ ಪಟ್ಟಿ ಮಾಡದ ಸಹಾಯಕಕ್ಕೆ: ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಕಲಿಸಿ ಅದರ MCP ಸೆಟ್ಟಿಂಗ್‌ಗಳ ನಮೂದನ್ನು ನೀಡುತ್ತದೆ, ಮತ್ತು ಸಂದೇಶವನ್ನು ನಕಲಿಸಿ ಯಾವುದೇ ಚಾಟ್‌ಗೆ ಹೇಗೆ ಸಂಪರ್ಕಿಸಬೇಕು ಮತ್ತು ಮೊದಲು ಏನು ಕೇಳಬೇಕು ಎಂದು ಹೇಳುವ ಚಿಕ್ಕ ಪಠ್ಯವನ್ನು ನೀಡುತ್ತದೆ.</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ನಕಲಿಸಿ</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>ಸಂದೇಶವನ್ನು ನಕಲಿಸಿ</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>ನಕಲಿಸಲಾಗಿದೆ.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>ನಕಲಿಸಿಲ್ಲ. ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಬಳಸಲು PadForge ಗೆ Windows ಬಿಡಲಿಲ್ಲ.</value></data>
+  <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>ನನ್ನ PC ಯಲ್ಲಿರುವ ಕಂಟ್ರೋಲರ್ ಮ್ಯಾಪರ್ PadForge ಗೆ ಸಂಪರ್ಕಿಸಿ. ಇದು stdio ಮೂಲಕ ಚಲಿಸುವ ಸ್ಥಳೀಯ MCP ಸರ್ವರ್: ಕಮಾಂಡ್ {0}, ಆರ್ಗ್ಯುಮೆಂಟ್ --mcp ನೊಂದಿಗೆ. JSON ಸೆಟ್ಟಿಂಗ್‌ಗಳಾಗಿ: {1} ಸಂಪರ್ಕವಾದ ನಂತರ ಮೊದಲು ಅದರ status ಟೂಲ್ ಕರೆಯಿರಿ, ನಂತರ ನಾನು ಏನನ್ನು ಹೊಂದಿಸಲು ಬಯಸುತ್ತೇನೆ ಎಂದು ಕೇಳಿ, ಉದಾಹರಣೆಗೆ: “ನನ್ನ ಕಂಟ್ರೋಲರ್‌ನ ಟ್ರಿಗರ್‌ಗಳನ್ನು ಎಲ್ಲಿ ಮ್ಯಾಪ್ ಮಾಡಬೇಕು ಎಂದು ತೋರಿಸು.”</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge ನ ಸ್ವಯಂಚಾಲನೆ ಆಫ್ ಆಗಿದೆ: ಮೊದಲು PadForge ನಲ್ಲಿ ಹೆಚ್ಚುವರಿ, ಸ್ವಯಂಚಾಲನೆ ಅಡಿಯಲ್ಲಿ ಅದನ್ನು ಆನ್ ಮಾಡಿ.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>ಅನುಮತಿಸಿದ ಪ್ರೋಗ್ರಾಂಗಳು</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>ಓದು ಅಥವಾ ಹೆಚ್ಚಿನದನ್ನು ಬಯಸುವ ಪ್ರೋಗ್ರಾಂ ಮೊದಲ ಬಾರಿ ಸಂಪರ್ಕಿಸುವಾಗ ಒಮ್ಮೆ ಕೇಳುತ್ತದೆ, ಮತ್ತು ಮೇಲಿನ ಹಂತದವರೆಗೆ ಅದು ಕೇಳಿದ ಹಂತವನ್ನು ಪಡೆಯುತ್ತದೆ. ನೀವು ಮೇಲೆ ಸೇರಿಸುವ ಸಹಾಯಕ ಅದರಿಂದಲೇ ಅನುಮತಿಸಲ್ಪಡುತ್ತದೆ.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6052,6 +6631,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ಈ PC ಯಲ್ಲಿ: {0}. ವೆಬ್‌ನಿಂದ: {1}. ಸ್ವಯಂಚಾಲನೆ ತೆರೆಯಲು ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ವೆಬ್‌ನಿಂದ ಸಂಪರ್ಕದಲ್ಲಿವೆ: {0}. ಸ್ವಯಂಚಾಲನೆ ತೆರೆಯಲು ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL ಮ್ಯಾಪಿಂಗ್</value></data>
+  <data name="SdlMapping_ReadAs" xml:space="preserve"><value>ಹೀಗೆ ಓದಲಾಗಿದೆ</value></data>
+  <data name="SdlMapping_From" xml:space="preserve"><value>ಇದರಿಂದ</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>ಗೇಮ್‌ಪ್ಯಾಡ್, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>ಜಾಯ್‌ಸ್ಟಿಕ್. SDL ನಲ್ಲಿ ಅದಕ್ಕೆ ಮ್ಯಾಪಿಂಗ್ ಇಲ್ಲ.</value></data>
   <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>ಜಾಯ್‌ಸ್ಟಿಕ್. PadForge ಅದನ್ನು ರಾ ಆಗಿ ಓದುತ್ತದೆ, ಆದ್ದರಿಂದ SDL ನ ಮ್ಯಾಪಿಂಗ್ ಬಳಸುವುದಿಲ್ಲ.</value></data>
@@ -6144,6 +6725,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>ಸಾಲನ್ನು PadForge.xml ನಲ್ಲಿ ನಿಮ್ಮದಾಗಿ ಇರಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ಈ ಸಾಧನಕ್ಕೆ ಇತರ ಎಲ್ಲ ಮೂಲಗಳಿಗಿಂತ ಮೇಲಿರುತ್ತದೆ. ನನ್ನದನ್ನು ತೆಗೆದುಹಾಕಿ ಹಳೆಯ ಸಾಲನ್ನು ಮತ್ತು ಹಳೆಯ ಸಾಲುಗಳನ್ನು ಮರಳಿ ಇಡುತ್ತದೆ.</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>ಸಾಲುಗಳನ್ನು PadForge.xml ನಲ್ಲಿ ನಿಮ್ಮದಾಗಿ ಇರಿಸಲಾಗುತ್ತದೆ, ಮತ್ತು ತಮ್ಮ ಸಾಧನಗಳಿಗೆ ಇತರ ಎಲ್ಲ ಮೂಲಗಳಿಗಿಂತ ಮೇಲಿರುತ್ತವೆ. ಕಂಟ್ರೋಲರ್ ಡೇಟಾಬೇಸ್ ಸಾಲಿನ ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿರುವ ತೆರವುಗೊಳಿಸಿ ಅವುಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows ಗಾಗಿ {0:N0} ಸಾಲುಗಳು.</value></data>
+  <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windows ಗಾಗಿ {0:N0} ಸಾಲು.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>ಎಲ್ಲ {0:N0} ಸೇರಿಸಲಾಗುತ್ತದೆ. PadForge ನಿಮ್ಮ {1:N0} ಸಾಲುಗಳವರೆಗೆ ಇರಿಸಿಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>ಅದನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ. PadForge ನಿಮ್ಮ {1:N0} ಸಾಲುಗಳವರೆಗೆ ಇರಿಸಿಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="SdlMappingDialog_AddSome_Format" xml:space="preserve"><value>ನಿಮ್ಮ {0:N0} ಈಗ ಇರಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಇವುಗಳಲ್ಲಿ {1:N0} ಸೇರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು {2:N0} ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ.</value></data>
@@ -6165,12 +6747,15 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>ನೀವು ಇಲ್ಲಿ ಸೇರಿಸುವ ಅಥವಾ ಸಾಧನದ SDL ಮ್ಯಾಪಿಂಗ್ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಅಂಟಿಸುವ ಸಾಲುಗಳು ತಮ್ಮ ಸಾಧನಗಳಿಗೆ ಇತರ ಎಲ್ಲ ಮೂಲಗಳಿಗಿಂತ ಮೇಲಿರುತ್ತವೆ ಮತ್ತು ಮರುಹೊಂದಿಸಿದ ನಂತರವೂ ಉಳಿಯುತ್ತವೆ.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>ಫೈಲ್ ಅಥವಾ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸಾಲುಗಳನ್ನು ಸೇರಿಸಿ…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>{0:N0} ಸಾಲುಗಳು, ಇತರ ಎಲ್ಲ ಮೂಲಗಳಿಗಿಂತ ನಿಮ್ಮವು ಮೇಲು.</value></data>
+  <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} ಸಾಲು, ನಿಮ್ಮದು ಪ್ರತಿ ಇತರ ಮೂಲದ ಮೇಲೆ.</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>ಇನ್ನೂ ಇಲ್ಲ.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>ನಿಮ್ಮ SDL_GAMECONTROLLERCONFIG ವೇರಿಯಬಲ್‌ನಲ್ಲಿ PadForge ಇರಿಸಿಕೊಳ್ಳದ {0} ಸಾಲುಗಳಿವೆ. ಫೈಲ್ ಅಥವಾ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸಾಲುಗಳನ್ನು ಸೇರಿಸಿ ಅವುಗಳೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>ನಿಮ್ಮ SDL_GAMECONTROLLERCONFIG ವೇರಿಯಬಲ್‌ನಲ್ಲಿ PadForge ಇರಿಸಿಕೊಳ್ಳದ {0} ಸಾಲು ಇದೆ. ಫೈಲ್ ಅಥವಾ ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ನಿಂದ ಸಾಲುಗಳನ್ನು ಸೇರಿಸಿ ಅದರೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>ಒಡನೆ ಬಳಕೆಯಲ್ಲಿದೆ.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>ಇಲ್ಲಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS ಮಾತ್ರ. ಸಮುದಾಯದ್ದಲ್ಲದ ವಿಳಾಸದಿಂದ PadForge ಹೊಸ ಸಾಲುಗಳನ್ನು ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>ಬದಲಾಯಿಸಿ…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>ಸಮುದಾಯದ ಫೈಲ್ ಬಳಸಿ</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>ಆನ್ ಮಾಡಿ</value></data>
   <data name="Web_Header" xml:space="preserve"><value>ವೆಬ್‌ನಲ್ಲಿ ಸಹಾಯಕಗಳು</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>ಟನೆಲ್</value></data>
@@ -6240,14 +6825,28 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>PadForge ನ ಲೈಬ್ರರಿ {0} ಗಾಗಿ ಸ್ಥಾಪಿತವಾಗಿದೆ ಮತ್ತು ಇತ್ತೀಚಿನದಾಗಿದೆ. ಸ್ಕ್ರಿಪ್ಟ್ {1} ನಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>{0} ಗಾಗಿ PadForge ನ ಲೈಬ್ರರಿ ಈ PadForge ನ ನಕಲಿಗಿಂತ ಭಿನ್ನವಾಗಿದೆ.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>PadForge ನ ಲೈಬ್ರರಿ {0} ಗಾಗಿ ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>PadForge ನ ಲೈಬ್ರರಿ {0} ಗೆ ಪ್ರಸ್ತುತವಾಗಿದೆ. {1} ನ ಪ್ರತಿ ಈ PadForge ನದಕ್ಕಿಂತ ಭಿನ್ನವಾಗಿದೆ.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentMissing_Format" xml:space="preserve"><value>PadForge ನ ಲೈಬ್ರರಿ {0} ಗೆ ಪ್ರಸ್ತುತವಾಗಿದೆ ಮತ್ತು {1} ಗೆ ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ.</value></data>
+  <data name="Extras_Automation_Scripts_State_OlderMissing_Format" xml:space="preserve"><value>{0} ಗಾಗಿ PadForge ನ ಲೈಬ್ರರಿ ಈ PadForge ನ ಪ್ರತಿಗಿಂತ ಭಿನ್ನವಾಗಿದೆ, ಮತ್ತು ಅದು {1} ಗೆ ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ.</value></data>
+  <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>PadForge ನ ಲೈಬ್ರರಿ {0} ಗೆ ಪ್ರಸ್ತುತವಾಗಿದೆ. {1} ನ ಪ್ರತಿ ಈ PadForge ನದಕ್ಕಿಂತ ಭಿನ್ನವಾಗಿದೆ, ಮತ್ತು ಅದು {2} ಗೆ ಸ್ಥಾಪಿತವಾಗಿಲ್ಲ.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ಸ್ಕ್ರಿಪ್ಟ್ ID</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು ಅದರ ನಿಯಂತ್ರಣಗಳನ್ನು {0} ಎಂದು ಹೆಸರಿಸುತ್ತವೆ.</value></data>
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು ಅದರ ಕೀಗಳನ್ನು KeyA, KeySpace, KeyLeftShift ಇತ್ಯಾದಿಯಾಗಿ ಹೆಸರಿಸುತ್ತವೆ, ಮತ್ತು ಪ್ರತಿ ಕೀಯನ್ನು ಅದರ ಕೋಡ್‌ನಿಂದ, Vk0 ರಿಂದ Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ {1} ನಿಂದ {0}</value></data>
+  <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ {1} ನಿಂದ, ನೀವು ಇಂದು ಮಾಡಿದ ಕೀಯೊಂದಿಗೆ ಕೇಳುತ್ತದೆ.</value></data>
+  <data name="Net_Asks_Format" xml:space="preserve"><value>{0} ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ {1} ನಿಂದ, ನೀವು {2} ರಂದು ಮಾಡಿದ ಕೀಯೊಂದಿಗೆ ಕೇಳುತ್ತದೆ.</value></data>
+  <data name="Net_Reach_Label" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ PadForge ಅನ್ನು ತಲುಪಿ</value></data>
+  <data name="Net_Reach_Hint" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಮತ್ತೊಂದು PC ಯಲ್ಲಿರುವ ಸಹಾಯಕ, ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಅಥವಾ ಹೊರಗಿನ ಖಾತೆ ಇಲ್ಲದೆ, ನೀವು ಇಲ್ಲಿ ಮಾಡುವ ಕೀಯೊಂದಿಗೆ PadForge ತಲುಪುತ್ತದೆ. ಇದನ್ನು ಆನ್ ಮಾಡಿದಾಗ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ PadForge ತಲುಪಬೇಕೇ?</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge ನ ಸಹಾಯಕ PadForge ನ ಅದೇ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಈ PC ಯ ನೆಟ್‌ವರ್ಕ್ ವಿಳಾಸಗಳಲ್ಲಿ ಆಲಿಸುತ್ತದೆ. PadForge ತನ್ನ ಪೋರ್ಟ್ ಅನ್ನು ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಒಳಗೆ ಬಿಡುತ್ತದೆ. ಮತ್ತೊಂದು PC ಯಲ್ಲಿನ ಸಹಾಯಕ ನೀವು ಇಲ್ಲಿ ಮಾಡುವ ಕೀಯೊಂದಿಗೆ ಮಾತ್ರ ಒಳಗೆ ಬರುತ್ತದೆ. ಕರೆಗಳು ಮತ್ತು ಅವುಗಳ ಕೀ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗದೆ ಹಾದುಹೋಗುತ್ತವೆ.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0} ರ ಅದೇ ಪ್ರಮಾಣಪತ್ರ ಕೀಯಿಂದ ಸಹಿ ಮಾಡಿದ ಹೊಸ ಆವೃತ್ತಿ ಅನುಮೋದಿಸಿ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಿ ಇಲ್ಲದೆ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಬೇರೆ ಯಾವುದೇ ಬದಲಾವಣೆಗೆ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>ಅದೇ ಪ್ರಮಾಣಪತ್ರ ಕೀಯಿಂದ ಸಹಿ ಮಾಡಿದ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಸ್ವೀಕರಿಸಿತು</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>ವಿಳಾಸ</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge https:// ನಿಂದ ಪ್ರಾರಂಭವಾಗುವ, ಹೋಸ್ಟ್ ಹೆಸರನ್ನು ಹೊಂದಿರುವ, ಡೀಫಾಲ್ಟ್ ಪೋರ್ಟ್‌ನಲ್ಲಿರುವ, ಬಳಕೆದಾರ ಹೆಸರು, ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ # ನಂತರದ ಭಾಗ ಇಲ್ಲದ, 2,048 ಅಕ್ಷರಗಳವರೆಗಿನ ವಿಳಾಸವನ್ನು ಸ್ವೀಕರಿಸುತ್ತದೆ.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge ಅನ್ನು ವೆಬ್‌ನಿಂದ ತಲುಪಿ</value></data>
+  <data name="Web_Reach_Hint" xml:space="preserve"><value>ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಚಲಿಸುವ ಸಹಾಯಕ ಈ PC ಯಲ್ಲಿನ ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಮೂಲಕ PadForge ತಲುಪುತ್ತದೆ. ಇದನ್ನು ಆನ್ ಮಾಡಿದಾಗ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ವೆಬ್‌ನಿಂದ PadForge ತಲುಪಬೇಕೇ?</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ಅದೇ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುವ ಮತ್ತು ಈ PC ಯಲ್ಲಿ ಮಾತ್ರ ಆಲಿಸುವ ಸಹಾಯಕವನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಆರಿಸುವ ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಅದಕ್ಕೆ ಸಾರ್ವಜನಿಕ ವಿಳಾಸ ನೀಡುತ್ತದೆ. PadForge ನ ಪ್ರಶ್ನೆ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಅದರ ಸೈನ್ ಇನ್ ಅನ್ನು ನೀವು ಅನುಮತಿಸಿದ ನಂತರವೇ ವೆಬ್ ಸಹಾಯಕ ಒಳಗೆ ಬರುತ್ತದೆ, ಮತ್ತು ಅದು ಮೇಲಿನ ಹಂತದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>ಪೋರ್ಟ್</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>ಬದಲಾಯಿಸಿ…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>ಕರೆಗಳು ಮತ್ತು ಅವುಗಳ ಕೀ ಈ ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗದೆ ಹಾದುಹೋಗುತ್ತವೆ. ಈ ಪೋರ್ಟ್‌ಗಾಗಿ PadForge ರಚಿಸುವ Windows ಫೈರ್‌ವಾಲ್ ನಿಯಮ ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಮಾತ್ರ ಹೆಸರಿಸುತ್ತದೆ.</value></data>
@@ -6260,23 +6859,88 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Net_Keys_Label" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಸಹಾಯಕಗಳು</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. ಅದರ ಕೀಯನ್ನು {1} ರಂದು ಮಾಡಲಾಗಿದೆ, ಕೊನೆಯ ಬಳಕೆ {2}.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. ಅದರ ಕೀಯನ್ನು {1} ರಂದು ಮಾಡಲಾಗಿದೆ, ಇನ್ನೂ ಬಳಸಿಲ್ಲ.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>ಇಂದು {0} ಕ್ಕೆ</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} ರಂದು {1} ಕ್ಕೆ</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>{0} ಕ್ಕೆ</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>ಪ್ರತಿ ಸಹಾಯಕನಿಗೆ ತನ್ನದೇ ಕೀ ಸಿಗುತ್ತದೆ, ಹೆಸರು ಮತ್ತು ಮೇಲಿನ ಹಂತದವರೆಗಿನ ಮಟ್ಟದೊಂದಿಗೆ. ಕೀ ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. ಇಲ್ಲಿ ಮಾಡುವುದೇ ನಿಮ್ಮ ಒಪ್ಪಿಗೆ, ಆದ್ದರಿಂದ ಅದರ ಮೊದಲ ಕರೆ ನಿಮ್ಮನ್ನು ಏನನ್ನೂ ಕೇಳುವುದಿಲ್ಲ.</value></data>
+  <data name="Net_Add" xml:space="preserve"><value>ನೆಟ್‌ವರ್ಕ್ ಸಹಾಯಕ ಸೇರಿಸಿ…</value></data>
+  <data name="Net_Add_Title" xml:space="preserve"><value>ನೆಟ್‌ವರ್ಕ್ ಸಹಾಯಕ ಸೇರಿಸಿ</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>ಮತ್ತೊಂದು PC ಅಥವಾ ಅದರ ಸಹಾಯಕನಿಗೆ ಹೆಸರಿಡಿ, ಮತ್ತು ಅದು ಏನು ಮಾಡಬಹುದು ಎಂದು ಆರಿಸಿ. PadForge ಮುಂದೆ ಅದರ ಕೀ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>ಹೆಸರು</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>ಮಟ್ಟ</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>ಕೀ ಮಾಡಿ</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>ಅದಕ್ಕೆ ಒಂದು ಹೆಸರು ನೀಡಿ.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ಗರಿಷ್ಠ {0} ನೆಟ್‌ವರ್ಕ್ ಕೀಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಮೊದಲು ಒಂದನ್ನು ರದ್ದುಪಡಿಸಿ.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} ಗಾಗಿ ಕೀ</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ಇದು ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. PadForge ಅದರ ಹ್ಯಾಶ್ ಮಾತ್ರ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ ಈಗಲೇ ನಕಲಿಸಿ. ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಸಹಾಯಕಗಳು ಅಡಿಯಲ್ಲಿ ರದ್ದುಪಡಿಸು ಅದನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ.</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>ಕೀ</value></data>
+  <data name="Net_Key_For" xml:space="preserve"><value>ಇದಕ್ಕಾಗಿ</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>ಯಾವುದೇ ಇತರ ಹೋಸ್ಟ್</value></data>
+  <data name="Net_Key_ForHint" xml:space="preserve"><value>ಅಥವಾ ಯಾವುದೇ ಇತರ ಹೋಸ್ಟ್, ಅದರ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅಂಟಿಸಲು ವಿಳಾಸ ಮತ್ತು ಹೆಡರ್‌ಗಾಗಿ.</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>ಏನನ್ನು ಅಂಟಿಸಬೇಕು</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>ಅದನ್ನು ಮತ್ತೊಂದು PC ಯ ಟರ್ಮಿನಲ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>ಹೋಸ್ಟ್‌ನ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಈ ವಿಳಾಸ ಮತ್ತು ಈ ಹೆಡರ್‌ನೊಂದಿಗೆ HTTP ಮೂಲಕ MCP ಸರ್ವರ್ ಸೇರಿಸಿ.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>ಹೆಡರ್</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>ಮುಗಿದಿದೆ</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>ಪೋರ್ಟ್ ಬದಲಾಯಿಸಿ</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>1024 ರಿಂದ 49151 ರವರೆಗಿನ ಪೋರ್ಟ್ ಆರಿಸಿ. ಪ್ರತಿ ಸಹಾಯಕದ ಉಳಿಸಿದ ವಿಳಾಸ ಪೋರ್ಟ್ ಹೆಸರಿಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಬದಲಾವಣೆಯ ನಂತರ ಪ್ರತಿಯೊಂದನ್ನು ಮತ್ತೆ ಸೇರಿಸಿ.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>1024 ರಿಂದ 49151 ರವರೆಗಿನ ಪೋರ್ಟ್ ಟೈಪ್ ಮಾಡಿ.</value></data>
+  <data name="Reach_Label" xml:space="preserve"><value>ತಲುಪುವಿಕೆ</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>ಎಲ್ಲಾ PadForge</value></data>
+  <data name="Reach_Own" xml:space="preserve"><value>ತನ್ನ ಸ್ವಂತ ಸಾಧನಗಳು ಮತ್ತು ಇವು ಮಾತ್ರ</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>ಸಾಧನಗಳನ್ನು ಆರಿಸಿ…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>ತನ್ನ ಸ್ವಂತ ಸಾಧನಗಳನ್ನು ಮತ್ತು {0} ಅನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ. ಅದು ಇನ್ನೂ ಪ್ರತಿ ಸಾಧನವನ್ನು ಓದುತ್ತದೆ.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>ತನ್ನ ಸ್ವಂತ ಸಾಧನಗಳನ್ನು ಮಾತ್ರ ನಿಯಂತ್ರಿಸುತ್ತದೆ. ಅದು ಇನ್ನೂ ಪ್ರತಿ ಸಾಧನವನ್ನು ಓದುತ್ತದೆ.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>ಕಮಾಂಡ್ ಲೈನ್‌ನ ಆದೇಶಗಳು ಪ್ರತಿ ಪ್ರೋಗ್ರಾಂಗೆ ಆಗುವಂತೆ ಈಗಲೂ PadForge ಅನ್ನು ತಲುಪುತ್ತವೆ.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>ಅದು ತನ್ನ ಸ್ವಂತ ಸಾಧನಗಳನ್ನು ಮಾತ್ರ ನಿಯಂತ್ರಿಸಲು ಕೇಳುತ್ತದೆ.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>ಇದು ಒಮ್ಮೆ ಮಾತ್ರ ಕೇಳುತ್ತದೆ. ನೀವು ಅದನ್ನು ತೆಗೆದುಹಾಕಬಹುದು ಅಥವಾ ಅದರ ವ್ಯಾಪ್ತಿಯನ್ನು ಸ್ವಯಂಚಾಲನೆ ಪುಟದಲ್ಲಿ ಬದಲಾಯಿಸಬಹುದು.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>ಸಾಧನಗಳನ್ನು ಆರಿಸಿ</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} ತನ್ನ ಸ್ವಂತ ಸಾಧನಗಳನ್ನು ಮತ್ತು ನೀವು ಟಿಕ್ ಮಾಡಿದವನ್ನು ನಡೆಸಬಹುದು. ಅದು ಇನ್ನೂ ಪ್ರತಿ ಸಾಧನವನ್ನು ಓದುತ್ತದೆ.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ ಯಾವುದೇ ಸಾಧನಗಳಿಲ್ಲ.</value></data>
+  <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>ಚಾಲನೆಯಲ್ಲಿದೆ, ಮತ್ತು tunnel-client ತಾನು ಸಿದ್ಧ ಎಂದು ವರದಿ ಮಾಡುತ್ತದೆ. ಇದು PadForge ನೊಂದಿಗೆ ಮತ್ತೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>ಚಾಲನೆಯಲ್ಲಿದೆ. tunnel-client ಈಗ ತಾನು ಸಿದ್ಧ ಎಂದು ವರದಿ ಮಾಡುತ್ತಿಲ್ಲ.</value></data>
+  <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>OpenAI ಯ tunnel-client ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಅದರ ಬಿಡುಗಡೆಯ SHA-256 ಮೊತ್ತಗಳೊಂದಿಗೆ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.</value></data>
+  <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ: {0}. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟನಲ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ಆರಿಸಿ.</value></data>
+  <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>ಕೆಳಗೆ ರನ್‌ಟೈಮ್ ಕೀ ಮತ್ತು ಟನಲ್ ID ಅಂಟಿಸಿ, ಆಗ ಟನಲ್ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>OpenAI ಯ tunnel-client ಇನ್ನೂ ಈ PC ಯಲ್ಲಿಲ್ಲ. ಅದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಟನಲ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ಆರಿಸಿ.</value></data>
+  <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>ರನ್‌ಟೈಮ್ ಕೀ</value></data>
+  <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>ನಿರ್ಬಂಧಿತ, Tunnels Read ಮತ್ತು Use ನೊಂದಿಗೆ.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>ಒಂದನ್ನು ರಚಿಸಿ</value></data>
+  <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>ಟನಲ್ ID</value></data>
+  <data name="Web_ChatGpt_Then" xml:space="preserve"><value>ನಂತರ ಈ ಟನಲ್ ಅನ್ನು ChatGPT ಯಲ್ಲಿ ಸೇರಿಸಿ.</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT ತೆರೆಯಿರಿ</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge ಕೀಯನ್ನು ನಿಮಗೆ ಮಾತ್ರ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಇರಿಸುತ್ತದೆ. ಖಾಲಿ ಬಾಕ್ಸ್ ಅದನ್ನು ಮರೆಯುತ್ತದೆ. ChatGPT ಮೇಲಿನ ಹಂತದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: PadForge ನ ವೆಬ್ ಸಹಾಯಕ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ, ಮತ್ತು ನಿಮಗಾಗಿ ಕೀಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಅದಕ್ಕೆ ಮಾತ್ರ ಸಾಧ್ಯ.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: PadForge ನ ವೆಬ್ ಸಹಾಯಕ ಕೀಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುವ ಮೊದಲೇ ಕೊನೆಗೊಂಡಿತು. ಅದನ್ನು ಮತ್ತೆ ಅಂಟಿಸಿ.</value></data>
+  <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: Windows ಗೆ ನಿಮಗಾಗಿ ಅದನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಅದನ್ನು ಮತ್ತೆ ಅಂಟಿಸಿ.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>ಬೇರೆ ಸಾಧನದಿಂದ ಉತ್ತರಿಸಿ</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>ನೀವು ಇದರಿಂದ ದೂರವಿರುವಾಗ ಫೋನ್ ಅಥವಾ ಮತ್ತೊಂದು PC ಯಿಂದ PadForge ನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ ವಿಳಾಸದ ಮೂಲಕ, ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>ಸಾಧನ ಜೋಡಿಸಿ…</value></data>
+  <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>{0} ಜೋಡಿಸಲಾಗಿದೆ.</value></data>
+  <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>ಕೊನೆಯದಾಗಿ ಉತ್ತರಿಸಿದ್ದು {0}.</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>ಇಂದು {0} ಕ್ಕೆ</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>{0} ಕ್ಕೆ</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} ರಂದು {1} ಕ್ಕೆ</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>ಹೆಸರಿಲ್ಲದ ಸಾಧನ</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>ಸಾಧನ ಜೋಡಿಸಿ</value></data>
+  <data name="Answer_Pair_Qr" xml:space="preserve"><value>ಸಾಧನದ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಕೋಡ್</value></data>
+  <data name="Answer_Pair_Hidden" xml:space="preserve"><value>ಸ್ಕ್ರೀನ್ ಕ್ಯಾಪ್ಚರ್‌ನಿಂದ ಅಡಗಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ನೀವು ಮಾತ್ರ ಸ್ಕ್ಯಾನ್ ಮಾಡಬಹುದು.</value></data>
+  <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>ಅಥವಾ ಸಾಧನದಲ್ಲಿ {0} ತೆರೆದು ಈ ಕೋಡ್ ಟೈಪ್ ಮಾಡಿ:</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>ಕೋಡ್ ಒಮ್ಮೆ ಮಾತ್ರ ಕೆಲಸ ಮಾಡುತ್ತದೆ, {0} ವರೆಗೆ. ಐದು ತಪ್ಪು ಪ್ರಯತ್ನಗಳು ಅದನ್ನು ಮುಚ್ಚುತ್ತವೆ, ಮತ್ತು QR ಕೋಡ್ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ ವಿಳಾಸ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>ಪುಟ ತೆರೆಯಲಾಗುತ್ತಿಲ್ಲ: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>ಈ PC ಗೆ ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ವಿಳಾಸವಿಲ್ಲ.</value></data>
+  <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows ಈ ವಿಂಡೋವನ್ನು ಸ್ಕ್ರೀನ್ ಕ್ಯಾಪ್ಚರ್‌ನಿಂದ ಅಡಗಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ಯಾವುದೇ ಕೋಡ್ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>ಟೈಪ್ ಮಾಡಿದ ಕೋಡ್ ಐದು ತಪ್ಪು ಪ್ರಯತ್ನಗಳ ನಂತರ ಮುಚ್ಚಲ್ಪಡುತ್ತದೆ. QR ಕೋಡ್ {0} ವರೆಗೆ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>ಕೋಡ್ ಅವಧಿ ಮುಗಿಯಿತು. ಸಾಧನ ಜೋಡಿಸಿ ಹೊಸದನ್ನು ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ಗರಿಷ್ಠ {0} ನೆಟ್‌ವರ್ಕ್ ಕೀಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಮೊದಲು ಅದನ್ನು ರದ್ದುಪಡಿಸಿ.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ಪ್ಲಗಿನ್ ಕಿಟ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge ಚಟುವಟಿಕೆ {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ಧ್ವನಿಗಳು{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>ಐಕಾನ್‌ಗಳು{0}</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>ಇತರ ಸಿಸ್ಟಮ್‌ಗಳ {0:N0} ಸಾಲುಗಳನ್ನು ಬಿಡಲಾಗಿದೆ.</value></data>
+  <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>ಬೇರೊಂದು ಸಿಸ್ಟಂಗಾಗಿ {0:N0} ಸಾಲನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Windows ಅದನ್ನು ಪ್ರಾರಂಭಿಸಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_Reason_TimedOut_Format" xml:space="preserve"><value>ಅದು {0} ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಕೊನೆಗೊಳ್ಳಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_Reason_ExitCode_Format" xml:space="preserve"><value>ಅದು ಕೋಡ್ {0} ನೊಂದಿಗೆ ಕೊನೆಗೊಂಡಿತು ಮತ್ತು ಯಾವ ಕಾರಣವನ್ನೂ ನೀಡಲಿಲ್ಲ.</value></data>
@@ -6320,16 +6984,56 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ಎಂಜಿನ್ ಪ್ರಾರಂಭವಾದಾಗ ಈ PC ಯ ಸಮಯ ಅಳೆಯಲಾಗುತ್ತದೆ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ಅತ್ಯಂತ ನಿಧಾನವಾದ ಮಟ್ಟವೂ ಈ PC ಯಲ್ಲಿ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ PadForge ಅತ್ಯಂತ ನಿಧಾನವಾದದ್ದನ್ನೇ ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ಎಕ್ಸ್‌ಕ್ಲೂಸಿವ್ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿರುವ ಆಟ {1} ಮೇಲಿನ “{0}” ಅನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಆಟವನ್ನು ವಿಂಡೋ ಅಥವಾ ಬಾರ್ಡರ್‌ಲೆಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ಯಾವುದೇ ಪ್ಯಾಡ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ. Pads ನಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸ ಪ್ಯಾಡ್ ಮೂಲಕ ಒಂದನ್ನು ರಚಿಸಿ.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ಯಾವುದೇ ಪ್ಯಾಡ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ. ಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸ ಪ್ಯಾಡ್ ಮೂಲಕ ಒಂದನ್ನು ರಚಿಸಿ.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ಆಯ್ದ ಪ್ಯಾಡ್ ಇಲ್ಲವಾಗಿದೆ. ಪ್ಯಾಡ್‌ಗಳು ಅಡಿಯಲ್ಲಿ ಇನ್ನೊಂದನ್ನು ಆರಿಸಿ.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ಎಂಜಿನ್ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಅದು ಪ್ರಾರಂಭವಾದಾಗ ಪ್ಯಾಡ್ ತೋರಿಸುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ಪ್ರಾಥಮಿಕ ಡಿಸ್‌ಪ್ಲೇ</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>ಪ್ಯಾಡ್‌ಗಳು</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ಇನ್ನೂ ಪ್ಯಾಡ್‌ಗಳಿಲ್ಲ. ಹೊಸ ಪ್ಯಾಡ್ ಒಂದು ಸ್ಟಾರ್ಟರ್‌ನಿಂದ ಒಂದನ್ನು ರಚಿಸಿ ಪರದೆಯ ಮೇಲೆ ಜೋಡಿಸಿ ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ಹೊಸ ಪ್ಯಾಡ್</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>ತೋರಿಸಿದ ಪ್ಯಾಡ್</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ಪ್ರತಿ ಪ್ರೊಫೈಲ್ ತನ್ನದೇ ಆದದ್ದನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಹೊಸ ಪ್ಯಾಡ್‌ನಿಂದ ರಚಿಸಿದ ಪ್ಯಾಡ್ ತೋರಿಸುವ ಪ್ಯಾಡ್ ಆಗುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>ಯಾವುದೂ ಇಲ್ಲ</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ತೆಗೆದ ಪ್ಯಾಡ್</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಹೆಸರು</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ಸ್ಥಾನ ಹೊಂದಿಸಿ</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ನಕಲು</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ಪ್ಯಾಡ್ ತೆಗೆದುಹಾಕಿ</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ಅನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ? ಈ ಪ್ರೊಫೈಲ್‌ಗಳು ಇದನ್ನು ತೋರಿಸುತ್ತವೆ: {1}. ನಂತರ ಅವು ಯಾವುದೇ ಪ್ಯಾಡ್ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>ನೋಟ</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ಅಪಾರದರ್ಶಕತೆ</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>ವಿಶ್ರಾಂತಿಯಲ್ಲಿ ಕಂಟ್ರೋಲ್‌ಗಳು ಎಷ್ಟು ಘನವಾಗಿ ಕಾಣುತ್ತವೆ. ಒತ್ತಿದ ಕಂಟ್ರೋಲ್ ಪೂರ್ಣ ಪ್ರಖರತೆಯಲ್ಲಿ ಬೆಳಗುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>ನಿಷ್ಕ್ರಿಯವಾದಾಗ ಮಂದಗೊಳಿಸಿ</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>ಕೊನೆಯ ಸ್ಪರ್ಶದ ನಂತರ ಇಷ್ಟು ಸಮಯಕ್ಕೆ ಪ್ಯಾಡ್ ಮಸುಕಾಗುತ್ತದೆ. ಮೊದಲ ಸ್ಪರ್ಶ ಅದನ್ನು ಮರಳಿ ತರುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>ಬೇರೆ ಸಾಧನ ಆಡುವಾಗ ಮಂದಗೊಳಿಸಿ</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>ಅದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಇನ್ನೊಂದು ಸಾಧನ, ಉದಾಹರಣೆಗೆ ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್‌ನ ಅಂತರ್ಗತ ಪ್ಯಾಡ್, ಇನ್‌ಪುಟ್ ಕಳುಹಿಸುತ್ತಿರುವಾಗ ಪ್ಯಾಡ್ ಮಸುಕಾಗುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>ಗಾತ್ರ</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>ಲೇಬಲ್‌ಗಳು</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>ಬರೆದಂತೆ</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>ಯಾವುದೂ ಇಲ್ಲ</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>ಮ್ಯಾಪಿಂಗ್ ಅನುಸರಿಸಿ</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>ಮ್ಯಾಪಿಂಗ್ ಅನುಸರಿಸಿ ಆಯ್ಕೆಯು ಪ್ರತಿ ನಿಯಂತ್ರಣವು ಮ್ಯಾಪ್ ಆಗಿರುವ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಏನು ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಆ ಕಂಟ್ರೋಲರ್‌ನದೇ ಗ್ಲಿಫ್‌ಗಳಲ್ಲಿ ತೋರಿಸುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>ಅನುಭವ</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>ಹೊಸ ಸ್ಟಿಕ್‌ಗಳು</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>ತೇಲುವ</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ನಿಗದಿತ</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>ಡಿ ಪ್ಯಾಡ್</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>ಎಂಟು ದಿಕ್ಕು</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>ನಾಲ್ಕು ದಿಕ್ಕು</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ಹೊಸ ಪ್ಯಾಡ್ ಮತ್ತು ಜೋಡಿಸಿ ಹೊಸ ಸ್ಟಿಕ್‌ಗಳಿಗೆ ಮತ್ತು ಡಿ-ಪ್ಯಾಡ್‌ಗಳಿಗೆ ಇವನ್ನು ನೀಡುತ್ತವೆ. ಇರಿಸಿದ ಕಂಟ್ರೋಲ್ ತನ್ನದೇ ಆದದ್ದನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ, ಅದನ್ನು ಜೋಡಿಸಿ ಬದಲಾಯಿಸುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>ಬಟನ್‌ಗಳ ನಡುವೆ ಜಾರಿಸಿ</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ಒಂದು ಬಟನ್‌ನಿಂದ ಇನ್ನೊಂದರ ಮೇಲೆ ಜಾರುವ ಹೆಬ್ಬೆರಳು ಮೊದಲನೆಯದನ್ನು ಬಿಟ್ಟು ಎರಡನೆಯದನ್ನು ಒತ್ತುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>ಒತ್ತುವ ಶಬ್ದ</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>ಒತ್ತುವ ಕಂಪನ</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>ಅದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗೆ ನಿಯೋಜಿಸಲಾದ ರಂಬಲ್ ಸಾಧನಗಳಲ್ಲಿ ಒಂದು ಸಣ್ಣ ಕಂಪನ, ಉದಾಹರಣೆಗೆ ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್‌ನ ಅಂತರ್ಗತ ಪ್ಯಾಡ್.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ಡಿಸ್‌ಪ್ಲೇ</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಂದ ಮರೆಮಾಡಿ</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಪರದೆಯ ಮೇಲೆ ಉಳಿಯುತ್ತದೆ ಮತ್ತು ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು, ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಹಾಗೂ ಸ್ಟ್ರೀಮ್‌ಗಳಿಂದ ಹೊರಗಿರುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows ಸನ್ನೆಗಳು</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>ಟಚ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows ನ ಮೂರು ಮತ್ತು ನಾಲ್ಕು ಬೆರಳಿನ ಗೆಸ್ಚರ್‌ಗಳು ಪ್ಯಾಡ್ ಸೇರಿದಂತೆ ಎಲ್ಲಾ ವಿಂಡೋಗಳ ಮೇಲೂ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ಅವುಗಳನ್ನು Windows ನ ಟಚ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆಫ್ ಮಾಡಿ. ಸ್ಟಾರ್ಟರ್‌ಗಳು ಪರದೆಯ ಎಡ ಮತ್ತು ಬಲ ಅಂಚುಗಳಿಂದ ನಿಯಂತ್ರಣಗಳನ್ನು ದೂರವಿಡುತ್ತವೆ, ಅಲ್ಲಿ Windows ಅಂಚಿನ ಸ್ವೈಪ್‌ಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>ಪ್ಯಾಡ್ [ಸಾಧನಗಳು] ಪುಟದಲ್ಲಿರುವ ಟಚ್ ಕಂಟ್ರೋಲರ್ ಸಾಲು, ಯಾವುದೇ ಕಂಟ್ರೋಲರ್‌ನಂತೆ ಮ್ಯಾಪ್ ಆಗುತ್ತದೆ.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ಟಾಗಲ್ ಮಾಡಿ, ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ ಮತ್ತು ಟಚ್ ಕಂಟ್ರೋಲರ್ (ಹಿಡಿದಿರುವಾಗ) ಕಂಟ್ರೋಲರ್‌ನ [ಮ್ಯಾಕ್ರೋಗಳು ಮತ್ತು ಮೆನುಗಳು] ಹಂತಗಳಾಗಿವೆ.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ಪ್ಯಾಡ್ ವಿಂಡೋ ಮತ್ತು ಬಾರ್ಡರ್‌ಲೆಸ್ ಆಟಗಳ ಮೇಲೆ ಕಾಣಿಸುತ್ತದೆ. ಎಕ್ಸ್‌ಕ್ಲೂಸಿವ್ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿರುವ ಆಟ ಅದನ್ನು ಮರೆಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ವಿಂಡೋ ಅಥವಾ ಬಾರ್ಡರ್‌ಲೆಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ.</value></data>

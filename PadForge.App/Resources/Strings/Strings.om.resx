@@ -92,10 +92,17 @@
   <data name="Common_Record" xml:space="preserve"><value>Galmeessi</value></data>
   <data name="Common_Recording" xml:space="preserve"><value>Galmeessaa jira…</value></data>
   <data name="Common_Clear" xml:space="preserve"><value>Qulqulleessi</value></data>
+  <data name="Common_Increase" xml:space="preserve"><value>Dabali</value></data>
+  <data name="Common_Decrease" xml:space="preserve"><value>Hir'isi</value></data>
+  <data name="Common_ScrollUp" xml:space="preserve"><value>Ol sochoosi</value></data>
+  <data name="Common_ScrollDown" xml:space="preserve"><value>Gadi sochoosi</value></data>
+  <data name="Common_ScrollLeft" xml:space="preserve"><value>Gara bitaatti sochoosi</value></data>
+  <data name="Common_ScrollRight" xml:space="preserve"><value>Gara mirgaatti sochoosi</value></data>
   <data name="Common_None" xml:space="preserve"><value>Homaa</value></data>
   <data name="Common_Ms" xml:space="preserve"><value>ms</value></data>
   <data name="Common_Min" xml:space="preserve"><value>daq</value></data>
   <data name="Common_Seconds" xml:space="preserve"><value>sekondii</value></data>
+  <data name="Common_MinutesZeroNever" xml:space="preserve"><value>daqiiqaa (0 = gonkumaa)</value></data>
   <data name="Common_Hz" xml:space="preserve"><value>Hz</value></data>
   <data name="Common_Unassigned" xml:space="preserve"><value>Hin ramadamne</value></data>
   <data name="Common_PadForge" xml:space="preserve"><value>PadForge</value></data>
@@ -121,6 +128,7 @@
   <data name="AddController_Xbox_Line" xml:space="preserve"><value>Qindoomina taphoonni PC baay'een eegan.</value></data>
   <data name="AddController_PlayStation_Line" xml:space="preserve"><value>Taphoota mallattoo PlayStation, taachpaadii fi ibsaa qabaniif.</value></data>
   <data name="AddController_Nintendo_Line" xml:space="preserve"><value>Qindoomina qabduu Switch, taphootaa fi imuleetaroota isa eeganiif.</value></data>
+  <data name="AddController_Extended_Line" xml:space="preserve"><value>Geengoo konkolaataa, ulee xiyyaaraa fi qindoomina dhuunfaa.</value></data>
   <data name="Main_ProfileLabel" xml:space="preserve"><value>Piroofaayilii</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Qindaa'ina, meeshaalee fi piroofaayilii barbaadi</value></data>
   <data name="Search_Title" xml:space="preserve"><value>Barbaadi</value></data>
@@ -132,7 +140,11 @@
   <data name="Search_Hint_Anywhere_Format" xml:space="preserve"><value>{0} bakka kamiyyuu irraa</value></data>
   <data name="Search_Group_Pages" xml:space="preserve"><value>Fuulota</value></data>
   <data name="Search_Group_Actions" xml:space="preserve"><value>Gochoota</value></data>
+  <data name="Search_Group_Docs" xml:space="preserve"><value>Sanada</value></data>
   <data name="Main_FullScreen" xml:space="preserve"><value>Iskiriinii guutuu</value></data>
+  <data name="Main_Minimize" xml:space="preserve"><value>Xiqqeessi</value></data>
+  <data name="Main_Maximize" xml:space="preserve"><value>Guddisi</value></data>
+  <data name="Main_Restore" xml:space="preserve"><value>Deebisi</value></data>
   <data name="Main_ShowPadForge" xml:space="preserve"><value>PadForge agarsiisi</value></data>
   <data name="Main_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera</value></data>
   <data name="Main_Xbox_Max_Format" xml:space="preserve"><value>Xbox (hanga {0})</value></data>
@@ -177,16 +189,36 @@
   <data name="Status_EngineStarted" xml:space="preserve"><value>Injiniin jalqabeera.</value></data>
   <data name="Status_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Dogoggora: {0}</value></data>
+  <data name="Status_DeviceFailed" xml:space="preserve"><value>Meeshaan tokko banamuu, dubbifamuu ykn ramadamuu hin dandeenye. Galmeen qorannoo rakkoo maqaa isaa ibsa.</value></data>
+  <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} dogoggora keessa seene. Galmeen qorannoo rakkoo sababa isaa qaba.</value></data>
+  <data name="Status_EngineFailed" xml:space="preserve"><value>Injiniin galtee dogoggora keessa seene. Galmeen qorannoo rakkoo sababa isaa qaba.</value></data>
+  <data name="Status_SdlFailed" xml:space="preserve"><value>SDL jalqabuu hin dandeenye. Galmeen qorannoo rakkoo sababa isaa qaba.</value></data>
+  <data name="Status_HidMaestroSetupFailed" xml:space="preserve"><value>HIDMaestro qindaa'uu hin dandeenye. Galmeen qorannoo rakkoo sababa isaa qaba.</value></data>
+  <data name="Status_HidMaestroProfileMissing" xml:space="preserve"><value>Piroofaayiliin HIDMaestro kontirolaa fakkeessaa tokkoo hin jiru. Galmeen qorannoo rakkoo maqaa isaa ibsa.</value></data>
+  <data name="Status_CustomLayoutFailed_Format" xml:space="preserve"><value>{0} eenyummaa fi qindoomina dhuunfaan qindaa'e fudhachuu hin dandeenye, kanaaf kan piroofaayilii isaa fayyadama.</value></data>
   <data name="Status_ProfileSwitched_Format" xml:space="preserve"><value>Piroofaayiliin jijjiirame: {0}</value></data>
   <data name="Status_ProfileSwitchedDefault" xml:space="preserve"><value>Piroofaayiliin jijjiirame: Durtii</value></data>
   <data name="Profile_Default" xml:space="preserve"><value>Durtii</value></data>
   <data name="Profiles_ShortcutMode_Next" xml:space="preserve"><value>Piroofaayilii itti aanu</value></data>
   <data name="Profiles_ShortcutMode_Previous" xml:space="preserve"><value>Piroofaayilii duraa</value></data>
+  <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (wal hin qunnamne)</value></data>
+  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Meeshaa fuula Meeshaalee irra hin jirre</value></data>
   <data name="Profiles_ShortcutLearning" xml:space="preserve"><value>Galmeessaa jira…</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
   <data name="Profiles_Shortcut_When" xml:space="preserve"><value>yeroo</value></data>
   <data name="Profiles_Shortcut_On" xml:space="preserve"><value>irratti</value></data>
   <data name="Status_DeviceRemoved" xml:space="preserve"><value>Meeshaan balleeffameera.</value></data>
+  <data name="Home_Title" xml:space="preserve"><value>Fuula jalqabaa</value></data>
+  <data name="Home_Hero_Forging" xml:space="preserve"><value>Taphoonni kontirolaa hojii irra jiru hunda ni argu.</value></data>
+  <data name="Home_Hero_Idle" xml:space="preserve"><value>Injiniin banaa dha, kontirolaan hojii irra jiru tokkollee hin jiru.</value></data>
+  <data name="Home_Hero_Stopped" xml:space="preserve"><value>Kontirolaawwan kee deebisuuf Injinii jalqabi.</value></data>
+  <data name="Home_Stat_ControllersLive" xml:space="preserve"><value>Kontirolaawwan hojii irra jiran</value></data>
+  <data name="Home_Stat_DevicesConnected" xml:space="preserve"><value>Meeshaalee wal qunnaman</value></data>
+  <data name="Home_Card_Power" xml:space="preserve"><value>Kontirolaa kana bani ykn cufi</value></data>
+  <data name="Home_Card_StartsWithEngine" xml:space="preserve"><value>Yeroo injiniin jalqabu ni jalqaba.</value></data>
+  <data name="Home_Card_StartsWhenThis" xml:space="preserve"><value>Yeroo meeshaan kun wal qunnamu ni jalqaba.</value></data>
+  <data name="Home_Card_StartsWhenOne" xml:space="preserve"><value>Yeroo meeshaalee kana keessaa tokko wal qunnamu ni jalqaba.</value></data>
+  <data name="Home_Device_NotConnected" xml:space="preserve"><value>Wal hin qunnamne</value></data>
 
   <!-- ═══ Dashboard ═══ -->
   <data name="Dashboard_Slot" xml:space="preserve"><value>Iddoo</value></data>
@@ -198,6 +230,8 @@
   <data name="Pad_Transport_Ps2" xml:space="preserve"><value>PS/2</value></data>
   <data name="Pad_Transport_I2c" xml:space="preserve"><value>I2C</value></data>
   <data name="Pad_Battery_Low" xml:space="preserve"><value>Gadi aanaa</value></data>
+  <data name="Pad_View_Picture" xml:space="preserve"><value>Suuraa</value></data>
+  <data name="Pad_View_List" xml:space="preserve"><value>Tarree</value></data>
   <data name="Dashboard_Port" xml:space="preserve"><value>Poortii</value></data>
   <data name="GameMods_PortInUse_Format" xml:space="preserve"><value>Poortiin {0} sagantaa biraatiin, kan akka DSX, hojii irra jira. Cufi ykn poortii biraa filadhu.</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Walqunnamsiisi</value></data>
@@ -214,10 +248,12 @@
   <data name="Settings_Group_Drivers" xml:space="preserve"><value>Draayivarootaa</value></data>
   <data name="Settings_Group_Data" xml:space="preserve"><value>Daataa fi dhuunfaa</value></data>
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>Qindaa'ina barbaadi</value></data>
+  <data name="Settings_SearchNone_Format" xml:space="preserve"><value>Qindaa'inni “{0}” wajjin wal simu hin jiru.</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>Ifaa</value></data>
   <data name="Settings_ThemeDark" xml:space="preserve"><value>Dukkana</value></data>
   <data name="Settings_ThemeNew" xml:space="preserve"><value>Teemii haaraa…</value></data>
   <data name="Settings_Window" xml:space="preserve"><value>Foddaa</value></data>
+  <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} irraa hojjeta.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Haaromsa</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Haaromsa barbaadaa jira…</value></data>
   <data name="Update_UpToDate_Format" xml:space="preserve"><value>PadForge {0} isa haaraa dha.</value></data>
@@ -236,6 +272,7 @@
   <data name="ControllerDatabase_Refused" xml:space="preserve"><value>PadForge buufata sana dideera, sababni isaas kuusa odeeffannoo kontirolaa inni eegu miti. Homtuu hin jijjiiramne.</value></data>
   <data name="ControllerDatabase_AnswerRefused" xml:space="preserve"><value>PadForge deebii GitHub irraa dhufe dide. Homtuu hin jijjiiramne.</value></data>
   <data name="ControllerDatabase_AnswerRefusedAt_Format" xml:space="preserve"><value>PadForge deebii {0} irraa dhufe dide. Homtuu hin jijjiiramne.</value></data>
+  <data name="Settings_HidHideOptions" xml:space="preserve"><value>Filannoowwan HidHide</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>HIDMaestro haqi</value></data>
   <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Kun waan PC kana irraa haqamuudha. PadForge kontirolaa fakkeessaa itti aanuun HIDMaestro deebisee fe'a.</value></data>
   <data name="HIDMaestroUninstall_IncludeUsbip" xml:space="preserve"><value>usbip-win2 illee haqi</value></data>
@@ -294,19 +331,93 @@
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Draayivarootni WinUSB biroo PadForge isaatiin mallatteeffamaniiru.</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Ammallee PC kana irra jira.</value></data>
   <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth deebi'ee hin banamne. Qindaa'ina Windows keessatti bani.</value></data>
+  <data name="Settings_MidiLine" xml:space="preserve"><value>Poortiiwwan MIDI fakkeessaa fi galtee MIDI.</value></data>
   <data name="Settings_Reload" xml:space="preserve"><value>Irra deebi'ii fe'i</value></data>
   <data name="Settings_ResetToDefaults" xml:space="preserve"><value>Gara durtiitti deebisi</value></data>
+  <data name="Settings_RecordProblem" xml:space="preserve"><value>Rakkoo waraabi</value></data>
+  <data name="Settings_RecordProblem_Start" xml:space="preserve"><value>Waraabuu jalqabi</value></data>
+  <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>Waraabuu dhaabi ({0})</value></data>
+  <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>Cuunfaa barreessaa jira…</value></data>
+  <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Olkaa'ameera: {0}</value></data>
+  <data name="Settings_RecordProblem_FileError_Format" xml:space="preserve"><value>Waraabbiin hin jalqabne. {0}</value></data>
+  <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Waraabbiin dhumaa amma iyyuu xumuramaa jira.</value></data>
+  <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Sekondii 60 dhumaa olkaa'i</value></data>
+  <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Waan waraabamu</value></data>
+  <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Rakkoo galgala tokkotti al tokko dhufuuf.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Waraabbiin akka ati Fuula jalqabaa irratti dubbistuuf si eegaa jira.</value></data>
+  <data name="Recording_Part_Summary" xml:space="preserve"><value>Cuunfaa</value></data>
+  <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Qindaa'ina fi meeshaalee</value></data>
+  <data name="Recording_Part_Input" xml:space="preserve"><value>Galtee</value></data>
+  <data name="Recording_Part_WindowAndErrors" xml:space="preserve"><value>Foddaa fi dogoggoroota</value></data>
+  <data name="Recording_Part_Activity" xml:space="preserve"><value>Sochii</value></data>
+  <data name="Review_Title" xml:space="preserve"><value>Waraabbii kee dubbisi</value></data>
+  <data name="Review_Span_Format" xml:space="preserve"><value>{0} hanga {1}, {2}. {3}</value></data>
+  <data name="Review_Snapshot_Format" xml:space="preserve"><value>Suuraa {0} irratti fudhatame.</value></data>
+  <data name="Review_OneMinute" xml:space="preserve"><value>Daqiiqaa 1</value></data>
+  <data name="Review_Minutes_Format" xml:space="preserve"><value>Daqiiqaa {0}</value></data>
+  <data name="Review_OneSecond" xml:space="preserve"><value>Sekondii 1</value></data>
+  <data name="Review_Seconds_Format" xml:space="preserve"><value>Sekondii {0}</value></data>
+  <data name="Review_Stop_User" xml:space="preserve"><value>Siin dhaabbate.</value></data>
+  <data name="Review_Stop_Time_Format" xml:space="preserve"><value>Ofumaan {0} irratti dhaabbate.</value></data>
+  <data name="Review_Stop_Macro" xml:space="preserve"><value>Maakroodhaan dhaabbate.</value></data>
+  <data name="Review_Stop_Program" xml:space="preserve"><value>Sagantaa ykn --record stop tiin dhaabbate.</value></data>
+  <data name="Review_Stop_Assistant" xml:space="preserve"><value>Gargaaraa isa jalqabeen dhaabbate.</value></data>
+  <data name="Review_Stop_Closed" xml:space="preserve"><value>Yeroo PadForge cufamu dhaabbate.</value></data>
+  <data name="Review_Stop_LastMinute" xml:space="preserve"><value>Sekondii 60 dhumaa, yaadannoo keessatti kuufame.</value></data>
+  <data name="Review_Show_Format" xml:space="preserve"><value>{0} agarsiisi</value></data>
+  <data name="Review_NotRecorded" xml:space="preserve"><value>hin waraabamne</value></data>
+  <data name="Review_Empty" xml:space="preserve"><value>Yeroo waraabaa ture kutaa kana irraa homtuu hin raawwatamne.</value></data>
+  <data name="Review_Delete" xml:space="preserve"><value>Haqi</value></data>
+  <data name="Review_CopySummary" xml:space="preserve"><value>Cuunfaa garagalchi</value></data>
+  <data name="Review_Copied" xml:space="preserve"><value>Garagalfameera</value></data>
+  <data name="Review_Save" xml:space="preserve"><value>Olkaa'i…</value></data>
+  <data name="Review_SaveTitle" xml:space="preserve"><value>Waraabbii olkaa'i</value></data>
+  <data name="Review_SaveFilter" xml:space="preserve"><value>Faayiloota Zip</value></data>
+  <data name="Review_SaveFailed_Format" xml:space="preserve"><value>Hin olkaa'amne. {0}</value></data>
+  <data name="Review_SizeKB_Format" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="Review_SizeMB_Format" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="Review_SaveNotWritten" xml:space="preserve"><value>Windows faayiliin achitti akka barreeffamu hin hayyamne.</value></data>
+  <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Waraabbiin rakkoo {0} irraa akka ati dubbistuuf si eegaa jira.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Afaan</value></data>
 
   <!-- ═══ About ═══ -->
   <data name="About_Title" xml:space="preserve"><value>Waa'ee</value></data>
   <data name="About_DotNet" xml:space="preserve"><value>.NET 10</value></data>
+  <data name="About_DotNetDesc" xml:space="preserve"><value>Runtime fi WPF framework.</value></data>
   <data name="About_SDL3" xml:space="preserve"><value>SDL3</value></data>
   <data name="About_HelixToolkit" xml:space="preserve"><value>HelixToolkit</value></data>
   <data name="About_Qmk" xml:space="preserve"><value>QMK Firmware</value></data>
   <data name="About_QmkDesc" xml:space="preserve"><value>Bakka furtuuwwanii fi furtuuwwan sadarkaa bu'uuraa kan kiiboordiiwwan argisiisni Keyboard + Mouse agarsiisu, daataa qindoomina QMK fi garagalcha QMK kan Keychron irraa kan uumaman.</value></data>
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_License" xml:space="preserve"><value>Hayyama</value></data>
+  <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
+  <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
+  <data name="About_License_Bsd3" xml:space="preserve"><value>BSD 3-Clause</value></data>
+  <data name="About_License_Bsd2" xml:space="preserve"><value>BSD 2-Clause</value></data>
+  <data name="About_License_Bsl1" xml:space="preserve"><value>BSL-1.0</value></data>
+  <data name="About_License_Isc" xml:space="preserve"><value>ISC</value></data>
+  <data name="About_License_Mpl2" xml:space="preserve"><value>MPL-2.0</value></data>
+  <data name="About_License_Unlicense" xml:space="preserve"><value>Unlicense</value></data>
+  <data name="About_License_Zlib" xml:space="preserve"><value>zlib</value></data>
+  <data name="About_License_Gpl2" xml:space="preserve"><value>GPL-2.0</value></data>
+  <data name="About_License_Gpl2OrLater" xml:space="preserve"><value>GPL-2.0-or-later</value></data>
+  <data name="About_License_Gpl3" xml:space="preserve"><value>GPL-3.0</value></data>
+  <data name="About_License_Gpl3OrLater" xml:space="preserve"><value>GPL-3.0-or-later</value></data>
+  <data name="About_License_Agpl3" xml:space="preserve"><value>AGPL-3.0</value></data>
+  <data name="About_License_Lgpl21OrLater" xml:space="preserve"><value>LGPL-2.1-or-later</value></data>
+  <data name="About_License_Lgpl3" xml:space="preserve"><value>LGPL-3.0</value></data>
+  <data name="About_License_Lgpl3OrLater" xml:space="preserve"><value>LGPL-3.0-or-later</value></data>
+  <data name="About_License_CcByNcSa4" xml:space="preserve"><value>CC BY-NC-SA 4.0</value></data>
+  <data name="About_License_CcBy3" xml:space="preserve"><value>CC BY 3.0</value></data>
+  <data name="About_License_CcBy2" xml:space="preserve"><value>CC BY 2.0</value></data>
+  <data name="About_License_CcBySa2" xml:space="preserve"><value>CC BY-SA 2.0</value></data>
+  <data name="About_License_Ofl" xml:space="preserve"><value>OFL-1.1</value></data>
+  <data name="About_License_CgTrader" xml:space="preserve"><value>CGTrader Royalty Free</value></data>
+  <data name="About_License_WyvrnEula" xml:space="preserve"><value>Wyvrn EULA</value></data>
+  <data name="About_License_VisualStudio" xml:space="preserve"><value>Haalawwan hayyama Visual Studio</value></data>
+  <data name="About_License_CorsairSdk" xml:space="preserve"><value>Haalawwan SDK Corsair</value></data>
+  <data name="About_License_Several" xml:space="preserve"><value>Hayyamoota hedduu</value></data>
   <data name="About_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
   <data name="About_OpenXInput" xml:space="preserve"><value>OpenXInput</value></data>
   <data name="About_HidHide" xml:space="preserve"><value>HidHide</value></data>
@@ -330,9 +441,11 @@
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>"{0}" barreessi</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(barruu hin jiru)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>Barruu</value></data>
+  <data name="Devices_IdleDisconnectNever" xml:space="preserve"><value>0 jechuun gonkumaa</value></data>
   <data name="Devices_ReadAsICade" xml:space="preserve"><value>Akka kontirolaa iCade-tti dubbisi</value></data>
   <data name="Devices_ReadAsKeyboard" xml:space="preserve"><value>Akka kiiboordiitti dubbisi</value></data>
   <data name="Devices_BlissBoxPlayer" xml:space="preserve"><value>Lakkoofsa taphataa…</value></data>
+  <data name="Devices_FlydigiScreen" xml:space="preserve"><value>Iskiriinii kontirolaa…</value></data>
   <data name="BlissBoxPlayer_Title" xml:space="preserve"><value>Lakkoofsa taphataa</value></data>
   <data name="BlissBoxPlayer_Label" xml:space="preserve"><value>Taphataa</value></data>
   <data name="DreamcastScreen_Mode_Label" xml:space="preserve"><value>Agarsiisi</value></data>
@@ -344,6 +457,7 @@
   <data name="DreamcastScreen_Mode_Picture" xml:space="preserve"><value>Suuraa filatame</value></data>
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Suuraa filadhu…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Suuraa piroofaayilii haqi</value></data>
+  <data name="FlydigiScreen_Title" xml:space="preserve"><value>Iskiriinii kontirolaa</value></data>
   <data name="BlissBoxPak_RestoreAction" xml:space="preserve"><value>Deebisi</value></data>
   <data name="DevObj_ConsumerPower" xml:space="preserve"><value>Humna</value></data>
   <data name="DevObj_ConsumerMenu" xml:space="preserve"><value>Baafata</value></data>
@@ -363,11 +477,37 @@
   <data name="Devices_ConnectedCount_Format" xml:space="preserve"><value>wal qunnamaa: {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Meeshaalee barbaadi</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Hunda</value></data>
+  <data name="Devices_Filter_Other" xml:space="preserve"><value>Kan biraa</value></data>
   <data name="Devices_DriverRestore" xml:space="preserve"><value>Draayivarii Windows deebisi</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>Draayivarii jijjiiri</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>Draayivarii {0} jijjiiraa jira…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} draayivarii PadForge irra jira.</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} draayivarii Windows isaatti deebi'eera.</value></data>
+  <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} amma draayivarii PadForge irra hin jiru.</value></data>
+  <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>PadForge keessatti qofa fayyadami</value></data>
+  <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>maawusii</value></data>
+  <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>kiiboordii</value></data>
+  <data name="Devices_DriverTakes_GameController" xml:space="preserve"><value>kontirolaa taphaa</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>kiiboordii ykn maawusii</value></data>
+  <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Kiiboordii kana PadForge keessatti qabattaa?</value></data>
+  <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Maawusii kana PadForge keessatti qabattaa?</value></data>
+  <data name="Devices_TouchpadKeepTitle" xml:space="preserve"><value>Taachpaadii kana PadForge keessatti qabattaa?</value></data>
+  <data name="Devices_DriverKeepMessage_Format" xml:space="preserve"><value>Windows amma {0}n hin barreessu. Yoo kana hin barbaadne, homaa hin godhin, innis ni deebi'a.</value></data>
+  <data name="Devices_DriverKeepMessage_Mouse_Format" xml:space="preserve"><value>Windows amma {0}n akeekaa hin sochoosu. Yoo kana hin barbaadne, homaa hin godhin, innis ni deebi'a.</value></data>
+  <data name="Devices_TouchpadKeepMessage_Format" xml:space="preserve"><value>Windows amma {0}n akeekaa hin sochoosu. Yoo kana hin barbaadne, homaa hin godhin, innis ni deebi'a.</value></data>
+  <data name="Devices_DriverKeepCountdown_Format" xml:space="preserve"><value>Sekondii {0} keessatti deebisaa jira</value></data>
+  <data name="Devices_DriverKeepCountdown_One_Format" xml:space="preserve"><value>Sekondii {0} keessatti deebisaa jira</value></data>
+  <data name="Devices_DriverGiveBack" xml:space="preserve"><value>Deebisi</value></data>
+  <data name="Status_DriverKeepExpired_Format" xml:space="preserve"><value>Jijjiirraan waan hin qabamneef {0} draayivarii Windows isaatti deebi'eera.</value></data>
+  <data name="Status_TouchpadSwitching_Format" xml:space="preserve"><value>{0} jijjiiraa jira…</value></data>
+  <data name="Status_TouchpadTaken_Format" xml:space="preserve"><value>Amma PadForge qofatu {0} dubbisa.</value></data>
+  <data name="Status_TouchpadTakeFailed_Format" xml:space="preserve"><value>PadForge {0} Windows irraa fudhachuu hin dandeenye.</value></data>
+  <data name="Status_TouchpadGivenBack_Format" xml:space="preserve"><value>{0} deebi'ee Windows bira jira.</value></data>
+  <data name="Status_TouchpadGiveBackFailed_Format" xml:space="preserve"><value>{0} Windows'f deebifamuu hin dandeenye.</value></data>
+  <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>Jijjiirraan waan hin qabamneef {0} deebi'ee Windows bira jira.</value></data>
+  <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge {0} dubbisuu hin dandeenye, kanaaf Windows deebisee qaba.</value></data>
+  <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Taachpaadii PadForge keessatti qofa fayyadamuuf HidHide fe'i.</value></data>
+  <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Taachpaadii PadForge keessatti qofa fayyadamuuf Injinii jalqabi.</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Meeshaa kanaa fi qindaa'ina isaa haqi</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Meeshaa haqi</value></data>
   <data name="Devices_HideFromGames" xml:space="preserve"><value>Taphoota irraa dhoksi (HidHide)</value></data>
@@ -378,6 +518,10 @@
   <data name="Devices_DPadPOV" xml:space="preserve"><value>D-Pad / POV</value></data>
   <data name="Devices_POV" xml:space="preserve"><value>POV </value></data>
   <data name="Devices_Accelerometer" xml:space="preserve"><value>Akseleromeetira</value></data>
+  <data name="Devices_Caps_OneButton" xml:space="preserve"><value>Qabduu 1</value></data>
+  <data name="Devices_Caps_Buttons_Format" xml:space="preserve"><value>Qabduu {0}</value></data>
+  <data name="Devices_Caps_OnePov" xml:space="preserve"><value>POV 1</value></data>
+  <data name="Devices_Caps_Povs_Format" xml:space="preserve"><value>POV {0}</value></data>
   <data name="Devices_Axis_Format" xml:space="preserve"><value>Aksisii {0}</value></data>
   <data name="Devices_Rumble" xml:space="preserve"><value>Raafama</value></data>
   <data name="Devices_Gyro" xml:space="preserve"><value>Jayiroo</value></data>
@@ -434,6 +578,10 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ibsaa</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ibsaa</value></data>
+  <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Meeshaan kun wal qunnameera, garuu halluulee PadForge hin fudhanne. PadForge daqiiqaa hundaa irra deebi'ee yaala.</value></data>
+  <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Sagantaan biraa meeshaa kana baneera, kanaaf PadForge ibsuu hin danda'u. PadForge yeroo sagantaan sun cufamu ni ibsa.</value></data>
+  <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Halluuleen karaa SDK Server OpenRGB darbu.</value></data>
+  <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Taphoonni yeroo ibsaa barreessan hunda to'annoo fudhatu.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_MicLed_Off" xml:space="preserve"><value>Cufaa</value></data>
   <data name="Pad_Lighting_MicLed_FollowDevice" xml:space="preserve"><value>Meeshaa sagalee hordofi</value></data>
@@ -464,11 +612,71 @@
   <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Cufaa</value></data>
 
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Ifa</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Halluu iskiriinii</value></data>
+  <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Iskiriinii</value></data>
+  <data name="Pad_Lighting_ScreenDisplayItem" xml:space="preserve"><value>Iskiriinii {0} ({1} x {2})</value></data>
+  <data name="Pad_Lighting_ScreenDisplayGone" xml:space="preserve"><value>Iskiriinii {0} (wal hin qunnamne)</value></data>
+  <data name="Pad_Lighting_ScreenArea" xml:space="preserve"><value>Bakka iskiriinii</value></data>
+  <data name="Pad_Lighting_ScreenArea_WholeScreen" xml:space="preserve"><value>Iskiriinii guutuu</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopLeft" xml:space="preserve"><value>Olii bitaa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Top" xml:space="preserve"><value>Olii</value></data>
+  <data name="Pad_Lighting_ScreenArea_TopRight" xml:space="preserve"><value>Olii mirgaa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Left" xml:space="preserve"><value>Bitaa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Center" xml:space="preserve"><value>Giddugala</value></data>
+  <data name="Pad_Lighting_ScreenArea_Right" xml:space="preserve"><value>Mirga</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomLeft" xml:space="preserve"><value>Gadii bitaa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Bottom" xml:space="preserve"><value>Gadii</value></data>
+  <data name="Pad_Lighting_ScreenArea_BottomRight" xml:space="preserve"><value>Gadii mirgaa</value></data>
+  <data name="Pad_Lighting_ScreenArea_Custom" xml:space="preserve"><value>Dhuunfaa</value></data>
+  <data name="Pad_Lighting_ScreenLeft" xml:space="preserve"><value>Qarqara bitaa</value></data>
+  <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Qarqara olii</value></data>
+  <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Bal'ina</value></data>
+  <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Dheerina</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Halluu</value></data>
+  <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Iskiriinii deebisi</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Bakka iskiriinii deebisi</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Qarqara bitaa deebisi</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Qarqara olii deebisi</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Bal'ina deebisi</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Dheerina deebisi</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Halluu deebisi</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Halluu dabali</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Halluu furtuuwwanii</value></data>
+  <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Halluulee sadarkaa hunda irraa haqi.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Ifa biroo</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Cufaa</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Halluu tokko</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Ibsaan filatame hin jiru. Ibsaalee filachuuf suuraa irratti cuqaasi ykn harkisi.</value></data>
+  <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Filatame: {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Furtuuwwan hunda</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Tarree lakkoofsaa</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectFunctionKeys" xml:space="preserve"><value>Furtuuwwan F</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectArrows" xml:space="preserve"><value>Furtuuwwan xiyyaa</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectWasd" xml:space="preserve"><value>WASD</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge" xml:space="preserve"><value>Qarqara</value></data>
+  <data name="Pad_Lighting_KeyColors_Edge_Format" xml:space="preserve"><value>Qarqara {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Logo" xml:space="preserve"><value>Loogoo</value></data>
+  <data name="Pad_Lighting_KeyColors_Status" xml:space="preserve"><value>Haalata</value></data>
+  <data name="Pad_Lighting_KeyColors_GameMode" xml:space="preserve"><value>Haala taphaa</value></data>
+  <data name="Pad_Lighting_KeyColors_MacroKey_Format" xml:space="preserve"><value>M{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_ProfileKey_Format" xml:space="preserve"><value>P{0}</value></data>
+  <data name="Pad_Lighting_KeyColors_SelectAllLights" xml:space="preserve"><value>Ibsaawwan hunda</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Filannoo haqi</value></data>
+  <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Furtuuwwan tuquun fili</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Halluu hojii irra oolchi</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Ibsaalee filataman halluu gubbaa jiru kenni.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Halluu balleessi</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Halluuwwan hunda balleessi</value></data>
+  <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Furtuu {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Naannoo {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Ibsaa {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightColor_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Pad_Lighting_KeyColors_LightBaseLayer_Format" xml:space="preserve"><value>{0}: {1} {2} irraa</value></data>
   <data name="Pad_Preset" xml:space="preserve"><value>Qindaa'ina dursee</value></data>
   <data name="Pad_Preset_Custom" xml:space="preserve"><value>Dhuunfaa</value></data>
   <data name="Pad_Preset_UserGenerated_Format" xml:space="preserve"><value>{0} (Fayyadamaan uume)</value></data>
   <data name="Pad_ExtendedButtons" xml:space="preserve"><value>Qabduulee</value></data>
+  <data name="Pad_ExtendedCard_Title" xml:space="preserve"><value>Kontirolaa bal'ifame</value></data>
   <data name="ManageProfiles_Export" xml:space="preserve"><value>Baasi…</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Haqi</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Baasuun hin milkoofne: {0}</value></data>
@@ -476,11 +684,19 @@
   <data name="ManageProfiles_ImportFromFile" xml:space="preserve"><value>Faayilii keessaa galchi…</value></data>
   <data name="ManageProfiles_ProblemRefused_Format" xml:space="preserve"><value>HIDMaestro qindaa'ina dursee kana {1} irratti dide: {0}</value></data>
   <data name="ManageProfiles_ProblemNoDescriptor" xml:space="preserve"><value>Qindaa'inni dursee kun diskiriptarii HID hin qabu, kanaaf kontirolaan tokkollee isa irraa uumamuu hin danda'u.</value></data>
+  <data name="ManageProfiles_ProblemNotChecked_Format" xml:space="preserve"><value>PadForge qindaa'ina dursee kana sakatta'uu hin dandeenye: {0}</value></data>
+  <data name="ManageProfiles_StatusChecking" xml:space="preserve"><value>Qindaa'ina dursee sakatta'aa jira…</value></data>
   <data name="ManageProfiles_StatusImportRefused_Format" xml:space="preserve"><value>Homtuu hin galchamne. {0}</value></data>
   <data name="ImportFromDevice_Import" xml:space="preserve"><value>Galchi</value></data>
+  <data name="ImportFromDevice_DeviceDetail_Format" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="ImportFromDevice_DeviceDetailMaker_Format" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="ImportFromDevice_UsageMouse" xml:space="preserve"><value>Maawusii</value></data>
+  <data name="ImportFromDevice_UsageKeyboard" xml:space="preserve"><value>Kiiboordii</value></data>
+  <data name="ImportFromDevice_UsageMultiAxis" xml:space="preserve"><value>Kontirolaa aksisii hedduu</value></data>
   <data name="Pad_ExtendedVid" xml:space="preserve"><value>VID</value></data>
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
+  <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Bahiinsa MIDI</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Homaa</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Cufaa</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Steer With deebisi</value></data>
@@ -544,6 +760,10 @@
   <data name="Pad_Formula_Chip_GreaterOrEqual" xml:space="preserve"><value>Irra guddaa ykn wal qixa</value></data>
   <data name="Pad_Formula_Chip_Equal" xml:space="preserve"><value>Wal qixa</value></data>
   <data name="Pad_Formula_Chip_NotEqual" xml:space="preserve"><value>Wal qixa miti</value></data>
+  <data name="Pad_Formula_Chip_And_Face" xml:space="preserve"><value>fi</value></data>
+  <data name="Pad_Formula_Chip_Or_Face" xml:space="preserve"><value>ykn</value></data>
+  <data name="Pad_Formula_Chip_Not_Face" xml:space="preserve"><value>miti</value></data>
+  <data name="Pad_Formula_Chip_Else_Face" xml:space="preserve"><value>yoo hin taane:</value></data>
   <data name="Pad_Formula_Chip_Min" xml:space="preserve"><value>Gatii lamaan keessaa kan xiqqaa</value></data>
   <data name="Pad_Formula_Chip_Max" xml:space="preserve"><value>Gatii lamaan keessaa kan guddaa</value></data>
   <data name="Pad_Formula_Preset_Difference_Name" xml:space="preserve"><value>Garaagarummaa</value></data>
@@ -636,6 +856,7 @@
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>Raafama</value></data>
+  <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>bitaa {0}%, mirga {1}%</value></data>
   <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>Raafama dhaabi</value></data>
   <data name="MacroAction_RumbleStop" xml:space="preserve"><value>Raafama dhaabi</value></data>
   <data name="Macro_SetGyroEngaged_Mode_Label" xml:space="preserve"><value>Haala</value></data>
@@ -816,6 +1037,8 @@
   <!-- ═══ Touchpad Gesture Recorder Dialog ═══ -->
   <data name="Recorder_Title" xml:space="preserve"><value>Mallattoo galmeessi</value></data>
   <data name="Recorder_TargetDevice_UnknownName" xml:space="preserve"><value>taachpaadii kana</value></data>
+  <data name="Recorder_Samples_One_Format" xml:space="preserve"><value>Saampilii: {0} / {1}</value></data>
+  <data name="Recorder_MoreHint" xml:space="preserve"><value>Saampilii qabachuuf</value></data>
   <data name="Recorder_NameLabel" xml:space="preserve"><value>Maqaa</value></data>
   <data name="Recorder_NamePlaceholder" xml:space="preserve"><value>Mallattoo kana moggaasi</value></data>
   <data name="Recorder_Error_NameEmpty" xml:space="preserve"><value>Maqaan barbaachisaadha</value></data>
@@ -873,6 +1096,14 @@
   <data name="Pad_ResetMotionGrip" xml:space="preserve"><value>Qabannoo deebisi</value></data>
   <data name="Pad_ResetGyroInvertPitch" xml:space="preserve"><value>Piichii garagalchuu deebisi</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Deedzoonii deebisi</value></data>
+  <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Sadarkaa</value></data>
+  <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Yeroo hunda banaa</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Akkuma bu'uuraa</value></data>
+  <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Yeroo qabamu</value></data>
+  <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Yeroo hin qabamne</value></data>
+  <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>Yeroo tuqamu hunda jijjiiri</value></data>
+  <data name="Pad_GyroActivation_NeedsAny" xml:space="preserve"><value>Qabduu kamiyyuu</value></data>
+  <data name="Pad_GyroActivation_NeedsAll" xml:space="preserve"><value>Qabduu hunda</value></data>
   <data name="Mapping_GyroSensitivity" xml:space="preserve"><value>Miira</value></data>
   <data name="Mapping_Gate" xml:space="preserve"><value>Yeroo qofa</value></data>
   <data name="Mapping_Gate_Tooltip" xml:space="preserve"><value>Maddi kun kan lakkaa'amu yeroo galteen kun to'ataa walfakkaataa irratti tuqamee dubbifamu qofa. Qorannoon zoonii galchaa irraa dhufe akka daangaa ulee ykn tiriigarii inni qoruutti dubbifama.</value></data>
@@ -958,6 +1189,7 @@
   <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Amma fuula duraa: {0}, piroofaayiliin isaaf qindaa'e hin jiru</value></data>
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Amma fuula duraa: {0}, kunis {1} fe'a</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Amma fuula duraa: {0}, piroofaayiliin tokkollee hanga ammaatti tapha hin qabu</value></data>
+  <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>To'annoo alaa</value></data>
   <data name="Profiles_ActiveProfile" xml:space="preserve"><value>Piroofaayilii hojii irra jiru:</value></data>
   <data name="Profiles_NoSlots" xml:space="preserve"><value>Kontirolaa hin qabu</value></data>
   <data name="Profiles_New" xml:space="preserve"><value>Piroofaayilii haaraa</value></data>
@@ -965,6 +1197,7 @@
   <data name="Profiles_SaveHere" xml:space="preserve"><value>Qindaa'ina ammaa asitti olkaa'i</value></data>
   <data name="Profiles_Edit" xml:space="preserve"><value>Gulaali…</value></data>
   <data name="Profiles_Load" xml:space="preserve"><value>Fe'i</value></data>
+  <data name="Profiles_Card_NoGame" xml:space="preserve"><value>Taphni hin filatamne</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>{0} haqi?</value></data>
   <data name="Profiles_DeleteConfirmGames" xml:space="preserve"><value>Piroofaayiliin fi seerri ofumaan jijjiiruu isaa ni haqamu. Kun deebi'uu hin danda'u.</value></data>
   <data name="Profiles_DeleteConfirmNoGames" xml:space="preserve"><value>Piroofaayiliin ni haqama. Kun deebi'uu hin danda'u.</value></data>
@@ -984,6 +1217,19 @@
   <data name="CopyFrom_Subtitle_Format" xml:space="preserve"><value>Ramaddii fi sirreeffama meeshaa tokkoon tokkoo {0} kan kontirolaa biraatiin bakka buusi.</value></data>
   <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Maakiroowwan kontirolaa biraa {0} irratti ida'i.</value></data>
   <data name="CopyFrom_Unassigned" xml:space="preserve"><value>Hin ramadamne, ramaddii duraa qabata</value></data>
+  <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Faayiliiwwan hunda (*.*)|*.*</value></data>
+  <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Piroofaayilii PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_ForeignProfileFilter" xml:space="preserve"><value>reWASD (*.rewasd)|*.rewasd|DS4Windows (*.xml)|*.xml|DSX (*.dsx)|*.dsx</value></data>
+  <data name="FileDialog_ProgramFilter" xml:space="preserve"><value>Sagantaalee (*.exe;*.bat;*.cmd;*.com)|*.exe;*.bat;*.cmd;*.com|Faayiliiwwan hunda (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundFileFilter" xml:space="preserve"><value>Faayiliiwwan sagalee fi paakeejiiwwan sagalee|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.pfsounds|Paakeejiiwwan sagalee (*.pfsounds)|*.pfsounds|Faayiliiwwan hunda (*.*)|*.*</value></data>
+  <data name="FileDialog_AudioFilter" xml:space="preserve"><value>Faayiliiwwan sagalee|*.wav;*.mp3;*.m4a;*.aac;*.wma;*.flac;*.ogg|Faayiliiwwan hunda (*.*)|*.*</value></data>
+  <data name="FileDialog_SoundPackageFilter_Format" xml:space="preserve"><value>Paakeejiiwwan sagalee PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_IconPackageFilter_Format" xml:space="preserve"><value>Paakeejiiwwan mallattoo PadForge (*{0})|*{0}</value></data>
+  <data name="FileDialog_AutoEqFilter" xml:space="preserve"><value>Piroofaayilii AutoEq (*.txt)|*.txt|Faayiliiwwan hunda (*.*)|*.*</value></data>
+  <data name="FileDialog_IconPickerFilter" xml:space="preserve"><value>Suuraalee fi paakeejiiwwan mallattoo|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.pficons|Paakeejiiwwan mallattoo (*.pficons)|*.pficons</value></data>
+  <data name="FileDialog_HandheldButtonsFilter" xml:space="preserve"><value>Qabduuwwan dhokataa PadForge (*.json)|*.json</value></data>
+  <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>Piroofaayilii HIDMaestro (*.json)|*.json</value></data>
+  <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Ibsaa furtuuwwan PadForge (*.json)|*.json</value></data>
 
   <!-- ═══ File Dialogs ═══ -->
 
@@ -1248,6 +1494,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Settings_AudioRumble_Sensitivity" xml:space="preserve"><value>Miira</value></data>
   <data name="Settings_AudioRumble_LeftMotor" xml:space="preserve"><value>Mootora bitaa</value></data>
   <data name="Settings_AudioRumble_RightMotor" xml:space="preserve"><value>Mootora mirgaa</value></data>
+  <data name="Settings_SecondsZeroNever" xml:space="preserve"><value>sekondii (0 = gonkumaa)</value></data>
   <!-- Shift mode (Issue #61 Phase 6 v1+) -->
   <data name="Pad_Shift_AddLayer" xml:space="preserve"><value>Sadarkaa dabali</value></data>
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Bu'uura</value></data>
@@ -1298,6 +1545,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Mirga</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Duuba</value></data>
   <data name="Pad_Steering_Reset_Orientation" xml:space="preserve"><value>Kallattii kontirolaa deebisi</value></data>
+  <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° hanga {1}°</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick stick (Sitikii mirgaa)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick stick (Sitikii bitaa)</value></data>
   <data name="Mapping_FlickStickTouchpad_Format" xml:space="preserve"><value>Flick stick (Taachpaadii {0})</value></data>
@@ -1311,6 +1559,32 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Halluu lightbar</value></data>
   <data name="Pad_Wheel" xml:space="preserve"><value>Geengoo konkolaataa</value></data>
   <data name="Pad_ResetWheel" xml:space="preserve"><value>Geengoo konkolaataa deebisi</value></data>
+  <data name="Pad_Centering_Mode" xml:space="preserve"><value>Haala</value></data>
+  <data name="Pad_Centering_Mode_Vehicle" xml:space="preserve"><value>Konkolaataa</value></data>
+  <data name="Pad_Centering_Vehicle" xml:space="preserve"><value>Konkolaataa</value></data>
+  <data name="Pad_Centering_Car_Race" xml:space="preserve"><value>Konkolaataa dorgommii</value></data>
+  <data name="Pad_Centering_Car_X1" xml:space="preserve"><value>Stanford X1</value></data>
+  <data name="Pad_Centering_Speed" xml:space="preserve"><value>Saffisa</value></data>
+  <data name="Pad_Centering_FromGame" xml:space="preserve"><value>Taphicha irraa</value></data>
+  <data name="Pad_Centering_Speed_Fixed" xml:space="preserve"><value>Dhaabbataa</value></data>
+  <data name="Pad_Centering_Weight_Tooltip" xml:space="preserve"><value>Konkolaachisuun hammam ulfaataa akka ta'e. 100% kan konkolaataa mataa isaati.</value></data>
+  <data name="Pad_Centering_Friction_Tooltip" xml:space="preserve"><value>Harkisa dhaabbataa kan gara kamiinuu naannessuu dura dhaabbatu.</value></data>
+  <data name="Pad_Centering_Grip_Dry" xml:space="preserve"><value>Gogaa</value></data>
+  <data name="Pad_Centering_Grip_Wet" xml:space="preserve"><value>Jiidhaa</value></data>
+  <data name="Pad_Centering_FixedSpeed" xml:space="preserve"><value>Saffisa dhaabbataa</value></data>
+  <data name="Pad_Centering_ReleaseTest_NotRun" xml:space="preserve"><value>Ammaaf hin hojjenne</value></data>
+  <data name="Pad_Centering_ReleaseTest_Measured" xml:space="preserve"><value>Safarame</value></data>
+  <data name="ReleaseTest_Before" xml:space="preserve"><value>Dura</value></data>
+  <data name="ReleaseTest_After" xml:space="preserve"><value>Booda</value></data>
+  <data name="ReleaseTest_Running_Format" xml:space="preserve"><value>Safaraa jira, {0}%</value></data>
+  <data name="ReleaseTest_Done" xml:space="preserve"><value>Xumurame, yeroo 2</value></data>
+  <data name="ReleaseTest_Stopped" xml:space="preserve"><value>Dhaabbate</value></data>
+  <data name="ReleaseTest_Fail_Moving" xml:space="preserve"><value>Geengoon konkolaataa hin tasgabboofne. Harka kee irraa kaasiitii qormaata irra deebi'ii hojjechiisi.</value></data>
+  <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>Geengoon konkolaataa dhuma daangaa isaatti dhihaate. Giddugaleessatti deebisiitii qormaata irra deebi'ii hojjechiisi.</value></data>
+  <data name="ReleaseTest_Fail_Unreadable" xml:space="preserve"><value>Sochiin geengoo konkolaataa dubbifamuu hin dandeenye. Qormaata irra deebi'ii hojjechiisi.</value></data>
+  <data name="ReleaseTest_Fail_Stalled" xml:space="preserve"><value>Geengoon konkolaataa deebii kennuu dhiise. Akka wal qunname fi akka injiniin hojjetaa jiru ilaali.</value></data>
+  <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Geengoon konkolaataa kun hojii irra hin jiru. Kontirolaa tokkotti ramadiitii injinii jalqabi, achiis qormaata hojjechiisi.</value></data>
+  <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Irra deebi'ii hojjechiisi</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Sagalee</value></data>
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Giddu-galeessatti</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Iskiriinii gubbaa</value></data>
@@ -1360,6 +1634,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Common_Reset" xml:space="preserve">
     <value>Deebisi</value>
   </data>
+  <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Irra deebi'ii barreessi</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Taachpaadii PadForge</value>
   </data>
@@ -1403,6 +1678,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="PickSound_Title" xml:space="preserve"><value>Sagalee filadhu</value></data>
   <data name="PickSound_Subtitle" xml:space="preserve"><value>Sagaleen sapikarii kontirolaa keessaan dhagahama, yoo hin qabaanne immoo kan PC tiin.</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Sagalee fayyadami</value></data>
+  <data name="PickSound_Play_Format" xml:space="preserve"><value>{0} taphachiisi</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
   <data name="About_Vosk" xml:space="preserve"><value>Vosk</value></data>
   <data name="About_BouncyCastle" xml:space="preserve"><value>Bouncy Castle</value></data>
@@ -1458,6 +1734,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Draayivariin Bluetooth kontirolaawwan PlayStation fe'amuu hin dandeenye.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Walqabsiisni hin xumuramne. Tarkaanfiin hin milkoofne olitti agarsiifameera.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Cufi</value></data>
+  <data name="Nfc_Subtitle" xml:space="preserve"><value>Taagii tokko dubbisaa irratti tuqi, maqaas itti kenni. Qabduu ati walqabsiisuu dandeessu ta'a.</value></data>
   <data name="Nfc_NameLabel" xml:space="preserve"><value>Maqaa</value></data>
   <data name="Nfc_NamePlaceholder" xml:space="preserve"><value>Taagii kana moggaasi</value></data>
   <data name="Nfc_RegisterButton" xml:space="preserve"><value>Galmeessi</value></data>
@@ -1518,6 +1795,31 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Furtuuwwan: {0}</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} hojjechaa jira. Hanga ati dhaabdutti qabduuwwan kanaaf deebii kennuu itti fufa.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Al-ergi…</value></data>
+  <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge yeroo tokkotti ibsaa tokko qofa ibsa. Furtuu isa jala jiru dhiibi.</value></data>
+  <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Meeshaa:</value></data>
+  <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Furtuuwwan maqaa argatan: {1} keessaa {0}</value></data>
+  <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Meeshaan kun ibsaa furtuu PadForge maqaa isaanii baruu danda'u hin qabu.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Jalqabi ibsaa furtuu maqaa hin qabne isa jalqabaa ibsa.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Ibsaan {0} ibsameera. Furtuu isa jala jiru dhiibi.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Ibsaan {0} ibsameera, maqaan isaa {1} dha. Ammas maqaa itti kennuuf furtuu isa jala jiru dhiibi.</value></data>
+  <data name="MapKeyLights_Start" xml:space="preserve"><value>Jalqabi</value></data>
+  <data name="MapKeyLights_Back" xml:space="preserve"><value>Duubatti deebi'i</value></data>
+  <data name="MapKeyLights_Skip" xml:space="preserve"><value>Darbi</value></data>
+  <data name="MapKeyLights_Skip_Tooltip" xml:space="preserve"><value>Ibsaa kana maqaa malee dhiisii isa itti aanu ibsi.</value></data>
+  <data name="MapKeyLights_Forget" xml:space="preserve"><value>Irraanfadhu</value></data>
+  <data name="MapKeyLights_Forget_Tooltip" xml:space="preserve"><value>Maqaa ibsaa ibsameef baratame haqi.</value></data>
+  <data name="MapKeyLights_Stop" xml:space="preserve"><value>Dhaabi</value></data>
+  <data name="MapKeyLights_Export" xml:space="preserve"><value>Gara alaatti ergi…</value></data>
+  <data name="MapKeyLights_Import" xml:space="preserve"><value>Galchi…</value></data>
+  <data name="MapKeyLights_ForgetAll" xml:space="preserve"><value>Hunda irraanfadhu</value></data>
+  <data name="MapKeyLights_ForgetAll_Tooltip" xml:space="preserve"><value>Maqaalee moodeela kanaaf baratame hunda haqi.</value></data>
+  <data name="MapKeyLights_ExportedFormat" xml:space="preserve"><value>Maqaa {0} gara alaatti ergameera.</value></data>
+  <data name="MapKeyLights_ExportedOneFormat" xml:space="preserve"><value>Maqaa {0} gara alaatti ergameera.</value></data>
+  <data name="MapKeyLights_ImportedFormat" xml:space="preserve"><value>Maqaa {0} galfameera.</value></data>
+  <data name="MapKeyLights_ImportedOneFormat" xml:space="preserve"><value>Maqaa {0} galfameera.</value></data>
+  <data name="MapKeyLights_ImportedOtherFormat" xml:space="preserve"><value>Maqaa {0} kan moodeela biraa {1} galfameera.</value></data>
+  <data name="MapKeyLights_ImportedOtherOneFormat" xml:space="preserve"><value>Maqaa {0} kan moodeela biraa {1} galfameera.</value></data>
+  <data name="MapKeyLights_ImportNotAFile" xml:space="preserve"><value>Faayiliin sun maqaa ibsaa furtuu tokkollee hin qabu.</value></data>
   <data name="Handheld_Import" xml:space="preserve"><value>Galchi…</value></data>
   <data name="Handheld_ExportedFormat" xml:space="preserve"><value>Qabduuwwan {0} al-ergamaniiru.</value></data>
   <data name="Handheld_ExportedOneFormat" xml:space="preserve"><value>Qabduu {0} al-ergameera.</value></data>
@@ -1563,6 +1865,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Mapping_TrimReset" xml:space="preserve">
     <value>Yeroo gadhiifamu deebisi</value>
   </data>
+  <data name="Settings_WhatIsSent" xml:space="preserve"><value>Wanta ergamu</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>Taphoota barbaadi</value></data>
   <data name="Workshop_Games" xml:space="preserve"><value>Taphoota</value></data>
   <data name="Workshop_NoGamesFound" xml:space="preserve"><value>Gabaa Steam irratti taphni hin argamne.</value></data>
@@ -1570,6 +1873,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Workshop_Sort_Newest" xml:space="preserve"><value>Haaraa</value></data>
   <data name="Workshop_Found_Format" xml:space="preserve"><value>{0} argamaniiru</value></data>
   <data name="Workshop_ShowingOf_Format" xml:space="preserve"><value>{1} keessaa {0} agarsiisaa jira</value></data>
+  <data name="Workshop_ConfigsCount_One_Format" xml:space="preserve"><value>Qindaa'ina: {0}</value></data>
   <data name="Workshop_BackToSearch" xml:space="preserve"><value>Taphoota barbaadi</value></data>
   <data name="Workshop_TimeToday" xml:space="preserve"><value>har'a</value></data>
   <data name="Workshop_TimeDays_Format" xml:space="preserve"><value>{0} guyyaa dura</value></data>
@@ -1582,6 +1886,30 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>Piroofaayilii Workshop</value></data>
   <data name="Workshop_DefaultMacroName" xml:space="preserve"><value>Maakroo Workshop</value></data>
   <data name="Workshop_DefaultCursorRegionName" xml:space="preserve"><value>Naannoo kursarii</value></data>
+  <data name="Workshop_Macro_CursorRegion_Format" xml:space="preserve"><value>Naannoo kursarii ({0})</value></data>
+  <data name="Workshop_Macro_HoldMouse_Format" xml:space="preserve"><value>Maawusii {0} qabadhu ({1})</value></data>
+  <data name="Workshop_Macro_ClickMouse_Format" xml:space="preserve"><value>Maawusii {0} cuqaasi ({1})</value></data>
+  <data name="Workshop_Macro_ToggleMouse_Format" xml:space="preserve"><value>Maawusii {0} jijjiiri ({1})</value></data>
+  <data name="Workshop_Macro_Tap_Format" xml:space="preserve"><value>{0} tuqi ({1})</value></data>
+  <data name="Workshop_Macro_Hold_Format" xml:space="preserve"><value>{0} qabadhu ({1})</value></data>
+  <data name="Workshop_Macro_Toggle_Format" xml:space="preserve"><value>{0} jijjiiri ({1})</value></data>
+  <data name="Workshop_Macro_Turbo_Format" xml:space="preserve"><value>Turboo {0} ({1})</value></data>
+  <data name="Workshop_Macro_DoublePress_Format" xml:space="preserve"><value>{0} al lama tuqi ({1})</value></data>
+  <data name="Workshop_Macro_LongPress_Format" xml:space="preserve"><value>{0} yeroo dheeraa tuqi ({1})</value></data>
+  <data name="Workshop_Macro_SetLed_Format" xml:space="preserve"><value>LED qindeessi ({0})</value></data>
+  <data name="Workshop_Macro_OnScreenKeyboard_Format" xml:space="preserve"><value>Kiiboordii iskiriinii irraa ({0})</value></data>
+  <data name="Workshop_Command_SetLed" xml:space="preserve"><value>Halluu ibsaa qindeessi</value></data>
+  <data name="Workshop_Command_ShowKeyboard" xml:space="preserve"><value>Kiiboordii iskiriinii irraa</value></data>
+  <data name="Workshop_Command_ChangePlayerNumber" xml:space="preserve"><value>Lakkoofsa taphataa jijjiiri</value></data>
+  <data name="Workshop_Command_SystemKey" xml:space="preserve"><value>Furtuu sirnaa Steam</value></data>
+  <data name="Workshop_Command_BrightnessUp" xml:space="preserve"><value>Ifa ol kaasi</value></data>
+  <data name="Workshop_Command_BrightnessDown" xml:space="preserve"><value>Ifa gadi buusi</value></data>
+  <data name="Workshop_Command_PowerOff" xml:space="preserve"><value>Kontirolaa cufi</value></data>
+  <data name="Workshop_Command_QuitGame" xml:space="preserve"><value>Taphicha keessaa ba'i</value></data>
+  <data name="Workshop_Command_ToggleHaptics" xml:space="preserve"><value>Haaptiksii jijjiiri</value></data>
+  <data name="Workshop_Command_ToggleRumble" xml:space="preserve"><value>Raafama jijjiiri</value></data>
+  <data name="Workshop_HoldMacroName_Format" xml:space="preserve"><value>{0} (qabuu)</value></data>
+  <data name="Common_ReleaseMacroName_Format" xml:space="preserve"><value>{0} (gadhiisuu)</value></data>
   <data name="Workshop_SaveProfile" xml:space="preserve"><value>Piroofaayilii olkaa'i</value></data>
   <data name="Workshop_SaveAndApply" xml:space="preserve"><value>Olkaa'ii hojii irra oolchi</value></data>
   <data name="Workshop_Tr_RowEmitted" xml:space="preserve"><value>hiikameera</value></data>
@@ -1641,6 +1969,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Section_Rumble" xml:space="preserve"><value>Raafama fi miira tuqiinsaa</value></data>
   <data name="Pad_Section_Motion" xml:space="preserve"><value>Sochii fi tuqiinsa</value></data>
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Ibsaa fi sagalee</value></data>
+  <data name="Pad_Section_Macros" xml:space="preserve"><value>Maakroo fi baafata</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Meeshaa bahiinsaa, chaanaloota, cimina, sagalee mootora tokkoon tokkoof</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Meeshaa bahiinsaa</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Meeshaa bahiinsaa deebisi</value></data>
@@ -1649,12 +1978,14 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_RumbleAudio_Status_Missing" xml:space="preserve"><value>Meeshaan bahiinsaa filatame hin argamu. Hamma deebi'utti sagaleen cufaa ta'ee tura.</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Tiriigarii bitaa</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerRight" xml:space="preserve"><value>Tiriigarii mirgaa</value></data>
+  <data name="Pad_RumbleAudio_Frequency" xml:space="preserve"><value>Irra deddeebii</value></data>
   <data name="Pad_RumbleAudio_Test" xml:space="preserve"><value>Qori</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceHigh" xml:space="preserve"><value>Mootora ol'aanaa deebisi</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceTriggerLeft" xml:space="preserve"><value>Tiriigarii bitaa deebisi</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceTriggerRight" xml:space="preserve"><value>Tiriigarii mirgaa deebisi</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Raasitoota qori</value></data>
   <data name="Pad_RumbleAudio_StopTest" xml:space="preserve"><value>Dhaabi</value></data>
+  <data name="Mapping_FilterSearch_Tooltip" xml:space="preserve"><value>Sarara fi galtee walsiman qofa agarsiisa. Asitti barreessuuf Ctrl+F dhiibi.</value></data>
   <data name="Mapping_AnyVoicePhrase" xml:space="preserve"><value>Gaalee sagalee kamiyyuu</value></data>
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Gaalee sagalee: {0}</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Kaalibireeshiniin hin milkoofne. Kontirolaa lafa kaa'iitii irra deebi'ii yaali.</value></data>
@@ -1672,6 +2003,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_Ds4Mac" xml:space="preserve">
     <value>ds4mac</value>
   </data>
+  <data name="About_ForgePlay" xml:space="preserve"><value>ForgePlay</value></data>
   <data name="Starter_Wasd_Name" xml:space="preserve"><value>WASD fi Maawusii</value></data>
   <data name="Starter_Fighting_Name" xml:space="preserve"><value>Taphoota lolaa</value></data>
   <data name="Starter_OutputKeyboardMouse" xml:space="preserve"><value>Kiiboordii + Maawusii</value></data>
@@ -1711,6 +2043,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Settings_BatteryNotifyVibrate" xml:space="preserve"><value>Kontirolaa illee raasi</value></data>
   <data name="Settings_BatteryNotifyTest" xml:space="preserve"><value>Beeksisa yaalii</value></data>
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>Beeksisa ilaali</value></data>
+  <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>Yeroo guutummaatti chaarjii ta'u beeksisi</value></data>
   <data name="Pad_AssignOffer_Format" xml:space="preserve"><value>{0} amma wal qunnamee jira. Kontirolaa fakkeessaa kanatti ramaduu barbaaddaa?</value></data>
   <data name="Pad_AssignOffer_Assign" xml:space="preserve"><value>Ramadi</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>Amma miti</value></data>
@@ -1824,6 +2157,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_Kaldi" xml:space="preserve"><value>Kaldi, OpenFst, OpenBLAS fi CLAPACK</value></data>
   <data name="About_AntiMicroX" xml:space="preserve"><value>AntiMicroX</value></data>
   <data name="About_AudioEndPointLibrary" xml:space="preserve"><value>AudioEndPointLibrary</value></data>
+  <data name="About_AurebeshFont" xml:space="preserve"><value>Foontii Aurebesh</value></data>
   <data name="About_AutoEq" xml:space="preserve"><value>AutoEq</value></data>
   <data name="About_AutoHotkey" xml:space="preserve"><value>AutoHotkey</value></data>
   <data name="About_CemuhookProtocol" xml:space="preserve"><value>cemuhook-protocol</value></data>
@@ -1844,6 +2178,11 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_VcRuntime" xml:space="preserve"><value>Microsoft Visual C++ Runtime</value></data>
   <data name="About_SwitchResearch" xml:space="preserve"><value>Nintendo_Switch_Reverse_Engineering</value></data>
   <data name="About_OpenRgb" xml:space="preserve"><value>OpenRGB</value></data>
+  <data name="About_LightingRefs" xml:space="preserve"><value>Wabiiwwan ibsaa</value></data>
+  <data name="About_IcueSdk" xml:space="preserve"><value>iCUE SDK</value></data>
+  <data name="About_IcueSdkDesc" xml:space="preserve"><value>Laayibiraarii Corsair, kan PadForge keessatti dabalamee dhufu, yeroo iCUE hojjetu meeshaalee Corsair ibsa.</value></data>
+  <data name="About_MysticLightSdk" xml:space="preserve"><value>Mystic Light SDK</value></data>
+  <data name="About_MysticLightSdkDesc" xml:space="preserve"><value>Laayibiraarii MSI, kan PadForge keessatti dabalamee dhufu, yeroo Mystic Light hojjetu meeshaalee MSI ibsa.</value></data>
   <data name="About_OpenTabletDriver" xml:space="preserve"><value>OpenTabletDriver</value></data>
   <data name="About_PcscSharp" xml:space="preserve"><value>pcsc-sharp</value></data>
   <data name="About_Psmoveapi" xml:space="preserve"><value>psmoveapi</value></data>
@@ -1857,6 +2196,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_GunConRefs" xml:space="preserve"><value>Wabiilee GunCon</value></data>
   <data name="About_IForceRefs" xml:space="preserve"><value>Wabiilee I-Force</value></data>
   <data name="About_RingConRefs" xml:space="preserve"><value>Wabiilee Ring-Con</value></data>
+  <data name="About_SInputRefs" xml:space="preserve"><value>Wabiiwwan SInput</value></data>
   <data name="About_XboxControllerRefs" xml:space="preserve"><value>Wabiilee kontirolaa Xbox</value></data>
   <data name="About_Libwdi" xml:space="preserve"><value>libwdi</value></data>
   <data name="About_Bluepad32" xml:space="preserve"><value>Bluepad32</value></data>
@@ -1865,6 +2205,13 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_WiiBrew" xml:space="preserve"><value>WiiBrew</value></data>
   <data name="About_X1nput" xml:space="preserve"><value>X1nput</value></data>
   <data name="About_ChiakiNg" xml:space="preserve"><value>chiaki-ng</value></data>
+  <data name="About_TwitchChatRefs" xml:space="preserve"><value>Wabiiwwan chaatii Twitch</value></data>
+  <data name="About_LanguageRefs" xml:space="preserve"><value>Wabiiwwan Klingon fi Sindarin</value></data>
+  <data name="About_DualSenseWindows" xml:space="preserve"><value>DualSense-Windows</value></data>
+  <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
+  <data name="About_MenuRefs" xml:space="preserve"><value>Wabiiwwan baafataa</value></data>
+  <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
+  <data name="About_ProfileImportRefs" xml:space="preserve"><value>Wabiiwwan galchiinsa piroofaayilii</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Iskiriinii kiiboordii</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Iskiriinii kiiboordii GamePanel kan Logitech fi Mad Catz S.T.R.I.K.E. 7 keessatti ijaaraman irratti, akkasumas bilbila irratti karaa Logitech Arx Control, waan kana agarsiisa: piroofaayilii, sa'aatii, yeroo taphaa, sa'aatii yeroo safaru, suuraa, ykn halluu lightbar DualShock 4 ykn DualSense. Iskiriiniin hundi fuula Meeshaalee irratti tarree mataa isaa qaba, achitti waan inni agarsiisu filatta. Furtuuwwan iskiriinii cinaa jiran qabduuwwan tarree isaati.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Iskiriinii kiiboordii hojjechiisi</value></data>
@@ -1968,9 +2315,42 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Falcon_ForceCap" xml:space="preserve"><value>Daangaa humnaa</value></data>
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
   <data name="Pad_Falcon_ResetForceCap" xml:space="preserve"><value>Daangaa humnaa deebisi</value></data>
+  <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Chaatii Twitch</value></data>
+  <data name="DeviceType_Program" xml:space="preserve"><value>Sagantaa</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Tapha</value></data>
   <data name="Dashboard_GameTelemetryForwardPort" xml:space="preserve"><value>Gara poortiitti dabarsi</value></data>
   <data name="Dashboard_GameTelemetryFullSpeed" xml:space="preserve"><value>Saffisa guutuu (km/h)</value></data>
+  <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Ajaja kamiyyuu</value></data>
+  <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Chaatii Twitch</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Namoonni striimii kee daawwatan chaatii isaa keessatti barreessuun haa taphatan. PadForge osoo hin seenin chaatii dubbisa, homaa itti hin maxxansu.</value></data>
+  <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Chaatii Twitch dubbisi</value></data>
+  <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Chaanaalii</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Maqaa chaanaalii keetii ykn teessoo twitch.tv isaa.</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Si qofa</value></data>
+  <data name="TwitchChat_Resume" xml:space="preserve"><value>Itti fufi</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ajaja taphachaa jiru dhaaba, sarara qulqulleessa, hanga ati itti fuftuttis ajajawwan chaatii hin fudhatu.</value></data>
+  <data name="TwitchChat_Skip" xml:space="preserve"><value>Darbi</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ajaja taphachaa jiru dhaaba. Kan sarara keessa itti aanu jalqaba.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ajajawwan sarara keessa eegaa jiran haqa. Kan taphachaa jiru ni xumura.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Maqaa chaanaalii keetii galchi.</value></data>
+  <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Gara chaatii {0} tti wal qunnamaa jira…</value></data>
+  <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Chaatii {0} dubbisaa jira.</value></data>
+  <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Chaatii {0} bira ga'uu hin dandeenye. Irra deebi'ee yaalaa jira.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch chaatii kan {0} hin qabu. Maqaa chaanaalii sakatta'i.</value></data>
+  <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Yeroof dhaabbateera.</value></data>
+  <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Ajajawwan chaatii bulchi</value></data>
+  <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Ajajawwan chaatii</value></data>
+  <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Jechi hundi qabduu sarara Chaatii Twitch irra jiruu dha. Daawwataan mallattoo raajeffannoo waliin barreessa.</value></data>
+  <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Jecha</value></data>
+  <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>utaali</value></data>
+  <data name="TwitchChat_AddButton" xml:space="preserve"><value>Ida'i</value></data>
+  <data name="TwitchChat_ListHeader" xml:space="preserve"><value>Jechoota</value></data>
+  <data name="TwitchChat_RestoreButton" xml:space="preserve"><value>Jechoota idilee deebisi</value></data>
+  <data name="TwitchChat_Problem_TooLong_Format" xml:space="preserve"><value>Jechi tokko yoo baay'ate qubee fi dijiitii {0} qaba.</value></data>
+  <data name="TwitchChat_Problem_Characters" xml:space="preserve"><value>Jechi tokko qubeedhaan jalqaba, qubee fi dijiitii qofa qaba.</value></data>
+  <data name="TwitchChat_Problem_Full_Format" xml:space="preserve"><value>Tarreen yoo baay'ate jecha {0} qabata.</value></data>
+  <data name="TwitchChat_Added_Format" xml:space="preserve"><value>{0} dabalameera.</value></data>
+  <data name="TwitchChat_Exists_Format" xml:space="preserve"><value>{0} duraanuu tarree keessa jira.</value></data>
   <data name="Telemetry_Game_Forza" xml:space="preserve"><value>Forza Motorsport fi Forza Horizon</value></data>
   <data name="Telemetry_Game_F1" xml:space="preserve"><value>F1 22 hanga F1 25</value></data>
   <data name="Telemetry_Game_Codemasters" xml:space="preserve"><value>DiRT Rally 2.0 fi taphoota Codemasters biroo</value></data>
@@ -2017,14 +2397,54 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Yeroo</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} {1} irratti yeroo qabamu</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} {1} irratti hanga dhaabbatutti</value></data>
+  <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Halluu furtuuwwanii qindeessi</value></data>
+  <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Halluu furtuuwwanii haqi</value></data>
+  <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Halluu furtuuwwanii hunda haqi</value></data>
+  <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Halluu furtuuwwanii ibsaa {0} irratti haqi</value></data>
+  <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Halluu furtuuwwanii ibsaa {0} irratti haqi</value></data>
+  <data name="MacroAction_KeyColors_Keys" xml:space="preserve"><value>Furtuuwwan</value></data>
+  <data name="MacroAction_KeyColors_AllLights" xml:space="preserve"><value>Ibsaa hunda</value></data>
+  <data name="MacroAction_KeyColors_NoKeys" xml:space="preserve"><value>Furtuun tokkollee hin filatamne, kanaaf gochi kun homaa hin ibsu.</value></data>
+  <data name="MacroAction_KeyColors_Style" xml:space="preserve"><value>Akkaataa</value></data>
+  <data name="MacroAction_KeyColors_Steady" xml:space="preserve"><value>Dhaabbataa</value></data>
+  <data name="MacroAction_KeyColors_HoldDuration" xml:space="preserve"><value>Yeroo murtaa'eef</value></data>
+  <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Hamma haqamutti</value></data>
+  <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Yeroo</value></data>
+  <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Halluu isaanii eegi</value></data>
+  <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Kan biraa</value></data>
+  <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, lakkoofsa {1}</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Oovarleeyii iskiriinii</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Oovarleeyii iskiriinii dandeessisi</value></data>
+  <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Waan inni agarsiisu filadhu…</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Oovarleeyii iskiriinii PadForge</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Oovarleeyii iskiriinii jijjiiri</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Oovarleeyii iskiriinii</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Oovarleeyiin kun homaa hin agarsiisu.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Oovarleeyiin maqaa piroofaayilii hojii irra jiruu agarsiisa, jijjiirraa piroofaayilii hundas hordofa.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Oovarleeyiin suuraa piroofaayilii hojii irra jiruu agarsiisa, yoo suuraa hin qabaanne immoo maqaa isaa. Piroofaayiliin tokkoon tokkoon suuraa mataa isaa qaba.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Oovarleeyiin yeroo guyyaa agarsiisa.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Oovarleeyiin kun halluu lightbar DualShock 4 ykn DualSense kan iddoo ati asitti filattu, ykn iddoowwan halluu qaban keessaa kan lakkoofsa xiqqaa qabu, agarsiisa. Hanga halluun tokko lightbar bira ga'utti, homaa hin agarsiisu.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Dabalataalee</value></data>
+  <data name="Extras_Subtitle" xml:space="preserve"><value>Amaloota filannoo. Tokkoon tokkoon isaanii hanga ati bansiiftutti si hin jeequ.</value></data>
   <data name="Extras_Group_Play" xml:space="preserve"><value>Karaalee taphaa dabalataa</value></data>
+  <data name="Extras_Group_Send" xml:space="preserve"><value>Bakka biraatti ergi</value></data>
+  <data name="Extras_Group_Screen" xml:space="preserve"><value>Iskiriinii irratti</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Hordofaa mataa ykn heedseetii VR fayyadamuun naannoo ilaali.</value></data>
+  <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Saffisa, peedaalii fi geerii taphoota konkolaachisuu irraa ramadi.</value></data>
+  <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Daawwattoonni chaatii keessatti barreessuun qabduu akka tuqan hayyami.</value></data>
+  <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Kontirolaawwan fakkeessaa PC biraa irra jiran sochoosi.</value></data>
+  <data name="Extras_Tile_MotionServer" xml:space="preserve"><value>Sochii kontirolaa gara imuleetarootaatti ergi.</value></data>
+  <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Suuraa, yeroo lakkaa'aa ykn sa'aatii foddaalee biroo gubbaa.</value></data>
+  <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Kiroosheerii kee tapha irratti.</value></data>
+  <data name="Extras_Tile_Automation" xml:space="preserve"><value>Sagantaaleen jalqabsiisan, iskiriptiiwwan fi gargaartonni PadForge wajjin akka hojjetan hayyami.</value></data>
+  <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Meeshaalee sagantaaleen kennan dabali.</value></data>
+  <data name="Extras_More_WebController" xml:space="preserve"><value>Poortii, HTTP salphaa, koodii seensaa</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>{0} wal qunnamee jira, garuu hojii irra hin jiru.</value></data>
   <data name="Home_Offer_Use" xml:space="preserve"><value>Itti fayyadami</value></data>
   <data name="Home_FirstRun_Title" xml:space="preserve"><value>Taphoonni maal arguu qabu?</value></data>
   <data name="Home_FirstRun_Body" xml:space="preserve"><value>PadForge kontirolaa kana isa taphoonni kee eegan godha. Jalqabuuf tokko filadhu. Booda cuqaasa tokkoon jijjiiruu dandeessa.</value></data>
   <data name="Home_FirstRun_BodyNoDevice" xml:space="preserve"><value>PadForge kontirolaa kee isa taphoonni kee eegan godha. Jalqabuuf tokko filadhu. Booda cuqaasa tokkoon jijjiiruu dandeessa.</value></data>
+  <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Taphoota kiiboordii fi maawusii paadiin taphadhu.</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Akeekkachiisa yeroo konkolaachisuun daangaa guutuu ga'u</value></data>
   <data name="Pad_TriggerRouting_FoldHint" xml:space="preserve"><value>Raafama mootora ijoo gara tiriigaraatti erga</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Raafama tiriigarii sagalee gadi aanaa sirnaa irraa</value></data>
@@ -2040,6 +2460,16 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Cimina tiriigarii, jijjiirraa mootoraa, raafama tiriigarii adaptive, Constant Trigger Force</value></data>
   <data name="Pad_More_TouchpadMouse" xml:space="preserve"><value>Garagalchi, Momentum, Deebii, Ariitii, darbuu</value></data>
   <data name="Pad_Vr_MapAllSkipsTouch" xml:space="preserve"><value>"Map All" bahiinsa tuquu A fi B irra darba. Tokko walqabsiisuuf geengoo naannoo A ykn B jiru cuqaasi.</value></data>
+  <data name="Pad_Listening_Format" xml:space="preserve"><value>{0} dhaggeeffachaa jira. Galtee meeshaa kee irratti tuqi.</value></data>
+  <data name="Pad_Kind_SystemButton" xml:space="preserve"><value>Qabduu sirnaa</value></data>
+  <data name="Pad_Kind_Button" xml:space="preserve"><value>Qabduu</value></data>
+  <data name="Pad_Kind_Stick" xml:space="preserve"><value>Sitikii</value></data>
+  <data name="Pad_Kind_Key" xml:space="preserve"><value>Furtuu kiiboordii</value></data>
+  <data name="Pad_Kind_MouseButton" xml:space="preserve"><value>Qabduu maawusii</value></data>
+  <data name="Pad_Kind_MouseMovement" xml:space="preserve"><value>Sochii maawusii</value></data>
+  <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, harka bitaa</value></data>
+  <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, harka mirgaa</value></data>
+  <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Godhi</value></data>
   <data name="Common_Rename" xml:space="preserve"><value>Maqaa jijjiiri</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Baafata haaraa</value></data>
@@ -2055,20 +2485,49 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Taphataa ykn Addunyaa</value></data>
   <data name="Pad_Grip_FoldHint" xml:space="preserve"><value>Akkaataa kontirolaan itti qabamu</value></data>
   <data name="Pad_SteamVr_Installed" xml:space="preserve"><value>SteamVR fe'ameera</value></data>
+  <data name="Pad_SteamVr_NotInstalled" xml:space="preserve"><value>SteamVR hin fe'amne</value></data>
   <data name="Pad_SteamVr_Running" xml:space="preserve"><value>SteamVR hojjechaa jira</value></data>
   <data name="Pad_SteamVr_DriverConnected" xml:space="preserve"><value>SteamVR hojjechaa jira, draayivariin walqabateera</value></data>
+  <data name="Pad_SteamVr_ControllersLive" xml:space="preserve"><value>SteamVR hojjechaa jira, kontirolaawwan hojii irra jiru</value></data>
   <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Qubni abbaa lamaanuu qabduulee irra osoo jiruu, hordofaa mataa ykn heedseetii VR tiin naannoo kee ilaali.</value></data>
   <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Tapha keessatti bahiinsa telemeetirii bansiisii gara PC fi poortii kanaatti qajeelchi.</value></data>
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Haalli mataa tarree Head Tracker kan [Meeshaalee] irra jiruudha. Kutaa Ramaddiiwwan kontirolaa tokkoo keessatti naanna'iinsa mataa aksisii sitikii tokkootti ramadi.</value></data>
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Gatiiwwan kun tarree Game Telemetry kan [Meeshaalee] irra jiruudha. Kutaa Ramaddiiwwan kontirolaa tokkoo keessatti ramadi ykn maakiroowwan kaasuuf itti fayyadami.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Maddoota</value></data>
+  <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Taphoota PadForge hin beekne</value></data>
+  <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Waan mul'atu</value></data>
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Geengoo, kaarqaa ykn baarii meenuu yeroo inni banamee jiru.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Maqaa piroofaayilii yeroo piroofaayiliin jijjiiramu.</value></data>
   <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Kontirolaawwan fakkeessaa amma banamuu ykn cufamuu isaanii, karaa gabaabaa ykn maakroo irraa.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee yeroo inni wal qunnamtii kutu.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Maqaa meeshaa walqabsiifamee yeroo inni wal qunnamu.</value></data>
   <data name="Extras_CopyAddress" xml:space="preserve"><value>Teessoo garagalchi</value></data>
+  <data name="Extras_PlaceOnScreen" xml:space="preserve"><value>Iskiriinii irra kaa'i</value></data>
+  <data name="Extras_WebController_ConnectTitle" xml:space="preserve"><value>Bilbila walqabsiisi</value></data>
+  <data name="Extras_WebController_Step1" xml:space="preserve"><value>Bilbilicha networkii PC kun irra jiru irratti kaa'i.</value></data>
+  <data name="Extras_WebController_Step2" xml:space="preserve"><value>Koodicha kaameraa isaatiin iskaanii godhi.</value></data>
+  <data name="Extras_WebController_Step3" xml:space="preserve"><value>Qindoomina kontirolaa filadhu.</value></data>
+  <data name="Extras_WebController_Phones" xml:space="preserve"><value>Bilbilota</value></data>
+  <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Bilbilli wal qunname hin jiru.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Bilbilli wal qunnamu as fi fuula Meeshaalee irratti mul'ata, achitti kontirolaa tokkoof ramadda.</value></data>
+  <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaanaalii kee</value></data>
+  <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Jechoota daawwattoonni barreessuu danda'an</value></data>
+  <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>PC walqabsiifame hin jiru.</value></data>
+  <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Kompiitara biraa walqabsiisi</value></data>
+  <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>PC hin walqabsiifamne kan dhihoo jiru hin jiru.</value></data>
+  <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>Agarsiisa</value></data>
+  <data name="Extras_Crosshair_Style" xml:space="preserve"><value>Akkaataa</value></data>
+  <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Geengoo</value></data>
+  <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Tuqaa</value></data>
+  <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Suuraa</value></data>
+  <data name="Extras_Crosshair_Thickness" xml:space="preserve"><value>Furdina</value></data>
+  <data name="Extras_Crosshair_CenterDot" xml:space="preserve"><value>Tuqaa giddugalaa</value></data>
+  <data name="Extras_Crosshair_TShape" xml:space="preserve"><value>Boca T</value></data>
+  <data name="Extras_Crosshair_TShapeHint" xml:space="preserve"><value>Harka gubbaa hin qabu.</value></data>
+  <data name="Extras_Crosshair_Sides" xml:space="preserve"><value>Cinaachota</value></data>
+  <data name="Extras_Crosshair_DotSize" xml:space="preserve"><value>Guddina</value></data>
+  <data name="Extras_Crosshair_Picture" xml:space="preserve"><value>Suuraa</value></data>
+  <data name="Extras_Crosshair_NoPictureChosen" xml:space="preserve"><value>Suuraan hin filatamne</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Wal qunnamaa</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Wal hin qunnamne</value></data>
   <data name="Devices_NoMatch" xml:space="preserve"><value>Meeshaan wal simu hin jiru.</value></data>
@@ -2080,9 +2539,11 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Devices_SettingsCard" xml:space="preserve"><value>Qindaa'ina</value></data>
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Aksisii, qabduu fi sensarii hunda</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Too'annoowwan isaa maqaa iskiriptoonni fayyadamaniin</value></data>
+  <data name="Devices_Pressed_Format" xml:space="preserve"><value>Tuqame: {0}</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Bal'ina garagalchi</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>Oomisha</value></data>
   <data name="Devices_Detail_Type" xml:space="preserve"><value>Gosa</value></data>
+  <data name="Devices_Detail_PaddlesOffBluetooth_Format" xml:space="preserve"><value>Paadiliin duubaa Bluetooth irratti cufaa dha. Sababa SDL: {0}</value></data>
   <data name="Devices_Detail_Link" xml:space="preserve"><value>Walqabsiisa</value></data>
   <data name="Devices_Detail_Battery" xml:space="preserve"><value>Baatirii</value></data>
   <data name="Devices_Detail_Path" xml:space="preserve"><value>Karaa</value></data>
@@ -2096,16 +2557,23 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Profiles_Active" xml:space="preserve"><value>Hojii irra</value></data>
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Dabalata {0}</value></data>
   <data name="Profiles_DropTile" xml:space="preserve"><value>Faayilii piroofaayilii as gadhiisi</value></data>
+  <data name="Profiles_DropTileFormats" xml:space="preserve"><value>PadForge, reWASD, DS4Windows ykn DSX</value></data>
   <data name="GetProfiles_Title" xml:space="preserve"><value>Piroofaayilii argadhu</value></data>
   <data name="GetProfiles_Intro" xml:space="preserve"><value>Piroofaayilii qophaa'e, qindaa'ina hawaasaa ykn faayilii meeshaa biraa irraa jalqabi.</value></data>
   <data name="GetProfiles_Starters" xml:space="preserve"><value>Jalqabaa</value></data>
+  <data name="GetProfiles_Community" xml:space="preserve"><value>Hawaasa</value></data>
   <data name="GetProfiles_File" xml:space="preserve"><value>Faayilii galchi</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>Olkaa'uun piroofaayilii idilee ati gulaaluu dandeessu ida'a.</value></data>
   <data name="Workshop_Becomes" xml:space="preserve"><value>Ta'a</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Kontirolaa illee raasi, Beeksisa irra deebi'i yeroo hunda, Yeroo guutummaatti chaarjii fudhatu beeksisi</value></data>
+  <data name="Workshop_Layers" xml:space="preserve"><value>Sadarkaalee</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>Kontirolaa illee raasi, Beeksisa irra deebi'i yeroo hunda, Yeroo guutummaatti chaarjii ta'u beeksisi</value></data>
+  <data name="Battery_FullTitle" xml:space="preserve"><value>Kontirolaan guutummaatti chaarjii ta'eera</value></data>
+  <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: guutummaatti chaarjii ta'eera</value></data>
   <data name="Settings_HidHideOptions_FoldHint" xml:space="preserve"><value>Meeshaalee taphoota irraa dhoksi, Jalqabsiisota gidduutti meeshaalee dhokfamanii eegi, Appilikeeshinii hayyamaman</value></data>
+  <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Kontirolaawwan fakkeessaa uuma.</value></data>
   <data name="About_UpToDate" xml:space="preserve"><value>Haaraadha.</value></data>
   <data name="About_SubtitleState_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="About_Documentation" xml:space="preserve"><value>Sanada</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Haaromsa ilaali</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Galateeffannaa barbaadi</value></data>
@@ -2115,6 +2583,8 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="AddController_Midi_Line" xml:space="preserve"><value>Nootaa fi control change sagantaa muuziqaatiif.</value></data>
   <data name="AddController_Vr_Line" xml:space="preserve"><value>Kontirolaawwan VR fakkeessaa SteamVR keessaan.</value></data>
   <data name="AddController_Foot" xml:space="preserve"><value>Gosa booda jijjiiruuf, chiippii gosaa kontirolaa irra jiru cuqaasi. Cuqaasa tokko qofa fudhata.</value></data>
+  <data name="AddController_MidiNotRunning" xml:space="preserve"><value>Windows MIDI Services deebii hin kennu. Qindaa'ina keessatti, Draayivarootaa jalatti ilaali.</value></data>
+  <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>SteamVR barbaachisa. Qindaa'ina keessaa, Draayivarootaa jalaa fe'i.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>Kontirolaan VR duraan jira. Tokko harka lamaanuu oofa.</value></data>
   <data name="AddController_Full_Format" xml:space="preserve"><value>PadForge kontirolaa {0} qaba, kan inni hojjechiisuu danda'u keessaa isa guddaa. Kan biraa ida'uuf tokko haqi.</value></data>
   <data name="Home_FirstRun_MoreTypes_Format" xml:space="preserve"><value>Gosoota dabalataa: [{0}, {1}, {2} fi {3}]</value></data>
@@ -2135,6 +2605,9 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="ProfileDialog_AddRunningGame" xml:space="preserve"><value>Tapha hojjechaa jiru ida'i</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Foddaan banaa biraa hin argamne.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>{0} balleessi</value></data>
+  <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Yeroo piroofaayiliin kun hojii irra jiru, PadForge suuraa fi halluu taphichaa agarsiisa. Teemiin kee yeroo piroofaayiliin biraa hojii irra oolu ni deebi'a.</value></data>
+  <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Suuraan taphichaa PC kana irra hin jiru.</value></data>
+  <data name="Profile_GameLook_GetPicture" xml:space="preserve"><value>Suuraa argadhu</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Dhaggeeffachuu banaa ykn cufaa, haala, amanamummaa</value></data>
   <data name="Voice_ListeningOff" xml:space="preserve"><value>Dhaggeeffachuun cufaadha. Dabalata jalatti bansiisi.</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Jecha icciitii kaa'i</value></data>
@@ -2146,6 +2619,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
   <data name="Telemetry_Formats_More" xml:space="preserve"><value>Furtuu barbaachisaa paakeetii JSON f, gatii giirii</value></data>
   <data name="KeyboardScreen_Subtitle" xml:space="preserve"><value>Maal akka agarsiisu filadhu. Hanga ati olkaa'tutti wanti tokkollee hin jijjiiramu.</value></data>
+  <data name="Status_FlydigiScreen_Sent" xml:space="preserve"><value>Suuraan gara iskiriinii kontirolaatti ergameera.</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Hanga ati olkaa'tutti wanti tokkollee poortii hin ga'u.</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Kallattii: {0} kan {1}</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} kan {1} keessaa banaa</value></data>
@@ -2156,6 +2630,12 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Home_Cards_Auto" xml:space="preserve"><value>Ofumaan</value></data>
   <data name="Home_Cards_Auto_Tooltip" xml:space="preserve"><value>Yeroo kaardiiwwan foddaa keessatti ga'an bal'aa, yeroo foddaa darbuuf jedhan xiqqaa</value></data>
   <data name="Common_MoreCount_Format" xml:space="preserve"><value>+{0}</value></data>
+  <data name="Home_Device_Sending" xml:space="preserve"><value>Amma galtee ergaa jira</value></data>
+  <data name="Home_Battery_Low_Format" xml:space="preserve"><value>Baatirii {0}, gadi aanaa</value></data>
+  <data name="Home_Battery_Charging_Format" xml:space="preserve"><value>Baatirii {0}, chaarjii godhamaa jira</value></data>
+  <data name="Home_Controllers" xml:space="preserve"><value>Kontirolaawwan</value></data>
+  <data name="Home_ExtrasInUse" xml:space="preserve"><value>Dabalataalee hojii irra jiran</value></data>
+  <data name="Home_ExtraOn_Format" xml:space="preserve"><value>Banameera. {0}</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>Flyout</value></data>
   <data name="Pad_Shift_Flyout_Stay" xml:space="preserve"><value>Hamma sadarkaan banaa ta'etti</value></data>
   <data name="Pad_Shift_Flyout_Brief" xml:space="preserve"><value>Sekondii 2f</value></data>
@@ -2163,20 +2643,68 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Shift_Flyout_Tooltip" xml:space="preserve"><value>Hamma sadarkaan banaa ta'etti flyout-ii hamma sadarkaan jijjiiramutti mul'isee tursa. Sekondii 2f yeroo sadarkaan banamu ni agarsiisa, booda ofumaan dhabama. Gonkumaa yoo filatame, sadarkaan kun flyout hin agarsiisu, Bu'uurris yeroo sadarkaan kun xumuramu hin agarsiisu.</value></data>
   <data name="Pad_Shift_Flyout_Base_Tooltip" xml:space="preserve"><value>Sekondii 2f yeroo sadarkaan shift xumuramu maqaa Bu'uuraa ni agarsiisa. Gonkumaa yoo filatame, Bu'uurri flyout hin agarsiisu.</value></data>
   <data name="Extras_Crosshair_PictureFilter" xml:space="preserve"><value>Fakkiiwwan (*.png, *.gif, *.bmp, *.ico, *.tif, *.jpg, *.webp)|*.png;*.gif;*.bmp;*.ico;*.tif;*.tiff;*.jpg;*.jpeg;*.webp|Faayiloota hunda (*.*)|*.*</value></data>
+  <data name="Extras_Crosshair_PictureSize" xml:space="preserve"><value>Guddina</value></data>
+  <data name="Extras_Crosshair_Width" xml:space="preserve"><value>Bal'ina</value></data>
+  <data name="Extras_Crosshair_Height" xml:space="preserve"><value>Dheerina</value></data>
+  <data name="Extras_Crosshair_OwnSize" xml:space="preserve"><value>Guddina suuraa mataa isaa</value></data>
+  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Halluu</value></data>
+  <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>Filannoo halluu agarsiisi ykn dhoksi</value></data>
+  <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>Suuraan agarsiifamu hin jiru</value></data>
+  <data name="Extras_Magnifier_Card_Main" xml:space="preserve"><value>Waan inni agarsiisu</value></data>
+  <data name="Extras_Magnifier_Mode" xml:space="preserve"><value>Haala</value></data>
+  <data name="Extras_Magnifier_Mode_FullScreen" xml:space="preserve"><value>Iskiriinii guutuu</value></data>
+  <data name="Extras_Magnifier_Shape" xml:space="preserve"><value>Boca</value></data>
+  <data name="Extras_Magnifier_Shape_Circle" xml:space="preserve"><value>Geengoo</value></data>
+  <data name="Extras_Magnifier_Size" xml:space="preserve"><value>Guddina</value></data>
+  <data name="Extras_Magnifier_Width" xml:space="preserve"><value>Bal'ina</value></data>
+  <data name="Extras_Magnifier_Height" xml:space="preserve"><value>Dheerina</value></data>
+  <data name="Extras_Magnifier_Border" xml:space="preserve"><value>Daangaa</value></data>
+  <data name="Extras_Magnifier_BorderWidth" xml:space="preserve"><value>Bal'ina daangaa</value></data>
+  <data name="Extras_Magnifier_BorderColor" xml:space="preserve"><value>Halluu daangaa</value></data>
+  <data name="Extras_Magnifier_SpotlightSize" xml:space="preserve"><value>Guddina geengoo</value></data>
+  <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Dukkana</value></data>
+  <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows guddisaa hin jalqabsiisne.</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” {1} irratti agarsiisaa jira.</value></data>
   <data name="Home_Stage_Defaults" xml:space="preserve"><value>Qindaa'ina durtii</value></data>
   <data name="Home_Stage_Value_Format" xml:space="preserve"><value>{0} {1}</value></data>
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Sitikii bitaa</value></data>
   <data name="Home_Stage_RightStick" xml:space="preserve"><value>Sitikii mirgaa</value></data>
+  <data name="Home_OpenExtras" xml:space="preserve"><value>Dabalataalee bani</value></data>
+  <data name="Home_ShowQr" xml:space="preserve"><value>QR agarsiisi</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Kurfii</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Sadarkaalee Shift</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Garagalfame</value></data>
   <data name="Pad_Curve_Peak" xml:space="preserve"><value>Fiixee</value></data>
   <data name="FlydigiScreen_Subtitle" xml:space="preserve"><value>Hanga ati ergituutti wanti tokkollee to'ataa hin ga'u.</value></data>
+  <data name="FlydigiScreen_Hint_ProfileName" xml:space="preserve"><value>Maqaa piroofaayilii hojii irra jiruu akkuma yeroo ati ergitu jiru. Kontirolaan jijjiirraa piroofaayilii keessa illee ni qabata.</value></data>
   <data name="FlydigiScreen_Fit_Label" xml:space="preserve"><value>Walsimsiisi</value></data>
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Iskiriinii Guutuu Guuti</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Suuraa Guutuu Agarsiisi</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Iskiriiniitti Diriirsi</value></data>
+  <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Suuraalee (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Faayiliiwwan hunda (*.*)|*.*</value></data>
+  <data name="FlydigiScreen_Send" xml:space="preserve"><value>Ergi</value></data>
+  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Fireemii: {0}. Erguun gara {1} fudhata.</value></data>
+  <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Jalqabaa jira…</value></data>
+  <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>Kontirolaa jijjiiraa jira…</value></data>
+  <data name="FlydigiScreen_Step_WaitingForPort" xml:space="preserve"><value>Poortii iskiriinichaa eegaa jira…</value></data>
+  <data name="FlydigiScreen_Step_Binding" xml:space="preserve"><value>Kontirolaa gara WinUSB'tti geessaa jira…</value></data>
+  <data name="FlydigiScreen_Step_Erasing_Format" xml:space="preserve"><value>Suuraaf bakka qulqulleessaa jira… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Writing_Format" xml:space="preserve"><value>Suuraa ergaa jira… {0}%</value></data>
+  <data name="FlydigiScreen_Step_Finishing" xml:space="preserve"><value>Xumuraa jira…</value></data>
+  <data name="FlydigiScreen_Step_HandingBack" xml:space="preserve"><value>Kontirolaa Windows'f deebisaa jira…</value></data>
+  <data name="FlydigiScreen_Done_Serial" xml:space="preserve"><value>Ergameera. Kontirolaan erga irra deebi'ee jalqabee booda suuraa ni agarsiisa.</value></data>
+  <data name="FlydigiScreen_Done_Apex4" xml:space="preserve"><value>Ergameera. Kontirolaan suuraa agarsiisaa jira.</value></data>
+  <data name="FlydigiScreen_Fail_NotWired" xml:space="preserve"><value>Kontirolaa keebiliin walqabsiisi. Iskiriiniin isaa USB qofaan suuraa fudhata.</value></data>
+  <data name="FlydigiScreen_Fail_SeveralPorts" xml:space="preserve"><value>Iskiriinii kontirolaa tokkoo ol suuraa eegaa jira. Kanneen biroo baasiitii irra deebi'ii ergi.</value></data>
+  <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Poortiin iskiriinichaa hin banamne. Flydigi Space Station cufiitii irra deebi'ii ergi.</value></data>
+  <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Iskiriiniin deebii kennuu dhiise. Kontirolaa qabduu isaatiin cufiitii bani, achiis irra deebi'ii ergi.</value></data>
+  <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Iskiriiniin suuraa dide. Irra deebi'ii ergi.</value></data>
+  <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Dhaabbateera. Osoo irra deebi'ee hin ergin dura kontirolaa qabduu isaatiin cufiitii bani.</value></data>
+  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Suuraan fireemii iskiriiniin kontirolaa kanaa qabatu caalu qaba.</value></data>
+  <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Suuraan tokko duraanuu gara kontirolaa kanaatti deemaa jira. Hanga inni xumuramutti eegi.</value></data>
+  <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Erguun dogoggora PadForge keessaatiin dhaabbate. Faayiliin galmee bal'ina isaa qaba.</value></data>
+  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Suuraan amma iyyuu gara kontirolaatti deemaa jira. Erguu dhaabduu?</value></data>
   <data name="About_ApexSenseBridge" xml:space="preserve"><value>ApexSenseBridge</value></data>
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
@@ -2185,11 +2713,17 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Paadiin weebii dhuunfaa tokko garee tokkoon tokkoo isaa fageenya qarqara iskiriinii bal’aa isatti dhihaate irraa qabu ni eega, akkuma overlay RetroArch walakkaa isaanii lamaan sochoosan. Sanada qofa ta’ee dubbifame, koodiin GPL tokkollee hin ergamu.</value></data>
   <data name="Settings_ThemeAdd" xml:space="preserve"><value>Teemii dabali…</value></data>
+  <data name="Settings_ThemeAddTip" xml:space="preserve"><value>Faayilii teemii tarreessi. PadForge bakka inni jirutti dubbisa, homaa hin garagalchu.</value></data>
   <data name="Settings_ThemeSaveCopy" xml:space="preserve"><value>Garagalcha olkaa'i…</value></data>
   <data name="Settings_ThemeEdit" xml:space="preserve"><value>Teemii gulaali</value></data>
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Tarree irraa balleessi. Faayilli bakka jirutti hafa.</value></data>
+  <data name="Settings_ThemeMissing" xml:space="preserve"><value>Faayilli hin argamne</value></data>
+  <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Dubbifamuu hin danda'u</value></data>
   <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Faayilli “{0}” hin jiru ykn dubbifamuu hin danda'u. PadForge hanga inni deebi'utti Dukkana agarsiisa.</value></data>
   <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Faayilli “{0}” teemii PadForge hin qabu. PadForge hanga inni qabaatutti Dukkana agarsiisa.</value></data>
+  <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Piroofaayiliin “{0}” bifa taphicha isaa qabata. Teemiin kee yeroo piroofaayiliin biraa hojii irra oolu ni deebi'a.</value></data>
+  <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Teemiiwwan PadForge (*.pftheme)|*.pftheme</value></data>
+  <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Faayiliin sun teemii PadForge miti.</value></data>
   <data name="ThemeBuilder_Name" xml:space="preserve"><value>Maqaa</value></data>
   <data name="ThemeBuilder_DefaultName" xml:space="preserve"><value>Teemii koo</value></data>
   <data name="ThemeBuilder_Base" xml:space="preserve"><value>Bu'uura</value></data>
@@ -2200,14 +2734,24 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="ThemeBuilder_NoPicture" xml:space="preserve"><value>Suuraa malee</value></data>
   <data name="ThemeBuilder_Fetching" xml:space="preserve"><value>Suuraa Steam irraa fidaa jira…</value></data>
   <data name="ThemeBuilder_NoArt" xml:space="preserve"><value>Steam tapha kanaaf suuraa bal'aa hin qabu.</value></data>
+  <data name="ThemeBuilder_SearchFailed" xml:space="preserve"><value>Steam ga'uu hin dandeenye. Walqunnamtii kee ilaali.</value></data>
   <data name="ThemeBuilder_Position" xml:space="preserve"><value>Bakka</value></data>
   <data name="ThemeBuilder_PositionTip" xml:space="preserve"><value>Suuraa foddaa isaa keessatti ol ykn gadi socho'sa.</value></data>
   <data name="ThemeBuilder_ShowLogo" xml:space="preserve"><value>Mallattoo taphichaa agarsiisi</value></data>
+  <data name="ThemeBuilder_Colors" xml:space="preserve"><value>Halluulee</value></data>
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Suuraa wajjin walsimsiisi</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>Halluu afran suuraa irraa fudhata.</value></data>
+  <data name="ThemeBuilder_Background" xml:space="preserve"><value>Duuba</value></data>
+  <data name="ThemeBuilder_Attention" xml:space="preserve"><value>Xiyyeeffannoo</value></data>
+  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Halluu filadhu</value></data>
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Fakkiiwwan (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Faayiloota hunda (*.*)|*.*</value></data>
+  <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge faayilii sana akka suuraatti dubbisuu hin danda'u.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge faayila sana dubbisuu hin danda'u.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge faayila sana argachuu hin danda'u.</value></data>
+  <data name="Settings_ThemeNotATheme" xml:space="preserve"><value>Teemii miti</value></data>
+  <data name="Settings_ThemeSaveFailed_Format" xml:space="preserve"><value>Teemiin olkaa'amuu hin dandeenye. {0}</value></data>
+  <data name="ThemeBuilder_NewTitle" xml:space="preserve"><value>Teemii haaraa</value></data>
+  <data name="ThemeBuilder_Subtitle" xml:space="preserve"><value>Yeroo ati teemii ijaartu PadForge isa uffata.</value></data>
   <data name="ThemeBuilder_ArtUnreadable" xml:space="preserve"><value>PadForge suuraa Steam tapha kanaa dubbisuu hin danda'u.</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Erguu itti fufi</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} wal qunnamtii kuteera</value></data>
@@ -2220,6 +2764,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} deebi'eera</value></data>
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Meeshaaleen {0} deebi'aniiru: {1}</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Sagantaalee biroo wajjin</value></data>
+  <data name="Extras_Tile_WebController" xml:space="preserve"><value>Bilbila ykn taabletii akka kontirolaatti fayyadami.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Gargaartota</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Ida'i PadForge, ogummaa isaa wajjin, gargaaraa sana keessa kaa'a. Sana booda sadarkaa olii irratti hojjeta, jechoonni isaas waan inni akeeku cinaatti, maqaa isaa jalatti mul'atu.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Iskiriptoota</value></data>
@@ -2229,18 +2774,56 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Extras_Automation_Card_Waiting" xml:space="preserve"><value>Si eeggachaa jira</value></data>
   <data name="Extras_Automation_Card_Activity" xml:space="preserve"><value>Sochii</value></data>
   <data name="Extras_Automation_Undo" xml:space="preserve"><value>Duubatti deebisi</value></data>
+  <data name="Extras_Automation_NotSaved" xml:space="preserve"><value>PadForge faayilicha olkaa'uu hin dandeenye.</value></data>
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Pilaagiin tokkollee hin hojjetu.</value></data>
+  <data name="Plugins_Replay_Recording" xml:space="preserve"><value>Waraabuu</value></data>
+  <data name="Plugins_Replay_Open" xml:space="preserve"><value>Waraabbii bani…</value></data>
+  <data name="Plugins_Replay_None" xml:space="preserve"><value>Waraabbiin banaa ta'e hin jiru.</value></data>
   <data name="Plugins_Replay_File_Format" xml:space="preserve"><value>{0}, dheerina {1}</value></data>
   <data name="Plugins_Replay_Play" xml:space="preserve"><value>Taphachiisi</value></data>
   <data name="Plugins_Replay_Repeat" xml:space="preserve"><value>Irra deebi'i</value></data>
   <data name="Plugins_Replay_Position_Format" xml:space="preserve"><value>{0} kan {1} keessaa</value></data>
+  <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Waraabbii rakkoo|*.zip;*.log|Faayiloota hunda|*.*</value></data>
+  <data name="Plugins_Replay_NotARecording_Format" xml:space="preserve"><value>PadForge {0} taphachiisuu hin danda'u. Inni waraabbii rakkoo PadForge dubbisuu danda'u miti.</value></data>
+  <data name="Plugins_Replay_NoInput_Format" xml:space="preserve"><value>PadForge {0} taphachiisuu hin danda'u. Galtee meeshaa tokkollee hin qabu.</value></data>
+  <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>PadForge {0} dubbisuu hin dandeenye.</value></data>
+  <data name="Plugins_Card_Yours" xml:space="preserve"><value>Pilaagiiwwan kee</value></data>
+  <data name="Plugins_Add" xml:space="preserve"><value>Pilaagii ida'i…</value></data>
+  <data name="Plugins_Add_Filter" xml:space="preserve"><value>Sagantaalee fi iskiriptoota|*.exe;*.py;*.pyw;*.ps1;*.ahk;*.ah2;*.bat;*.cmd;*.js;*.vbs|Faayiloota hunda|*.*</value></data>
+  <data name="Plugins_Approve" xml:space="preserve"><value>Mirkaneessiitii irra deebi'ii jalqabi…</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>Injinii wajjin jalqaba</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>Osoo hin jalqabin faayilii mirkaneessaa jira</value></data>
+  <data name="Plugins_State_Exited_Format" xml:space="preserve"><value>Koodii {0}n bahe. Sekondii {1} booda irra deebi'ee jalqaba.</value></data>
+  <data name="Plugins_State_Retry_Format" xml:space="preserve"><value>Hin jalqabne. Sekondii {0} booda irra deebi'ee yaala.</value></data>
+  <data name="Plugins_State_Changed" xml:space="preserve"><value>Erga ati mirkaneessitee booda jijjiirameera</value></data>
+  <data name="Plugins_Refused_Missing" xml:space="preserve"><value>Hin jalqabne: faayiliin hin jiru</value></data>
+  <data name="Plugins_Refused_NoProgram" xml:space="preserve"><value>Hin jalqabne: Windows faayilii gosa kanaaf sagantaa hin qabu</value></data>
+  <data name="Plugins_Refused_ProgramMissing" xml:space="preserve"><value>Hin jalqabne: sagantaan faayilii gosa kanaa siif banu PC kana irra hin jiru</value></data>
+  <data name="Plugins_Refused_NeedsAdministrator" xml:space="preserve"><value>Hin jalqabne: mirga bulchaa gaafata</value></data>
+  <data name="Plugins_Refused_Failed_Format" xml:space="preserve"><value>Hin jalqabne: Windows dogoggora {0}n dide</value></data>
+  <data name="Plugins_Refused_Other" xml:space="preserve"><value>Hin jalqabne</value></data>
+  <data name="Plugins_Log_Started" xml:space="preserve"><value>Jalqabeera</value></data>
+  <data name="Plugins_Confirm_Title" xml:space="preserve"><value>Pilaagii ida'i</value></data>
+  <data name="Plugins_Confirm_AgainTitle" xml:space="preserve"><value>Pilaagii irra deebiin mirkaneessi</value></data>
+  <data name="Plugins_Confirm_Message" xml:space="preserve"><value>Sagantaan kun yeroo injiniin hojjetu hunda mirga bulchaa PadForge qabatee ni hojjeta.</value></data>
+  <data name="Plugins_Confirm_Changed" xml:space="preserve"><value>Erga ati mirkaneessitee booda faayiliin jijjiirameera. Sagantaan kun yeroo injiniin hojjetu hunda mirga bulchaa PadForge qabatee ni hojjeta.</value></data>
+  <data name="Plugins_Confirm_File_Format" xml:space="preserve"><value>Faayilii: {0}</value></data>
+  <data name="Plugins_Confirm_Signer_Format" xml:space="preserve"><value>Kan mallatteesse: {0}</value></data>
+  <data name="Plugins_Confirm_Unsigned" xml:space="preserve"><value>Hin mallatteeffamne</value></data>
+  <data name="Plugins_Confirm_Sha_Format" xml:space="preserve"><value>SHA-256: {0}</value></data>
+  <data name="Plugins_Confirm_Add" xml:space="preserve"><value>Pilaagii ida'i</value></data>
+  <data name="Plugins_Confirm_Approve" xml:space="preserve"><value>Mirkaneessi</value></data>
+  <data name="Plugins_NotRead_Format" xml:space="preserve"><value>PadForge {0} dubbisuu hin danda'u.</value></data>
+  <data name="Plugins_Already_Format" xml:space="preserve"><value>{0} duraanuu tarree irra jira.</value></data>
+  <data name="Plugins_Full" xml:space="preserve"><value>PadForge hanga pilaagii 16 hojjechiisa. Kan biraa dabaluuf tokko haqi.</value></data>
   <data name="Plugins_Status_Format" xml:space="preserve"><value>Pilaagiiwwan hojjechaa jiran: {0}. Meeshaalee isaan dabalan: {1}.</value></data>
   <data name="Plugins_Problem_Failed_Format" xml:space="preserve"><value>{0} kufaatii shan booda dhaabbateera.</value></data>
   <data name="Plugins_Problem_Changed_Format" xml:space="preserve"><value>{0} erga ati hayyamtee booda jijjiirameera.</value></data>
   <data name="Plugins_Problem_Refused_Format" xml:space="preserve"><value>{0} jalqabuu hin dandeenye.</value></data>
   <data name="Plugins_Problem_Restarting_Format" xml:space="preserve"><value>{0} dhaabbateera, yeroo gabaabaa keessatti irra deebi'ee jalqaba.</value></data>
+  <data name="Plugins_Row_Added_Format" xml:space="preserve"><value>{0} dabalameera.</value></data>
+  <data name="Plugins_Row_Signed_Format" xml:space="preserve"><value>{0}n mallatteeffameera.</value></data>
+  <data name="Plugins_Row_NotSigned" xml:space="preserve"><value>Hin mallatteeffamne.</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Kiitii pilaagii, fi galmee pilaagii ati filattu</value></data>
   <data name="Plugins_Kit" xml:space="preserve"><value>Kiitii pilaagii</value></data>
   <data name="Plugins_Kit_Save" xml:space="preserve"><value>Kiitii pilaagii olkaa'i…</value></data>
@@ -2400,13 +2983,19 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>“{0}” tuqi</value></data>
   <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>{0} {1} si agarsiisuu barbaada</value></data>
   <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>{0} irratti.</value></data>
+  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>{0} sadarkaa {1} irratti PadForge wajjin akka hojjetu ni hayyamtaa?</value></data>
+  <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Kan jalqabe: {0}</value></data>
+  <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>{0}n mallatteeffameera.</value></data>
+  <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Hin mallatteeffamne.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Al tokko qofa gaafata. Fuula Automation irratti haquu dandeessa.</value></data>
+  <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Sagantaa PadForge adda baasuu hin dandeenyeen jalqabame.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>{0} gara {1} kaa'a</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Neetworkii irratti dhaggeeffata, kanaaf meeshaaleen biroo PC kana ga'uu danda'u.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>galtee UDP Hordoffii mataa</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Piroofaayiliin “{0}” {1} bana</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Sagantaa fe'insaa ykn HidHide jijjiira, kan sagantaaleen biroo fi taphoonni irratti hirkatan.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Faayilii: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Karaa Use Only in PadForge sagantaalee meeshaa dubbisuu danda'an jijjiira.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Karaa PadForge keessatti qofa fayyadami sagantaalee meeshaa dubbisuu danda'an jijjiira.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Kontirolaa qopheessi</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Meeshaa barbaadi, kontirolaa fakkeessaa isaaf uumi, ramadi, waan taphni barbaadu immoo walqabsiisi.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Taphni maaliif kontirolaa koo hin argu</value></data>
@@ -2414,10 +3003,18 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Automation_Prompt_Import_Title" xml:space="preserve"><value>Piroofaayilii as fidi</value></data>
   <data name="Automation_Prompt_Import_Description" xml:space="preserve"><value>Faayilii piroofaayilii sagantaa biraa irraa galchi, sana booda waan dhufe ilaali.</value></data>
   <data name="Automation_Asked_Repeated_Format" xml:space="preserve"><value>{0}, al {1}</value></data>
+  <data name="Automation_Library_AutoHotkey" xml:space="preserve"><value>AutoHotkey v2</value></data>
+  <data name="Automation_Library_AutoHotkey_Filter" xml:space="preserve"><value>Iskiriptoota AutoHotkey v2 (*.ahk)|*.ahk</value></data>
+  <data name="Automation_Library_Python" xml:space="preserve"><value>Python</value></data>
+  <data name="Automation_Library_Python_Filter" xml:space="preserve"><value>Iskiriptoota Python (*.py)|*.py</value></data>
+  <data name="Automation_Library_PowerShell" xml:space="preserve"><value>PowerShell</value></data>
+  <data name="Automation_Library_PowerShell_Filter" xml:space="preserve"><value>Moojuuloota PowerShell (*.psm1)|*.psm1</value></data>
   <data name="Automation_Request_Allow" xml:space="preserve"><value>Hayyami</value></data>
   <data name="Automation_Request_Deny" xml:space="preserve"><value>Hin hayyamin</value></data>
   <data name="Automation_Request_NotNow" xml:space="preserve"><value>Amma miti</value></data>
   <data name="Automation_Request_Show" xml:space="preserve"><value>Agarsiisi</value></data>
+  <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Tarkaanfii {0} kan {1} keessaa.</value></data>
+  <data name="Automation_Pointer_ClickToGoOn" xml:space="preserve"><value>Itti fufuuf isa cuqaasi.</value></data>
   <data name="Automation_Request_From_Format" xml:space="preserve"><value>{0} irraa</value></data>
   <data name="Automation_Request_FromClaimed_Format" xml:space="preserve"><value>{1} irraa, kan ofiin “{0}” jedhu</value></data>
   <data name="Automation_Request_FromClaimedOnly_Format" xml:space="preserve"><value>Sagantaa ofiin “{0}” jedhu irraa</value></data>
@@ -2493,14 +3090,36 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Walqunnamtii meeshaa</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Kan {0} dabale.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Qindaa'ina {0}</value></data>
+  <data name="Plugins_Input_Pick" xml:space="preserve"><value>Filadhu</value></data>
+  <data name="Plugins_Input_Press" xml:space="preserve"><value>Qabduu tokko tuqi…</value></data>
+  <data name="Plugins_Input_None" xml:space="preserve"><value>Hin filatamne</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Hojjechaa jira.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Hojjechaa jira, harkaan.</value></data>
+  <data name="Plugins_TC_WhatMoves" xml:space="preserve"><value>Waan socho'u</value></data>
+  <data name="Plugins_TC_WhatMoves_Sticks" xml:space="preserve"><value>Sitikii</value></data>
+  <data name="Plugins_TC_Pattern_Circle" xml:space="preserve"><value>Geengoo</value></data>
+  <data name="Plugins_TC_MoveTime" xml:space="preserve"><value>Yeroo sochii</value></data>
+  <data name="Plugins_TC_RestTime" xml:space="preserve"><value>Yeroo boqonnaa</value></data>
+  <data name="Plugins_TC_PressButtons" xml:space="preserve"><value>Qabduulee tuqi</value></data>
+  <data name="Plugins_TC_TurnDpad" xml:space="preserve"><value>D-Pad naannessi</value></data>
+  <data name="Plugins_TC_TurnDpad_Help" xml:space="preserve"><value>Sababa wal fakkaatuuf.</value></data>
+  <data name="Plugins_TC_Controllers" xml:space="preserve"><value>Kontirolaawwan</value></data>
+  <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Harkaan</value></data>
+  <data name="Plugins_TC_LeftStick" xml:space="preserve"><value>Sitikii bitaa</value></data>
+  <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Sitikii mirgaa</value></data>
   <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>{0} bani.</value></data>
   <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Dabalata bani.</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>{0} filadhu.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Saanduqa barbaachaa qulqulleessi.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Waraabbii mallatteessi</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Oovarleeyiin kun meeshaalee walqabsiifaman kan wal hin qunnamne maqaa fuulli Meeshaalee agarsiisuun tarreessa, yoo homtuu hin dhabamne immoo Hundi wal qunnameera jedha.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Oovarleeyii iskiriinii {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Oovarleeyii ida'i</value></data>
+  <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Suuraan hin filatamne.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Halluun lightbar DualShock 4 ykn DualSense agarsiifamu hin jiru.</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Oovarleeyii</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Oovarleeyii hunda</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Oovarleeyii iskiriinii {0} jijjiiri</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Cufaa. Sagantaan kamiyyuu PadForge ga'uu hin danda'u.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} fi {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -2539,10 +3158,12 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Extras_Automation_State_KeptSkill_Format" xml:space="preserve"><value>PadForge sagantaa kana irraa haqameera. Ogummaan isaa ni tura, sababni isaas {0} kuusaa tokkicha irraa ogummaa dubbisa.</value></data>
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge qindaa'ina {0} keessa jiru dubbisuu hin danda'u, kanaaf PadForge dabalamuu isaa hin beeku.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Dabalameera. PadForge kuusaa ogummaa isaa dubbisuu hin dandeenye.</value></data>
+  <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Gargaartota biroo</value></data>
+  <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Ergaa garagalchi</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Garagalfameera.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Hin garagalfamne. Windows PadForge akka kilippboordii fayyadamu hin heyyamne.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Sagantaalee hayyamaman</value></data>
-  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Sagantaan Read ykn isaa ol barbaadu tokko yeroo jalqabaa wal qunnamu al tokko gaafata, sadarkaa gaafate immoo hanga sadarkaa oliitti argata. Gargaaraan ati olitti dabaltu sanaan hayyamameera.</value></data>
+  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Sagantaan Dubbisuu ykn isaa ol barbaadu tokko yeroo jalqabaa wal qunnamu al tokko gaafata, sadarkaa gaafate immoo hanga sadarkaa oliitti argata. Gargaaraan ati olitti dabaltu sanaan hayyamameera.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Amma wal qunnameera.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Yeroo dhumaaf {0} itti fayyadame.</value></data>
@@ -2670,6 +3291,8 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Achumaan hojii irra jira.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>Iddoo irraa buufatu</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS qofa. Teessoo kan hawaasaa hin taane irraa, PadForge tarree haaraa qofa fudhata.</value></data>
+  <data name="ControllerDatabase_DownloadFromChange" xml:space="preserve"><value>Jijjiiri…</value></data>
+  <data name="ControllerDatabase_UseCommunityFile" xml:space="preserve"><value>Faayilii hawaasaa fayyadami</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Bani</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Gargaartota weebii irratti</value></data>
   <data name="Web_Tunnel_Label" xml:space="preserve"><value>Tunelii</value></data>
@@ -2727,6 +3350,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows isa hin jalqabne</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>koodii {0} wajjin xumurame</value></data>
   <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation cufaa dha, kanaaf gargaaraan weebii kamiyyuu PadForge hin ga'u. Deeggaraan weebii yeroo Automation banaa ta'u jalqaba.</value></data>
+  <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Sakatta'aa jira…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge isa sakatta'uu hin dandeenye: {0}</value></data>
   <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Install mana kitaabaa PadForge bakka afaan sun itti argatu kaa'a. Iskiriptiin isa fe'u meeshaalee dubbisa, walqabsiisa immoo sadarkaa olii irratti oofa.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>Mana kitaabaa bakka kamittuu olkaa'i</value></data>
@@ -2741,9 +3365,14 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Iskiriptoonni furtuuwwan isaa KeyA, KeySpace, KeyLeftShift fi kan akkasii jedhanii waamu, furtuu hunda immoo koodii isaatiin, Vk0 hanga Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} networkii kana irratti {1} irraa</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Foolderii keessatti agarsiisi</value></data>
+  <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Veershiniin haaraan furtuu sartifikeetii {0} wal fakkaatuun mallatteeffame osoo Approve and Restart hin barbaachisin irra deebi'ee jalqaba. Jijjiirraan biraa kamiyyuu dura si gaafata.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} jalqabe, garuu gonkumaa PadForge waliin wal hin qunnamne.</value></data>
+  <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Jijjiirameera</value></data>
+  <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge qindaa'ina isaa dubbisuu hin dandeenye: {0}.</value></data>
+  <data name="Plugins_Log_ChangedWhileRunning" xml:space="preserve"><value>Faayiliin isaa yeroo inni hojjetaa ture jijjiirame</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Teessoo</value></data>
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>PadForge teessoo hanga qubee 2,048 kan https:// jalqabuu fi maqaa hostii qabu fudhata, poortii durtii irratti, maqaa fayyadamaa, jecha icciitii ykn kutaa # booda jiru malee.</value></data>
+  <data name="Web_Reach_Label" xml:space="preserve"><value>Weebii irraa PadForge ga'i</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Poortii</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Jijjiiri…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Waamichoonni fi furtuun isaanii osoo icciitiin hin eegamin networkii kana qaxxaamuru. Seerri Windows Firewall kan PadForge poortii kanaaf uumu networkii dhuunfaa qofa moggaasa.</value></data>
@@ -2756,19 +3385,74 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Net_Keys_Label" xml:space="preserve"><value>Gargaartota networkii kana irratti</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Furtuun isaa {1} uumame, yeroo dhumaaf {2} itti fayyadame.</value></data>
   <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Furtuun isaa {1} uumame, ammaaf itti hin fayyadamne.</value></data>
+  <data name="Net_When_Today_Format" xml:space="preserve"><value>har'a sa'aatii {0}</value></data>
+  <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} sa'aatii {1}</value></data>
+  <data name="Net_When_Time_Format" xml:space="preserve"><value>sa'aatii {0}</value></data>
+  <data name="Net_Add_Name" xml:space="preserve"><value>Maqaa</value></data>
+  <data name="Net_Add_Level" xml:space="preserve"><value>Sadarkaa</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Furtuu uumi</value></data>
+  <data name="Net_Add_NoName" xml:space="preserve"><value>Maqaa itti kenni.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge yoo baay'ate furtuu networkii {0} qabata. Dura tokko haqi.</value></data>
+  <data name="Net_Key_Title_Format" xml:space="preserve"><value>Furtuu {0}</value></data>
+  <data name="Net_Key_Label" xml:space="preserve"><value>Furtuu</value></data>
+  <data name="Net_Key_Other" xml:space="preserve"><value>Hostii biraa kamiyyuu</value></data>
+  <data name="Net_Key_Line_Label" xml:space="preserve"><value>Kan maxxanfamu</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>PC biraa irratti terminaala keessatti hojjechiisi.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Mataduree</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Xumuri</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Poortii jijjiiri</value></data>
   <data name="Net_Port_Subtitle" xml:space="preserve"><value>Poortii 1024 hanga 49151 jiru filadhu. Teessoon kuufame gargaaraa hundaa poortii sana maqaa dhaha, kanaaf jijjiirama booda tokkoon tokkoon isaanii irra deebi'ii dabali.</value></data>
   <data name="Net_Port_Wrong" xml:space="preserve"><value>Poortii 1024 hanga 49151 jiru barreessi.</value></data>
+  <data name="Reach_All" xml:space="preserve"><value>PadForge guutuu</value></data>
+  <data name="Reach_Pick" xml:space="preserve"><value>Meeshaalee filadhu…</value></data>
   <data name="Reach_Line_Format" xml:space="preserve"><value>Meeshaalee mataa isaa fi {0} oofa. Ammas meeshaa hunda ni dubbisa.</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Meeshaalee mataa isaa qofa oofa. Ammas meeshaa hunda ni dubbisa.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Ajajni sarara ajajaa irraa ammas PadForge ga'a, akkuma sagantaa hundaaf godhan.</value></data>
+  <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Meeshaalee mataa isaa qofa hojjechiisuuf gaafata.</value></data>
+  <data name="Reach_Pick_Title" xml:space="preserve"><value>Meeshaalee filadhu</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Fuula Meeshaalee irra meeshaan tokkollee hin jiru.</value></data>
+  <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Tokko uumi</value></data>
+  <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT bani</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge furtuu siif qofa icciitiin kuusa. Saanduqni duwwaan ni dagata. ChatGPT sadarkaa olii irratti hojjeta.</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Meeshaa biraa irraa deebisi</value></data>
+  <data name="Answer_Pair" xml:space="preserve"><value>Meeshaa walqabsiisi…</value></data>
+  <data name="Answer_When_Today_Format" xml:space="preserve"><value>har'a sa'aatii {0}</value></data>
+  <data name="Answer_When_At_Format" xml:space="preserve"><value>sa'aatii {0}</value></data>
+  <data name="Answer_When_Day_Format" xml:space="preserve"><value>{0} sa'aatii {1}</value></data>
+  <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Meeshaa maqaa hin qabne</value></data>
+  <data name="Answer_Pair_Title" xml:space="preserve"><value>Meeshaa walqabsiisi</value></data>
+  <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Fuulli banamuu hin danda'u: {0}.</value></data>
+  <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>PC kun networkii dhuunfaa irratti teessoo hin qabu.</value></data>
+  <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Yeroon koodii sanaa darbeera. Meeshaa walqabsiisi isa haaraa uuma.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge yoo baay'ate furtuu networkii {0} qabata. Dura isa haqi.</value></data>
+  <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Humna qusataa</value></data>
+  <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Madaalawaa</value></data>
+  <data name="Settings_PollingLevel_Fast" xml:space="preserve"><value>Saffisaa</value></data>
+  <data name="Settings_PollingLevel_Faster" xml:space="preserve"><value>Caalaatti saffisaa</value></data>
+  <data name="Settings_PollingLevel_Fastest" xml:space="preserve"><value>Hunda caalaa saffisaa</value></data>
+  <data name="Settings_PollingLevel_Maximum" xml:space="preserve"><value>Olaanaa</value></data>
+  <data name="Settings_PollingPickedTag" xml:space="preserve"><value>PC kanaaf filatame</value></data>
+  <data name="Settings_PollingLevelLabel_Format" xml:space="preserve"><value>{0}, {1} {2} ({3} {4})</value></data>
+  <data name="Settings_PollingPickedAuto" xml:space="preserve"><value>PC kanaaf ofumaan filatame.</value></data>
+  <data name="Settings_PollingPickedAutoOther_Format" xml:space="preserve"><value>PC kanaaf ofumaan filatame: {0}.</value></data>
+  <data name="Settings_PollingPickedAgain" xml:space="preserve"><value>PC kanaaf irra deebi'ee filatame.</value></data>
+  <data name="Settings_PollingPickedAgainOther_Format" xml:space="preserve"><value>PC kanaaf irra deebi'ee filatame: {0}.</value></data>
+  <data name="Settings_PollingNoPick" xml:space="preserve"><value>PC kanaaf sadarkaan tokkollee hin filatamne.</value></data>
+  <data name="Settings_PollingPickHowShow" xml:space="preserve"><value>Akkamitti akka filatame</value></data>
+  <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Akkamitti akka filatame dhoksi</value></data>
+  <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Irra deebi'ii filadhu</value></data>
+  <data name="Settings_PollingPickNow" xml:space="preserve"><value>PC kanaaf filadhu</value></data>
+  <data name="Settings_PollingPickRate" xml:space="preserve"><value>Saffisa</value></data>
+  <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Pirosesarii</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge kiitii pilaagii olkaa'uu hin dandeenye.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>Sochii PadForge {0}.txt</value></data>
+  <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Sagaleewwan{0}</value></data>
+  <data name="Extras_Plugins_Title" xml:space="preserve"><value>Pilaagiiwwan</value></data>
+  <data name="Extras_Plugins_Switch" xml:space="preserve"><value>Pilaagiiwwan hojjechiisi</value></data>
   <data name="Plugins_Row_State_Format" xml:space="preserve"><value>{0}.</value></data>
+  <data name="Plugins_Missing_NotRunning" xml:space="preserve"><value>Qindaa'inni isaa yeroo inni hojjetu as ni mul'ata.</value></data>
+  <data name="Plugins_Missing_None" xml:space="preserve"><value>Qindaa'ina tokkollee hin ibsu.</value></data>
+  <data name="Plugins_Missing_NotConnected" xml:space="preserve"><value>Qindaa'inni isaa erga inni PadForge wajjin wal qunnamee booda as ni mul'ata.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge cufaa garagalcha isaa tokko qofa akka hojjetu godhu uumuu hin dandeenye, kanaaf hin jalqabne.</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Fuulli buufannaa Falcon SDK hin banamne: {0}.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Tarree {0:N0} sirnoota biroof ta'e ni darbama.</value></data>
@@ -2786,19 +3470,125 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Python PadForge argate kamiyyuu sekondii {0} keessatti hin deebisne.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Hojiin sun sababa PadForge beeku tokkollee hin kennine.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Paadiin tokkollee hin filatamne. Pads keessaa tokko filadhu, ykn Paadii haaraa fayyadamuun tokko uumi.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Paadiin filatame hin jiru. Pads jalatti kan biraa filadhu.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera. Paadiin yeroo inni jalqabu ni mul'ata.</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>iskiriinii {0}</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hanga ammaatti paadiin hin jiru. Paadii haaraa jalqabsiisaa tokko irraa paadii uumee iskiriinii irratti Arrange bana.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Paadii haaraa</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Paadii mul'atu</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Piroofaayiliin hundi kan mataa isaa qaba. Paadiin Paadii haaraa fayyadamuun uumame paadii mul'atu ta'a.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Hin jiru</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Paadii balleeffame</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Maqaa paadii</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Garagalcha {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Paadii balleessi</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” balleessitaa? Piroofaayiliiwwan kun isa agarsiisu: {1}. Achii booda paadii tokkollee hin agarsiisan.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Guddina</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Akka barreeffametti</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Hin jiru</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Sitikii haaraa</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Dhaabbataa</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Paadii haaraa fi Arrange sitikii fi D-pad haaraaf kanneen kennu. To'annoon kaa'ame kan mataa isaa qabata, Arrange immoo ni jijjiira.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Iskiriinii</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Waraabbii irraa dhoksi</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Paadiin tarree Touch Controller kan [Meeshaalee] irra jiruudha, akkuma kontirolaa kamiyyuu ramadama.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad fi Touch Controller (While Held) tarkaanfiiwwan [Macros &amp; Menus] kontirolaa tokkoo keessa jiraniidha.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad fi Touch Controller (While Held) tarkaanfiiwwan [Maakroo fi baafata] kontirolaa tokkoo keessa jiraniidha.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Paadiin taphoota foddaa fi daangaa malee irratti mul'ata. Tapha iskiriinii guutuu addaa keessa jiru isa dhoksa, kanaaf foddaa ykn daangaa malee hojjechiisi.</value></data>
+  <data name="Extras_Automation_Switch" xml:space="preserve"><value>Sagantaalee alaa hayyami</value></data>
+  <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Waan sagantaaleen gochuu danda'an</value></data>
+  <data name="Extras_Automation_Level" xml:space="preserve"><value>Sadarkaa</value></data>
+  <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Ajajoota</value></data>
+  <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Dubbisuu</value></data>
+  <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Galtee erguu</value></data>
+  <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Qindaa'ina jijjiiruu</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Geempaadii guutuu</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Paadii dorgommii</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Bakka tuqaa</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Dhoksi</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Paadii jijjiiri</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Paadii itti aanu</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Paadii duraa</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Qindeessi</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Qabduuwwan</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sitikii</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Sitikii bitaa</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Sitikii mirgaa</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Tiriigarii</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Meeshaalee kana socho'si</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Xumurame</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Geengoo</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Tuqi</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Iskiriinii kanaaf walsimeera. Asitti qindeessuuf to'annoo tokko socho'si.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Dura yoo xiqqaate to'annoo tokko ida'i.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Paadiin tokko yoo baay'ate to'annoo {0} qabata.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Paadiin hin olkaa'amne.</value></data>
+  <data name="Import_DialogTitle" xml:space="preserve"><value>Piroofaayilii galchi</value></data>
+  <data name="Import_Source_Format" xml:space="preserve"><value>{0}, faayilii {1}.</value></data>
+  <data name="Import_ProfileName_Format" xml:space="preserve"><value>Piroofaayilii {0} ta'a.</value></data>
+  <data name="Import_Confirm" xml:space="preserve"><value>Galchi</value></data>
+  <data name="Import_NeedsALook" xml:space="preserve"><value>Ilaalcha barbaada</value></data>
+  <data name="Import_ImportedCleanly" xml:space="preserve"><value>Rakkoo malee galfame</value></data>
+  <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Import_NothingToImport" xml:space="preserve"><value>Faayiliin kun waan PadForge itti fayyadamuu danda'u tokkollee hin walqabsiisu.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Erga piroofaayilii kana fe'attee booda, fuula Meeshaalee irratti kontirolaa kee iddoowwan isaatti ramadi.</value></data>
+  <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Piroofaayiliiwwan</value></data>
+  <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge faayilii sana dubbisuu hin dandeenye.</value></data>
+  <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Faayiliin sun piroofaayilii ta'uuf baay'ee guddaa dha.</value></data>
+  <data name="Import_Tr_FileNotConfig" xml:space="preserve"><value>Faayiliin sun piroofaayilii PadForge, reWASD, DS4Windows ykn DSX miti.</value></data>
+  <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge galtee kana hin beeku: {0}</value></data>
+  <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge ajaja akkasii hin qabu: {0}</value></data>
+  <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge sitikii lama dubbisa, kun immoo isa sadaffaa maqaa dhaha.</value></data>
+  <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Qindaa'inni kun hin galfamne: {0}</value></data>
+  <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX kana akka {0} kuusa, lakkoofsonni isaa maal akka bakka bu'an hin maxxansu.</value></data>
+  <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX kanaaf safartuu hin kennu, kanaaf PadForge kan mataa isaa fayyadama.</value></data>
+  <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX qindaa'inni {0} isaa maal akka hojjetu hin maxxansu, kanaaf PadForge kan mataa isaa fayyadama.</value></data>
+  <data name="Import_Tr_DsxDpad" xml:space="preserve"><value>DSX lakkoofsota galtee isaa hin maxxansu. Piroofaayiloonni DSX maxxanfaman 41 hanga 44 akka D-pad fayyadamu, kanaaf PadForge akkasitti dubbisa.</value></data>
+  <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>DSX walqabsiisa akkanaa hin barreessu, kanaaf faayiliin kun DSX ala jijjiirameera.</value></data>
+  <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Piroofaayiliin DSX maxxanfame tokkollee {0} hin fayyadamu, kanaaf PadForge waan inni hojjetu adda baasuu hin danda'u.</value></data>
+  <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge {0} qindaa'ina appii isaa keessatti, piroofaayilii kamiyyuu ala, qabata.</value></data>
+  <data name="Import_LayerName_Format" xml:space="preserve"><value>Sadarkaa {0}</value></data>
+  <data name="Import_TriggerPresetMacro_Format" xml:space="preserve"><value>Tiriigarii: {0}</value></data>
+  <data name="Import_LaunchProgramMacro" xml:space="preserve"><value>Sagantaa jalqabi</value></data>
+  <data name="Import_UnnamedProfile" xml:space="preserve"><value>Piroofaayilii galfame</value></data>
+  <data name="Import_UnnamedMacro" xml:space="preserve"><value>Maakroo galfame</value></data>
+  <data name="Import_UnnamedTouchMenu_Format" xml:space="preserve"><value>Baafata tuqaa {0}</value></data>
+  <data name="Import_MouseRegionMacro" xml:space="preserve"><value>Naannoo maawusii</value></data>
+  <data name="Import_GestureMacro_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Import_Gesture_Tap" xml:space="preserve"><value>tuquu</value></data>
+  <data name="Import_Gesture_Hold" xml:space="preserve"><value>qabuu</value></data>
+  <data name="Import_Gesture_DoubleTap" xml:space="preserve"><value>al lama tuquu</value></data>
+  <data name="Import_MenuItem_Format" xml:space="preserve"><value>Wanta {0}</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Kontirolaa</value></data>
+  <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Gara {0}</value></data>
+  <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Yeroo fe'amu {0} iddoowwan isaatti ramada.</value></data>
+  <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Yeroo fe'amu {0} fi {1} iddoowwan isaatti ramada.</value></data>
+  <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Qabduuwwan isaa yeroo dhiibaman kanneen kana hojjechiisu: {0}.</value></data>
+  <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Waraabbii jalqabi ykn dhaabi</value></data>
+  <data name="Macro_UntilNextPress" xml:space="preserve"><value>Hamma tuqaa itti aanutti</value></data>
+  <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} hanga {2}%</value></data>
+  <data name="Mapping_Sector_Format" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
+  <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
+  <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Yeroo fe'amu sagantaa kana jalqaba: {0}.</value></data>
+  <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge qindaa'ina akkasii hin qabu: {0}</value></data>
+  <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Kiiboordii cufi</value></data>
+  <data name="Osk_Drag" xml:space="preserve"><value>Kiiboordii socho'suuf harkisi</value></data>
+  <data name="Osk_Wheel_Keys" xml:space="preserve"><value>Furtuuwwan</value></data>
+  <data name="Osk_Key_Tab" xml:space="preserve"><value>Tab</value></data>
+  <data name="Osk_Key_Win" xml:space="preserve"><value>Win</value></data>
+  <data name="Osk_Key_Alt" xml:space="preserve"><value>Alt</value></data>
+  <data name="Osk_Key_AltGr" xml:space="preserve"><value>AltGr</value></data>
+  <data name="Osk_Hint_Type" xml:space="preserve"><value>Barreessi</value></data>
+  <data name="Osk_Hint_TypeLeft" xml:space="preserve"><value>Bitaan barreessi</value></data>
+  <data name="Osk_Hint_TypeRight" xml:space="preserve"><value>Mirgaan barreessi</value></data>
+  <data name="Osk_Hint_Space" xml:space="preserve"><value>Iddoo duwwaa</value></data>
+  <data name="Osk_Hint_Close" xml:space="preserve"><value>Cufi</value></data>
+  <data name="Osk_Hint_Symbols" xml:space="preserve"><value>Mallattoolee</value></data>
+  <data name="Osk_Hint_Suggestion" xml:space="preserve"><value>Yaada</value></data>
+  <data name="Osk_Hint_Capitals" xml:space="preserve"><value>Qabi: qubee gurguddaa</value></data>
+  <data name="Osk_Hint_Numbers" xml:space="preserve"><value>Qabi: lakkoofsota</value></data>
+  <data name="Osk_Hint_Move" xml:space="preserve"><value>Qabi: sochoosi</value></data>
   <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Kiiboordii</value></data>
   <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Agarsiisi ykn dhoksi</value></data>
   <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Baaricha agarsiisa, tuqiinsa itti aanu irratti immoo dhoksa. Baarri akkanaan dhokfame yeroo itti aanu seelii isaa gidduu irratti banama.</value></data>
@@ -2846,9 +3636,38 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Fuula mallattoolee</value></data>
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Qubeelee fuula mallattoolee kiiboordii irra jiran. Akka qubee Unicode tti barreeffamu.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Fuula mallattoolee deebisi</value></data>
+  <data name="Osk_Title" xml:space="preserve"><value>Kiiboordii iskiriinii irraa</value></data>
+  <data name="Osk_Control_Space" xml:space="preserve"><value>Iddoo duwwaa</value></data>
+  <data name="Osk_Control_Close" xml:space="preserve"><value>Cufi</value></data>
+  <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift for the Next Key, harka bitaa</value></data>
+  <data name="Osk_Control_ShiftRightHand" xml:space="preserve"><value>Shift for the Next Key, harka mirgaa</value></data>
+  <data name="Osk_Control_SymbolsPage" xml:space="preserve"><value>Fuula mallattoolee</value></data>
+  <data name="Osk_Control_MoveUp" xml:space="preserve"><value>Olitti sochoosi</value></data>
+  <data name="Osk_Control_MoveDown" xml:space="preserve"><value>Gaditti sochoosi</value></data>
+  <data name="Osk_Control_MoveLeft" xml:space="preserve"><value>Bitaatti sochoosi</value></data>
+  <data name="Osk_Control_MoveRight" xml:space="preserve"><value>Mirgatti sochoosi</value></data>
+  <data name="Osk_Control_Suggestion_Format" xml:space="preserve"><value>Yaada {0}</value></data>
+  <data name="Osk_Control_MoveKeyboard" xml:space="preserve"><value>Kiiboordii sochoosi (qabi)</value></data>
+  <data name="Osk_Control_TypeLeftHalf" xml:space="preserve"><value>Walakkaa bitaa barreessi</value></data>
+  <data name="Osk_Control_TypeRightHalf" xml:space="preserve"><value>Walakkaa mirgaa barreessi</value></data>
+  <data name="Osk_Control_ArrowUp" xml:space="preserve"><value>Xiyya ol</value></data>
+  <data name="Osk_Control_ArrowDown" xml:space="preserve"><value>Xiyya gadi</value></data>
+  <data name="Osk_Control_ArrowLeft" xml:space="preserve"><value>Xiyya bitaa</value></data>
+  <data name="Osk_Control_ArrowRight" xml:space="preserve"><value>Xiyya mirgaa</value></data>
+  <data name="Osk_Control_PickWest" xml:space="preserve"><value>Dhiha filadhu</value></data>
+  <data name="Osk_Control_PickNorth" xml:space="preserve"><value>Kaaba filadhu</value></data>
+  <data name="Osk_Control_PickEast" xml:space="preserve"><value>Baha filadhu</value></data>
+  <data name="Osk_Control_PickSouth" xml:space="preserve"><value>Kibba filadhu</value></data>
+  <data name="Osk_Control_Capitals" xml:space="preserve"><value>Qubee gurguddaa fi mallattoolee (qabi)</value></data>
   <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Yeroo banamu</value></data>
   <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Yeroo banamu deebisi</value></data>
   <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Yeroo Opens With hamma yeroo qabachuu qabamu kiiboordii bana ykn cufa. Tuqiinsi gabaabaan homaa hin hojjetu.</value></data>
+  <data name="Osk_Control_SteerUp" xml:space="preserve"><value>Olitti qajeelchi</value></data>
+  <data name="Osk_Control_SteerDown" xml:space="preserve"><value>Gaditti qajeelchi</value></data>
+  <data name="Osk_Control_SteerLeft" xml:space="preserve"><value>Bitaatti qajeelchi</value></data>
+  <data name="Osk_Control_SteerRight" xml:space="preserve"><value>Mirgatti qajeelchi</value></data>
+  <data name="Osk_Control_LeftHand_Format" xml:space="preserve"><value>{0}, harka bitaa</value></data>
+  <data name="Osk_Control_RightHand_Format" xml:space="preserve"><value>{0}, harka mirgaa</value></data>
   <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Meeshaa iddoo kanaaf ramadame kamiyyuu irratti aksisii tokko sochoosi</value></data>
   <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (iddoo kana irra hin jiru)</value></data>
   <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Akkuma Opens With tuqameen kiiboordii bana ykn cufa.</value></data>

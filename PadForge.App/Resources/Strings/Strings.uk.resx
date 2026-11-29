@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Приймайте ефекти тригерів і світла від ігрових модів.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Показуйте меню, шари, перемикання профілів і підключення пристроїв під час гри.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Екранна сенсорна поверхня для ігор із сенсорною панеллю PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Контролер, який ви будуєте, поверх гри на сенсорному екрані.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Зображення, таймер або годинник поверх інших вікон.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Ваш власний приціл поверх гри.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Лінза, збільшення всього екрана або прожектор.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Затемнення</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows не запустила лупу.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Лінза й прожектор показуються поверх ігор у віконному та безрамковому режимах, а кліки проходять крізь них. Режим «На весь екран» збільшує весь робочий стіл за допомогою екранної лупи Windows. Макрос може показати чи сховати лупу або показувати її лише поки утримується.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Пад, який ви будуєте, поверх гри на сенсорному екрані. Його елементи прив'язуються як у будь-якого контролера.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Показати сенсорний контролер</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Автоматизація</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Дозволити сторонні програми</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Що можуть робити програми</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Непрозорість</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Скинути положення</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Утримуйте праву кнопку миші, щоб перетягнути</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Сенсорний контролер</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Повний геймпад</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Гоночний пад</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Немає пристрою</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5871,6 +5877,17 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Пароль</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Лупа (поки утримується)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Показує лупу, поки цей макрос утримується, щоб цілитися через приціл. Налаштуйте її на сторінці «Лупа».</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Перемкнути сенсорний контролер</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Вмикає або вимикає сенсорний контролер у використовуваному профілі. Налаштуйте його на сторінці «Сенсорний контролер».</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Показати пад сенсорного контролера</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Показує пад на сенсорному контролері й вмикає його: пад за назвою, наступний пад або попередній.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Показати пад сенсорного контролера: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Пад за назвою</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Наступний пад</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Попередній пад</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Сенсорний контролер (поки утримується)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Показує пад сенсорного контролера, поки цей макрос утримується. Налаштуйте його на сторінці «Сенсорний контролер».</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Розташування</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Джерела щодо клінгонської та синдарина</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Слова клінгонського та синдаринського перекладів звірено з klingon-assistant-data (Apache-2.0), словником, на якому працює boQwI', і з Eldamo (CC BY 4.0), ельфійським лексиконом Paul Strack. Лише дані словників, жодні з них не постачаються.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Цей файл не є темою PadForge.</value></data>
@@ -6256,4 +6273,22 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процесор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Цей ПК буде виміряно, коли рушій запуститься.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Навіть найповільніший рівень на цьому ПК займає більше, тому вибирається найповільніший.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Гра в ексклюзивному повноекранному режимі ховає «{0}», дисплей: {1}. Запустіть гру у віконному або безрамковому режимі.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад не вибрано. Виберіть його в розділі Pads або створіть кнопкою Новий пад.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Падів ще немає. Новий пад створює його зі стартового й відкриває Розташування на екрані.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Новий пад</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Кожен профіль зберігає свій. Пад, створений кнопкою Новий пад, стає показаним падом.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0}, копія</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Вилучити пад</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Вилучити «{0}»? Його показують профілі: {1}. Тоді вони не показуватимуть жодного пада.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Непрозорість</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Наскільки щільні елементи в спокої. Натиснутий елемент світиться на повну силу.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Новий пад і Розташування дають їх новим стікам і хрестовинам. Розміщений елемент зберігає свої, які змінює Розташування.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пад показується як рядок сенсорного контролера на сторінці [Пристрої] і прив'язується як будь-який контролер.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Перемкнути сенсорний контролер, Показати пад сенсорного контролера і Сенсорний контролер (поки утримується) є кроками в розділі [Макроси і меню] контролера.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пад показується поверх ігор у віконному та безрамковому режимах. Гра в ексклюзивному повноекранному режимі його ховає, тому запускайте її у віконному або безрамковому режимі.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Сенсорна ділянка</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Дотик</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Сховати</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Інший пад</value></data>
 </root>

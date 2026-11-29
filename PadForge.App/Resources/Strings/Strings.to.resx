@@ -1056,4 +1056,8 @@
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>ʻOku ʻikai lava ʻe PadForge ʻo lau ʻa e ngaahi fokotuʻutuʻu ʻi {0}, ko ia ʻoku ʻikai ʻilo pe kuo tānaki ʻa PadForge.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Kuo tānaki. Naʻe ʻikai lava ʻe PadForge ʻo lau hono folder taukei.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Ngaahi laine maʻa e ngaahi sisitemi kehe ʻoku ʻikai tānaki: {0:N0}.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Toʻo ʻa e pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Toʻo ʻa e “{0}”? ʻOku fakahā ia ʻe he ngaahi profile ko ʻení: {1}. ʻE ʻikai toe fakahā ʻe kinautolu ha pad.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ko e pad ʻoku hā ia ʻi he laine Touch Controller ʻi he [Ngaahi naunau], pea ʻoku fakafehokotaki ia hangē ko ha controller pē.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ko e Toggle Touch Controller, Show Touch Controller Pad mo e Touch Controller (While Held) ko e ngaahi sitepu ia ʻi he [Macros &amp; Menus] ʻo ha controller.</value></data>
 </root>

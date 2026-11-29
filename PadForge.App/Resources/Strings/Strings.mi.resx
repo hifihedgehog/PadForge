@@ -2761,4 +2761,15 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Kāore e kitea e PadForge he Python: kāore tētahi i rēhitatia, i tāutahia mai i te Microsoft Store, i whakarārangitia e tētahi kaiwhakarewa py, i tō PATH rānei.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Kāore he Python i kitea e PadForge i whakautu i roto i ngā hēkona {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Kāore te whakahaere i hoatu he take e mōhiotia ana e PadForge.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kāore he pad i kōwhiria. Kōwhiria tētahi i raro i Pads, hangaia rānei tētahi ki Pad hou.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Kāore anō he pad. Ka hangaia e Pad hou tētahi i tētahi tīmatanga, ā, ka whakatuwheratia a Arrange ki te mata.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad hou</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Ka pupuri ia kōtaha i tōna ake. Ko te pad i hangaia ki Pad hou ka noho hei pad e whakaaturia ana.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tango pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tango i “{0}”? Ka whakaatu ēnei kōtaha i a ia: {1}. Kāore rātou e whakaatu pad i muri iho.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ka hoatu e Pad hou me Arrange ēnei ki ngā stick me ngā D-pad hou. Ka pupuri tētahi wāhanga whakahaere kua whakatakotoria i tōna ake, ā, mā Arrange e huri.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ko te pad te rārangi Touch Controller i [Ngā pūrere], ka maheretia pērā i tētahi controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ko Toggle Touch Controller, Show Touch Controller Pad me Touch Controller (While Held) ngā hipanga i [Ngā mākoro me ngā tahua] o tētahi controller.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad katoa</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad reihi</value></data>
 </root>

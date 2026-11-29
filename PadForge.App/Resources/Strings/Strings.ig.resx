@@ -2091,4 +2091,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge achọtaghị Python: ọ dịghị nke e debanyere aha, nke e tinyere site na Microsoft Store, nke py launcher depụtara ma ọ bụ nke dị na PATH gị.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Ọ dịghị Python PadForge chọtara zara n'ime sekọnd {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ọgbụgba ahụ enyeghị ihe kpatara ya PadForge maara.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Wepụ pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Wepụ “{0}”? Profaịlụ ndị a na-egosi ya: {1}. Mgbe ahụ ha agaghị egosi pad ọ bụla.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ahụ bụ ahịrị Touch Controller na [Ngwaọrụ], a na-ahazi ya dị ka controller ọ bụla.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad na Touch Controller (While Held) bụ nzọụkwụ na [Macro na Menu] nke controller.</value></data>
 </root>

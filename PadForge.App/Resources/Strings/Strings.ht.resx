@@ -418,6 +418,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Pran efè gachèt ak limyè nan mod jwèt yo.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Montre meni, kouch, chanjman pwofil ak koneksyon aparèy pandan w ap jwe.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Yon sifas manyen sou ekran pou jwèt touchpad PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Yon kontwolè ou bati, desine anlè jwèt la sou yon ekran manyen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Yon imaj, yon kwonomèt oswa yon revèy anlè lòt fenèt yo.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Pwòp viz ou anlè yon jwèt.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Yon lantiy zoum, yon zoum sou tout ekran an oswa yon pwojektè.</value></data>
@@ -4955,6 +4956,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Fènwa</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows pa t demare loup la.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lantiy la ak pwojektè a parèt anlè jwèt an mòd fenèt ak san bòdi, epi klik yo pase atravè yo. Plen ekran grandi tout biwo a ak loup plen ekran Windows la. Yon makwo ka montre oswa kache loup la, oswa montre l sèlman pandan w kenbe l.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Yon pad ou bati, anlè jwèt la sou yon ekran manyen. Kontwòl li yo asiyen tankou kontwòl nenpòt kontwolè.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Montre Touch Controller</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Otomatizasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Pèmèt pwogram deyò</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Sa pwogram yo gen dwa fè</value></data>
@@ -5568,4 +5571,26 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Pwosesè</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Y ap mezire PC sa a lè motè a demare.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Menm nivo ki pi dousman an pran plis pase sa sou PC sa a, kidonk li chwazi nivo ki pi dousman an.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Yon jwèt an plen ekran eksklizif kache “{0}” sou {1}. Mete jwèt la an mòd fenèt oswa san bòdi.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pa gen okenn pad ki chwazi. Chwazi youn anba Pads, oswa fè youn ak Nouvo pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Poko gen pad. Nouvo pad fè youn apati yon modèl de baz epi li louvri Arrange sou ekran an.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nouvo pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Chak pwofil kenbe pa li. Yon pad ou fè ak Nouvo pad vin pad ki parèt la.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Retire pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Retire “{0}”? Pwofil sa yo montre l: {1}. Apre sa, yo p ap montre okenn pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opasite</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Jan kontwòl yo solid lè yo an repo. Yon kontwòl ou peze limen ak tout fòs li.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nouvo pad ak Arrange bay nouvo stick ak D-pad paramèt sa yo. Yon kontwòl ki deja plase kenbe pa li, e se Arrange ki chanje l.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad la se ranje Touch Controller la sou [Aparèy], asiyen tankou nenpòt kontwolè.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ak Touch Controller (pandan w kenbe) se etap nan [Makwo ak meni] yon kontwolè.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad la parèt anlè jwèt an mòd fenèt ak san bòdi. Yon jwèt an plen ekran eksklizif kache l, kidonk mete l an mòd fenèt oswa san bòdi.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Manèt konplè</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad kous</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Chanje pad</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Limen oswa etenn Touch Controller nan pwofil k ap sèvi a. Konfigire l nan paj Touch Controller la.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad pa non</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad swivan</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anvan</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (pandan w kenbe)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Montre pad Touch Controller la pandan w kenbe makwo sa a. Konfigire l nan paj Touch Controller la.</value></data>
 </root>

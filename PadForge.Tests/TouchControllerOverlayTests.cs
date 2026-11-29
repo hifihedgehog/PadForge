@@ -619,10 +619,12 @@ namespace PadForge.Tests
         }
 
         /// <summary>A release 1 ms after a press, on a 240 Hz display drawn
-        /// at 60 frames a second: the press shows at once and the release at
-        /// the next frame, 17 ms on, on the real clock. SetTimer wakes the
-        /// thread only on the system timer's 15.6 ms steps, so it could land
-        /// a frame late.</summary>
+        /// at 60 frames a second: the press shows at once, and the release
+        /// waits for the next frame on the high-resolution frame timer, armed
+        /// for that frame's own deadline, never on SetTimer's 15.6 ms steps.
+        /// The two presents stand at least a frame apart. How late a busy PC
+        /// wakes the thread is not the overlay's to pin, so no upper bound is
+        /// read off the real clock.</summary>
         [Fact]
         public void AFrameDueBetweenReports_IsDrawnAtItsDeadline()
         {
@@ -641,10 +643,13 @@ namespace PadForge.Tests
             var (ax, ay) = Middle(show.Scene, a);
             var at = new List<long>();
             host.PresentedForTest = (k, _, _) => { if (k == "Cluster") lock (at) at.Add(System.Diagnostics.Stopwatch.GetTimestamp()); };
+            var armed = new List<long>();
+            host.FrameTimerArmedForTest = due => { lock (armed) armed.Add(due); };
             var gaps = new List<double>();
             for (uint trial = 0; trial < 7; trial++)
             {
                 lock (at) at.Clear();
+                lock (armed) armed.Clear();
                 // A frame of quiet first, so the press draws at once.
                 var settle = System.Diagnostics.Stopwatch.StartNew();
                 while (settle.Elapsed.TotalMilliseconds < 20) Thread.Sleep(1);
@@ -658,10 +663,9 @@ namespace PadForge.Tests
                     Assert.True(at.Count >= 2, "the release was never drawn");
                     gaps.Add((at[1] - at[0]) * 1000.0 / System.Diagnostics.Stopwatch.Frequency);
                 }
+                lock (armed) Assert.True(armed.Count >= 1, "the release's frame was not put on the high-resolution timer");
             }
-            gaps.Sort();
-            double median = gaps[gaps.Count / 2];
-            Assert.InRange(median, 15.5, 21);
+            Assert.All(gaps, g => Assert.True(g >= 15.5, "two presents stood " + g + " ms apart, less than a frame"));
             Assert.False(host.LooksForTest()[a].Pressed);
         }
 

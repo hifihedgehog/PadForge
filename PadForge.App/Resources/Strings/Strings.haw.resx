@@ -1740,4 +1740,15 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>ʻAʻole loaʻa iā PadForge kekahi Python: ʻaʻohe i hoʻopaʻa inoa ʻia, i hoʻokomo ʻia mai ka Microsoft Store, i helu ʻia e kekahi py launcher a i ʻole ma kāu PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>ʻAʻohe Python i loaʻa iā PadForge i pane i loko o {0} kekona.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>ʻAʻole i hāʻawi ka holo ʻana i kekahi kumu i ʻike ʻia e PadForge.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ʻAʻohe pad i koho ʻia. E koho i hoʻokahi ma lalo o Pads, a i ʻole e hana i hoʻokahi me Pad hou.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ʻAʻohe pad i kēia manawa. Hana ʻo Pad hou i hoʻokahi mai kekahi starter a wehe iā Arrange ma ka pakuhi.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad hou</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Mālama kēlā me kēia profile i kona ponoʻī. Lilo ka pad i hana ʻia me Pad hou i ka pad i hōʻike ʻia.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Wehe i ka pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Wehe iā “{0}”? Hōʻike kēia mau profile iā ia: {1}. A laila, ʻaʻohe pad a lākou e hōʻike ai.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Hāʻawi ʻo Pad hou a me Arrange i kēia mau mea i nā stick a me nā D-pad hou. Mālama kekahi control i kau ʻia i kona ponoʻī, a na Arrange e hoʻololi.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>ʻO ka pad ka lālani Touch Controller ma [Nā hāmeʻa], i hoʻopili ʻia e like me nā controller ʻē aʻe.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>He mau hana ʻo Toggle Touch Controller, Show Touch Controller Pad a me Touch Controller (While Held) ma [Nā macro a me nā papa kuhikuhi] o kekahi controller.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad piha</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad heihei</value></data>
 </root>

@@ -2782,4 +2782,18 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge Python tokkollee hin argu: tokkollee hin galmoofne, Microsoft Store irraa hin fe'amne, py launcher tokkoon hin tarreeffamne, PATH kee irras hin jiru.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Python PadForge argate kamiyyuu sekondii {0} keessatti hin deebisne.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Hojiin sun sababa PadForge beeku tokkollee hin kennine.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Paadiin tokkollee hin filatamne. Pads keessaa tokko filadhu, ykn Paadii haaraa fayyadamuun tokko uumi.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hanga ammaatti paadiin hin jiru. Paadii haaraa jalqabsiisaa tokko irraa paadii uumee iskiriinii irratti Arrange bana.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Paadii haaraa</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Piroofaayiliin hundi kan mataa isaa qaba. Paadiin Paadii haaraa fayyadamuun uumame paadii mul'atu ta'a.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Paadii balleessi</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” balleessitaa? Piroofaayiliiwwan kun isa agarsiisu: {1}. Achii booda paadii tokkollee hin agarsiisan.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Paadii haaraa fi Arrange sitikii fi D-pad haaraaf kanneen kennu. To'annoon kaa'ame kan mataa isaa qabata, Arrange immoo ni jijjiira.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Paadiin tarree Touch Controller kan [Meeshaalee] irra jiruudha, akkuma kontirolaa kamiyyuu ramadama.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad fi Touch Controller (While Held) tarkaanfiiwwan [Macros &amp; Menus] kontirolaa tokkoo keessa jiraniidha.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Geempaadii guutuu</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Paadii dorgommii</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Paadii jijjiiri</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Paadii itti aanu</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Paadii duraa</value></data>
 </root>

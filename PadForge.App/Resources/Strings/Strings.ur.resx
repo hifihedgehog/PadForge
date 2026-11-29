@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>گیم موڈز سے ٹرگر اور لائٹ ایفیکٹس وصول کریں۔</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>کھیلتے وقت مینوز، لیئرز، پروفائل کی تبدیلیاں اور آلات کے کنکشن دکھائیں۔</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation ٹچ پیڈ گیمز کے لیے اسکرین پر ٹچ سطح۔</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>آپ کا بنایا ہوا کنٹرولر، ٹچ اسکرین پر گیم کے اوپر دکھایا جاتا ہے۔</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>دوسری ونڈوز کے اوپر تصویر، ٹائمر یا گھڑی۔</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>گیم پر آپ کا اپنا کراس ہیئر۔</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>زوم لینس، پوری اسکرین کا زوم یا اسپاٹ لائٹ۔</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>تاریکی</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>ونڈوز نے میگنیفائر شروع نہیں کیا۔</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>لینس اور اسپاٹ لائٹ ونڈو والے اور بارڈر لیس گیمز پر دکھائی دیتے ہیں اور کلکس ان میں سے گزر جاتے ہیں۔ فل اسکرین ونڈوز کے فل اسکرین میگنیفائر سے پورے ڈیسک ٹاپ کو زوم کرتی ہے۔ میکرو میگنیفائر کو دکھا یا چھپا سکتا ہے، یا اسے صرف دبائے رکھنے کے دوران دکھا سکتا ہے۔</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>آپ کا بنایا ہوا پیڈ، ٹچ اسکرین پر گیم کے اوپر۔ اس کے کنٹرولز کسی بھی کنٹرولر کی طرح میپ ہوتے ہیں۔</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>ٹچ کنٹرولر دکھائیں</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” کو {1} پر دکھایا جا رہا ہے۔</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” کو {1} پر چھپا دیا گیا ہے۔ گرپ پر ایک ٹیپ اسے واپس لے آتا ہے۔</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” کو {1} پر ترتیب دیا جا رہا ہے۔</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>خصوصی فل اسکرین میں چلنے والا گیم “{0}” کو {1} پر چھپا دیتا ہے۔ گیم کو ونڈو یا بارڈر لیس میں چلائیں۔</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>کوئی پیڈ منتخب نہیں ہے۔ پیڈز میں سے ایک منتخب کریں، یا نیا پیڈ سے بنائیں۔</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>منتخب پیڈ موجود نہیں رہا۔ پیڈز میں سے دوسرا منتخب کریں۔</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>انجن رکا ہوا ہے۔ شروع ہونے پر پیڈ دکھائی دے گا۔</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>مرکزی ڈسپلے</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ڈسپلے {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>پیڈز</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ابھی کوئی پیڈ نہیں۔ نیا پیڈ ایک اسٹارٹر سے پیڈ بناتا ہے اور اسکرین پر ترتیب دیں کھول دیتا ہے۔</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>نیا پیڈ</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>دکھایا گیا پیڈ</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ہر پروفائل اپنا الگ رکھتا ہے۔ نیا پیڈ سے بنایا گیا پیڈ دکھایا گیا پیڈ بن جاتا ہے۔</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>کوئی نہیں</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ہٹایا گیا پیڈ</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>پیڈ کا نام</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ترتیب دیں</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} کی نقل</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>پیڈ ہٹائیں</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” کو ہٹائیں؟ یہ پروفائل اسے دکھاتے ہیں: {1}۔ پھر وہ کوئی پیڈ نہیں دکھائیں گے۔</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>ظاہری شکل</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>غیر شفافیت</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>کنٹرولز آرام کی حالت میں کتنے ٹھوس دکھائی دیں۔ دبایا ہوا کنٹرول پوری شدت سے روشن ہوتا ہے۔</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>غیر فعال ہونے پر مدھم کریں</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>آخری ٹچ کے اتنی دیر بعد پیڈ مدھم ہو جاتا ہے۔ پہلا ٹچ اسے واپس لے آتا ہے۔</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>دوسرے آلے کے کھیلنے پر مدھم کریں</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>جب اسی ورچوئل کنٹرولر پر کوئی دوسرا آلہ ان پٹ بھیجتا ہے، جیسے ہینڈ ہیلڈ کا اپنا پیڈ، تو پیڈ مدھم ہو جاتا ہے۔</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>سائز</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>لیبلز</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>جیسا لکھا ہو</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>کوئی نہیں</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>میپنگ کی پیروی</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>میپنگ کی پیروی ہر کنٹرول کو وہ دکھاتی ہے جو وہ اس کنٹرولر پر کرتا ہے جس سے وہ میپ ہے، اسی کنٹرولر کے اپنے گلیفس میں۔</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>احساس</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>نئی اسٹکس</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>تیرتی ہوئی</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>جمی ہوئی</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>ڈی پیڈ</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>آٹھ سمتیں</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>چار سمتیں</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>نیا پیڈ اور ترتیب دیں نئی اسٹکس اور ڈی پیڈز کو یہ دیتے ہیں۔ رکھا ہوا کنٹرول اپنا الگ رکھتا ہے، جسے ترتیب دیں بدلتا ہے۔</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>بٹنوں کے درمیان سلائیڈ</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>جو انگوٹھا ایک بٹن سے پھسل کر دوسرے پر جاتا ہے وہ پہلے کو چھوڑ دیتا ہے اور دوسرے کو دباتا ہے۔</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>دبانے کی آواز</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>دبانے پر ارتعاش</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>اسی ورچوئل کنٹرولر کو تفویض کردہ ارتعاش والے آلات پر ایک مختصر جھٹکا، جیسے ہینڈ ہیلڈ کا اپنا پیڈ۔</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ڈسپلے</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ریکارڈنگز سے چھپائیں</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>پیڈ اسکرین پر رہتا ہے اور اسکرین شاٹس، ریکارڈنگز اور اسٹریمز میں شامل نہیں ہوتا۔</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows اشارے</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>ٹچ سیٹنگز کھولیں</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows کے تین اور چار انگلیوں والے اشارے ہر ونڈو پر چلتے ہیں، پیڈ پر بھی۔ انہیں Windows کی ٹچ سیٹنگز میں بند کریں۔ اسٹارٹرز کنٹرولز کو اسکرین کے بائیں اور دائیں کناروں سے دور رکھتے ہیں، جہاں Windows کنارے کے سوائپ لیتا ہے۔</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>پیڈ [آلات] پر ٹچ کنٹرولر کی قطار ہے، جسے کسی بھی کنٹرولر کی طرح میپ کیا جاتا ہے۔</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ٹچ کنٹرولر ٹوگل کریں، ٹچ کنٹرولر پیڈ دکھائیں اور ٹچ کنٹرولر (دبائے رکھنے کے دوران) کنٹرولر کے [میکروز اور مینوز] میں مراحل ہیں۔</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>پیڈ ونڈو والے اور بارڈر لیس گیمز پر دکھائی دیتا ہے۔ خصوصی فل اسکرین میں چلنے والا گیم اسے چھپا دیتا ہے، اس لیے اسے ونڈو یا بارڈر لیس میں چلائیں۔</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>آٹومیشن</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>بیرونی پروگراموں کو اجازت دیں</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>پروگرام کیا کر سکتے ہیں</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>غیر شفافیت</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>پوزیشن ری سیٹ کریں</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>گھسیٹنے کے لیے دایاں کلک کر کے دبائے رکھیں</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ٹچ کنٹرولر</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>مکمل گیم پیڈ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ریسنگ پیڈ</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>ہینڈ ہیلڈ پیڈ</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ٹچ ایریا</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ٹچ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>چھپائیں</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>پیڈ بدلیں</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>کوئی آلہ نہیں</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>میگنیفائر ٹوگل کریں</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>میگنیفائر (دبائے رکھنے کے دوران)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>اس میکرو کو دبائے رکھنے تک میگنیفائر دکھاتا ہے، نشانہ باندھنے کے لیے۔ اسے میگنیفائر کے صفحے پر ترتیب دیں۔</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>ٹچ کنٹرولر ٹوگل کریں</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>زیر استعمال پروفائل میں ٹچ کنٹرولر کو چالو یا بند کرتا ہے۔ اسے ٹچ کنٹرولر کے صفحے پر ترتیب دیں۔</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>ٹچ کنٹرولر پیڈ دکھائیں</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>ٹچ کنٹرولر پر ایک پیڈ دکھاتا ہے اور اسے چالو کرتا ہے: کسی نام والا پیڈ، اگلا پیڈ یا پچھلا پیڈ۔</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>ٹچ کنٹرولر پیڈ دکھائیں: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>نام سے پیڈ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>اگلا پیڈ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>پچھلا پیڈ</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ٹچ کنٹرولر (دبائے رکھنے کے دوران)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>اس میکرو کو دبائے رکھنے تک ٹچ کنٹرولر کا پیڈ دکھاتا ہے۔ اسے ٹچ کنٹرولر کے صفحے پر ترتیب دیں۔</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ترتیب دیں</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>بٹن</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>اسٹکس</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>بایاں اسٹک</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>دایاں اسٹک</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ٹریگرز</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ان ٹولز کو منتقل کریں</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>گرڈ</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>خودکار فٹ</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>اس اسکرین کی اپنی ترتیب ہٹا دیتا ہے اور پیڈ کو یہاں اس ترتیب سے فٹ کرتا ہے جو اسکرین کو دوسرے رخ پکڑنے کے لیے بنی تھی۔</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>مکمل</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>گول</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>گولی نما</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>سلائیڈ</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>دبائیں</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>لیبل</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>اس اسکرین کے مطابق فٹ کیا گیا۔ یہاں ترتیب دینے کے لیے کوئی کنٹرول منتقل کریں۔</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>پہلے کم از کم ایک کنٹرول شامل کریں۔</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ایک پیڈ میں زیادہ سے زیادہ {0} کنٹرولز ہو سکتے ہیں۔</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>پیڈ محفوظ نہیں ہوا۔</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} تصاویر دکھائیں: {1} × {2} ملی سیکنڈ، اگلے شو یا موڈ میکرو تک</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>پروفائل درآمد کریں</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}، ایک {1} فائل۔</value></data>

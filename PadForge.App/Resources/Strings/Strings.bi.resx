@@ -2440,4 +2440,9 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge i no faenem Python: i no gat wan we i rejista, we i instol long Microsoft Store, we wan py launja i lisim o we i stap long PATH blong yu.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>I no gat wan Python we PadForge i faenem i ansa insaed long {0} sekon.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ron ia i no givim wan risen we PadForge i save.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Kopi</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tekemaot pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tekemaot “{0}”? Ol profael ia oli soemaot hem: {1}. Afta oli no moa soemaot wan pad.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ia i stap long lain Touch Controller long [Ol divaes], mo yu mapem olsem eni narafala kontrola.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mo Touch Controller (While Held) oli ol step long seksen [Makro mo menu] blong wan kontrola.</value></data>
 </root>

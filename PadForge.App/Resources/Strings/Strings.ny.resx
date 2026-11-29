@@ -2126,4 +2126,8 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge sipeza Python: palibe yolembetsedwa, yoikidwa kuchokera ku Microsoft Store, yolembedwa ndi py launcher kapena pa PATH yanu.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Palibe Python yomwe PadForge inapeza yomwe inayankha mkati mwa masekondi {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Kuyendetsa sikunapereke chifukwa chomwe PadForge ikudziwa.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Chotsani pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Chotsani “{0}”? Ma profile awa amaionetsa: {1}. Pambuyo pake sadzaonetsa pad iliyonse.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ili pa mzere wa Touch Controller pa [Zipangizo], ndipo imaikidwa ngati kontrola ina iliyonse.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ndi Touch Controller (While Held) ndi masitepe mu [Macros &amp; Menus] ya kontrola.</value></data>
 </root>

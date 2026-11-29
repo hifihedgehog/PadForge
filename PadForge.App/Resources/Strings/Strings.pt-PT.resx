@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Receba efeitos de gatilhos e de luzes dos mods de jogos.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Mostre menus, camadas, mudanças de perfil e ligações de dispositivos enquanto joga.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Uma superfície tátil no ecrã para jogos com painel tátil da PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Um comando que construir, desenhado sobre o jogo num ecrã tátil.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Uma imagem, um temporizador ou um relógio por cima das outras janelas.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>A sua própria mira sobre um jogo.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Uma lente de zoom, um zoom de ecrã inteiro ou um foco de luz.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Escuridão</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>O Windows não iniciou a lupa.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>A lente e o foco de luz aparecem sobre jogos em janela e sem margens, e os cliques atravessam-nos. O modo Ecrã inteiro amplia todo o ambiente de trabalho com a lupa de ecrã inteiro do Windows. Uma macro pode mostrar ou ocultar a lupa, ou mostrá-la apenas enquanto estiver premida.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Um pad que construir, sobre o jogo num ecrã tátil. Os seus controlos mapeiam-se como os de qualquer comando.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Mostrar comando tátil</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatização</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Permitir programas externos</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>O que os programas podem fazer</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opacidade</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Repor posição</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Clique com o botão direito e mantenha premido para arrastar</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Comando tátil</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Comando completo</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad de corridas</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Sem dispositivo</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5875,6 +5881,17 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Palavra-passe</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (enquanto premida)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Mostra a lupa enquanto esta macro estiver premida, para mirar com a mira apontada. Configure-a na página Lupa.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Alternar comando tátil</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Liga ou desliga o comando tátil no perfil em uso. Configure-o na página Comando tátil.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Mostrar pad do comando tátil</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Mostra um pad no comando tátil e liga-o: o pad de um nome, o pad seguinte ou o anterior.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Mostrar pad do comando tátil: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad por nome</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad seguinte</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anterior</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Comando tátil (enquanto premido)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Mostra o pad do comando tátil enquanto esta macro estiver premida. Configure-o na página Comando tátil.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Organizar</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referências de klingon e sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>As palavras das traduções em klingon e sindarin, confirmadas com o klingon-assistant-data (Apache-2.0), o dicionário por trás do boQwI', e com o Eldamo (CC BY 4.0), o léxico élfico de Paul Strack. Apenas dados de dicionário, nenhum é distribuído.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Esse ficheiro não é um tema do PadForge.</value></data>
@@ -6260,4 +6277,22 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Este PC é medido quando o motor arranca.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Até o nível mais lento exige mais neste PC, por isso o PadForge escolhe o mais lento.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Um jogo em ecrã inteiro exclusivo oculta “{0}” em {1}. Execute o jogo em janela ou sem margens.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nenhum pad escolhido. Escolha um em Pads ou crie um com Novo pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ainda não há pads. Novo pad cria um a partir de um modelo e abre Organizar no ecrã.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Novo pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Cada perfil guarda o seu. Um pad criado com Novo pad passa a ser o pad mostrado.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Cópia de {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Remover pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Remover “{0}”? Estes perfis mostram-no: {1}. Depois, não mostram nenhum pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacidade</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Quão sólidos são os controlos em repouso. Um controlo premido acende-se com força total.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Novo pad e Organizar dão estes valores aos novos manípulos e D-pads. Um controlo já colocado mantém o seu, que Organizar altera.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>O pad é a linha Comando tátil em [Dispositivos], mapeada como qualquer comando.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Alternar comando tátil, Mostrar pad do comando tátil e Comando tátil (enquanto premido) são passos em [Macros e menus] de um comando.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>O pad aparece sobre jogos em janela e sem margens. Um jogo em ecrã inteiro exclusivo oculta-o, por isso execute-o em janela ou sem margens.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Área tátil</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Tátil</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ocultar</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Mudar de pad</value></data>
 </root>

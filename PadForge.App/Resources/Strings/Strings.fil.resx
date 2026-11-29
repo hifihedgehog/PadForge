@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Tumanggap ng mga epekto ng trigger at ilaw mula sa mga game mod.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Ipakita ang mga menu, layer, pagpapalit ng profile at pagkakakonekta ng device habang naglalaro ka.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Touch surface sa screen para sa mga larong touchpad ng PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Controller na ikaw ang gumawa, nakaguhit sa ibabaw ng laro sa touch screen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Isang larawan, timer o orasan sa ibabaw ng ibang mga window.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Sarili mong crosshair sa ibabaw ng laro.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Isang lens na nagpapalaki, pagpapalaki ng buong screen o isang spotlight.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Dilim</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Hindi napatakbo ng Windows ang magnifier.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lumalabas ang lens at ang spotlight sa ibabaw ng mga larong windowed at borderless, at dumadaan sa mga ito ang mga click. Ang Full Screen ay nagza-zoom sa buong desktop gamit ang full screen magnifier ng Windows. Maaaring ipakita o itago ng isang macro ang magnifier, o ipakita ito habang hawak lang.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad na ikaw ang gumawa, sa ibabaw ng laro sa touch screen. Imamapa ang mga control nito gaya ng sa anumang controller.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Ipakita ang Touch Controller</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Payagan ang mga Panlabas na Program</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ano ang Maaaring Gawin ng mga Program</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opacity</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>I-reset ang posisyon</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>I-right-click at hawakan para i-drag</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Touch Controller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Buong Gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Racing Pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Walang device</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5673,6 +5679,17 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Password</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Magnifier (Habang Hawak)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Ipinapakita ang magnifier habang hawak ang macro na ito, para sa pag-aim down sights. Itakda ito sa pahina ng Magnifier.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>I-toggle ang Touch Controller</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ino-on o ino-off ang Touch Controller sa profile na ginagamit. Itakda ito sa pahina ng Touch Controller.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Ipakita ang Pad ng Touch Controller</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Nagpapakita ng pad sa Touch Controller at ino-on ito: ang pad na may pangalan, ang susunod na pad o ang nauna.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Ipakita ang Pad ng Touch Controller: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad ayon sa Pangalan</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Susunod na Pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Nakaraang Pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (Habang Hawak)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ipinapakita ang pad ng Touch Controller habang hawak ang macro na ito. Itakda ito sa pahina ng Touch Controller.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ayusin</value></data>
   <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Hugis ng Deadzone</value></data>
   <data name="Mapping_SourceDeadZoneShape_Tooltip" xml:space="preserve"><value>Hindi ginagalaw ng Naka-off ang basa. Sinusukat ng Axial ang axis na ito lang. Sinusukat ng Radial ang magkapares na stick nang magkasama.</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Naka-off</value></data>
@@ -6066,4 +6083,22 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Susukatin ang PC na ito kapag nagsimula ang engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Kahit ang pinakamabagal na level ay mas marami ang kinukuha sa PC na ito, kaya pinipili nito ang pinakamabagal.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Itinatago ng larong nasa exclusive full screen ang “{0}” sa {1}. Patakbuhin ang laro nang windowed o borderless.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Walang napiling pad. Pumili ng isa sa Pads, o gumawa gamit ang Bagong Pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Wala pang pad. Gumagawa ang Bagong Pad ng isa mula sa starter at binubuksan ang Ayusin sa screen.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Bagong Pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>May sariling pad ang bawat profile. Ang pad na ginawa gamit ang Bagong Pad ang magiging ipinapakitang pad.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopya ng {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Alisin ang Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Alisin ang “{0}”? Ipinapakita ito ng mga profile na ito: {1}. Wala na silang ipapakitang pad pagkatapos.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Gaano kasolid ang mga control kapag hindi ginagalaw. Nagliliwanag nang buo ang control na pinipindot.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ibinibigay ito ng Bagong Pad at Ayusin sa mga bagong stick at D-pad. Ang control na nailagay na ay may sarili nitong setting, na binabago sa Ayusin.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ang pad ay ang Touch Controller row sa [Mga Device], na imamapa gaya ng anumang controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang I-toggle ang Touch Controller, Ipakita ang Pad ng Touch Controller at Touch Controller (Habang Hawak) ay mga hakbang sa [Mga Macro at Menu] ng isang controller.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Lumalabas ang pad sa ibabaw ng mga larong windowed at borderless. Itinatago ito ng larong nasa exclusive full screen, kaya patakbuhin ito nang windowed o borderless.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Itago</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Palitan ang Pad</value></data>
 </root>

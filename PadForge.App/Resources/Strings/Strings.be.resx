@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Прымайце эфекты курковых і святла ад модаў гульняў.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Паказвайце меню, слаі, пераключэнні профіляў і падключэнні прылад падчас гульні.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Экранная сэнсарная паверхня для гульняў з сэнсарнай панэллю PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Кантролер, які вы збіраеце самі, паверх гульні на сэнсарным экране.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Выява, таймер або гадзіннік паверх іншых вокнаў.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Ваш уласны прыцэл паверх гульні.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Лінза, павелічэнне ўсяго экрана або пражэктар.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Зацямненне</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows не запусціла лупу.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Лінза і пражэктар паказваюцца паверх гульняў у акне і без рамкі, а пстрычкі праходзяць праз іх. Поўны экран павялічвае ўвесь працоўны стол праз экранную лупу Windows. Макрас можа паказаць або схаваць лупу, ці паказаць яе толькі пакуль ён утрымліваецца.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Пульт, які вы збіраеце самі, паверх гульні на сэнсарным экране. Яго элементы прызначаюцца, як у любога кантролера.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Паказаць сэнсарны кантролер</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Паказваецца «{0}» на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>«{0}» схаваны на {1}. Націск на ручку вяртае яго.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Размяшчэнне «{0}» на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Гульня ў поўнаэкранным эксклюзіўным рэжыме хавае «{0}» на {1}. Запускайце гульню ў акне або без рамкі.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пульт не выбраны. Выберыце яго ў раздзеле «Пульты» або стварыце кнопкай «Новы пульт».</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Выбраны пульт знік. Выберыце іншы ў раздзеле «Пульты».</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Рухавік спынены. Пульт з'явіцца, калі ён запусціцца.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>асноўным дысплэі</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>дысплэі {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Пульты</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Пультоў пакуль няма. Кнопка «Новы пульт» стварае пульт з гатовага шаблону і адкрывае «Размясціць» на экране.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Новы пульт</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Паказаны пульт</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Кожны профіль захоўвае свой. Пульт, створаны кнопкай «Новы пульт», становіцца паказаным.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Няма</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Выдалены пульт</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Назва пульта</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Размясціць</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Копія {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Прыбраць пульт</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Прыбраць «{0}»? Гэтыя профілі паказваюць яго: {1}. Пасля гэтага яны не будуць паказваць ніводнага пульта.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Выгляд</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Непразрыстасць</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Наколькі шчыльныя элементы ў спакоі. Націснуты элемент свеціцца на поўную сілу.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Згасаць пры бездзейнасці</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Пульт згасае праз гэты час пасля апошняга дотыку. Першы дотык вяртае яго.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Згасаць, калі іграе іншая прылада</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Пульт згасае, пакуль іншая прылада на тым жа віртуальным кантролеры падае ўвод, напрыклад убудаваны пульт партатыўнага ПК.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Памер</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Подпісы</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Як напісана</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Няма</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Па прызначэнні</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Варыянт «Па прызначэнні» паказвае, што робіць кожны элемент на кантролеры, да якога ён прызначаны, са знакамі гэтага кантролера.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Адчуванне</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Новыя стыкі</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Плаваючы</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Замацаваны</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Крыжавіна</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Восем напрамкаў</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Чатыры напрамкі</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>«Новы пульт» і «Размясціць» даюць новым стыкам і крыжавінам гэтыя налады. Размешчаны элемент захоўвае свае, якія змяняе «Размясціць».</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Слізгаць паміж кнопкамі</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Палец, які саслізвае з кнопкі на іншую, адпускае першую і націскае другую.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Гук націску</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Вібрацыя націску</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Кароткі імпульс на прыладах вібрацыі, прызначаных таму ж віртуальнаму кантролеру, напрыклад на ўбудаваным пульце партатыўнага ПК.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Дысплэй</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Хаваць ад запісаў</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Пульт застаецца на экране, але не трапляе ў здымкі экрана, запісы і трансляцыі.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Жэсты Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Адкрыць налады дотыку</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Жэсты Windows трыма і чатырма пальцамі дзейнічаюць паверх кожнага акна, у тым ліку пульта. Выключыце іх у наладах дотыку Windows. Гатовыя шаблоны трымаюць элементы далей ад левага і правага краёў экрана, дзе Windows прымае свайпы ад краю.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пульт гэта радок «Сэнсарны кантролер» на старонцы [Прылады], які прызначаецца, як любы кантролер.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>«Паказаць/схаваць сэнсарны кантролер», «Паказаць пульт сэнсарнага кантролера» і «Сэнсарны кантролер (пры ўтрыманні)» гэта крокі ў раздзеле [Макрасы і меню] кантролера.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пульт паказваецца паверх гульняў у акне і без рамкі. Гульня ў поўнаэкранным эксклюзіўным рэжыме хавае яго, таму запускайце яе ў акне або без рамкі.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Аўтаматызацыя</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Дазволіць староннія праграмы</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Што могуць рабіць праграмы</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Непразрыстасць</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Скінуць пазіцыю</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Націсніце і ўтрымлівайце правую кнопку мышы, каб перацягнуць</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Сэнсарны кантролер</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Поўны геймпад</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Пульт для гонак</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Пульт для партатыўнага ПК</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Сэнсарная зона</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Дотык</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Схаваць</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Іншы пульт</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Няма прылады</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Паказаць/схаваць лупу</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Лупа (пры ўтрыманні)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Паказвае лупу, пакуль гэты макрас утрымліваецца, каб цэліцца праз прыцэл. Наладзьце яе на старонцы «Лупа».</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Паказаць/схаваць сэнсарны кантролер</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Уключае або выключае сэнсарны кантролер у бягучым профілі. Наладзьце яго на старонцы «Сэнсарны кантролер».</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Паказаць пульт сэнсарнага кантролера</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Паказвае пульт на сэнсарным кантролеры і ўключае яго: пульт з назвай, наступны або папярэдні.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Паказаць пульт сэнсарнага кантролера: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Пульт па назве</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Наступны пульт</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Папярэдні пульт</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Сэнсарны кантролер (пры ўтрыманні)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Паказвае пульт сэнсарнага кантролера, пакуль гэты макрас утрымліваецца. Наладзьце яго на старонцы «Сэнсарны кантролер».</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Размясціць</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Кнопкі</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Стыкі</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Левы стык</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Правы стык</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Трыгеры</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Перасунуць гэтую панэль</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Сетка</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Падагнаць</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Адкідае ўласнае размяшчэнне гэтага экрана і падганяе пульт тут па размяшчэнні для другога становішча экрана.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Гатова</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Круглая</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Авальная</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Слізганне</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Націск</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Подпіс</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Падагнана пад гэты экран. Перасуньце элемент, каб размясціць іх тут.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Спачатку дадайце хаця б адзін элемент.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>У пульце можа быць не больш за {0} элементаў.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Пульт не захаваны.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Паказаць выявы {0}: {1} × {2} мс, да наступнага макраса паказу або рэжыму</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Імпарт профілю</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, файл {1}.</value></data>

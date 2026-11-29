@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Prevzemite učinke sprožilcev in luči iz modifikacij iger.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Prikažite menije, plasti, zamenjave profilov in povezave naprav med igranjem.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Zaslonska površina na dotik za igre s sledilno ploščico PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Krmilnik, ki ga sestavite sami, narisan nad igro na zaslonu na dotik.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Slika, časovnik ali ura nad drugimi okni.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Svoj merilni križ nad igro.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Povečevalna leča, povečava celotnega zaslona ali reflektor.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Temnost</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ni zagnal povečevalnika.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Leča in reflektor se prikažeta nad igrami v oknu in brez obrobe, kliki pa gredo skoznje. Celozaslonski način poveča celotno namizje z Windowsovim celozaslonskim povečevalnikom. Makro lahko povečevalnik pokaže ali skrije ali pa ga pokaže le med držanjem.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Plošča, ki jo sestavite sami, nad igro na zaslonu na dotik. Njeni elementi se preslikajo kot pri vsakem krmilniku.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Pokaži zaslonski krmilnik na dotik</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Plošča „{0}“ je prikazana na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Plošča „{0}“ je skrita na {1}. Dotik ročaja jo vrne.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Razporejanje plošče „{0}“ na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Igra v izključnem celozaslonskem načinu skrije ploščo „{0}“ na {1}. Igro zaženite v oknu ali brez obrobe.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nobena plošča ni izbrana. Izberite jo v razdelku Plošče ali ustvarite novo z gumbom Nova plošča.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Izbrane plošče ni več. Izberite drugo v razdelku Plošče.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Pogon je ustavljen. Plošča se prikaže, ko se zažene.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>primarnem zaslonu</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>zaslonu {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Plošče</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Še ni plošč. Nova plošča jo ustvari iz predloge in odpre Razporedi na zaslonu.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nova plošča</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Prikazana plošča</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Vsak profil ima svojo. Plošča, ustvarjena z gumbom Nova plošča, postane prikazana plošča.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Brez</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Odstranjena plošča</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Ime plošče</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Razporedi</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopija</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Odstrani ploščo</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Želite odstraniti ploščo „{0}“? Ti profili jo prikazujejo: {1}. Potem ne bodo prikazovali nobene plošče.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Videz</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Neprosojnost</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kako neprosojni so elementi v mirovanju. Pritisnjen element zasveti z največjo močjo.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Zbledi ob nedejavnosti</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Plošča zbledi po tolikšnem času od zadnjega dotika. Prvi dotik jo vrne.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Zbledi, ko igra druga naprava</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Plošča zbledi, medtem ko druga naprava na istem virtualnem krmilniku pošilja vnos, na primer vgrajena plošča ročne konzole.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Velikost</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Oznake</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Kot napisano</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Brez</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Sledi preslikavi</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Sledi preslikavi pokaže, kaj vsak element naredi na krmilniku, na katerega je preslikan, z znaki tega krmilnika.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Občutek</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nove palice</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Plavajoča</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Pritrjena</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Smerni križ</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Osemsmerni</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Štirismerni</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nova plošča in Razporedi dasta novim palicam in smernim križem te nastavitve. Postavljen element obdrži svojo, ki jo spremeni Razporedi.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Drsenje med gumbi</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Palec, ki z gumba zdrsne na drugega, spusti prvega in pritisne drugega.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Zvok pritiska</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Tresenje ob pritisku</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Kratek sunek na napravah s tresenjem, dodeljenih istemu virtualnemu krmilniku, na primer vgrajeni plošči ročne konzole.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Zaslon</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Skrij pred posnetki</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Plošča ostane na zaslonu, v posnetkih zaslona, snemanjih in pretokih pa je ni.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Kretnje Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Odpri nastavitve dotika</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Kretnje Windows s tremi in štirimi prsti delujejo nad vsemi okni, tudi nad ploščo. Izklopite jih v nastavitvah dotika v sistemu Windows. Predloge puščajo elemente stran od levega in desnega roba zaslona, kjer Windows prevzame vlečenje z roba.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Plošča je vrstica Zaslonski krmilnik na dotik na strani [Naprave], preslikana kot vsak krmilnik.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Preklopi zaslonski krmilnik na dotik, Pokaži ploščo zaslonskega krmilnika na dotik in Zaslonski krmilnik na dotik (med držanjem) so koraki v razdelku [Makri in meniji] na strani krmilnika.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Plošča se prikaže nad igrami v oknu in brez obrobe. Igra v izključnem celozaslonskem načinu jo skrije, zato jo zaženite v oknu ali brez obrobe.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Avtomatizacija</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Dovoli zunanje programe</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Kaj smejo programi</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Neprosojnost</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Ponastavi položaj</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Za vlečenje pridržite desni gumb miške</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Zaslonski krmilnik na dotik</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Poln krmilnik</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Dirkaška plošča</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Plošča za ročno konzolo</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Površina na dotik</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Dotik</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Skrij</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Zamenjaj ploščo</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Ni naprave</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Preklopi povečevalnik</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Povečevalnik (med držanjem)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Pokaže povečevalnik, dokler je ta makro pridržan, za ciljanje skozi merek. Nastavite ga na strani Povečevalnik.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Preklopi zaslonski krmilnik na dotik</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Vklopi ali izklopi zaslonski krmilnik na dotik v uporabljenem profilu. Nastavite ga na strani Zaslonski krmilnik na dotik.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Pokaži ploščo zaslonskega krmilnika na dotik</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Pokaže ploščo na zaslonskem krmilniku na dotik in ga vklopi: ploščo z imenom, naslednjo ali prejšnjo ploščo.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Pokaži ploščo zaslonskega krmilnika na dotik: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Plošča po imenu</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Naslednja plošča</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Prejšnja plošča</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Zaslonski krmilnik na dotik (med držanjem)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Pokaže ploščo zaslonskega krmilnika na dotik, dokler je ta makro pridržan. Nastavite ga na strani Zaslonski krmilnik na dotik.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Razporedi</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Gumbi</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Palice</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Leva palica</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Desna palica</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Sprožilca</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Premakni ta orodja</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Mreža</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Samodejno prilagodi</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Zavrže razporeditev tega zaslona in ploščo tu prilagodi iz razporeditve, narejene za drugo držo zaslona.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Končano</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Okrogel</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Tableta</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Drsenje</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Pritisk</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Oznaka</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Prilagojeno temu zaslonu. Premaknite element, da ga razporedite tu.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Najprej dodajte vsaj en element.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Plošča lahko vsebuje največ {0} elementov.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Plošča ni bila shranjena.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Prikaži slike {0}: {1} × {2} ms, do naslednjega makra za prikaz ali način</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Uvoz profila</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, datoteka {1}.</value></data>

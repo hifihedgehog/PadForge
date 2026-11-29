@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>მიიღეთ ტრიგერისა და განათების ეფექტები თამაშის მოდებიდან.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>აჩვენეთ მენიუები, შრეები, პროფილის გადართვები და მოწყობილობების დაკავშირებები თამაშისას.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>ეკრანული სენსორული ზედაპირი PlayStation-ის ტაჩპედის თამაშებისთვის.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>კონტროლერი, რომელსაც თავად ქმნით და რომელიც სენსორულ ეკრანზე თამაშის თავზე ჩანს.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>სურათი, ტაიმერი ან საათი სხვა ფანჯრების თავზე.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>თქვენი საკუთარი სამიზნე თამაშის თავზე.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ლინზა, მთელი ეკრანის გადიდება ან პროჟექტორი.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>სიბნელე</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ვერ გაუშვა გამადიდებელი.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ლინზა და პროჟექტორი ჩანს ფანჯრულ და უჩარჩოო თამაშებზე და დაწკაპუნებები მათ გაივლის. მთელი ეკრანის რეჟიმი ზრდის მთელ სამუშაო მაგიდას Windows გამადიდებლის სრულეკრანიანი რეჟიმით. მაკროს შეუძლია გამადიდებლის ჩვენება ან დამალვა, ან ჩვენება მხოლოდ დაჭერისას.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>თქვენ შექმნილი პადი თამაშის თავზე, სენსორულ ეკრანზე. მისი კონტროლები ისევე ებმება, როგორც ნებისმიერი კონტროლერისა.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>სენსორული კონტროლერის ჩვენება</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ავტომატიზაცია</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>გარე პროგრამების დაშვება</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>რა შეუძლიათ პროგრამებს</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>გაუმჭვირვალობა</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>პოზიციის დაბრუნება</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>დააწკაპუნეთ მარჯვენა ღილაკით და ეჭირეთ გადასატანად</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>სენსორული კონტროლერი</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>სრული გეიმპადი</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>სარბოლო პადი</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>მოწყობილობა არ არის</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5854,6 +5860,17 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>პაროლი</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>გამადიდებელი (დაჭერისას)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>აჩვენებს გამადიდებელს, სანამ ეს მაკრო დაჭერილია, სამიზნით დასამიზნებლად. დააყენეთ ის გამადიდებლის გვერდზე.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>სენსორული კონტროლერის გადართვა</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>რთავს ან თიშავს სენსორულ კონტროლერს გამოყენებულ პროფილში. დააყენეთ ის სენსორული კონტროლერის გვერდზე.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>სენსორული კონტროლერის პადის ჩვენება</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>აჩვენებს პადს სენსორულ კონტროლერზე და რთავს მას: პადს სახელით, შემდეგ პადს ან წინას.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>სენსორული კონტროლერის პადის ჩვენება: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>პადი სახელით</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>შემდეგი პადი</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>წინა პადი</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>სენსორული კონტროლერი (დაჭერისას)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>აჩვენებს სენსორული კონტროლერის პადს, სანამ ეს მაკრო დაჭერილია. დააყენეთ ის სენსორული კონტროლერის გვერდზე.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>განლაგება</value></data>
   <data name="About_SInputRefs" xml:space="preserve"><value>SInput-ის წყაროები</value></data>
   <data name="About_SInputRefsDesc" xml:space="preserve"><value>ანგარიშები SInput-ის პადების მხარდაჭერისა და SInput-ის პერსონისთვის, წაკითხულია Hand Held Legend-ის SINPUT-LIB-HID-იდან (MIT-0) და HOJA-LIB-RP2040-იდან (CC BY-NC-SA 3.0), ასევე OpenPuck-ის SInput რეჟიმიდან (AGPL-3.0). მხოლოდ დოკუმენტაცია, AGPL კოდი არ შედის.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>კლინგონურისა და სინდარინის წყაროები</value></data>
@@ -6241,4 +6258,22 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>პროცესორი</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ამ კომპიუტერის გაზომვა ძრავის გაშვებისას მოხდება.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ყველაზე ნელი დონეც ამ კომპიუტერზე მეტს იკავებს, ამიტომ PadForge ირჩევს ყველაზე ნელს.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>განსაკუთრებულ სრულეკრანიან რეჟიმში მყოფი თამაში მალავს პადს „{0}“. ეკრანი: {1}. გაუშვით თამაში ფანჯრულ ან უჩარჩოო რეჟიმში.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>პადი არჩეული არ არის. აირჩიეთ ბარათში Pads ან შექმენით ღილაკით ახალი პადი.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>პადები ჯერ არ არის. ახალი პადი ქმნის პადს სტარტერიდან და ეკრანზე ხსნის განლაგებას.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ახალი პადი</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>თითოეულ პროფილს თავისი აქვს. ახალი პადით შექმნილი პადი ხდება ნაჩვენები პადი.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ასლი</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>პადის ამოღება</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>ამოვიღოთ „{0}“? ამ პროფილებს ის ნაჩვენები აქვთ: {1}. ამის შემდეგ ისინი პადს არ აჩვენებენ.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>გაუმჭვირვალობა</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>რამდენად მკვრივია კონტროლები უქმ მდგომარეობაში. დაჭერილი კონტროლი სრული სიკაშკაშით ინთება.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ახალი პადი და განლაგება ახალ სტიკებსა და D-pad-ებს ამ მნიშვნელობებს აძლევს. განთავსებულ კონტროლს საკუთარი აქვს და მას განლაგება ცვლის.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>პადი არის სენსორული კონტროლერის რიგი გვერდზე [მოწყობილობები] და ისევე ებმება, როგორც ნებისმიერი კონტროლერი.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>სენსორული კონტროლერის გადართვა, სენსორული კონტროლერის პადის ჩვენება და სენსორული კონტროლერი (დაჭერისას) არის ნაბიჯები კონტროლერის განყოფილებაში [მაკროები და მენიუები].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>პადი ჩანს ფანჯრულ და უჩარჩოო თამაშებზე. განსაკუთრებულ სრულეკრანიან რეჟიმში მყოფი თამაში მას მალავს, ამიტომ გაუშვით ის ფანჯრულ ან უჩარჩოო რეჟიმში.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>სენსორული არე</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>შეხება</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>დამალვა</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>პადის გადართვა</value></data>
 </root>

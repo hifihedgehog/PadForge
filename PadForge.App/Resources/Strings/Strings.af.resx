@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Neem snellers- en ligeffekte van speletjie-mods aan.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Wys kieslyste, lae, profielwisselings en toestelverbindings terwyl jy speel.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>'n Raakvlak op die skerm vir PlayStation-raakplaatspeletjies.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>'n Controller wat jy self bou, oor die speletjie geteken op 'n raakskerm.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>'n Prent, afteller of horlosie bo ander vensters.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Jou eie draadkruis oor 'n speletjie.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>'n Vergrootlens, 'n volskerm-vergroting of 'n kollig.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Donkerte</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows het nie die vergroter begin nie.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Die lens en die kollig wys oor speletjies in 'n venster en randlose speletjies, en klikke gaan daardeur. Volskerm vergroot die hele lessenaar met Windows se volskerm-vergroter. 'n Makro kan die vergroter wys of versteek, of dit net wys terwyl dit vasgehou word.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>'n Pad wat jy bou, oor die speletjie op 'n raakskerm. Sy kontroles karteer soos enige controller s'n.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Wys raakcontroller</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Outomatisering</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Laat eksterne programme toe</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Wat programme mag doen</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Ondeursigtigheid</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Stel posisie terug</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Regsklik en hou om te sleep</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Raakcontroller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Volle speelblok</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Wedrenpad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Geen toestel</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5680,6 +5686,17 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Wagwoord</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Vergroter (vasgehou)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Wys die vergroter terwyl hierdie makro vasgehou word, om deur die visier te mik. Stel dit op by die Vergroter-bladsy.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Wissel raakcontroller</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Skakel die raakcontroller aan of af in die profiel in gebruik. Stel dit op by die Raakcontroller-bladsy.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Wys raakcontroller-pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Wys 'n pad op die raakcontroller en skakel dit aan: die pad met 'n naam, die volgende pad of die vorige een.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Wys raakcontroller-pad: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad volgens naam</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Volgende pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Vorige pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Raakcontroller (vasgehou)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Wys die raakcontroller se pad terwyl hierdie makro vasgehou word. Stel dit op by die Raakcontroller-bladsy.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Rangskik</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Daardie lêer is nie 'n PadForge-tema nie.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge kan nie daardie lêer lees nie.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge kan nie daardie lêer vind nie.</value></data>
@@ -6063,4 +6080,22 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Verwerker</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Hierdie rekenaar word getyd wanneer die enjin begin.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selfs die stadigste vlak neem meer op hierdie rekenaar, so dit kies die stadigste.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>'n Speletjie in eksklusiewe volskerm versteek “{0}” op {1}. Laat die speletjie in 'n venster of randloos loop.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Geen pad is gekies nie. Kies een onder Pads, of maak een met Nuwe pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Nog geen pads nie. Nuwe pad maak een uit 'n beginpunt en open Rangskik op die skerm.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nuwe pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Elke profiel hou sy eie. 'n Pad wat met Nuwe pad gemaak word, word die pad wat gewys word.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopie</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Verwyder pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Verwyder “{0}”? Hierdie profiele wys dit: {1}. Hulle wys dan geen pad nie.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Ondeursigtigheid</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Hoe soliede die kontroles in rus is. 'n Ingedrukte kontrole lig op teen volle sterkte.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nuwe pad en Rangskik gee nuwe stokkies en D-blokkies dit. 'n Geplaasde kontrole hou sy eie, wat Rangskik verander.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Die pad is die Raakcontroller-ry by [Toestelle], gekarteer soos enige controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Wissel raakcontroller, Wys raakcontroller-pad en Raakcontroller (vasgehou) is stappe in 'n controller se [Makro's en kieslyste].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Die pad wys oor speletjies in 'n venster en randlose speletjies. 'n Speletjie in eksklusiewe volskerm versteek dit, so laat dit in 'n venster of randloos loop.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Raakarea</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Raak</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Versteek</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Wissel pad</value></data>
 </root>

@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Preuzimajte efekte okidača i svjetla iz modifikacija igara.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Prikazuje izbornike, slojeve, promjene profila i povezivanja uređaja dok igrate.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Dodirna površina na zaslonu za igre s dodirnom pločicom kontrolera PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Kontroler koji sami izradite, prikazan iznad igre na dodirnom zaslonu.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Slika, mjerač vremena ili sat iznad ostalih prozora.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Vlastiti nišan iznad igre.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Leća za povećavanje, povećanje cijelog zaslona ili reflektor.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Zatamnjenje</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows nije pokrenuo povećalo.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Leća i reflektor prikazuju se iznad igara u prozoru i igara bez okvira, a klikovi prolaze kroz njih. Cijeli zaslon povećava cijelu radnu površinu Windowsovim povećalom za cijeli zaslon. Makro može prikazati ili sakriti povećalo, ili ga prikazati samo dok se drži.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad koji sami izradite, iznad igre na dodirnom zaslonu. Njegove se kontrole mapiraju kao na bilo kojem kontroleru.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Prikaži dodirni kontroler</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizacija</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Dopusti vanjske programe</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Što programi smiju</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Neprozirnost</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Vrati zadani položaj</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Držite desnu tipku miša za povlačenje</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Dodirni kontroler</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Potpuni gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad za utrke</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Nema uređaja</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5874,6 +5880,17 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Lozinka</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Povećalo (dok se drži)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Prikazuje povećalo dok se ovaj makro drži, za ciljanje preko nišana. Postavite ga na stranici Povećalo.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Prikaži/sakrij dodirni kontroler</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Uključuje ili isključuje dodirni kontroler u profilu koji se koristi. Postavite ga na stranici Dodirni kontroler.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Prikaži pad dodirnog kontrolera</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Prikazuje pad na dodirnom kontroleru i uključuje ga: pad s imenom, sljedeći ili prethodni pad.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Prikaži pad dodirnog kontrolera: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad po imenu</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Sljedeći pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Prethodni pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Dodirni kontroler (dok se drži)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Prikazuje pad dodirnog kontrolera dok se ovaj makro drži. Postavite ga na stranici Dodirni kontroler.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Rasporedi</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Reference za klingonski i sindarinski</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Riječi klingonskog i sindarinskog prijevoda provjerene su prema projektu klingon-assistant-data (Apache-2.0), rječniku iza aplikacije boQwI', te projektu Eldamo (CC BY 4.0), elfskom leksikonu autora Paul Strack. Samo rječnički podaci, ništa se od njih ne isporučuje.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Ta datoteka nije tema za PadForge.</value></data>
@@ -6259,4 +6276,22 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ovo se računalo mjeri kada se mehanizam pokrene.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Čak i najsporija razina na ovom računalu troši više, pa se odabire najsporija.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Igra u isključivom cijelom zaslonu skriva pad „{0}” na zaslonu: {1}. Pokrenite igru u prozoru ili bez okvira.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nijedan pad nije odabran. Odaberite ga u kartici Pads ili napravite novi pomoću Novi pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Još nema padova. Novi pad izrađuje pad iz predloška i otvara Rasporedi na zaslonu.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Novi pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Svaki profil pamti svoj odabir. Pad izrađen pomoću Novi pad postaje prikazani pad.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopija</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ukloni pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Ukloniti „{0}”? Ovi profili ga prikazuju: {1}. Tada neće prikazivati nijedan pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Neprozirnost</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Koliko su kontrole čvrste kad miruju. Pritisnuta kontrola svijetli punom jačinom.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Novi pad i Rasporedi daju ovo novim palicama i D-padovima. Postavljena kontrola zadržava svoje, a mijenja se u Rasporedi.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad je redak Dodirni kontroler na stranici [Uređaji], mapira se kao bilo koji kontroler.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Prikaži/sakrij dodirni kontroler, Prikaži pad dodirnog kontrolera i Dodirni kontroler (dok se drži) koraci su u odjeljku [Makroi i izbornici] kontrolera.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad se prikazuje iznad igara u prozoru i bez okvira. Igra u isključivom cijelom zaslonu skriva ga, zato je pokrenite u prozoru ili bez okvira.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Dodirno područje</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Dodir</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Sakrij</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Zamijeni pad</value></data>
 </root>

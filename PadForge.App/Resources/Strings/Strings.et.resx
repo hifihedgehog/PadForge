@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Võtke päästiku- ja valgusefekte mängumodidelt.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Näidake mängimise ajal menüüsid, kihte, profiilivahetusi ja seadmete ühendusi.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Ekraanil kuvatav puutepind PlayStation-puuteplaadi mängudele.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Teie ehitatud kontroller, mis kuvatakse puuteekraanil mängu kohal.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Pilt, taimer või kell teiste akende kohal.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Teie oma sihik mängu kohal.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Suurendusklaas, kogu ekraani suurendus või prožektor.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tumedus</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ei käivitanud suurendit.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Luup ja prožektor on nähtavad aknas ja ääristeta režiimis mängude kohal ning klõpsud liiguvad neist läbi. Täisekraani režiim suurendab kogu töölauda Windowsi enda täisekraani suurendiga. Makro saab suurendit näidata või peita või näidata seda ainult hoidmise ajal.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Teie ehitatud pult puuteekraanil mängu kohal. Selle juhtelemendid vastendatakse nagu iga kontrolleri omad.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Näita puutekontrollerit</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatiseerimine</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Luba välised programmid</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Mida programmid tohivad teha</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Läbipaistmatus</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Lähtesta asukoht</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Lohistamiseks paremklõpsake ja hoidke</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Puutekontroller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Täielik juhtpult</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Võidusõidupult</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Seade puudub</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5873,6 +5879,17 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Parool</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Suurendi (hoidmise ajal)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Näitab suurendit, kuni seda makrot hoitakse all, sihtimiseks sihikust läbi. Seadistage see suurendi lehel.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Lülita puutekontroller sisse/välja</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Lülitab puutekontrolleri kasutusel olevas profiilis sisse või välja. Seadistage see lehel Puutekontroller.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Näita puutekontrolleri pulti</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Näitab puutekontrolleri pulti ja lülitab selle sisse: nime järgi valitud pulti, järgmist pulti või eelmist.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Näita puutekontrolleri pulti: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pult nime järgi</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Järgmine pult</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Eelmine pult</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Puutekontroller (hoidmise ajal)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Näitab puutekontrolleri pulti, kuni seda makrot hoitakse all. Seadistage see lehel Puutekontroller.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Paiguta</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Klingoni ja sindarini viited</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Klingoni ja sindarini tõlgete sõnu on kontrollitud allikatega klingon-assistant-data (Apache-2.0), boQwI' sõnastiku andmed, ja Eldamo (CC BY 4.0), elfi keelte leksikon, autor Paul Strack. Ainult sõnastikuandmed, midagi ei levitata.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>See fail ei ole PadForge'i kujundus.</value></data>
@@ -6258,4 +6275,22 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Protsessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Selle arvuti ajastatakse mootori käivitamisel.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Isegi aeglaseim tase võtab selles arvutis rohkem, nii et ta valib aeglaseima.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ainult täisekraanil töötav mäng peidab puldi „{0}” kuval {1}. Käivitage mäng aknas või ääristeta režiimis.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pulti pole valitud. Valige üks jaotises Pads või looge pult nupuga Uus pult.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Pulte veel pole. Nupp Uus pult loob puldi valmismalli põhjal ja avab ekraanil vaate Paiguta.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Uus pult</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Iga profiil jätab oma valiku meelde. Nupuga Uus pult loodud pultist saab kuvatav pult.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} (koopia)</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Eemalda pult</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kas eemaldada „{0}”? Seda kuvavad need profiilid: {1}. Edaspidi ei kuva need ühtegi pulti.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Läbipaistmatus</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kui tihedad on juhtelemendid puhkeseisus. Vajutatud juhtelement süttib täisereduselt.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nupud Uus pult ja Paiguta annavad need uutele kangidele ja suunanuppudele. Paigutatud juhtelement säilitab oma väärtuse, mida saab muuta vaates Paiguta.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pult on lehe [Seadmed] rida Puutekontroller, vastendatav nagu iga kontroller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Lülita puutekontroller sisse/välja, Näita puutekontrolleri pulti ja Puutekontroller (hoidmise ajal) on sammud kontrolleri jaotises [Makrod ja menüüd].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pult on nähtav aknas ja ääristeta režiimis mängude kohal. Ainult täisekraanil töötav mäng peidab selle, seega käivitage mäng aknas või ääristeta režiimis.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Puutepind</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Puude</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Peida</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Vaheta pulti</value></data>
 </root>

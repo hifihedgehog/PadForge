@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>የትሪገር እና የብርሃን ውጤቶችን ከጨዋታ ሞዶች ይቀበሉ።</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>በሚጫወቱበት ጊዜ ምናሌዎችን፣ ንብርብሮችን፣ የመገለጫ መቀየሪያዎችን እና የመሣሪያ ግንኙነቶችን ያሳዩ።</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>ለPlayStation መዳሰሻ ሰሌዳ ጨዋታዎች በማያ ገጽ ላይ የሚታይ የንክኪ ገጽ።</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>እርስዎ የሚሠሩት መቆጣጠሪያ፣ በንክኪ ማያ ገጽ ላይ ከጨዋታው በላይ የሚታይ።</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>ከሌሎች መስኮቶች በላይ የሚታይ ምስል፣ ሰዓት ቆጣሪ ወይም ሰዓት።</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>በጨዋታ ላይ የሚታይ የራስዎ ማነጣጠሪያ።</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>የማጉያ ሌንስ፣ ሙሉ ማያ ገጽ ማጉላት ወይም የትኩረት ብርሃን።</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>ጨለማነት</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ማጉያውን አላስጀመረም።</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ሌንሱ እና የትኩረት ብርሃኑ በመስኮት እና ያለ ድንበር በሚሄዱ ጨዋታዎች ላይ ይታያሉ፣ ጠቅታዎችም በውስጣቸው ያልፋሉ። «ሙሉ ማያ ገጽ» መላውን ዴስክቶፕ Windows ባለው የሙሉ ማያ ገጽ ማጉያ ያጎላል። ማክሮ ማጉያውን ሊያሳይ ወይም ሊደብቅ፣ ወይም ተጭኖ ሲያዝ ብቻ ሊያሳየው ይችላል።</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>እርስዎ የሚሠሩት ፓድ፣ በንክኪ ማያ ገጽ ላይ ከጨዋታው በላይ። አካላቱ እንደማንኛውም መቆጣጠሪያ አካላት ይዛመዳሉ።</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>የንክኪ መቆጣጠሪያን አሳይ</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>አውቶሜሽን</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>የውጭ ፕሮግራሞችን ፍቀድ</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ፕሮግራሞች ማድረግ የሚችሉት</value></data>
@@ -973,6 +976,9 @@
   <data name="Dashboard_EnableTouchpadOverlay" xml:space="preserve"><value>የመዳሰሻ ሰሌዳ ተደራቢን አንቃ</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>ቦታውን ዳግም አስጀምር</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>ለመጎተት በቀኝ ጠቅ ያድርጉና ይያዙ</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>የንክኪ መቆጣጠሪያ</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ሙሉ የጨዋታ ፓድ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>የእሽቅድምድም ፓድ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>መሣሪያ የለም</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5847,6 +5853,17 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>የይለፍ ቃል</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>ማጉያ (ተጭኖ ሲያዝ)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>ይህ ማክሮ ተጭኖ ሲያዝ በዕይታ መነጽር ለማነጣጠር ማጉያውን ያሳያል። በ«ማጉያ» ገጽ ላይ ያዘጋጁት።</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>የንክኪ መቆጣጠሪያን ቀያይር</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>በሥራ ላይ ባለው መገለጫ የንክኪ መቆጣጠሪያን ያበራል ወይም ያጠፋል። በ«የንክኪ መቆጣጠሪያ» ገጽ ላይ ያዘጋጁት።</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>የንክኪ መቆጣጠሪያ ፓድን አሳይ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>በ«የንክኪ መቆጣጠሪያ» ላይ ፓድ ያሳያል እና ያበራዋል፦ በስም የተጠቀሰ ፓድ፣ ቀጣዩን ፓድ ወይም ቀዳሚውን።</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>የንክኪ መቆጣጠሪያ ፓድን አሳይ፦ {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>ፓድ በስም</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>ቀጣይ ፓድ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>ቀዳሚ ፓድ</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>የንክኪ መቆጣጠሪያ (ተጭኖ ሲያዝ)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ይህ ማክሮ ተጭኖ ሲያዝ የንክኪ መቆጣጠሪያውን ፓድ ያሳያል። በ«የንክኪ መቆጣጠሪያ» ገጽ ላይ ያዘጋጁት።</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>አደራጅ</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ያ ፋይል PadForge የሚጠቀምበት ገጽታ አይደለም።</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ያንን ፋይል ማንበብ አይችልም።</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ያንን ፋይል ማግኘት አይችልም።</value></data>
@@ -6230,4 +6247,20 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ፕሮሰሰር</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ሞተሩ ሲጀምር ይህ ኮምፒውተር ይለካል።</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>በዚህ ኮምፒውተር ላይ በጣም ቀርፋፋው ደረጃ እንኳ ከዚያ በላይ ይወስዳል፣ ስለዚህ በጣም ቀርፋፋውን ይመርጣል።</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ በ{1} ላይ “{0}” የተባለውን ፓድ ይደብቃል። ጨዋታውን በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ምንም ፓድ አልተመረጠም። በ«Pads» ስር አንዱን ይምረጡ፣ ወይም በ«አዲስ ፓድ» አንዱን ይሥሩ።</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>እስካሁን ምንም ፓድ የለም። «አዲስ ፓድ» ከመነሻ ፓድ አንዱን ሠርቶ «አደራጅ»ን በማያ ገጹ ላይ ይከፍታል።</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>አዲስ ፓድ</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>እያንዳንዱ መገለጫ የራሱን ይይዛል። በ«አዲስ ፓድ» የተሠራ ፓድ የሚታየው ፓድ ይሆናል።</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ቅጂ</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ፓድን አስወግድ</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ይወገድ? እነዚህ መገለጫዎች ያሳዩታል፦ {1}። ከዚያ በኋላ ምንም ፓድ አያሳዩም።</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>«አዲስ ፓድ» እና «አደራጅ» ለአዲስ ስቲኮች እና የአቅጣጫ ቁልፎች እነዚህን ይሰጣሉ። የተቀመጠ አካል የራሱን ይይዛል፣ ይህንንም «አደራጅ» ይቀይራል።</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>ፓዱ በ[መሣሪያዎች] ላይ ያለው የንክኪ መቆጣጠሪያ ረድፍ ነው፣ እንደማንኛውም መቆጣጠሪያ ይዛመዳል።</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>«የንክኪ መቆጣጠሪያን ቀያይር»፣ «የንክኪ መቆጣጠሪያ ፓድን አሳይ» እና «የንክኪ መቆጣጠሪያ (ተጭኖ ሲያዝ)» በመቆጣጠሪያ የ[ማክሮዎች እና ምናሌዎች] ውስጥ ያሉ ደረጃዎች ናቸው።</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ፓዱ በመስኮት እና ያለ ድንበር በሚሄዱ ጨዋታዎች ላይ ይታያል። በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ ይደብቀዋል፣ ስለዚህ በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>የንክኪ ቦታ</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ንክኪ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ደብቅ</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ፓድ ቀይር</value></data>
 </root>

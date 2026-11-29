@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Terima efek pelatuk dan lampu dari mod game.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Tampilkan menu, lapisan, pergantian profil, dan sambungan perangkat selagi Anda bermain.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Permukaan sentuh di layar untuk game panel sentuh PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Kontroler yang Anda buat sendiri, tampil di atas game pada layar sentuh.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Gambar, timer, atau jam di atas jendela lain.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Crosshair Anda sendiri di atas game.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Lensa zoom, zoom layar penuh, atau sorotan.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Kegelapan</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows tidak memulai kaca pembesar.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lensa dan sorotan tampil di atas game berjendela dan tanpa bingkai, dan klik menembusnya. Layar penuh memperbesar seluruh desktop dengan kaca pembesar layar penuh milik Windows. Makro dapat menampilkan atau menyembunyikan kaca pembesar, atau menampilkannya hanya selama ditahan.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad yang Anda buat, tampil di atas game pada layar sentuh. Kontrolnya dipetakan seperti kontroler mana pun.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Tampilkan kontroler sentuh</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Menampilkan “{0}” di {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” disembunyikan di {1}. Ketuk grip untuk memunculkannya kembali.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Mengatur “{0}” di {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Game dalam layar penuh eksklusif menyembunyikan “{0}” di {1}. Jalankan game dalam mode berjendela atau tanpa bingkai.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Belum ada pad yang dipilih. Pilih satu di Pad, atau buat dengan Pad baru.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad yang dipilih sudah hilang. Pilih pad lain di Pad.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mesin berhenti. Pad tampil saat mesin mulai.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>layar utama</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>layar {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Belum ada pad. Pad baru membuatnya dari pad awal dan membuka Atur di layar.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad baru</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad ditampilkan</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Setiap profil menyimpan pilihannya sendiri. Pad yang dibuat dengan Pad baru menjadi pad yang ditampilkan.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Tidak ada</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad dihapus</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Nama pad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Atur</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Salinan {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Hapus pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Hapus “{0}”? Profil berikut menampilkannya: {1}. Setelah itu profil tersebut tidak menampilkan pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Tampilan</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opasitas</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Seberapa pekat kontrol saat diam. Kontrol yang ditekan menyala penuh.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Pudar saat tidak aktif</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad memudar setelah selama ini sejak sentuhan terakhir. Sentuhan pertama memunculkannya kembali.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Pudar saat perangkat lain dipakai</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad memudar saat perangkat lain pada kontroler virtual yang sama mengirim input, misalnya pad bawaan perangkat genggam.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Ukuran</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Label</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Sesuai tulisan</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Tidak ada</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Ikuti pemetaan</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Ikuti pemetaan menampilkan fungsi setiap kontrol pada kontroler tujuan pemetaannya, dengan glif kontroler itu sendiri.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Rasa sentuh</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Stik baru</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Mengambang</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Tetap</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Delapan arah</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Empat arah</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad baru dan Atur memberikan ini kepada stik dan D-pad baru. Kontrol yang sudah ditempatkan tetap memakai miliknya sendiri, yang diubah lewat Atur.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Geser antartombol</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Jempol yang bergeser dari satu tombol ke tombol lain melepas tombol pertama dan menekan tombol kedua.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Suara tekan</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Getaran tekan</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Denyut singkat pada perangkat getar yang ditetapkan ke kontroler virtual yang sama, misalnya pad bawaan perangkat genggam.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Layar</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Sembunyikan dari rekaman</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad tetap ada di layar dan tidak ikut dalam tangkapan layar, rekaman, dan siaran.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gestur Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Buka pengaturan sentuh</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Gestur tiga dan empat jari Windows bekerja di atas semua jendela, termasuk pad. Matikan di pengaturan sentuh Windows. Pad awal menjauhkan kontrol dari tepi kiri dan kanan layar, tempat Windows menangkap gesekan tepi.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad adalah baris Kontroler sentuh di [Perangkat], dipetakan seperti kontroler mana pun.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Alihkan kontroler sentuh, Tampilkan pad kontroler sentuh, dan Kontroler sentuh (selama ditahan) adalah langkah di [Makro dan menu] pada kontroler.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad tampil di atas game berjendela dan tanpa bingkai. Game dalam layar penuh eksklusif menyembunyikannya, jadi jalankan game dalam mode berjendela atau tanpa bingkai.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Otomatisasi</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Izinkan program luar</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Yang boleh dilakukan program</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opasitas</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Atur ulang posisi</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Klik kanan dan tahan untuk menyeret</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kontroler sentuh</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad lengkap</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad balap</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pad genggam</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Area sentuh</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Sentuh</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Sembunyikan</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Ganti pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Tidak ada perangkat</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Alihkan kaca pembesar</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Kaca pembesar (selama ditahan)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Menampilkan kaca pembesar selama makro ini ditahan, untuk membidik lewat bidikan senjata. Atur di halaman Kaca pembesar.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Alihkan kontroler sentuh</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Menyalakan atau mematikan Kontroler sentuh pada profil yang dipakai. Atur di halaman Kontroler sentuh.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Tampilkan pad kontroler sentuh</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Menampilkan pad pada Kontroler sentuh dan menyalakannya: pad dengan nama tertentu, pad berikutnya, atau pad sebelumnya.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Tampilkan pad kontroler sentuh: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad menurut nama</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad berikutnya</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad sebelumnya</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Kontroler sentuh (selama ditahan)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Menampilkan pad Kontroler sentuh selama makro ini ditahan. Atur di halaman Kontroler sentuh.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Atur</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Tombol</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Stik</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Stik kiri</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Stik kanan</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Pemicu</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Pindahkan alat ini</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Kisi</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Sesuaikan otomatis</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Membuang penataan khusus layar ini dan menyesuaikan pad di sini dari penataan untuk cara memegang layar yang lain.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Selesai</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Bulat</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Kapsul</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Geser</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Tekan</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Label</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Disesuaikan ke layar ini. Pindahkan kontrol untuk menatanya di sini.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Tambahkan setidaknya satu kontrol dulu.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Satu pad paling banyak berisi {0} kontrol.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad tidak tersimpan.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Tampilkan gambar {0}: {1} × {2} ms, hingga tampilan atau makro mode berikutnya</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Impor profil</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, file {1}.</value></data>

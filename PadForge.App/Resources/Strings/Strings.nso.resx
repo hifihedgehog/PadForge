@@ -1921,4 +1921,8 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ga e hwetše Python: ga go yeo e ngwadišitšwego, yeo e tsentšwego go tšwa Microsoft Store, yeo e bontšhitšwego ke sethomiši sa py goba yeo e lego go PATH ya gago.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Ga go Python yeo PadForge e e hweditšego yeo e arabilego mo metsotswaneng ye {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Go šoma ga se gwa fa lebaka leo PadForge e le tsebago.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tloša pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tloša “{0}”? Diprofaele tše di e bontšha: {1}. Ka morago ga moo ga di sa bontšha pad.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ke mothalo wa Touch Controller go [Didirišwa], gomme e mapwa bjalo ka khontroulara efe goba efe.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad le Touch Controller (While Held) ke magato karolong ya [Dimakro le Malokelelo] ya khontroulara.</value></data>
 </root>

@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ravasz- és fényeffektek fogadása játékmodoktól.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Menük, rétegek, profilváltások és eszközcsatlakozások megjelenítése játék közben.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Képernyőn megjelenő érintőfelület a PlayStation-érintőpados játékokhoz.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Saját építésű kontroller, érintőképernyőn a játék felett megjelenítve.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Kép, időzítő vagy óra a többi ablak felett.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Saját célkereszt a játék felett.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Nagyítólencse, teljes képernyős nagyítás vagy reflektorfény.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Sötétség</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>A Windows nem indította el a nagyítót.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>A lencse és a reflektorfény ablakos és keret nélküli játékok felett jelenik meg, és a kattintások áthatolnak rajtuk. A Teljes képernyő a Windows teljes képernyős nagyítójával nagyítja fel az egész asztalt. Egy makró megjelenítheti vagy elrejtheti a nagyítót, vagy csak nyomva tartás közben mutathatja.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Saját építésű pad a játék felett, érintőképernyőn. Vezérlői úgy képezhetők le, mint bármely kontrolleré.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Érintőkontroller megjelenítése</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>„{0}” látható itt: {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}” el van rejtve itt: {1}. A fogantyú megérintése visszahozza.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>„{0}” elrendezése itt: {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>A kizárólagos teljes képernyős játék elrejti ezt: „{0}” itt: {1}. Futtassa a játékot ablakos vagy keret nélküli módban.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nincs pad kiválasztva. Válasszon egyet a Padok között, vagy készítsen az Új pad gombbal.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>A kiválasztott pad már nincs meg. Válasszon másikat a Padok között.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>A motor le van állítva. A pad az indításakor jelenik meg.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>fő kijelző</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>{0}. kijelző</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padok</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Még nincs pad. Az Új pad egy kezdősablonból készít egyet, és megnyitja az Elrendezést a képernyőn.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Új pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Megjelenített pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Minden profil a sajátját őrzi. Az Új pad gombbal készített pad lesz a megjelenített pad.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Nincs</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Eltávolított pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad neve</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Elrendezés</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} másolat</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Pad eltávolítása</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Eltávolítja ezt: „{0}”? Ezek a profilok megjelenítik: {1}. Utána nem jelenítenek meg padot.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Kinézet</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Átlátszatlanság</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Mennyire tömörek a vezérlők nyugalmi állapotban. A megnyomott vezérlő teljes erővel világít.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Halványítás tétlenség után</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>A pad ennyi idővel az utolsó érintés után elhalványul. Az első érintés visszahozza.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Halványítás másik eszköz használata közben</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>A pad elhalványul, amíg ugyanazon a virtuális kontrolleren egy másik eszköz bemenetet küld, például egy kézi gép beépített padja.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Méret</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Feliratok</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Ahogy megadták</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Nincs</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Hozzárendelés követése</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>A Hozzárendelés követése azt mutatja, mit tesz az egyes vezérlő azon a kontrolleren, amelyhez hozzá van rendelve, a kontroller saját jelképeivel.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Tapintás</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Új analóg karok</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Lebegő</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Rögzített</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Nyolcirányú</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Négyirányú</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Az Új pad és az Elrendezés ezeket adja az új analóg karoknak és D-padeknek. A már elhelyezett vezérlő megtartja a sajátját, amit az Elrendezés módosít.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Csúsztatás gombok között</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>A hüvelykujj, amely egy gombról egy másikra csúszik, elengedi az elsőt, és megnyomja a másodikat.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Nyomás hangja</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Nyomás rezgése</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Rövid lökés az ugyanahhoz a virtuális kontrollerhez rendelt rezgő eszközökön, például egy kézi gép beépített padján.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Kijelző</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Elrejtés a felvételekről</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>A pad a képernyőn marad, de kimarad a képernyőképekből, felvételekből és közvetítésekből.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-kézmozdulatok</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Érintési beállítások megnyitása</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>A Windows három- és négyujjas kézmozdulatai minden ablak felett működnek, a padén is. Kapcsolja ki őket a Windows érintési beállításaiban. A kezdősablonok a vezérlőket távol tartják a képernyő bal és jobb szélétől, ahol a Windows a szélről húzott mozdulatokat veszi át.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>A pad az [Eszközök] oldal Érintőkontroller sora, bármely kontrollerhez hasonlóan képezhető le.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Az Érintőkontroller be/ki, az Érintőkontroller pad megjelenítése és az Érintőkontroller (nyomva tartás közben) lépések egy kontroller [Makrók és menük] szakaszában találhatók.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>A pad ablakos és keret nélküli játékok felett jelenik meg. A kizárólagos teljes képernyős játék elrejti, ezért ablakos vagy keret nélküli módban futtassa.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizálás</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Külső programok engedélyezése</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Mit tehetnek a programok</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Átlátszatlanság</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Pozíció visszaállítása</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Húzáshoz kattintson a jobb gombbal, és tartsa nyomva</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Érintőkontroller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Teljes gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Versenypad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Kézigép-pad</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Érintőfelület</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Érintés</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Elrejtés</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Pad váltása</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Nincs eszköz</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Nagyító be/ki</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Nagyító (nyomva tartás közben)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Megjeleníti a nagyítót, amíg ez a makró le van nyomva, célzáshoz. Állítsa be a Nagyító oldalon.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Érintőkontroller be/ki</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Be- vagy kikapcsolja az Érintőkontrollert az aktuális profilban. Állítsa be az Érintőkontroller oldalon.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Érintőkontroller pad megjelenítése</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Megjelenít egy padot az Érintőkontrolleren, és bekapcsolja: a megadott nevű padot, a következőt vagy az előzőt.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Érintőkontroller pad megjelenítése: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad név szerint</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Következő pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Előző pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Érintőkontroller (nyomva tartás közben)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Megjeleníti az Érintőkontroller padját, amíg ez a makró le van nyomva. Állítsa be az Érintőkontroller oldalon.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Elrendezés</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Gombok</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Analóg karok</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Bal kar</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Jobb kar</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Ravaszok</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Eszközök mozgatása</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Rács</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Automatikus illesztés</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Elveti ennek a képernyőnek a saját elrendezését, és a padot a képernyő másik tartásmódjához készült elrendezésből illeszti ide.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Kész</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Kerek</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Tablettás</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Csúsztatás</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Nyomás</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Felirat</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Ehhez a képernyőhöz illesztve. Egy vezérlő mozgatásával itt külön elrendezést készíthet.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Előbb adjon hozzá legalább egy vezérlőt.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Egy pad legfeljebb {0} vezérlőt tarthat.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>A pad nem lett mentve.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} képeinek megjelenítése: {1} × {2} ms, a következő megjelenítő vagy módváltó makróig</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Profil importálása</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1}-fájl.</value></data>

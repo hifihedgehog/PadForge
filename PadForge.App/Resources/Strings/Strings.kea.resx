@@ -3273,6 +3273,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Toma efeitus di gatilhu i di lus di mods di jogu.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Mostra menu, kamadas, mudansa di perfil i konekson di dispozitivu timenti bu sta ta joga.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Un superfísi di toki na ekran pa jogus di touchpad di PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Un komandu ki bu ta monta, dezenhadu riba di jogu na un ekran di toki.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Porta, HTTP simples, kódigu di asesu</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Rekonekson otomátiku, porta, identidadi di emparelhamentu, konekta pa enderesu</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Porta, substitutu di DSX.exe</value></data>
@@ -3903,4 +3904,31 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ka ta atxa nenhun Python: nenhun ka sta rejistadu, instaladu di Microsoft Store, listadu pa un launcher py o na bu PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Nenhun Python ki PadForge atxa ka responde dentu di {0} sigundu.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Exekuson ka da nenhun razon ki PadForge ta konxe.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Un pad ki bu ta monta, riba di jogu na un ekran di toki. Se kontrolus ta mapiadu sima di kualker komandu.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Mostra Komandu di toki</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ka ten nenhun pad skodjedu. Skodje un na Pads, o faze un ku Novu pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Inda ka ten pad. Novu pad ta faze un a partir di un modelu di partida i ta abri Arruma na ekran.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Novu pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Kada perfil ta guarda di sel. Un pad fetu ku Novu pad ta bira pad mostradu.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kópia</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tira pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tira “{0}”? Es perfis ta mostra-l: {1}. Dipos es ka ta mostra nenhun pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opasidadi</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kantu kontrolus ta sólidu na ripouzu. Un kontrolu karegadu ta brilha ku forsa total.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Novu pad i Arruma ta da es valoris pa sticks i D-pads novu. Un kontrolu dja kolokadu ta guarda di sel, ki Arruma ta muda.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad e linha Komandu di toki na [Dispozitivus], mapiadu sima kualker komandu.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Alterna Komandu di toki, Mostra pad di Komandu di toki i Touch Controller (While Held) e pasus na [Makrus i Menu] di un komandu.</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Komandu di toki</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad kompletu</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad di korida</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Skundi</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Troka pad</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Alterna Komandu di toki</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Mostra pad di Komandu di toki</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Ta mostra un pad na Komandu di toki i ta liga-l: pad di un nómi, prósimu pad o kel anterior.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Mostra pad di Komandu di toki: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad pa nómi</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Prósimu pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anterior</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Arruma</value></data>
 </root>

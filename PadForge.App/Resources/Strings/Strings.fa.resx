@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>جلوه‌های ماشه و نور را از مودهای بازی دریافت کنید.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>منوها، لایه‌ها، تعویض پروفایل و اتصال دستگاه‌ها را هنگام بازی نشان دهید.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>سطح لمسی روی صفحه برای بازی‌های تاچ‌پد PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>کنترلری که خودتان می‌سازید و روی بازی، روی صفحه لمسی کشیده می‌شود.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>تصویر، زمان‌سنج یا ساعت بالای پنجره‌های دیگر.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>نشانه‌گیر دلخواه شما روی بازی.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ذره‌بین عدسی، بزرگ‌نمایی کل صفحه یا نورافکن.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>تاریکی</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>ویندوز ذره‌بین را راه‌اندازی نکرد.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>عدسی و نورافکن روی بازی‌های پنجره‌ای و بدون کادر نمایش داده می‌شوند و کلیک‌ها از آن‌ها عبور می‌کنند. حالت تمام‌صفحه کل دسکتاپ را با ذره‌بین تمام‌صفحه ویندوز بزرگ می‌کند. یک ماکرو می‌تواند ذره‌بین را نشان دهد یا پنهان کند، یا فقط هنگام نگه داشتن نشانش دهد.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>پدی که خودتان می‌سازید و روی بازی، روی صفحه لمسی قرار می‌گیرد. کنترل‌های آن مثل هر کنترلر نگاشت می‌شوند.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>نمایش کنترلر لمسی</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” روی {1} نمایش داده می‌شود.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” روی {1} پنهان است. با یک ضربه روی دستگیره برمی‌گردد.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>در حال چیدمان “{0}” روی {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>بازی در حالت تمام‌صفحه انحصاری “{0}” را روی {1} پنهان می‌کند. بازی را پنجره‌ای یا بدون کادر اجرا کنید.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>پدی انتخاب نشده است. یکی را در پدها انتخاب کنید یا با پد جدید بسازید.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>پد انتخاب‌شده دیگر وجود ندارد. پد دیگری را در پدها انتخاب کنید.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>موتور متوقف است. پد با شروع آن نمایش داده می‌شود.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>نمایشگر اصلی</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>نمایشگر {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>پدها</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>هنوز پدی نیست. پد جدید یک پد را از روی یک نمونه اولیه می‌سازد و چیدمان را روی صفحه باز می‌کند.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>پد جدید</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>پد نمایش‌داده‌شده</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>هر پروفایل انتخاب خودش را نگه می‌دارد. پدی که با پد جدید ساخته شود، پد نمایش‌داده‌شده می‌شود.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>هیچ‌کدام</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>پد حذف‌شده</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>نام پد</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>چیدمان</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} کپی</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>برداشتن پد</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” برداشته شود؟ این پروفایل‌ها آن را نشان می‌دهند: {1}. پس از آن هیچ پدی نشان نمی‌دهند.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>ظاهر</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ماتی</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>کنترل‌ها در حالت عادی چقدر پررنگ‌اند. کنترلِ فشرده‌شده با تمام قدرت روشن می‌شود.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>محو شدن در بی‌کاری</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>پد به اندازه این مدت پس از آخرین لمس محو می‌شود. اولین لمس آن را برمی‌گرداند.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>محو شدن هنگام بازی با دستگاه دیگر</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>پد تا وقتی دستگاه دیگری روی همان کنترلر مجازی ورودی می‌فرستد، مانند پد داخلی یک کنسول دستی، محو می‌شود.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>اندازه</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>برچسب‌ها</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>همان‌طور که نوشته شده</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>هیچ‌کدام</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>پیروی از نگاشت</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>پیروی از نگاشت نشان می‌دهد هر کنترل روی کنترلری که به آن نگاشت شده چه کاری می‌کند، با نمادهای خود آن کنترلر.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>حس لمس</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>استیک‌های جدید</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>شناور</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ثابت</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>دکمه‌های جهتی</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>هشت‌جهته</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>چهارجهته</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>پد جدید و چیدمان این‌ها را به استیک‌ها و دکمه‌های جهتی جدید می‌دهند. کنترل جاگذاری‌شده مال خودش را نگه می‌دارد که چیدمان آن را تغییر می‌دهد.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>لغزیدن بین دکمه‌ها</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>انگشتی که از یک دکمه به دکمه دیگر می‌لغزد، اولی را رها می‌کند و دومی را فشار می‌دهد.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>صدای فشار</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>لرزش فشار</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>یک پالس کوتاه روی دستگاه‌های لرزشی که به همان کنترلر مجازی اختصاص یافته‌اند، مانند پد داخلی یک کنسول دستی.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>نمایشگر</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>پنهان از ضبط‌ها</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>پد روی صفحه می‌ماند و در اسکرین‌شات‌ها، ضبط‌ها و پخش‌های زنده دیده نمی‌شود.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>ژست‌های Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>باز کردن تنظیمات لمسی</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>ژست‌های سه‌انگشتی و چهارانگشتی Windows روی همه پنجره‌ها اثر دارند، روی پد هم. آن‌ها را در تنظیمات لمسی Windows خاموش کنید. نمونه‌های اولیه کنترل‌ها را از لبه چپ و راست صفحه دور نگه می‌دارند، جایی که Windows کشیدن از لبه را می‌گیرد.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>پد همان ردیف کنترلر لمسی در [دستگاه‌ها] است و مثل هر کنترلر نگاشت می‌شود.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>تغییر وضعیت کنترلر لمسی، نمایش پد کنترلر لمسی و کنترلر لمسی (هنگام نگه داشتن) گام‌هایی در [ماکروها و منوها] یک کنترلر هستند.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>پد روی بازی‌های پنجره‌ای و بدون کادر نمایش داده می‌شود. بازی در حالت تمام‌صفحه انحصاری آن را پنهان می‌کند، پس بازی را پنجره‌ای یا بدون کادر اجرا کنید.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>خودکارسازی</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>اجازه به برنامه‌های بیرونی</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>کارهای مجاز برای برنامه‌ها</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>ماتی</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>بازنشانی موقعیت</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>برای کشیدن، راست‌کلیک کنید و نگه دارید</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>کنترلر لمسی</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>گیم‌پد کامل</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>پد مسابقه‌ای</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>پد کنسول دستی</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ناحیه لمسی</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>لمس</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>پنهان</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>تعویض پد</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>بدون دستگاه</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>تغییر وضعیت ذره‌بین</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>ذره‌بین (هنگام نگه داشتن)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>ذره‌بین را تا وقتی این ماکرو نگه داشته شده نشان می‌دهد، برای نشانه‌گیری از روی مگسک. آن را در صفحه ذره‌بین تنظیم کنید.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>تغییر وضعیت کنترلر لمسی</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>کنترلر لمسی را در پروفایل در حال استفاده روشن یا خاموش می‌کند. آن را در صفحه کنترلر لمسی تنظیم کنید.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>نمایش پد کنترلر لمسی</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>یک پد را روی کنترلر لمسی نشان می‌دهد و آن را روشن می‌کند: پدی با نام مشخص، پد بعدی یا پد قبلی.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>نمایش پد کنترلر لمسی: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>پد با نام</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>پد بعدی</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>پد قبلی</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>کنترلر لمسی (هنگام نگه داشتن)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>پد کنترلر لمسی را تا وقتی این ماکرو نگه داشته شده نشان می‌دهد. آن را در صفحه کنترلر لمسی تنظیم کنید.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>چیدمان</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>دکمه‌ها</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>استیک‌ها</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>استیک چپ</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>استیک راست</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ماشه‌ها</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>جابه‌جایی این ابزارها</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>شبکه</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>برازش خودکار</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>چیدمان اختصاصی این صفحه را کنار می‌گذارد و پد را از روی چیدمانی که برای جهت دیگر صفحه ساخته شده، اینجا جا می‌دهد.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>انجام شد</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>گرد</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>قرصی</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>لغزشی</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>فشاری</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>برچسب</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>با این صفحه جور شده است. برای چیدن آن اینجا، یک کنترل را جابه‌جا کنید.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>ابتدا دست‌کم یک کنترل اضافه کنید.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>یک پد حداکثر {0} کنترل دارد.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>پد ذخیره نشد.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>نمایش تصاویر {0}: {1} × {2} ms، تا نمایش یا ماکروی حالت بعدی</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>وارد کردن پروفایل</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}، یک فایل {1}.</value></data>

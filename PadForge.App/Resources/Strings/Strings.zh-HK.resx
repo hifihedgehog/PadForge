@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>接收遊戲模組發出的扳機和燈光效果。</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>在你遊玩時顯示選單、層、設定檔切換和裝置連接。</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>為 PlayStation 觸控板遊戲提供熒幕上的觸控面。</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>自己建立的控制器，在觸控熒幕上顯示於遊戲上方。</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>在其他視窗上方顯示圖片、計時器或時鐘。</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>在遊戲上顯示你自己的十字準星。</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>放大鏡片、全熒幕放大或聚光燈。</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>暗度</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows 未能啟動放大鏡。</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>鏡片和聚光燈會顯示在視窗模式和無邊框模式的遊戲上方，點擊會穿透。全熒幕模式會用 Windows 的全熒幕放大鏡放大整個桌面。巨集可顯示或隱藏放大鏡，也可只在按住期間顯示。</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>自己建立的按鍵板，在觸控熒幕上顯示於遊戲上方。其控制項的對應方式與一般控制器相同。</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>顯示觸控控制器</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>正在{1}顯示「{0}」。</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>「{0}」已在{1}隱藏。輕按握把即可重新顯示。</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>正在{1}排列「{0}」。</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>獨佔全熒幕的遊戲會把{1}的「{0}」遮住。請改用視窗或無邊框模式執行遊戲。</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>未選擇按鍵板。請在「按鍵板」中選擇一個，或用「新增按鍵板」建立。</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>所選的按鍵板已不存在。請在「按鍵板」中另選一個。</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>引擎已停止。引擎啟動後會顯示按鍵板。</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>主顯示器</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>顯示器 {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>按鍵板</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>尚未有按鍵板。「新增按鍵板」會從範本建立一個，並在熒幕上開啟「排列」。</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>新增按鍵板</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>顯示的按鍵板</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>每個設定檔各自記住。用「新增按鍵板」建立的按鍵板會成為顯示的按鍵板。</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>無</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0}（{1}）</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>已移除的按鍵板</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>按鍵板名稱</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>排列</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} 複本</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>移除按鍵板</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>要移除「{0}」嗎？以下設定檔正在顯示它：{1}。移除後這些設定檔不會顯示按鍵板。</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>外觀</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>控制項在閒置時的實心程度。按下的控制項會以完全亮度亮起。</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>閒置時淡出</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>最後一次觸控後，按鍵板會在這段時間後淡出。再次觸控即可恢復。</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>其他裝置操作時淡出</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>同一個虛擬控制器上的其他裝置（例如掌機內建的按鍵）有輸入時，按鍵板會淡出。</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>標籤</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>照所寫顯示</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>無</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>跟隨對應</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>「跟隨對應」會以該控制器自己的圖示，顯示每個控制項在所對應控制器上的作用。</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>手感</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>新搖桿</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>浮動</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>固定</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>十字鍵</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>八向</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>四向</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>「新增按鍵板」和「排列」會為新搖桿和十字鍵套用這些設定。已放置的控制項保留自己的設定，可在「排列」中更改。</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>在按鈕間滑動</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>拇指從一個按鈕滑到另一個按鈕時，會放開第一個並按下第二個。</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>按下音效</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>按下震動</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>指派給同一個虛擬控制器的震動裝置（例如掌機內建的按鍵）會發出短暫脈衝。</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>顯示器</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>在錄影中隱藏</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>按鍵板仍會留在熒幕上，但不會出現在截圖、錄影和串流中。</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows 手勢</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>開啟觸控設定</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows 的三指和四指手勢會作用於每個視窗，按鍵板也不例外。請在 Windows 的觸控設定中關閉。範本會讓控制項避開熒幕左右邊緣，因為 Windows 會處理邊緣滑動。</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>按鍵板就是[裝置]頁上的「觸控控制器」列，對應方式與一般控制器相同。</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>「切換觸控控制器」、「顯示觸控控制器按鍵板」和「觸控控制器（按住期間）」是控制器[巨集與選單]中的步驟。</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>按鍵板會顯示在視窗模式和無邊框模式的遊戲上方。獨佔全熒幕的遊戲會把它遮住，所以請改用視窗或無邊框模式執行。</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>自動化</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>允許外部程式</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>程式可以做甚麼</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>不透明度</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>重設位置</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>按住右鍵拖曳</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>觸控控制器</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>完整手掣</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>賽車按鍵板</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>掌機按鍵板</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>觸控區</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>觸控</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>隱藏</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>切換按鍵板</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>沒有裝置</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>切換放大鏡</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>放大鏡（按住期間）</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>按住此巨集期間顯示放大鏡，用於舉槍瞄準。請在放大鏡頁面設定。</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>切換觸控控制器</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>在目前使用的設定檔中開啟或關閉觸控控制器。請在觸控控制器頁面設定。</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>顯示觸控控制器按鍵板</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>在觸控控制器上顯示一個按鍵板並將其開啟：指定名稱的按鍵板、下一個或上一個按鍵板。</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>顯示觸控控制器按鍵板：{0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>依名稱指定按鍵板</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>下一個按鍵板</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>上一個按鍵板</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>觸控控制器（按住期間）</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>按住此巨集期間顯示觸控控制器的按鍵板。請在觸控控制器頁面設定。</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>排列</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>按鈕</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>搖桿</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>左搖桿</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>右搖桿</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>扳機</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>移動這些工具</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>格線</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>自動配合</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>捨棄此熒幕自己的排列，改用為另一種持機方向所作的排列來配合這裡的按鍵板。</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>完成</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>圓形</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>膠囊形</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>滑動</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>按下</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>標籤</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>已配合此熒幕。移動任何控制項即可在此建立排列。</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>請先新增至少一個控制項。</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>一個按鍵板最多可放 {0} 個控制項。</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>按鍵板未能儲存。</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>顯示 {0} 圖片：{1} × {2} 毫秒，直至下一次顯示或模式巨集</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>匯入設定檔</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}，一個 {1} 檔案。</value></data>

@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Terima kesan pencetus dan cahaya daripada mod permainan.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Tunjukkan menu, lapisan, pertukaran profil dan sambungan peranti semasa anda bermain.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Permukaan sentuh pada skrin untuk permainan pad sentuh PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Pengawal yang anda bina, dilukis di atas permainan pada skrin sentuh.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Gambar, pemasa atau jam di atas tetingkap lain.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Garis silang anda sendiri di atas permainan.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Kanta zum, zum skrin penuh atau lampu sorot.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Kegelapan</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows tidak memulakan pembesar.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Kanta dan lampu sorot ditunjukkan di atas permainan bertetingkap dan tanpa sempadan, dan klik melaluinya. Skrin Penuh menzum seluruh desktop dengan pembesar skrin penuh Windows. Makro boleh menunjukkan atau menyembunyikan pembesar, atau menunjukkannya hanya semasa ditahan.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad yang anda bina, di atas permainan pada skrin sentuh. Kawalannya dipetakan seperti pengawal biasa.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Tunjukkan Pengawal Sentuh</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automasi</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Benarkan Program Luar</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Apa yang Boleh Dilakukan Program</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Kelegapan</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Tetap Semula Kedudukan</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Klik kanan dan tahan untuk menyeret</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Pengawal Sentuh</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Pad Permainan Penuh</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad Perlumbaan</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Tiada peranti</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5871,6 +5877,17 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Kata Laluan</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Pembesar (Semasa Ditahan)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Menunjukkan pembesar semasa makro ini ditahan, untuk membidik melalui alat bidik. Sediakannya pada halaman Pembesar.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Togol Pengawal Sentuh</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Menghidupkan atau mematikan Pengawal Sentuh dalam profil yang digunakan. Sediakannya pada halaman Pengawal Sentuh.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Tunjukkan Pad Pengawal Sentuh</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Menunjukkan pad pada Pengawal Sentuh dan menghidupkannya: pad dengan nama tertentu, pad seterusnya atau pad sebelumnya.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Tunjukkan Pad Pengawal Sentuh: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad Mengikut Nama</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad Seterusnya</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad Sebelumnya</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Pengawal Sentuh (Semasa Ditahan)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Menunjukkan pad Pengawal Sentuh semasa makro ini ditahan. Sediakannya pada halaman Pengawal Sentuh.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Susun</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Rujukan bahasa Klingon dan Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Perkataan dalam terjemahan Klingon dan Sindarin disemak berdasarkan klingon-assistant-data (Apache-2.0), kamus di sebalik boQwI', dan Eldamo (CC BY 4.0), leksikon Elvish oleh Paul Strack. Data kamus sahaja, tiada yang disertakan.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Fail itu bukan tema PadForge.</value></data>
@@ -6256,4 +6273,22 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Pemproses</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ini diukur masa apabila enjin bermula.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Tahap paling perlahan pun memerlukan lebih pada PC ini, jadi ia memilih yang paling perlahan.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Permainan dalam skrin penuh eksklusif menyembunyikan “{0}” pada {1}. Jalankan permainan dalam mod bertetingkap atau tanpa sempadan.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tiada pad dipilih. Pilih satu di bawah Pads, atau buat satu dengan Pad Baharu.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Belum ada pad. Pad Baharu membuat satu daripada pad permulaan dan membuka Susun pada skrin.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad Baharu</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Setiap profil menyimpan pilihannya sendiri. Pad yang dibuat dengan Pad Baharu menjadi pad yang ditunjukkan.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Salinan {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Alih Keluar Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Alih keluar “{0}”? Profil ini menunjukkannya: {1}. Profil itu kemudian tidak menunjukkan sebarang pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Kelegapan</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Seberapa pekat kawalan semasa tidak disentuh. Kawalan yang ditekan menyala pada kekuatan penuh.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad Baharu dan Susun memberikan ini kepada kayu bedik dan D-pad baharu. Kawalan yang telah diletakkan menyimpan miliknya sendiri, yang diubah oleh Susun.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad itu ialah baris Pengawal Sentuh pada [Peranti], dipetakan seperti pengawal biasa.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Togol Pengawal Sentuh, Tunjukkan Pad Pengawal Sentuh dan Pengawal Sentuh (Semasa Ditahan) ialah langkah dalam [Makro &amp; Menu] pengawal.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad ditunjukkan di atas permainan bertetingkap dan tanpa sempadan. Permainan dalam skrin penuh eksklusif menyembunyikannya, jadi jalankan permainan dalam mod bertetingkap atau tanpa sempadan.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Kawasan Sentuh</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Sentuh</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Sembunyi</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Tukar Pad</value></data>
 </root>

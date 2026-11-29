@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>গেম মড থেকে ট্রিগার ও লাইটের এফেক্ট নিন।</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>খেলার সময় মেনু, লেয়ার, প্রোফাইল বদল ও ডিভাইসের সংযোগ দেখান।</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation টাচপ্যাড গেমের জন্য অন-স্ক্রিন টাচ সারফেস।</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>আপনার তৈরি করা কন্ট্রোলার, টাচ স্ক্রিনে গেমের ওপরে আঁকা।</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>অন্য উইন্ডোর ওপরে ছবি, টাইমার বা ঘড়ি।</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>গেমের ওপরে আপনার নিজের ক্রসহেয়ার।</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>জুম লেন্স, পূর্ণ স্ক্রিন জুম বা স্পটলাইট।</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>অন্ধকারের মাত্রা</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ম্যাগনিফায়ার চালু করেনি।</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>লেন্স ও স্পটলাইট উইন্ডোড ও বর্ডারলেস গেমের ওপরে দেখা যায় এবং ক্লিক এগুলোর ভেতর দিয়ে চলে যায়। পূর্ণ স্ক্রিন মোড Windowsের পূর্ণ স্ক্রিন ম্যাগনিফায়ার দিয়ে পুরো ডেস্কটপ জুম করে। ম্যাক্রো ম্যাগনিফায়ার দেখাতে বা লুকাতে পারে, অথবা শুধু ধরে রাখা অবস্থায় দেখাতে পারে।</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>আপনার তৈরি করা প্যাড, টাচ স্ক্রিনে গেমের ওপরে। এর কন্ট্রোলগুলো যেকোনো কন্ট্রোলারের মতোই ম্যাপ হয়।</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>টাচ কন্ট্রোলার দেখান</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>{1}: “{0}” দেখানো হচ্ছে।</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>{1}: “{0}” লুকানো আছে। গ্রিপে একবার ট্যাপ করলে এটি ফিরে আসবে।</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1}: “{0}” সাজানো হচ্ছে।</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>{1}: এক্সক্লুসিভ ফুল স্ক্রিনে চলা গেম “{0}” ঢেকে দেয়। গেমটি উইন্ডোড বা বর্ডারলেস মোডে চালান।</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>কোনো প্যাড বেছে নেওয়া হয়নি। প্যাড কার্ড থেকে একটি বেছে নিন, অথবা নতুন প্যাড দিয়ে একটি বানান।</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>বেছে নেওয়া প্যাডটি আর নেই। প্যাড কার্ড থেকে অন্যটি বেছে নিন।</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ইঞ্জিন বন্ধ আছে। চালু হলে প্যাডটি দেখা যাবে।</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>প্রধান ডিসপ্লে</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ডিসপ্লে {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>প্যাড</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>এখনো কোনো প্যাড নেই। নতুন প্যাড একটি স্টার্টার থেকে প্যাড বানায় এবং স্ক্রিনে সাজান খোলে।</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>নতুন প্যাড</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>দেখানো প্যাড</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>প্রতিটি প্রোফাইলের নিজস্ব পছন্দ থাকে। নতুন প্যাড দিয়ে বানানো প্যাড দেখানো প্যাড হয়ে যায়।</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>কিছু নয়</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>সরানো প্যাড</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>প্যাডের নাম</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>সাজান</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} কপি</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>প্যাড সরান</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” সরাবেন? এই প্রোফাইলগুলো এটি দেখায়: {1}। এরপর সেগুলোতে কোনো প্যাড দেখানো হবে না।</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>রূপ</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>অস্বচ্ছতা</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>বিশ্রামে কন্ট্রোলগুলো কতটা গাঢ় থাকে। চেপে ধরা কন্ট্রোল পূর্ণ উজ্জ্বলতায় জ্বলে।</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>নিষ্ক্রিয় থাকলে ম্লান হবে</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>শেষ স্পর্শের এত সময় পরে প্যাড ম্লান হয়। প্রথম স্পর্শেই সেটি ফিরে আসে।</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>অন্য ডিভাইস চললে ম্লান হবে</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>একই ভার্চুয়াল কন্ট্রোলারে অন্য ডিভাইস ইনপুট পাঠালে প্যাড ম্লান হয়, যেমন হ্যান্ডহেল্ডের বিল্ট-ইন প্যাড।</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>মাপ</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>লেবেল</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>যেভাবে লেখা</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>কিছু নয়</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>ম্যাপিং অনুসরণ</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>ম্যাপিং অনুসরণ দেখায় প্রতিটি কন্ট্রোল যে কন্ট্রোলারে ম্যাপ করা, সেখানে সেটি কী করে, ওই কন্ট্রোলারের নিজস্ব চিহ্নে।</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>অনুভূতি</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>নতুন স্টিক</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>ভাসমান</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>স্থির</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>ডি-প্যাড</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>আট দিক</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>চার দিক</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>নতুন প্যাড ও সাজান নতুন স্টিক ও ডি-প্যাডকে এগুলো দেয়। বসানো কন্ট্রোল নিজেরটি রাখে, যা সাজান বদলায়।</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>বোতামের মধ্যে স্লাইড</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>বুড়ো আঙুল এক বোতাম থেকে স্লাইড করে অন্যটিতে গেলে প্রথমটি ছেড়ে যায় এবং দ্বিতীয়টি চাপা পড়ে।</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>চাপের শব্দ</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>চাপের কম্পন</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>একই ভার্চুয়াল কন্ট্রোলারে দেওয়া রামবল ডিভাইসগুলোতে একটি ছোট কম্পন, যেমন হ্যান্ডহেল্ডের বিল্ট-ইন প্যাড।</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ডিসপ্লে</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>রেকর্ডিং থেকে লুকান</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>প্যাডটি স্ক্রিনে থাকে এবং স্ক্রিনশট, রেকর্ডিং ও স্ট্রিমে আসে না।</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows জেসচার</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>টাচ সেটিংস খুলুন</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows-এর তিন ও চার আঙুলের জেসচার প্রতিটি উইন্ডোর ওপরে কাজ করে, প্যাডের ওপরেও। এগুলো Windows-এর টাচ সেটিংসে বন্ধ করুন। স্টার্টার প্যাডগুলো স্ক্রিনের বাঁ ও ডান কিনারা থেকে কন্ট্রোল দূরে রাখে, কারণ Windows সেখানে এজ সোয়াইপ নেয়।</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>প্যাডটি [ডিভাইস] পাতার টাচ কন্ট্রোলার সারি, যেকোনো কন্ট্রোলারের মতো ম্যাপ করা হয়।</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>টাচ কন্ট্রোলার টগল করুন, টাচ কন্ট্রোলার প্যাড দেখান ও টাচ কন্ট্রোলার (ধরে রাখা অবস্থায়) কন্ট্রোলারের [ম্যাক্রো ও মেনু] বিভাগের ধাপ।</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>প্যাড উইন্ডোড ও বর্ডারলেস গেমের ওপরে দেখা যায়। এক্সক্লুসিভ ফুল স্ক্রিনে চলা গেম এটি ঢেকে দেয়, তাই গেমটি উইন্ডোড বা বর্ডারলেস মোডে চালান।</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>অটোমেশন</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>বাইরের প্রোগ্রামকে অনুমতি দিন</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>প্রোগ্রাম যা করতে পারে</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>অস্বচ্ছতা</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>অবস্থান রিসেট করুন</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>টেনে সরাতে রাইট-ক্লিক করে ধরে রাখুন</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>টাচ কন্ট্রোলার</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>পূর্ণ গেমপ্যাড</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>রেসিং প্যাড</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>হ্যান্ডহেল্ড প্যাড</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>টাচ এলাকা</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>টাচ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>লুকান</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>প্যাড বদলান</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>কোনো ডিভাইস নেই</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>ম্যাগনিফায়ার টগল করুন</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>ম্যাগনিফায়ার (ধরে রাখা অবস্থায়)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>এই ম্যাক্রো ধরে রাখা অবস্থায় ম্যাগনিফায়ার দেখায়, এইম ডাউন সাইটসের জন্য। এটি ম্যাগনিফায়ার পেজে সেট করুন।</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>টাচ কন্ট্রোলার টগল করুন</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>ব্যবহৃত প্রোফাইলে টাচ কন্ট্রোলার চালু বা বন্ধ করে। এটি টাচ কন্ট্রোলার পেজে সেট করুন।</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>টাচ কন্ট্রোলার প্যাড দেখান</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>টাচ কন্ট্রোলারে একটি প্যাড দেখায় এবং সেটি চালু করে: নাম ধরে প্যাড, পরের প্যাড বা আগের প্যাড।</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>টাচ কন্ট্রোলার প্যাড দেখান: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>নাম ধরে প্যাড</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>পরের প্যাড</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>আগের প্যাড</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>টাচ কন্ট্রোলার (ধরে রাখা অবস্থায়)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>এই ম্যাক্রো ধরে রাখা অবস্থায় টাচ কন্ট্রোলারের প্যাড দেখায়। এটি টাচ কন্ট্রোলার পেজে সেট করুন।</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>সাজান</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>বোতাম</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>স্টিক</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>বাঁ স্টিক</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>ডান স্টিক</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ট্রিগার</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>এই টুলগুলো সরান</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>গ্রিড</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>অটো ফিট</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>এই স্ক্রিনের নিজস্ব সাজানো বাদ দেয় এবং স্ক্রিন অন্যভাবে ধরার জন্য বানানো সাজানো থেকে এখানে প্যাড বসায়।</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>সম্পন্ন</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>গোল</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>ক্যাপসুল</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>স্লাইড</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>চাপ</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>লেবেল</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>এই স্ক্রিনের মাপে বসানো। এখানে সাজাতে একটি কন্ট্রোল সরান।</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>আগে অন্তত একটি কন্ট্রোল যোগ করুন।</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>একটি প্যাডে সর্বোচ্চ {0}টি কন্ট্রোল থাকতে পারে।</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>প্যাডটি সংরক্ষণ করা হয়নি।</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} ছবি দেখান: {1} × {2} ms, পরের দেখান বা মোড ম্যাক্রো পর্যন্ত</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>প্রোফাইল ইমপোর্ট</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, একটি {1} ফাইল।</value></data>

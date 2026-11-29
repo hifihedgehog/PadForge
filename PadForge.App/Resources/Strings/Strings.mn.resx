@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Тоглоомын модуудаас гох болон гэрлийн эффектийг авна.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Тоглож байхад цэс, давхарга, профайл солилт болон төхөөрөмжийн холболтыг харуулна.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation мэдрэгч самбартай тоглоомуудад зориулсан дэлгэц дээрх мэдрэгч гадаргуу.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Таны бүтээсэн, мэдрэгч дэлгэц дээр тоглоомын дээгүүр зурагдах контроллер.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Бусад цонхны дээр харагдах зураг, хугацаа хэмжигч эсвэл цаг.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Тоглоом дээр харагдах өөрийн онилгоо.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Томруулах линз, бүтэн дэлгэцийн томруулалт эсвэл гэрэлтүүлэг.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Харанхуйлалт</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows томруулагчийг эхлүүлсэнгүй.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Линз ба гэрэлтүүлэг цонхон болон хүрээгүй горимтой тоглоомын дээр харагдах бөгөөд товшилт түүгээр нэвтэрч өнгөрнө. Бүтэн дэлгэц горим нь Windows-ийн бүтэн дэлгэцийн томруулагчаар ажлын талбарыг бүхэлд нь томруулна. Макро томруулагчийг харуулах, нуух эсвэл зөвхөн дарж байх үед харуулж чадна.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Мэдрэгч дэлгэц дээр тоглоомын дээгүүр харагдах, таны бүтээсэн пад. Түүний элементүүд бусад контроллерын адил оноогдоно.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Мэдрэгч контроллер харуулах</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Автоматжуулалт</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Гадны програмуудыг зөвшөөрөх</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Програмууд юу хийж болох</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Тунгалаг бус байдал</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Байрлалыг дахин тохируулах</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Чирэхийн тулд баруун товчоор дарж барина уу</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Мэдрэгч контроллер</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Бүрэн геймпад</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Уралдааны пад</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Төхөөрөмж алга</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5856,6 +5862,17 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Нууц үг</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Томруулагч (дарж байх үед)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Дурангаар онилоход зориулж энэ макро дарагдаж байх үед томруулагчийг харуулна. Үүнийг Томруулагч хуудсанд тохируулна уу.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Мэдрэгч контроллерыг сэлгэх</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ашиглаж буй профайлд Мэдрэгч контроллерыг асааж эсвэл унтраана. Үүнийг Мэдрэгч контроллер хуудсанд тохируулна уу.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Мэдрэгч контроллерын пад харуулах</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Мэдрэгч контроллер дээр пад харуулж, түүнийг асаана: нэрээр нь заасан пад, дараагийн эсвэл өмнөх пад.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Мэдрэгч контроллерын пад харуулах: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Нэрээр пад</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Дараагийн пад</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Өмнөх пад</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Мэдрэгч контроллер (дарж байх үед)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Энэ макро дарагдаж байх үед Мэдрэгч контроллерын падыг харуулна. Үүнийг Мэдрэгч контроллер хуудсанд тохируулна уу.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Байршуулах</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Клингон ба Синдарин хэлний эх сурвалжууд</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Клингон ба Синдарин орчуулгын үгсийг boQwI'-ийн суурь толь болох klingon-assistant-data (Apache-2.0) болон Paul Strack-ийн элф хэлний толь Eldamo (CC BY 4.0)-оор шалгасан. Зөвхөн толийн өгөгдөл, аль нь ч багтаагүй.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Энэ файл PadForge загвар биш байна.</value></data>
@@ -6241,4 +6258,22 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Хөдөлгүүр эхлэхэд энэ компьютерийг хэмжинэ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Энэ компьютер дээр хамгийн удаан түвшин ч үүнээс илүүг эзэлдэг тул PadForge хамгийн удааныг нь сонгодог.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Онцгой бүтэн дэлгэцийн горимтой тоглоом {1} дээрх “{0}” падыг нуудаг. Тоглоомоо цонхон эсвэл хүрээгүй горимоор ажиллуулна уу.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад сонгоогүй байна. Pads хэсгээс нэгийг сонгох эсвэл Шинэ пад товчоор шинээр үүсгэнэ үү.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Одоогоор пад алга. Шинэ пад нь бэлэн загвараас пад үүсгэж, дэлгэц дээр Байршуулах цонхыг нээнэ.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Шинэ пад</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Профайл бүр өөрийнхөө падыг хадгална. Шинэ пад товчоор үүсгэсэн пад нь харагдах пад болно.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} хуулбар</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Пад хасах</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” падыг хасах уу? Дараах профайлууд үүнийг харуулдаг: {1}. Дараа нь тэд ямар ч пад харуулахгүй.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Тунгалаг бус байдал</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Элементүүд хөндөгдөөгүй үед хэр тод харагдахыг заана. Дарагдсан элемент бүрэн хүчээр гэрэлтэнэ.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Шинэ пад болон Байршуулах нь шинэ стик, D-pad-д эдгээр утгыг өгнө. Байрлуулсан элемент өөрийн утгаа хадгалах бөгөөд түүнийг Байршуулах цонхонд өөрчилнө.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пад нь [Төхөөрөмжүүд] хуудсан дахь Мэдрэгч контроллер мөр бөгөөд бусад контроллерын адил оноогдоно.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Мэдрэгч контроллерыг сэлгэх, Мэдрэгч контроллерын пад харуулах, Мэдрэгч контроллер (дарж байх үед) нь контроллерын [Макро ба цэсүүд] хэсгийн алхмууд юм.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пад цонхон болон хүрээгүй горимтой тоглоомын дээр харагдана. Онцгой бүтэн дэлгэцийн горимтой тоглоом падыг нуудаг тул тоглоомоо цонхон эсвэл хүрээгүй горимоор ажиллуулна уу.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Мэдрэгч талбай</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Мэдрэгч</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Нуух</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Пад солих</value></data>
 </root>

@@ -2888,6 +2888,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Tuma efektonan di trigger i di lus for di mods di wega.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Mustra menu, kapanan, kambionan di perfil i konekshon di aparato miéntras bo ta hunga.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Un superfisie di toke riba pantaya pa wega di touchpad di PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Un kontrol ku bo ta traha, dibuhá riba e wega na un pantaya di toke.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Pòrt, HTTP simpel, kódigo di akseso</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Rekonekshon outomátiko, pòrt, identidat di pareamentu, konektá pa medio di adrès</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Pòrt, sustituto di DSX.exe</value></data>
@@ -3572,4 +3573,33 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge no ta haña ningun Python: ningun no ta registrá, instalá for di Microsoft Store, mustrá pa un py launcher òf riba bo PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Ningun Python ku PadForge a haña no a kontestá den {0} sekonde.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>E ehekushon no a duna ningun motibu ku PadForge ta konosé.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Un pad ku bo ta traha, riba e wega na un pantaya di toke. Su elementonan ta wòrdu asigná manera di kualke kontrol.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Mustra Kontrol di toke</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>No a skohe ningun pad. Skohe un bou di Pads, òf traha un ku Pad nobo.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ainda no tin pad. Pad nobo ta traha un for di un modelo i ta habri Ordená riba e pantaya.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad nobo</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Kada perfil ta warda esun di dje. Un pad trahá ku Pad nobo ta bira e pad mustrá.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopia</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kita pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kita “{0}”? E perfilnan aki ta mustra e pad: {1}. Despues nan no ta mustra ningun pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opasidat</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kon sólido e elementonan ta ora nan ta sosegá. Un elemento primí ta bria na plena forsa.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad nobo i Ordená ta duna stick i D-pad nobo esakinan. Un elemento poné ta warda esun di dje, ku Ordená ta kambia.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>E pad ta e fila di Kontrol di toke na [Aparatonan], asigná manera kualke kontrol.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Aktivá/desaktivá Kontrol di toke, Mustra pad di Kontrol di toke i Touch Controller (While Held) ta paso den [Makro i menu] di un kontrol.</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kontrol di toke</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad kompleto</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad di kareda</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Área di toke</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Toke</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Skonde</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Kambia pad</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Aktivá/desaktivá Kontrol di toke</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Mustra pad di Kontrol di toke</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Ta mustra un pad riba Kontrol di toke i ta aktivá e: e pad di un nòmber, e siguiente pad òf esun anterior.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Mustra pad di Kontrol di toke: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad pa nòmber</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Siguiente pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anterior</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ordená</value></data>
 </root>

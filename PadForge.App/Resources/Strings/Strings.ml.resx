@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>ഗെയിം മോഡുകളിൽ നിന്ന് ട്രിഗർ, ലൈറ്റ് ഇഫക്റ്റുകൾ സ്വീകരിക്കുക.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>കളിക്കുമ്പോൾ മെനുകൾ, ലെയറുകൾ, പ്രൊഫൈൽ മാറ്റങ്ങൾ, ഉപകരണ കണക്ഷനുകൾ എന്നിവ കാണിക്കുക.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation ടച്ച്പാഡ് ഗെയിമുകൾക്കുള്ള സ്ക്രീനിലെ ടച്ച് പ്രതലം.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>ഗെയിമിന് മുകളിൽ ടച്ച് സ്ക്രീനിൽ കാണിക്കുന്ന, നിങ്ങൾ നിർമ്മിക്കുന്ന ഒരു കൺട്രോളർ.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>മറ്റ് വിൻഡോകൾക്ക് മുകളിൽ ഒരു ചിത്രം, ടൈമർ അല്ലെങ്കിൽ ക്ലോക്ക്.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ഒരു ഗെയിമിന് മുകളിൽ നിങ്ങളുടെ സ്വന്തം ക്രോസ്ഹെയർ.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ഒരു സൂം ലെൻസ്, മുഴുവൻ സ്ക്രീൻ സൂം അല്ലെങ്കിൽ ഒരു സ്പോട്ട്‌ലൈറ്റ്.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>ഇരുട്ട്</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows മാഗ്നിഫയർ ആരംഭിച്ചില്ല.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ലെൻസും സ്പോട്ട്‌ലൈറ്റും വിൻഡോഡ്, ബോർഡർലെസ് ഗെയിമുകൾക്ക് മുകളിൽ കാണിക്കും, ക്ലിക്കുകൾ അവയിലൂടെ കടന്നുപോകും. ഫുൾ സ്ക്രീൻ Windows ന്റെ ഫുൾ സ്ക്രീൻ മാഗ്നിഫയർ ഉപയോഗിച്ച് മുഴുവൻ ഡെസ്ക്ടോപ്പും സൂം ചെയ്യും. ഒരു മാക്രോയ്ക്ക് മാഗ്നിഫയറിനെ കാണിക്കാനോ മറയ്ക്കാനോ, അല്ലെങ്കിൽ അമർത്തിപ്പിടിക്കുമ്പോൾ മാത്രം കാണിക്കാനോ കഴിയും.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>ഗെയിമിന് മുകളിൽ ടച്ച് സ്ക്രീനിൽ കാണിക്കുന്ന, നിങ്ങൾ നിർമ്മിക്കുന്ന ഒരു പാഡ്. അതിന്റെ നിയന്ത്രണങ്ങൾ ഏതൊരു കൺട്രോളറിനെയും പോലെ മാപ്പ് ചെയ്യാം.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ കാണിക്കുക</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ഓട്ടോമേഷൻ</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>പുറത്തെ പ്രോഗ്രാമുകളെ അനുവദിക്കുക</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>പ്രോഗ്രാമുകൾക്ക് ചെയ്യാവുന്നത്</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>അതാര്യത</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>സ്ഥാനം പുനഃസജ്ജമാക്കുക</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>വലിച്ചിടാൻ റൈറ്റ്-ക്ലിക്ക് ചെയ്ത് അമർത്തിപ്പിടിക്കുക</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>പൂർണ്ണ ഗെയിംപാഡ്</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>റേസിംഗ് പാഡ്</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>ഉപകരണമില്ല</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5840,6 +5846,17 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>പാസ്വേഡ്</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>മാഗ്നിഫയർ (അമർത്തിപ്പിടിക്കുമ്പോൾ)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>ഈ മാക്രോ അമർത്തിപ്പിടിച്ചിരിക്കുമ്പോൾ മാഗ്നിഫയർ കാണിക്കുന്നു, സൈറ്റ് ഉപയോഗിച്ച് ലക്ഷ്യമിടാൻ. മാഗ്നിഫയർ പേജിൽ ഇത് സജ്ജമാക്കുക.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ ടോഗിൾ ചെയ്യുക</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>ഉപയോഗത്തിലുള്ള പ്രൊഫൈലിൽ ടച്ച് കൺട്രോളർ ഓൺ അല്ലെങ്കിൽ ഓഫ് ആക്കുന്നു. ടച്ച് കൺട്രോളർ പേജിൽ ഇത് സജ്ജമാക്കുക.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ പാഡ് കാണിക്കുക</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>ടച്ച് കൺട്രോളറിൽ ഒരു പാഡ് കാണിച്ച് അത് ഓൺ ആക്കുന്നു: പേരുള്ള പാഡ്, അടുത്ത പാഡ് അല്ലെങ്കിൽ മുമ്പത്തെ പാഡ്.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ പാഡ് കാണിക്കുക: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>പേര് അനുസരിച്ച് പാഡ്</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>അടുത്ത പാഡ്</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>മുമ്പത്തെ പാഡ്</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ (അമർത്തിപ്പിടിക്കുമ്പോൾ)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ഈ മാക്രോ അമർത്തിപ്പിടിച്ചിരിക്കുമ്പോൾ ടച്ച് കൺട്രോളറിന്റെ പാഡ് കാണിക്കുന്നു. ടച്ച് കൺട്രോളർ പേജിൽ ഇത് സജ്ജമാക്കുക.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ക്രമീകരിക്കുക</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ക്ലിംഗൺ, സിൻഡാരിൻ റഫറൻസുകൾ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ക്ലിംഗൺ, സിൻഡാരിൻ വിവർത്തനങ്ങളിലെ വാക്കുകൾ boQwI'-യുടെ പിന്നിലെ നിഘണ്ടുവായ klingon-assistant-data (Apache-2.0), Paul Strack-ന്റെ എൽവിഷ് ലെക്സിക്കണായ Eldamo (CC BY 4.0) എന്നിവയുമായി ഒത്തുനോക്കി. നിഘണ്ടു ഡാറ്റ മാത്രം, അതിൽ ഒന്നും ഉൾപ്പെടുന്നില്ല.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ആ ഫയൽ ഒരു PadForge തീം അല്ല.</value></data>
@@ -6225,4 +6242,22 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>പ്രോസസ്സർ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>എഞ്ചിൻ ആരംഭിക്കുമ്പോൾ ഈ PC-യുടെ സമയം അളക്കും.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ഏറ്റവും വേഗം കുറഞ്ഞ ലെവൽ പോലും ഈ PC-യിൽ കൂടുതൽ എടുക്കുന്നതിനാൽ ഏറ്റവും വേഗം കുറഞ്ഞതിനെ അത് തിരഞ്ഞെടുക്കുന്നു.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>എക്സ്ക്ലൂസീവ് ഫുൾ സ്ക്രീനിലുള്ള ഗെയിം {1}-ലെ “{0}” മറയ്ക്കും. ഗെയിം വിൻഡോഡ് അല്ലെങ്കിൽ ബോർഡർലെസ് മോഡിൽ പ്രവർത്തിപ്പിക്കുക.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ഒരു പാഡും തിരഞ്ഞെടുത്തിട്ടില്ല. Pads-ൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ പുതിയ പാഡ് ഉപയോഗിച്ച് ഒന്ന് ഉണ്ടാക്കുക.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ഇതുവരെ പാഡുകളില്ല. പുതിയ പാഡ് ഒരു സ്റ്റാർട്ടറിൽ നിന്ന് ഒന്ന് ഉണ്ടാക്കി സ്ക്രീനിൽ ക്രമീകരിക്കുക തുറക്കുന്നു.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>പുതിയ പാഡ്</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ഓരോ പ്രൊഫൈലും സ്വന്തമായത് സൂക്ഷിക്കുന്നു. പുതിയ പാഡ് ഉപയോഗിച്ച് ഉണ്ടാക്കിയ പാഡ് കാണിക്കുന്ന പാഡായി മാറുന്നു.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} കോപ്പി</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>പാഡ് നീക്കം ചെയ്യുക</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” നീക്കം ചെയ്യണോ? ഈ പ്രൊഫൈലുകൾ അത് കാണിക്കുന്നു: {1}. തുടർന്ന് അവ ഒരു പാഡും കാണിക്കില്ല.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>അതാര്യത</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>വിശ്രമാവസ്ഥയിൽ നിയന്ത്രണങ്ങൾ എത്ര കട്ടിയായി കാണുന്നു എന്നത്. അമർത്തിയ നിയന്ത്രണം പൂർണ്ണ ശക്തിയിൽ തെളിയുന്നു.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>പുതിയ പാഡ്, ക്രമീകരിക്കുക എന്നിവ പുതിയ സ്റ്റിക്കുകൾക്കും ഡി-പാഡുകൾക്കും ഇവ നൽകുന്നു. സ്ഥാപിച്ച നിയന്ത്രണം സ്വന്തമായത് സൂക്ഷിക്കുന്നു, അത് ക്രമീകരിക്കുക മാറ്റുന്നു.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>പാഡ് [ഉപകരണങ്ങൾ] പേജിലെ ടച്ച് കൺട്രോളർ വരിയാണ്, ഏതൊരു കൺട്രോളറിനെയും പോലെ മാപ്പ് ചെയ്യാം.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ടച്ച് കൺട്രോളർ ടോഗിൾ ചെയ്യുക, ടച്ച് കൺട്രോളർ പാഡ് കാണിക്കുക, ടച്ച് കൺട്രോളർ (അമർത്തിപ്പിടിക്കുമ്പോൾ) എന്നിവ കൺട്രോളറിലെ [മാക്രോകൾ &amp; മെനുകൾ] വിഭാഗത്തിലെ ഘട്ടങ്ങളാണ്.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>വിൻഡോഡ്, ബോർഡർലെസ് ഗെയിമുകൾക്ക് മുകളിൽ പാഡ് കാണിക്കും. എക്സ്ക്ലൂസീവ് ഫുൾ സ്ക്രീനിലുള്ള ഗെയിം അതിനെ മറയ്ക്കും, അതിനാൽ ഗെയിം വിൻഡോഡ് അല്ലെങ്കിൽ ബോർഡർലെസ് മോഡിൽ പ്രവർത്തിപ്പിക്കുക.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ടച്ച് ഏരിയ</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ടച്ച്</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>മറയ്ക്കുക</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>പാഡ് മാറ്റുക</value></data>
 </root>

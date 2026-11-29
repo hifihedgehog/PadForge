@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>ગેમ મોડ્સમાંથી ટ્રિગર અને લાઇટ ઇફેક્ટ લો.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>રમતી વખતે મેનૂ, લેયર, પ્રોફાઇલ સ્વિચ અને ઉપકરણ જોડાણો બતાવો.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation ટચપેડ ગેમ માટે ઑન-સ્ક્રીન ટચ સપાટી.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>તમે બનાવેલું કંટ્રોલર, ટચ સ્ક્રીન પર ગેમની ઉપર દેખાય છે.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>અન્ય વિન્ડોની ઉપર ચિત્ર, ટાઇમર કે ઘડિયાળ.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ગેમ પર તમારો પોતાનો ક્રોસહેર.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ઝૂમ લેન્સ, આખી સ્ક્રીનનું ઝૂમ અથવા સ્પૉટલાઇટ.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>ઘેરાશ</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows એ મેગ્નિફાયર શરૂ કર્યું નહીં.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>લેન્સ અને સ્પૉટલાઇટ વિન્ડો અને બૉર્ડરલેસ ગેમ પર દેખાય છે અને ક્લિક તેમાંથી પસાર થઈ જાય છે. ફુલ સ્ક્રીન Windowsના ફુલ સ્ક્રીન મેગ્નિફાયર વડે આખા ડેસ્કટૉપને ઝૂમ કરે છે. મેક્રો મેગ્નિફાયરને બતાવી કે છુપાવી શકે છે, અથવા ફક્ત પકડી રાખો ત્યાં સુધી બતાવી શકે છે.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>તમે બનાવેલું પૅડ, ટચ સ્ક્રીન પર ગેમની ઉપર. તેના કંટ્રોલ કોઈ પણ કંટ્રોલરની જેમ મેપ થાય છે.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>ટચ કંટ્રોલર બતાવો</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ઓટોમેશન</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>બહારના પ્રોગ્રામને મંજૂરી આપો</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>પ્રોગ્રામ શું કરી શકે</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>અપારદર્શકતા</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>સ્થાન રીસેટ કરો</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>ખેંચવા માટે જમણું ક્લિક કરીને પકડી રાખો</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ટચ કંટ્રોલર</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>સંપૂર્ણ ગેમપૅડ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>રેસિંગ પૅડ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>કોઈ ઉપકરણ નથી</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5865,6 +5871,17 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>પાસવર્ડ</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>મેગ્નિફાયર (પકડી રાખતી વખતે)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>આ મેક્રો પકડી રાખો ત્યાં સુધી મેગ્નિફાયર બતાવે છે, સાઇટ્સ ઉપર લઈને નિશાન લેવા માટે. તેને મેગ્નિફાયર પેજ પર સેટ કરો.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>ટચ કંટ્રોલર ટૉગલ કરો</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>ઉપયોગમાં હોય તે પ્રોફાઇલમાં ટચ કંટ્રોલર ચાલુ કે બંધ કરે છે. તેને ટચ કંટ્રોલર પેજ પર સેટ કરો.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>ટચ કંટ્રોલર પૅડ બતાવો</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>ટચ કંટ્રોલર પર પૅડ બતાવે છે અને તેને ચાલુ કરે છે: નામવાળું પૅડ, આગલું પૅડ અથવા પાછલું પૅડ.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>ટચ કંટ્રોલર પૅડ બતાવો: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>નામથી પૅડ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>આગલું પૅડ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>પાછલું પૅડ</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ટચ કંટ્રોલર (પકડી રાખતી વખતે)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>આ મેક્રો પકડી રાખો ત્યાં સુધી ટચ કંટ્રોલરનું પૅડ બતાવે છે. તેને ટચ કંટ્રોલર પેજ પર સેટ કરો.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ગોઠવો</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ક્લિંગોન અને સિન્ડારિન સંદર્ભો</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ક્લિંગોન અને સિન્ડારિન અનુવાદોના શબ્દો klingon-assistant-data (Apache-2.0), boQwI' પાછળનો શબ્દકોશ, અને Eldamo (CC BY 4.0), Paul Strack નો એલ્વિશ શબ્દકોશ સાથે ચકાસેલા છે. માત્ર શબ્દકોશ ડેટા, તેમાંનું કંઈ આવતું નથી.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>તે ફાઇલ PadForge થીમ નથી.</value></data>
@@ -6250,4 +6267,22 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>પ્રોસેસર</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>એન્જિન શરૂ થાય ત્યારે આ PC નો સમય માપવામાં આવે છે.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>સૌથી ધીમું સ્તર પણ આ PC પર વધુ લે છે, તેથી તે સૌથી ધીમું સ્તર પસંદ કરે છે.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>એક્સક્લૂઝિવ ફુલ સ્ક્રીનમાં ગેમ {1} પર “{0}” છુપાવી દે છે. ગેમને વિન્ડો અથવા બૉર્ડરલેસ મોડમાં ચલાવો.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>કોઈ પૅડ પસંદ કર્યું નથી. Pads હેઠળ એક પસંદ કરો અથવા નવું પૅડમાંથી બનાવો.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>હજી કોઈ પૅડ નથી. નવું પૅડ સ્ટાર્ટરમાંથી એક બનાવે છે અને સ્ક્રીન પર ગોઠવો ખોલે છે.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>નવું પૅડ</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>દરેક પ્રોફાઇલ પોતાનું રાખે છે. નવું પૅડથી બનાવેલું પૅડ બતાવાતું પૅડ બની જાય છે.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} કૉપી</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>પૅડ દૂર કરો</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” દૂર કરવું છે? આ પ્રોફાઇલ તેને બતાવે છે: {1}. પછી તેમાં કોઈ પૅડ દેખાશે નહીં.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>અપારદર્શકતા</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>આરામની સ્થિતિમાં કંટ્રોલ કેટલા ઘટ્ટ દેખાય છે. દબાવેલું કંટ્રોલ પૂરા તેજથી ચમકે છે.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>નવું પૅડ અને ગોઠવો નવી સ્ટિક અને D-pad ને આ આપે છે. મૂકેલું કંટ્રોલ પોતાનું રાખે છે, જે ગોઠવો બદલે છે.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>પૅડ એ [ઉપકરણો] પરની ટચ કંટ્રોલર પંક્તિ છે, કોઈ પણ કંટ્રોલરની જેમ મેપ થાય છે.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ટચ કંટ્રોલર ટૉગલ કરો, ટચ કંટ્રોલર પૅડ બતાવો અને ટચ કંટ્રોલર (પકડી રાખતી વખતે) કંટ્રોલરના [મેક્રો અને મેનૂ] માંના પગલાં છે.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>પૅડ વિન્ડો અને બૉર્ડરલેસ ગેમ પર દેખાય છે. એક્સક્લૂઝિવ ફુલ સ્ક્રીનમાં ગેમ તેને છુપાવી દે છે, તેથી ગેમને વિન્ડો અથવા બૉર્ડરલેસ મોડમાં ચલાવો.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ટચ એરિયા</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ટચ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>છુપાવો</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>પૅડ બદલો</value></data>
 </root>

@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Derbyniwch effeithiau sbardun a golau gan fodiau gêm.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Dangoswch ddewislenni, haenau, newidiadau proffil a chysylltiadau dyfeisiau wrth i chi chwarae.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Arwyneb cyffwrdd ar y sgrin ar gyfer gemau pad cyffwrdd PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Rheolydd rydych chi'n ei adeiladu, wedi'i dynnu dros y gêm ar sgrin gyffwrdd.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Llun, amserydd neu gloc uwchben ffenestri eraill.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Eich croesflew eich hun dros gêm.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Lens chwyddo, chwyddo sgrin lawn neu sbotolau.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tywyllwch</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Ni wnaeth Windows gychwyn y chwyddwr.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Mae'r lens a'r sbotolau yn dangos dros gemau ffenestr a gemau heb ymyl, ac mae clicio'n mynd drwyddynt. Mae Sgrin Lawn yn chwyddo'r bwrdd gwaith cyfan gyda chwyddwr sgrin lawn Windows. Gall macro ddangos neu guddio'r chwyddwr, neu ei ddangos dim ond tra bydd yn cael ei ddal.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad rydych chi'n ei adeiladu, dros y gêm ar sgrin gyffwrdd. Mae ei reolyddion yn mapio fel unrhyw reolydd.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Dangos Rheolydd Cyffwrdd</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomeiddio</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Caniatáu Rhaglenni Allanol</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Beth y Caiff Rhaglenni ei Wneud</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Didreiddedd</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Ailosod y Safle</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Cliciwch ar y dde a daliwch i lusgo</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Rheolydd Cyffwrdd</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad Llawn</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad Rasio</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Dim dyfais</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5839,6 +5845,17 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Cyfrinair</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Chwyddwr (Tra'n Cael ei Ddal)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Yn dangos y chwyddwr tra bydd y macro hwn yn cael ei ddal, ar gyfer anelu drwy'r cwmpas. Gosodwch ef ar dudalen y Chwyddwr.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Toglo Rheolydd Cyffwrdd</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Yn troi'r Rheolydd Cyffwrdd ymlaen neu i ffwrdd yn y proffil sy'n cael ei ddefnyddio. Gosodwch ef ar dudalen y Rheolydd Cyffwrdd.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Dangos Pad Rheolydd Cyffwrdd</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Yn dangos pad ar y Rheolydd Cyffwrdd ac yn ei droi ymlaen: y pad o enw, y pad nesaf neu'r un blaenorol.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Dangos Pad Rheolydd Cyffwrdd: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad yn ôl Enw</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad Nesaf</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad Blaenorol</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Rheolydd Cyffwrdd (Tra'n Cael ei Ddal)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Yn dangos pad y Rheolydd Cyffwrdd tra bydd y macro hwn yn cael ei ddal. Gosodwch ef ar dudalen y Rheolydd Cyffwrdd.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Trefnu</value></data>
   <data name="About_SteeringRefs" xml:space="preserve"><value>Cyfeiriadau teimlad llywio</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Nid yw'r ffeil honno'n thema PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>Ni all PadForge ddarllen y ffeil honno.</value></data>
@@ -6223,4 +6240,22 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesydd</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Amserir y PC hwn pan fydd yr injan yn cychwyn.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Mae hyd yn oed y lefel arafaf yn cymryd mwy ar y PC hwn, felly mae'n dewis yr arafaf.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mae gêm sgrin lawn neilltuedig yn cuddio “{0}” ar {1}. Rhedwch y gêm mewn ffenestr neu heb ymyl.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nid oes pad wedi'i ddewis. Dewiswch un o dan Pads, neu gwnewch un gyda Pad Newydd.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Dim padiau eto. Mae Pad Newydd yn gwneud un o fan cychwyn ac yn agor Trefnu ar y sgrin.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad Newydd</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Mae gan bob proffil ei un ei hun. Mae pad a wneir gyda Pad Newydd yn dod yn y pad a ddangosir.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Copi o {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tynnu Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tynnu “{0}”? Mae'r proffiliau hyn yn ei ddangos: {1}. Yna ni fyddant yn dangos pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Didreiddedd</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Pa mor solet yw'r rheolyddion pan fyddant yn llonydd. Mae rheolydd wedi'i wasgu yn goleuo'n llawn.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Mae Pad Newydd a Trefnu yn rhoi'r rhain i ffyn a D-pads newydd. Mae rheolydd a osodwyd yn cadw ei rai ei hun, a Trefnu sy'n eu newid.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Y pad yw'r rhes Rheolydd Cyffwrdd ar [Dyfeisiau], wedi'i fapio fel unrhyw reolydd.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Mae Toglo Rheolydd Cyffwrdd, Dangos Pad Rheolydd Cyffwrdd a Rheolydd Cyffwrdd (Tra'n Cael ei Ddal) yn gamau yn [Macros a Dewislenni] rheolydd.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Mae'r pad yn dangos dros gemau ffenestr a gemau heb ymyl. Mae gêm sgrin lawn neilltuedig yn ei guddio, felly rhedwch hi mewn ffenestr neu heb ymyl.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Ardal Gyffwrdd</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Cyffwrdd</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Cuddio</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Newid Pad</value></data>
 </root>

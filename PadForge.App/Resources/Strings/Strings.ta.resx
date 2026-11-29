@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>கேம் மோட்களிலிருந்து டிரிகர் மற்றும் ஒளி விளைவுகளைப் பெறவும்.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>விளையாடும்போது மெனுக்கள், அடுக்குகள், சுயவிவர மாற்றங்கள், சாதன இணைப்புகளைக் காட்டவும்.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation டச்பேட் கேம்களுக்கான திரைமேல் தொடு பரப்பு.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>நீங்கள் உருவாக்கும் கண்ட்ரோலர், தொடுதிரையில் விளையாட்டின் மேல் வரையப்படும்.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>மற்ற சாளரங்களுக்கு மேலே ஒரு படம், டைமர் அல்லது கடிகாரம்.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ஒரு விளையாட்டின் மேல் உங்கள் சொந்தக் குறுக்குக்கோடு.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ஒரு பெரிதாக்கும் லென்ஸ், முழுத்திரை பெரிதாக்கம் அல்லது ஒரு ஒளிக்குவியல்.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>இருள் அளவு</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows பெரிதாக்கியைத் தொடங்கவில்லை.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>லென்ஸும் ஒளிக்குவியலும் சாளர மற்றும் எல்லையற்ற முறை விளையாட்டுகளின் மேல் தெரியும், கிளிக்குகள் அவற்றின் வழியாகச் செல்லும். முழுத்திரை முறை, Windows இன் முழுத்திரை பெரிதாக்கியால் முழு டெஸ்க்டாப்பையும் பெரிதாக்கும். ஒரு மேக்ரோ பெரிதாக்கியைக் காட்டவோ மறைக்கவோ முடியும், அல்லது பிடித்திருக்கும்போது மட்டும் காட்ட முடியும்.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>நீங்கள் உருவாக்கும் பேட், தொடுதிரையில் விளையாட்டின் மேல். அதன் கட்டுப்பாடுகள் எந்தக் கண்ட்ரோலரையும் போல மேப் ஆகும்.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>தொடு கண்ட்ரோலரைக் காட்டு</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” பேட் {1} இல் காட்டப்படுகிறது.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” பேட் {1} இல் மறைக்கப்பட்டுள்ளது. கிரிப்பைத் தட்டினால் அது திரும்பும்.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” பேட் {1} இல் ஒழுங்கமைக்கப்படுகிறது.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>பிரத்யேக முழுத்திரையில் உள்ள விளையாட்டு {1} இல் “{0}” பேடை மறைக்கும். விளையாட்டை சாளர அல்லது எல்லையற்ற முறையில் இயக்கவும்.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>பேட் எதுவும் தேர்ந்தெடுக்கப்படவில்லை. பேடுகள் என்பதில் ஒன்றைத் தேர்ந்தெடுக்கவும், அல்லது புதிய பேட் மூலம் ஒன்றை உருவாக்கவும்.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>தேர்ந்தெடுத்த பேட் இல்லை. பேடுகள் என்பதில் வேறொன்றைத் தேர்ந்தெடுக்கவும்.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>எஞ்சின் நிறுத்தப்பட்டுள்ளது. அது தொடங்கும்போது பேட் காட்டப்படும்.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>முதன்மைக் காட்சி</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>காட்சி {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>பேடுகள்</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>இன்னும் பேடுகள் இல்லை. புதிய பேட் ஒரு தொடக்க அமைப்பிலிருந்து ஒன்றை உருவாக்கித் திரையில் ஒழுங்கமை என்பதைத் திறக்கும்.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>புதிய பேட்</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>காட்டப்படும் பேட்</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ஒவ்வொரு சுயவிவரமும் தனக்கானதை வைத்திருக்கும். புதிய பேட் மூலம் உருவாக்கிய பேட் காட்டப்படும் பேடாகும்.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>எதுவுமில்லை</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>அகற்றப்பட்ட பேட்</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>பேடின் பெயர்</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ஒழுங்கமை</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} நகல்</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>பேடை அகற்று</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” அகற்றப்படவா? இந்தச் சுயவிவரங்கள் அதைக் காட்டுகின்றன: {1}. அவை பிறகு எந்தப் பேடையும் காட்டாது.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>தோற்றம்</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ஒளிபுகாமை</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>ஓய்வில் கட்டுப்பாடுகள் எவ்வளவு அடர்த்தியாகத் தெரியும் என்பது. அழுத்தப்பட்ட கட்டுப்பாடு முழு ஒளியுடன் ஒளிரும்.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>செயலற்றிருக்கும்போது மங்கு</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>கடைசித் தொடுதலுக்குப் பிறகு இவ்வளவு நேரத்தில் பேட் மங்கும். முதல் தொடுதல் அதைத் திரும்பக் கொண்டுவரும்.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>மற்றொரு சாதனம் இயங்கும்போது மங்கு</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>அதே மெய்நிகர் கண்ட்ரோலரில் உள்ள மற்றொரு சாதனம், கையடக்கக் கருவியின் உள்ளமைந்த பேட் போன்றது, உள்ளீடு அனுப்பும்போது பேட் மங்கும்.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>அளவு</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>லேபிள்கள்</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>எழுதியபடி</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>எதுவுமில்லை</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>மேப்பிங்கைப் பின்பற்று</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>மேப்பிங்கைப் பின்பற்று என்பது ஒவ்வொரு கட்டுப்பாடும் மேப் ஆன கண்ட்ரோலரில் என்ன செய்கிறது என்பதை, அந்தக் கண்ட்ரோலரின் சொந்தக் குறியீடுகளில் காட்டும்.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>உணர்வு</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>புதிய ஸ்டிக்குகள்</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>மிதக்கும்</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>நிலையான</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>டி-பேட்</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>எட்டு திசை</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>நான்கு திசை</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>புதிய பேடும் ஒழுங்கமை என்பதும் புதிய ஸ்டிக்குகளுக்கும் டி-பேட்களுக்கும் இவற்றைத் தரும். வைக்கப்பட்ட கட்டுப்பாடு தனக்கானதை வைத்திருக்கும், அதை ஒழுங்கமை மாற்றும்.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>பொத்தான்களுக்கு இடையே சறுக்கு</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ஒரு பொத்தானிலிருந்து மற்றொன்றின் மேல் சறுக்கும் கட்டைவிரல் முதலாவதை விட்டு இரண்டாவதை அழுத்தும்.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>அழுத்த ஒலி</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>அழுத்த அதிர்வு</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>அதே மெய்நிகர் கண்ட்ரோலருக்கு ஒதுக்கப்பட்ட அதிர்வு சாதனங்களில், கையடக்கக் கருவியின் உள்ளமைந்த பேட் போன்றவற்றில், ஒரு குறுகிய துடிப்பு.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>காட்சி</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>பதிவுகளிலிருந்து மறை</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>பேட் திரையில் இருக்கும், ஆனால் திரைப்பிடிப்புகள், பதிவுகள், ஸ்ட்ரீம்களில் இடம்பெறாது.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows சைகைகள்</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>தொடு அமைப்புகளைத் திற</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows இன் மூன்று மற்றும் நான்கு விரல் சைகைகள் ஒவ்வொரு சாளரத்தின் மேலும் செயல்படும், பேடின் மேலும். அவற்றை Windows இன் தொடு அமைப்புகளில் அணைக்கவும். தொடக்க அமைப்புகள் கட்டுப்பாடுகளைத் திரையின் இடது வலது ஓரங்களிலிருந்து விலக்கி வைக்கின்றன, அங்கு Windows ஓரச் சறுக்கல்களை எடுத்துக்கொள்ளும்.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>பேட் என்பது [சாதனங்கள்] பக்கத்தில் உள்ள தொடு கண்ட்ரோலர் வரிசை, எந்தக் கண்ட்ரோலரையும் போல மேப் ஆகும்.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>தொடு கண்ட்ரோலரை நிலைமாற்று, தொடு கண்ட்ரோலர் பேடைக் காட்டு, தொடு கண்ட்ரோலர் (பிடித்திருக்கும்போது) ஆகியவை கட்டுப்படுத்தியின் [மேக்ரோக்கள் &amp; மெனுக்கள்] பிரிவில் உள்ள படிகள்.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>பேட் சாளர மற்றும் எல்லையற்ற முறை விளையாட்டுகளின் மேல் தெரியும். பிரத்யேக முழுத்திரையில் உள்ள விளையாட்டு அதை மறைக்கும், எனவே விளையாட்டை சாளர அல்லது எல்லையற்ற முறையில் இயக்கவும்.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>தானியக்கம்</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>வெளிப்புற நிரல்களை அனுமதி</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>நிரல்கள் செய்யக்கூடியவை</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>ஒளிபுகாமை</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>இருப்பிடத்தை மீட்டமை</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>இழுக்க, வலது கிளிக் செய்து பிடித்திருக்கவும்</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>தொடு கண்ட்ரோலர்</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>முழு கேம்பேட்</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ரேசிங் பேட்</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>கையடக்க பேட்</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>தொடு பரப்பு</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>தொடு</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>மறை</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>பேடை மாற்று</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>சாதனம் இல்லை</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>பெரிதாக்கியை நிலைமாற்று</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>பெரிதாக்கி (பிடித்திருக்கும்போது)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>இந்த மேக்ரோ பிடிக்கப்பட்டிருக்கும்போது பெரிதாக்கியைக் காட்டும், இலக்கைக் குறிபார்க்க உதவும். அதை நீட்டிப்புகளின் பெரிதாக்கி பக்கத்தில் அமைக்கவும்.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>தொடு கண்ட்ரோலரை நிலைமாற்று</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>பயன்பாட்டில் உள்ள சுயவிவரத்தில் தொடு கண்ட்ரோலரை இயக்கும் அல்லது அணைக்கும். அதைத் தொடு கண்ட்ரோலர் பக்கத்தில் அமைக்கவும்.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>தொடு கண்ட்ரோலர் பேடைக் காட்டு</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>தொடு கண்ட்ரோலரில் ஒரு பேடைக் காட்டி அதை இயக்கும்: பெயர் கொண்ட பேட், அடுத்த பேட் அல்லது முந்தைய பேட்.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>தொடு கண்ட்ரோலர் பேடைக் காட்டு: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>பெயரால் பேட்</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>அடுத்த பேட்</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>முந்தைய பேட்</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>தொடு கண்ட்ரோலர் (பிடித்திருக்கும்போது)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>இந்த மேக்ரோ பிடிக்கப்பட்டிருக்கும்போது தொடு கண்ட்ரோலரின் பேடைக் காட்டும். அதைத் தொடு கண்ட்ரோலர் பக்கத்தில் அமைக்கவும்.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ஒழுங்கமை</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>பொத்தான்கள்</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>ஸ்டிக்குகள்</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>இடது ஸ்டிக்</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>வலது ஸ்டிக்</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>டிரிக்கர்கள்</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>இந்தக் கருவிகளை நகர்த்து</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>கட்டம்</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>தானாகப் பொருத்து</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>இந்தத் திரைக்கான சொந்த அமைப்பை நீக்கி, திரையை மறுபக்கம் பிடிப்பதற்காக உருவாக்கிய அமைப்பிலிருந்து பேடை இங்கே பொருத்தும்.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>முடிந்தது</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>வட்டம்</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>மாத்திரை</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>சறுக்கு</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>அழுத்து</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>லேபிள்</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>இந்தத் திரைக்குப் பொருத்தப்பட்டது. இங்கே ஒழுங்கமைக்க ஒரு கட்டுப்பாட்டை நகர்த்தவும்.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>முதலில் குறைந்தது ஒரு கட்டுப்பாட்டைச் சேர்க்கவும்.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ஒரு பேடில் அதிகபட்சம் {0} கட்டுப்பாடுகள் இருக்கலாம்.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>பேட் சேமிக்கப்படவில்லை.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} படங்களைக் காட்டு: {1} × {2} ms, அடுத்த காட்டு அல்லது பயன்முறை மேக்ரோ வரை</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>சுயவிவரத்தை இறக்குமதி செய்</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, ஒரு {1} கோப்பு.</value></data>

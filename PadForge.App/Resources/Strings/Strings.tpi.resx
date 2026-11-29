@@ -2773,4 +2773,18 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge i no painim Python: i no gat wanpela i rejista, i instol long Microsoft Store, i stap long lis bilong py launcher o long PATH bilong yu.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>I no gat Python PadForge i painim i bekim insait long {0} sekon.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ran i no givim as PadForge i save long en.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Yu no makim wanpela pad. Makim wanpela long Pads, o wokim wanpela long Nupela pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>I no gat pad yet. Nupela pad i wokim wanpela long wanpela stata na i opim Arrange long skrin.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nupela pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Wanwan profail i holim pad bilong em yet. Pad yu wokim long Nupela pad i kamap pad ol i soim.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Rausim pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Rausim “{0}”? Ol dispela profail i soim em: {1}. Bihain ol i no soim wanpela pad.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nupela pad na Arrange i givim ol dispela long ol nupela stik na D-pad. Wanpela kontrol yu putim pinis i holim bilong em yet, na Arrange i senisim.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad em i lain Touch Controller long [Ol masin], na yu mapim em olsem olgeta kontrola.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad na Touch Controller (While Held) em ol step long [Ol makro na menu] bilong wanpela kontrola.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Ful gempad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad bilong resis</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Senisim pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Neks pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad bipo</value></data>
 </root>

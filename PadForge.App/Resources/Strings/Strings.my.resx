@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>ဂိမ်းမော့ဒ်များမှ ထရီဂါနှင့် အလင်း အကျိုးသက်ရောက်မှုများကို ယူပါ။</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>သင် ကစားနေစဉ် မီနူးများ၊ အလွှာများ၊ ပရိုဖိုင် ပြောင်းခြင်းများနှင့် စက်ပစ္စည်း ချိတ်ဆက်မှုများကို ပြပါ။</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation တာ့ချ်ပက် ဂိမ်းများအတွက် မျက်နှာပြင်ပေါ်ရှိ ထိတွေ့မျက်နှာပြင်။</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>သင်ကိုယ်တိုင် တည်ဆောက်ပြီး ထိတွေ့ဖန်သားပြင်ပေါ်ရှိ ဂိမ်း၏ အပေါ်တွင် ဆွဲပြသော ကွန်ထရိုလာ။</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>အခြားဝင်းဒိုးများ၏ အပေါ်တွင် ပုံ၊ အချိန်တိုင်းကိရိယာ သို့မဟုတ် နာရီ။</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ဂိမ်းတစ်ခု၏ အပေါ်တွင် သင့်ကိုယ်ပိုင် ချိန်ရွယ်အမှတ်။</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ချဲ့ကြည့်မှန်ဘီလူး၊ ဖန်သားပြင်အပြည့် ချဲ့ကြည့်ခြင်း သို့မဟုတ် မီးမောင်း။</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>မှောင်မှု</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows က ချဲ့ကြည့်ကိရိယာကို မစတင်ခဲ့ပါ။</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>မှန်ဘီလူးနှင့် မီးမောင်းသည် ဝင်းဒိုးမုဒ်နှင့် နယ်စပ်မဲ့မုဒ် ဂိမ်းများ၏ အပေါ်တွင် ပေါ်ပြီး ကလစ်များသည် ၎င်းတို့ကို ဖြတ်သွားသည်။ “ဖန်သားပြင်အပြည့်” သည် Windows ၏ ဖန်သားပြင်အပြည့် ချဲ့ကြည့်ကိရိယာဖြင့် ဒက်စ်တော့တစ်ခုလုံးကို ချဲ့သည်။ မက်ခရိုတစ်ခုသည် ချဲ့ကြည့်ကိရိယာကို ပြနိုင်၊ ဖျောက်နိုင် သို့မဟုတ် ဖိထားစဉ်သာ ပြနိုင်သည်။</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>ထိတွေ့ဖန်သားပြင်ပေါ်ရှိ ဂိမ်း၏ အပေါ်တွင် ပြသော သင်ကိုယ်တိုင် တည်ဆောက်သည့် ပက်ဒ်။ ၎င်း၏ ထိန်းချုပ်ကွက်များကို အခြားကွန်ထရိုလာများကဲ့သို့ မက်ပ်လုပ်နိုင်သည်။</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာကို ပြရန်</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>အလိုအလျောက်လုပ်ဆောင်ခြင်း</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>ပြင်ပပရိုဂရမ်များကို ခွင့်ပြုရန်</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ပရိုဂရမ်များ လုပ်ခွင့်ရှိသည့်အရာ</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>အလင်းမပေါက်မှု</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>နေရာကို ပြန်လည်သတ်မှတ်ရန်</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>ဆွဲရွှေ့ရန် ညာကလစ်နှိပ်ပြီး ဖိထားပါ</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ဂိမ်းပက်ဒ် အပြည့်အစုံ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ကားပြိုင် ပက်ဒ်</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>စက်ပစ္စည်း မရှိ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5864,6 +5870,17 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>စကားဝှက်</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>ချဲ့ကြည့်ကိရိယာ (ဖိထားစဉ်)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>ပစ်မှတ်ချိန်ရန် ဤမက်ခရိုကို ဖိထားစဉ် ချဲ့ကြည့်ကိရိယာကို ပြသည်။ “ချဲ့ကြည့်ကိရိယာ” စာမျက်နှာတွင် သတ်မှတ်ပါ။</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ အဖွင့်အပိတ်</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>အသုံးပြုနေသော ပရိုဖိုင်တွင် ထိတွေ့ ကွန်ထရိုလာကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။ “ထိတွေ့ ကွန်ထရိုလာ” စာမျက်နှာတွင် သတ်မှတ်ပါ။</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ ပက်ဒ်ကို ပြရန်</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာပေါ်တွင် ပက်ဒ်တစ်ခုကို ပြပြီး ၎င်းကို ဖွင့်သည်: အမည်ပေးထားသော ပက်ဒ်၊ နောက်ပက်ဒ် သို့မဟုတ် ယခင်ပက်ဒ်။</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ ပက်ဒ်ကို ပြရန်: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>အမည်ဖြင့် ပက်ဒ်</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>နောက်ပက်ဒ်</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>ယခင်ပက်ဒ်</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ (ဖိထားစဉ်)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ဤမက်ခရိုကို ဖိထားစဉ် ထိတွေ့ ကွန်ထရိုလာ၏ ပက်ဒ်ကို ပြသည်။ “ထိတွေ့ ကွန်ထရိုလာ” စာမျက်နှာတွင် သတ်မှတ်ပါ။</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>နေရာချရန်</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ကလင်ဂွန်နှင့် စင်ဒါရင် ကိုးကားချက်များ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ကလင်ဂွန်နှင့် စင်ဒါရင် ဘာသာပြန်ချက်များ၏ စကားလုံးများကို boQwI' ၏ နောက်ကွယ်ရှိ အဘိဓာန် klingon-assistant-data (Apache-2.0) နှင့် Paul Strack ၏ အဲလ်ဗ် ဝေါဟာရစာရင်း Eldamo (CC BY 4.0) တို့နှင့် တိုက်ဆိုင်စစ်ဆေးထားသည်။ အဘိဓာန်ဒေတာအဖြစ်သာ၊ မည်သည့်အပိုင်းမျှ မပါဝင်ပါ။</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ထိုဖိုင်သည် PadForge သီမ် မဟုတ်ပါ။</value></data>
@@ -6249,4 +6266,22 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ပရိုဆက်ဆာ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>အင်ဂျင် စတင်သည့်အခါ ဤ PC ကို အချိန်တိုင်းသည်။</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>အနှေးဆုံး အဆင့်ပင်လျှင် ဤ PC ပေါ်တွင် ထိုပမာဏထက် ပို၍ ယူသဖြင့် အနှေးဆုံး အဆင့်ကို ရွေးသည်။</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>သီးသန့် ဖန်သားပြင်အပြည့်မုဒ်ရှိ ဂိမ်းက {1} ပေါ်ရှိ “{0}” ကို ဖုံးကွယ်ထားသည်။ ဂိမ်းကို ဝင်းဒိုးမုဒ် သို့မဟုတ် နယ်စပ်မဲ့မုဒ်ဖြင့် ဖွင့်ပါ။</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ပက်ဒ် ရွေးထားခြင်း မရှိပါ။ Pads အောက်တွင် တစ်ခု ရွေးပါ သို့မဟုတ် ပက်ဒ်အသစ်ဖြင့် တစ်ခု ပြုလုပ်ပါ။</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ပက်ဒ် မရှိသေးပါ။ ပက်ဒ်အသစ်သည် အစပြုပုံစံတစ်ခုမှ ပက်ဒ်တစ်ခု ပြုလုပ်ပြီး ဖန်သားပြင်ပေါ်တွင် နေရာချရန် ကို ဖွင့်သည်။</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ပက်ဒ်အသစ်</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ပရိုဖိုင်တစ်ခုစီသည် ၎င်း၏ ကိုယ်ပိုင်ပက်ဒ်ကို သိမ်းထားသည်။ ပက်ဒ်အသစ်ဖြင့် ပြုလုပ်သော ပက်ဒ်သည် ပြသမည့် ပက်ဒ် ဖြစ်လာသည်။</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} မိတ္တူ</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ပက်ဒ်ကို ဖယ်ရှား</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ကို ဖယ်ရှားမလား။ ဤပရိုဖိုင်များက ၎င်းကို ပြသည်: {1}။ ထို့နောက် ၎င်းတို့သည် မည်သည့် ပက်ဒ်ကိုမျှ မပြတော့ပါ။</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>အလင်းမပေါက်မှု</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>မထိထားချိန်တွင် ထိန်းချုပ်ကွက်များ မည်မျှ ထင်ရှားသည်။ နှိပ်ထားသော ထိန်းချုပ်ကွက်သည် အပြည့်အဝ လင်းသည်။</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ပက်ဒ်အသစ်နှင့် နေရာချရန် တို့သည် စတစ်နှင့် D-Pad အသစ်များကို ဤတန်ဖိုးများ ပေးသည်။ နေရာချပြီးသော ထိန်းချုပ်ကွက်သည် ၎င်း၏ ကိုယ်ပိုင်တန်ဖိုးများကို ထိန်းထားပြီး ၎င်းတို့ကို နေရာချရန် တွင် ပြောင်းနိုင်သည်။</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>ပက်ဒ်သည် [စက်ပစ္စည်းများ] ရှိ ထိတွေ့ ကွန်ထရိုလာ အတန်း ဖြစ်ပြီး အခြားကွန်ထရိုလာများကဲ့သို့ မက်ပ်လုပ်သည်။</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ထိတွေ့ ကွန်ထရိုလာ အဖွင့်အပိတ်၊ ထိတွေ့ ကွန်ထရိုလာ ပက်ဒ်ကို ပြရန်နှင့် ထိတွေ့ ကွန်ထရိုလာ (ဖိထားစဉ်) တို့သည် ကွန်ထရိုလာ၏ [မက်ခရိုနှင့် မီနူးများ] ရှိ အဆင့်များ ဖြစ်သည်။</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ပက်ဒ်သည် ဝင်းဒိုးမုဒ်နှင့် နယ်စပ်မဲ့မုဒ် ဂိမ်းများ၏ အပေါ်တွင် ပေါ်သည်။ သီးသန့် ဖန်သားပြင်အပြည့်မုဒ်ရှိ ဂိမ်းက ၎င်းကို ဖုံးကွယ်သောကြောင့် ဂိမ်းကို ဝင်းဒိုးမုဒ် သို့မဟုတ် နယ်စပ်မဲ့မုဒ်ဖြင့် ဖွင့်ပါ။</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ထိတွေ့ဧရိယာ</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ထိ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ဖျောက်</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ပက်ဒ်ပြောင်း</value></data>
 </root>

@@ -1861,4 +1861,8 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Mayong nahahanap na Python an PadForge: mayong nakarehistro, naka-install hale sa Microsoft Store, nakalista sa py launcher o nasa saimong PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Mayong Python na nahanap kan PadForge an nakasimbag sa laog nin {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Mayong itinaong rason an pagpadalagan na aram kan PadForge.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Hal-on an pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Hal-on an “{0}”? Ipinapahiling ini kan mga profile na ini: {1}. Mayo na nin pad na ipapahiling sinda.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>An pad iyo an Touch Controller na hilera sa [Mga device], na naka-map arog kan ano man na controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>An Toggle Touch Controller, Show Touch Controller Pad asin Touch Controller (While Held) mga hakbang sa [Mga macro asin menu] kan sarong controller.</value></data>
 </root>

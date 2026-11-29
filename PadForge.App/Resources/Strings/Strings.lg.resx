@@ -1336,4 +1336,8 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge tezudde Python: tewali ewandiisiddwa, eteekeddwamu okuva mu Microsoft Store, eri ku lukalala lwa py launcher oba ku PATH yo.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Tewali Python PadForge gye yazudde eyaddamu mu sikonda {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Okudduka tekwawa nsonga PadForge gy'emanyi.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ggyawo Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Ggyawo “{0}”? Profiles zino zigiraga: {1}. Oluvannyuma teziraga pad yonna.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ye lunyiriri lwa Touch Controller ku [Ebyuma], era etekebwako nga controller endala yonna.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ne Touch Controller (While Held) mitendera mu kitundu kya [Macros &amp; Menus] ekya controller.</value></data>
 </root>

@@ -426,6 +426,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Priimkite gaidukų ir šviesos efektus iš žaidimų modifikacijų.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Rodykite meniu, sluoksnius, profilių perjungimus ir įrenginių prisijungimus žaidžiant.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Ekrane rodomas jutiklinis paviršius „PlayStation“ jutiklinio skydelio žaidimams.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Jūsų sukurtas valdiklis, rodomas virš žaidimo jutikliniame ekrane.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Paveikslėlis, laikmatis ar laikrodis virš kitų langų.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Jūsų pačių taikiklis virš žaidimo.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Didinamasis lęšis, viso ekrano didinimas ar prožektorius.</value></data>
@@ -553,6 +554,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tamsumas</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows nepaleido didintuvo.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lęšis ir prožektorius rodomi virš langų režimu ir be rėmelių veikiančių žaidimų, o spustelėjimai pro juos praeina. Visas ekranas priartina visą darbalaukį naudodamas Windows viso ekrano didintuvą. Makrokomanda gali parodyti ar paslėpti didintuvą arba rodyti jį tik kol laikoma.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Jūsų sukurtas pultelis virš žaidimo jutikliniame ekrane. Jo valdymo elementai priskiriami kaip bet kurio valdiklio.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Rodyti jutiklinį valdiklį</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizavimas</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Leisti išorines programas</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ką programos gali daryti</value></data>
@@ -968,6 +971,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Nepermatomumas</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Nustatyti padėtį iš naujo</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Norėdami vilkti, spustelėkite dešiniuoju pelės mygtuku ir laikykite</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Jutiklinis valdiklis</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Pilnas pultelis</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Lenktynių pultelis</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Nėra įrenginio</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5866,6 +5872,17 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Slaptažodis</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Didintuvas (kol laikoma)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Rodo didintuvą, kol ši makrokomanda laikoma, taikymuisi per taikiklį. Nustatykite jį puslapyje „Didintuvas“.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Rodyti / slėpti jutiklinį valdiklį</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Įjungia arba išjungia jutiklinį valdiklį naudojamame profilyje. Nustatykite jį puslapyje „Jutiklinis valdiklis“.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Rodyti jutiklinio valdiklio pultelį</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Parodo pultelį jutiklinio valdiklio ekrane ir jį įjungia: pultelį pagal pavadinimą, kitą arba ankstesnį pultelį.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Rodyti jutiklinio valdiklio pultelį: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pultelis pagal pavadinimą</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Kitas pultelis</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Ankstesnis pultelis</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Jutiklinis valdiklis (kol laikoma)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Rodo jutiklinio valdiklio pultelį, kol ši makrokomanda laikoma. Nustatykite jį puslapyje „Jutiklinis valdiklis“.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Išdėstyti</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Kreivė</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Perjungimo sluoksniai</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Apversta</value></data>
@@ -6255,4 +6272,22 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesorius</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Šis kompiuteris bus išmatuotas, kai variklis pasileis.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Net lėčiausias lygis šiame kompiuteryje reikalauja daugiau, todėl parenkamas lėčiausias.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Žaidimas išskirtiniu viso ekrano režimu slepia „{0}“ (ekranas: {1}). Paleiskite žaidimą lango arba be rėmelių režimu.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nepasirinktas joks pultelis. Pasirinkite jį kortelėje „Pads“ arba sukurkite naują per „Naujas pultelis“.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Pultelių dar nėra. „Naujas pultelis“ sukuria jį iš ruošinio ir ekrane atveria „Išdėstyti“.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Naujas pultelis</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Kiekvienas profilis turi savo. Per „Naujas pultelis“ sukurtas pultelis tampa rodomu pulteliu.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopija</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Pašalinti pultelį</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Pašalinti „{0}“? Šie profiliai jį rodo: {1}. Tada jie nerodys jokio pultelio.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Nepermatomumas</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kiek vientisi valdymo elementai, kai nenaudojami. Paspaustas elementas šviečia visu ryškumu.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>„Naujas pultelis“ ir „Išdėstyti“ naujoms svirtelėms ir kryptiniams mygtukams suteikia šiuos nustatymus. Padėtas valdymo elementas išsaugo savo nustatymus, kuriuos keičia „Išdėstyti“.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pultelis yra eilutė „Jutiklinis valdiklis“ skiltyje [Įrenginiai], priskiriama kaip bet kuris valdiklis.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>„Rodyti / slėpti jutiklinį valdiklį“, „Rodyti jutiklinio valdiklio pultelį“ ir „Jutiklinis valdiklis (kol laikoma)“ yra veiksmai valdiklio skiltyje [Makrokomandos ir meniu].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pultelis rodomas virš langų režimu ir be rėmelių veikiančių žaidimų. Žaidimas išskirtiniu viso ekrano režimu jį slepia, todėl paleiskite jį lango ar be rėmelių režimu.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Jutiklinė sritis</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Jutiklis</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Slėpti</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Keisti pultelį</value></data>
 </root>

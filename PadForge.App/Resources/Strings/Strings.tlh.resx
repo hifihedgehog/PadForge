@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Quj DI'wI'meyvo' chu'wI' tamghay wanI'mey je yIlaj.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>bIQujtaHvIS HIDjolevmey, patlhmey, tu'qom choHmey, jan rar QInmey je yI'ang.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation 'echlet Hab lo'bogh QujmeyvaD jIH Hot 'Ivqong.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>SeHjan DachenmoHbogh, Hot jIHDaq Quj Dung 'anglu'bogh.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>latlh Qorwaghmey Dung, mIllogh, poH ghochwI' pagh tlhaq.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Quj Dung 'uchmeH ghaSwI'lIj.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>jo'meH 'enno, naQ jIH jo'meH Ho'DoS, pagh wovbogh Daq.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>yaH'ach</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>jo'wI' taghpu'be' Windows.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Qorwagh Qujmey Dung, HeH Hutlhbogh Qujmey Dung je 'anglu' 'enno wovmoHwI' je, 'ej bIH lutol rISmey. jIH naQ: Windows jIH naQ jo'wI' lo'mo', De'wI' jIH naQ jo'lu'. jo'wI' 'anglaH ghap So'laH mIw, ghap leQ 'uylu'taHvIS neH 'anglaH.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>'echlet DachenmoHbogh, Hot jIHDaq Quj Dung. SeHwI'meyDaj Danel, latlh SeHjan Danel rur.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>HotmeH SeHjan yI'ang</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>{1}Daq “{0}” 'anglu'taH.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>{1}Daq “{0}” So'lu'pu'. jI'ev DaHotDI', chegh.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1}Daq “{0}” lanlu'taH.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>{1}Daq “{0}” So' jIH naQ neH lo'bogh Quj. QorwaghDaq ghap HeH Hutlhbogh HaStaDaq ghap Quj yIQapmoH.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>'echlet wIvlu'be'. 'echletmeyDaq wa' yIwIv, pagh wa' DachenmoHmeH 'echlet chu' yIlo'.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>'echlet wIvlu'bogh tu'lu'be' DaH. 'echletmeyDaq latlh yIwIv.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>QuQ mevpu'. taghDI' QuQ, 'echlet 'anglu'.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>HaSta wa'DIch</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>HaSta {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>'echletmey</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>'echletmey tu'lu'be' DaH. taghmeH 'echletvo' 'echlet chenmoH 'echlet chu', 'ej jIHDaq yIlan Qorwagh poSmoH.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>'echlet chu'</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>'echlet 'anglu'bogh</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>'echlet 'anglu'bogh ghaj Hoch tu'qom. 'echlet chu' lo'taHvIS 'echlet chenmoHlu'DI', 'echlet 'anglu'bogh moj 'echletvetlh.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>pagh</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>'echlet teqlu'pu'bogh</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>'echlet pong</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>yIlan</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} velqa'</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>'echlet yIteq</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” Dateq'a'? 'oH 'ang tu'qommeyvam: {1}. ghIq 'echlet 'angbe'.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>HaSta</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Dem patlh</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>SeHwI'mey leStaHbogh Sub patlh. SeHwI' 'uylu'bogh HoSchu' wov.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>vangbe'DI' DemchoH</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Qav Hotlu'DI', poHvam nI'pu'DI' DemchoH 'echlet. Hotlu'qa'DI', chegh 'echlet.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>latlh jan QujtaHvIS DemchoH</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>SeHjan velqa' rapDaq latlh jan 'elmoHghach ngeHtaHvIS, DemchoH 'echlet. ghantoH: De'wI'Hom SeHjan.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>tIntaHghach</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>permey</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>ghItlhlu'bogh</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>pagh</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>neltaHghach yItlha'</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>SeHjan nellu'bogh Daq Hoch SeHwI' ta' 'ang neltaHghach yItlha', SeHjanvetlh Deghmey lo'taHvIS.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>jemlu'ghach</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>naQmey chu'</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>'altaH</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ngaQ</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>lurgh 'echlet</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>lurgh chorgh</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>lurgh loS</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>naQmey chu' lurgh 'echletmey chu' je DuHmeyvam nob 'echlet chu' yIlan Qorwagh je. SeHwI' lanlu'pu'bogh DuHmeyDaj pol, 'ej yIlan Qorwagh lo'taHvIS DachoHlaH.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>leQmey joj tlham</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>leQvo' latlh leQDaq tlhamDI' SenwI', leQ wa'DIch 'uyHa' 'ej leQ cha'DIch 'uy.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>'uyDI' wab</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>'uyDI' jelmoHghach</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>ngaj jelmoHghach, SeHjan velqa' rapvaD nobta'lu'bogh jelmoHghach janmeyDaq. ghantoH: De'wI'Hom SeHjan.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>'angmeH Daq</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>HaSta tameyvo' So'</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>jIHDaq ratlh 'echlet, 'ach 'oH lungaSbe' jIH mIlloghmey, HaSta tamey, ghoqchuymey je.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows Sawlaymey</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Hot DuHmey yIpoSmoH</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>wej nItlh loS nItlh je lo'bogh Windows Sawlaymey Qap Hoch Qorwagh Dung, 'echlet Qorwagh Dung je. Windows Hot DuHmeyDaq tIchu'Ha'. jIH poS HeHDaq nIH HeHDaq je SeHwI'mey lanbe' taghmeH 'echletmey, HeHmeyvetlhDaq HeH tlhammey Hev Windows.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>'echlet 'oH [janmey] tenwalDaq HotmeH SeHjan wev'e', 'ej latlh SeHjan rur nellu'.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>SeHjan [mIwmey &amp; HIDjolevmey] 'ay'Daq mIw 'ay'mey bIH: HotmeH SeHjan yIchoH, HotmeH SeHjan 'echlet yI'ang, HotmeH SeHjan ('uylu'taHvIS) je.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Qorwagh Qujmey Dung, HeH Hutlhbogh Qujmey Dung je 'anglu' 'echlet. jIH naQ neH lo'bogh Quj 'oH So'. vaj QorwaghDaq ghap HeH Hutlhbogh HaStaDaq ghap Quj yIQapmoH.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>nIqHom SeH</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Hur nIqHommey tIchaw'</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>nIqHommey ta'laHbogh Dochmey</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Dem patlh</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Daq yImotlhmoH</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>DaHoqmeH, nIH 'eQway' leQ yI'uytaH</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>HotmeH SeHjan</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Quj SeHjan naQ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Do qaD 'echlet</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>De'wI'Hom 'echlet</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Hot Daq</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Hot</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>yISo'</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>'echlet yItam</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>jan tu'lu'be'</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6343,6 +6411,36 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>jo'wI' yIchoH</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>jo'wI' ('uylu'taHvIS)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>mIwvam 'uylu'taHvIS jo'wI' 'ang, puSmeH Qeqlu'DI'. jo'wI' tenwalDaq 'oH yIcher.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>HotmeH SeHjan yIchoH</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>tu'qomDaq lo'lu'taHbogh, HotmeH SeHjan chu' chu'Ha' joq. HotmeH SeHjan tenwalDaq 'oH yIcher.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>HotmeH SeHjan 'echlet yI'ang</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>HotmeH SeHjanDaq 'echlet 'ang 'ej HotmeH SeHjan chu': 'echlet pong ghajbogh, 'echlet veb, 'echlet vorgh joq.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>HotmeH SeHjan 'echlet yI'ang: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>'echlet pong ghajbogh</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>'echlet veb</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>'echlet vorgh</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>HotmeH SeHjan ('uylu'taHvIS)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>mIwvam 'uylu'taHvIS HotmeH SeHjan 'echlet 'ang. HotmeH SeHjan tenwalDaq 'oH yIcher.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>yIlan</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>leQmey</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>naQmey</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>poS naQ</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>nIH naQ</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>chu'wI'mey</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>SommI'meyvam yIvIHmoH</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>tlhat</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>nelmoH</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>jIHvam Qur teq, 'ej jIH 'uchmeH latlh mIwvaD Qur chenmoHlu'pu'bogh lo'taHvIS, naDev 'echlet nelmoH.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>pItlh</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>rutlh</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>vaS</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>tlham</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>'uy</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>per</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>jIHvam nelmoHlu'pu'. naDev lanmeH, SeHwI' yIvIHmoH.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>wa'DIch, wa' SeHwI' yIchel.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>'echlet ngaSlaHbogh SeHwI'mey 'aqroS: {0}.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>'echlet pollu'be'.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} mIllogh tI'ang: {1} × {2} ms, 'angmeH lo' joq mIw veb taghpa'</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>tu'qom yIqem</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} 'a'baqa'.</value></data>

@@ -426,6 +426,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Rep efectes de gallets i de llum dels mods de joc.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Mostra menús, capes, canvis de perfil i connexions de dispositius mentre jugues.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Una superfície tàctil en pantalla per als jocs amb panell tàctil de PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Un comandament que construeixes, dibuixat sobre el joc en una pantalla tàctil.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Una imatge, un temporitzador o un rellotge per sobre d'altres finestres.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>El teu propi punt de mira sobre un joc.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Una lent d'ampliació, un zoom a pantalla completa o un focus.</value></data>
@@ -553,6 +554,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Foscor</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows no ha iniciat la lupa.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>La lent i el focus es mostren sobre jocs en mode finestra i sense vores, i els clics hi passen a través. Pantalla completa amplia tot l'escriptori amb la lupa de pantalla completa de Windows. Una macro pot mostrar o amagar la lupa, o mostrar-la només mentre es manté premuda.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Un pad que construeixes, sobre el joc en una pantalla tàctil. Els seus controls s'assignen com els de qualsevol comandament.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Mostra el comandament tàctil</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatització</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Permet programes externs</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Què poden fer els programes</value></data>
@@ -968,6 +971,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opacitat</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Restableix la posició</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Fes clic amb el botó dret i mantén-lo premut per arrossegar</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Comandament tàctil</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Comandament complet</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad de curses</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Sense dispositiu</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5880,6 +5886,17 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Contrasenya</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (mentre es manté premut)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Mostra la lupa mentre es manté premuda aquesta macro, per apuntar amb la mira. Configura-la a la pàgina Lupa.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Alterna el comandament tàctil</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Activa o desactiva el comandament tàctil al perfil en ús. Configura'l a la pàgina Comandament tàctil.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Mostra un pad del comandament tàctil</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Mostra un pad al comandament tàctil i l'activa: el pad d'un nom, el pad següent o l'anterior.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Mostra un pad del comandament tàctil: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad pel nom</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad següent</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anterior</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Comandament tàctil (mentre es manté premut)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Mostra el pad del comandament tàctil mentre es manté premuda aquesta macro. Configura'l a la pàgina Comandament tàctil.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Organitza</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Corba</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Capes de canvi</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Invertit</value></data>
@@ -6267,4 +6284,22 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Aquest PC es cronometra quan s'inicia el motor.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Fins i tot el nivell més lent consumeix més en aquest PC, així que tria el més lent.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Un joc en pantalla completa exclusiva amaga «{0}» a {1}. Executa el joc en mode finestra o sense vores.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>No hi ha cap pad triat. Tria'n un a Pads o crea'n un amb Nou pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Encara no hi ha cap pad. Nou pad en crea un a partir d'un model i obre Organitza a la pantalla.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nou pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Cada perfil conserva el seu. Un pad creat amb Nou pad passa a ser el pad mostrat.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Còpia de {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Elimina el pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Vols eliminar «{0}»? Aquests perfils el mostren: {1}. Després no mostraran cap pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacitat</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Com de sòlids són els controls en repòs. Un control premut s'il·lumina a plena intensitat.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nou pad i Organitza donen aquests valors als nous joysticks i creuetes. Un control ja col·locat conserva el seu, que Organitza canvia.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>El pad és la fila Comandament tàctil de [Dispositius], assignat com qualsevol comandament.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Alterna el comandament tàctil, Mostra un pad del comandament tàctil i Comandament tàctil (mentre es manté premut) són passos de [Macros i menús] d'un comandament.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>El pad es mostra sobre jocs en mode finestra i sense vores. Un joc en pantalla completa exclusiva l'amaga, així que executa'l en mode finestra o sense vores.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Àrea tàctil</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Tàctil</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Amaga</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Canvia de pad</value></data>
 </root>

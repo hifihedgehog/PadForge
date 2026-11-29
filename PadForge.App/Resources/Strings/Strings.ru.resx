@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Принимайте эффекты триггеров и подсветки от игровых модов.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Показывайте меню, слои, смену профиля и подключения устройств во время игры.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Экранная сенсорная область для игр с тачпадом PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Контроллер, который вы собираете сами, поверх игры на сенсорном экране.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Картинка, таймер или часы поверх других окон.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Собственный прицел поверх игры.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Линза, увеличение всего экрана или прожектор.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Затемнение</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows не запустила лупу.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Линза и прожектор показываются поверх игр в оконном режиме и без рамки, а щелчки проходят сквозь них. Режим «Весь экран» увеличивает весь рабочий стол экранной лупой Windows. Макрос может показать или скрыть лупу либо показать ее только пока удерживается кнопка.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Панель, которую вы собираете сами, поверх игры на сенсорном экране. Ее элементы назначаются как у любого контроллера.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Показать сенсорный контроллер</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Показана панель «{0}» на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Панель «{0}» скрыта на {1}. Нажатие на ручку возвращает ее.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Расстановка панели «{0}» на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Игра в монопольном полноэкранном режиме скрывает панель «{0}» на {1}. Запустите игру в оконном режиме или без рамки.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Панель не выбрана. Выберите ее в разделе «Панели» или создайте кнопкой «Новая панель».</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Выбранной панели больше нет. Выберите другую в разделе «Панели».</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Движок остановлен. Панель появится после его запуска.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>основном дисплее</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>дисплее {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Панели</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Панелей пока нет. Кнопка «Новая панель» создает панель из заготовки и открывает «Расставить» на экране.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Новая панель</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Показываемая панель</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>У каждого профиля она своя. Панель, созданная кнопкой «Новая панель», становится показываемой.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Нет</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Удаленная панель</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Название панели</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Расставить</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Копия {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Убрать панель</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Убрать «{0}»? Эти профили ее показывают: {1}. После этого они не будут показывать панель.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Вид</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Непрозрачность</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Насколько плотно выглядят элементы в покое. Нажатый элемент горит на полную яркость.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Гасить при простое</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Панель гаснет через указанное число секунд после последнего касания. Первое касание возвращает ее.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Гасить, пока играет другое устройство</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Панель гаснет, пока другое устройство на том же виртуальном контроллере передает ввод, например встроенный блок управления портативного ПК.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Размер</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Подписи</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Как написано</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Нет</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>По назначению</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Режим «По назначению» показывает, что делает каждый элемент на контроллере, на который он назначен, значками этого контроллера.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Отклик</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Новые стики</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Плавающий</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Фиксированный</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Крестовина</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Восемь направлений</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Четыре направления</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Кнопка «Новая панель» и режим «Расставить» задают такие значения новым стикам и крестовинам. Размещенный элемент хранит свое значение, его меняет «Расставить».</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Скольжение между кнопками</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Палец, скользнувший с кнопки на другую, отпускает первую и нажимает вторую.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Звук нажатия</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Вибрация при нажатии</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Короткий импульс на устройствах с вибрацией, назначенных на тот же виртуальный контроллер, например на встроенном блоке управления портативного ПК.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Скрывать от записи</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Панель остается на экране, но не попадает в снимки экрана, записи и трансляции.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Жесты Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Открыть настройки касания</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Трех- и четырехпальцевые жесты Windows работают поверх всех окон, в том числе поверх панели. Отключите их в настройках касания Windows. В заготовках элементы не стоят у левого и правого краев экрана, где Windows перехватывает жесты от края.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Панель показана строкой «Сенсорный контроллер» на странице [Устройства], назначения как у любого контроллера.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Шаги «Переключить сенсорный контроллер», «Показать панель сенсорного контроллера» и «Сенсорный контроллер (пока удерживается)» находятся в разделе [Макросы и меню] контроллера.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Панель показывается поверх игр в оконном режиме и без рамки. Игра в монопольном полноэкранном режиме скрывает ее, поэтому запускайте игру в оконном режиме или без рамки.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Автоматизация</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Разрешить внешние программы</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Что разрешено программам</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Непрозрачность</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Сбросить положение</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Зажмите правую кнопку мыши, чтобы перетащить</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Сенсорный контроллер</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Полный геймпад</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Гоночная панель</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Панель для портативного ПК</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Сенсорная область</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Касание</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Скрыть</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Сменить панель</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Нет устройства</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge не смог записать подробности в crash.log ря
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Переключить лупу</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Лупа (пока удерживается)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Показывает лупу, пока этот макрос удерживается, для прицеливания через оптику. Настройте ее на странице «Лупа».</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Переключить сенсорный контроллер</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Включает или выключает сенсорный контроллер в используемом профиле. Настройте его на странице «Сенсорный контроллер».</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Показать панель сенсорного контроллера</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Показывает панель на сенсорном контроллере и включает его: панель с заданным названием, следующую или предыдущую.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Показать панель сенсорного контроллера: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Панель по названию</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Следующая панель</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Предыдущая панель</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Сенсорный контроллер (пока удерживается)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Показывает панель сенсорного контроллера, пока этот макрос удерживается. Настройте ее на странице «Сенсорный контроллер».</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Расставить</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Кнопки</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Стики</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Левый стик</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Правый стик</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Триггеры</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Переместить эти инструменты</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Сетка</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Автоподгонка</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Сбрасывает расстановку для этого экрана и подгоняет панель по расстановке для другого положения экрана.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Круглая</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Капсула</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Скольжение</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Нажатие</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Подпись</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Подогнано под этот экран. Переместите элемент, чтобы расставить их здесь.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Сначала добавьте хотя бы один элемент.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>В панели может быть не больше {0} элементов.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Панель не сохранена.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Показать картинки {0}: {1} × {2} мс, до следующего показа или макроса режима</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Импорт профиля</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, файл {1}.</value></data>

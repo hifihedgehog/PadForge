@@ -1955,4 +1955,8 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Awan ti Python a nasarakan ti PadForge: awan ti nairehistro, naikabil manipud iti Microsoft Store, nailista ti py launcher wenno adda iti PATH-mo.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Awan ti Python a nasarakan ti PadForge a simmungbat iti uneg ti {0} a segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Awan ti inted ti panagandar a rason nga ammo ti PadForge.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ikkaten ti pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Ikkaten ti “{0}”? Ipakita dagitoy a profile: {1}. Kalpasanna, awanen ti pad nga ipakitada.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ti pad ket ti row a Touch Controller iti [Dagiti device], a mai-map a kas iti aniaman a controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ti Toggle Touch Controller, Show Touch Controller Pad ken Touch Controller (While Held) ket dagiti addang iti [Dagiti macro ken menu] ti maysa a controller.</value></data>
 </root>

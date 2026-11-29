@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ieħu effetti tat-triggers u tad-dwal mill-mods tal-logħob.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Uri menus, saffi, bidliet tal-profil u konnessjonijiet tal-apparati waqt li tilgħab.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Wiċċ tal-mess fuq l-iskrin għal logħob tat-touchpad tal-PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Kontrollur li tibni int, misjub fuq il-logħba fuq touch screen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Stampa, timer jew arloġġ fuq it-twieqi l-oħra.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Il-mira tiegħek stess fuq logħba.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Lenti ta' zoom, zoom fuq l-iskrin kollu jew spotlight.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Dlam</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ma bediex it-tkabbir.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Il-lenti u l-ispotlight jidhru fuq logħob b'tieqa u bla fruntiera, u l-klikks jgħaddu minnhom. Skrin sħiħ iżżoomja d-desktop kollu bil-magnifier ta' Windows għall-iskrin sħiħ. Makro jista' juri jew jaħbi t-tkabbir, jew juri biss waqt li jinżamm.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad li tibni int, fuq il-logħba fuq touch screen. Il-kontrolli tiegħu jiġu mappjati bħal ta' kwalunkwe kontrollur.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Uri l-Kontrollur tal-mess</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomazzjoni</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Ippermetti programmi esterni</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Dak li jistgħu jagħmlu l-programmi</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opaċità</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Irrisettja l-pożizzjoni</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Ikklikkja bil-lemin u żomm biex tkaxkar</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kontrollur tal-mess</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad sħiħ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad tat-tlielaq</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>L-ebda apparat</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5804,6 +5810,17 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Password</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Tkabbir (waqt li jinżamm)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Juri t-tkabbir waqt li dan il-makro jinżamm, biex timmira mill-vista tal-arma. Issettjah fil-paġna Tkabbir.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Ibdel il-Kontrollur tal-mess</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ixgħel jew itfi l-Kontrollur tal-mess fil-profil li qed jintuża. Issettjah fil-paġna Kontrollur tal-mess.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Uri l-pad tal-Kontrollur tal-mess</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Juri pad fuq il-Kontrollur tal-mess u jixgħelu: il-pad b'isem, il-pad li jmiss jew il-preċedenti.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Uri l-pad tal-Kontrollur tal-mess: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad skont l-isem</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Il-pad li jmiss</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Il-pad preċedenti</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Kontrollur tal-mess (waqt li jinżamm)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Juri l-pad tal-Kontrollur tal-mess waqt li dan il-makro jinżamm. Issettjah fil-paġna Kontrollur tal-mess.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Irranġa</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referenzi tal-Klingon u tas-Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Il-kliem tat-traduzzjonijiet bil-Klingon u bis-Sindarin, ivverifikat ma' klingon-assistant-data (Apache-2.0), id-dizzjunarju wara boQwI', u Eldamo (CC BY 4.0), il-lessiku Elfiku ta' Paul Strack. Dejta tad-dizzjunarju biss, l-ebda waħda minnha ma tiġi inkluża.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Dak il-fajl mhuwiex tema ta' PadForge.</value></data>
@@ -6189,4 +6206,22 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Proċessur</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dan il-PC jitkejjel meta jibda l-engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Anki l-iktar livell bil-mod jieħu aktar fuq dan il-PC, għalhekk jagħżel l-iktar bil-mod.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Logħba fi skrin sħiħ esklussiv taħbi “{0}” fuq {1}. Ħaddem il-logħba b'tieqa jew bla fruntiera.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ebda pad ma ntgħażel. Agħżel wieħed taħt Pads, jew ibni wieħed b'Pad ġdid.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Għad m'hemm ebda pad. Pad ġdid jibni wieħed minn starter u jiftaħ Irranġa fuq l-iskrin.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad ġdid</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Kull profil iżomm tiegħu. Pad magħmul b'Pad ġdid isir il-pad li jintwera.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopja ta' {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Neħħi l-pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Neħħi “{0}”? Dawn il-profili juruh: {1}. Imbagħad ma jurux ebda pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opaċità</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kemm huma solidi l-kontrolli meta mhumiex jintmessu. Kontroll magħfus jixgħel b'saħħa sħiħa.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad ġdid u Irranġa jagħtu dawn lil sticks u D-pads ġodda. Kontroll imqiegħed iżomm tiegħu, li Irranġa jbiddel.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Il-pad huwa r-ringiela Kontrollur tal-mess f'[Apparati], mappjat bħal kwalunkwe kontrollur.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ibdel il-Kontrollur tal-mess, Uri l-pad tal-Kontrollur tal-mess u Kontrollur tal-mess (waqt li jinżamm) huma passi fi [Makros u Menus] ta' kontrollur.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Il-pad jidher fuq logħob b'tieqa u bla fruntiera. Logħba fi skrin sħiħ esklussiv taħbih, għalhekk ħaddmu b'tieqa jew bla fruntiera.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Żona tal-mess</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Mess</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Aħbi</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Biddel il-pad</value></data>
 </root>

@@ -2929,4 +2929,15 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Tsy mahita Python ny PadForge: tsy misy voasoratra anarana, napetraka avy amin'ny Microsoft Store, voatanisan'ny py launcher na ao amin'ny PATH anao.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Tsy nisy Python hitan'ny PadForge namaly tao anatin'ny {0} segondra.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Tsy nanome antony fantatry ny PadForge ny fandefasana.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tsy misy pad voafidy. Misafidiana iray ao amin'ny Pads, na mamorona iray amin'ny Pad vaovao.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Mbola tsy misy pad. Ny Pad vaovao dia mamorona iray avy amin'ny pad fanombohana ary manokatra ny Arrange eo amin'ny efijery.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad vaovao</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Samy manana ny azy ny profil tsirairay. Ny pad noforonina tamin'ny Pad vaovao no lasa pad aseho.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Esory ny pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Esorina ve ny “{0}”? Ireto profil ireto no mampiseho azy: {1}. Tsy hampiseho pad intsony izy ireo avy eo.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ny Pad vaovao sy ny Arrange dia manome ireo ho an'ny stick sy D-pad vaovao. Ny singa efa napetraka dia mitazona ny azy, izay ovain'ny Arrange.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ny pad dia ny andalana Touch Controller ao amin'ny [Fitaovana], tendrena toy ny contrôleur rehetra.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ary Touch Controller (While Held) dia dingana ao amin'ny [Macro sy menu] an'ny contrôleur.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad feno</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad hazakazaka</value></data>
 </root>

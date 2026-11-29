@@ -4219,6 +4219,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Kuhaa ang mga epekto sa trigger ug suga gikan sa mga game mod.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Ipakita ang mga menu, layer, pagbalhin og profile ug koneksyon sa device samtang nagdula ka.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Usa ka touch surface sa screen para sa mga dula nga adunay PlayStation touchpad.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Usa ka controller nga imong gihimo, gidrowing ibabaw sa dula sa usa ka touch screen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Usa ka hulagway, timer o orasan ibabaw sa ubang mga window.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Imong kaugalingong crosshair ibabaw sa usa ka dula.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Usa ka lente nga mopadako, pagpadako sa tibuok screen o usa ka spotlight.</value></data>
@@ -4446,6 +4447,8 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Kangitngit</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Wala gisugdi sa Windows ang pampadako.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Makita ang lente ug ang spotlight ibabaw sa mga dula nga naka window ug borderless, ug molusot ang mga click niini. Ang Tibuok screen mopadako sa tibuok desktop gamit ang full screen nga pampadako sa Windows. Ang usa ka macro makapakita o makatago sa pampadako, o makapakita niini samtang gikuptan lamang.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Usa ka pad nga imong gihimo, ibabaw sa dula sa usa ka touch screen. Ang mga kontrol niini ma-map sama sa bisan unsang controller.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Ipakita ang Touch Controller</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Tugoti ang gawas nga mga programa</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Unsay mahimo sa mga programa</value></data>
@@ -5020,4 +5023,25 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Walay nakit-an ang PadForge nga Python: walay narehistro, na-install gikan sa Microsoft Store, gilista sa py launcher o anaa sa imong PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Walay Python nga nakit-an sa PadForge ang mitubag sulod sa {0} ka segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Walay gihatag nga rason ang pagdagan nga nahibaloan sa PadForge.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ang dula nga naka exclusive full screen motago sa “{0}” sa {1}. Padagana ang dula nga naka window o borderless.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Walay pad nga napili. Pagpili og usa sa Pads, o paghimo og usa gamit ang Bag-ong pad.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Wala pay pad. Ang Bag-ong pad mohimo og usa gikan sa usa ka starter ug moabli sa Arrange sa screen.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Bag-ong pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Ang matag profile adunay kaugalingon. Ang pad nga gihimo gamit ang Bag-ong pad mahimong pad nga gipakita.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Kopya</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tangtanga ang pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tangtangon ang “{0}”? Kini nga mga profile nagpakita niini: {1}. Unya wala na silay ipakitang pad.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ang Bag-ong pad ug Arrange mohatag niini sa bag-ong mga stick ug D-pad. Ang kontrol nga nabutang na adunay kaugalingon, nga usbon sa Arrange.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ang pad mao ang Touch Controller nga row sa [Mga device], ma-map sama sa bisan unsang controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang Toggle Touch Controller, Show Touch Controller Pad ug Touch Controller (samtang gikuptan) mga lakang sa [Mga macro ug menu] sa usa ka controller.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Makita ang pad ibabaw sa mga dula nga naka window ug borderless. Ang dula nga naka exclusive full screen motago niini, busa padagana kini nga naka window o borderless.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Kompletong gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad sa karera</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Ilisan ang pad</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Mo-on o mo-off sa Touch Controller sa profile nga gigamit. I-set kini sa panid sa Touch Controller.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad sumala sa ngalan</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Sunod nga pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Miaging pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (samtang gikuptan)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ipakita ang pad sa Touch Controller samtang gikuptan kini nga macro. I-set kini sa panid sa Touch Controller.</value></data>
 </root>

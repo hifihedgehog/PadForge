@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Przyjmuj efekty spustów i świateł z modów do gier.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Pokazuj menu, warstwy, zmiany profilu i połączenia urządzeń podczas gry.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Ekranowa powierzchnia dotykowa do gier z panelem dotykowym PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Kontroler, który budujesz sam, rysowany nad grą na ekranie dotykowym.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Obraz, minutnik lub zegar nad innymi oknami.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Własny celownik nad grą.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Soczewka, powiększenie całego ekranu lub reflektor.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Ciemność</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>System Windows nie uruchomił lupy.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Soczewka i reflektor pokazują się nad grami w oknie i w oknie bez obramowania, a kliknięcia przez nie przechodzą. Tryb pełnego ekranu powiększa cały pulpit za pomocą lupy pełnoekranowej systemu Windows. Makro może pokazać lub ukryć lupę albo pokazać ją tylko podczas przytrzymania.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad, który budujesz sam, nad grą na ekranie dotykowym. Jego elementy mapuje się jak elementy każdego kontrolera.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Pokaż kontroler dotykowy</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Pad „{0}” jest widoczny na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Pad „{0}” jest ukryty na {1}. Dotknięcie uchwytu go przywraca.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Rozmieszczanie pada „{0}” na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Gra w trybie wyłącznego pełnego ekranu zasłania pad „{0}” na {1}. Uruchom grę w oknie lub w oknie bez obramowania.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nie wybrano pada. Wybierz go w sekcji Pady albo utwórz przyciskiem Nowy pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Wybrany pad już nie istnieje. Wybierz inny w sekcji Pady.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Silnik jest zatrzymany. Pad pojawi się po jego uruchomieniu.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>głównym wyświetlaczu</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>wyświetlaczu {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pady</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Brak padów. Przycisk Nowy pad tworzy pad ze wzoru i otwiera na ekranie widok Rozmieść.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nowy pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Wyświetlany pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Każdy profil pamięta własny wybór. Pad utworzony przyciskiem Nowy pad staje się wyświetlanym padem.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Brak</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Usunięty pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Nazwa pada</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Rozmieść</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopia {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Usuń pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Usunąć „{0}”? Te profile go wyświetlają: {1}. Nie będą wtedy wyświetlać żadnego pada.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Wygląd</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Nieprzezroczystość</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Jak pełne są elementy w spoczynku. Naciśnięty element świeci pełną mocą.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Wygaszanie po bezczynności</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad wygasa po takim czasie od ostatniego dotknięcia. Pierwsze dotknięcie go przywraca.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Wygaszaj, gdy gra inne urządzenie</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad wygasa, gdy inne urządzenie przypisane do tego samego wirtualnego kontrolera wysyła dane wejściowe, na przykład wbudowany pad konsoli przenośnej.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Rozmiar</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etykiety</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Jak wpisano</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Brak</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Zgodnie z mapowaniem</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Opcja Zgodnie z mapowaniem pokazuje, co każdy element robi na kontrolerze, do którego jest zmapowany, w glifach tego kontrolera.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Reakcja</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nowe drążki</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Pływający</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Stały</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Krzyżak</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Ośmiokierunkowy</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Czterokierunkowy</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nowy pad i Rozmieść nadają nowym drążkom i krzyżakom te ustawienia. Umieszczony element zachowuje własne, które zmienia Rozmieść.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Przesuwanie między przyciskami</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Kciuk, który zsuwa się z przycisku na inny, puszcza pierwszy i naciska drugi.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Dźwięk naciśnięcia</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Wibracja naciśnięcia</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Krótki impuls na urządzeniach wibrujących przypisanych do tego samego wirtualnego kontrolera, na przykład we wbudowanym padzie konsoli przenośnej.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Wyświetlacz</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Ukryj w nagraniach</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad pozostaje na ekranie, ale nie trafia do zrzutów ekranu, nagrań ani transmisji.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gesty systemu Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Otwórz ustawienia dotyku</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Gesty systemu Windows na trzy i cztery palce działają nad każdym oknem, także nad padem. Wyłącz je w ustawieniach dotyku systemu Windows. Wzory trzymają elementy z dala od lewej i prawej krawędzi ekranu, gdzie system Windows przejmuje przesunięcia od krawędzi.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad to wiersz Kontroler dotykowy na stronie [Urządzenia], mapowany jak każdy kontroler.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Przełącz kontroler dotykowy, Pokaż pad kontrolera dotykowego i Kontroler dotykowy (podczas przytrzymania) to kroki w sekcji [Makra i menu] kontrolera.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad pokazuje się nad grami w oknie i w oknie bez obramowania. Gra w trybie wyłącznego pełnego ekranu go ukrywa, więc uruchom ją w oknie lub w oknie bez obramowania.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatyzacja</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Zezwalaj programom zewnętrznym</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Co mogą robić programy</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Nieprzezroczystość</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Resetuj położenie</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Kliknij prawym przyciskiem i przytrzymaj, aby przeciągnąć</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kontroler dotykowy</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Pełny gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad wyścigowy</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pad przenośny</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Obszar dotykowy</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Dotyk</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ukryj</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Zmień pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Brak urządzenia</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Przełącz lupę</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (podczas przytrzymania)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Pokazuje lupę, gdy to makro jest przytrzymane, do celowania przez przyrządy celownicze. Skonfiguruj ją na stronie Lupa.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Przełącz kontroler dotykowy</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Włącza lub wyłącza kontroler dotykowy w używanym profilu. Skonfiguruj go na stronie Kontroler dotykowy.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Pokaż pad kontrolera dotykowego</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Pokazuje pad na kontrolerze dotykowym i go włącza: pad o podanej nazwie, następny pad lub poprzedni.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Pokaż pad kontrolera dotykowego: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad według nazwy</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Następny pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Poprzedni pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Kontroler dotykowy (podczas przytrzymania)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Pokazuje pad kontrolera dotykowego, gdy to makro jest przytrzymane. Skonfiguruj go na stronie Kontroler dotykowy.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Rozmieść</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Przyciski</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Drążki</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Lewy drążek</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Prawy drążek</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Spusty</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Przenieś te narzędzia</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Siatka</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Dopasuj</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Porzuca własny układ tego ekranu i dopasowuje tu pad na podstawie układu stworzonego dla drugiego sposobu trzymania ekranu.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Gotowe</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Okrągły</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Owalny</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Suwak</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Naciśnięcie</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etykieta</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Dopasowano do tego ekranu. Przesuń element, aby rozmieścić go tutaj.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Najpierw dodaj co najmniej jeden element.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Maksymalna liczba elementów w padzie: {0}.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Nie zapisano pada.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Pokaż obrazy {0}: {1} × {2} ms, do następnego makra pokazu lub trybu</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Importuj profil</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, plik {1}.</value></data>

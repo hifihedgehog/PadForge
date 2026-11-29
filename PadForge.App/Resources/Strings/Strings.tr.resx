@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Oyun modlarından tetik ve ışık efektlerini alın.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Oynarken menüleri, katmanları, profil geçişlerini ve cihaz bağlantılarını gösterin.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation dokunmatik yüzeyli oyunlar için ekran üstü dokunma yüzeyi.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Kendi oluşturduğunuz, dokunmatik ekranda oyunun üstüne çizilen bir kumanda.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Diğer pencerelerin üstünde bir resim, zamanlayıcı veya saat.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Oyunun üstünde kendi nişangahınız.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Bir yakınlaştırma merceği, tam ekran yakınlaştırma veya bir spot ışığı.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Karanlık</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows büyüteci başlatmadı.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Mercek ve spot ışığı pencereli ve çerçevesiz oyunların üstünde görünür ve tıklamalar içlerinden geçer. Tam ekran modu, Windows'un tam ekran büyütecini kullanarak masaüstünün tamamını yakınlaştırır. Bir makro büyüteci gösterebilir veya gizleyebilir ya da yalnızca basılı tutulurken gösterebilir.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Dokunmatik ekranda oyunun üstünde duran, sizin oluşturduğunuz bir pad. Kontrolleri herhangi bir kontrolcü gibi eşlenir.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Dokunmatik kumandayı göster</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” gösteriliyor. Konum: {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” gizli. Konum: {1}. Tutamağa dokunmak onu geri getirir.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” düzenleniyor. Konum: {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Özel tam ekran modundaki bir oyun şu padi gizler: “{0}”. Konum: {1}. Oyunu pencereli veya çerçevesiz çalıştırın.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pad seçilmedi. Padler bölümünden birini seçin veya Yeni pad ile bir tane oluşturun.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Seçilen pad yok. Padler bölümünden başka bir pad seçin.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motor durdu. Pad, motor başlayınca gösterilir.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ana ekran</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekran {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padler</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Henüz pad yok. Yeni pad, bir başlangıç düzeninden pad oluşturur ve ekranda Düzenle’yi açar.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Yeni pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Gösterilen pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Her profil kendi seçimini tutar. Yeni pad ile oluşturulan pad, gösterilen pad olur.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Yok</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Kaldırılmış pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad adı</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopyası</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Padi kaldır</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” kaldırılsın mı? Şu profiller onu gösteriyor: {1}. Bu profiller sonrasında hiçbir pad göstermez.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opaklık</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kontrollerin boştayken ne kadar dolgun görüneceği. Basılan kontrol tam parlaklıkta yanar.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Boştayken soluklaş</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad, son dokunuştan bu kadar süre sonra soluklaşır. İlk dokunuş onu geri getirir.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Başka cihaz oynarken soluklaş</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Aynı sanal kumandadaki başka bir cihaz, örneğin bir el konsolunun yerleşik padi, girdi gönderirken pad soluklaşır.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Boyut</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etiketler</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Yazıldığı gibi</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Yok</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Eşlemeyi izle</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Eşlemeyi izle, her kontrolün eşlendiği kontrolcüde ne yaptığını o kontrolcünün kendi simgeleriyle gösterir.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>His</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Yeni çubuklar</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Kayan</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Sabit</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Yön tuşları</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Sekiz yönlü</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Dört yönlü</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Yeni pad ve Düzenle, yeni çubuklara ve yön tuşlarına bunları verir. Yerleştirilmiş bir kontrol kendi ayarını tutar, onu Düzenle değiştirir.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Tuşlar arasında kaydır</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Bir tuştan başka bir tuşa kayan parmak, ilkini bırakır ve ikincisine basar.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Basış sesi</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Basış titreşimi</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Aynı sanal kumandaya atanmış titreşimli cihazlarda, örneğin bir el konsolunun yerleşik padinde kısa bir darbe.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Ekran</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Kayıtlardan gizle</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad ekranda kalır, ekran görüntülerinde, kayıtlarda ve yayınlarda görünmez.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows hareketleri</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Dokunma ayarlarını aç</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows’un üç ve dört parmaklı hareketleri her pencerenin, bir padin de üstünde çalışır. Bunları Windows’un dokunma ayarlarından kapatın. Başlangıç düzenleri, Windows’un kenar kaydırmalarını aldığı ekranın sol ve sağ kenarlarından uzak durur.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad, [Cihazlar] sayfasındaki Dokunmatik kumanda satırıdır ve herhangi bir kontrolcü gibi eşlenir.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Dokunmatik kumandayı aç/kapat, Dokunmatik kumanda padini göster ve Dokunmatik kumanda (basılı tutulurken), bir kontrolcünün [Makrolar ve Menüler] bölümündeki adımlardır.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad, pencereli ve çerçevesiz oyunların üstünde görünür. Özel tam ekran modundaki bir oyun onu gizler, bu yüzden oyunu pencereli veya çerçevesiz çalıştırın.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Otomasyon</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Dış programlara izin ver</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Programlar ne yapabilir</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opaklık</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Konumu sıfırla</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Sürüklemek için sağ tıklayıp basılı tutun</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Dokunmatik kumanda</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Tam gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Yarış padi</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>El konsolu padi</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Dokunma alanı</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Dokun</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Gizle</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Pad değiştir</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Cihaz yok</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Büyüteci aç/kapat</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Büyüteç (basılı tutulurken)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Bu makro basılı tutulurken büyüteci gösterir, nişan alırken işe yarar. Büyüteç sayfasında ayarlayın.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Dokunmatik kumandayı aç/kapat</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Kullanımdaki profilde dokunmatik kumandayı açar veya kapatır. Dokunmatik kumanda sayfasında ayarlayın.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Dokunmatik kumanda padini göster</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Dokunmatik kumandada bir padi gösterir ve kumandayı açar: adı verilen padi, sonraki padi veya öncekini.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Dokunmatik kumanda padini göster: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Ada göre pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Sonraki pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Önceki pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Dokunmatik kumanda (basılı tutulurken)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Bu makro basılı tutulurken dokunmatik kumandanın padini gösterir. Dokunmatik kumanda sayfasında ayarlayın.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Düzenle</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Tuşlar</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Çubuklar</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Sol çubuk</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Sağ çubuk</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Tetikler</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Bu araçları taşı</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Izgara</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Otomatik sığdır</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Bu ekranın kendi düzenini bırakır ve padi, ekranın diğer tutuş şekli için yapılmış düzenden buraya sığdırır.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Bitti</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Yuvarlak</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Hap</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Kaydır</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Bas</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etiket</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Bu ekrana sığdırıldı. Burada düzenlemek için bir kontrolü taşıyın.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Önce en az bir kontrol ekleyin.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Bir pad en fazla {0} kontrol alır.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad kaydedilmedi.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} resimlerini göster: {1} × {2} ms, sonraki gösterme veya mod makrosuna kadar</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Profili içe aktar</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, bir {1} dosyası.</value></data>

@@ -2136,4 +2136,11 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Waray nakita an PadForge nga Python: waray nakarehistro, na-install tikang ha Microsoft Store, nakalista han py launcher o aada ha imo PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Waray Python nga nakita han PadForge an sumabat ha sulod han {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Waray hatag an pagdalagan nga rason nga aram han PadForge.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kuhaa an pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kuhaa an “{0}”? Ginpapakita ini han mga profile: {1}. Katapos, waray na hira ipapakita nga pad.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>An pad amo an Touch Controller nga row ha [Mga device], nga gin-mamap pariho han bisan ano nga controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>An Toggle Touch Controller, Show Touch Controller Pad ngan Touch Controller (While Held) mga step ha [Mga macro ngan menu] han controller.</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Bayloi an pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Sunod nga pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Nauna nga pad</value></data>
 </root>

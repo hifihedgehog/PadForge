@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Nhận hiệu ứng cò và đèn từ các mod trò chơi.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Hiện menu, lớp, việc chuyển hồ sơ và kết nối thiết bị trong lúc bạn chơi.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Bề mặt cảm ứng trên màn hình cho trò chơi bàn cảm ứng PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Một tay cầm do bạn tự dựng, hiện phía trên trò chơi trên màn hình cảm ứng.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Một hình, bộ đếm giờ hoặc đồng hồ phía trên các cửa sổ khác.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Tâm ngắm của riêng bạn phía trên trò chơi.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Kính lúp dạng thấu kính, thu phóng toàn màn hình hoặc đèn rọi.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Độ tối</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows không khởi động được kính lúp.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Thấu kính và đèn rọi hiển thị trên các trò chơi ở chế độ cửa sổ và không viền, và các cú nhấp chuột xuyên qua chúng. Toàn màn hình phóng to toàn bộ màn hình bằng kính lúp toàn màn hình của Windows. Macro có thể hiện hoặc ẩn kính lúp, hoặc chỉ hiện khi đang giữ.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Một bảng nút do bạn dựng, hiện phía trên trò chơi trên màn hình cảm ứng. Các thành phần của nó được ánh xạ như mọi tay cầm khác.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Hiện Tay cầm cảm ứng</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Đang hiện “{0}” trên {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” đang ẩn trên {1}. Chạm vào tay nắm để hiện lại.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Đang sắp xếp “{0}” trên {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Trò chơi ở chế độ toàn màn hình độc quyền sẽ ẩn “{0}” trên {1}. Hãy chạy trò chơi ở chế độ cửa sổ hoặc không viền.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Chưa chọn bảng nút nào. Hãy chọn một bảng trong mục Bảng nút, hoặc tạo bằng Bảng nút mới.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Bảng nút đã chọn không còn. Hãy chọn bảng khác trong mục Bảng nút.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Công cụ đang dừng. Bảng nút sẽ hiện khi công cụ chạy.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>màn hình chính</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>màn hình {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Bảng nút</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Chưa có bảng nút nào. Bảng nút mới tạo một bảng từ mẫu có sẵn và mở Sắp xếp trên màn hình.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Bảng nút mới</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Bảng nút hiển thị</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Mỗi hồ sơ giữ lựa chọn riêng. Bảng nút tạo bằng Bảng nút mới sẽ thành bảng đang hiển thị.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Không có</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Bảng nút đã xóa</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Tên bảng nút</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Sắp xếp</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} bản sao</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Gỡ bảng nút</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Gỡ “{0}”? Các hồ sơ này đang hiển thị nó: {1}. Sau đó chúng sẽ không hiển thị bảng nút nào.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Giao diện</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Độ mờ đục</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Độ đậm của các thành phần khi không chạm. Thành phần đang nhấn sáng hết cỡ.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Mờ dần khi không dùng</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Bảng nút mờ dần sau khoảng thời gian này kể từ lần chạm cuối. Lần chạm đầu tiên sẽ làm nó hiện lại.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Mờ dần khi thiết bị khác đang chơi</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Bảng nút mờ dần khi một thiết bị khác trên cùng tay cầm ảo gửi tín hiệu, chẳng hạn bàn phím tích hợp của máy chơi game cầm tay.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Kích thước</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Như đã viết</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Không có</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Theo ánh xạ</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Theo ánh xạ hiện chức năng của từng thành phần trên tay cầm mà nó được ánh xạ tới, bằng ký hiệu riêng của tay cầm đó.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Cảm giác</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Cần analog mới</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Nổi</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Cố định</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Tám hướng</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Bốn hướng</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Bảng nút mới và Sắp xếp áp dụng các lựa chọn này cho cần analog và D-pad mới. Thành phần đã đặt giữ lựa chọn riêng của nó, và Sắp xếp có thể đổi.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Trượt giữa các nút</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Ngón tay trượt khỏi một nút sang nút khác sẽ nhả nút đầu và nhấn nút sau.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Âm thanh khi nhấn</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Rung khi nhấn</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Một xung rung ngắn trên các thiết bị rung được gán cho cùng tay cầm ảo, chẳng hạn bàn phím tích hợp của máy chơi game cầm tay.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Màn hình hiển thị</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Ẩn khỏi bản ghi</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Bảng nút vẫn nằm trên màn hình và không xuất hiện trong ảnh chụp màn hình, bản ghi và luồng phát.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Cử chỉ Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Mở cài đặt cảm ứng</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Cử chỉ ba và bốn ngón của Windows hoạt động trên mọi cửa sổ, kể cả bảng nút. Hãy tắt chúng trong cài đặt cảm ứng của Windows. Các mẫu có sẵn đặt thành phần cách xa mép trái và phải của màn hình, nơi Windows nhận thao tác vuốt từ cạnh.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Bảng nút là hàng Tay cầm cảm ứng trên trang [Thiết bị], được ánh xạ như mọi tay cầm khác.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Bật/tắt Tay cầm cảm ứng, Hiện bảng nút Tay cầm cảm ứng và Tay cầm cảm ứng (trong khi giữ) là các bước trong mục [Macro và menu] của tay cầm.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Bảng nút hiện trên các trò chơi ở chế độ cửa sổ và không viền. Trò chơi ở chế độ toàn màn hình độc quyền sẽ ẩn nó, nên hãy chạy trò chơi ở chế độ cửa sổ hoặc không viền.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Tự động hóa</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Cho phép chương trình bên ngoài</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Chương trình được làm gì</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Độ mờ đục</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Đặt lại vị trí</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Nhấp chuột phải và giữ để kéo</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Tay cầm cảm ứng</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Tay cầm đầy đủ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Bảng đua xe</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Bảng máy cầm tay</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Vùng cảm ứng</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Chạm</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ẩn</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Đổi bảng</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Không có thiết bị</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Bật/tắt kính lúp</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Kính lúp (trong khi giữ)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Hiện kính lúp khi macro này được giữ, để ngắm qua ống ngắm. Hãy thiết lập trên trang Kính lúp.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Bật/tắt Tay cầm cảm ứng</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Bật hoặc tắt Tay cầm cảm ứng trong hồ sơ đang dùng. Hãy thiết lập trên trang Tay cầm cảm ứng.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Hiện bảng nút Tay cầm cảm ứng</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Hiện một bảng nút trên Tay cầm cảm ứng và bật nó: bảng theo tên, bảng kế tiếp hoặc bảng trước đó.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Hiện bảng nút Tay cầm cảm ứng: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Bảng theo tên</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Bảng kế tiếp</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Bảng trước</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Tay cầm cảm ứng (trong khi giữ)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Hiện bảng nút của Tay cầm cảm ứng khi macro này được giữ. Hãy thiết lập trên trang Tay cầm cảm ứng.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Sắp xếp</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Nút</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Cần analog</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Cần trái</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Cần phải</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Cò</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Di chuyển bảng công cụ</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Lưới</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Tự khớp</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Bỏ cách sắp xếp riêng của màn hình này và khớp bảng nút tại đây từ cách sắp xếp làm cho hướng cầm màn hình còn lại.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Xong</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Tròn</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Viên nang</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Trượt</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Nhấn</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Nhãn</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Đã khớp với màn hình này. Hãy di chuyển một thành phần để sắp xếp riêng tại đây.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Hãy thêm ít nhất một thành phần trước.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Một bảng nút chứa tối đa {0} thành phần.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Bảng nút chưa được lưu.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Hiện hình {0}: {1} × {2} ms, cho đến lần hiện hoặc macro chế độ tiếp theo</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Nhập hồ sơ</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, một tệp {1}.</value></data>

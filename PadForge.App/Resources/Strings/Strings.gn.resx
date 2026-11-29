@@ -1846,4 +1846,8 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ndojuhúi Python: ni peteĩ noñemboheraguapýi, noñemoĩri Microsoft Store guive, py lanzador nohechaukái térã ndaipóri nde PATH-pe.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Ni peteĩ Python PadForge ojuhúva nombohováiri {0} segundo ryepýpe.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ñemongu'e nome'ẽi mba'érepa PadForge oikuaáva.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Nohẽ pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Nohẽ “{0}”? Ko'ã perfil ohechauka chupe: {1}. Upe rire ndohechaukavéima mba'eve pad.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ojehechauka Touch Controller rysýipe [Mba'e'oka kuéra] kuatiaroguépe, ha oñembojoaju oimeraẽ mando ramo.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ha Touch Controller (While Held) ha'e tembiapo mando [Macro ha menúkuéra] pehẽme.</value></data>
 </root>

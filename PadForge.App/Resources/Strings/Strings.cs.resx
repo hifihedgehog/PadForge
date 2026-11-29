@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Přijímejte efekty spouští a světel z herních modů.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Zobrazujte nabídky, vrstvy, přepnutí profilů a připojení zařízení při hraní.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Dotyková plocha na obrazovce pro hry s touchpadem PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Ovladač, který si sestavíte a který se zobrazí nad hrou na dotykové obrazovce.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Obrázek, časovač nebo hodiny nad ostatními okny.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Vlastní zaměřovač nad hrou.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Zvětšovací čočka, zvětšení celé obrazovky nebo reflektor.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tmavost</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows lupu nespustily.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Čočka a reflektor se zobrazují nad hrami v okně i bez okrajů a kliknutí jimi procházejí. Režim Celá obrazovka zvětší celou plochu pomocí celoobrazovkové lupy Windows. Makro může lupu zobrazit nebo skrýt, případně ji zobrazit jen při držení.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad, který si sestavíte, nad hrou na dotykové obrazovce. Jeho ovládací prvky se mapují jako u každého ovladače.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Zobrazit dotykový ovladač</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Zobrazuje se pad „{0}“ na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Pad „{0}“ je skrytý na {1}. Klepnutí na úchyt ho vrátí.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Uspořádává se pad „{0}“ na {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Hra v exkluzivním celoobrazovkovém režimu skryje pad „{0}“ na {1}. Spusťte hru v okně nebo bez okrajů.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Není vybrán žádný pad. Vyberte jej v části Pady nebo vytvořte nový pomocí tlačítka Nový pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Vybraný pad už neexistuje. Vyberte jiný v části Pady.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Engine je zastaven. Pad se zobrazí po jeho spuštění.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>hlavním monitoru</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>monitoru {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pady</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Zatím žádné pady. Tlačítko Nový pad vytvoří pad ze vzoru a otevře na obrazovce režim Uspořádat.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nový pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Zobrazený pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Každý profil má vlastní volbu. Pad vytvořený tlačítkem Nový pad se stane zobrazeným padem.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Žádný</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Odebraný pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Název padu</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Uspořádat</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} (kopie)</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Odebrat pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Odebrat pad „{0}“? Tyto profily ho zobrazují: {1}. Poté nebudou zobrazovat žádný pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Vzhled</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Neprůhlednost</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Jak plné jsou ovládací prvky v klidu. Stisknutý prvek se rozsvítí naplno.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Zhasnout při nečinnosti</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad zhasne po této době od posledního dotyku. První dotyk ho vrátí.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Zhasnout, když hraje jiné zařízení</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad zhasne, když jiné zařízení na stejném virtuálním ovladači posílá vstup, například vestavěný pad handheldu.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Velikost</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Popisky</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Podle zadání</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Žádné</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Podle mapování</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Volba Podle mapování ukáže, co každý prvek dělá na ovladači, na který je namapován, ve vlastních symbolech tohoto ovladače.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Ovládání</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nové páčky</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Plovoucí</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Pevná</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Směrový kříž</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Osm směrů</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Čtyři směry</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Tlačítka Nový pad a Uspořádat dávají novým páčkám a směrovým křížům tyto volby. Umístěný prvek si drží vlastní, které změníte v režimu Uspořádat.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Přejíždění mezi tlačítky</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Palec, který sjede z tlačítka na jiné, první tlačítko pustí a stiskne druhé.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Zvuk stisku</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Vibrace při stisku</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Krátký impuls na zařízeních s vibracemi přiřazených ke stejnému virtuálnímu ovladači, například na vestavěném padu handheldu.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Monitor</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Skrýt ze záznamů</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad zůstane na obrazovce a nebude na snímcích obrazovky, záznamech ani streamech.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gesta Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Otevřít nastavení dotyku</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Gesta Windows se třemi a čtyřmi prsty působí nad každým oknem, i nad padem. Vypnete je v nastavení dotyku ve Windows. Vzory drží ovládací prvky mimo levý a pravý okraj obrazovky, kde Windows zachytává tahy od okraje.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad je řádek Dotykový ovladač na stránce [Zařízení] a mapuje se jako každý ovladač.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Přepnout dotykový ovladač, Zobrazit pad dotykového ovladače a Dotykový ovladač (při držení) jsou kroky v sekci [Makra a nabídky] ovladače.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad se zobrazuje nad hrami v okně i bez okrajů. Hra v exkluzivním celoobrazovkovém režimu ho skryje, proto ji spusťte v okně nebo bez okrajů.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizace</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Povolit vnější programy</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Co smějí programy dělat</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Neprůhlednost</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Resetovat pozici</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Přetáhnete stisknutím a podržením pravého tlačítka myši</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Dotykový ovladač</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Plný gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Závodní pad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pad pro handheld</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Dotyková plocha</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Dotyk</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Skrýt</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Změnit pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Žádné zařízení</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Přepnout lupu</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (při držení)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Zobrazí lupu, dokud je toto makro drženo, pro mířenou palbu přes mířidla. Nastavte ji na stránce Lupa.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Přepnout dotykový ovladač</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Zapne nebo vypne dotykový ovladač v používaném profilu. Nastavte jej na stránce Dotykový ovladač.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Zobrazit pad dotykového ovladače</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Zobrazí pad na dotykovém ovladači a zapne jej: pad podle názvu, další pad nebo předchozí.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Zobrazit pad dotykového ovladače: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad podle názvu</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Další pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Předchozí pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Dotykový ovladač (při držení)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Zobrazí pad dotykového ovladače, dokud je toto makro drženo. Nastavte jej na stránce Dotykový ovladač.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Uspořádat</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Tlačítka</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Páčky</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Levá páčka</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Pravá páčka</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Spouště</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Přesunout tyto nástroje</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Mřížka</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Přizpůsobit</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Zahodí uspořádání pro tuto obrazovku a přizpůsobí pad zde podle uspořádání pro druhý způsob držení obrazovky.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Hotovo</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Kulaté</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Oválné</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Posun</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Stisk</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Popisek</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Přizpůsobeno této obrazovce. Přesunutím prvku vytvoříte uspořádání pro ni.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Nejprve přidejte alespoň jeden ovládací prvek.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Nejvyšší počet ovládacích prvků v padu: {0}.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pad nebyl uložen.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Zobrazit obrázky ({0}): {1} × {2} ms, do dalšího makra Zobrazit nebo Režim</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Importovat profil</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, soubor {1}.</value></data>

@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ta emot avtryckar- och ljuseffekter från spelmoddar.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Visa menyer, lager, profilbyten och enhetsanslutningar medan du spelar.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>En pekyta på skärmen för PlayStation-spel med styrplatta.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>En handkontroll du bygger själv, ritad över spelet på en pekskärm.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>En bild, timer eller klocka ovanpå andra fönster.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Ditt eget hårkors över ett spel.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Ett zoomglas, en zoomad hel skärm eller ett strålkastarljus.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Mörkhet</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows startade inte förstoringsglaset.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Linsen och strålkastaren visas över spel i fönsterläge och kantlöst läge, och klick går igenom dem. Helskärm zoomar hela skrivbordet med Windows helskärmsförstoring. Ett makro kan visa eller dölja förstoringsglaset, eller visa det bara medan det hålls nedtryckt.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>En pad du bygger, över spelet på en pekskärm. Dess kontroller mappas som på vilken handkontroll som helst.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Visa pekhandkontroll</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Visar “{0}” på {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” är dold på {1}. Ett tryck på greppet tar fram den igen.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Ordnar “{0}” på {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ett spel i exklusivt helskärmsläge döljer “{0}” på {1}. Kör spelet i fönsterläge eller kantlöst läge.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ingen pad är vald. Välj en under Padar eller skapa en med Ny pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Den valda paden finns inte längre. Välj en annan under Padar.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motorn är stoppad. Paden visas när den startar.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>huvudskärmen</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skärm {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padar</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Inga padar ännu. Ny pad skapar en från en startpad och öppnar Ordna på skärmen.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Ny pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Visad pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Varje profil har sin egen. En pad som skapas med Ny pad blir den visade paden.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Borttagen pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Padnamn</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Ordna</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopia</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ta bort pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Ta bort “{0}”? Dessa profiler visar den: {1}. De visar då ingen pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Utseende</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacitet</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Hur täta kontrollerna är i vila. En nedtryckt kontroll lyser med full styrka.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Tona ut vid inaktivitet</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Paden tonas ut så här länge efter den sista beröringen. Den första beröringen tar fram den igen.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Tona ut medan en annan enhet spelar</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Paden tonas ut medan en annan enhet på samma virtuella handkontroll skickar inmatning, till exempel en handhållen enhets inbyggda kontroller.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Storlek</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etiketter</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Som skrivna</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Inga</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Följ mappning</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Följ mappning visar vad varje kontroll gör på den handkontroll den är mappad till, med den handkontrollens egna symboler.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Känsla</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nya spakar</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Flytande</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fast</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Styrkors</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Åtta riktningar</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Fyra riktningar</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ny pad och Ordna ger nya spakar och styrkors dessa. En placerad kontroll behåller sin egen, som Ordna ändrar.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Glid mellan knappar</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>En tumme som glider från en knapp till en annan släpper den första och trycker på den andra.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Tryckljud</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Tryckvibration</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>En kort puls på de vibrationsenheter som är tilldelade samma virtuella handkontroll, till exempel en handhållen enhets inbyggda kontroller.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Skärm</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Dölj från inspelningar</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Paden finns kvar på skärmen men utelämnas från skärmbilder, inspelningar och strömmar.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-gester</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Öppna pekinställningar</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows tre- och fyrfingersgester fungerar över alla fönster, även en pads. Stäng av dem i Windows pekinställningar. Startpadarna håller kontroller borta från skärmens vänstra och högra kant, där Windows tar kantdragningar.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Paden är raden Pekhandkontroll under [Enheter], mappad som vilken handkontroll som helst.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Växla pekhandkontroll, Visa pekhandkontrollens pad och Pekhandkontroll (medan nedhållen) är steg i en handkontrolls [Makron och menyer].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Paden visas över spel i fönsterläge och kantlöst läge. Ett spel i exklusivt helskärmsläge döljer den, så kör det i fönsterläge eller kantlöst läge.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatisering</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Tillåt externa program</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Vad program får göra</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opacitet</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Återställ position</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Högerklicka och håll ned för att dra</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Pekhandkontroll</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Full handkontroll</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Racingpad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handhållen pad</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Pekyta</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Peka</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Dölj</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Byt pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Ingen enhet</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Visa/dölj förstoringsglas</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Förstoringsglas (medan nedhållen)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Visar förstoringsglaset medan det här makrot hålls ned, för att sikta genom kikarsiktet. Ställ in det på sidan Förstoringsglas.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Växla pekhandkontroll</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Slår på eller av pekhandkontrollen i den profil som används. Ställ in den på sidan Pekhandkontroll.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Visa pekhandkontrollens pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Visar en pad på pekhandkontrollen och slår på den: paden med ett visst namn, nästa pad eller föregående.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Visa pekhandkontrollens pad: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad med namn</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Nästa pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Föregående pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Pekhandkontroll (medan nedhållen)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Visar pekhandkontrollens pad medan det här makrot hålls ned. Ställ in den på sidan Pekhandkontroll.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ordna</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Knappar</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Spakar</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Vänster spak</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Höger spak</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Avtryckare</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Flytta verktygen</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Rutnät</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Autoanpassa</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Tar bort den här skärmens egen placering och anpassar paden här efter den som gjordes för det andra sättet att hålla skärmen.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Klar</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Rund</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Piller</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Glid</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Tryck</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etikett</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Anpassad till den här skärmen. Flytta en kontroll för att ordna den här.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Lägg först till minst en kontroll.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>En pad rymmer högst {0} kontroller.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Paden sparades inte.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Visa bilder på {0}: {1} × {2} ms, tills nästa visning eller lägesmakro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Importera profil</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, en {1}-fil.</value></data>

@@ -1732,4 +1732,8 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ke koi Python nai mile hai: koi registered nai hai, Microsoft Store se install nai hai, koi py launcher list nai kare hai, aur aap ke PATH pe bhi nai hai.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge ke mila koi Python {0} second ke andar jawaab nai dees.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Run koi aisan kaaran nai dees jon PadForge jaane hai.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Pad hatao</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” hatao? Ii profile sab isse dikhata: {1}. Phir u sab koi pad nahi dikhai.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad [Device] pe Touch Controller wala row hai, aur koi bhi controller jaisa map hota.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad aur Touch Controller (While Held) controller ke [Macro aur Menu] me step hai.</value></data>
 </root>

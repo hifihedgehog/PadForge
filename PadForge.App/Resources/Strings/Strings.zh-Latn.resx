@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Cóng yóuxì mózǔ jiēshōu bānjī hé dēngguāng xiàoguǒ.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Zài yóuxì shí xiǎnshì càidān, qiēhuàn céng, pèizhì wénjiàn qiēhuàn hé shèbèi liánjiē tíshì.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Wèi PlayStation chùkòngbǎn yóuxì tígōng píngmù chùmō biǎomiàn.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Nǐ zìjǐ dājiàn de kòngzhìqì, zài chùmōpíng shàng xiǎnshì yú yóuxì shàngfāng.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Zài qítā chuāngkǒu shàngfāng xiǎnshì túpiàn, jìshíqì huò shízhōng.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Zài yóuxì shàngfāng xiǎnshì nǐ zìjǐ de zhǔnxīng.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Fàngdà jìngtóu, quánpíng fàngdà huò jùguāngdēng.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Hēi'àn chéngdù</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows wèi néng qǐdòng fàngdàjìng.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Jìngtóu hé jùguāngdēng xiǎnshì zài chuāngkǒu huà hé wúbiānkuàng yóuxì shàngfāng, diǎnjī huì chuāntòu tāmen. Quánpíng móshì yòng Windows de quánpíng fàngdàjìng fàngdà zhěnggè zhuōmiàn. Hóng kě xiǎnshì huò yǐncáng fàngdàjìng, huò jǐn zài àn zhù shí xiǎnshì.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Nǐ zìjǐ dājiàn de shǒubǐng, zài chùmōpíng shàng xiǎnshì yú yóuxì shàngfāng. Qí kòngjiàn kě xiàng rènhé kòngzhìqì yíyàng yìngshè.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Xiǎnshì Chùmō kòngzhìqì</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Zìdònghuà</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Yǔnxǔ wàibù chéngxù</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Chéngxù kě zuò de shì</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Bù tòumíngdù</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Chóngzhì wèizhì</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Yòu jiàn ànzhù tuōdòng</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Chùmō kòngzhìqì</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Wánzhěng shǒubǐng</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Sàichē shǒubǐng</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Wú shèbèi</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5770,6 +5776,17 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Mìmǎ</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Fàngdàjìng (àn zhù shí)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Àn zhù cǐ hóng shí xiǎnshì fàngdàjìng, yòngyú kāijìng miáozhǔn. Qǐng zài “Fàngdàjìng” yèmiàn shàng shèzhì.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Qiēhuàn Chùmō kòngzhìqì</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Zài dāngqián pèizhì wénjiàn zhōng kāiqǐ huò guānbì Chùmō kòngzhìqì. Qǐng zài “Chùmō kòngzhìqì” yèmiàn shàng shèzhì.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Xiǎnshì Chùmō kòngzhìqì shǒubǐng</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Zài Chùmō kòngzhìqì shàng xiǎnshì yí gè shǒubǐng bìng kāiqǐ Chùmō kòngzhìqì: àn míngchēng zhǐdìng de shǒubǐng, xià yí gè shǒubǐng huò shàng yí gè shǒubǐng.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Xiǎnshì Chùmō kòngzhìqì shǒubǐng: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Àn míngchēng zhǐdìng</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Xià yí gè shǒubǐng</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Shàng yí gè shǒubǐng</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Chùmō kòngzhìqì (àn zhù shí)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Àn zhù cǐ hóng shí xiǎnshì Chùmō kòngzhìqì de shǒubǐng. Qǐng zài “Chùmō kòngzhìqì” yèmiàn shàng shèzhì.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Bùjú</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Kèlíngòngyǔ hé Xīndálínyǔ cānkǎo láiyuán</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Kèlíngòngyǔ hé Xīndálínyǔ yìwén zhōng de cíyǔ yǐ duìzhào klingon-assistant-data (Apache-2.0), jí boQwI' suǒ yòng de cídiǎn, yǐjí Eldamo (CC BY 4.0), jí Paul Strack de Jīnglíngyǔ cíhuìkù, jìnxíng héduì. Jǐn cídiǎn shùjù, bù suí fù rènhé shùjù.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Gāi wénjiàn bú shì PadForge zhǔtí.</value></data>
@@ -6155,4 +6172,22 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Chǔlǐqì</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Yǐnqíng qǐdòng shí huì duì cǐ diànnǎo jìshí.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Jíshǐ shì zuì màn de dàngwèi, zài cǐ diànnǎo shàng de zhànyòng yě chāoguò cǐ bǐlì, yīncǐ tā xuǎnzé zuì màn de dàngwèi.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Dúzhàn quánpíng de yóuxì huì zài {1} shàng zhēdǎng “{0}”. Qǐng yǐ chuāngkǒu huà huò wúbiānkuàng móshì yùnxíng yóuxì.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Wèi xuǎnzé shǒubǐng. Qǐng zài “Pads” zhōng xuǎnzé yí gè, huò yòng “Xīnjiàn shǒubǐng” chuàngjiàn yí gè.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hái méiyǒu shǒubǐng. “Xīnjiàn shǒubǐng” huì cóng chūshǐ mùbǎn chuàngjiàn yí gè, bìng zài píngmù shàng dǎkāi “Bùjú”.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Xīnjiàn shǒubǐng</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Měi gè pèizhì wénjiàn gèzì bǎoliú zìjǐ de xuǎnzé. Yòng “Xīnjiàn shǒubǐng” chuàngjiàn de shǒubǐng huì chéngwéi xiǎnshì de shǒubǐng.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} fùběn</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Yíchú shǒubǐng</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Yíchú “{0}”? Yǐxià pèizhì wénjiàn xiǎnshì tā: {1}. Zhīhòu tāmen jiāng bù xiǎnshì shǒubǐng.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Bù tòumíngdù</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kòngjiàn wèi bèi ànxià shí de bù tòumíng chéngdù. Ànxià de kòngjiàn yǐ quán liàngdù xiǎnshì.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>“Xīnjiàn shǒubǐng” hé “Bùjú” huì jiāng zhèxiē shèzhì yìngyòng yú xīn de yáogǎn hé fāngxiàngjiàn. Yǐ fàngzhì de kòngjiàn bǎoliú zìjǐ de shèzhì, kě zài “Bùjú” zhōng gēnggǎi.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Shǒubǐng shì [Shèbèi] zhōng de Chùmō kòngzhìqì xíng, kě xiàng rènhé kòngzhìqì yíyàng yìngshè.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Qiēhuàn Chùmō kòngzhìqì, Xiǎnshì Chùmō kòngzhìqì shǒubǐng hé Chùmō kòngzhìqì (àn zhù shí) shì kòngzhìqì de [Hóng yǔ càidān] zhōng de bùzhòu.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Shǒubǐng xiǎnshì zài chuāngkǒu huà hé wúbiānkuàng yóuxì shàngfāng. Dúzhàn quánpíng de yóuxì huì zhēdǎng shǒubǐng, qǐng yǐ chuāngkǒu huà huò wúbiānkuàng móshì yùnxíng.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Chùmō qūyù</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Chùmō</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Yǐncáng</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Qiēhuàn shǒubǐng</value></data>
 </root>

@@ -2240,4 +2240,15 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge nrhiav tsis tau Python: tsis muaj ib qho tau sau npe, nruab los ntawm Microsoft Store, teev los ntawm ib lub py launcher los sis nyob hauv koj PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Tsis muaj Python twg uas PadForge nrhiav tau teb hauv {0} vib nas this.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Qhov kev khiav tsis qhia ib qho laj thawj uas PadForge paub.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tsis tau xaiv ib lub pad. Xaiv ib lub hauv Pads, lossis ua ib lub nrog Pad tshiab.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Tseem tsis tau muaj pad. Pad tshiab ua ib lub los ntawm ib lub starter thiab qhib Arrange rau ntawm lub vijtsam.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad tshiab</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Txhua tus profile khaws nws tus kheej. Ib lub pad ua nrog Pad tshiab yuav dhau los ua lub pad uas pom.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tshem tawm pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tshem tawm “{0}”? Cov profile no qhia nws: {1}. Ces lawv yuav tsis qhia ib lub pad li.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad tshiab thiab Arrange muab cov no rau cov stick thiab D-pad tshiab. Ib qho uas twb muab tso lawm khaws nws tus kheej, uas Arrange hloov tau.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Lub pad yog kab Touch Controller hauv [Cov khoom siv], map tau ib yam li txhua lub controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad thiab Touch Controller (While Held) yog cov kauj ruam hauv [Cov macro thiab menu] ntawm ib lub controller.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad puv ntoob</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad sib tw tsheb</value></data>
 </root>

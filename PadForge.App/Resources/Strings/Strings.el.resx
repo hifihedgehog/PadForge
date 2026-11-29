@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Δεχτείτε εφέ σκανδάλης και φωτισμού από mod παιχνιδιών.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Εμφανίστε μενού, επίπεδα, αλλαγές προφίλ και συνδέσεις συσκευών ενώ παίζετε.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Επιφάνεια αφής στην οθόνη για παιχνίδια με επιφάνεια αφής PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Ένα χειριστήριο που φτιάχνετε εσείς και εμφανίζεται πάνω από το παιχνίδι σε οθόνη αφής.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Εικόνα, χρονόμετρο ή ρολόι πάνω από άλλα παράθυρα.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Το δικό σας σταυρόνημα πάνω από ένα παιχνίδι.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Φακός μεγέθυνσης, μεγέθυνση ολόκληρης της οθόνης ή προβολέας.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Σκοτεινότητα</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Τα Windows δεν ξεκίνησαν τον μεγεθυντή.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Ο φακός και ο προβολέας εμφανίζονται πάνω από παιχνίδια σε παράθυρο και χωρίς περιθώριο, και τα κλικ περνούν μέσα από αυτούς. Η Πλήρης οθόνη μεγεθύνει ολόκληρη την επιφάνεια εργασίας με τον μεγεθυντή πλήρους οθόνης των Windows. Μια μακροεντολή μπορεί να εμφανίσει ή να κρύψει τον μεγεθυντή ή να τον εμφανίσει μόνο όσο κρατιέται.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Μια διάταξη που φτιάχνετε εσείς, πάνω από το παιχνίδι σε οθόνη αφής. Τα στοιχεία ελέγχου της αντιστοιχίζονται όπως σε κάθε χειριστήριο.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Εμφάνιση χειριστηρίου αφής</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Εμφανίζεται η διάταξη “{0}” στην {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Η διάταξη “{0}” είναι κρυμμένη στην {1}. Πατήστε τη λαβή για να επανέλθει.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Γίνεται διευθέτηση της διάταξης “{0}” στην {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ένα παιχνίδι σε αποκλειστική πλήρη οθόνη κρύβει τη διάταξη “{0}” στην {1}. Εκτελέστε το παιχνίδι σε παράθυρο ή χωρίς περιθώριο.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Δεν έχει επιλεγεί διάταξη. Επιλέξτε μία στις Διατάξεις ή φτιάξτε μία με το Νέα διάταξη.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Η επιλεγμένη διάταξη δεν υπάρχει πια. Επιλέξτε άλλη στις Διατάξεις.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Η μηχανή είναι σταματημένη. Η διάταξη εμφανίζεται όταν ξεκινήσει.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>κύρια οθόνη</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>οθόνη {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Διατάξεις</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Καμία διάταξη ακόμη. Το Νέα διάταξη φτιάχνει μία από ένα πρότυπο και ανοίγει τη Διευθέτηση στην οθόνη.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Νέα διάταξη</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Εμφανιζόμενη διάταξη</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Κάθε προφίλ κρατά τη δική του. Μια διάταξη που φτιάχνεται με το Νέα διάταξη γίνεται η εμφανιζόμενη διάταξη.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Καμία</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Διαγραμμένη διάταξη</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Όνομα διάταξης</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Διευθέτηση</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} αντίγραφο</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Αφαίρεση διάταξης</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Αφαίρεση της διάταξης “{0}”. Την εμφανίζουν αυτά τα προφίλ: {1}. Μετά δεν θα εμφανίζουν καμία διάταξη.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Εμφάνιση</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Αδιαφάνεια</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Πόσο συμπαγή είναι τα στοιχεία ελέγχου σε ηρεμία. Ένα πατημένο στοιχείο ανάβει με πλήρη ένταση.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Εξασθένηση σε αδράνεια</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Η διάταξη εξασθενεί τόσο μετά την τελευταία αφή. Η πρώτη αφή την επαναφέρει.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Εξασθένηση όταν παίζει άλλη συσκευή</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Η διάταξη εξασθενεί όταν μια άλλη συσκευή στο ίδιο εικονικό χειριστήριο στέλνει είσοδο, όπως το ενσωματωμένο χειριστήριο μιας φορητής κονσόλας.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Μέγεθος</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Ετικέτες</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Όπως γράφτηκαν</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Καμία</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Ακολούθηση αντιστοίχισης</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Η Ακολούθηση αντιστοίχισης δείχνει τι κάνει κάθε στοιχείο ελέγχου στο χειριστήριο στο οποίο αντιστοιχίζεται, με τα δικά του σύμβολα.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Αίσθηση</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Νέοι μοχλοί</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Κινούμενος</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Σταθερός</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Οκτώ κατευθύνσεις</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Τέσσερις κατευθύνσεις</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Το Νέα διάταξη και η Διευθέτηση δίνουν αυτές τις ρυθμίσεις στους νέους μοχλούς και D-pad. Ένα τοποθετημένο στοιχείο κρατά τη δική του, που αλλάζει από τη Διευθέτηση.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Ολίσθηση ανάμεσα σε κουμπιά</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Ένας αντίχειρας που γλιστρά από ένα κουμπί σε άλλο αφήνει το πρώτο και πατά το δεύτερο.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Ήχος πατήματος</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Δόνηση πατήματος</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Ένας σύντομος παλμός στις συσκευές δόνησης που έχουν ανατεθεί στο ίδιο εικονικό χειριστήριο, όπως το ενσωματωμένο χειριστήριο μιας φορητής κονσόλας.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Οθόνη</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Απόκρυψη από καταγραφές</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Η διάταξη μένει στην οθόνη και δεν περιλαμβάνεται σε στιγμιότυπα, καταγραφές και ροές.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Χειρονομίες των Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Άνοιγμα ρυθμίσεων αφής</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Οι χειρονομίες τριών και τεσσάρων δαχτύλων των Windows λειτουργούν πάνω από κάθε παράθυρο, και πάνω από μια διάταξη. Απενεργοποιήστε τες στις ρυθμίσεις αφής των Windows. Τα πρότυπα κρατούν τα στοιχεία ελέγχου μακριά από την αριστερή και τη δεξιά άκρη της οθόνης, όπου τα Windows παίρνουν τα σύρματα από την άκρη.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Η διάταξη είναι η γραμμή Χειριστήριο αφής στις [Συσκευές], με αντιστοίχιση όπως σε κάθε χειριστήριο.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Τα Εναλλαγή χειριστηρίου αφής, Εμφάνιση διάταξης χειριστηρίου αφής και Χειριστήριο αφής (όσο κρατιέται) είναι βήματα στην ενότητα [Μακροεντολές και μενού] ενός χειριστηρίου.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Η διάταξη εμφανίζεται πάνω από παιχνίδια σε παράθυρο και χωρίς περιθώριο. Ένα παιχνίδι σε αποκλειστική πλήρη οθόνη την κρύβει, γι' αυτό εκτελέστε το σε παράθυρο ή χωρίς περιθώριο.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Αυτοματισμός</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Να επιτρέπονται εξωτερικά προγράμματα</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Τι μπορούν να κάνουν τα προγράμματα</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Αδιαφάνεια</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Επαναφορά θέσης</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Κάντε δεξί κλικ και κρατήστε πατημένο για να σύρετε</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Χειριστήριο αφής</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Πλήρες χειριστήριο</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Διάταξη αγώνων</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Διάταξη φορητής κονσόλας</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Περιοχή αφής</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Αφή</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Απόκρυψη</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Αλλαγή διάταξης</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Καμία συσκευή</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Εναλλαγή μεγεθυντή</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Μεγεθυντής (όσο κρατιέται)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Εμφανίζει τον μεγεθυντή όσο κρατιέται αυτή η μακροεντολή, για σκόπευση μέσα από το σκοπευτικό. Ρυθμίστε τον στη σελίδα Μεγεθυντής.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Εναλλαγή χειριστηρίου αφής</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ενεργοποιεί ή απενεργοποιεί το χειριστήριο αφής στο προφίλ που χρησιμοποιείται. Ρυθμίστε το στη σελίδα Χειριστήριο αφής.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Εμφάνιση διάταξης χειριστηρίου αφής</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Εμφανίζει μια διάταξη στο χειριστήριο αφής και το ενεργοποιεί: τη διάταξη με ένα όνομα, την επόμενη ή την προηγούμενη.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Εμφάνιση διάταξης χειριστηρίου αφής: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Διάταξη με όνομα</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Επόμενη διάταξη</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Προηγούμενη διάταξη</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Χειριστήριο αφής (όσο κρατιέται)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Εμφανίζει τη διάταξη του χειριστηρίου αφής όσο κρατιέται αυτή η μακροεντολή. Ρυθμίστε το στη σελίδα Χειριστήριο αφής.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Διευθέτηση</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Κουμπιά</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Μοχλοί</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Αριστερός μοχλός</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Δεξιός μοχλός</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Σκανδάλες</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Μετακίνηση αυτών των εργαλείων</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Πλέγμα</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Αυτόματη προσαρμογή</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Απορρίπτει τη δική της διευθέτηση αυτής της οθόνης και προσαρμόζει εδώ τη διάταξη από εκείνη που φτιάχτηκε για τον άλλο τρόπο κρατήματος της οθόνης.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Τέλος</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Στρογγυλό</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Χάπι</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Ολίσθηση</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Πάτημα</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Ετικέτα</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Προσαρμοσμένη σε αυτή την οθόνη. Μετακινήστε ένα στοιχείο ελέγχου για να τη διευθετήσετε εδώ.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Προσθέστε πρώτα τουλάχιστον ένα στοιχείο ελέγχου.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Μια διάταξη χωράει έως {0} στοιχεία ελέγχου.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Η διάταξη δεν αποθηκεύτηκε.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Εμφάνιση εικόνων {0}: {1} × {2} ms, μέχρι την επόμενη μακροεντολή εμφάνισης ή λειτουργίας</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Εισαγωγή προφίλ</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, αρχείο {1}.</value></data>

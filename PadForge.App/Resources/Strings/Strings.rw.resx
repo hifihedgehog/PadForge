@@ -2503,4 +2503,18 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Yongeweho. PadForge ntiyashoboye gusoma ububiko bwa skill yayo.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Imirongo ya sisitemu zindi irengagijwe: {0:N0}.</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Imirongo: {0:N0}, iyawe ibanzwa imbere y'andi masoko yose.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nta pad yatoranyijwe. Hitamo imwe muri Pads, cyangwa ukore imwe ukoresheje Pad nshya.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Nta pad irabaho. Pad nshya ikora imwe ihereye ku cyitegererezo, igafungura Arrange kuri mugaragaza.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad nshya</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Buri mwirondoro ugira iyawo. Pad ikozwe na Pad nshya ihinduka pad igaragazwa.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kuraho pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kuraho “{0}”? Iyi myirondoro irayerekana: {1}. Nyuma yaho ntiyerekana pad n'imwe.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad nshya na Arrange biha stick na D-pad nshya ibi. Igice cyashyizweho kigumana ibyacyo, ibyo Arrange ihindura.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ni umurongo wa Touch Controller kuri [Ibikoresho], ihuzwa nk'indi kontorola iyo ari yo yose.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad na Touch Controller (While Held) ni intambwe zo mu gice cya [Macro na Menu] cya kontorola.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad yuzuye</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad y'isiganwa</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Hindura pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad ikurikira</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad ibanziriza</value></data>
 </root>

@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>ទទួលបែបផែនទ្រីហ្គឺ និងភ្លើងពីម៉ូដហ្គេម។</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>បង្ហាញម៉ឺនុយ ស្រទាប់ ការប្ដូរប្រូហ្វាល់ និងការភ្ជាប់ឧបករណ៍ខណៈអ្នកលេង។</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>ផ្ទៃប៉ះលើអេក្រង់ សម្រាប់ហ្គេមផ្ទាំងប៉ះ PlayStation។</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>ឧបករណ៍បញ្ជាដែលអ្នកបង្កើតខ្លួនឯង បង្ហាញពីលើហ្គេមនៅលើអេក្រង់ប៉ះ។</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>រូបភាព កម្មវិធីកំណត់ម៉ោង ឬនាឡិកា នៅពីលើបង្អួចផ្សេងទៀត។</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>សញ្ញាតម្រង់ផ្ទាល់ខ្លួនរបស់អ្នកពីលើហ្គេម។</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>កែវពង្រីក ការពង្រីកពេញអេក្រង់ ឬពន្លឺផ្ដោត។</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>ភាពងងឹត</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows មិនបានចាប់ផ្ដើមកែវពង្រីកទេ។</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>កែវ និងពន្លឺផ្ដោតបង្ហាញនៅពីលើហ្គេមក្នុងបង្អួច និងគ្មានស៊ុម ហើយការចុចឆ្លងកាត់វា។ «ពេញអេក្រង់» ពង្រីកផ្ទៃតុទាំងមូលដោយកែវពង្រីកពេញអេក្រង់របស់ Windows ។ ម៉ាក្រូអាចបង្ហាញ ឬលាក់កែវពង្រីក ឬបង្ហាញវាតែពេលសង្កត់ជាប់ប៉ុណ្ណោះ។</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>ផ្ទាំងបញ្ជាដែលអ្នកបង្កើតខ្លួនឯង នៅពីលើហ្គេមលើអេក្រង់ប៉ះ។ ធាតុបញ្ជារបស់វាម៉ាបបានដូចឧបករណ៍បញ្ជាណាមួយ។</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>បង្ហាញឧបករណ៍បញ្ជាប៉ះ</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ស្វ័យប្រវត្តិកម្ម</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>អនុញ្ញាតកម្មវិធីខាងក្រៅ</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>អ្វីដែលកម្មវិធីអាចធ្វើបាន</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>ភាពស្រអាប់</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>កំណត់ទីតាំងឡើងវិញ</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>ចុចកណ្ដុរស្ដាំ ហើយសង្កត់ជាប់ដើម្បីអូស</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ឧបករណ៍បញ្ជាប៉ះ</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ហ្គេមផេតពេញលេញ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ផ្ទាំងបញ្ជាប្រណាំង</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>គ្មានឧបករណ៍</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5870,6 +5876,17 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>ពាក្យសម្ងាត់</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>កែវពង្រីក (ពេលសង្កត់ជាប់)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>បង្ហាញកែវពង្រីកខណៈម៉ាក្រូនេះត្រូវបានសង្កត់ជាប់ សម្រាប់ការតម្រង់មើលតាមកែវយឹត។ កំណត់វានៅលើទំព័រ «កែវពង្រីក»។</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>បិទ/បើកឧបករណ៍បញ្ជាប៉ះ</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>បិទ ឬបើកឧបករណ៍បញ្ជាប៉ះ ក្នុងប្រូហ្វាល់ដែលកំពុងប្រើ។ កំណត់វានៅលើទំព័រ «ឧបករណ៍បញ្ជាប៉ះ»។</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>បង្ហាញផ្ទាំងបញ្ជាលើឧបករណ៍បញ្ជាប៉ះ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>បង្ហាញផ្ទាំងបញ្ជាមួយលើឧបករណ៍បញ្ជាប៉ះ ហើយបើកវា៖ ផ្ទាំងបញ្ជាតាមឈ្មោះ ផ្ទាំងបញ្ជាបន្ទាប់ ឬផ្ទាំងបញ្ជាមុន។</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>បង្ហាញផ្ទាំងបញ្ជាលើឧបករណ៍បញ្ជាប៉ះ៖ {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>ផ្ទាំងបញ្ជាតាមឈ្មោះ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>ផ្ទាំងបញ្ជាបន្ទាប់</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>ផ្ទាំងបញ្ជាមុន</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ឧបករណ៍បញ្ជាប៉ះ (ពេលសង្កត់ជាប់)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>បង្ហាញផ្ទាំងបញ្ជារបស់ឧបករណ៍បញ្ជាប៉ះ ខណៈម៉ាក្រូនេះត្រូវបានសង្កត់ជាប់។ កំណត់វានៅលើទំព័រ «ឧបករណ៍បញ្ជាប៉ះ»។</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>រៀបចំ</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>ឯកសារយោងភាសាក្លីងហ្គុន និងស៊ីនដារីន</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>ពាក្យនៃការបកប្រែជាភាសាក្លីងហ្គុន និងស៊ីនដារីន ត្រូវបានពិនិត្យធៀបនឹង klingon-assistant-data (Apache-2.0) ដែលជាវចនានុក្រមនៅពីក្រោយ boQwI' និង Eldamo (CC BY 4.0) ដែលជាសទ្ទានុក្រមភាសាអែលហ្វរបស់ Paul Strack។ ប្រើជាទិន្នន័យវចនានុក្រមតែប៉ុណ្ណោះ មិនមានទិន្នន័យណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ឯកសារនោះមិនមែនជារចនាប័ទ្ម PadForge ទេ។</value></data>
@@ -6255,4 +6272,22 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ប្រូសេស្ស័រ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>កុំព្យូទ័រនេះត្រូវបានវាស់ពេល នៅពេលម៉ាស៊ីនចាប់ផ្ដើម។</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>សូម្បីតែកម្រិតយឺតបំផុត ក៏ប្រើច្រើនជាងនេះនៅលើកុំព្យូទ័រនេះដែរ ដូច្នេះវាជ្រើសកម្រិតយឺតបំផុត។</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ហ្គេមក្នុងរបៀបពេញអេក្រង់ផ្ដាច់មុខលាក់ «{0}» នៅលើ {1}។ សូមដំណើរការហ្គេមក្នុងបង្អួច ឬគ្មានស៊ុម។</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>មិនទាន់បានជ្រើសផ្ទាំងបញ្ជាទេ។ ជ្រើសមួយនៅក្រោម «Pads» ឬបង្កើតមួយដោយ «ផ្ទាំងបញ្ជាថ្មី»។</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>មិនទាន់មានផ្ទាំងបញ្ជានៅឡើយទេ។ «ផ្ទាំងបញ្ជាថ្មី» បង្កើតមួយពីផ្ទាំងចាប់ផ្ដើម ហើយបើក «រៀបចំ» នៅលើអេក្រង់។</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ផ្ទាំងបញ្ជាថ្មី</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ប្រូហ្វាល់នីមួយៗរក្សាការជ្រើសរើសផ្ទាល់ខ្លួន។ ផ្ទាំងបញ្ជាដែលបង្កើតដោយ «ផ្ទាំងបញ្ជាថ្មី» ក្លាយជាផ្ទាំងបញ្ជាដែលបង្ហាញ។</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ច្បាប់ចម្លង</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ដកផ្ទាំងបញ្ជាចេញ</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>ដក «{0}» ចេញឬ? ប្រូហ្វាល់ទាំងនេះបង្ហាញវា៖ {1}។ បន្ទាប់មក ពួកវានឹងមិនបង្ហាញផ្ទាំងបញ្ជាណាមួយទេ។</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ភាពស្រអាប់</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>កម្រិតស្រអាប់របស់ធាតុបញ្ជាពេលមិនប៉ះ។ ធាតុបញ្ជាដែលត្រូវបានចុច ភ្លឺពេញកម្លាំង។</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>«ផ្ទាំងបញ្ជាថ្មី» និង «រៀបចំ» ផ្ដល់ការកំណត់ទាំងនេះដល់ដងបញ្ជា និងប៊ូតុងទិសដៅថ្មី។ ធាតុបញ្ជាដែលបានដាក់រួច រក្សាការកំណត់ផ្ទាល់ខ្លួន ដែល «រៀបចំ» ផ្លាស់ប្ដូរ។</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>ផ្ទាំងបញ្ជាគឺជាជួរឧបករណ៍បញ្ជាប៉ះនៅលើទំព័រ [ឧបករណ៍] ដែលម៉ាបដូចឧបករណ៍បញ្ជាណាមួយ។</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>«បិទ/បើកឧបករណ៍បញ្ជាប៉ះ» «បង្ហាញផ្ទាំងបញ្ជាលើឧបករណ៍បញ្ជាប៉ះ» និង «ឧបករណ៍បញ្ជាប៉ះ (ពេលសង្កត់ជាប់)» គឺជាជំហាននៅក្នុង [ម៉ាក្រូ និងម៉ឺនុយ] របស់ឧបករណ៍បញ្ជា។</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ផ្ទាំងបញ្ជាបង្ហាញនៅពីលើហ្គេមក្នុងបង្អួច និងគ្មានស៊ុម។ ហ្គេមក្នុងរបៀបពេញអេក្រង់ផ្ដាច់មុខលាក់វា ដូច្នេះសូមដំណើរការហ្គេមក្នុងបង្អួច ឬគ្មានស៊ុម។</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>តំបន់ប៉ះ</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ប៉ះ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>លាក់</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ប្ដូរផ្ទាំងបញ្ជា</value></data>
 </root>

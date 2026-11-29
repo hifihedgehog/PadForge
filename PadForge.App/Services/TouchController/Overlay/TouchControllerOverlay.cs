@@ -308,6 +308,7 @@ namespace PadForge.Services.TouchController
                         continue;
                     }
                     _frameTimerFor = due;
+                    FrameTimerArmedForTest?.Invoke(due);
                 }
                 uint woke = MsgWaitForMultipleObjectsEx(1, handles, INFINITE, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
                 if (woke == WAIT_OBJECT_0)
@@ -1470,6 +1471,10 @@ namespace PadForge.Services.TouchController
         /// window's kind, the part, in the window's pixels, and whether
         /// UpdateLayeredWindowIndirect took it.</summary>
         internal Action<string, PadPixelRect, bool> PresentedForTest;
+
+        /// <summary>Told of each frame deadline the high-resolution frame
+        /// timer is armed for, in the clock's milliseconds.</summary>
+        internal Action<long> FrameTimerArmedForTest;
 
         /// <summary>The scene's looks as drawn, read on the thread.</summary>
         internal PadControlLook[] LooksForTest()

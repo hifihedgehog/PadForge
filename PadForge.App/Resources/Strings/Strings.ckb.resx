@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>کاریگەرییەکانی تریگەر و ڕووناکی لە مۆدەکانی یارییەوە وەربگرە.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>لە کاتی یاریکردندا مێنیو، چین، گۆڕینی پرۆفایل و پەیوەستبوونی ئامێرەکان پیشان بدە.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>ڕووکاری دەستلێدان لەسەر شاشە بۆ یارییەکانی تاچپادی PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>کۆنترۆڵەرێک کە خۆت دروستی دەکەیت، لەسەر یارییەکە لە شاشەی دەستلێداندا دەکێشرێت.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>وێنە، کاتژمێری پێوانە یان کاتژمێر لەسەرووی پەنجەرەکانی ترەوە.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>نیشانەی تایبەتی خۆت لەسەر یارییەک.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>هاوێنەیەکی زووم، زوومی هەموو شاشە یان ڕووناکییەکی تیشکدار.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>تاریکی</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows گەورەکەرەکەی دەست پێنەکرد.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>هاوێنەکە و ڕووناکییە تیشکدارەکە لەسەر یارییە پەنجەرەیی و بێ چوارچێوەکان دەردەکەون و کرتەکان پێیاندا تێدەپەڕن. شاشەی تەواو هەموو ڕووی کارەکە بە گەورەکەری شاشەی تەواوی Windows زووم دەکات. ماکرۆیەک دەتوانێت گەورەکەرەکە پیشان بدات یان بیشارێتەوە، یان تەنها لەکاتی ڕاگرتندا پیشانی بدات.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>پادێک کە خۆت دروستی دەکەیت، لەسەر یارییەکە لە شاشەی دەستلێداندا. کۆنترۆڵەکانی وەک هی هەر کۆنترۆڵەرێک دەبەسترێنەوە.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>پیشاندانی کۆنترۆڵەری دەستلێدان</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>خۆکارکردن</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>ڕێگەدان بە بەرنامە دەرەکییەکان</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ئەوەی بەرنامەکان دەتوانن بیکەن</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>ناڕوونی</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>ڕێکخستنەوەی جێگا</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>کلیکی ڕاست بکە و ڕایبگرە بۆ ڕاکێشان</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>کۆنترۆڵەری دەستلێدان</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>گەیمپادی تەواو</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>پادی پێشبڕکێ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>بێ ئامێر</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5869,6 +5875,17 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>وشەی نهێنی</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>گەورەکەر (لەکاتی ڕاگرتندا)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>لەکاتێکدا ئەم ماکرۆیە ڕاگیراوە گەورەکەرەکە پیشان دەدات، بۆ نیشانەگرتن بە دووربین. لە پەڕەی گەورەکەر ڕێکی بخە.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>گۆڕینی کۆنترۆڵەری دەستلێدان</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>کۆنترۆڵەری دەستلێدان لە پرۆفایلی بەکارهاتوودا دادەگیرسێنێت یان دەیکوژێنێتەوە. لە پەڕەی کۆنترۆڵەری دەستلێدان ڕێکی بخە.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>پیشاندانی پادی کۆنترۆڵەری دەستلێدان</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>پادێک لەسەر کۆنترۆڵەری دەستلێدان پیشان دەدات و دایدەگیرسێنێت: پادێک بە ناوەکەی، پادی دواتر یان پادی پێشوو.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>پیشاندانی پادی کۆنترۆڵەری دەستلێدان: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>پاد بە ناو</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>پادی دواتر</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>پادی پێشوو</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>کۆنترۆڵەری دەستلێدان (لەکاتی ڕاگرتندا)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>لەکاتێکدا ئەم ماکرۆیە ڕاگیراوە پادی کۆنترۆڵەری دەستلێدان پیشان دەدات. لە پەڕەی کۆنترۆڵەری دەستلێدان ڕێکی بخە.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ڕێکخستن</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>ئەو پەڕگەیە ڕووکاری PadForge نییە.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge ناتوانێت ئەو پەڕگەیە بخوێنێتەوە.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>PadForge ناتوانێت ئەو پەڕگەیە بدۆزێتەوە.</value></data>
@@ -6252,4 +6269,22 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پرۆسێسەر</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>کاتپێوانی ئەم کۆمپیوتەرە کاتێک بزوێنەر دەست پێدەکات ئەنجام دەدرێت.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>تەنانەت هێواشترین ئاستیش لەسەر ئەم کۆمپیوتەرە زیاتر دەبات، بۆیە هێواشترین ئاست هەڵدەبژێرێت.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>یارییەک لە دۆخی شاشەی تەواوی تایبەتدا “{0}” لەسەر {1} دەشارێتەوە. یارییەکە بە پەنجەرەیی یان بێ چوارچێوە کاری پێبکە.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>هیچ پادێک هەڵنەبژێردراوە. یەکێک لە Pads هەڵبژێرە، یان بە پادی نوێ یەکێک دروست بکە.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>هێشتا هیچ پادێک نییە. پادی نوێ لە نموونەیەکی ئامادەوە پادێک دروست دەکات و ڕێکخستن لەسەر شاشەکە دەکاتەوە.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>پادی نوێ</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>هەر پرۆفایلێک هی خۆی دەهێڵێتەوە. پادێک کە بە پادی نوێ دروست دەکرێت دەبێتە پادی پیشاندراو.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>کۆپیی {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>لابردنی پاد</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” لاببرێت؟ ئەم پرۆفایلانە پیشانی دەدەن: {1}. پاشان هیچ پادێک پیشان نادەن.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ناڕوونی</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>کۆنترۆڵەکان لە کاتی پشوودا چەند ناڕوونن. کۆنترۆڵێکی داگیراو بە تەواوی هێزەوە ڕووناک دەبێتەوە.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>پادی نوێ و ڕێکخستن ئەمانە دەدەن بە ستیک و دی-پادە نوێیەکان. کۆنترۆڵێکی دانراو هی خۆی دەهێڵێتەوە، کە ڕێکخستن دەیگۆڕێت.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>پادەکە ڕیزی کۆنترۆڵەری دەستلێدانە لە [ئامێرەکان]، وەک هەر کۆنترۆڵەرێک دەبەسترێتەوە.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>گۆڕینی کۆنترۆڵەری دەستلێدان، پیشاندانی پادی کۆنترۆڵەری دەستلێدان و کۆنترۆڵەری دەستلێدان (لەکاتی ڕاگرتندا) هەنگاون لە [ماکرۆکان و مێنیوەکان]ی کۆنترۆڵەرێکدا.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>پادەکە لەسەر یارییە پەنجەرەیی و بێ چوارچێوەکان دەردەکەوێت. یارییەک لە دۆخی شاشەی تەواوی تایبەتدا دەیشارێتەوە، بۆیە بە پەنجەرەیی یان بێ چوارچێوە کاری پێبکە.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ناوچەی دەستلێدان</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>تاچ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>شاردنەوە</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>گۆڕینی پاد</value></data>
 </root>

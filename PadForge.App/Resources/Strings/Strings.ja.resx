@@ -614,6 +614,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>不透明度</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>位置をリセット</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>右クリック長押しでドラッグ</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>タッチコントローラー</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>フルゲームパッド</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>レースパッド</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>携帯機パッド</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>タッチエリア</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>タッチ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>隠す</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>パッド切替</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>デバイスなし</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -4116,6 +4124,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>ゲーム MOD からトリガーとライトのエフェクトを受け取ります。</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>プレイ中にメニュー、レイヤー、プロファイルの切り替え、デバイスの接続を表示します。</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation のタッチパッドゲーム向けの画面上タッチサーフェスです。</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>自分で作ったコントローラーを、タッチスクリーンのゲーム画面の前面に表示します。</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>他のウィンドウの前面に画像、タイマー、時計を表示します。</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ゲーム画面にオリジナルのクロスヘアを表示します。</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ズームレンズ、全画面ズーム、スポットライトを使えます。</value></data>
@@ -4243,6 +4252,65 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>暗さ</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows が拡大鏡を起動できませんでした。</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>レンズとスポットライトはウィンドウモードやボーダーレスのゲームの前面に表示され、クリックは通り抜けます。全画面モードでは、Windows の全画面拡大鏡でデスクトップ全体をズームします。マクロでは、拡大鏡の表示と非表示の切り替えや、押している間だけの表示ができます。</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>ゲーム画面の前面に表示する、自分で作るパッドです。コントロールは通常のコントローラーと同じように割り当てられます。</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>タッチコントローラーを表示</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>「{0}」を{1}に表示しています。</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>「{0}」は{1}で非表示です。グリップをタップすると戻ります。</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1}で「{0}」を配置中です。</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>排他的フルスクリーンのゲームでは、{1}の「{0}」が隠れます。ゲームをウィンドウモードかボーダーレスで実行してください。</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>パッドが選ばれていません。「パッド」から選ぶか、「新規パッド」で作成してください。</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>選んだパッドがありません。「パッド」から別のパッドを選んでください。</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>エンジンが停止しています。開始するとパッドが表示されます。</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>プライマリディスプレイ</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ディスプレイ {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>パッド</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>パッドはまだありません。「新規パッド」でスターターからパッドを作り、画面上で「配置」を開きます。</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>新規パッド</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>表示するパッド</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>プロファイルごとに保持されます。「新規パッド」で作ったパッドが、表示するパッドになります。</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>なし</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>削除されたパッド</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>パッド名</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>配置</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} のコピー</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>パッドを削除</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>「{0}」を削除しますか？ 次のプロファイルがこのパッドを表示しています: {1}。削除すると、これらのプロファイルはパッドを表示しなくなります。</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>見た目</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>操作していないときのコントロールの濃さです。押したコントロールは最大の濃さで光ります。</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>放置時にフェード</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>最後にタッチしてからこの秒数が過ぎると、パッドがフェードします。次にタッチすると元に戻ります。</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>他のデバイスの操作中にフェード</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>携帯ゲーム機の内蔵パッドなど、同じ仮想コントローラーの別のデバイスが入力を送っている間、パッドがフェードします。</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>サイズ</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>ラベル</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>入力どおり</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>なし</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>マッピングに合わせる</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>「マッピングに合わせる」では、各コントロールが割り当て先のコントローラーで行う動作を、そのコントローラー自身のグリフで表示します。</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>操作感</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>新しいスティック</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>フローティング</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>固定</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>十字キー</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>8方向</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>4方向</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>「新規パッド」と「配置」で追加する新しいスティックと十字キーに、この設定が使われます。配置済みのコントロールは、それぞれの設定を保持し、「配置」で変更できます。</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>ボタン間をスライド</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>親指をボタンから別のボタンへスライドさせると、最初のボタンが離され、次のボタンが押されます。</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>押下音</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>押下時の振動</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>携帯ゲーム機の内蔵パッドなど、同じ仮想コントローラーに割り当てた振動デバイスが短く振動します。</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>ディスプレイ</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>録画から隠す</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>パッドは画面に表示されたまま、スクリーンショット、録画、配信には映りません。</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows のジェスチャー</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>タッチ設定を開く</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows の3本指と4本指のジェスチャーは、パッドを含むすべてのウィンドウの上で働きます。オフにするには Windows のタッチ設定を使います。スターターでは、Windows がエッジスワイプを受け付ける画面の左右の端を避けて、コントロールを配置しています。</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>パッドは、[デバイス]の「タッチコントローラー」行で、通常のコントローラーと同じように割り当てられます。</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>「タッチコントローラーの切り替え」「タッチコントローラーのパッドを表示」「タッチコントローラー（押下中）」は、コントローラーの[マクロとメニュー]のステップです。</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>パッドはウィンドウモードやボーダーレスのゲームの前面に表示されます。排他的フルスクリーンのゲームでは隠れるため、ウィンドウモードかボーダーレスで実行してください。</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>オートメーション</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>外部プログラムを許可</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>プログラムに許可する操作</value></data>
@@ -6251,6 +6319,36 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>拡大鏡の切り替え</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>拡大鏡（押下中）</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>このマクロを押している間、拡大鏡を表示します。スコープをのぞく狙い撃ちに便利です。設定は拡大鏡のページで行います。</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>タッチコントローラーの切り替え</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>使用中のプロファイルで、タッチコントローラーをオンまたはオフにします。設定はタッチコントローラーのページで行います。</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>タッチコントローラーのパッドを表示</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>タッチコントローラーにパッドを表示し、オンにします。名前を指定したパッド、次のパッド、前のパッドから選べます。</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>タッチコントローラーのパッドを表示: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>名前で指定</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>次のパッド</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>前のパッド</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>タッチコントローラー（押下中）</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>このマクロを押している間、タッチコントローラーのパッドを表示します。設定はタッチコントローラーのページで行います。</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>配置</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>ボタン</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>スティック</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>左スティック</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>右スティック</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>トリガー</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ツールを移動</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>グリッド</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>自動調整</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>この画面専用の配置を破棄し、画面の持ち方が逆のときに作った配置からパッドをこの画面に合わせます。</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>完了</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>丸型</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>楕円型</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>スライド</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>押す</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>ラベル</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>この画面に合わせて調整されています。コントロールを動かすと、この画面用の配置になります。</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>先にコントロールを1つ以上追加してください。</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>1つのパッドに置けるコントロールは最大 {0} 個です。</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>パッドを保存できませんでした。</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} の画像を表示: {1} × {2} ms、次の表示またはモードのマクロまで</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>プロファイルをインポート</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0} は {1} のファイルです。</value></data>

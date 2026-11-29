@@ -1044,4 +1044,8 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>E sega ni rawa ni wilika na PadForge na ituvatuva ena {0}, o koya e sega ni kila kina se sa vakuri na PadForge.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Sa vakuri. E sega ni rawa ni wilika na PadForge na nona folder ni skill.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} na laini me baleta na veisitemu tale eso e sega ni okati.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kauta tani na Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kauta tani “{0}”? Era vakaraitaka na profile oqo: {1}. Era na sega ni vakaraitaka e dua na pad ni oti oqo.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Na pad oqo e laini Touch Controller ena [Devices], ka map me vaka e dua tale na controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Na Toggle Touch Controller, Show Touch Controller Pad kei na Touch Controller (While Held) e ikalawa ena [Macro kei na Menu] ni dua na controller.</value></data>
 </root>

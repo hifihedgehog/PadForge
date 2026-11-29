@@ -426,6 +426,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Trigger- a Liichteffekter vu Spill-Mods iwwerhuelen.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Menüen, Schichten, Profilwiessele a Verbindunge vun Apparater weisen, wärend Dir spillt.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Eng Touch-Fläch um Bildschierm fir PlayStation-Touchpad-Spiller.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>E Controller, deen Dir selwer baut, iwwer dem Spill op engem Touchscreen ugewisen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>E Bild, en Timer oder eng Auer iwwer anere Fënsteren.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Äert eegent Fadekräiz iwwer engem Spill.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Eng Zoomlëns, e Vollbildzoom oder e Spotlight.</value></data>
@@ -553,6 +554,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Däischtert</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows huet d'Lupp net gestart.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>D'Lëns an de Spotlight ginn iwwer Spiller an enger Fënster oder randlos ugewisen, an d'Klicken ginn duerch si duerch. „Vollbild“ vergréissert de ganzen Desktop mat der Vollbildlupp vu Windows. E Makro kann d'Lupp weisen oder verstoppen, oder se nëmme weisen, soulaang en gehale gëtt.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>E Pad, dat Dir selwer baut, iwwer dem Spill op engem Touchscreen. Seng Steierelementer ginn ewéi bei all anere Controller zougeuerdnet.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Touch-Controller weisen</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatiséierung</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Extern Programmer erlaben</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Wat Programmer dierfen</value></data>
@@ -968,6 +971,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opazitéit</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Positioun zrécksetzen</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Riets klicken an halen, fir ze réckelen</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Touch-Controller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Komplette Gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Renn-Pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Keen Apparat</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5835,6 +5841,17 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Passwuert</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupp (gehalen)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Weist d'Lupp, soulaang dëse Makro gehale gëtt, fir iwwer d'Visier ze zillen. Riicht se op der Säit „Lupp“ an.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Touch-Controller ëmschalten</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Schalt den Touch-Controller am aktive Profil un oder aus. Riicht en op der Säit „Touch-Controller“ an.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Touch-Controller-Pad weisen</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Weist e Pad um Touch-Controller a schalt en un: d'Pad mat engem Numm, dat nächst Pad oder dat viregt.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Touch-Controller-Pad weisen: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad no Numm</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Nächst Pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Viregt Pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch-Controller (gehalen)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Weist d'Pad vum Touch-Controller, soulaang dëse Makro gehale gëtt. Riicht en op der Säit „Touch-Controller“ an.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Arrangéieren</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Kurv</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Shift-Schichten</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Invertéiert</value></data>
@@ -6216,4 +6233,22 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dëse PC gëtt gemooss, wann d'Engine gestart gëtt.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Souguer de luessten Niveau brauch op dësem PC méi, dofir wielt et de luessten.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>E Spill am exklusive Vollbild verstoppt „{0}“ op {1}. Loosst d'Spill an enger Fënster oder randlos lafen.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kee Pad ass ausgewielt. Wielt eent ënner „Pads“ aus, oder maacht eent mat „Neit Pad“.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Nach keng Pads. „Neit Pad“ mécht eent aus enger Virlag a mécht „Arrangéieren“ um Bildschierm op.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Neit Pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>All Profil huet säin eegent. E Pad, dat mat „Neit Pad“ gemaach gëtt, gëtt dat ugewisent Pad.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Kopie</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Pad ewechhuelen</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>„{0}“ ewechhuelen? Dës Profiler weisen et: {1}. Duerno weise si kee Pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opazitéit</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Wéi opak d'Steierelementer a Rou sinn. E gedréckt Steierelement liicht mat voller Stäerkt.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>„Neit Pad“ an „Arrangéieren“ ginn neie Sticks an D-Pads dës Wäerter. E placéiert Steierelement behält seng eegen, déi „Arrangéieren“ ännert.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>D'Pad ass d'Zeil Touch-Controller op [Apparater], zougeuerdnet wéi all Controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Touch-Controller ëmschalten, Touch-Controller-Pad weisen an Touch-Controller (gehalen) sinn Schrëtt an der Sektioun [Makroen an Menüen] vun engem Controller.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>D'Pad gëtt iwwer Spiller an enger Fënster oder randlos ugewisen. E Spill am exklusive Vollbild verstoppt et, loosst et also an enger Fënster oder randlos lafen.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Touch-Fläch</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Verstoppen</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Pad wiesselen</value></data>
 </root>

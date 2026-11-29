@@ -1212,4 +1212,6 @@
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ntumi nkenkan settings a ɛwɔ {0} mu, enti onnim sɛ wɔde PadForge aka ho anaa.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Wɔde aka ho. PadForge antumi ankenkan ne skill folder no.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Rows ma systems foforo a wɔbu ani gu so: {0:N0}.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Yi pad no fi mu</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Wopɛ sɛ woyi “{0}” fi mu? Profile ahorow yi da no adi: {1}. Ɛno akyi no, wɔrenna pad biara adi bio.</value></data>
 </root>

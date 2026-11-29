@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Gedo tas a celias o gwistad telias.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Tano narth, talan, gwistad panu a iannad cerf lo i delias cuia.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Plad aphas bo cenedril an telias PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Maethas lín, emmannen or i delias bo cenedril aphad.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Em, nediad lû egor oreth bo henneth egel.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Till tirith lín bo i delias.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Cenedril veleg, cenedril pân veleg egor calad erin.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Fuin</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ú-iesta i heledh beleg.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>I heledh a i calad tana or telias vi henneth egor pen edrain, a nistad lang thar hon. Cenedril pân gant i genedril pân adh i heledh beleg o Windows. Carthas tana egor tobla i heledh beleg, egor tana hon ero lo mangannen.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Plad lín, or i delias bo cenedril aphad. I sathath în sestar sui maethas pân.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Tano Maethas aphad</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Tanad “{0}” bo {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” dolen bo {1}. Aphad bo i vanc dananna hon.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Parthad “{0}” bo {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Telias vi genedril pân tobla “{0}” bo {1}. Northo i delias vi henneth egor pen edrain.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Plad ú-cilannen. Cilo min ne Plaid, egor caro min gu Plad gîw.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>I blad cilannen gwanwen. Cilo min egel ne Plaid.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>I naur postannen. I blad tana ir i naur iesta.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>i genedril minui</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>cenedril {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Plaid</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Plad ú-carnen hí. Plad gîw car plad o iestad a edra Partho bo i genedril.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Plad gîw</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Plad tannen</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Ilphen panu heb i blad în. Plad carnen gu Plad gîw ola i blad tannen.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Alnad</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Plad haedannen</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Eneth plad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Partho</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} lammad</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Haedo plad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Haedo “{0}”? Peny hain tanar hon: {1}. Ab hen, ú-tanar plad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Cant</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Lum</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Lum i sathath ir ú-nistannen. Sath nistannen síla pân.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Pelo ir ú-maethannen</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>I blad pela lû hen ab i aphad medui. I aphad minui dananna hon.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Pelo ir carf egel maetha</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>I blad pela ir carf egel bo i maethas nem ain anna minnad, sui i maethas ivil o carf nediad colui.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Raeth</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Pith</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Sui teithannen</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Alnad</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Aphado theinas</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Aphado theinas tana i car ilphen sath bo i maethas i sestannen na hon, gu têw i maethas hen.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Felf</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Bangath gîw</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Lodol</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Thand</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Canad raith</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Tolodh men</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Canad men</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Plad gîw a Partho annar hain na bangath a canad raith cîw. Sath pannen heb în, a Partho gwista hon.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Taltho o sarn na sarn</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Naub talthol o sarn na sarn egel leithia i minui a nista i dadui.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Lhôn nistad</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Pothad nistad</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Pothad thent bo i cerf pothad annen na i maethas nem ain, sui i maethas ivil o carf nediad colui.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Cenedril</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Toblo o teithad</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>I blad dartha bo i genedril, a haedannen o em cenedril, teithad a celu.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Hant Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Edro cilith aphad</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Hant Windows o neled a canad leber carar or ilphen henneth, i blad dîn ain. Lortho hain mi cilith aphad Windows. I iestad hebir sathath ed lanc hair a fuir i genedril. Windows manga talthad o lanc hen.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>I blad: i lîr Maethas aphad bo [Cerf], sestannen sui maethas pân.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Gwisto Maethas aphad, Tano plad Maethas aphad a Maethas aphad (ir mangannen): pâd mi [Carthas &amp; Narth] o maethas.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>I blad tana or telias vi henneth egor pen edrain. Telias vi genedril pân tobla hon, sí northo hon vi henneth egor pen edrain.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Maethad Curu</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Davo curu eth</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Men i curu pol cari</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Lum</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Redhio i sad</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Nisto i sarn fuir a mango na logad</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Maethas aphad</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Maethas telias pân</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Plad lagor</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Plad colui</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Sad aphad</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Aphad</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Toblo</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Gwisto plad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Pen carf</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6343,6 +6411,36 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Gwisto heledh beleg</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Heledh beleg (ir mangannen)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Tana i heledh beleg ir i garthas hen mangannen, an meithad. Sesto hon bo i balt Heledh beleg.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Gwisto Maethas aphad</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Echuida egor lortha i Maethas aphad mi panu i maethannen. Sesto hon bo i balt Maethas aphad.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Tano plad Maethas aphad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Tana plad bo i Maethas aphad a echuida hon: i blad o eneth, i abor egor i nui.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Tano plad Maethas aphad: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Plad o eneth</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Plad abor</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Plad nui</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Maethas aphad (ir mangannen)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Tana i blad Maethas aphad ir i garthas hen mangannen. Sesto hon bo i balt Maethas aphad.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Partho</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Sern</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Bangath</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Bang hair</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Bang fuir</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Tasath</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Menno i garf hain</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Raew</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Cammo</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Haeda i pan o genedril hen a camma i blad sí o i pan carnen an i men egel o manc i genedril.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Carnen</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Piren</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Annon</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Talthad</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Nistad</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Peth</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Cammannen na genedril hen. Menno sath an parthad hon sí.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Goianno sath min minui.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Plad heb {0} sathath ero.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>I blad ú-haudhannen.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Tano {0} emath: {1} × {2} ms, naden i garthas tanad egor thîr abor</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Gedo panu</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, parlas {1}.</value></data>

@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>गेम मोडहरूबाट ट्रिगर र लाइट इफेक्टहरू लिनुहोस्।</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>खेल्दा मेनु, लेयर, प्रोफाइल परिवर्तन र यन्त्र जडानहरू देखाउनुहोस्।</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation टचप्याड गेमहरूका लागि स्क्रिनमा देखिने टच सतह।</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>टच स्क्रिनमा खेलमाथि देखिने, तपाईं आफैँले बनाउने कन्ट्रोलर।</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>अन्य झ्यालहरूमाथि चित्र, टाइमर वा घडी।</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>खेलमाथि तपाईंको आफ्नै क्रसहेयर।</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>जुम लेन्स, पूरा स्क्रिन जुम वा स्पटलाइट।</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>अँध्यारोपन</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ले म्याग्निफायर सुरु गरेन।</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>लेन्स र स्पटलाइट विन्डो र बोर्डरलेस मोडका खेलहरूमाथि देखिन्छन् र क्लिकहरू तिनबाट आरपार जान्छन्। पूरा स्क्रिन मोडले Windows को पूरा स्क्रिन म्याग्निफायरबाट सम्पूर्ण डेस्कटप जुम गर्छ। म्याक्रोले म्याग्निफायर देखाउन वा लुकाउन सक्छ, वा थिचिराख्दा मात्र देखाउन सक्छ।</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>टच स्क्रिनमा खेलमाथि देखिने, तपाईं आफैँले बनाउने प्याड। यसका कन्ट्रोलहरू अरू कन्ट्रोलरका जस्तै म्याप हुन्छन्।</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>टच कन्ट्रोलर देखाउनुहोस्</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” {1}मा देखाइँदै।</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” {1}मा लुकाइएको छ। ग्रिपमा ट्याप गर्दा यो फर्किन्छ।</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” {1}मा मिलाइँदै।</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>एक्स्क्लुसिभ पूरा स्क्रिनमा चल्ने खेलले {1}मा “{0}” लुकाउँछ। खेललाई विन्डो वा बोर्डरलेस मोडमा चलाउनुहोस्।</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>कुनै प्याड छानिएको छैन। प्याडहरूमा एउटा छान्नुहोस्, वा नयाँ प्याडबाट एउटा बनाउनुहोस्।</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>छानिएको प्याड अब छैन। प्याडहरूमा अर्को छान्नुहोस्।</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>इन्जिन रोकिएको छ। इन्जिन सुरु भएपछि प्याड देखिन्छ।</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>प्राथमिक डिस्प्ले</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>डिस्प्ले {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>प्याडहरू</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>अहिलेसम्म कुनै प्याड छैन। नयाँ प्याडले स्टार्टरबाट एउटा प्याड बनाउँछ र स्क्रिनमा मिलाउनुहोस् खोल्छ।</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>नयाँ प्याड</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>देखाइने प्याड</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>हरेक प्रोफाइलले आफ्नै राख्छ। नयाँ प्याडबाट बनाइएको प्याड देखाइने प्याड बन्छ।</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>कुनै होइन</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>हटाइएको प्याड</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>प्याडको नाम</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>मिलाउनुहोस्</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} प्रतिलिपि</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>प्याड हटाउनुहोस्</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” हटाउने हो? यी प्रोफाइलहरूले यसलाई देखाउँछन्: {1}। त्यसपछि तिनले कुनै प्याड देखाउने छैनन्।</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>रूप</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>अपारदर्शिता</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>नछोइएको बेला कन्ट्रोलहरू कति गाढा देखिन्छन्। थिचिएको कन्ट्रोल पूरा चम्किलो देखिन्छ।</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>निष्क्रिय हुँदा धमिलो</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>अन्तिम छुवाइको यति समयपछि प्याड धमिलो हुन्छ। पहिलो छुवाइले यसलाई फर्काउँछ।</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>अर्को यन्त्र चल्दा धमिलो</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>उही भर्चुअल कन्ट्रोलरमा अर्को यन्त्रले इनपुट पठाउँदा प्याड धमिलो हुन्छ, जस्तै ह्यान्डहेल्डको आफ्नै प्याड।</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>आकार</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>लेबलहरू</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>लेखिए जस्तै</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>कुनै होइन</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>म्यापिङ अनुसार</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>म्यापिङ अनुसारले हरेक कन्ट्रोलले म्याप गरिएको कन्ट्रोलरमा के गर्छ भनेर त्यही कन्ट्रोलरका आफ्नै चिन्हमा देखाउँछ।</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>अनुभूति</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>नयाँ स्टिकहरू</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>तैरने</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>स्थिर</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>डी-प्याड</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>आठ दिशा</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>चार दिशा</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>नयाँ प्याड र मिलाउनुहोस्ले नयाँ स्टिक र डी-प्याडलाई यी सेटिङ दिन्छन्। राखिसकिएको कन्ट्रोलले आफ्नै राख्छ, जसलाई मिलाउनुहोस्ले बदल्छ।</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>बटनबीच स्लाइड</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>एउटा बटनबाट अर्कोमा सरेको औँलाले पहिलो बटन छोड्छ र दोस्रो थिच्छ।</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>थिच्दा आवाज</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>थिच्दा कम्पन</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>उही भर्चुअल कन्ट्रोलरमा तोकिएका रम्बल यन्त्रहरूमा छोटो कम्पन, जस्तै ह्यान्डहेल्डको आफ्नै प्याड।</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>डिस्प्ले</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>रेकर्डिङबाट लुकाउनुहोस्</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>प्याड स्क्रिनमै रहन्छ तर स्क्रिनसट, रेकर्डिङ र स्ट्रिमहरूमा समावेश हुँदैन।</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows जेस्चरहरू</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>टच सेटिङहरू खोल्नुहोस्</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows का तीन र चार औँले जेस्चरहरू हरेक विन्डोमाथि काम गर्छन्, प्याडमाथि पनि। तिनलाई Windows का टच सेटिङहरूमा बन्द गर्नुहोस्। स्टार्टरहरूले कन्ट्रोलहरूलाई स्क्रिनको बायाँ र दायाँ किनारबाट टाढा राख्छन्, जहाँ Windows ले किनार स्वाइप लिन्छ।</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>प्याड [यन्त्रहरू]मा रहेको टच कन्ट्रोलर पङ्क्ति हो र अरू कन्ट्रोलर जस्तै म्याप हुन्छ।</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>टच कन्ट्रोलर टगल गर्नुहोस्, टच कन्ट्रोलर प्याड देखाउनुहोस् र टच कन्ट्रोलर (थिचिराख्दा) कन्ट्रोलरको [म्याक्रो र मेनु]का चरणहरू हुन्।</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>प्याड विन्डो र बोर्डरलेस मोडका खेलहरूमाथि देखिन्छ। एक्स्क्लुसिभ पूरा स्क्रिनमा चल्ने खेलले यसलाई लुकाउँछ, त्यसैले खेललाई विन्डो वा बोर्डरलेस मोडमा चलाउनुहोस्।</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>स्वचालन</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>बाहिरी प्रोग्रामहरूलाई अनुमति दिनुहोस्</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>प्रोग्रामहरूले के गर्न सक्छन्</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>अपारदर्शिता</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>स्थिति रिसेट गर्नुहोस्</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>तान्न दायाँ-क्लिक गरेर थिचिराख्नुहोस्</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>टच कन्ट्रोलर</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>पूरा गेमप्याड</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>रेसिङ प्याड</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>ह्यान्डहेल्ड प्याड</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>टच क्षेत्र</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>टच</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>लुकाउनुहोस्</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>प्याड बदल्नुहोस्</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>यन्त्र छैन</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>म्याग्निफायर टगल गर्नुहोस्</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>म्याग्निफायर (थिचिराख्दा)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>निशाना लगाउन साइट्समा हेर्दा यो म्याक्रो थिचिराखिएको बेला म्याग्निफायर देखाउँछ। यसलाई म्याग्निफायर पृष्ठमा सेट गर्नुहोस्।</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>टच कन्ट्रोलर टगल गर्नुहोस्</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>प्रयोगमा रहेको प्रोफाइलमा टच कन्ट्रोलर सुरु वा बन्द गर्छ। यसलाई टच कन्ट्रोलर पृष्ठमा सेट गर्नुहोस्।</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>टच कन्ट्रोलर प्याड देखाउनुहोस्</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>टच कन्ट्रोलरमा एउटा प्याड देखाउँछ र टच कन्ट्रोलर सुरु गर्छ: नाम दिइएको प्याड, अर्को प्याड वा अघिल्लो प्याड।</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>टच कन्ट्रोलर प्याड देखाउनुहोस्: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>नामअनुसार प्याड</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>अर्को प्याड</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>अघिल्लो प्याड</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>टच कन्ट्रोलर (थिचिराख्दा)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>यो म्याक्रो थिचिराखिएको बेला टच कन्ट्रोलरको प्याड देखाउँछ। यसलाई टच कन्ट्रोलर पृष्ठमा सेट गर्नुहोस्।</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>मिलाउनुहोस्</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>बटनहरू</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>स्टिकहरू</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>बायाँ स्टिक</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>दायाँ स्टिक</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ट्रिगरहरू</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>यी उपकरणहरू सार्नुहोस्</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ग्रिड</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>स्वतः मिलाउनुहोस्</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>यो स्क्रिनको आफ्नै व्यवस्था हटाउँछ र स्क्रिन अर्को तरिकाले समात्दा बनाइएको व्यवस्थाबाट प्याडलाई यहाँ मिलाउँछ।</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>सम्पन्न</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>गोलो</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>क्याप्सुल</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>स्लाइड</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>थिचाइ</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>लेबल</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>यो स्क्रिनमा मिलाइएको। यहाँको व्यवस्था बनाउन कुनै कन्ट्रोल सार्नुहोस्।</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>पहिले कम्तीमा एउटा कन्ट्रोल थप्नुहोस्।</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>एउटा प्याडमा बढीमा {0} कन्ट्रोल हुन सक्छन्।</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>प्याड सेभ भएन।</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} तस्बिरहरू देखाउनुहोस्: {1} × {2} ms, अर्को देखाउने वा मोड म्याक्रोसम्म</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>प्रोफाइल आयात गर्नुहोस्</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} फाइल।</value></data>

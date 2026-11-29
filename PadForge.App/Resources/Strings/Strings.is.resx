@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Taktu við gikk og ljósabrellum frá leikjabreytingum.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Sýndu valmyndir, lög, sniðaskipti og tengingar tækja á meðan þú spilar.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Snertiflötur á skjánum fyrir snertiflatarleiki PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Stýring sem þú býrð til, teiknuð yfir leikinn á snertiskjá.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Mynd, tímamælir eða klukka ofan á öðrum gluggum.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Þinn eigin miðunarkross yfir leik.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Aðdráttarlinsa, aðdráttur á allan skjáinn eða kastljós.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Myrkvun</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ræsti ekki skjástækkarann.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Linsan og kastljósið birtast yfir leikjum í glugga og rammalausum leikjum og smellir fara í gegnum þau. Allur skjárinn stækkar allt skjáborðið með skjástækkara Windows. Fjölvi getur sýnt eða falið skjástækkarann, eða sýnt hann aðeins á meðan haldið er.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Stýriborð sem þú býrð til, yfir leiknum á snertiskjá. Stjórnhlutir þess varpast eins og á hverri stýringu.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Sýna snertistýringu</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>„{0}“ er sýnt á {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}“ er falið á {1}. Snerting á handfangið kemur því aftur.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Raða „{0}“ á {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Leikur í einkaheilskjá felur „{0}“ á {1}. Keyrðu leikinn í glugga eða rammalausan.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ekkert stýriborð er valið. Veldu eitt undir Stýriborð eða búðu til nýtt með Nýtt stýriborð.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Valda stýriborðið er horfið. Veldu annað undir Stýriborð.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Vélin er stöðvuð. Stýriborðið birtist þegar hún ræsist.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>aðalskjánum</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skjá {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Stýriborð</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Engin stýriborð enn. Nýtt stýriborð býr til eitt út frá byrjunarborði og opnar Raða á skjánum.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nýtt stýriborð</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Sýnt stýriborð</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Hvert snið heldur sínu eigin. Stýriborð sem er búið til með Nýtt stýriborð verður sýnda stýriborðið.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Ekkert</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Fjarlægt stýriborð</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Nafn stýriborðs</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Raða</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} afrit</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Fjarlægja stýriborð</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Fjarlægja „{0}“? Þessi snið sýna það: {1}. Þau sýna þá ekkert stýriborð.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Útlit</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Ógegnsæi</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Hversu ógegnsæir stjórnhlutirnir eru í hvíld. Stjórnhlutur sem ýtt er á lýsist með fullum styrk.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Dofna í aðgerðaleysi</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Stýriborðið dofnar svona lengi eftir síðustu snertingu. Fyrsta snerting kemur því aftur.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Dofna á meðan annað tæki er notað</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Stýriborðið dofnar á meðan annað tæki á sömu sýndarstýringu sendir inntak, til dæmis innbyggt stýriborð handtölvu.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Stærð</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Merkingar</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Eins og skrifað</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Engar</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Fylgja vörpun</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Fylgja vörpun sýnir hvað hver stjórnhlutur gerir á stýringunni sem hann er varpaður á, með táknum þeirrar stýringar.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Tilfinning</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nýir pinnar</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Fljótandi</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fastur</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Stefnuhnappar</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Átta áttir</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Fjórar áttir</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nýtt stýriborð og Raða gefa nýjum pinnum og stefnuhnöppum þetta. Staðsettur stjórnhlutur heldur sínu eigin, sem Raða breytir.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Renna milli hnappa</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Þumall sem rennur af hnappi á annan sleppir þeim fyrri og ýtir á þann seinni.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Smellhljóð</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Titringur við ýtingu</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Stuttur púls á titringstækjunum sem eru tengd sömu sýndarstýringu, til dæmis innbyggt stýriborð handtölvu.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Skjár</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Fela í upptökum</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Stýriborðið helst á skjánum en er ekki með í skjámyndum, upptökum og streymum.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-bendingar</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Opna snertistillingar</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Þriggja og fjögurra fingra bendingar Windows verka yfir öllum gluggum, líka yfir stýriborði. Slökktu á þeim í snertistillingum Windows. Byrjunarborðin hafa stjórnhluti frá vinstri og hægri brún skjásins, þar sem Windows tekur brúnarsveip.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Stýriborðið er línan Snertistýring á [Tækjum], varpað eins og hver önnur stýring.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Víxla snertistýringu, Sýna stýriborð snertistýringar og Snertistýring (á meðan haldið er) eru skref í hlutanum [Fjölvar og valmyndir] á síðu leikjastýringar.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Stýriborðið birtist yfir leikjum í glugga og rammalausum leikjum. Leikur í einkaheilskjá felur það, svo keyrðu hann í glugga eða rammalausan.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Sjálfvirkni</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Leyfa utanaðkomandi forrit</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Hvað forrit mega gera</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Ógegnsæi</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Endurstilla staðsetningu</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Hægrismelltu og haltu inni til að draga</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Snertistýring</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Fullt stýriborð</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Kappakstursborð</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handtölvuborð</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Snertisvæði</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Snerta</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fela</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Skipta um borð</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Ekkert tæki</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Víxla skjástækkara</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Skjástækkari (á meðan haldið er)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Sýnir skjástækkarann á meðan þessum fjölva er haldið, til að miða í gegnum sigti. Stilltu hann upp á síðunni Skjástækkari.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Víxla snertistýringu</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Kveikir eða slekkur á snertistýringu í sniðinu sem er í notkun. Stilltu hana upp á síðunni Snertistýring.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Sýna stýriborð snertistýringar</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Sýnir stýriborð á snertistýringu og kveikir á henni: stýriborð með tilteknu nafni, næsta stýriborð eða það fyrra.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Sýna stýriborð snertistýringar: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Stýriborð eftir nafni</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Næsta stýriborð</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Fyrra stýriborð</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Snertistýring (á meðan haldið er)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Sýnir stýriborð snertistýringar á meðan þessum fjölva er haldið. Stilltu hana upp á síðunni Snertistýring.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Raða</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Hnappar</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Pinnar</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Vinstri pinni</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Hægri pinni</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Gikkir</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Færa þessi verkfæri</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Rist</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Laga sjálfvirkt</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Fellir niður sérstaka uppröðun þessa skjás og lagar stýriborðið hér út frá uppröðuninni sem var gerð fyrir hina stöðu skjásins.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Lokið</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Hringlaga</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Hylki</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Renna</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Ýta</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Merki</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Lagað að þessum skjá. Færðu stjórnhlut til að raða honum hér.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Bættu fyrst við að minnsta kosti einum stjórnhlut.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Stýriborð rúmar mest {0} stjórnhluti.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Stýriborðið var ekki vistað.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Sýna {0} myndir: {1} × {2} ms, þar til næsta sýning eða hamfjölvi tekur við</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Flytja inn snið</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1}-skrá.</value></data>

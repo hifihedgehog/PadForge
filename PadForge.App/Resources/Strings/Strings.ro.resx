@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Primiți efecte de trăgaci și de lumină de la modificările de joc.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Afișați meniuri, straturi, schimbări de profil și conectări de dispozitive în timp ce jucați.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>O suprafață tactilă pe ecran pentru jocurile cu touchpad PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Un controler construit de dumneavoastră, desenat peste joc pe un ecran tactil.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>O imagine, un cronometru sau un ceas deasupra celorlalte ferestre.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Propriul reticul peste un joc.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>O lentilă de mărire, o mărire pe tot ecranul sau un reflector.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Întunecare</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows nu a pornit lupa.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lentila și reflectorul apar peste jocurile în fereastră și fără chenar, iar clicurile trec prin ele. Ecran complet mărește tot desktopul cu lupa pe ecran complet din Windows. O macrocomandă poate afișa sau ascunde lupa, sau o poate afișa doar cât timp este ținută apăsată.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Un panou construit de dumneavoastră, peste joc, pe un ecran tactil. Controalele lui se mapează ca ale oricărui controler.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Afișare controler tactil</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Se afișează „{0}” pe {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}” este ascuns pe {1}. O atingere a mânerului îl readuce.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Se aranjează „{0}” pe {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Un joc în ecran complet exclusiv ascunde „{0}” pe {1}. Rulați jocul în fereastră sau fără chenar.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Niciun panou nu este ales. Alegeți unul la Panouri sau creați unul cu Panou nou.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Panoul ales nu mai există. Alegeți altul la Panouri.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motorul este oprit. Panoul apare când pornește.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>afișajul principal</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>afișajul {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Panouri</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Niciun panou încă. Panou nou creează unul dintr-un model de pornire și deschide Aranjare pe ecran.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Panou nou</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Panou afișat</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Fiecare profil îl păstrează pe al lui. Un panou creat cu Panou nou devine panoul afișat.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Niciunul</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Panou eliminat</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Numele panoului</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Aranjare</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} copie</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Eliminare panou</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Eliminați „{0}”? Aceste profiluri îl afișează: {1}. După aceea nu vor mai afișa niciun panou.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Aspect</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacitate</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Cât de opace sunt controalele în repaus. Un control apăsat se aprinde la intensitate maximă.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Estompare la inactivitate</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Panoul se estompează după acest număr de secunde de la ultima atingere. Prima atingere îl readuce.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Estompare cât joacă alt dispozitiv</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Panoul se estompează cât timp un alt dispozitiv de pe același controler virtual trimite intrări, de exemplu panoul încorporat al unui handheld.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Dimensiune</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etichete</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Cum sunt scrise</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Niciuna</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>După mapare</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>După mapare arată ce face fiecare control pe controlerul la care este mapat, cu simbolurile proprii ale acelui controler.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Senzație</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Stickuri noi</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Flotant</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fix</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Opt direcții</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Patru direcții</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Panou nou și Aranjare dau acestea stickurilor și D-padurilor noi. Un control plasat le păstrează pe ale lui, pe care Aranjare le schimbă.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Alunecare între butoane</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Un deget care alunecă de pe un buton pe altul îl eliberează pe primul și îl apasă pe al doilea.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Sunet la apăsare</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Vibrație la apăsare</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Un impuls scurt pe dispozitivele cu vibrații atribuite aceluiași controler virtual, de exemplu panoul încorporat al unui handheld.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Afișaj</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Ascundere din înregistrări</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Panoul rămâne pe ecran și nu apare în capturi de ecran, înregistrări și transmisiuni.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gesturi Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Deschidere setări tactile</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Gesturile Windows cu trei și patru degete acționează peste orice fereastră, inclusiv peste un panou. Dezactivați-le în setările tactile Windows. Modelele de pornire țin controalele departe de marginile stângă și dreaptă ale ecranului, unde Windows preia glisările de margine.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Panoul este rândul Controler tactil din [Dispozitive], mapat ca orice controler.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Comutare controler tactil, Afișare panou controler tactil și Controler tactil (cât timp e ținut) sunt pași în [Macrocomenzi și meniuri] ale unui controler.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Panoul apare peste jocurile în fereastră și fără chenar. Un joc în ecran complet exclusiv îl ascunde, deci rulați-l în fereastră sau fără chenar.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizare</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Permitere programe externe</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ce pot face programele</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opacitate</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Resetare poziție</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Faceți clic dreapta și țineți apăsat pentru a trage</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Controler tactil</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad complet</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Panou de curse</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Panou handheld</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Zonă tactilă</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Tactil</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ascundere</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Schimbare panou</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Niciun dispozitiv</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Comutare lupă</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupă (cât timp e ținută)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Afișează lupa cât timp această macrocomandă este ținută, pentru țintire prin lunetă. Configurați-o pe pagina Lupă.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Comutare controler tactil</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Activează sau dezactivează controlerul tactil în profilul folosit. Configurați-l pe pagina Controler tactil.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Afișare panou controler tactil</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Afișează un panou pe controlerul tactil și îl activează: panoul după nume, panoul următor sau cel anterior.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Afișare panou controler tactil: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Panou după nume</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Panoul următor</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Panoul anterior</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Controler tactil (cât timp e ținut)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Afișează panoul controlerului tactil cât timp această macrocomandă este ținută. Configurați-l pe pagina Controler tactil.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Aranjare</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Butoane</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Stickuri</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Stick stâng</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Stick drept</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Trăgaci</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Mutați aceste instrumente</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Grilă</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Potrivire automată</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Renunță la aranjamentul propriu al acestui ecran și potrivește panoul aici pornind de la cel făcut pentru celălalt mod de ținere a ecranului.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Gata</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Rotund</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pilulă</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Alunecare</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Apăsare</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etichetă</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Potrivit pe acest ecran. Mutați un control pentru a-l aranja aici.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Adăugați mai întâi cel puțin un control.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Un panou ține cel mult {0} controale.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Panoul nu a fost salvat.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Afișare imagini {0}: {1} × {2} ms, până la următorul macro de afișare sau de mod</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Importare profil</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, un fișier {1}.</value></data>

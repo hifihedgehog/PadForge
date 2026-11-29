@@ -2735,4 +2735,19 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge kò rí Python kankan: kò sí èyí tí a forúkọ rẹ̀ sílẹ̀, tí a fi sórí ẹ̀rọ láti Microsoft Store, tí py launcher kan ṣe àkójọ rẹ̀, tàbí tí ó wà lórí PATH rẹ.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Kò sí Python tí PadForge rí tí ó dáhùn láàrín àáyá {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ìṣiṣẹ́ náà kò fúnni ní ìdí kankan tí PadForge mọ̀.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kò sí pad tí a yàn. Yan ọ̀kan lábẹ́ Pads, tàbí ṣe ọ̀kan pẹ̀lú Pad tuntun.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Kò tíì sí pad kankan. Pad tuntun ń ṣe ọ̀kan láti inú àpẹẹrẹ ìbẹ̀rẹ̀ kan, ó sì ń ṣí Arrange lórí ìbòjú.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad tuntun</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Profaili kọ̀ọ̀kan ní tirẹ̀. Pad tí a ṣe pẹ̀lú Pad tuntun ni yóò di pad tí a ń fihàn.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Ẹ̀dà {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Yọ pad kúrò</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Yọ “{0}” kúrò? Àwọn profaili wọ̀nyí ń fi hàn: {1}. Lẹ́yìn náà, wọn kò ní fi pad kankan hàn.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad tuntun àti Arrange ń fún àwọn ọ̀pá àti D-pad tuntun ní ìwọ̀nyí. Ẹ̀yà ìdarí tí a ti gbé kalẹ̀ ń pa tirẹ̀ mọ́, Arrange sì ni ó ń yí i padà.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad náà ni ìlà Touch Controller lórí [Àwọn ẹ̀rọ], a sì ń so ó pọ̀ bí ẹ̀rọ ìdarí èyíkéyìí.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad àti Touch Controller (While Held) jẹ́ ìgbésẹ̀ ní [Macro àti àkójọ àṣàyàn] ti ẹ̀rọ ìdarí kan.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad kíkún</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad eré-ìje</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Yí pad padà</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad tó kàn</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad tó ṣáájú</value></data>
 </root>

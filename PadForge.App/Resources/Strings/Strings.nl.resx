@@ -614,6 +614,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Dekking</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Positie resetten</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Rechtsklik en vasthouden om te slepen</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Touchcontroller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Volledige gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Racegamepad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handheldgamepad</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Aanraakvlak</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Verbergen</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Gamepad wisselen</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Geen apparaat</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -4136,6 +4144,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ontvang trigger- en lichteffecten van gamemods.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Toon menu's, lagen, profielwissels en apparaatverbindingen tijdens het spelen.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Een touch-oppervlak op het scherm voor PlayStation-touchpadgames.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Een controller die je zelf bouwt, over de game getekend op een touchscreen.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Een afbeelding, timer of klok boven andere vensters.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Je eigen dradenkruis boven een game.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Een zoomlens, een zoom over het hele scherm of een spotlight.</value></data>
@@ -4263,6 +4272,65 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Donkerte</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows heeft het vergrootglas niet gestart.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>De lens en de spotlight verschijnen boven games in een venster of zonder rand, en klikken gaan erdoorheen. Volledig scherm zoomt het hele bureaublad in met het vergrootglas van Windows. Een macro kan het vergrootglas tonen of verbergen, of het alleen tonen zolang de macro wordt vastgehouden.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Een gamepad die je zelf bouwt, over de game op een touchscreen. De bedieningselementen worden toegewezen zoals bij elke controller.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Touchcontroller tonen</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}” wordt getoond op {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” is verborgen op {1}. Tik op het handvat om de gamepad terug te halen.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}” wordt ingedeeld op {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Een game in exclusief volledig scherm verbergt “{0}” op {1}. Draai de game in een venster of zonder rand.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Er is geen gamepad gekozen. Kies er een onder Gamepads of maak er een met Nieuwe gamepad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>De gekozen gamepad bestaat niet meer. Kies een andere onder Gamepads.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>De engine is gestopt. De gamepad verschijnt zodra de engine start.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>het primaire beeldscherm</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>beeldscherm {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Gamepads</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Nog geen gamepads. Nieuwe gamepad maakt er een van een startpunt en opent Indelen op het scherm.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nieuwe gamepad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Getoonde gamepad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Elk profiel houdt zijn eigen keuze bij. Een gamepad gemaakt met Nieuwe gamepad wordt de getoonde gamepad.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Geen</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Verwijderde gamepad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Naam van gamepad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Indelen</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopie</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Gamepad verwijderen</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” verwijderen? Deze profielen tonen de gamepad: {1}. Ze tonen daarna geen gamepad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Dekking</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Hoe volledig de bedieningselementen zichtbaar zijn in rust. Een ingedrukt element licht op met volle sterkte.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Vervagen bij inactiviteit</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>De gamepad vervaagt zo lang na de laatste aanraking. De eerste aanraking haalt hem terug.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Vervagen terwijl een ander apparaat speelt</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>De gamepad vervaagt zolang een ander apparaat op dezelfde virtuele controller invoer stuurt, zoals de ingebouwde gamepad van een handheld.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Grootte</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Labels</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Zoals geschreven</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Geen</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Toewijzing volgen</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Toewijzing volgen toont wat elk bedieningselement doet op de controller waaraan het is toegewezen, met de eigen symbolen van die controller.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Gevoel</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nieuwe sticks</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Zwevend</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Vast</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Acht richtingen</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Vier richtingen</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nieuwe gamepad en Indelen geven nieuwe sticks en D-pads deze instelling. Een geplaatst element houdt zijn eigen instelling, die Indelen wijzigt.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Glijden tussen knoppen</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Een duim die van een knop naar een andere glijdt, laat de eerste los en drukt de tweede in.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Geluid bij indrukken</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Trilling bij indrukken</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Een korte puls op de trilapparaten die aan dezelfde virtuele controller zijn toegewezen, zoals de ingebouwde gamepad van een handheld.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Beeldscherm</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Verbergen in opnamen</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>De gamepad blijft op het scherm en blijft buiten schermafbeeldingen, opnamen en streams.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-gebaren</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Aanraakinstellingen openen</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>De gebaren van Windows met drie en vier vingers werken boven elk venster, ook boven een gamepad. Schakel ze uit in de aanraakinstellingen van Windows. De startpunten houden elementen weg van de linker- en rechterrand van het scherm, waar Windows veegbewegingen vanaf de rand opvangt.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>De gamepad is de rij Touchcontroller op [Apparaten], toegewezen zoals elke controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Touchcontroller in-/uitschakelen, Touchcontroller-gamepad tonen en Touchcontroller (vastgehouden) zijn stappen in het gedeelte [Macro's en menu's] van een controller.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>De gamepad verschijnt boven games in een venster of zonder rand. Een game in exclusief volledig scherm verbergt hem, dus draai de game in een venster of zonder rand.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatisering</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Externe programma's toestaan</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Wat programma's mogen doen</value></data>
@@ -6271,6 +6339,36 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Vergrootglas in-/uitschakelen</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Vergrootglas (vastgehouden)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Toont het vergrootglas zolang deze macro wordt vastgehouden, om door het vizier te richten. Stel het in op de pagina Vergrootglas.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Touchcontroller in-/uitschakelen</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Schakelt de Touchcontroller in of uit in het gebruikte profiel. Stel hem in op de pagina Touchcontroller.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Touchcontroller-gamepad tonen</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Toont een gamepad op de Touchcontroller en schakelt hem in: de gamepad met een naam, de volgende of de vorige.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Touchcontroller-gamepad tonen: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Gamepad op naam</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Volgende gamepad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Vorige gamepad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touchcontroller (vastgehouden)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Toont de gamepad van de Touchcontroller zolang deze macro wordt vastgehouden. Stel hem in op de pagina Touchcontroller.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Indelen</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Knoppen</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sticks</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Linkerstick</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Rechterstick</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Triggers</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Deze hulpmiddelen verplaatsen</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Raster</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Autopassen</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Laat de eigen indeling van dit scherm vallen en past de gamepad hier aan op basis van de indeling voor de andere stand van het scherm.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Klaar</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Rond</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pil</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Glijden</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Indrukken</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Label</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Aangepast aan dit scherm. Verplaats een element om de indeling hier te maken.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Voeg eerst minstens één element toe.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Een gamepad bevat maximaal {0} elementen.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>De gamepad is niet opgeslagen.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Afbeeldingen tonen op {0}: {1} × {2} ms, tot de volgende macro Tonen of Modus</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Profiel importeren</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, een {1}-bestand.</value></data>

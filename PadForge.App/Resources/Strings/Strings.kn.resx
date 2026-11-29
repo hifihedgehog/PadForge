@@ -426,6 +426,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>ಗೇಮ್ ಮಾಡ್‌ಗಳಿಂದ ಟ್ರಿಗರ್ ಮತ್ತು ಲೈಟ್ ಪರಿಣಾಮಗಳನ್ನು ಪಡೆಯಿರಿ.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>ಆಡುವಾಗ ಮೆನು, ಲೇಯರ್, ಪ್ರೊಫೈಲ್ ಬದಲಾವಣೆ ಮತ್ತು ಸಾಧನ ಸಂಪರ್ಕಗಳನ್ನು ತೋರಿಸಿ.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation ಟಚ್‌ಪ್ಯಾಡ್ ಆಟಗಳಿಗಾಗಿ ಪರದೆಯ ಮೇಲಿನ ಸ್ಪರ್ಶ ಮೇಲ್ಮೈ.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>ನೀವು ರಚಿಸುವ ಕಂಟ್ರೋಲರ್, ಟಚ್ ಪರದೆಯ ಮೇಲೆ ಆಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಚಿತ್ರಿಸಲಾಗುತ್ತದೆ.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>ಇತರ ವಿಂಡೋಗಳ ಮೇಲೆ ಚಿತ್ರ, ಟೈಮರ್ ಅಥವಾ ಗಡಿಯಾರ.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ಆಟದ ಮೇಲೆ ನಿಮ್ಮದೇ ಕ್ರಾಸ್‌ಹೇರ್.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>ಜೂಮ್ ಲೆನ್ಸ್, ಪೂರ್ಣ ಪರದೆಯ ಜೂಮ್ ಅಥವಾ ಸ್ಪಾಟ್‌ಲೈಟ್.</value></data>
@@ -553,6 +554,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>ಕತ್ತಲೆ</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>ವಿಂಡೋಸ್ ಭೂತಗನ್ನಡಿಯನ್ನು ಪ್ರಾರಂಭಿಸಲಿಲ್ಲ.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>ಲೆನ್ಸ್ ಮತ್ತು ಸ್ಪಾಟ್‌ಲೈಟ್ ವಿಂಡೋ ಮತ್ತು ಬಾರ್ಡರ್‌ಲೆಸ್ ಆಟಗಳ ಮೇಲೆ ಕಾಣಿಸುತ್ತವೆ, ಮತ್ತು ಕ್ಲಿಕ್‌ಗಳು ಅವುಗಳ ಮೂಲಕ ಹಾದುಹೋಗುತ್ತವೆ. ಪೂರ್ಣ ಪರದೆ ಮೋಡ್ ವಿಂಡೋಸ್‌ನ ಪೂರ್ಣ ಪರದೆಯ ಭೂತಗನ್ನಡಿಯಿಂದ ಇಡೀ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಜೂಮ್ ಮಾಡುತ್ತದೆ. ಮ್ಯಾಕ್ರೋ ಭೂತಗನ್ನಡಿಯನ್ನು ತೋರಿಸಬಹುದು ಅಥವಾ ಮರೆಮಾಡಬಹುದು, ಅಥವಾ ಹಿಡಿದಿರುವಾಗ ಮಾತ್ರ ತೋರಿಸಬಹುದು.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>ನೀವು ರಚಿಸುವ ಪ್ಯಾಡ್, ಟಚ್ ಪರದೆಯ ಮೇಲೆ ಆಟದ ಮೇಲ್ಭಾಗದಲ್ಲಿ. ಇದರ ಕಂಟ್ರೋಲ್‌ಗಳು ಯಾವುದೇ ಕಂಟ್ರೋಲರ್‌ನಂತೆ ಮ್ಯಾಪ್ ಆಗುತ್ತವೆ.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ತೋರಿಸಿ</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ಸ್ವಯಂಚಾಲನೆ</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>ಹೊರಗಿನ ಪ್ರೋಗ್ರಾಂಗಳಿಗೆ ಅನುಮತಿಸಿ</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಂಗಳು ಏನು ಮಾಡಬಹುದು</value></data>
@@ -968,6 +971,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>ಅಪಾರದರ್ಶಕತೆ</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>ಸ್ಥಾನವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>ಎಳೆಯಲು ರೈಟ್-ಕ್ಲಿಕ್ ಮಾಡಿ ಹಿಡಿದುಕೊಳ್ಳಿ</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>ಪೂರ್ಣ ಗೇಮ್‌ಪ್ಯಾಡ್</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>ರೇಸಿಂಗ್ ಪ್ಯಾಡ್</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>ಸಾಧನವಿಲ್ಲ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5836,6 +5842,17 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>ಪಾಸ್‌ವರ್ಡ್</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>ಭೂತಗನ್ನಡಿ (ಹಿಡಿದಿರುವಾಗ)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>ಈ ಮ್ಯಾಕ್ರೋ ಹಿಡಿದಿರುವಾಗ ಭೂತಗನ್ನಡಿಯನ್ನು ತೋರಿಸುತ್ತದೆ, ಸೈಟ್‌ಗಳ ಮೂಲಕ ಗುರಿ ಇಡಲು. ಭೂತಗನ್ನಡಿ ಪುಟದಲ್ಲಿ ಅದನ್ನು ಹೊಂದಿಸಿ.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ಟಾಗಲ್ ಮಾಡಿ</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>ಬಳಕೆಯಲ್ಲಿರುವ ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಟಚ್ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡುತ್ತದೆ. ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪುಟದಲ್ಲಿ ಅದನ್ನು ಹೊಂದಿಸಿ.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಪ್ಯಾಡ್ ಅನ್ನು ತೋರಿಸಿ ಅದನ್ನು ಆನ್ ಮಾಡುತ್ತದೆ: ಹೆಸರಿನ ಪ್ಯಾಡ್, ಮುಂದಿನ ಪ್ಯಾಡ್ ಅಥವಾ ಹಿಂದಿನ ಪ್ಯಾಡ್.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>ಹೆಸರಿನ ಪ್ಯಾಡ್</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>ಮುಂದಿನ ಪ್ಯಾಡ್</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>ಹಿಂದಿನ ಪ್ಯಾಡ್</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ (ಹಿಡಿದಿರುವಾಗ)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ಈ ಮ್ಯಾಕ್ರೋ ಹಿಡಿದಿರುವಾಗ ಟಚ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ಯಾಡ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪುಟದಲ್ಲಿ ಅದನ್ನು ಹೊಂದಿಸಿ.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ಜೋಡಿಸಿ</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>ವಕ್ರರೇಖೆ</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>ಶಿಫ್ಟ್ ಲೇಯರ್‌ಗಳು</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>ವಿಲೋಮ</value></data>
@@ -6223,4 +6240,22 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ಪ್ರೊಸೆಸರ್</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ಎಂಜಿನ್ ಪ್ರಾರಂಭವಾದಾಗ ಈ PC ಯ ಸಮಯ ಅಳೆಯಲಾಗುತ್ತದೆ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ಅತ್ಯಂತ ನಿಧಾನವಾದ ಮಟ್ಟವೂ ಈ PC ಯಲ್ಲಿ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ PadForge ಅತ್ಯಂತ ನಿಧಾನವಾದದ್ದನ್ನೇ ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ಎಕ್ಸ್‌ಕ್ಲೂಸಿವ್ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿರುವ ಆಟ {1} ಮೇಲಿನ “{0}” ಅನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಆಟವನ್ನು ವಿಂಡೋ ಅಥವಾ ಬಾರ್ಡರ್‌ಲೆಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ಯಾವುದೇ ಪ್ಯಾಡ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ. Pads ನಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸ ಪ್ಯಾಡ್ ಮೂಲಕ ಒಂದನ್ನು ರಚಿಸಿ.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ಇನ್ನೂ ಪ್ಯಾಡ್‌ಗಳಿಲ್ಲ. ಹೊಸ ಪ್ಯಾಡ್ ಒಂದು ಸ್ಟಾರ್ಟರ್‌ನಿಂದ ಒಂದನ್ನು ರಚಿಸಿ ಪರದೆಯ ಮೇಲೆ ಜೋಡಿಸಿ ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>ಹೊಸ ಪ್ಯಾಡ್</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ಪ್ರತಿ ಪ್ರೊಫೈಲ್ ತನ್ನದೇ ಆದದ್ದನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಹೊಸ ಪ್ಯಾಡ್‌ನಿಂದ ರಚಿಸಿದ ಪ್ಯಾಡ್ ತೋರಿಸುವ ಪ್ಯಾಡ್ ಆಗುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ನಕಲು</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ಪ್ಯಾಡ್ ತೆಗೆದುಹಾಕಿ</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ಅನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ? ಈ ಪ್ರೊಫೈಲ್‌ಗಳು ಇದನ್ನು ತೋರಿಸುತ್ತವೆ: {1}. ನಂತರ ಅವು ಯಾವುದೇ ಪ್ಯಾಡ್ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ಅಪಾರದರ್ಶಕತೆ</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>ವಿಶ್ರಾಂತಿಯಲ್ಲಿ ಕಂಟ್ರೋಲ್‌ಗಳು ಎಷ್ಟು ಘನವಾಗಿ ಕಾಣುತ್ತವೆ. ಒತ್ತಿದ ಕಂಟ್ರೋಲ್ ಪೂರ್ಣ ಪ್ರಖರತೆಯಲ್ಲಿ ಬೆಳಗುತ್ತದೆ.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>ಹೊಸ ಪ್ಯಾಡ್ ಮತ್ತು ಜೋಡಿಸಿ ಹೊಸ ಸ್ಟಿಕ್‌ಗಳಿಗೆ ಮತ್ತು ಡಿ-ಪ್ಯಾಡ್‌ಗಳಿಗೆ ಇವನ್ನು ನೀಡುತ್ತವೆ. ಇರಿಸಿದ ಕಂಟ್ರೋಲ್ ತನ್ನದೇ ಆದದ್ದನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ, ಅದನ್ನು ಜೋಡಿಸಿ ಬದಲಾಯಿಸುತ್ತದೆ.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>ಪ್ಯಾಡ್ [ಸಾಧನಗಳು] ಪುಟದಲ್ಲಿರುವ ಟಚ್ ಕಂಟ್ರೋಲರ್ ಸಾಲು, ಯಾವುದೇ ಕಂಟ್ರೋಲರ್‌ನಂತೆ ಮ್ಯಾಪ್ ಆಗುತ್ತದೆ.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ಟಚ್ ಕಂಟ್ರೋಲರ್ ಟಾಗಲ್ ಮಾಡಿ, ಟಚ್ ಕಂಟ್ರೋಲರ್ ಪ್ಯಾಡ್ ತೋರಿಸಿ ಮತ್ತು ಟಚ್ ಕಂಟ್ರೋಲರ್ (ಹಿಡಿದಿರುವಾಗ) ಕಂಟ್ರೋಲರ್‌ನ [ಮ್ಯಾಕ್ರೋಗಳು ಮತ್ತು ಮೆನುಗಳು] ಹಂತಗಳಾಗಿವೆ.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ಪ್ಯಾಡ್ ವಿಂಡೋ ಮತ್ತು ಬಾರ್ಡರ್‌ಲೆಸ್ ಆಟಗಳ ಮೇಲೆ ಕಾಣಿಸುತ್ತದೆ. ಎಕ್ಸ್‌ಕ್ಲೂಸಿವ್ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿರುವ ಆಟ ಅದನ್ನು ಮರೆಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ವಿಂಡೋ ಅಥವಾ ಬಾರ್ಡರ್‌ಲೆಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>ಸ್ಪರ್ಶ ಪ್ರದೇಶ</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ಸ್ಪರ್ಶ</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ಮರೆಮಾಡಿ</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಬದಲಿಸಿ</value></data>
 </root>

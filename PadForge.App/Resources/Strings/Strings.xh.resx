@@ -2505,4 +2505,15 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>I-PadForge ayifumani Python: akukho nanye ibhalisiweyo, efakwe ukusuka kwi-Microsoft Store, edweliswe sisiqalisi se-py okanye ekwi-PATH yakho.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Akukho Python ifunyenwe yi-PadForge ephendule ngexesha. Imizuzwana: {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ukuqhuba akunikanga sizathu esaziwa yi-PadForge.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Akukho pedi ikhethiweyo. Khetha enye kwi-Pads, okanye wenze enye nge-Ipedi Entsha.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Akukabikho zipedi. Ipedi Entsha yenza enye isuka kwisiqalisi, ize ivule i-Arrange esikrinini.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Ipedi Entsha</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Iprofayile nganye igcina eyayo. Ipedi eyenziwe nge-Ipedi Entsha iba yipedi eboniswayo.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Susa ipedi</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Susa “{0}”? Ezi profayile ziyayibonisa: {1}. Emva koko azisayi kubonisa pedi.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ipedi Entsha ne-Arrange zinika iintonga ezintsha nee-D-pad ezintsha ezi setingi. Ulawulo olubekiweyo lugcina olwalo, olutshintshwa yi-Arrange.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ipedi ngumgca we-Touch Controller kwi-[Izixhobo], iyabelwa njengaso nasiphi na isilawuli.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>I-Toggle Touch Controller, i-Show Touch Controller Pad ne-Touch Controller (While Held) ngamanyathelo kwi-[Iimakhro &amp; Iimenyu] zesilawuli.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>I-gamepad epheleleyo</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Ipedi yogqatso</value></data>
 </root>

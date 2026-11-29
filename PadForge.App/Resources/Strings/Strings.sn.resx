@@ -2110,4 +2110,15 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge haiwani Python: hapana yakanyoreswa, yakaiswa kubva ku-Microsoft Store, yakanyorwa ne-py launcher kana iri pa-PATH yako.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Hapana Python yakawanikwa ne-PadForge yakapindura mukati memasekondi {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Kumhanya uku hakuna kupa chikonzero chinozivikanwa ne-PadForge.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Hapana pad yasarudzwa. Sarudza imwe pasi pePads, kana kuti gadzira imwe nePad Itsva.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hapana pad parizvino. Pad Itsva inogadzira imwe kubva pastarter uye inovhura Arrange pascreen.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad Itsva</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Purofaira yega yega inochengeta yayo. Pad yakagadzirwa nePad Itsva inova pad inoratidzwa.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Bvisa Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Bvisa “{0}”? Mapurofaira aya anoiratidza: {1}. Ipapo haacharatidzi pad.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad Itsva neArrange zvinoisa izvi pamastick nemaD-pad matsva. Control yakaiswa inochengeta zvayo, zvinochinjwa neArrange.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad iyi ndiwo mutsara weTouch Controller pa[Midziyo], uye inomapiwa sekontiroura ipi zvayo.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad neTouch Controller (While Held) ndiwo matanho ari muchikamu che[Mamacro neMenyu] chekontiroura.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad Yakazara</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad yeMujaho</value></data>
 </root>

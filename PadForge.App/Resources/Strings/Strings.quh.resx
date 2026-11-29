@@ -2219,4 +2219,16 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge nisqaqa mana Python tarinchu: mana ni mayqinpas registrasqachu, Microsoft Store nisqamanta instalasqachu, py launcher nisqawan listasqachu, PATH nisqaykipipas kanchu.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>PadForge tarisqan mana ni mayqin Python {0} segundopi kutichirqanchu.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Llamk'ayqa mana PadForge yachasqan razónta qurqanchu.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Mana ima padpas akllasqachu. Pads nisqapi hukta akllay, utaq Musuq pad nisqawan hukta ruway.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Manaraq padkuna kanchu. Musuq pad nisqaqa huk qallariqmanta hukta ruwan, pantallapitaq Arrange nisqata kichan.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Musuq pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Sapa perfilqa kikinpa kaqninta waqaychan. Musuq pad nisqawan ruwasqa padqa rikuchisqa pad kapun.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Iskaychasqa</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Padta urquy</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” nisqata urquymankichu? Kay perfilkuna rikuchinku: {1}. Chaymantaqa mana ima padtapas rikuchinqankuchu.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Musuq pad nisqa, Arrange nisqa ima kaykunata musuq palancakunaman, D-padkunamanpas qunku. Churasqa controlqa kikinpa kaqninta waqaychan, chaytaqa Arrange nisqa t'ikran.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Padqa [Dispositivokuna] nisqapi Touch Controller filam, ima controlpas hina asignasqa.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) ima huk controlpa [Macrokuna &amp; Menúkuna] nisqanpi ruwaykuna kanku.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Hunt'a gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Carrerakunapaq pad</value></data>
 </root>

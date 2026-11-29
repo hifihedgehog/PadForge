@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Saņemiet mēlīšu un gaismas efektus no spēļu modifikācijām.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Rādiet izvēlnes, slāņus, profilu pārslēgšanu un ierīču savienojumus spēles laikā.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Ekrāna skārienvirsma PlayStation skārienpaliktņa spēlēm.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Jūsu veidots kontrolieris, kas skārienekrānā tiek zīmēts virs spēles.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Attēls, taimeris vai pulkstenis virs citiem logiem.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Jūsu pašu krustiņš virs spēles.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Palielinātājstikls, pilnekrāna tālummaiņa vai prožektors.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tumsas pakāpe</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows neuzsāka lupu.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Palielinātājstikls un prožektors tiek rādīti virs spēlēm logā un bezrāmju režīmā, un klikšķi iet tiem cauri. Pilnekrāna režīms pietuvina visu darbvirsmu ar Windows pilnekrāna lupu. Makross var parādīt vai paslēpt lupu vai rādīt to tikai turot.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Jūsu veidots panelis virs spēles skārienekrānā. Tā vadīklas tiek piesaistītas kā jebkura kontroliera.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Rādīt skārienkontrolieri</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Rāda paneli “{0}” {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Panelis “{0}” ir paslēpts {1}. Pieskāriens rokturim to atgriež.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Izkārto paneli “{0}” {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Spēle ekskluzīvā pilnekrāna režīmā paslēpj paneli “{0}” {1}. Palaidiet spēli logā vai bezrāmju režīmā.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Panelis nav izvēlēts. Izvēlieties to sadaļā Paneļi vai izveidojiet ar pogu Jauns panelis.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Izvēlētā paneļa vairs nav. Izvēlieties citu sadaļā Paneļi.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Dzinējs ir apturēts. Panelis tiks parādīts, kad tas startēs.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>galvenajā displejā</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>{0}. displejā</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Paneļi</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Vēl nav paneļu. Jauns panelis izveido to no sagataves un atver Izkārtot ekrānā.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Jauns panelis</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Rādāmais panelis</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Katrs profils saglabā savu. Ar pogu Jauns panelis izveidots panelis kļūst par rādāmo.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Nav</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Noņemts panelis</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Paneļa nosaukums</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Izkārtot</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopija</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Noņemt paneli</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Noņemt “{0}”? Šie profili to rāda: {1}. Tad tie nerādīs nevienu paneli.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Izskats</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Necaurredzamība</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Cik blīvas ir vadīklas miera stāvoklī. Nospiesta vadīkla iedegas pilnā spilgtumā.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Izbalināt bezdarbībā</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Panelis izbalē pēc tik ilga laika kopš pēdējā skāriena. Pirmais skāriens to atgriež.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Izbalināt, kamēr spēlē cita ierīce</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Panelis izbalē, kamēr cita ierīce tajā pašā virtuālajā kontrolierī sūta ievadi, piemēram, portatīvās ierīces iebūvētais kontrolieris.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Izmērs</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Uzraksti</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Kā rakstīts</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Nav</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Sekot piesaistei</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Sekot piesaistei rāda, ko katra vadīkla dara kontrolierī, kuram tā ir piesaistīta, šī kontroliera simbolos.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Sajūta</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Jaunās sviras</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Peldoša</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fiksēta</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Astoņu virzienu</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Četru virzienu</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Jauns panelis un Izkārtot dod jaunajām sviras un D-pad šādus iestatījumus. Novietota vadīkla patur savu, ko maina Izkārtot.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Slīdēt starp pogām</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Īkšķis, kas noslīd no pogas uz citu, atlaiž pirmo un nospiež otru.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Nospiešanas skaņa</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Nospiešanas vibrācija</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Īss impulss vibrācijas ierīcēs, kas piešķirtas tam pašam virtuālajam kontrolierim, piemēram, portatīvās ierīces iebūvētajam kontrolierim.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Displejs</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Slēpt ierakstos</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Panelis paliek ekrānā, bet netiek iekļauts ekrānuzņēmumos, ierakstos un straumēs.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows žesti</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Atvērt skārienu iestatījumus</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows trīs un četru pirkstu žesti darbojas virs visiem logiem, arī virs paneļa. Izslēdziet tos Windows skārienu iestatījumos. Sagataves tur vadīklas ārpus ekrāna kreisās un labās malas, kur Windows uztver malu vilcienus.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Panelis ir rinda Skārienkontrolieris lapā [Ierīces], piesaistāma kā jebkurš kontrolieris.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Pārslēgt skārienkontrolieri, Rādīt skārienkontroliera paneli un Skārienkontrolieris (turot) ir soļi kontroliera sadaļā [Makrosi un izvēlnes].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Panelis tiek rādīts virs spēlēm logā un bezrāmju režīmā. Spēle ekskluzīvā pilnekrāna režīmā to paslēpj, tāpēc palaidiet to logā vai bezrāmju režīmā.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizācija</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Atļaut ārējās programmas</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ko programmas drīkst darīt</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Necaurredzamība</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Atiestatīt pozīciju</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Turiet nospiestu peles labo pogu, lai vilktu</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Skārienkontrolieris</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Pilns gamepads</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Sacīkšu panelis</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Portatīvās ierīces panelis</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Skārienlauks</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Skāriens</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Paslēpt</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Mainīt paneli</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Nav ierīces</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Pārslēgt lupu</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (turot)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Rāda lupu, kamēr šis makross tiek turēts, mērķējot caur tēmekli. Iestatiet to lapā Lupa.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Pārslēgt skārienkontrolieri</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ieslēdz vai izslēdz skārienkontrolieri lietotajā profilā. Iestatiet to lapā Skārienkontrolieris.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Rādīt skārienkontroliera paneli</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Parāda paneli skārienkontrolierī un to ieslēdz: paneli pēc nosaukuma, nākamo vai iepriekšējo paneli.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Rādīt skārienkontroliera paneli: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Panelis pēc nosaukuma</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Nākamais panelis</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Iepriekšējais panelis</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Skārienkontrolieris (turot)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Rāda skārienkontroliera paneli, kamēr šis makross tiek turēts. Iestatiet to lapā Skārienkontrolieris.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Izkārtot</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Pogas</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sviras</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Kreisā svira</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Labā svira</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Sprūdi</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Pārvietot šos rīkus</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Režģis</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Pielāgot</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Atmet šī ekrāna izkārtojumu un pielāgo paneli šeit no izkārtojuma, kas veidots citam ekrāna turēšanas veidam.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Gatavs</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Apaļa</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Kapsula</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Slīdēt</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Spiest</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Uzraksts</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Pielāgots šim ekrānam. Pārvietojiet vadīklu, lai to izkārtotu šeit.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Vispirms pievienojiet vismaz vienu vadīklu.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Maksimālais vadīklu skaits panelī: {0}.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Panelis netika saglabāts.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Rādīt {0} attēlus: {1} × {2} ms, līdz nākamajam rādīšanas vai režīma makro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Profila importēšana</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} fails.</value></data>

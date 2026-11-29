@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Merr efekte këmbëzash dhe drite nga modet e lojërave.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Shfaq menytë, shtresat, ndërrimet e profilit dhe lidhjet e pajisjeve ndërsa luan.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Një sipërfaqe prekëse në ekran për lojëra me touchpad PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Një kontrollues që e ndërton vetë, i vizatuar mbi lojën në një ekran me prekje.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Një figurë, kohëmatës ose orë mbi dritaret e tjera.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Shënjestra jote mbi një lojë.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Një lente zmadhuese, zmadhim në ekran të plotë ose një reflektor.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Errësimi</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows nuk e nisi zmadhuesin.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lenta dhe reflektori shfaqen mbi lojërat në dritare dhe pa kornizë, dhe klikimet kalojnë përmes tyre. Ekrani i plotë zmadhon gjithë tryezën me zmadhuesin e ekranit të plotë të Windows. Një makro mund ta shfaqë ose fshehë zmadhuesin, ose ta shfaqë vetëm ndërsa mbahet.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Një pad që e ndërton vetë, mbi lojën në një ekran me prekje. Kontrollet e tij hartëzohen si ato të çdo kontrolluesi.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Shfaq kontrolluesin me prekje</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizimi</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Lejo programet e jashtme</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Çfarë mund të bëjnë programet</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Patejdukshmëria</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Rivendos pozicionin</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Kliko me të djathtën dhe mbaj shtypur për të zvarritur</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kontrollues me prekje</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad i plotë</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad gare</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Asnjë pajisje</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5819,6 +5825,17 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Fjalëkalimi</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Zmadhuesi (me mbajtje)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Shfaq zmadhuesin ndërsa mbahet kjo makro, për të shënjestruar nëpërmjet shënjestrës. Cilësoje te faqja Zmadhuesi.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Ndërro kontrolluesin me prekje</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ndez ose fik kontrolluesin me prekje në profilin në përdorim. Cilësoje te faqja Kontrolluesi me prekje.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Shfaq padin e kontrolluesit me prekje</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Shfaq një pad në kontrolluesin me prekje dhe e ndez: padin me një emër, padin tjetër ose të mëparshmin.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Shfaq padin e kontrolluesit me prekje: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad sipas emrit</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad-i tjetër</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad-i i mëparshëm</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Kontrolluesi me prekje (me mbajtje)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Shfaq pad-in e kontrolluesit me prekje ndërsa mbahet kjo makro. Cilësoje te faqja Kontrolluesi me prekje.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Rregullo</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Referencat e klingonishtes dhe sindarinishtes</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Fjalët e përkthimeve në klingonisht dhe sindarinisht, të kontrolluara me klingon-assistant-data (Apache-2.0), fjalorin pas boQwI', dhe me Eldamo (CC BY 4.0), leksikun elfik të Paul Strack. Vetëm të dhëna fjalori, asnjë nuk përfshihet.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Ai skedar nuk është temë e PadForge.</value></data>
@@ -6204,4 +6221,22 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesori</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ky kompjuter matet kur nis motori.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Edhe niveli më i ngadaltë merr më shumë në këtë kompjuter, ndaj zgjedh më të ngadaltin.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Një lojë në ekran të plotë ekskluziv fsheh “{0}”, ekrani: {1}. Ekzekutoje lojën në dritare ose pa kornizë.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nuk është zgjedhur asnjë pad. Zgjidh një te Pads ose krijo një me Pad i ri.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ende pa pad. Pad i ri krijon një nga një model fillestar dhe hap Rregullo në ekran.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad i ri</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Çdo profil mban të vetin. Një pad i krijuar me Pad i ri bëhet pad-i i shfaqur.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopja e {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Hiq pad-in</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Të hiqet “{0}”? Këto profile e shfaqin: {1}. Pas kësaj nuk do të shfaqin asnjë pad.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Patejdukshmëria</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Sa të plota janë kontrollet në pushim. Një kontroll i shtypur ndriçon me forcë të plotë.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad i ri dhe Rregullo u japin leverave dhe D-pad-eve të reja këto. Një kontroll i vendosur mban të vetin, që e ndryshon Rregullo.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad-i është rreshti Kontrolluesi me prekje te [Pajisjet], i hartëzuar si çdo kontrollues.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ndërro kontrolluesin me prekje, Shfaq padin e kontrolluesit me prekje dhe Kontrolluesi me prekje (me mbajtje) janë hapa në [Makrot dhe menytë] e kontrolluesit.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad-i shfaqet mbi lojërat në dritare dhe pa kornizë. Një lojë në ekran të plotë ekskluziv e fsheh, ndaj ekzekutoje në dritare ose pa kornizë.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Zonë prekjeje</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Prekje</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fshih</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Ndërro padin</value></data>
 </root>

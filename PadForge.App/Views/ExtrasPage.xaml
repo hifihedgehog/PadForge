@@ -2097,7 +2097,7 @@
                                                  chosen, on a well the shape of that display. -->
                                             <Border Width="196" Height="124" CornerRadius="6" ClipToBounds="True" VerticalAlignment="Center"
                                                     Background="{DynamicResource SteelFieldBrush}" BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}" BorderThickness="1">
-                                                <Image Source="{Binding Picture}" Stretch="Uniform" Width="192" Height="120"
+                                                <Image Source="{Binding Picture}" Stretch="Uniform" Width="192" Height="120" FlowDirection="LeftToRight"
                                                        RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{Binding Name, TargetNullValue=''}"/>
                                             </Border>
                                             <StackPanel controls:FlexLinePanel.Basis="200" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center">

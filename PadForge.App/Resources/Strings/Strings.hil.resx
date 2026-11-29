@@ -2391,4 +2391,8 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Wala sing nakita nga Python ang PadForge: wala sing nakarehistro, na-install halin sa Microsoft Store, ginlista sang py launcher ukon ara sa imo PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Wala sing Python nga nakita sang PadForge ang nakasabat sa sulod sang {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Wala sing ginhatag nga rason ang pagdalagan nga kilala sang PadForge.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kuhaa ang pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kuhaa ang “{0}”? Ginapakita ini sang sini nga mga profile: {1}. Pagkatapos, wala na sila sing ginapakita nga pad.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ang pad amo ang Touch Controller nga row sa [Mga device], nga gina-map pareho sang bisan ano nga controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang Toggle Touch Controller, Show Touch Controller Pad kag Touch Controller (While Held) mga step sa [Mga macro kag menu] sang controller.</value></data>
 </root>

@@ -426,6 +426,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Pokea athari za vichochezi na taa kutoka kwa mod za michezo.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Onyesha menyu, tabaka, ubadilishaji wa wasifu na miunganisho ya vifaa unapocheza.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Sehemu ya mguso kwenye skrini kwa michezo ya touchpad ya PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Kidhibiti unachokijenga, kinachochorwa juu ya mchezo kwenye skrini ya kugusa.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Picha, kipima muda au saa juu ya madirisha mengine.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Shabaha yako mwenyewe juu ya mchezo.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Lenzi ya kukuza, ukuzaji wa skrini nzima au mwanga wa mwelekeo.</value></data>
@@ -553,6 +554,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Giza</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows haikuanzisha kikuza.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lenzi na mwanga wa mwelekeo huonekana juu ya michezo ya dirisha na isiyo na mipaka, na mibofyo hupita kwenye vyote viwili. Skrini Nzima hukuza eneo-kazi lote kwa kikuza cha skrini nzima cha Windows. Makro inaweza kuonyesha au kuficha kikuza, au kukionyesha tu kinaposhikiliwa.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Padi unayojenga, juu ya mchezo kwenye skrini ya kugusa. Vidhibiti vyake huwekewa ramani kama kidhibiti chochote.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Onyesha Kidhibiti cha Mguso</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Uendeshaji otomatiki</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Ruhusu Programu za Nje</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Programu Zinaweza Kufanya Nini</value></data>
@@ -968,6 +971,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Uwazi</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Weka upya mahali</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Bofya kulia na ushikilie ili kuburuta</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kidhibiti cha Mguso</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad Kamili</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Padi ya Mbio</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Hakuna kifaa</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5799,6 +5805,17 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Nenosiri</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Kikuza (Inaposhikiliwa)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Huonyesha kikuza makro hii inaposhikiliwa, kwa kulenga kupitia kifaa cha kulenga. Kiweke kwenye ukurasa wa Kikuza.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Badilisha Kidhibiti cha Mguso</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Huwasha au kuzima Kidhibiti cha Mguso katika wasifu unaotumika. Kiweke kwenye ukurasa wa Kidhibiti cha Mguso.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Onyesha Padi ya Kidhibiti cha Mguso</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Huonyesha padi kwenye Kidhibiti cha Mguso na kukiwasha: padi ya jina, padi inayofuata au iliyotangulia.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Onyesha Padi ya Kidhibiti cha Mguso: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Padi kwa Jina</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Padi Inayofuata</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Padi Iliyotangulia</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Kidhibiti cha Mguso (Inaposhikiliwa)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Huonyesha padi ya Kidhibiti cha Mguso makro hii inaposhikiliwa. Kiweke kwenye ukurasa wa Kidhibiti cha Mguso.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Panga</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Mkunjo</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Tabaka za Shift</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Geuza</value></data>
@@ -6190,4 +6207,22 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Kichakataji</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Kompyuta hii itapimwa injini itakapoanza.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Hata kiwango cha polepole zaidi huchukua zaidi kwenye kompyuta hii, kwa hiyo PadForge huchagua cha polepole zaidi.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mchezo wa skrini nzima ya kipekee huficha “{0}” kwenye {1}. Endesha mchezo kwa dirisha au bila mipaka.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Hakuna padi iliyochaguliwa. Chagua moja chini ya Pads, au tengeneza moja kwa Padi Mpya.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hakuna padi bado. Padi Mpya hutengeneza moja kutoka kwa kianzio na kufungua Panga kwenye skrini.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Padi Mpya</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Kila wasifu hutunza yake. Padi iliyotengenezwa kwa Padi Mpya huwa padi inayoonyeshwa.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Nakala ya {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ondoa Padi</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kuondoa “{0}”? Wasifu hizi huionyesha: {1}. Baada ya hapo hazitaonyesha padi yoyote.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Uwazi</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Jinsi vidhibiti vilivyo imara wakati wa kupumzika. Kidhibiti kilichobonyezwa huwaka kwa nguvu kamili.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Padi Mpya na Panga huvipa vijiti na D-pad vipya hivi. Kidhibiti kilichowekwa hutunza chake, ambacho Panga hubadilisha.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Padi ni safu ya Kidhibiti cha Mguso kwenye [Vifaa], iliyowekewa ramani kama kidhibiti chochote.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Badilisha Kidhibiti cha Mguso, Onyesha Padi ya Kidhibiti cha Mguso na Kidhibiti cha Mguso (Inaposhikiliwa) ni hatua katika [Makro na Menyu] ya kidhibiti.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Padi huonekana juu ya michezo ya dirisha na isiyo na mipaka. Mchezo wa skrini nzima ya kipekee huificha, kwa hiyo uendeshe kwa dirisha au bila mipaka.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Eneo la Mguso</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Mguso</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ficha</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Badili Padi</value></data>
 </root>

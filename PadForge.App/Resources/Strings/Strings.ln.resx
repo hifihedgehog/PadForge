@@ -2645,4 +2645,15 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge emoni Python te: moko te ekomami, etiami uta na Microsoft Store, emonisami na launcher py to ezali na PATH na yo.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Python moko te oyo PadForge emoni eyanolaki na {0} s.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Bosali yango epesaki ntina moko te oyo PadForge eyebi.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pad moko te eponami. Pona moko na Pads, to salá moko na Pad ya sika.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Pad ezali naino te. Pad ya sika esalaka moko uta na starter mpe efungolaka Arrange na écran.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad ya sika</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Profil moko moko ebombaka oyo na yango. Pad oyo esalami na Pad ya sika ekómaka pad oyo emonisami.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kolongola pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kolongola “{0}”? Ba profil oyo emonisaka yango: {1}. Na nsima, ekomonisa pad moko te.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad ya sika mpe Arrange epesaka ba stick mpe ba croix directionnelle ya sika makambo oyo. Contrôle oyo etiami esilá ebombaka oyo na yango, oyo Arrange ebongolaka.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ezali molongo Touch Controller na [Ba appareil], etiami lokola manette nyonso.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mpe Touch Controller (While Held) ezali ba étape na [Ba macro na ba menu] ya manette.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Manette mobimba</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad ya mbangu ya mituka</value></data>
 </root>

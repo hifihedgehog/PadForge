@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Vastaanota liipaisin- ja valotehosteet pelimodeilta.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Näytä valikot, kerrokset, profiilinvaihdot ja laiteyhteydet pelatessasi.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Näytöllä näkyvä kosketuspinta PlayStation-kosketuslevypeleille.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Itse rakennettu ohjain, joka piirretään pelin päälle kosketusnäytöllä.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Kuva, ajastin tai kello muiden ikkunoiden päällä.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Oma tähtäin pelin päälle.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Linssi, koko näytön suurennus tai valokeila.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tummuus</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ei käynnistänyt suurennuslasia.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Linssi ja valokeila näkyvät ikkuna- ja reunattomassa ikkunatilassa olevien pelien päällä, ja napsautukset menevät niiden läpi. Koko näyttö suurentaa koko työpöydän Windowsin koko näytön suurennuslasilla. Makro voi näyttää tai piilottaa suurennuslasin tai näyttää sen vain pidettäessä.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Itse rakennettu paneeli pelin päällä kosketusnäytöllä. Sen ohjauselementit kohdistetaan kuten minkä tahansa ohjaimen.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Näytä kosketusohjain</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Näytetään “{0}” {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” on piilotettu {1}. Kahvan napautus tuo sen takaisin.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Järjestetään “{0}” {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Yksinomaisessa koko näytön tilassa oleva peli piilottaa paneelin “{0}” {1}. Aja peliä ikkunatilassa tai reunattomassa ikkunatilassa.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Paneelia ei ole valittu. Valitse yksi kohdasta Paneelit tai tee uusi painikkeella Uusi paneeli.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Valittua paneelia ei enää ole. Valitse toinen kohdasta Paneelit.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Moottori on pysäytetty. Paneeli tulee näkyviin, kun se käynnistyy.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ensisijaisella näytöllä</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>näytöllä {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Paneelit</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ei vielä paneeleita. Uusi paneeli tekee sellaisen pohjasta ja avaa Järjestä-näkymän näytölle.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Uusi paneeli</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Näytettävä paneeli</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Jokainen profiili pitää omansa. Uusi paneeli -painikkeella tehty paneeli tulee näytettäväksi paneeliksi.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Ei mitään</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Poistettu paneeli</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Paneelin nimi</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Järjestä</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} (kopio)</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Poista paneeli</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Poistetaanko “{0}”? Nämä profiilit näyttävät sen: {1}. Sen jälkeen ne eivät näytä paneelia.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Ulkonäkö</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Peittävyys</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kuinka umpinaisia ohjauselementit ovat levossa. Painettu ohjauselementti syttyy täydellä voimalla.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Himmennä joutessa</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Paneeli himmenee tämän ajan kuluttua viimeisestä kosketuksesta. Ensimmäinen kosketus tuo sen takaisin.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Himmennä, kun toinen laite pelaa</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Paneeli himmenee, kun toinen samaan virtuaaliohjaimeen kuuluva laite lähettää syötettä, esimerkiksi kädessä pidettävän laitteen oma ohjain.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Koko</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Nimikkeet</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Kirjoitettuna</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Ei mitään</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Seuraa kohdistusta</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Seuraa kohdistusta näyttää, mitä kukin ohjauselementti tekee ohjaimella, johon se on kohdistettu, kyseisen ohjaimen omilla symboleilla.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Tuntuma</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Uudet sauvat</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Kelluva</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Kiinteä</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>Ristiohjain</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Kahdeksansuuntainen</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Nelisuuntainen</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Uusi paneeli ja Järjestä antavat uusille sauville ja ristiohjaimille nämä asetukset. Sijoitettu ohjauselementti pitää omansa, ja Järjestä muuttaa sitä.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Liu’u painikkeiden välillä</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Peukalo, joka liukuu painikkeelta toiselle, päästää irti ensimmäisestä ja painaa toista.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Painalluksen ääni</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Painalluksen värinä</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Lyhyt pulssi samaan virtuaaliohjaimeen liitetyillä värinälaitteilla, esimerkiksi kädessä pidettävän laitteen omassa ohjaimessa.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Näyttö</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Piilota tallenteista</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Paneeli pysyy näytöllä, mutta se jätetään pois kuvakaappauksista, tallenteista ja lähetyksistä.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windowsin eleet</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Avaa kosketusasetukset</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windowsin kolmen ja neljän sormen eleet toimivat jokaisen ikkunan päällä, myös paneelin. Kytke ne pois Windowsin kosketusasetuksista. Pohjat pitävät ohjauselementit poissa näytön vasemmalta ja oikealta reunalta, jossa Windows ottaa reunaliu’ut.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Paneeli on Kosketusohjain-rivi sivulla [Laitteet], ja se kohdistetaan kuten mikä tahansa ohjain.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Näytä/piilota kosketusohjain, Näytä kosketusohjaimen paneeli ja Kosketusohjain (pidettäessä) ovat vaiheita ohjaimen osiossa [Makrot ja valikot].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Paneeli näkyy ikkuna- ja reunattomassa ikkunatilassa olevien pelien päällä. Yksinomaisessa koko näytön tilassa oleva peli piilottaa sen, joten aja peliä ikkunatilassa tai reunattomassa ikkunatilassa.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automaatio</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Salli ulkopuoliset ohjelmat</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Mitä ohjelmat saavat tehdä</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Peittävyys</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Palauta sijainti</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Vedä pitämällä hiiren oikeaa painiketta painettuna</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Kosketusohjain</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Täysi peliohjain</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Ajopeliohjain</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Käsikonsoliohjain</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Kosketusalue</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Kosketus</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Piilota</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Vaihda paneelia</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Ei laitetta</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Näytä/piilota suurennuslasi</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Suurennuslasi (pidettäessä)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Näyttää suurennuslasin, kun tätä makroa pidetään, tähtäämiseen kiikaritähtäimellä. Määritä se Suurennuslasi-sivulla.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Näytä/piilota kosketusohjain</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Kytkee kosketusohjaimen päälle tai pois käytössä olevassa profiilissa. Määritä se Kosketusohjain-sivulla.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Näytä kosketusohjaimen paneeli</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Näyttää paneelin kosketusohjaimella ja kytkee sen päälle: nimetyn paneelin, seuraavan tai edellisen.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Näytä kosketusohjaimen paneeli: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Paneeli nimellä</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Seuraava paneeli</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Edellinen paneeli</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Kosketusohjain (pidettäessä)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Näyttää kosketusohjaimen paneelin, kun tätä makroa pidetään. Määritä se Kosketusohjain-sivulla.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Järjestä</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Painikkeet</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sauvat</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Vasen sauva</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Oikea sauva</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Liipaisimet</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Siirrä nämä työkalut</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Ruudukko</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Automaattisovitus</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Poistaa tämän näytön oman asettelun ja sovittaa paneelin tähän toisella näytön asennolla tehdystä asettelusta.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Valmis</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Pyöreä</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Soikea</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Liuku</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Painallus</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Nimike</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Sovitettu tälle näytölle. Siirrä ohjauselementtiä järjestääksesi sen tässä.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Lisää ensin vähintään yksi ohjauselementti.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Paneeliin mahtuu enintään {0} ohjauselementtiä.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Paneelia ei tallennettu.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Näytä kuvat, {0}: {1} × {2} ms, kunnes seuraava näyttö- tai tilamakro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Tuo profiili</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1}-tiedosto.</value></data>

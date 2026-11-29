@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Прихвата ефекте окидача и светла из модова за игре.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Приказује меније, слојеве, промене профила и везе уређаја док играте.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Додирна површина на екрану за PlayStation игре са тачпедом.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Контролер који направите, исцртан преко игре на екрану осетљивом на додир.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Слика, тајмер или сат изнад осталих прозора.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Ваш сопствени нишан преко игре.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Сочиво за зумирање, зумирање целог екрана или рефлектор.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Тамнина</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows није покренуо лупу.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Сочиво и рефлектор се приказују преко игара у прозору и без оквира, а кликови пролазе кроз њих. Режим Цео екран зумира целу радну површину Windowsовом лупом преко целог екрана. Макро може да прикаже или сакрије лупу, или да је прикаже само док се држи.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Пад који направите, преко игре на екрану осетљивом на додир. Његове контроле се мапирају као на било ком контролеру.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Прикажи додирни контролер</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Приказује се „{0}“ на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}“ је сакривен на {1}. Додир на ручицу га враћа.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Распоређује се „{0}“ на {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Игра преко целог екрана у ексклузивном режиму сакрива „{0}“ на {1}. Покрените игру у прозору или без оквира.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ниједан пад није изабран. Изаберите један у одељку Падови или направите нови са Нови пад.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Изабрани пад више не постоји. Изаберите други у одељку Падови.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Механизам је заустављен. Пад се приказује када се покрене.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>главном екрану</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>екрану {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Падови</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Још нема падова. Нови пад прави један од шаблона и отвара Распореди на екрану.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Нови пад</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Приказани пад</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Сваки профил чува свој. Пад направљен помоћу Нови пад постаје приказани пад.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Ниједан</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Уклоњени пад</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Назив пада</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Распореди</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} копија</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Уклони пад</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Уклонити „{0}“? Ови профили га приказују: {1}. Након тога неће приказивати ниједан пад.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Изглед</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Непрозирност</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Колико су контроле чврсте у мировању. Притиснута контрола светли пуном јачином.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Бледи када мирује</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Пад бледи толико после последњег додира. Први додир га враћа.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Бледи док игра други уређај</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Пад бледи док други уређај на истом виртуелном контролеру шаље унос, као што је уграђени пад ручног уређаја.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Величина</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Натписи</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Како је написано</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Ниједан</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Прати мапирање</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Прати мапирање показује шта свака контрола ради на контролеру на који је мапирана, његовим сопственим глифовима.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Осећај</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Нове палице</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Плутајућа</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Фиксна</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Осам смерова</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Четири смера</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Нови пад и Распореди дају новим палицама и D-pad контролама ова подешавања. Постављена контрола задржава своје, које мења Распореди.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Клизање између дугмади</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Палац који склизне са једног дугмета на друго пушта прво и притиска друго.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Звук притиска</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Вибрација притиска</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Кратак импулс на уређајима са вибрацијом додељеним истом виртуелном контролеру, као што је уграђени пад ручног уређаја.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Екран</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Сакриј из снимака</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Пад остаје на екрану, а изостављен је из снимака екрана, снимака и стримова.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows покрети</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Отвори подешавања додира</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows покрети са три и четири прста делују преко сваког прозора, па и преко пада. Искључите их у Windows подешавањима додира. Шаблони држе контроле даље од леве и десне ивице екрана, где Windows хвата превлачења са ивице.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пад је ред Додирни контролер на страници [Уређаји], мапиран као сваки контролер.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Укључи/искључи додирни контролер, Прикажи пад додирног контролера и Додирни контролер (док се држи) су кораци у одељку [Макрои и менији] на страници контролера.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пад се приказује преко игара у прозору и без оквира. Игра преко целог екрана у ексклузивном режиму га сакрива, зато је покрените у прозору или без оквира.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Аутоматизација</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Дозволи спољне програме</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Шта програми смеју да раде</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Непрозирност</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Ресетуј положај</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Притисните и држите десни тастер миша да бисте превукли</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Додирни контролер</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Пун гејмпад</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Тркачки пад</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Пад за ручни уређај</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Површина додира</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Додир</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Сакриј</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Промени пад</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Нема уређаја</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Прикажи/сакриј лупу</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Лупа (док се држи)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Приказује лупу док се овај макро држи, за нишањење преко нишана оружја. Подесите је на страници Лупа.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Укључи/искључи додирни контролер</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Укључује или искључује додирни контролер у профилу који се користи. Подесите га на страници Додирни контролер.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Прикажи пад додирног контролера</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Приказује пад на додирном контролеру и укључује га: пад по називу, следећи или претходни пад.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Прикажи пад додирног контролера: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Пад по називу</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Следећи пад</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Претходни пад</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Додирни контролер (док се држи)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Приказује пад додирног контролера док се овај макро држи. Подесите га на страници Додирни контролер.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Распореди</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Дугмад</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Палице</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Лева палица</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Десна палица</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Окидачи</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Премести ове алатке</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Мрежа</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Аутоматско уклапање</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Одбацује сопствени распоред овог екрана и уклапа пад овде према распореду направљеном за други начин држања екрана.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Округло</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Овално</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Клизање</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Притисак</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Натпис</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Уклопљено у овај екран. Померите контролу да је распоредите овде.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Прво додајте бар једну контролу.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Највише контрола на паду: {0}.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Пад није сачуван.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Прикажи {0} слике: {1} × {2} мс, до следећег макроа за приказ или режим</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Увоз профила</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} датотека.</value></data>

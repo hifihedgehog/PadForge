@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ձգաններու եւ լոյսերու էֆեքթները առէք խաղի յաւելուածներէն։</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Խաղալու ընթացքին ցուցադրեցէք ցանկերը, շերտերը, փրոֆիլի փոխումները եւ սարքերու միացումները։</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Պաստառի վրայի հպման մակերես՝ PlayStation-ի հպման վահանակով խաղերու համար։</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Ձեր կազմած կառավարիչը՝ խաղին վրայ գծուած, հպման պաստառի վրայ։</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Նկար, ժամաչափ կամ ժամացոյց՝ միւս պատուհաններուն վրայ։</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Ձեր սեփական նշանացոյցը՝ խաղի մը վրայ։</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Խոշորացնող ոսպնեակ, ամբողջ պաստառի խոշորացում կամ լուսարձակ։</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Մթութիւն</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows խոշորացոյցը չգործարկեց։</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Ոսպնեակը եւ լուսարձակը կ՚երեւին պատուհանային եւ առանց շրջանակի խաղերու վրայ, եւ սեղմումները անոնցմէ կ՚անցնին։ «Ամբողջ պաստառ» կերպը կը խոշորացնէ ամբողջ աշխատասեղանը Windows ամբողջական պաստառի խոշորացոյցով։ Մաքրօ մը կրնայ խոշորացոյցը ցուցադրել կամ թաքցնել, կամ ցուցադրել միայն սեղմած պահելով։</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Ձեր կազմած վահանակը՝ խաղին վրայ, հպման պաստառի վրայ։ Անոր տարրերը կը համապատասխանեցուին ինչպէս որեւէ կառավարիչի տարրերը։</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Ցուցադրել Հպման կառավարիչը</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Ինքնաշխատացում</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Թոյլատրել արտաքին ծրագիրները</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ինչ կրնան ընել ծրագիրները</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Անթափանցութիւն</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Վերակայել դիրքը</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Աջ սեղմեցէք եւ բռնեցէք՝ քաշելու համար</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Հպման կառավարիչ</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Ամբողջական խաղավահանակ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Մրցարշաւի վահանակ</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Սարք չկայ</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5827,6 +5833,17 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Գաղտնաբառ</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Խոշորացոյց (սեղմած պահելով)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Կը ցուցադրէ խոշորացոյցը, մինչ այս մաքրօն սեղմած կը պահուի, տեսանոցով նշան առնելու համար։ Զայն կարգաւորեցէք «Խոշորացոյց» էջին մէջ։</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Փոխարկել Հպման կառավարիչը</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Կը միացնէ կամ կ՚անջատէ Հպման կառավարիչը գործածուող փրոֆիլին մէջ։ Զայն կարգաւորեցէք «Հպման կառավարիչ» էջին մէջ։</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Ցուցադրել Հպման կառավարիչի վահանակը</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Կը ցուցադրէ վահանակ մը Հպման կառավարիչին վրայ եւ զայն կը միացնէ՝ անունով վահանակ մը, յաջորդ վահանակը կամ նախորդը։</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Ցուցադրել Հպման կառավարիչի վահանակը՝ {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Վահանակ ըստ անունի</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Յաջորդ վահանակ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Նախորդ վահանակ</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Հպման կառավարիչ (սեղմած պահելով)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Կը ցուցադրէ Հպման կառավարիչին վահանակը, մինչ այս մաքրօն սեղմած կը պահուի։ Զայն կարգաւորեցէք «Հպման կառավարիչ» էջին մէջ։</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Դասաւորել</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Քլինկոներէնի եւ Սինտարիներէնի աղբիւրներ</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Քլինկոներէն եւ Սինտարիներէն թարգմանութիւններուն բառերը ստուգուած են klingon-assistant-data (Apache-2.0) բառարանով, որ boQwI'-ի հիմքն է, եւ Eldamo (CC BY 4.0) բառագիրքով, որ Paul Strack-ի էլֆական լեզուներու բառագիրքն է։ Միայն բառարանային տուեալներ, անոնցմէ ոչինչ չի ներառուիր։</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Այդ նիշքը PadForge-ի ոճ չէ։</value></data>
@@ -6212,4 +6229,22 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Մշակիչ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Այս համակարգիչը կը չափուի, երբ շարժիչը գործարկուի։</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Այս համակարգիչին վրայ նոյնիսկ ամենադանդաղ մակարդակը աւելի շատ կը գործածէ, ուստի ան ամենադանդաղը կ՚ընտրէ։</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Բացառիկ ամբողջական պաստառով խաղ մը կը թաքցնէ «{0}» վահանակը ({1})։ Խաղը աշխատցուցէք պատուհանային կամ առանց շրջանակի կերպով։</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ոչ մէկ վահանակ ընտրուած է։ Ընտրեցէք մէկը «Pads» քարտէն կամ ստեղծեցէք մէկը «Նոր վահանակ» կոճակով։</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Տակաւին վահանակ չկայ։ «Նոր վահանակ»-ը նախատիպէ մը վահանակ մը կը ստեղծէ եւ պաստառին վրայ կը բանայ «Դասաւորել»-ը։</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Նոր վահանակ</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Իւրաքանչիւր փրոֆիլ կը պահէ իր սեփականը։ «Նոր վահանակ»-ով ստեղծուած վահանակը կը դառնայ ցուցադրուած վահանակը։</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} պատճէն</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Հեռացնել վահանակը</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Հեռացնե՞լ «{0}»-ը։ Զայն կը ցուցադրեն հետեւեալ փրոֆիլները՝ {1}։ Անկէ ետք անոնք ոչ մէկ վահանակ պիտի ցուցադրեն։</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Անթափանցութիւն</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Տարրերուն անթափանցութիւնը՝ հանգիստ վիճակի մէջ։ Սեղմուած տարրը կը լուսաւորուի ամբողջ ուժգնութեամբ։</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>«Նոր վահանակ»-ը եւ «Դասաւորել»-ը այս արժէքները կու տան նոր լծակներուն եւ ուղղութեան խաչերուն։ Տեղադրուած տարրը կը պահէ իր սեփականները, որոնք «Դասաւորել»-ը կը փոխէ։</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Վահանակը [Սարքեր] էջին Հպման կառավարիչ տողն է, որ կը համապատասխանեցուի ինչպէս որեւէ կառավարիչ։</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>«Փոխարկել Հպման կառավարիչը», «Ցուցադրել Հպման կառավարիչի վահանակը» եւ «Հպման կառավարիչ (սեղմած պահելով)» քայլեր են կառավարիչի մը [Մաքրօներ եւ ցանկեր] բաժինին մէջ։</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Վահանակը կ՚երեւի պատուհանային եւ առանց շրջանակի խաղերու վրայ։ Բացառիկ ամբողջական պաստառով խաղը զայն կը թաքցնէ, ուստի զայն աշխատցուցէք պատուհանային կամ առանց շրջանակի կերպով։</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Հպման մակերես</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Հպում</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Թաքցնել</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Փոխել վահանակը</value></data>
 </root>

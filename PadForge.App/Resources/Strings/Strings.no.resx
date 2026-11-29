@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ta imot avtrekker- og lyseffekter fra spillmodder.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Vis menyer, lag, profilbytter og enhetstilkoblinger mens du spiller.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>En berøringsflate på skjermen for PlayStation-spill med berøringsplate.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>En kontroller du bygger selv, tegnet over spillet på en berøringsskjerm.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Et bilde, en tidtaker eller en klokke oppå andre vinduer.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Ditt eget trådkors over et spill.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>En zoomlinse, en zoom for hele skjermen eller et søkelys.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Mørkhet</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows startet ikke forstørrelsesglasset.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Linsen og søkelyset vises over spill i vindu og spill uten ramme, og klikk går rett gjennom dem. Hele skjermen zoomer hele skrivebordet med forstørrelsesglasset i Windows for hele skjermen. En makro kan vise eller skjule forstørrelsesglasset, eller vise det bare mens den holdes inne.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Et pad du bygger selv, over spillet på en berøringsskjerm. Kontrollelementene tilordnes som på en hvilken som helst kontroller.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Vis berøringskontroller</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Viser «{0}» på {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>«{0}» er skjult på {1}. Et trykk på håndtaket henter det tilbake.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Ordner «{0}» på {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Et spill i eksklusiv fullskjerm skjuler «{0}» på {1}. Kjør spillet i vindu eller uten ramme.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ingen pad er valgt. Velg et under Pad, eller lag et med Nytt pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Det valgte padet finnes ikke lenger. Velg et annet under Pad.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motoren er stoppet. Padet vises når den starter.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>hovedskjermen</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skjerm {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ingen pad ennå. Nytt pad lager ett fra en mal og åpner Ordne på skjermen.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nytt pad</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Vist pad</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Hver profil beholder sitt eget. Et pad laget med Nytt pad blir det viste padet.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Fjernet pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Padnavn</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Ordne</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopi</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Fjern pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Fjerne «{0}»? Disse profilene viser det: {1}. De viser da ikke noe pad.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Utseende</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opasitet</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Hvor tydelige kontrollelementene er i hvile. Et trykket element lyser med full styrke.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Tone ut ved inaktivitet</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Padet tones ut så lenge etter siste berøring. Første berøring henter det tilbake.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Tone ut mens en annen enhet spiller</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Padet tones ut mens en annen enhet på den samme virtuelle kontrolleren sender inndata, for eksempel den innebygde kontrolleren på en håndholdt.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>Størrelse</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etiketter</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Som skrevet</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Ingen</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Følg tilordning</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Følg tilordning viser hva hvert kontrollelement gjør på kontrolleren det er tilordnet, med den kontrollerens egne symboler.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Følelse</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Nye spaker</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Flytende</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fast</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Åtte retninger</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Fire retninger</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Nytt pad og Ordne gir nye spaker og D-pad-er disse. Et plassert kontrollelement beholder sitt eget, som Ordne endrer.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Gli mellom knapper</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>En tommel som glir fra en knapp over på en annen slipper den første og trykker den andre.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Trykklyd</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Trykkvibrasjon</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>En kort puls på vibrasjonsenhetene som er tildelt den samme virtuelle kontrolleren, for eksempel den innebygde kontrolleren på en håndholdt.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Skjerm</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Skjul fra opptak</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Padet blir på skjermen og utelates fra skjermbilder, opptak og strømmer.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-bevegelser</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Åpne berøringsinnstillinger</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows-bevegelser med tre og fire fingre virker over alle vinduer, også over et pad. Slå dem av i berøringsinnstillingene i Windows. Malene holder kontrollelementene unna venstre og høyre skjermkant, der Windows tar kantsveip.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Padet er raden Berøringskontroller under [Enheter], tilordnet som en hvilken som helst kontroller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Vis/skjul berøringskontroller, Vis pad på berøringskontroller og Berøringskontroller (mens holdt inne) er trinn i en kontrollers [Makroer og menyer].</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Padet vises over spill i vindu og spill uten ramme. Et spill i eksklusiv fullskjerm skjuler det, så kjør det i vindu eller uten ramme.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatisering</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Tillat eksterne programmer</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Hva programmer får gjøre</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opasitet</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Tilbakestill posisjon</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Høyreklikk og hold for å dra</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Berøringskontroller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Fullt gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Bilspillpad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Håndholdt pad</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Berøringsområde</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Berøring</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Skjul</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Bytt pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Ingen enhet</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Vis/skjul forstørrelsesglass</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Forstørrelsesglass (mens holdt inne)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Viser forstørrelsesglasset mens denne makroen holdes inne, for sikting over siktet. Sett det opp på siden Forstørrelsesglass.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Vis/skjul berøringskontroller</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Slår berøringskontrolleren på eller av i profilen som er i bruk. Sett den opp på siden Berøringskontroller.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Vis pad på berøringskontroller</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Viser et pad på berøringskontrolleren og slår den på: padet med et bestemt navn, neste pad eller forrige pad.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Vis pad på berøringskontroller: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad etter navn</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Neste pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Forrige pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Berøringskontroller (mens holdt inne)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Viser padet på berøringskontrolleren mens denne makroen holdes inne. Sett det opp på siden Berøringskontroller.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ordne</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Knapper</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Spaker</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Venstre spak</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Høyre spak</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Avtrekkere</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Flytt disse verktøyene</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Rutenett</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Autotilpass</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Dropper denne skjermens egen ordning og tilpasser padet her fra ordningen laget for den andre måten å holde skjermen på.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Ferdig</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Rund</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pille</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Gli</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Trykk</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etikett</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Tilpasset denne skjermen. Flytt et kontrollelement for å ordne det her.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Legg til minst ett kontrollelement først.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Et pad rommer maks {0} kontrollelementer.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Padet ble ikke lagret.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Vis bilder på {0}: {1} × {2} ms, til neste visning eller modusmakro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Importer profil</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, en {1}-fil.</value></data>

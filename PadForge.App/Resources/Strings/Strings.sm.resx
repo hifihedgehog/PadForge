@@ -1769,4 +1769,15 @@
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>E le maua e PadForge se Python: e leai se tasi ua resitalaina, faʻapipiʻi mai le Microsoft Store, lisiina e se py launcher pe i lau PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>E leai se Python na maua e PadForge na tali mai i totonu o le {0} sekone.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>E leʻi tuʻuina mai e le faʻagaioiga se mafuaʻaga e iloa e PadForge.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>E leai se pad ua filifilia. Filifili se tasi i lalo o Pads, pe fai se tasi i le Pad Fou.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>E leʻi i ai ni pad. E fai e le Pad Fou se pad mai se pad amata ma tatala ai Arrange i luga o le lau.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad Fou</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>E taʻitasi profile ma lana lava. O se pad e fai i le Pad Fou e avea ma pad e faʻaali.</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Aveʻese le Pad</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Aveʻese “{0}”? E faʻaali e nei profile: {1}. Ona leai ai lea o se pad latou te faʻaalia.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>E tuʻuina atu e le Pad Fou ma Arrange nei tau i stick ma D-pad fou. O se control ua uma ona tuʻu e tausia lana lava, lea e suia e Arrange.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>O le pad o le laina Touch Controller i [Masini], e faʻafesoʻotaʻi e pei o soʻo se controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>O Toggle Touch Controller, Show Touch Controller Pad ma Touch Controller (While Held) o laasaga i [Macro ma Menu] a se controller.</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad Atoa</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad Tuʻuga</value></data>
 </root>

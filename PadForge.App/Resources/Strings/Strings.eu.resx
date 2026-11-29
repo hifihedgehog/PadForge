@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Jaso katu- eta argi-efektuak joko-modetatik.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Erakutsi menuak, geruzak, profil-aldaketak eta gailu-konexioak jokatzen duzun bitartean.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Pantailako ukipen-azalera, PlayStation-eko ukipen-paneleko jokoetarako.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Zuk eraikitako kontrolagailu bat, ukipen-pantailan jokoaren gainean marrazten dena.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Irudi, tenporizadore edo erloju bat beste leihoen gainean.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Zure ikusmira propioa jokoaren gainean.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Lupa bat, pantaila osoko zooma edo fokua.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Iluntasuna</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windowsek ez du lupa abiarazi.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Lenteak eta fokuak leiho moduko eta ertzik gabeko jokoen gainean agertzen dira, eta klikak haietatik igarotzen dira. Pantaila osoak mahaigain osoa handitzen du Windowsen pantaila osoko lupa erabiliz. Makro batek lupa erakutsi edo ezkutatu dezake, edo eutsita dagoen bitartean soilik erakutsi.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Zuk eraikitako pad bat, ukipen-pantailan jokoaren gainean. Bere kontrolak edozein kontrolagailuren modura esleitzen dira.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Erakutsi ukipen-kontrolagailua</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizazioa</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Baimendu kanpoko programak</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Programek zer egin dezaketen</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opakutasuna</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Berrezarri posizioa</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Egin eskuineko klik eta eutsi arrastatzeko</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Ukipen-kontrolagailua</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad osoa</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Lasterketa-padak</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Gailurik ez</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5867,6 +5873,17 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Pasahitza</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (eutsita)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Lupa erakusten du makro honi eutsita dagoen bitartean, ikuskailuarekin apuntatzeko. Ezarri Lupa orrian.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Erakutsi/ezkutatu ukipen-kontrolagailua</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ukipen-kontrolagailua aktibatu edo desaktibatzen du erabiltzen ari den profilean. Ezarri Ukipen-kontrolagailua orrian.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Erakutsi ukipen-kontrolagailuaren pada</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Pad bat erakusten du ukipen-kontrolagailuan eta aktibatu egiten du: izen jakin bateko pada, hurrengoa edo aurrekoa.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Erakutsi ukipen-kontrolagailuaren pada: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pada izenez</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Hurrengo padak</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Aurreko padak</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Ukipen-kontrolagailua (eutsita)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ukipen-kontrolagailuaren pada erakusten du makro honi eutsita dagoen bitartean. Ezarri Ukipen-kontrolagailua orrian.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Antolatu</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Klingon eta Sindarin erreferentziak</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Klingon eta Sindarin itzulpenen hitzak hauen aurka egiaztatu dira: klingon-assistant-data (Apache-2.0), boQwI'-ren atzean dagoen hiztegia, eta Eldamo (CC BY 4.0), Paul Strack-en lexiko elfikoa. Hiztegiko datuak soilik, ez da bat ere banatzen.</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Fitxategi hori ez da PadForge gai bat.</value></data>
@@ -6252,4 +6269,22 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozesadorea</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC hau motorra abiatzean neurtzen da.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Maila motelenak ere gehiago hartzen du PC honetan, beraz motelena hautatzen du.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Pantaila oso esklusiboko jokoek “{0}” ezkutatzen dute ({1}). Exekutatu jokoa leiho moduan edo ertzik gabe.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ez dago padik hautatuta. Hautatu bat Pads atalean, edo sortu bat Pad berria botoiarekin.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Oraindik ez dago padik. Pad berria botoiak bat sortzen du abiapuntu batetik eta Antolatu irekitzen du pantailan.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad berria</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Profil bakoitzak berea gordetzen du. Pad berria botoiarekin sortutako padak erakutsitako pad bihurtzen da.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopia</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kendu padak</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” kendu? Profil hauek erakusten dute: {1}. Orduan ez dute padik erakutsiko.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opakutasuna</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kontrolak zein sendoak diren atsedenean. Sakatutako kontrol bat indar osoz argitzen da.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Pad berria eta Antolatu aukerek palanka eta norabide-gurutze berriei hauek ematen dizkiete. Kokatutako kontrol batek bereak ditu, eta Antolatu aukerak aldatzen ditu.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Padak [Gailuak] orriko Ukipen-kontrolagailua errenkada osatzen du, eta edozein kontrolagailuren modura esleitzen da.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Erakutsi/ezkutatu ukipen-kontrolagailua, Erakutsi ukipen-kontrolagailuaren pada eta Ukipen-kontrolagailua (eutsita) kontrolagailu baten [Makroak eta menuak] ataleko urratsak dira.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Padak leiho moduko eta ertzik gabeko jokoen gainean agertzen da. Pantaila oso esklusiboko jokoek ezkutatzen dute, beraz exekutatu leiho moduan edo ertzik gabe.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Ukipen-eremua</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Ukitu</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ezkutatu</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Aldatu padak</value></data>
 </root>

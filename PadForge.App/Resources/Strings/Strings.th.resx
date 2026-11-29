@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>รับเอฟเฟกต์ทริกเกอร์และไฟจากม็อดเกม</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>แสดงเมนู เลเยอร์ การสลับโปรไฟล์ และการเชื่อมต่ออุปกรณ์ขณะเล่น</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>พื้นผิวสัมผัสบนหน้าจอสำหรับเกมทัชแพดของ PlayStation</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>คอนโทรลเลอร์ที่คุณสร้างเอง แสดงเหนือเกมบนหน้าจอสัมผัส</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>รูปภาพ ตัวจับเวลา หรือนาฬิกาเหนือหน้าต่างอื่น</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>เป้าเล็งของคุณเองบนเกม</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>เลนส์ขยาย การขยายเต็มหน้าจอ หรือสปอตไลต์</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>ความมืด</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ไม่ได้เริ่มแว่นขยาย</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>เลนส์และสปอตไลต์จะแสดงเหนือเกมแบบหน้าต่างและแบบไร้ขอบ และการคลิกจะทะลุผ่านไป โหมดเต็มหน้าจอจะซูมทั้งเดสก์ท็อปด้วยแว่นขยายเต็มหน้าจอของ Windows แมโครสามารถแสดงหรือซ่อนแว่นขยาย หรือแสดงเฉพาะขณะกดค้างได้</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>แพดที่คุณสร้างเอง แสดงเหนือเกมบนหน้าจอสัมผัส ตัวควบคุมของแพดแมปได้เหมือนคอนโทรลเลอร์ทั่วไป</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>แสดงทัชคอนโทรลเลอร์</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>กำลังแสดง “{0}” บน {1}</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” ซ่อนอยู่บน {1} แตะที่กริปเพื่อนำกลับมา</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>กำลังจัดวาง “{0}” บน {1}</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>เกมที่ใช้โหมดเต็มหน้าจอแบบเอกสิทธิ์ซ่อน “{0}” บน {1} ให้เปิดเกมแบบหน้าต่างหรือแบบไร้ขอบ</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ยังไม่ได้เลือกแพด เลือกได้ที่แพด หรือสร้างด้วยแพดใหม่</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>แพดที่เลือกไว้หายไปแล้ว เลือกแพดอื่นได้ที่แพด</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>เอนจินหยุดทำงานอยู่ แพดจะแสดงเมื่อเอนจินเริ่มทำงาน</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>จอภาพหลัก</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>จอภาพ {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>แพด</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ยังไม่มีแพด แพดใหม่จะสร้างแพดจากแพดเริ่มต้นและเปิดจัดวางบนหน้าจอ</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>แพดใหม่</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>แพดที่แสดง</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>แต่ละโปรไฟล์จำค่าของตัวเอง แพดที่สร้างด้วยแพดใหม่จะกลายเป็นแพดที่แสดง</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>ไม่มี</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>แพดที่ถูกนำออก</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>ชื่อแพด</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>จัดวาง</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} สำเนา</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>นำแพดออก</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>นำ “{0}” ออกหรือไม่ โปรไฟล์เหล่านี้แสดงแพดนี้อยู่: {1} โปรไฟล์เหล่านั้นจะไม่แสดงแพดใดเลย</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>รูปลักษณ์</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>ความทึบแสง</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>ความทึบของตัวควบคุมขณะไม่ได้ใช้งาน ตัวควบคุมที่กดอยู่จะสว่างเต็มที่</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>จางลงเมื่อไม่ใช้งาน</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>แพดจะจางลงหลังการสัมผัสครั้งสุดท้ายตามเวลานี้ การสัมผัสครั้งแรกจะนำแพดกลับมา</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>จางลงขณะอุปกรณ์อื่นกำลังเล่น</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>แพดจะจางลงขณะอุปกรณ์อื่นบนคอนโทรลเลอร์เสมือนเดียวกันส่งอินพุต เช่นแพดในตัวของเครื่องเล่นเกมพกพา</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>ขนาด</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>ป้ายชื่อ</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>ตามที่เขียน</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>ไม่มี</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>ตามการแมป</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>ตามการแมปจะแสดงว่าตัวควบคุมแต่ละตัวทำอะไรบนคอนโทรลเลอร์ที่แมปไว้ โดยใช้สัญลักษณ์ของคอนโทรลเลอร์นั้น</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>สัมผัส</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>สติ๊กใหม่</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>ลอย</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>ตรึง</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>ปุ่มทิศทาง</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>แปดทิศทาง</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>สี่ทิศทาง</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>แพดใหม่และจัดวางจะให้ค่าเหล่านี้กับสติ๊กและปุ่มทิศทางที่เพิ่มใหม่ ตัวควบคุมที่วางแล้วจะคงค่าของตัวเอง ซึ่งเปลี่ยนได้ในจัดวาง</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>เลื่อนระหว่างปุ่ม</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>นิ้วที่เลื่อนออกจากปุ่มหนึ่งไปยังอีกปุ่มจะปล่อยปุ่มแรกและกดปุ่มที่สอง</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>เสียงเมื่อกด</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>แรงสั่นเมื่อกด</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>แรงสั่นสั้น ๆ บนอุปกรณ์สั่นที่กำหนดให้คอนโทรลเลอร์เสมือนเดียวกัน เช่นแพดในตัวของเครื่องเล่นเกมพกพา</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>จอภาพ</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>ซ่อนจากการบันทึก</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>แพดยังอยู่บนหน้าจอ แต่จะไม่ปรากฏในภาพหน้าจอ การบันทึก และการสตรีม</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>ท่าทางสัมผัสของ Windows</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>เปิดการตั้งค่าการสัมผัส</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>ท่าทางสัมผัสสามนิ้วและสี่นิ้วของ Windows ทำงานเหนือทุกหน้าต่าง รวมถึงแพดด้วย ปิดได้ในการตั้งค่าการสัมผัสของ Windows แพดเริ่มต้นจะวางตัวควบคุมให้อยู่ห่างขอบซ้ายและขวาของหน้าจอ ซึ่งเป็นจุดที่ Windows ใช้รับการปัดจากขอบ</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>แพดคือแถวทัชคอนโทรลเลอร์ใน [อุปกรณ์] แมปได้เหมือนคอนโทรลเลอร์ทั่วไป</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>สลับเปิด/ปิดทัชคอนโทรลเลอร์ แสดงแพดทัชคอนโทรลเลอร์ และทัชคอนโทรลเลอร์ (ขณะกดค้าง) เป็นขั้นตอนใน [แมโครและเมนู] ของคอนโทรลเลอร์</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>แพดจะแสดงเหนือเกมแบบหน้าต่างและแบบไร้ขอบ เกมที่ใช้โหมดเต็มหน้าจอแบบเอกสิทธิ์จะซ่อนแพด จึงควรเปิดเกมแบบหน้าต่างหรือแบบไร้ขอบ</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ระบบอัตโนมัติ</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>อนุญาตโปรแกรมภายนอก</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>สิ่งที่โปรแกรมทำได้</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>ความทึบแสง</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>รีเซ็ตตำแหน่ง</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>คลิกขวาค้างไว้เพื่อลาก</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>ทัชคอนโทรลเลอร์</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>เกมแพดเต็มรูปแบบ</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>แพดแข่งรถ</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>แพดเครื่องพกพา</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>พื้นที่สัมผัส</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>สัมผัส</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ซ่อน</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>สลับแพด</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>ไม่มีอุปกรณ์</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>สลับเปิด/ปิดแว่นขยาย</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>แว่นขยาย (ขณะกดค้าง)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>แสดงแว่นขยายขณะกดแมโครนี้ค้างไว้ สำหรับการเล็งผ่านศูนย์เล็ง ตั้งค่าได้ที่หน้าแว่นขยาย</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>สลับเปิด/ปิดทัชคอนโทรลเลอร์</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>เปิดหรือปิดทัชคอนโทรลเลอร์ในโปรไฟล์ที่ใช้อยู่ ตั้งค่าได้ที่หน้าทัชคอนโทรลเลอร์</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>แสดงแพดทัชคอนโทรลเลอร์</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>แสดงแพดบนทัชคอนโทรลเลอร์และเปิดทัชคอนโทรลเลอร์ จะเป็นแพดตามชื่อ แพดถัดไป หรือแพดก่อนหน้าก็ได้</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>แสดงแพดทัชคอนโทรลเลอร์: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>แพดตามชื่อ</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>แพดถัดไป</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>แพดก่อนหน้า</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>ทัชคอนโทรลเลอร์ (ขณะกดค้าง)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>แสดงแพดของทัชคอนโทรลเลอร์ขณะกดแมโครนี้ค้างไว้ ตั้งค่าได้ที่หน้าทัชคอนโทรลเลอร์</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>จัดวาง</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>ปุ่ม</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>สติ๊ก</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>สติ๊กซ้าย</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>สติ๊กขวา</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ทริกเกอร์</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ย้ายเครื่องมือเหล่านี้</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>ตาราง</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>ปรับพอดีอัตโนมัติ</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>ทิ้งการจัดวางเฉพาะของหน้าจอนี้ และปรับแพดให้พอดีที่นี่จากการจัดวางที่ทำไว้สำหรับการถือหน้าจออีกแบบ</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>กลม</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>แคปซูล</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>เลื่อน</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>กด</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>ป้ายชื่อ</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ปรับให้พอดีกับหน้าจอนี้แล้ว ย้ายตัวควบคุมเพื่อจัดวางที่นี่</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>เพิ่มตัวควบคุมอย่างน้อยหนึ่งตัวก่อน</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>แพดหนึ่งใส่ตัวควบคุมได้สูงสุด {0} ตัว</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>บันทึกแพดไม่สำเร็จ</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>แสดงรูปภาพ {0}: {1} × {2} ms จนกว่าจะมีมาโครแสดงหรือมาโครโหมดถัดไป</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>นำเข้าโปรไฟล์</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0} เป็นไฟล์ {1}</value></data>

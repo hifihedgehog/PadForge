@@ -445,6 +445,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>గేమ్ మోడ్ల నుండి ట్రిగ్గర్, లైట్ ఎఫెక్ట్‌లను స్వీకరించండి.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>మీరు ఆడుతున్నప్పుడు మెనూలు, లేయర్లు, ప్రొఫైల్ మార్పులు, పరికర కనెక్షన్లను చూపండి.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>PlayStation టచ్ ప్యాడ్ గేమ్‌ల కోసం తెరపై టచ్ ఉపరితలం.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>మీరు నిర్మించే కంట్రోలర్, టచ్ స్క్రీన్‌పై ఆట పైన కనిపిస్తుంది.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>ఇతర విండోల పైన ఒక చిత్రం, టైమర్ లేదా గడియారం.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>ఆటపై మీ స్వంత క్రాస్‌హెయిర్.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>జూమ్ లెన్స్, పూర్తి స్క్రీన్ జూమ్ లేదా స్పాట్‌లైట్.</value></data>
@@ -572,6 +573,65 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>చీకటి స్థాయి</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows భూతద్దాన్ని ప్రారంభించలేదు.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>లెన్స్ మరియు స్పాట్‌లైట్ విండో మరియు బోర్డర్‌లెస్ ఆటల పైన కనిపిస్తాయి, క్లిక్‌లు వాటి గుండా వెళ్తాయి. పూర్తి స్క్రీన్ మోడ్ Windows పూర్తి స్క్రీన్ భూతద్దంతో మొత్తం డెస్క్‌టాప్‌ను జూమ్ చేస్తుంది. మాక్రో భూతద్దాన్ని చూపవచ్చు లేదా దాచవచ్చు, లేదా నొక్కి ఉంచినంత సేపే చూపవచ్చు.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>మీరు నిర్మించే ప్యాడ్, టచ్ స్క్రీన్‌పై ఆట పైన ఉంటుంది. దీని నియంత్రణలు ఏ కంట్రోలర్‌లాగే మ్యాప్ అవుతాయి.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>టచ్ కంట్రోలర్ చూపించు</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>“{0}”ను {1} మీద చూపుతోంది.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” {1} మీద దాగి ఉంది. గ్రిప్‌ను తాకితే అది తిరిగి వస్తుంది.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>“{0}”ను {1} మీద అమర్చుతున్నారు.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ప్రత్యేక పూర్తి స్క్రీన్‌లో ఉన్న ఆట {1} మీద “{0}”ను దాచేస్తుంది. ఆటను విండోలో లేదా బోర్డర్‌లెస్‌లో నడపండి.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ప్యాడ్ ఎంచుకోలేదు. ప్యాడ్‌లు కింద ఒకదాన్ని ఎంచుకోండి, లేదా కొత్త ప్యాడ్‌తో ఒకటి చేయండి.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ఎంచుకున్న ప్యాడ్ లేదు. ప్యాడ్‌లు కింద మరొకదాన్ని ఎంచుకోండి.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>ఇంజిన్ ఆగి ఉంది. అది మొదలైనప్పుడు ప్యాడ్ కనిపిస్తుంది.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ప్రాథమిక డిస్‌ప్లే</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>డిస్‌ప్లే {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>ప్యాడ్‌లు</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ఇంకా ప్యాడ్‌లు లేవు. కొత్త ప్యాడ్ ఒక స్టార్టర్ నుండి ఒకదాన్ని చేసి, తెరపై అమర్చు తెరుస్తుంది.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>కొత్త ప్యాడ్</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>చూపే ప్యాడ్</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ప్రతి ప్రొఫైల్ తనదైనది ఉంచుకుంటుంది. కొత్త ప్యాడ్‌తో చేసిన ప్యాడ్ చూపే ప్యాడ్ అవుతుంది.</value></data>
+  <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>ఏదీ కాదు</value></data>
+  <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>తొలగించిన ప్యాడ్</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>ప్యాడ్ పేరు</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>అమర్చు</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} కాపీ</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ప్యాడ్‌ను తీసివేయి</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}”ను తీసివేయాలా? ఈ ప్రొఫైల్‌లు దాన్ని చూపుతాయి: {1}. అప్పుడు అవి ఏ ప్యాడ్‌నూ చూపవు.</value></data>
+  <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>రూపం</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>అపారదర్శకత</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>విశ్రాంతిలో నియంత్రణలు ఎంత దట్టంగా ఉంటాయో. నొక్కిన నియంత్రణ పూర్తి తీవ్రతతో వెలుగుతుంది.</value></data>
+  <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>ఖాళీగా ఉన్నప్పుడు మసకబారు</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>చివరి తాకిడి తర్వాత ఇంతసేపటికి ప్యాడ్ మసకబారుతుంది. మొదటి తాకిడి దాన్ని తిరిగి తెస్తుంది.</value></data>
+  <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>మరో పరికరం ఆడుతున్నప్పుడు మసకబారు</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>అదే వర్చువల్ కంట్రోలర్‌లోని మరో పరికరం, ఉదాహరణకు హ్యాండ్‌హెల్డ్ అంతర్నిర్మిత ప్యాడ్, ఇన్‌పుట్ పంపుతున్నప్పుడు ప్యాడ్ మసకబారుతుంది.</value></data>
+  <data name="Extras_TouchController_Size" xml:space="preserve"><value>పరిమాణం</value></data>
+  <data name="Extras_TouchController_Labels" xml:space="preserve"><value>లేబుళ్లు</value></data>
+  <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>రాసినట్లు</value></data>
+  <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>ఏదీ కాదు</value></data>
+  <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>మ్యాపింగ్‌ను అనుసరించు</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>మ్యాపింగ్‌ను అనుసరించు ప్రతి నియంత్రణ మ్యాప్ అయిన కంట్రోలర్‌లో ఏం చేస్తుందో, ఆ కంట్రోలర్ సొంత గుర్తులతో చూపుతుంది.</value></data>
+  <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>స్పర్శ</value></data>
+  <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>కొత్త స్టిక్‌లు</value></data>
+  <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>తేలియాడే</value></data>
+  <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>స్థిరమైన</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-ప్యాడ్</value></data>
+  <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>ఎనిమిది దిశలు</value></data>
+  <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>నాలుగు దిశలు</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>కొత్త ప్యాడ్, అమర్చు కొత్త స్టిక్‌లకు, D-ప్యాడ్‌లకు వీటిని ఇస్తాయి. ఉంచిన నియంత్రణ తనదైనది ఉంచుకుంటుంది, దాన్ని అమర్చు మారుస్తుంది.</value></data>
+  <data name="Extras_TouchController_Slide" xml:space="preserve"><value>బటన్ల మధ్య జారు</value></data>
+  <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>ఒక బటన్ నుండి మరొక బటన్‌పైకి జారిన బొటనవేలు మొదటిదాన్ని వదిలి రెండవదాన్ని నొక్కుతుంది.</value></data>
+  <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>నొక్కినప్పుడు ధ్వని</value></data>
+  <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>నొక్కినప్పుడు వైబ్రేషన్</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>అదే వర్చువల్ కంట్రోలర్‌కు కేటాయించిన రంబుల్ పరికరాల్లో, ఉదాహరణకు హ్యాండ్‌హెల్డ్ అంతర్నిర్మిత ప్యాడ్‌లో, చిన్న స్పందన.</value></data>
+  <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>డిస్‌ప్లే</value></data>
+  <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>రికార్డింగ్‌ల నుండి దాచు</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>ప్యాడ్ తెరపై ఉంటుంది, స్క్రీన్‌షాట్‌లు, రికార్డింగ్‌లు, స్ట్రీమ్‌లలో కనిపించదు.</value></data>
+  <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows సంజ్ఞలు</value></data>
+  <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>టచ్ సెట్టింగ్‌లు తెరువు</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows మూడు, నాలుగు వేళ్ల సంజ్ఞలు ప్రతి విండో పైనా పనిచేస్తాయి, ప్యాడ్ పైన కూడా. వాటిని Windows టచ్ సెట్టింగ్‌లలో ఆఫ్ చేయండి. Windows అంచు స్వైప్‌లు తీసుకునే తెర ఎడమ, కుడి అంచుల నుండి స్టార్టర్‌లు నియంత్రణలను దూరంగా ఉంచుతాయి.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>ప్యాడ్ [పరికరాలు] పేజీలోని టచ్ కంట్రోలర్ వరుస, ఏ కంట్రోలర్‌లాగే మ్యాప్ అవుతుంది.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>టచ్ కంట్రోలర్‌ను టోగుల్ చేయి, టచ్ కంట్రోలర్ ప్యాడ్ చూపించు, టచ్ కంట్రోలర్ (నొక్కి ఉంచినప్పుడు) కంట్రోలర్ [మాక్రోలు &amp; మెనూలు] లోని దశలు.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>ప్యాడ్ విండో, బోర్డర్‌లెస్ ఆటల పైన కనిపిస్తుంది. ప్రత్యేక పూర్తి స్క్రీన్‌లో ఉన్న ఆట దాన్ని దాచేస్తుంది, కాబట్టి ఆటను విండోలో లేదా బోర్డర్‌లెస్‌లో నడపండి.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>ఆటోమేషన్</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>బయటి ప్రోగ్రామ్లను అనుమతించు</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ప్రోగ్రామ్లు ఏమి చేయవచ్చు</value></data>
@@ -996,6 +1056,14 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>అపారదర్శకత</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>స్థానాన్ని రీసెట్ చేయి</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>లాగడానికి రైట్-క్లిక్ చేసి పట్టుకోండి</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>టచ్ కంట్రోలర్</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>పూర్తి గేమ్‌ప్యాడ్</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>రేసింగ్ ప్యాడ్</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>హ్యాండ్‌హెల్డ్ ప్యాడ్</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>టచ్ ఏరియా</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>టచ్</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>దాచు</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ప్యాడ్ మార్చు</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>పరికరం లేదు</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6296,6 +6364,36 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>భూతద్దాన్ని టోగుల్ చేయి</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>భూతద్దం (నొక్కి ఉంచినప్పుడు)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>ఈ మాక్రోను నొక్కి ఉంచినంత సేపు భూతద్దాన్ని చూపిస్తుంది, సైట్ల ద్వారా గురి పెట్టడానికి. దీన్ని భూతద్దం పేజీలో సెట్ చేయండి.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>టచ్ కంట్రోలర్‌ను టోగుల్ చేయి</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>వాడుకలో ఉన్న ప్రొఫైల్‌లో టచ్ కంట్రోలర్‌ను ఆన్ లేదా ఆఫ్ చేస్తుంది. దీన్ని టచ్ కంట్రోలర్ పేజీలో సెట్ చేయండి.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>టచ్ కంట్రోలర్ ప్యాడ్ చూపించు</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>టచ్ కంట్రోలర్‌లో ఒక ప్యాడ్‌ను చూపి, దాన్ని ఆన్ చేస్తుంది: పేరున్న ప్యాడ్, తదుపరి ప్యాడ్ లేదా మునుపటి ప్యాడ్.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>టచ్ కంట్రోలర్ ప్యాడ్ చూపించు: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>పేరుతో ప్యాడ్</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>తదుపరి ప్యాడ్</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>మునుపటి ప్యాడ్</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>టచ్ కంట్రోలర్ (నొక్కి ఉంచినప్పుడు)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>ఈ మాక్రోను నొక్కి ఉంచినంత సేపు టచ్ కంట్రోలర్ ప్యాడ్‌ను చూపిస్తుంది. దీన్ని టచ్ కంట్రోలర్ పేజీలో సెట్ చేయండి.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>అమర్చు</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>బటన్లు</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>స్టిక్‌లు</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>ఎడమ స్టిక్</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>కుడి స్టిక్</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>ట్రిగ్గర్‌లు</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>ఈ సాధనాలను కదిలించు</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>గ్రిడ్</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>ఆటో ఫిట్</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>ఈ తెర సొంత అమరికను వదిలి, తెరను పట్టుకునే మరో విధానం కోసం చేసిన అమరిక నుండి ప్యాడ్‌ను ఇక్కడ సరిపోయేలా చేస్తుంది.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>పూర్తయింది</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>గుండ్రం</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>పిల్</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>జారు</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>నొక్కు</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>లేబుల్</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>ఈ తెరకు సరిపోయేలా చేశారు. ఇక్కడ అమర్చడానికి ఒక నియంత్రణను కదిలించండి.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>ముందుగా కనీసం ఒక నియంత్రణను జోడించండి.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>ఒక ప్యాడ్‌లో గరిష్ఠంగా {0} నియంత్రణలు ఉంటాయి.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>ప్యాడ్ సేవ్ కాలేదు.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} చిత్రాలు చూపు: {1} × {2} ms, తదుపరి చూపు లేదా మోడ్ మాక్రో వరకు</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>ప్రొఫైల్ దిగుమతి</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, ఒక {1} ఫైల్.</value></data>

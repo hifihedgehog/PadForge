@@ -432,6 +432,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>استقبل مؤثرات الأزندة والإضاءة من تعديلات الألعاب.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>اعرض القوائم والطبقات وتبديل ملفات التعريف واتصال الأجهزة أثناء اللعب.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>سطح لمس على الشاشة لألعاب لوحة اللمس في PlayStation.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>وحدة تحكم تبنيها بنفسك، تُرسم فوق اللعبة على شاشة لمس.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>صورة أو مؤقت أو ساعة فوق النوافذ الأخرى.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>مؤشر التصويب الخاص بك فوق اللعبة.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>عدسة تكبير أو تكبير للشاشة كاملة أو بقعة ضوء.</value></data>
@@ -559,6 +560,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>درجة العتمة</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>لم يشغّل Windows المكبر.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>تظهر العدسة وبقعة الضوء فوق الألعاب في وضع النافذة وبلا إطار، وتمر النقرات عبرهما. يكبّر ملء الشاشة سطح المكتب كله بمكبر ملء الشاشة في Windows. يمكن لماكرو إظهار المكبر أو إخفاؤه، أو إظهاره فقط أثناء الضغط المستمر.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>لوحة تبنيها فوق اللعبة على شاشة لمس. تُعيَّن عناصر التحكم فيها كأي وحدة تحكم.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>إظهار وحدة التحكم باللمس</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>الأتمتة</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>السماح للبرامج الخارجية</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>ما يمكن للبرامج فعله</value></data>
@@ -974,6 +977,9 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>العتامة</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>إعادة ضبط الموضع</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>انقر بزر الماوس الأيمن مع الاستمرار للسحب</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>وحدة التحكم باللمس</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>وحدة تحكم كاملة</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>لوحة السباق</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>لا يوجد جهاز</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -5885,6 +5891,17 @@
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>كلمة المرور</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>المكبر (أثناء الضغط المستمر)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>يُظهر المكبر ما دام هذا الماكرو مضغوطا، للتصويب عبر المنظار. اضبطه في صفحة المكبر.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>تبديل وحدة التحكم باللمس</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>يشغّل وحدة التحكم باللمس أو يوقفها في ملف التعريف المستخدم. اضبطها في صفحة وحدة التحكم باللمس.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>إظهار لوحة وحدة التحكم باللمس</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>يُظهر لوحة على وحدة التحكم باللمس ويشغّلها: اللوحة باسم محدد أو اللوحة التالية أو السابقة.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>إظهار لوحة وحدة التحكم باللمس: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>لوحة بالاسم</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>اللوحة التالية</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>اللوحة السابقة</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>وحدة التحكم باللمس (أثناء الضغط المستمر)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>يُظهر لوحة وحدة التحكم باللمس ما دام هذا الماكرو مضغوطا. اضبطها في صفحة وحدة التحكم باللمس.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>ترتيب</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>هذا الملف ليس سمة PadForge.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>لا يستطيع PadForge قراءة هذا الملف.</value></data>
   <data name="Settings_ThemeAddMissing" xml:space="preserve"><value>لا يستطيع PadForge العثور على هذا الملف.</value></data>
@@ -6268,4 +6285,22 @@
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>المعالج</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>يُقاس أداء هذا الكمبيوتر عند بدء تشغيل المحرك.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>حتى أبطأ مستوى يستهلك أكثر على هذا الكمبيوتر، لذلك يختار الأبطأ.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>اللعبة في وضع ملء الشاشة الحصري تخفي «{0}» على {1}. شغّل اللعبة في وضع النافذة أو بلا إطار.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>لم تُختر أي لوحة. اختر واحدة ضمن Pads، أو أنشئ واحدة بالزر لوحة جديدة.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>لا توجد لوحات بعد. لوحة جديدة تنشئ لوحة من قالب جاهز وتفتح ترتيب على الشاشة.</value></data>
+  <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>لوحة جديدة</value></data>
+  <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>لكل ملف تعريف لوحته الخاصة. اللوحة المنشأة بـ لوحة جديدة تصبح اللوحة المعروضة.</value></data>
+  <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>نسخة من {0}</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>إزالة اللوحة</value></data>
+  <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>إزالة «{0}»؟ تعرضها ملفات التعريف هذه: {1}. ولن تعرض بعدها أي لوحة.</value></data>
+  <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>العتامة</value></data>
+  <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>مدى كثافة عناصر التحكم في وضع السكون. يُضاء عنصر التحكم المضغوط بكامل قوته.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>لوحة جديدة وترتيب تمنحان العصي ولوحات الاتجاهات الجديدة هذه الإعدادات. يحتفظ عنصر التحكم الموضوع بإعداداته الخاصة، وترتيب هو ما يغيّرها.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>اللوحة هي صف وحدة التحكم باللمس في [الأجهزة]، وتُعيَّن كأي وحدة تحكم.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>تبديل وحدة التحكم باللمس وإظهار لوحة وحدة التحكم باللمس ووحدة التحكم باللمس (أثناء الضغط المستمر) خطوات في قسم [وحدات الماكرو والقوائم] بوحدة التحكم.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>تظهر اللوحة فوق الألعاب في وضع النافذة وبلا إطار. اللعبة في وضع ملء الشاشة الحصري تخفيها، لذا شغّلها في وضع النافذة أو بلا إطار.</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>منطقة اللمس</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>لمس</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>إخفاء</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>تبديل اللوحة</value></data>
 </root>

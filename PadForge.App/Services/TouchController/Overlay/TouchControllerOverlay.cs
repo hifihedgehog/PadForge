@@ -93,6 +93,15 @@ namespace PadForge.Services.TouchController
         /// default).</summary>
         internal const int DefaultRefreshHz = 60;
 
+        /// <summary>The most frames a second the pad is drawn at, on a
+        /// display that refreshes faster. Most games show 60 frames a second,
+        /// and a 240 Hz panel drawn at its own rate draws four times as
+        /// often for frames the game does not change: a stick dragged at 240
+        /// reports a second took 15.6% of a core so. The device is written on
+        /// every report all the same, so a touch reaches the engine at once.
+        /// A display slower than this keeps its own rate.</summary>
+        internal const int MostFramesPerSecond = 60;
+
         /// <summary>How long the displays settle before the service hears of
         /// a change: one report for the burst of messages a change sends to
         /// every top-level window.</summary>
@@ -131,7 +140,7 @@ namespace PadForge.Services.TouchController
         private bool _covered, _otherPlays, _mouseDown;
         private IntPtr _mouseWindow;
         private long _displaysDue = long.MinValue;
-        // One present a refresh of the pad's display: when the last frame
+        // One present a frame of the pad's display (FramesPerSecondOf): when the last frame
         // was drawn, and when the next one is due while a look is waiting.
         private double _framePeriodMs = 1000.0 / DefaultRefreshHz;
         private long _lastFrame = long.MinValue, _frameDue = long.MinValue;
@@ -189,7 +198,7 @@ namespace PadForge.Services.TouchController
         private static string[] MenuWords()
         {
             var s = PadForge.Resources.Strings.Strings.Instance;
-            return new[] { s.TouchController_Grip_Hide, s.TouchController_Grip_Arrange, s.TouchController_Grip_SwitchPad };
+            return new[] { s.TouchController_Grip_Hide, s.Extras_TouchController_Arrange, s.TouchController_Grip_SwitchPad };
         }
 
         // ── The thread ──
@@ -489,7 +498,7 @@ namespace PadForge.Services.TouchController
             _covered = false;
             _fade = 1;
             _shownAt = Now;
-            _framePeriodMs = 1000.0 / RefreshOf(show.Display);
+            _framePeriodMs = 1000.0 / FramesPerSecondOf(show.Display);
             _lastFrame = long.MinValue;
             _frameDue = long.MinValue;
             _otherPlays = false;
@@ -750,8 +759,9 @@ namespace PadForge.Services.TouchController
         }
 
         /// <summary>
-        /// The looks that changed reach the screen at most once a refresh of
-        /// the pad's display. The device is written on every pointer message,
+        /// The looks that changed reach the screen at most once a frame of
+        /// the pad's display, at its refresh rate up to
+        /// <see cref="MostFramesPerSecond"/>. The device is written on every pointer message,
         /// so the engine sees each one at once, but a touch screen reports
         /// 120 to 240 times a second and the screen shows 60 or so frames:
         /// drawing every report would draw frames no one sees. A change that
@@ -797,6 +807,11 @@ namespace PadForge.Services.TouchController
         /// <summary>Test seam: the display's refresh rate in place of
         /// Windows'.</summary>
         internal Func<int> RefreshForTest;
+
+        /// <summary>The frames a second the pad is drawn at on its display:
+        /// the display's refresh rate, at most
+        /// <see cref="MostFramesPerSecond"/>.</summary>
+        internal int FramesPerSecondOf(TouchControllerDisplay display) => Math.Min(MostFramesPerSecond, RefreshOf(display));
 
         /// <summary>The controls whose looks changed, each window drawn again
         /// over the union of its controls' changed parts only.</summary>
@@ -851,28 +866,19 @@ namespace PadForge.Services.TouchController
         private double Unit => Math.Max(1, Math.Min(_show.Scene.ScreenWidth, _show.Scene.ScreenHeight) / PadPlacement.Short);
 
         /// <summary>The grip's window in the scene's pixels and its bar
-        /// inside the window: the top's middle, or where the pad keeps it
-        /// for the arrangement in play (its grip field), inside the
-        /// display.</summary>
+        /// inside the window. The bar is PadGripMark's, the size and place
+        /// Arrange draws and moves: the top's middle, or where the pad keeps
+        /// it for the arrangement in play, inside the display. The window
+        /// reaches past the bar on every side, as far as the display, so a
+        /// thumb that lands just off it still takes the grip.</summary>
         internal (PadPixelRect Window, Rect Mark) GripPlace()
         {
-            double u = Unit;
-            double markW = Math.Max(48, 14 * u), markH = Math.Max(14, 4 * u);
-            double reach = Math.Max(10, 3 * u);
-            double w = markW + 2 * reach, h = markH + 2 * reach;
+            double reach = Math.Max(10, 3 * Unit);
             double sw = _show.Scene.ScreenWidth, sh = _show.Scene.ScreenHeight;
-            double cx = sw / 2, cy = u + h / 2;
-            var fit = PadPlacement.Read(_show.Pad);
-            int face = _show.Scene.Placement.Face;
-            if (face >= 0 && face < fit.Grip.Length && fit.Grip[face] is { } g && double.IsFinite(g.X) && double.IsFinite(g.Y))
-            {
-                cx = g.X * sw;
-                cy = g.Y * sh;
-            }
-            int x = (int)Math.Round(Math.Clamp(cx - w / 2, 0, Math.Max(0, sw - w)));
-            int y = (int)Math.Round(Math.Clamp(cy - h / 2, 0, Math.Max(0, sh - h)));
-            int iw = (int)Math.Ceiling(Math.Min(w, sw)), ih = (int)Math.Ceiling(Math.Min(h, sh));
-            return (new PadPixelRect(x, y, iw, ih), new Rect((iw - markW) / 2, (ih - markH) / 2, markW, markH));
+            var mark = PadGripMark.Rect(PadGripMark.Of(PadPlacement.Read(_show.Pad), _show.Scene.Placement.Face, sw, sh), sw, sh);
+            int x = (int)Math.Floor(Math.Max(0, mark.X - reach)), y = (int)Math.Floor(Math.Max(0, mark.Y - reach));
+            int right = (int)Math.Ceiling(Math.Min(sw, mark.Right + reach)), bottom = (int)Math.Ceiling(Math.Min(sh, mark.Bottom + reach));
+            return (new PadPixelRect(x, y, Math.Max(0, right - x), Math.Max(0, bottom - y)), new Rect(mark.X - x, mark.Y - y, mark.W, mark.H));
         }
 
         private void BuildGrip()
@@ -1270,7 +1276,7 @@ namespace PadForge.Services.TouchController
                 _displaysDue = long.MinValue;
                 // A new mode can change the refresh rate and nothing else, and
                 // the service then places nothing again.
-                if (_show != null) _framePeriodMs = 1000.0 / RefreshOf(_show.Display);
+                if (_show != null) _framePeriodMs = 1000.0 / FramesPerSecondOf(_show.Display);
                 _commands?.ReportDisplayChanged();
             }
             if (_show == null) return;

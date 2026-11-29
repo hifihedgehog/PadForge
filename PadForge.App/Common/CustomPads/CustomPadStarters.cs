@@ -62,7 +62,7 @@ namespace PadForge.Common.CustomPads
             {
                 CustomPadStarter.Racing => s.TouchController_Starter_Racing,
                 CustomPadStarter.Handheld => s.TouchController_Starter_Handheld,
-                CustomPadStarter.TouchArea => s.TouchController_Starter_TouchArea,
+                CustomPadStarter.TouchArea => s.TouchController_TouchArea,
                 _ => s.TouchController_Starter_FullGamepad,
             };
         }

@@ -603,8 +603,15 @@ namespace PadForge.Tests
             Assert.True(s.SetShape(CustomPadWidget.ShapeRound));
             Near(s.RectOf(button).W, s.RectOf(button).H);
             Assert.Equal(CustomPadWidget.ShapeRound, s.Result().Widgets[button].Shape);
-            Assert.True(s.SetLabel("Jump and Run Fast"));
-            Assert.Equal("Jump and Run", s.Result().Widgets[button].Label);
+            // The label box keeps a space typed at its end, and Done keeps
+            // the label as the store does.
+            Assert.True(s.SetLabel("Jump "));
+            Assert.Equal("Jump ", s.PickedControl.Label);
+            Assert.Equal("Jump", s.Result().Widgets[button].Label);
+            string longest = "Jump and Run Fast, then Slide Under the Gate";
+            Assert.True(s.SetLabel(longest));
+            Assert.Equal(CustomPadRules.LabelOf(longest), s.Result().Widgets[button].Label);
+            Assert.Equal("Jump and Run Fast, then Slide Under the", s.Result().Widgets[button].Label);
         }
 
         [Fact]

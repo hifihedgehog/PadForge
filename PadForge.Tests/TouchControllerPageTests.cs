@@ -491,11 +491,12 @@ namespace PadForge.Tests
         [Fact]
         public void APadsName_TakesFortyCharacters()
         {
+            Assert.Equal(CustomPadRules.MaxNameLength, TouchControllerPage.NameMost);
             Assert.Equal(40, TouchControllerPage.NameMost);
             Assert.Equal(new string('a', 40), TouchControllerPage.NameWithin(" " + new string('a', 45) + " "));
             Assert.Equal(string.Empty, TouchControllerPage.NameWithin(null));
             string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml");
-            Assert.Matches(new Regex(@"<TextBox Style=""\{StaticResource PeerNameEdit\}"" MaxLength=""40""[^>]*Text=""\{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus\}"""), page);
+            Assert.Matches(new Regex(@"<TextBox Style=""\{StaticResource PeerNameEdit\}"" MaxLength=""\{x:Static pads:CustomPadRules\.MaxNameLength\}""[^>]*Text=""\{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus\}"""), page);
         }
 
         // ── The Display box ──

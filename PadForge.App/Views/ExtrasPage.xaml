@@ -9,7 +9,8 @@
              mc:Ignorable="po"
              xmlns:reset="clr-namespace:PadForge.Controls"
              xmlns:controls="clr-namespace:PadForge.Controls"
-             xmlns:views="clr-namespace:PadForge.Views">
+             xmlns:views="clr-namespace:PadForge.Views"
+             xmlns:pads="clr-namespace:PadForge.Common.CustomPads">
 
     <!-- The Extras page (#574): the optional features that were the ten
          Services cards of the Dashboard, and those added since. It opens
@@ -2100,7 +2101,7 @@
                                                        RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{Binding Name, TargetNullValue=''}"/>
                                             </Border>
                                             <StackPanel controls:FlexLinePanel.Basis="200" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center">
-                                                <TextBox Style="{StaticResource PeerNameEdit}" MaxLength="40" HorizontalAlignment="Left"
+                                                <TextBox Style="{StaticResource PeerNameEdit}" MaxLength="{x:Static pads:CustomPadRules.MaxNameLength}" HorizontalAlignment="Left"
                                                          Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          AutomationProperties.AutomationId="{Binding NameId}"
                                                          AutomationProperties.Name="{Binding Extras_TouchController_PadName, Source={x:Static strings:Strings.Instance}}"
@@ -2116,7 +2117,7 @@
                                                         Content="{Binding Extras_TouchController_Arrange, Source={x:Static strings:Strings.Instance}}"/>
                                                 <Button Style="{StaticResource ExtraButton}" Command="{Binding DuplicateCommand}" Margin="0,0,10,0"
                                                         AutomationProperties.AutomationId="{Binding DuplicateId}"
-                                                        Content="{Binding Extras_TouchController_Duplicate, Source={x:Static strings:Strings.Instance}}"/>
+                                                        Content="{Binding Common_Duplicate, Source={x:Static strings:Strings.Instance}}"/>
                                                 <!-- Asks first: a pad a profile shows goes only
                                                      after the confirmation. -->
                                                 <Button Style="{StaticResource ExtraButton}" Command="{Binding RemoveCommand}" common:Reach.Class="Asks"
@@ -2227,11 +2228,11 @@
                             <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerNewSticksIndex" SettingLabel="{Binding Extras_TouchController_NewSticks, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerNewSticksIndex_59907"/>
                         </controls:SettingRow>
                         <controls:SettingRow MinHeight="44">
-                            <TextBlock Text="{Binding Extras_TouchController_NewDpads, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
+                            <TextBlock Text="{Binding Extras_TouchController_DPad, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                             <ComboBox controls:SettingRow.Fills="True" MaxWidth="300" ItemsSource="{Binding TouchControllerPage.DpadNames}" SelectedIndex="{Binding TouchControllerNewDpadsIndex, Mode=TwoWay}"
                                       AutomationProperties.AutomationId="TouchController_NewDpads"
-                                      AutomationProperties.Name="{Binding Extras_TouchController_NewDpads, Source={x:Static strings:Strings.Instance}}"/>
-                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerNewDpadsIndex" SettingLabel="{Binding Extras_TouchController_NewDpads, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerNewDpadsIndex_59908"/>
+                                      AutomationProperties.Name="{Binding Extras_TouchController_DPad, Source={x:Static strings:Strings.Instance}}"/>
+                            <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerNewDpadsIndex" SettingLabel="{Binding Extras_TouchController_DPad, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_DashboardViewModel_TouchControllerNewDpadsIndex_59908"/>
                         </controls:SettingRow>
                         <TextBlock Text="{Binding Extras_TouchController_NewNote, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraRowNote}"/>
                         <controls:SettingRow MinHeight="44">

@@ -175,11 +175,35 @@ namespace PadForge.Common.CustomPads
         /// the scene is handed on. A label set or changed after it is fitted
         /// again on each drawing until this is called again.
         /// </summary>
-        public void FitLabels()
+        public void FitLabels() => FitLabels(null);
+
+        /// <summary>
+        /// Fits each control's label as <see cref="FitLabels()"/> does, and
+        /// takes the fitting <paramref name="earlier"/> made for a control at
+        /// the same place in the pad that is fitted alike there: the same
+        /// label, face, scale, kind and shape, a rectangle of the same size
+        /// and the same stroke. An editor that makes a scene for each change
+        /// measures only the labels the change moved.
+        /// </summary>
+        public void FitLabels(PadScene earlier)
         {
             var words = new PadRenderer.PadWords[Count];
-            for (int i = 0; i < Count; i++) words[i] = PadRenderer.Fit(this, i);
+            var kept = earlier?.FittedWords;
+            for (int i = 0; i < Count; i++)
+                words[i] = kept != null && i < kept.Length && i < earlier.Count && kept[i] != null && kept[i].MadeFor(this, i) && FitsAlike(earlier, i)
+                    ? kept[i] : PadRenderer.Fit(this, i);
             FittedWords = words;
+        }
+
+        /// <summary>Whether control <paramref name="i"/> has what a label's
+        /// fitting reads, as in <paramref name="earlier"/>: its kind, shape,
+        /// size and the stroke the scale gives (PadRenderer.Fit).</summary>
+        private bool FitsAlike(PadScene earlier, int i)
+        {
+            CustomPadWidget a = Widget(i), b = earlier.Widget(i);
+            PadRect ra = Rect(i), rb = earlier.Rect(i);
+            return a.Kind == b.Kind && a.Shape == b.Shape && ra.W.Equals(rb.W) && ra.H.Equals(rb.H)
+                   && Placement.Scale.Equals(earlier.Placement.Scale);
         }
 
         /// <summary>Each control's hit shape, in screen pixels.</summary>

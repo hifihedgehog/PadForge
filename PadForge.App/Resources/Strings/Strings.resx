@@ -594,7 +594,6 @@
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Removed Pad</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad Name</value></data>
   <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Arrange</value></data>
-  <data name="Extras_TouchController_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} Copy</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Remove Pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Remove “{0}”? These profiles show it: {1}. They then show no pad.</value></data>
@@ -615,7 +614,7 @@
   <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>New Sticks</value></data>
   <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Floating</value></data>
   <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Fixed</value></data>
-  <data name="Extras_TouchController_NewDpads" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Eight-Way</value></data>
   <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Four-Way</value></data>
   <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>New Pad and Arrange give new sticks and D-pads these. A placed control keeps its own, which Arrange changes.</value></data>
@@ -629,7 +628,7 @@
   <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>The pad stays on the screen and is left out of screenshots, recordings and streams.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows Gestures</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Open Touch Settings</value></data>
-  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows’ three- and four-finger gestures act over every window, a pad’s too. Turn them off in Windows’ touch settings. Placement keeps controls off the screen’s left and right edges, where Windows takes edge swipes.</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows’ three- and four-finger gestures act over every window, a pad’s too. Turn them off in Windows’ touch settings. The starters keep controls off the screen’s left and right edges, where Windows takes edge swipes.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>The pad is the Touch Controller row on [Devices], mapped like any controller.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad and Touch Controller (While Held) are steps in a controller’s [Macros &amp; Menus].</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>The pad shows over windowed and borderless games. A game in exclusive full screen hides it, so run it windowed or borderless.</value></data>
@@ -1061,10 +1060,9 @@
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Full Gamepad</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Racing Pad</value></data>
   <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handheld Pad</value></data>
-  <data name="TouchController_Starter_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
+  <data name="TouchController_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Hide</value></data>
-  <data name="TouchController_Grip_Arrange" xml:space="preserve"><value>Arrange</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Switch Pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>No device</value></data>
 
@@ -6424,28 +6422,18 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (While Held)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Shows the Touch Controller’s pad while this macro is held. Set it up on the Touch Controller page.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Arrange</value></data>
-  <data name="TouchController_Arrange_Add" xml:space="preserve"><value>Add</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Buttons</value></data>
   <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sticks</value></data>
   <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Left Stick</value></data>
   <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Right Stick</value></data>
   <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Triggers</value></data>
-  <data name="TouchController_Arrange_DPad" xml:space="preserve"><value>D-Pad</value></data>
-  <data name="TouchController_Arrange_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
-  <data name="TouchController_Arrange_Remove" xml:space="preserve"><value>Remove</value></data>
-  <data name="TouchController_Arrange_Cancel" xml:space="preserve"><value>Cancel</value></data>
-  <data name="TouchController_Arrange_EightWay" xml:space="preserve"><value>8-Way</value></data>
-  <data name="TouchController_Arrange_FourWay" xml:space="preserve"><value>4-Way</value></data>
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Move these tools</value></data>
   <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Grid</value></data>
-  <data name="TouchController_Arrange_Name" xml:space="preserve"><value>Pad Name</value></data>
   <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Auto-Fit</value></data>
   <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Drops this screen’s own arrangement and fits the pad here from the one made for the other way of holding the screen.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Done</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Round</value></data>
   <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pill</value></data>
-  <data name="TouchController_Arrange_Floating" xml:space="preserve"><value>Floating</value></data>
-  <data name="TouchController_Arrange_Fixed" xml:space="preserve"><value>Fixed</value></data>
   <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Slide</value></data>
   <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Press</value></data>
   <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Label</value></data>

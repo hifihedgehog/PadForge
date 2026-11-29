@@ -70,14 +70,14 @@
                         </Border>
                         <Button x:Name="AddButton" Style="{StaticResource DialogButton}" Margin="0,0,6,0" Click="Add_Click"
                                 AutomationProperties.AutomationId="TouchControllerArrange_Add"
-                                Content="{Binding TouchController_Arrange_Add, Source={x:Static strings:Strings.Instance}}">
+                                Content="{Binding Common_Add, Source={x:Static strings:Strings.Instance}}">
                             <Button.ContextMenu>
                                 <ContextMenu x:Name="AddMenu" Placement="Bottom" FontFamily="{DynamicResource BodyFontFamily}"/>
                             </Button.ContextMenu>
                         </Button>
                         <Button x:Name="RemoveButton" Style="{StaticResource DialogButton}" Margin="0,0,6,0" Click="Remove_Click"
                                 AutomationProperties.AutomationId="TouchControllerArrange_Remove"
-                                Content="{Binding TouchController_Arrange_Remove, Source={x:Static strings:Strings.Instance}}"/>
+                                Content="{Binding Common_Remove, Source={x:Static strings:Strings.Instance}}"/>
                         <CheckBox x:Name="GridBox" Margin="4,0,10,0" VerticalAlignment="Center" FontSize="13"
                                   Checked="GridBox_Changed" Unchecked="GridBox_Changed"
                                   AutomationProperties.AutomationId="TouchControllerArrange_Grid"
@@ -85,8 +85,8 @@
                         <ui:TextBox x:Name="NameBox" Style="{StaticResource DialogTextBox}" Width="170" Margin="0,0,6,0"
                                     TextChanged="NameBox_TextChanged"
                                     AutomationProperties.AutomationId="TouchControllerArrange_Name"
-                                    AutomationProperties.Name="{Binding TouchController_Arrange_Name, Source={x:Static strings:Strings.Instance}}"
-                                    PlaceholderText="{Binding TouchController_Arrange_Name, Source={x:Static strings:Strings.Instance}}"/>
+                                    AutomationProperties.Name="{Binding Extras_TouchController_PadName, Source={x:Static strings:Strings.Instance}}"
+                                    PlaceholderText="{Binding Extras_TouchController_PadName, Source={x:Static strings:Strings.Instance}}"/>
                         <Button x:Name="AutoFitButton" Style="{StaticResource DialogButton}" Margin="0,0,6,0" Click="AutoFit_Click"
                                 AutomationProperties.AutomationId="TouchControllerArrange_AutoFit"
                                 Content="{Binding TouchController_Arrange_AutoFit, Source={x:Static strings:Strings.Instance}}"
@@ -96,7 +96,7 @@
                                 Content="{Binding TouchController_Arrange_Done, Source={x:Static strings:Strings.Instance}}"/>
                         <Button x:Name="CancelButton" Style="{StaticResource DialogButton}" Click="Cancel_Click"
                                 AutomationProperties.AutomationId="TouchControllerArrange_Cancel"
-                                Content="{Binding TouchController_Arrange_Cancel, Source={x:Static strings:Strings.Instance}}"/>
+                                Content="{Binding Common_Cancel, Source={x:Static strings:Strings.Instance}}"/>
                     </WrapPanel>
 
                     <!-- The picked control: its choice and its label. -->
@@ -115,20 +115,20 @@
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton x:Name="StickFloating" Style="{StaticResource DialogSegmentRadio}" GroupName="ArrangeStick" Checked="Choice_Checked"
                                              AutomationProperties.AutomationId="TouchControllerArrange_Floating"
-                                             Content="{Binding TouchController_Arrange_Floating, Source={x:Static strings:Strings.Instance}}"/>
+                                             Content="{Binding Extras_TouchController_Stick_Floating, Source={x:Static strings:Strings.Instance}}"/>
                                 <RadioButton x:Name="StickFixed" Style="{StaticResource DialogSegmentRadio}" GroupName="ArrangeStick" Checked="Choice_Checked"
                                              AutomationProperties.AutomationId="TouchControllerArrange_Fixed"
-                                             Content="{Binding TouchController_Arrange_Fixed, Source={x:Static strings:Strings.Instance}}"/>
+                                             Content="{Binding Extras_TouchController_Stick_Fixed, Source={x:Static strings:Strings.Instance}}"/>
                             </StackPanel>
                         </Border>
                         <Border x:Name="DpadChoice" Style="{StaticResource SegmentTrack}" Margin="0,0,8,0" Visibility="Collapsed">
                             <StackPanel Orientation="Horizontal">
                                 <RadioButton x:Name="DpadEight" Style="{StaticResource DialogSegmentRadio}" GroupName="ArrangeDpad" Checked="Choice_Checked"
                                              AutomationProperties.AutomationId="TouchControllerArrange_EightWay"
-                                             Content="{Binding TouchController_Arrange_EightWay, Source={x:Static strings:Strings.Instance}}"/>
+                                             Content="{Binding Extras_TouchController_Dpad_Eight, Source={x:Static strings:Strings.Instance}}"/>
                                 <RadioButton x:Name="DpadFour" Style="{StaticResource DialogSegmentRadio}" GroupName="ArrangeDpad" Checked="Choice_Checked"
                                              AutomationProperties.AutomationId="TouchControllerArrange_FourWay"
-                                             Content="{Binding TouchController_Arrange_FourWay, Source={x:Static strings:Strings.Instance}}"/>
+                                             Content="{Binding Extras_TouchController_Dpad_Four, Source={x:Static strings:Strings.Instance}}"/>
                             </StackPanel>
                         </Border>
                         <Border x:Name="TriggerChoice" Style="{StaticResource SegmentTrack}" Margin="0,0,8,0" Visibility="Collapsed">

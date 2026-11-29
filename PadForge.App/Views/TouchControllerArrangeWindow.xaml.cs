@@ -109,6 +109,9 @@ namespace PadForge.Views
         private int _labelsFor = -1;
         private PadPalette _palette;
         private FontFamily _face;
+        // The scene drawn last, whose fitted labels the next one takes where
+        // a control's label, size and shape stayed.
+        private PadScene _lastScene;
         private int _lookVersion;
         private bool _syncing;
         private bool _closing;
@@ -416,6 +419,12 @@ namespace PadForge.Views
             var scene = _session.Scene(_labels);
             scene.Face = _face ?? TextFaces.StandardBody;
             scene.Palette = _palette ?? PadPalette.Stock;
+            // The display's scale, for the smallest size a label is drawn
+            // at, and each label fitted once: only those a change moved are
+            // measured again.
+            scene.PixelsPerDip = VisualTreeHelper.GetDpi(this).DpiScaleX;
+            scene.FitLabels(_lastScene);
+            _lastScene = scene;
             if (_session.Picked >= 0 && _session.Picked < scene.Count) scene.Looks[_session.Picked].Selected = true;
 
             while (_images.Count > scene.Count)
@@ -655,8 +664,8 @@ namespace PadForge.Views
             AddMenu.Items.Add(buttons);
             AddMenu.Items.Add(sticks);
             AddMenu.Items.Add(triggers);
-            AddMenu.Items.Add(Item(s.TouchController_Arrange_DPad, CustomPadKinds.Dpad, 0));
-            AddMenu.Items.Add(Item(s.TouchController_Arrange_TouchArea, CustomPadKinds.Touch, 0));
+            AddMenu.Items.Add(Item(s.Extras_TouchController_DPad, CustomPadKinds.Dpad, 0));
+            AddMenu.Items.Add(Item(s.TouchController_TouchArea, CustomPadKinds.Touch, 0));
         }
 
         /// <summary>The buttons Add offers, by slot: A to Guide, Misc 1, the

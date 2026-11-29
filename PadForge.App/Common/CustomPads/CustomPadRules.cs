@@ -96,9 +96,14 @@ namespace PadForge.Common.CustomPads
         /// the Touch Controller's own, in the language in use.</summary>
         public static string NameOf(string name)
         {
-            string kept = Cut(OneLine(name), MaxNameLength);
+            string kept = TypedName(name);
             return kept.Length > 0 ? kept : Strings.Instance.Dashboard_TouchController;
         }
+
+        /// <summary>A name typed in a name box as the store keeps it, or
+        /// empty when nothing of it is kept, for a box where empty keeps the
+        /// pad's name as it was.</summary>
+        public static string TypedName(string name) => Cut(OneLine(name), MaxNameLength);
 
         /// <summary>A control's label as the store keeps it, as a name is,
         /// cut at <see cref="MaxLabelLength"/>. Empty is no label of its own.</summary>

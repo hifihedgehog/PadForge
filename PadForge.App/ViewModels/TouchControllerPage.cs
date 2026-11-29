@@ -421,6 +421,10 @@ namespace PadForge.ViewModels
                 for (int i = 0; i < scene.Count && i < labels.Length; i++) scene.Labels[i] = labels[i];
                 scene.Face = TextFaces.OwnNameFace(LanguageCatalog.Resolve(CultureInfo.CurrentUICulture));
                 scene.Palette = PadPalette.OfLook();
+                // The picture's pixels for each DIP, so its labels are no
+                // smaller than the overlay's, fitted once before drawing.
+                scene.PixelsPerDip = _pictureScale;
+                scene.FitLabels();
                 return PadRenderer.RenderBitmap(scene, null, new PadPixelRect(0, 0, pw, ph),
                     new PadRenderOptions { Opacity = 1, HitFill = false });
             }
@@ -523,15 +527,13 @@ namespace PadForge.ViewModels
             Rebuild();
         }
 
-        /// <summary>The longest name a pad keeps: the Touch Controller's
-        /// rule, which the name box and the store both hold to.</summary>
-        public const int NameMost = 40;
+        /// <summary>The longest name a pad keeps: the pad store's limit,
+        /// which the name box holds to.</summary>
+        public const int NameMost = CustomPadRules.MaxNameLength;
 
-        internal static string NameWithin(string name)
-        {
-            string t = (name ?? string.Empty).Trim();
-            return t.Length > NameMost ? t.Substring(0, NameMost).TrimEnd() : t;
-        }
+        /// <summary>A name as the store keeps it, or empty when nothing of it
+        /// is kept.</summary>
+        internal static string NameWithin(string name) => CustomPadRules.TypedName(name);
 
         /// <summary>Removes the pad. A pad a profile shows is removed only
         /// when the user says so, since those profiles then show no pad, and

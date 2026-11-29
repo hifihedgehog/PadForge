@@ -740,6 +740,51 @@ namespace PadForge.Tests
                 }
                 finally { PadRenderer.WordsDrawnForTest = null; }
             });
+
+        /// <summary>A scene made for each change, as Arrange makes one, takes
+        /// the earlier scene's fitting for every control fitted alike there
+        /// and measures only the labels the change moved: a label written
+        /// again, a control sized again. A change of the display's scale
+        /// fits every label again.</summary>
+        [Fact]
+        public void ASceneMadeForAChange_TakesTheEarlierFitting_AndFitsOnlyWhatMoved()
+            => OnSta(() =>
+            {
+                var pad = CustomPadStarters.Make(CustomPadStarter.FullGamepad);
+                for (int i = 0; i < pad.Widgets.Count; i++)
+                    if (pad.Widgets[i].Kind == "button") pad.Widgets[i].Label = "Quick Save";
+                var first = SceneOf(pad, 1280, 800);
+                first.FitLabels();
+                var labeled = Enumerable.Range(0, first.Count).Where(i => first.FittedWords[i] != null).ToList();
+                Assert.True(labeled.Count >= 2);
+
+                int before = PadRenderer.WordsMeasuredForTest;
+                var same = SceneOf(pad, 1280, 800);
+                same.FitLabels(first);
+                Assert.Equal(before, PadRenderer.WordsMeasuredForTest);
+                Assert.All(labeled, i => Assert.Same(first.FittedWords[i], same.FittedWords[i]));
+
+                int relabeled = labeled[0], kept = labeled[1];
+                var changed = SceneOf(pad, 1280, 800);
+                changed.Labels[relabeled] = "Reload";
+                changed.FitLabels(same);
+                Assert.True(PadRenderer.WordsMeasuredForTest > before);
+                Assert.Equal("Reload", changed.FittedWords[relabeled].Text);
+                Assert.Same(first.FittedWords[kept], changed.FittedWords[kept]);
+
+                var bigger = pad.Clone();
+                bigger.Widgets[kept].W *= 1.5;
+                bigger.Widgets[kept].H *= 1.5;
+                var sized = SceneOf(bigger, 1280, 800);
+                sized.FitLabels(first);
+                Assert.NotEqual(first.Rect(kept).W, sized.Rect(kept).W);
+                Assert.NotSame(first.FittedWords[kept], sized.FittedWords[kept]);
+
+                var scaled = SceneOf(pad, 1280, 800);
+                scaled.PixelsPerDip = 1.5;
+                scaled.FitLabels(first);
+                Assert.All(labeled, i => Assert.NotSame(first.FittedWords[i], scaled.FittedWords[i]));
+            });
     }
 
     /// <summary>The renderer's bench, measured alone: in a run beside other

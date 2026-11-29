@@ -25,14 +25,15 @@ namespace PadForge.Tests
     [Collection("TouchControllerStatics")]
     public sealed class TouchControllerPageStoreTests : IDisposable
     {
-        private readonly string _layouts = WebCustomLayoutStore.Json;
+        // The pads there were, as the file keeps them, put back after.
+        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
         private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
         private readonly string _active = SettingsManager.ActiveProfileId;
         private readonly ProfileData _pendingDefault = SettingsManager.PendingDefaultSnapshot;
 
         public TouchControllerPageStoreTests()
         {
-            WebCustomLayoutStore.LoadFrom("[]");
+            CustomPads.Load(null);
             SettingsManager.Profiles = new List<ProfileData>();
             SettingsManager.ActiveProfileId = null;
             SettingsManager.PendingDefaultSnapshot = null;
@@ -40,7 +41,7 @@ namespace PadForge.Tests
 
         public void Dispose()
         {
-            WebCustomLayoutStore.LoadFrom(_layouts);
+            CustomPads.Load(_pads);
             SettingsManager.Profiles = _profiles;
             SettingsManager.ActiveProfileId = _active;
             SettingsManager.PendingDefaultSnapshot = _pendingDefault;

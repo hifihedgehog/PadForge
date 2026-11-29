@@ -36,9 +36,8 @@ namespace PadForge.Tests
         private readonly bool[] _created = SettingsManager.SlotCreated;
         private readonly bool[] _enabled = SettingsManager.SlotEnabled;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
-        // The pads there were, put back after: through CustomPads alone,
-        // the one way in and out of the Touch Controller's pads.
-        private readonly List<CustomPad> _pads = CustomPads.All();
+        // The pads there were, as the file keeps them, put back after.
+        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
         private readonly Func<string, Int32Rect> _displays = DisplayBounds.Seam;
 
         public TouchControllerArrangeHostTests()
@@ -51,7 +50,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
             SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
             SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
-            foreach (var pad in CustomPads.All()) CustomPads.Delete(pad.Id);
+            CustomPads.Load(null);
             DisplayBounds.Seam = name => name == @"\\.\DISPLAY2" ? new Int32Rect(1920, 0, 1080, 1920) : new Int32Rect(0, 0, 1920, 1080);
         }
 
@@ -65,8 +64,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = _created;
             SettingsManager.SlotEnabled = _enabled;
             SettingsManager.SlotMappingSets = _sets;
-            foreach (var pad in CustomPads.All()) CustomPads.Delete(pad.Id);
-            foreach (var pad in _pads) CustomPads.Save(pad);
+            CustomPads.Load(_pads);
             DisplayBounds.Seam = _displays;
         }
 

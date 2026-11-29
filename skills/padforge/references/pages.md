@@ -689,7 +689,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Labels (Look): choice, free. `extras/TouchController/TouchControllerLookCard/Extras_TouchController_Labels`
 - Feel: card, free. `extras.card/TouchController/TouchControllerFeelCard/Extras_TouchController_Card_Feel`
 - New Sticks (Feel): choice, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_NewSticks`
-- D-Pad (Feel): choice, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_NewDpads`
+- D-Pad (Feel): choice, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_DPad`
 - Slide Between Buttons (Feel): switch, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_Slide`
 - Press Sound (Feel): switch, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_PressSound`
 - Press Rumble (Feel): switch, free. `extras/TouchController/TouchControllerFeelCard/Extras_TouchController_PressRumble`

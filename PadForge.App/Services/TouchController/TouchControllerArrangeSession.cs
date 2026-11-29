@@ -50,18 +50,17 @@ namespace PadForge.Services.TouchController
     /// </summary>
     internal sealed class TouchControllerArrangeSession
     {
-        /// <summary>The most controls a pad holds. It must equal the pad
-        /// store's own limit, which refuses a pad with more: the one place
-        /// Arrange names it.</summary>
-        public const int MostControls = 64;
+        /// <summary>The most controls a pad holds: the pad store's limit,
+        /// which refuses a pad with more.</summary>
+        public const int MostControls = CustomPadRules.MaxControls;
 
-        /// <summary>The longest label a control keeps. It must equal the pad
-        /// store's own limit, which cuts a longer one.</summary>
-        public const int LabelMost = 12;
+        /// <summary>The longest label a control keeps: the pad store's
+        /// limit, which cuts a longer one.</summary>
+        public const int LabelMost = CustomPadRules.MaxLabelLength;
 
-        /// <summary>The longest name a pad keeps. It must equal the pad
-        /// store's own limit, which cuts a longer one.</summary>
-        public const int NameMost = 40;
+        /// <summary>The longest name a pad keeps: the pad store's limit,
+        /// which cuts a longer one.</summary>
+        public const int NameMost = CustomPadRules.MaxNameLength;
 
         /// <summary>Windows' drag distance before the surface reads the
         /// display's (SM_CXDRAG and SM_CYDRAG at 96 DPI).</summary>
@@ -541,8 +540,11 @@ namespace PadForge.Services.TouchController
         {
             var wd = PickedControl;
             if (wd == null) return false;
+            // The box keeps what is typed, a space at its end included, so
+            // the next word can follow it. Done keeps the label as the store
+            // does (Result).
             label ??= "";
-            if (label.Length > LabelMost) label = label.Substring(0, LabelMost);
+            if (label.Length > LabelMost) label = CustomPadRules.LabelOf(label);
             if (wd.Label == label) return false;
             wd.Label = label;
             wd.Choices.Label = label;
@@ -577,12 +579,15 @@ namespace PadForge.Services.TouchController
         }
 
         /// <summary>The pad as Done saves it, in the store's format: the
-        /// name typed, or the name it came with when none is.</summary>
+        /// name typed, or the name it came with when none is, and each label,
+        /// as the store keeps them (CustomPadRules).</summary>
         public CustomPad Result()
         {
-            string typed = (_name ?? "").Trim();
+            string typed = CustomPadRules.TypedName(_name);
             Pad.Name = typed.Length > 0 ? typed : _firstName;
-            return PadPlacement.Write(Pad);
+            var pad = PadPlacement.Write(Pad);
+            foreach (var control in pad.Widgets) control.Label = CustomPadRules.LabelOf(control.Label);
+            return pad;
         }
 
         /// <summary>The pad as it is drawn now, for the renderer: each

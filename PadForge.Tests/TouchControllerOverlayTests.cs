@@ -548,14 +548,62 @@ namespace PadForge.Tests
             Assert.Equal(_now - 2 + 17, host.FrameDueForTest());
             _now += 20;
             host.TickForTest();
-            hz = 144;
+            hz = 50;
             host.SendForTest(w.Hwnd, WM_DISPLAYCHANGE, IntPtr.Zero, IntPtr.Zero);
             _now += TouchControllerOverlay.DisplaySettleMs;
             host.TickForTest();
             Down(host, w.Hwnd, 2, ax, ay);
             _now += 2;
             Up(host, w.Hwnd, 2);
-            Assert.Equal(_now - 2 + 7, host.FrameDueForTest());
+            Assert.Equal(_now - 2 + 20, host.FrameDueForTest());
+        }
+
+        /// <summary>The pad is drawn at its display's refresh rate up to 60
+        /// frames a second: a 240 Hz display draws at most 60 a second, a
+        /// 50 Hz one at most 50, while a stick dragged at 240 reports a
+        /// second writes the device on every report.</summary>
+        [Theory]
+        [InlineData(240, 60)]
+        [InlineData(144, 60)]
+        [InlineData(60, 60)]
+        [InlineData(50, 50)]
+        public void ThePad_IsDrawnAtItsDisplaysRate_AtMost60FramesASecond(int hz, int most)
+        {
+            Assert.Equal(60, TouchControllerOverlay.MostFramesPerSecond);
+            var pad = TouchPlayTests.Gamepad("fixed");
+            var host = NewHost();
+            host.RefreshForTest = () => hz;
+            var device = DeviceOf(pad);
+            var show = ShowOf(pad, device);
+            host.Show(show);
+            host.FlushForTest();
+            Assert.Equal(most, host.FramesPerSecondOf(show.Display));
+            int stick = TouchPlayTests.Find(show.Scene, CustomPadKinds.Stick);
+            var w = WindowOf(host, stick);
+            var r = show.Scene.Rect(stick);
+            var (sx, sy) = Middle(show.Scene, stick);
+            double half = Math.Min(r.W, r.H) / 2;
+            var presents = new List<long>();
+            host.PresentedForTest = (k, _, ok) => { if (k == "Cluster") lock (presents) presents.Add(_now); };
+            Down(host, w.Hwnd, 1, sx - half, sy);
+            int axis = show.Scene.Widget(stick).Code;
+            long start = _now;
+            int last = device.PeekState().Axis[axis];
+            for (int m = 1; m <= 240; m++)
+            {
+                _now = start + (long)Math.Round(m * 1000.0 / 240);
+                Move(host, w.Hwnd, 1, sx - half + 2 * half * m / 240.0, sy);
+                int now = device.PeekState().Axis[axis];
+                Assert.True(now > last, "report " + m + " did not reach the device");
+                last = now;
+                host.TickForTest();
+            }
+            // One second of reports: the press's present and at most one a
+            // frame after it, none two closer than a frame.
+            Assert.InRange(presents.Count, 2, most + 1);
+            Assert.True(presents.Count >= most * 3 / 4, $"{presents.Count} presents in a second at {most} frames a second");
+            for (int k = 1; k < presents.Count; k++)
+                Assert.True(presents[k] - presents[k - 1] >= 1000 / most, $"two presents {presents[k] - presents[k - 1]} ms apart");
         }
 
         [Fact]
@@ -570,10 +618,11 @@ namespace PadForge.Tests
             Assert.InRange(second - first, 2, 15);
         }
 
-        /// <summary>A release 1 ms after a press, on a 240 Hz display: the
-        /// press shows at once and the release at the next frame, 5 ms on,
-        /// on the real clock. SetTimer could not wake the thread in under
-        /// 10 ms.</summary>
+        /// <summary>A release 1 ms after a press, on a 240 Hz display drawn
+        /// at 60 frames a second: the press shows at once and the release at
+        /// the next frame, 17 ms on, on the real clock. SetTimer wakes the
+        /// thread only on the system timer's 15.6 ms steps, so it could land
+        /// a frame late.</summary>
         [Fact]
         public void AFrameDueBetweenReports_IsDrawnAtItsDeadline()
         {
@@ -612,7 +661,7 @@ namespace PadForge.Tests
             }
             gaps.Sort();
             double median = gaps[gaps.Count / 2];
-            Assert.InRange(median, 3.5, 9);
+            Assert.InRange(median, 15.5, 21);
             Assert.False(host.LooksForTest()[a].Pressed);
         }
 
@@ -726,6 +775,38 @@ namespace PadForge.Tests
             var h = Grip(host).Place;
             Assert.Equal(1920 * 0.25, h.X + h.W / 2.0, 0);
             Assert.Equal(1080 * 0.5, h.Y + h.H / 2.0, 0);
+        }
+
+        /// <summary>The grip has one definition: the overlay draws its bar at
+        /// PadGripMark's size and place, where Arrange draws and leaves it,
+        /// at its own place and where a pad keeps it, and the window holds
+        /// the bar whole.</summary>
+        [Fact]
+        public void TheGrip_IsDrawnAtPadGripMarksSizeAndPlace()
+        {
+            var pad = TouchPlayTests.Gamepad();
+            var (host, show, device) = Up(pad);
+            void Holds(PadGripPlace middle)
+            {
+                var (window, mark) = host.GripPlace();
+                var expected = PadGripMark.Rect(middle, 1920, 1080);
+                Assert.Equal(expected.X, window.X + mark.X, 6);
+                Assert.Equal(expected.Y, window.Y + mark.Y, 6);
+                Assert.Equal(expected.W, mark.Width, 6);
+                Assert.Equal(expected.H, mark.Height, 6);
+                Assert.True(mark.X >= 0 && mark.Y >= 0 && mark.Right <= window.W && mark.Bottom <= window.H, "the bar leaves its window");
+            }
+            Holds(PadGripMark.Default(1920, 1080));
+            var moved = pad.Clone();
+            moved.Grip = new CustomPadGrip { HasFirst = true, X = 0.25, Y = 0.5 };
+            host.Show(ShowOf(moved, device, version: 2));
+            host.FlushForTest();
+            Holds(new PadGripPlace(0.25, 0.5));
+            var corner = pad.Clone();
+            corner.Grip = new CustomPadGrip { HasFirst = true, X = 1, Y = 1 };
+            host.Show(ShowOf(corner, device, version: 3));
+            host.FlushForTest();
+            Holds(new PadGripPlace(1, 1));
         }
 
         [Fact]

@@ -270,6 +270,12 @@ public sealed class AudioProfileLifecycleTests
     {
         readonly List<(PropertyInfo Property, object Value)> properties = new();
         readonly List<(FieldInfo Field, object Value)> callbacks = new();
+        // The engine's stop below hands the Sony pads' audio routes back and
+        // leaves every later frame routing nothing until an engine starts.
+        // No engine starts here, so the flag goes back to what it was.
+        static readonly FieldInfo routesReleased =
+            typeof(UserEffectsDispatcher).GetField("s_audioRoutesReleased", BindingFlags.Static | BindingFlags.NonPublic)!;
+        readonly bool wasReleased = (bool)routesReleased.GetValue(null)!;
         public StaticStateScope()
         {
             foreach (string name in new[] { "XboxSlotOrder", "PlayStationSlotOrder", "ExtendedSlotOrder",
@@ -290,6 +296,7 @@ public sealed class AudioProfileLifecycleTests
         {
             foreach (var (property, value) in properties) property.SetValue(null, value);
             foreach (var (field, value) in callbacks) field.SetValue(null, value);
+            routesReleased.SetValue(null, wasReleased);
             InputManager.EndDeviceStateMemo();
             InputManager.ClearAllShiftRuntime();
             InputManager.ClearSourceKindRuntime();

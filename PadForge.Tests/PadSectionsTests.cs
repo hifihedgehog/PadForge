@@ -710,7 +710,7 @@ namespace PadForge.Tests
         public void TheHeaderNamesTheControllerAndItsDevice()
         {
             var page = Page();
-            string text = PageText();
+            string text = PageText().Replace("\r\n", "\n");
 
             var title = Named(page, "PadTitle");
             Assert.Equal("Level1", (string)title.Attribute("AutomationProperties.HeadingLevel"));
@@ -814,7 +814,7 @@ namespace PadForge.Tests
             Assert.Equal("{Binding Pad_Transport_Bluetooth" + source, (string)link.Attribute("ToolTip"));
             // The link is a mark, so a screen reader is told it in words,
             // and the hairline shows only before a link or a battery.
-            Assert.Contains("<DataTrigger Binding=\"{Binding IsBluetooth}\" Value=\"True\">\r\n                                                <Setter Property=\"AutomationProperties.HelpText\" Value=\"{Binding Pad_Transport_Bluetooth" + source + "\"/>", text);
+            Assert.Contains("<DataTrigger Binding=\"{Binding IsBluetooth}\" Value=\"True\">\n                                                <Setter Property=\"AutomationProperties.HelpText\" Value=\"{Binding Pad_Transport_Bluetooth" + source + "\"/>", text);
             Assert.Equal("{Binding HasLinkOrBattery, Converter={StaticResource BoolToVisibilityConverter}}",
                 (string)Assert.Single(pill.Descendants(), e => e.Name.LocalName == "Rectangle").Attribute("Visibility"));
             Assert.DoesNotContain(pill.Descendants(), e => e.Name.LocalName == "GlyphText");

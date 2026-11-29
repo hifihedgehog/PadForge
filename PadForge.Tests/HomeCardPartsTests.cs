@@ -401,12 +401,12 @@ namespace PadForge.Tests
         [Fact]
         public void TheService_AsksAboutEachConnectedMappedDevice_WhileTheEngineReads()
         {
-            string svc = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs");
+            string svc = ExtrasPageTests.RepoText("PadForge.App", "Services", "InputService.cs").Replace("\r\n", "\n");
             At(svc, "private readonly InputActivity _inputActivity = new();");
             At(svc, "bool engineReads = dash.EngineStateKey != \"Stopped\";");
             At(svc, "var mapped = OnlineMatch(devArr, dev.InstanceGuid);");
             At(svc, "dev.IsOnline = mapped != null;");
-            At(svc, "dev.IsSending = mapped != null && engineReads\r\n                        && _inputActivity.Look(dev.InstanceGuid, mapped.InputState,\r\n                            mapped.CapType == InputDeviceType.Gamepad, nowMs);");
+            At(svc, "dev.IsSending = mapped != null && engineReads\n                        && _inputActivity.Look(dev.InstanceGuid, mapped.InputState,\n                            mapped.CapType == InputDeviceType.Gamepad, nowMs);");
             // The one that is connected is the one the count is made of.
             int any = At(svc, "private static bool AnyOnlineMatch(UserDevice[] devices, Guid guid)");
             int match = At(svc, "private static UserDevice OnlineMatch(UserDevice[] devices, Guid guid)");
@@ -672,8 +672,8 @@ namespace PadForge.Tests
             Assert.Same(ControllerModelDS4.AppearanceIds, ControllerModelBase.Appearances("DS4").Ids);
             Assert.Same(ControllerModelDualSenseEdge.AppearanceIds, ControllerModelBase.Appearances("DualSenseEdge").Ids);
             Assert.Null(ControllerModelBase.Appearances("XBOX360").Ids);
-            string view = ExtrasPageTests.RepoText("PadForge.App", "Views", "ControllerModelView.xaml.cs");
-            At(view, "private static (string[] ids, string[] names) AppearanceRegistry(string family)\r\n            => ControllerModelBase.Appearances(family);");
+            string view = ExtrasPageTests.RepoText("PadForge.App", "Views", "ControllerModelView.xaml.cs").Replace("\r\n", "\n");
+            At(view, "private static (string[] ids, string[] names) AppearanceRegistry(string family)\n            => ControllerModelBase.Appearances(family);");
 
             // Which model, by the picture's own rule.
             string None(string family) => null;
@@ -1221,7 +1221,7 @@ namespace PadForge.Tests
         [Fact]
         public void ACardOpensOnce_AndAddDeviceOpensTheDevicesPage()
         {
-            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "HomePage.xaml.cs");
+            string code = ExtrasPageTests.RepoText("PadForge.App", "Views", "HomePage.xaml.cs").Replace("\r\n", "\n");
             int open = At(code, "private void OpenSlot_Click(object sender, RoutedEventArgs e)");
             string opener = code.Substring(open, code.IndexOf("\n        }", open, StringComparison.Ordinal) - open);
             At(opener, "if (sender is FrameworkElement stage && stage.Tag is int slotIndex)");
@@ -1232,7 +1232,7 @@ namespace PadForge.Tests
             Assert.True(release.IndexOf("e.Handled = true;", click, StringComparison.Ordinal) > click, "the click's release is not handled");
             Assert.Equal(2, Count(code, "SlotCardClicked?.Invoke(this, "));
             At(code, "public event EventHandler AddDeviceRequested;");
-            At(code, "private void AddDevice_Click(object sender, RoutedEventArgs e)\r\n            => AddDeviceRequested?.Invoke(this, EventArgs.Empty);");
+            At(code, "private void AddDevice_Click(object sender, RoutedEventArgs e)\n            => AddDeviceRequested?.Invoke(this, EventArgs.Empty);");
             // A button inside the card is no drag handle, and the stage is no button.
             At(code, "if (IsInsideButton(e.OriginalSource as DependencyObject, card)) return;");
             Assert.False(typeof(System.Windows.Controls.Primitives.ButtonBase).IsAssignableFrom(typeof(ClickBorder)));

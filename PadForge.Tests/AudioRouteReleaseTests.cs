@@ -27,6 +27,10 @@ namespace PadForge.Tests
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         private const BindingFlags Static = BindingFlags.Static | BindingFlags.NonPublic;
 
+        /// <summary>Every test here starts as a running engine does, with
+        /// frames free to route the pads, whatever ran before it.</summary>
+        public AudioRouteReleaseTests() => UserEffectsDispatcher.ResumeAudioRoutes();
+
         private static ConcurrentDictionary<Guid, (string Path, HMProfile Profile, bool Ds5)> Routed =>
             (ConcurrentDictionary<Guid, (string Path, HMProfile Profile, bool Ds5)>)typeof(UserEffectsDispatcher)
                 .GetField("s_routedOffHeadset", Static)!.GetValue(null)!;

@@ -500,8 +500,8 @@ namespace PadForge.Tests
             Assert.Equal("SteelPillLineBrush", MainWindow.PillOutlineKey(lit: false, cooling: false));
             Assert.Equal(19.0, MainWindow.PillCorner);
 
-            string code = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs");
-            At(code, "card.SetResourceReference(System.Windows.Controls.Border.BorderBrushProperty,\r\n                    PillOutlineKey(lit, cooling));");
+            string code = ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs").Replace("\r\n", "\n");
+            At(code, "card.SetResourceReference(System.Windows.Controls.Border.BorderBrushProperty,\n                    PillOutlineKey(lit, cooling));");
             At(code, "if (lit) card.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, \"EmberWashBrush\");");
             int light = At(code, "surface.Children.Insert(0, new PadForge.Controls.Halo");
             string halo = code.Substring(light, code.IndexOf("});", light, StringComparison.Ordinal) - light);
@@ -518,7 +518,7 @@ namespace PadForge.Tests
             At(halo, "Rim = picked ? 0.35 : 0,");
             At(halo, "IsLit = lit,");
             // The pill's own corner and height.
-            At(code, "CornerRadius = new CornerRadius(PillCorner),\r\n                MinHeight = 38,\r\n                Padding = new Thickness(4, 0, 12, 0),");
+            At(code, "CornerRadius = new CornerRadius(PillCorner),\n                MinHeight = 38,\n                Padding = new Thickness(4, 0, 12, 0),");
         }
 
         /// <summary>The shell's steps and tints (#574): the window's ground
@@ -530,7 +530,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheShellsStepsAndTints_AreInTheThemeForBothGrounds()
         {
-            string theme = ExtrasPageTests.RepoText("PadForge.App", "Common", "EmberTheme.cs");
+            string theme = ExtrasPageTests.RepoText("PadForge.App", "Common", "EmberTheme.cs").Replace("\r\n", "\n");
             string app = ExtrasPageTests.RepoText("PadForge.App", "App.xaml");
             At(theme, "SetBrush(\"SteelWindowBrush\", dark ? Color.FromRgb(0x07, 0x0A, 0x10) : Color.FromRgb(0xE9, 0xEB, 0xF0));");
             At(app, "<SolidColorBrush x:Key=\"SteelWindowBrush\" Color=\"#070A10\"/>");
@@ -563,7 +563,7 @@ namespace PadForge.Tests
             // A card's edge: lit over its top three pixels.
             Assert.Equal(Color.FromRgb(0x2C, 0x37, 0x4A), EmberTheme.CardEdgeTop);
             Assert.Equal(Color.FromRgb(0x1E, 0x27, 0x34), EmberTheme.CardEdge);
-            At(theme, "MappingMode = BrushMappingMode.Absolute,\r\n                StartPoint = new Point(0, 0),\r\n                EndPoint = new Point(0, 3),");
+            At(theme, "MappingMode = BrushMappingMode.Absolute,\n                StartPoint = new Point(0, 0),\n                EndPoint = new Point(0, 3),");
             At(theme, "Application.Current.Resources[\"CardStrokeColorDefaultBrush\"] = edge;");
             Assert.Equal(1, Count(theme, "                SetCardEdge();"));
 

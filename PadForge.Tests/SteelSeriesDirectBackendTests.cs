@@ -3697,9 +3697,9 @@ namespace PadForge.Tests
         [Fact]
         public void TheBackendIsRegisteredUnderTheSteelSeriesHeading_AndNamesItsThread()
         {
-            string backends = AuditDelta20261002Tests.RepoText("PadForge.App", "Common", "Input", "Peripherals", "DirectBackends.cs");
-            Assert.Contains("            // SteelSeries.\r\n"
-                            + "            Add(backends, OutputFamily.SteelSeriesUnit, () => new SteelSeriesDirectBackend());\r\n",
+            string backends = AuditDelta20261002Tests.RepoText("PadForge.App", "Common", "Input", "Peripherals", "DirectBackends.cs").Replace("\r\n", "\n");
+            Assert.Contains("            // SteelSeries.\n"
+                            + "            Add(backends, OutputFamily.SteelSeriesUnit, () => new SteelSeriesDirectBackend());\n",
                 backends);
             var made = DirectBackends.Create();
             try
@@ -3715,13 +3715,13 @@ namespace PadForge.Tests
                 foreach (var backend in made) backend.Dispose();
             }
 
-            string source = AuditDelta20261002Tests.RepoText("PadForge.App", "Common", "Input", "Peripherals", "SteelSeriesDirectBackend.cs");
+            string source = AuditDelta20261002Tests.RepoText("PadForge.App", "Common", "Input", "Peripherals", "SteelSeriesDirectBackend.cs").Replace("\r\n", "\n");
             Assert.Contains("Name = \"PeripheralSteelSeries\"", source);
             // The vendor program is read from the published presence and
             // from nothing else, after the table.
             foreach (string other in new[] { "GetProcessesByName", "RunningProcesses", "VendorProgramWatch", "ReadInstalled" })
                 Assert.DoesNotContain(other, source);
-            int table = source.IndexOf("var links = PeripheralOutputs.Links;\r\n            if (links.ByPath.TryGetValue(path, out var devices))",
+            int table = source.IndexOf("var links = PeripheralOutputs.Links;\n            if (links.ByPath.TryGetValue(path, out var devices))",
                 StringComparison.Ordinal);
             // A path OpenRGB took (#557) is read from the same table.
             int presence = source.IndexOf("return PeripheralOutputs.Presence.SteelSeriesGGRunning || PeripheralOutputs.TakenByOpenRgb(path);",

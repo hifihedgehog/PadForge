@@ -559,9 +559,9 @@ namespace PadForge.Tests
             string im = RepoText("PadForge.App", "Common", "Input", "InputManager.cs");
             Assert.DoesNotContain("UpdateSensaLane", im);
 
-            string ss = RepoText("PadForge.App", "Services", "SettingsService.cs");
-            Assert.Contains("public bool EnableSensaHaptics { get; set; }\r\n        public bool ShouldSerializeEnableSensaHaptics() => false;", ss);
-            Assert.Contains("public bool? EnableSensaHaptics { get; set; }\r\n        public bool ShouldSerializeEnableSensaHaptics() => false;", ss);
+            string ss = RepoText("PadForge.App", "Services", "SettingsService.cs").Replace("\r\n", "\n");
+            Assert.Contains("public bool EnableSensaHaptics { get; set; }\n        public bool ShouldSerializeEnableSensaHaptics() => false;", ss);
+            Assert.Contains("public bool? EnableSensaHaptics { get; set; }\n        public bool ShouldSerializeEnableSensaHaptics() => false;", ss);
             Assert.Contains("PeripheralSwitchMigration.Switches(data.AppSettings)", ss);
             Assert.DoesNotContain("_mainVm.Dashboard.EnableSensaHaptics", ss);
             string migration = RepoText("PadForge.App", "Services", "PeripheralSwitchMigration.cs");

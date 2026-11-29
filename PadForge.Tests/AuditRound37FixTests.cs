@@ -335,7 +335,7 @@ namespace PadForge.Tests
         [Fact]
         public void WhitelistOwnership_IsClaimedEverySync_NotOnlyOnInsert()
         {
-            string src = Src("PadForge.App/Services/InputService.cs");
+            string src = Src("PadForge.App/Services/InputService.cs").Replace("\r\n", "\n");
 
             // Positive control: both halves of the sync must still exist.
             Assert.Contains("_managedWhitelistDosPaths", src);
@@ -345,12 +345,12 @@ namespace PadForge.Tests
             // "is it already present" test. Matching the pair verbatim keeps
             // this specific.
             Assert.Contains(
-                "foreach (var dosPath in desiredDosPaths)\r\n            {\r\n                _managedWhitelistDosPaths.Add(dosPath);",
-                src.Replace("\n", "\n").Replace("\r\n", "\r\n"));
+                "foreach (var dosPath in desiredDosPaths)\n            {\n                _managedWhitelistDosPaths.Add(dosPath);",
+                src);
 
             // And it is NOT nested inside the insert branch any more.
             Assert.DoesNotContain(
-                "currentWhitelist.Add(dosPath);\r\n                    _managedWhitelistDosPaths.Add(dosPath);",
+                "currentWhitelist.Add(dosPath);\n                    _managedWhitelistDosPaths.Add(dosPath);",
                 src);
         }
 

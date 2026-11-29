@@ -235,7 +235,7 @@ namespace PadForge.Tests
         [Fact]
         public void ServiceContracts_ArmDispatchTeardownAndPulses()
         {
-            string hts = RepoText("PadForge.App", "Common", "Input", "HapticToneService.cs");
+            string hts = RepoText("PadForge.App", "Common", "Input", "HapticToneService.cs").Replace("\r\n", "\n");
 
             Assert.Contains("s.PcmCapable = usbTriton || puckTriton;", hts);
             Assert.Contains("s.PcmMuLaw = puckTriton;", hts);
@@ -252,8 +252,7 @@ namespace PadForge.Tests
             Assert.True(d1 > 0 && d2 > d1 && sl > d2 && e1 > sl && e2 > e1,
                 "the arm sequence must be disable both, settle 10 ms, enable both");
 
-            int td = hts.IndexOf("if (s.PcmArmed)\n                                try { DisarmTritonPcm(s); } catch { }".Replace("\n", "\r\n"), StringComparison.Ordinal);
-            if (td < 0) td = hts.IndexOf("try { DisarmTritonPcm(s); } catch { }", StringComparison.Ordinal);
+            int td = hts.IndexOf("if (s.PcmArmed)\n                                try { DisarmTritonPcm(s); } catch { }", StringComparison.Ordinal);
             int fence = hts.IndexOf("s.TornDown = true;", StringComparison.Ordinal);
             Assert.True(td > 0 && fence > 0 && fence < td, "teardown must raise the fence before it disarms the stream");
 

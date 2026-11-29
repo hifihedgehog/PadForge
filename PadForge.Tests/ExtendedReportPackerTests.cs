@@ -186,10 +186,10 @@ namespace PadForge.Tests
         public void TheDescriptorEmitsOneHatPerDeclaredPov()
         {
             string src = File.ReadAllText(Path.Combine(RepoRoot(),
-                "PadForge.App", "Common", "Input", "InputManager.Step5.VirtualDevices.cs"));
+                "PadForge.App", "Common", "Input", "InputManager.Step5.VirtualDevices.cs")).Replace("\r\n", "\n");
 
-            Assert.Contains("for (int h = 0; h < povs; h++)\r\n                                descBuilder.AddHat();", src);
-            Assert.DoesNotContain("if (povs > 0)\r\n                                descBuilder.AddHat();", src);
+            Assert.Contains("for (int h = 0; h < povs; h++)\n                                descBuilder.AddHat();", src);
+            Assert.DoesNotContain("if (povs > 0)\n                                descBuilder.AddHat();", src);
         }
 
         /// <summary>Triggers past the SDK's four-usage pool take their own

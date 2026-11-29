@@ -38,6 +38,14 @@ namespace PadForge.Tests
             private readonly SettingsCollection _settings = SettingsManager.UserSettings;
             private readonly bool _created0 = SettingsManager.SlotCreated[0], _enabled0 = SettingsManager.SlotEnabled[0];
 
+            // The engine reads as running, so its dispose stops it, and the
+            // stop hands the Sony pads' audio routes back and leaves every
+            // later frame routing nothing until an engine starts. Nothing
+            // starts one here, so the flag goes back to what it was.
+            private static readonly FieldInfo RoutesReleased =
+                typeof(UserEffectsDispatcher).GetField("s_audioRoutesReleased", BindingFlags.Static | BindingFlags.NonPublic)!;
+            private readonly bool _routesReleased = (bool)RoutesReleased.GetValue(null)!;
+
             public Bench()
             {
                 SettingsManager.UserDevices = new DeviceCollection();
@@ -81,6 +89,7 @@ namespace PadForge.Tests
                 SettingsManager.SlotCreated[0] = _created0;
                 SettingsManager.SlotEnabled[0] = _enabled0;
                 Engine.Dispose();
+                RoutesReleased.SetValue(null, _routesReleased);
             }
         }
 

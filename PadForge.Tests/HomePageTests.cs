@@ -295,7 +295,7 @@ namespace PadForge.Tests
         [Fact]
         public void AControllersCard_IsHeadedByItsTypeAndNumber_WithThePresetUnderIt()
         {
-            string page = Home();
+            string page = Home().Replace("\r\n", "\n");
             string card = Block(page, "<DataTemplate x:Key=\"SlotCardDetailed\">", "</DataTemplate>");
             int headAt = At(card, "<!-- The head: [type tile] name #N over the");
             int bodyAt = At(card, "<!-- The body: the controller's picture on its");
@@ -468,7 +468,7 @@ namespace PadForge.Tests
             At(page, "<Setter Property=\"MinItemWidth\" Value=\"{x:Static views:HomePage.DetailedCardMinWidth}\"/>");
             Assert.Equal(470, PadForge.Views.HomePage.DetailedCardMinWidth);
             Assert.Equal(16, PadForge.Views.HomePage.CardGap);
-            At(page, "<controls:ClickBorder x:Name=\"AddControllerCard\"\r\n                                    MinHeight=\"{x:Static views:HomePage.AddTileMinHeight}\" CornerRadius=\"12\"");
+            At(page, "<controls:ClickBorder x:Name=\"AddControllerCard\"\n                                    MinHeight=\"{x:Static views:HomePage.AddTileMinHeight}\" CornerRadius=\"12\"");
             Assert.Equal(132, PadForge.Views.HomePage.AddTileMinHeight);
             // The heading says how many there are.
             At(page, "<TextBlock x:Name=\"ControllersHeading\" Style=\"{StaticResource PageSectionTitle}\"");
@@ -1536,7 +1536,7 @@ namespace PadForge.Tests
             // which hold the three parts wpf-ui's NavigationView looks for.
             At(xaml, "Template=\"{StaticResource PadNavigationViewTemplate}\"");
             At(xaml, "ItemTemplate=\"{StaticResource PadNavigationViewItemTemplate}\"");
-            string shell = ExtrasPageTests.RepoText("PadForge.App", "Resources", "Shell.xaml");
+            string shell = ExtrasPageTests.RepoText("PadForge.App", "Resources", "Shell.xaml").Replace("\r\n", "\n");
             At(shell, "<ControlTemplate x:Key=\"PadNavigationViewTemplate\" TargetType=\"{x:Type ui:NavigationView}\">");
             At(shell, "<ControlTemplate x:Key=\"PadNavigationViewItemTemplate\" TargetType=\"{x:Type ui:NavigationViewItem}\">");
             // Both lists are NavItemsControls, whose entries offer Invoke
@@ -1566,7 +1566,7 @@ namespace PadForge.Tests
             int scrollEnd = At(shell, "</ui:DynamicScrollViewer>");
             int foot = At(shell, "<StackPanel Grid.Row=\"1\" Margin=\"0,12,0,0\">");
             Assert.True(scroll < menu && menu < scrollEnd && scrollEnd < foot && foot < footer);
-            At(shell, "<RowDefinition Height=\"*\"/>\r\n                        <RowDefinition Height=\"Auto\"/>");
+            At(shell, "<RowDefinition Height=\"*\"/>\n                        <RowDefinition Height=\"Auto\"/>");
             Assert.DoesNotContain("<Border Height=\"1\"", shell);
             int items = At(xaml, "<ui:NavigationView.FooterMenuItems>");
             int itemsEnd = At(xaml, "</ui:NavigationView.FooterMenuItems>");

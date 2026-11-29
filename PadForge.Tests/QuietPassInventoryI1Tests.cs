@@ -138,7 +138,7 @@ namespace PadForge.Tests
             "MouseTravel", "Touchpads", "TouchSenseMice", "PressureRows", "PeripheralRows", "Tablets",
             "Crosshairs", "MotionRows", "BlissBox", "Falcon", "WinUsbKeyboards", "GameTelemetry",
             "TwitchChat", "SteeringAngleRumble", "Step3.SteeringLockFeedback", "Step6.PublishSteeringAngles",
-            "QuietCount", "SlotQuiet", "TouchController",
+            "QuietCount", "SlotQuiet", "TouchController", "TouchControllerPress",
         };
 
         /// <summary>The members of InputManager.cs in the inventory: the

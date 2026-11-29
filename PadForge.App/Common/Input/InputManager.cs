@@ -2431,6 +2431,10 @@ namespace PadForge.Common.Input
                                 // working, and closing, with no slot active.
                                 TickOnScreenKeyboard(step5Runs: false);
 
+                                // No motor takes a Touch Controller press's
+                                // pulse (#599) while no slot is active.
+                                DropTouchControllerPulses();
+
                                 // The slot macro evaluator (and its ToggleKey
                                 // reconcile) doesn't run in idle, so release any
                                 // latched macro key (issue #9 wave 1b) rather
@@ -2574,6 +2578,9 @@ namespace PadForge.Common.Input
                             _pollLoad.Mark(PollStep.Map);
                             CheckReadGateLate();
                             EvaluateMacros();
+                            // The Touch Controller's Press Rumble (#599)
+                            // fires where a Rumble macro fires.
+                            FireTouchControllerPulses();
                             if (QuietPassCount.Armed) _quietCount?.Mark(QuietPassCount.Part.MacroPass);
                             // The On-Screen Keyboard (#566) runs after the
                             // macro pass, which may switch the layer that

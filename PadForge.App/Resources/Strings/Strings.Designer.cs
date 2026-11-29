@@ -3773,6 +3773,9 @@ public class Strings : INotifyPropertyChanged
     public string TouchController_Starter_Handheld => Get("TouchController_Starter_Handheld");
     public string TouchController_Starter_TouchArea => Get("TouchController_Starter_TouchArea");
     public string TouchController_TouchAreaTag => Get("TouchController_TouchAreaTag");
+    public string TouchController_Grip_Hide => Get("TouchController_Grip_Hide");
+    public string TouchController_Grip_Arrange => Get("TouchController_Grip_Arrange");
+    public string TouchController_Grip_SwitchPad => Get("TouchController_Grip_SwitchPad");
     public string POV_Centered => Get("POV_Centered");
     public string POV_Up => Get("POV_Up");
     public string POV_UpRight => Get("POV_UpRight");

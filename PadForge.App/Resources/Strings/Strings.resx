@@ -1063,6 +1063,9 @@
   <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handheld Pad</value></data>
   <data name="TouchController_Starter_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
+  <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Hide</value></data>
+  <data name="TouchController_Grip_Arrange" xml:space="preserve"><value>Arrange</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Switch Pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>No device</value></data>
 
   <!-- ═══ Settings ═══ -->

@@ -227,6 +227,7 @@ namespace PadForge.Tests
         private const string RecorderReadersFile = "PadForge.App/Common/Recording/RecorderReaders.cs";
         private const string DialogWindowFile = "PadForge.App/Views/DialogWindow.cs";
         private const string ArrangeWindowFile = "PadForge.App/Views/TouchControllerArrangeWindow.xaml.cs";
+        private const string TouchOverlayFile = Services + "TouchController/Overlay/TouchControllerOverlay.cs";
         private const string TouchpadReaderFile = "PadForge.Engine/Common/PrecisionTouchpadReader.cs";
 
         private const string RefusesHost = "if (PadForge.Engine.Common.OutboundNetworkGate.RefusesHost(host))";
@@ -283,6 +284,7 @@ namespace PadForge.Tests
             (RecorderReadersFile, "RecorderReaders"),
             (DialogWindowFile, "DialogWindow"),
             (ArrangeWindowFile, "TouchControllerArrangeWindow"),
+            (TouchOverlayFile, "TouchControllerOverlay"),
             (TouchpadReaderFile, "PrecisionTouchpadReader"),
         };
 
@@ -348,6 +350,7 @@ namespace PadForge.Tests
             Assert.True(PadForge.Common.Recording.RecorderReaders.OffLimitsForTest);
             Assert.True(PadForge.Views.DialogWindow.OffLimitsForTest);
             Assert.True(PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest);
+            Assert.True(PadForge.Services.TouchController.TouchControllerOverlay.OffLimitsForTest);
             Assert.True(PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest);
         }
 
@@ -451,6 +454,10 @@ namespace PadForge.Tests
             new object[] { G19Screen, "public static IG19Link TryOpen(string path)", "if (DirectDeviceAccess.Refuses(path)) return null;" },
             new object[] { DeviceAccess, "internal static bool Refuses(string path)", "OffLimitsForTest && IsDevicePath(path);" },
             new object[] { DeviceAccess, "internal static bool RefusesAll", "OffLimitsForTest;" },
+
+            // The Touch Controller's windows (#599): every one is made and
+            // placed from this origin, far off every monitor in a test host.
+            new object[] { TouchOverlayFile, "internal (int X, int Y) Origin", "OffLimitsForTest ? (OffMonitor, OffMonitor)" },
 
             // The desktop's full-screen zoom (#585).
             new object[] { Magnifier, "internal static bool SetFullScreen(float zoom, int x, int y)", "if (OffLimitsForTest) return FullScreenSeam?.Invoke(zoom, x, y) ?? false;" },

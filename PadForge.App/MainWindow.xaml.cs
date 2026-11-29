@@ -754,6 +754,10 @@ namespace PadForge
             // Touch Controller pad shows when its labels follow the mapping.
             _settingsService.AutoSaved += (_, _) => _inputService?.TouchController?.MappingMayHaveChanged();
 
+            // The Touch Controller's windows over the game (#599). Press
+            // Rumble reaches the engine of the moment.
+            _inputService.TouchController.OverlayHost = new PadForge.Services.TouchController.TouchControllerOverlay(() => _inputService?.Engine);
+
             // Wire HidHide install/uninstall commands.
             _viewModel.Settings.InstallHidHideRequested += async (s, e) => await RunDriverOperationAsync(
                 Strings.Instance.Status_InstallingHidHide, DriverInstaller.InstallHidHide, RefreshHidHideStatus);

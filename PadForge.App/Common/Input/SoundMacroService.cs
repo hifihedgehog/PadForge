@@ -226,6 +226,34 @@ namespace PadForge.Common.Input
                 deviceFilter: deviceGuid);
         }
 
+        /// <summary>The Touch Controller's Press Sound (#599): a short click
+        /// on the slot's targets, the speakers of its pads or the PC's
+        /// default output, as a sound macro plays, at the slot's volume.
+        /// Non-blocking.</summary>
+        public static void PlayPressClick(int slot)
+        {
+            if ((uint)slot >= MaxPads) return;
+            StartPlacements(slot, macroKey: null, filePath: null, actionVolume: 1f, loop: false,
+                makeInput: () => new CachedSoundProvider(s_pressClick, false));
+        }
+
+        /// <summary>The click: 20 ms of a 2.4 kHz tone that dies away from
+        /// half scale, both channels, at the mix's rate.</summary>
+        private static readonly float[] s_pressClick = MakePressClick();
+
+        private static float[] MakePressClick()
+        {
+            int frames = MixSampleRate / 50;
+            var samples = new float[frames * MixChannels];
+            for (int i = 0; i < frames; i++)
+            {
+                double t = (double)i / MixSampleRate;
+                float v = (float)(0.5 * Math.Exp(-t / 0.004) * Math.Sin(2 * Math.PI * 2400 * t));
+                for (int c = 0; c < MixChannels; c++) samples[i * MixChannels + c] = v;
+            }
+            return samples;
+        }
+
         /// <summary>Stops every loop the given macro started on the slot
         /// (one-shots play out — a release shouldn't clip an explosion).</summary>
         public static void StopLoopsForMacro(int slot, object macroKey)

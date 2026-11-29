@@ -167,6 +167,15 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest = true;
     }
 
+    /// <summary>No touch window of the Touch Controller a test puts up lies
+    /// on a monitor, where the desktop's touches and clicks would reach it
+    /// (#599).</summary>
+    internal static class TouchControllerWindowsOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Services.TouchController.TouchControllerOverlay.OffLimitsForTest = true;
+    }
+
     /// <summary>The logon task and the legacy Run value are left
     /// alone.</summary>
     internal static class StartupOffLimits

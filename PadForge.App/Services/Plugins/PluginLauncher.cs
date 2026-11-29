@@ -185,7 +185,7 @@ namespace PadForge.Services.Plugins
             if (shell == IntPtr.Zero) return null;
             GetWindowThreadProcessId(shell, out uint shellId);
             if (shellId == 0) return null;
-            var process = OpenProcess(ProcessCreateProcess | ProcessQueryLimitedInformation, false, shellId);
+            var process = OpenProcess(ProcessQueryLimitedInformation, false, shellId);
             if (!process.IsInvalid) return process;
             process.Dispose();
             return null;
@@ -357,11 +357,9 @@ namespace PadForge.Services.Plugins
 
         // ── Windows ──
 
-        private const uint ProcessCreateProcess = 0x0080;
         private const uint ProcessQueryLimitedInformation = 0x1000;
         private const uint TokenQuery = 0x0008;
         private const int TokenElevation = 20;
-        private const int TokenElevationTypeClass = 18;
         private const int HighIntegrity = 0x3000;
         private const uint CreateUnicodeEnvironment = 0x00000400;
         private const uint CreateNoWindow = 0x08000000;

@@ -45,7 +45,7 @@ namespace PadForge.Services.Automation.Web
     ///
     /// <para>The helper listens on <c>http://+:port/</c>. Windows lets a
     /// process without rights take that prefix only with a URL reservation
-    /// for its user: PadForge makes one for the signed-in user's SID alone,
+    /// for its user: PadForge makes one for the helper's user alone, its own,
     /// with the right to listen and not to delegate
     /// (<c>sddl=D:(A;;GX;;;SID)</c>, the form <c>netsh http show urlacl</c>
     /// prints for "Listen: Yes, Delegate: No"), never for Everyone. The

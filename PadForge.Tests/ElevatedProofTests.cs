@@ -37,20 +37,16 @@ namespace PadForge.Tests
     }
 
     /// <summary>
-    /// The behaviors the #597 hardening rests on, run with administrator
-    /// rights as PadForge has them: a pipe PadForge's own server code makes
-    /// is owned by Administrators and passes every client's check under
-    /// PadForge's name, the private-namespace lock works, a process with
-    /// rights reads as high integrity, the program-input gate holds back
-    /// output while a real window of a process with rights is in front or
-    /// under the pointer, a program started through the desktop shell
-    /// runs at medium integrity, and a program PadForge starts as the user
-    /// may not open its own process again by its ID and reads its token
-    /// through its own handle. Nothing here starts PadForge, opens its pipes
-    /// or touches its windows: every pipe and lock name is the test's own,
-    /// and the programs started are cmd.exe writing whoami's lines to a file
-    /// of the test's own and the tests' own helper writing its facts to
-    /// another.
+    /// The behaviors PadForge's pipes, lock and input gate rest on, run with
+    /// administrator rights as PadForge has them: a pipe PadForge's own
+    /// server code makes is owned by Administrators and passes every
+    /// client's check under PadForge's name, the private-namespace lock
+    /// works, a process with rights reads as high integrity and the desktop
+    /// shell as medium, and the program-input gate holds back output while a
+    /// real window of a process with rights is in front or under the
+    /// pointer. Nothing here starts PadForge, opens its pipes or touches its
+    /// windows: every pipe and lock name is the test's own, and the one
+    /// program started is a second test host that holds the lock.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public class ElevatedProofTests

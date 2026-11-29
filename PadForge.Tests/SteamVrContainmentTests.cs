@@ -7,13 +7,12 @@ using Xunit;
 namespace PadForge.Tests
 {
     /// <summary>
-    /// SteamVR's path registry and the two data folders are written as the
-    /// user. The file sits in the user's own LocalAppData, where any program
-    /// of the user may put a link in place of a folder, and PadForge runs
-    /// with rights. A runner that refuses leaves the file and the folders as
-    /// they were. One that runs gives the rewrite.
+    /// SteamVR's path registry and the two data folders are written inside
+    /// a runner's work, which the app runs in its own process. A runner that
+    /// refuses leaves the file and the folders as they were. One that runs
+    /// gives the rewrite.
     /// </summary>
-    public class SteamVrContainmentAsUserTests
+    public class SteamVrContainmentTests
     {
         private static (string Owned, string Reg, string Root) Bench()
         {

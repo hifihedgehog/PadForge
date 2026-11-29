@@ -266,7 +266,7 @@ namespace PadForge.Tests
                 Door = new WebDoor(Assistant.Host, Store, Launcher, () => @"C:\PadForge\PadForge.exe", Assistant.PipeName,
                     network: new NetworkDoor(a => { lock (Netsh) Netsh.Add(a); return a.StartsWith("interface", StringComparison.Ordinal) ? NetworkDoorTests.ExcludedSample : string.Empty; }))
                 {
-                    // The desktop's user, whom the helper names.
+                    // PadForge's user, whom the helper carries and names.
                     HelperUserSeam = () => Sid,
                 };
             }

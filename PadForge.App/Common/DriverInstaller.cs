@@ -1567,17 +1567,17 @@ namespace PadForge.Common
         /// <summary>
         /// The containment of <paramref name="ownedDir"/>'s data paths in the
         /// path registry <paramref name="reg"/>, run through
-        /// <paramref name="asUser"/>, which runs it in this process in the
+        /// <paramref name="runner"/>, which runs it in this process in the
         /// app: the read of the file, the two folders and the rewrite. The
         /// file sits in the user's own LocalAppData, where any program of
         /// the user may put a link in place of a folder, and PadForge runs
         /// with rights. A runner that cannot run touches nothing. True when
         /// the file was rewritten.
         /// </summary>
-        internal static bool ContainSteamVrDataPaths(string ownedDir, string reg, Func<Action, bool> asUser)
+        internal static bool ContainSteamVrDataPaths(string ownedDir, string reg, Func<Action, bool> runner)
         {
             bool rewrote = false;
-            bool ran = asUser(() => rewrote = Contain());
+            bool ran = runner(() => rewrote = Contain());
             return ran && rewrote;
 
             bool Contain()

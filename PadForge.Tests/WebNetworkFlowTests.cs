@@ -16,7 +16,8 @@ namespace PadForge.Tests
     /// <summary>
     /// The network door's reservation and port (#600 item 53), and the
     /// client document's fetch (#600 item 11): the reservation names the
-    /// desktop's user whatever SID the helper reports, the port is picked
+    /// helper's user, PadForge's own, whatever SID the helper reports, and
+    /// never the desktop shell's, the port is picked
     /// off the thread that turned the row on, and a document whose body
     /// stalls is cut at the wait.
     /// </summary>
@@ -24,10 +25,27 @@ namespace PadForge.Tests
     public class WebNetworkFlowTests
     {
         private const string Exe = @"C:\PadForge\PadForge.exe";
-        private const string Shell = "S-1-5-21-1004336348-1177238915-682003330-1001";
+        private const string HelperUser = "S-1-5-21-1004336348-1177238915-682003330-1001";
+
+        /// <summary>The helper is PadForge's child and carries PadForge's
+        /// user, so the door checks the helper's word against PadForge's own
+        /// user, never the desktop shell's: a PadForge started with another
+        /// account's password, or before the shell runs, still makes the
+        /// reservation, and its helper listens.</summary>
+        [Fact]
+        public void TheHelpersUser_IsPadForgesOwn_NeverTheDesktopShells()
+        {
+            using var rig = new AssistantRig();
+            using var door = new WebDoor(rig.Host, new WebAccessStore(), new WebTestLauncher(), () => Exe, rig.PipeName,
+                network: new NetworkDoor(a => string.Empty));
+            using var self = System.Security.Principal.WindowsIdentity.GetCurrent();
+            Assert.Equal(self.User?.Value, door.HelperUserSeam());
+            string source = OffLimitsSource.Read("PadForge.App/Services/Automation/Web/WebDoor.cs");
+            Assert.DoesNotContain("ShellUserSid", source, StringComparison.Ordinal);
+        }
 
         [Fact]
-        public async Task TheReservation_NamesTheDesktopsUser_NeverASidTheHelperReports()
+        public async Task TheReservation_NamesTheHelpersUser_NeverAnotherSidItReports()
         {
             using var rig = new AssistantRig();
             var store = new WebAccessStore();
@@ -35,7 +53,7 @@ namespace PadForge.Tests
             using var door = new WebDoor(rig.Host, store, new WebTestLauncher(), () => Exe, rig.PipeName,
                 network: new NetworkDoor(a => { lock (ran) ran.Add(a); return string.Empty; }))
             {
-                HelperUserSeam = () => Shell,
+                HelperUserSeam = () => HelperUser,
             };
             store.SetNetworkPort(47321);
             door.TurnNetworkOn();
@@ -43,9 +61,9 @@ namespace PadForge.Tests
             await door.NetshDone();
             lock (ran) Assert.DoesNotContain(ran, l => l.Contains("S-1-1-0", StringComparison.Ordinal));
             Assert.False(door.State()["network"]["ready"].GetValue<bool>());
-            door.Take(new JsonObject { ["t"] = "who", ["sid"] = Shell });
+            door.Take(new JsonObject { ["t"] = "who", ["sid"] = HelperUser });
             await door.NetshDone();
-            lock (ran) Assert.Contains("http add urlacl url=http://+:47321/ sddl=D:(A;;GX;;;" + Shell + ")", ran);
+            lock (ran) Assert.Contains("http add urlacl url=http://+:47321/ sddl=D:(A;;GX;;;" + HelperUser + ")", ran);
         }
 
         [Fact]

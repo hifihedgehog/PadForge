@@ -319,7 +319,7 @@ namespace PadForge.Tests
         /// the user who starts the assistant, so the node is looked for on
         /// the user's own PATH as it stands now.</summary>
         [Fact]
-        public void AShimNamingBareNode_FindsTheNodeOnTheShellUsersPath()
+        public void AShimNamingBareNode_FindsTheNodeOnTheUsersOwnPath()
         {
             string folder = Path.Combine(_root, "fnm", "node-v22");
             string node = Plant(Path.Combine(folder, "node.exe"));

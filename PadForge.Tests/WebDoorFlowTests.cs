@@ -141,15 +141,14 @@ namespace PadForge.Tests
 
         private static Task<(string, string)> Offline(CancellationToken _) => Task.FromResult<(string, string)>((null, "offline"));
 
-        /// <summary>A tunnel-client a program without rights put on the
-        /// PATH is never run, and never allowed: the copy PadForge fetched
-        /// and checked is the one.</summary>
+        /// <summary>A tunnel-client on the PATH is never run, and never
+        /// allowed: the copy PadForge fetched and checked is the one.</summary>
         [Fact]
         public void TheChatGptTunnel_RunsTheKeptCopyAlone_NeverOneOnThePath()
         {
             using var rig = new AssistantRig();
             var store = new WebAccessStore();
-            const string kept = @"C:\ProgramData\PadForge\Work\TunnelClient\v0.0.21\tunnel-client.exe";
+            string kept = Path.Combine(TunnelClient.Folder(), "v0.0.21", TunnelClient.ExeName);
             const string onPath = @"C:\Users\someone\AppData\Local\Microsoft\WindowsApps\tunnel-client.exe";
             using var door = new WebDoor(rig.Host, store, new WebTestLauncher(), () => Exe, rig.PipeName)
             {

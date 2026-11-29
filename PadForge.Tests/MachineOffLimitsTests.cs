@@ -551,10 +551,10 @@ namespace PadForge.Tests
             int guard = contain.IndexOf("if (OffLimitsForTest) return false;", StringComparison.Ordinal);
             Assert.True(guard > 0);
             Assert.True(contain.IndexOf("ContainSteamVrDataPaths(dir, reg, work => { work(); return true; })", StringComparison.Ordinal) > guard);
-            // Every read and write of the user's file and folders runs as
-            // the user, inside the runner's work.
-            string inner = OffLimitsSource.Member(source, "internal static bool ContainSteamVrDataPaths(string ownedDir, string reg, Func<Action, bool> asUser)");
-            int run = inner.IndexOf("asUser(", StringComparison.Ordinal);
+            // Every read and write of the user's file and folders runs
+            // inside the runner's work.
+            string inner = OffLimitsSource.Member(source, "internal static bool ContainSteamVrDataPaths(string ownedDir, string reg, Func<Action, bool> runner)");
+            int run = inner.IndexOf("runner(", StringComparison.Ordinal);
             Assert.True(run > 0);
             foreach (string write in new[] { "File.ReadAllText(reg)", "Directory.CreateDirectory(wantConfig)", "Directory.CreateDirectory(wantLog)", "File.WriteAllBytes(" })
             {

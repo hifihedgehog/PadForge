@@ -40,10 +40,10 @@ namespace PadForge.Services.Automation.Web
     /// <para>While Reach PadForge From This Network is on (#600 item 53) it
     /// also listens on <c>http://+:port/</c> at the network door's own port,
     /// a second listener, so a port another program holds never takes the
-    /// loopback door down. PadForge makes the URL reservation for the
-    /// desktop shell's user once the helper names the same user, and says
-    /// when it is made. A port that is taken is reported, tried again, and
-    /// never moved.</para>
+    /// loopback door down. PadForge makes the URL reservation for its own
+    /// user, whom this helper runs as, once the helper names that user, and
+    /// says when it is made. A port that is taken is reported, tried again,
+    /// and never moved.</para>
     /// </summary>
     internal static class WebHelper
     {
@@ -132,7 +132,7 @@ namespace PadForge.Services.Automation.Web
             if (listener == null) return Refused;
             link.Say(new JsonObject { ["t"] = "port", ["port"] = port });
             // This helper's user. PadForge makes the network door's
-            // reservation for the desktop's user when this names it.
+            // reservation for its own user when this names it.
             link.Say(new JsonObject { ["t"] = "who", ["sid"] = System.Security.Principal.WindowsIdentity.GetCurrent().User?.Value });
             listening?.Invoke(port);
             link.SayFound();
@@ -642,8 +642,8 @@ namespace PadForge.Services.Automation.Web
                     break;
                 case "protect":
                     // The runtime key the user pasted, encrypted here for the
-                    // signed-in user alone (#600 DESIGN-2 N4): PadForge, which
-                    // may run as another account, keeps only the blob.
+                    // user the helper runs as, PadForge's own (#600 DESIGN-2
+                    // N4). PadForge keeps only the blob.
                     string plain = message["key"]?.GetValue<string>();
                     if (!string.IsNullOrEmpty(plain))
                     {

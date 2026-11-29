@@ -678,7 +678,7 @@ namespace PadForge.Tests
         /// <summary>The user's Path is searched with rights, so a share
         /// or a device path on it is never looked in.</summary>
         [Fact]
-        public void TheShellUsersPath_IsSearchedOnDrivesAlone()
+        public void TheUsersPath_IsSearchedOnDrivesAlone()
         {
             Assert.True(PadForge.Services.Install.AssistantPrograms.IsOnADrive(@"C:\Users\Pat\AppData\Roaming\npm"));
             Assert.False(PadForge.Services.Install.AssistantPrograms.IsOnADrive(@"\\server\share\npm"));

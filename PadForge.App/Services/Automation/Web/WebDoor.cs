@@ -347,10 +347,17 @@ namespace PadForge.Services.Automation.Web
         /// <summary>Waits before a restart. A test gives its own.</summary>
         internal Func<TimeSpan, Task> DelaySeam { get; set; }
 
-        /// <summary>The SID of the user the helper runs as: the desktop
-        /// shell's, whose child the plugin launcher starts it as. A test
+        /// <summary>The SID of the user the helper runs as: PadForge's own,
+        /// since the plugin launcher starts it as PadForge's child. A test
         /// gives its own.</summary>
-        internal Func<string> HelperUserSeam { get; set; } = PadForge.Common.Input.Peripherals.WindowsLightingState.ShellUserSid;
+        internal Func<string> HelperUserSeam { get; set; } = OwnUser;
+
+        /// <summary>The SID of the user this process runs as.</summary>
+        private static string OwnUser()
+        {
+            using var self = System.Security.Principal.WindowsIdentity.GetCurrent();
+            return self.User?.Value;
+        }
 
         private void Stop(WebHelperState state, string words)
         {
@@ -509,7 +516,7 @@ namespace PadForge.Services.Automation.Web
                     break;
                 case "protected":
                     // The runtime key's blob, which the helper made for the
-                    // signed-in user (#600 DESIGN-2 N4). PadForge keeps it
+                    // user it runs as (#600 DESIGN-2 N4). PadForge keeps it
                     // and never the key.
                     lock (_sync) _protecting = false;
                     if (Str(message["blob"]) is { } blob)
@@ -524,13 +531,14 @@ namespace PadForge.Services.Automation.Web
                     break;
                 case "who":
                     // The helper says it may listen, and whose it is. The
-                    // reservation names the desktop shell's user, and the
-                    // helper's word is taken only when it names that user:
-                    // a pipe message is no proof of whose a SID is.
+                    // reservation names the user the helper runs as,
+                    // PadForge's own, and the helper's word is taken only
+                    // when it names that user: a pipe message is no proof of
+                    // whose a SID is.
                     string sid = Str(message["sid"]);
-                    string shell = HelperUserSeam?.Invoke();
-                    if (!NetworkDoor.IsSid(sid) || !NetworkDoor.IsSid(shell) || !string.Equals(sid, shell, StringComparison.OrdinalIgnoreCase)) break;
-                    lock (_sync) _helperSid = shell;
+                    string own = HelperUserSeam?.Invoke();
+                    if (!NetworkDoor.IsSid(sid) || !NetworkDoor.IsSid(own) || !string.Equals(sid, own, StringComparison.OrdinalIgnoreCase)) break;
+                    lock (_sync) _helperSid = own;
                     if (_store.NetworkOn) ApplyNetwork(0);
                     break;
                 case "net":
@@ -911,7 +919,7 @@ namespace PadForge.Services.Automation.Web
         }
 
         /// <summary>The Runtime Key box: a key is sent to the helper once, to
-        /// be encrypted there for the signed-in user, and its blob comes
+        /// be encrypted there for the user it runs as, and its blob comes
         /// back to be kept. PadForge holds no key. An empty box forgets it.
         /// False when no helper is connected to take it.</summary>
         public bool SetRuntimeKey(string key)

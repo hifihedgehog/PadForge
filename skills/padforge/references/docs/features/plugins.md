@@ -23,7 +23,7 @@ A plugin runs while **Run Plugins** is on, the engine runs, and its own switch i
 
 Click **Add a Plugin…**, or drop one file on the page. PadForge reads the file and asks first:
 
-> **Add a Plugin.** This program will run with your rights whenever the engine runs.
+> **Add a Plugin.** This program will run with PadForge’s administrator rights whenever the engine runs.
 > File: …
 > Signed by: … (or **Not signed**)
 > SHA-256: …

@@ -52,13 +52,10 @@ namespace PadForge.Common.Recording
             try { folder = RecordingFolder.Get(); }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return false; }
             string name = Path.GetFileName(full);
-            // A save the Automation or Plugins page staged there (UserSave)
-            // is copied as a recording is.
-            bool staged = UserSave.IsStaged(full);
-            bool own = staged || RecordingStore.IsOwnName(full, ProblemRecorder.ZipSuffix)
+            bool own = RecordingStore.IsOwnName(full, ProblemRecorder.ZipSuffix)
                 || (name.StartsWith(ProblemRecorder.FilePrefix, StringComparison.OrdinalIgnoreCase) && name.EndsWith(RecordingReview.CopySuffix, StringComparison.OrdinalIgnoreCase));
             return !string.IsNullOrEmpty(folder) && string.Equals(Path.GetDirectoryName(full), Path.GetFullPath(folder).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)
-                && own && !RecordingFolder.IsLink(full) && File.Exists(full) && (staged || RecordingStore.HoldsRecording(full));
+                && own && !RecordingFolder.IsLink(full) && File.Exists(full) && RecordingStore.HoldsRecording(full);
         }
 
         /// <summary>

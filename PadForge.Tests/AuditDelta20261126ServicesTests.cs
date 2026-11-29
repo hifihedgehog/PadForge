@@ -196,13 +196,12 @@ namespace PadForge.Tests
 
         // ── The S.T.R.I.K.E. 7 download's path ──
 
-        /// <summary>The download's path is looked up once: each look judges
-        /// the protected folder's access lists, and the screens' pass asks for
-        /// the path four times a second.</summary>
+        /// <summary>The download's path is looked up once, and the screens'
+        /// pass asks for the path four times a second.</summary>
         [Fact]
         public void TheDownloadedStrike7Library_IsLookedUpOnce()
         {
-            const string where = @"C:\PadForge\Work\Strike7\Strike7API.dll";
+            string where = KeyboardScreenService.DownloadedStrike7Library;
             int looks = 0;
             var service = new KeyboardScreenService(new SettingsViewModel(), null)
             {

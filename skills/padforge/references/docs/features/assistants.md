@@ -108,7 +108,7 @@ An assistant that runs on a website connects from its maker's servers, so it nee
 
 Under the Assistants card's **More**, turn on **Reach PadForge From the Web**. PadForge asks first:
 
-> **Reach PadForge from the web?** PadForge starts a helper without administrator rights that listens on this PC only, and the tunnel program you pick gives it a public address. A web assistant gets in only after you allow its sign-in on PadForge’s question card, and it works at the level above.
+> **Reach PadForge from the web?** PadForge starts a helper that runs with the same rights as PadForge and listens on this PC only, and the tunnel program you pick gives it a public address. A web assistant gets in only after you allow its sign-in on PadForge’s question card, and it works at the level above.
 
 **Turn On** starts the helper, `PadForge.exe --web`, as a child of PadForge with its rights and variables, no engine and no window. It listens on `127.0.0.1` only, on the port it used last or one Windows reports free, and checks every request's Host and Origin. PadForge refuses any web helper it did not start itself. The helper waits while Automation is off, starts again after 2, 10 and 30 seconds if it stops by itself, and ends with PadForge. A web assistant reaches no file on the PC: it sends and takes a profile as content.
 
@@ -172,7 +172,7 @@ An assistant on another PC in your home reaches PadForge over your network with 
 
 Under the Assistants card's **More**, turn on **Reach PadForge From This Network**. PadForge asks first:
 
-> **Reach PadForge from this network?** PadForge’s helper, which runs without administrator rights, listens on this PC’s network addresses, and PadForge lets its port in on private networks only. An assistant on another PC gets in only with a key you make here. Calls and their key cross the network unencrypted.
+> **Reach PadForge from this network?** PadForge’s helper runs with the same rights as PadForge and listens on this PC’s network addresses. PadForge lets its port in on private networks only. An assistant on another PC gets in only with a key you make here. Calls and their key cross the network unencrypted.
 
 **Turn On** starts the same helper as the web route, `PadForge.exe --web`, with PadForge's rights. It listens at a port PadForge picks once, from 1024 to 49151, outside the ranges Windows reserves and away from ports other programs use. With its own rights, PadForge reserves that address for your Windows account alone and adds a firewall rule, **PadForge Assistants on This Network**, that lets the port in on private networks only. Both go when you turn the row off or change the port. While Automation is off, the helper waits, and the row says so.
 

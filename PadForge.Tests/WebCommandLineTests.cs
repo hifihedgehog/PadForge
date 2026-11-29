@@ -36,10 +36,8 @@ namespace PadForge.Tests
         /// <summary>The helper reaches PadForge over its Automation pipe,
         /// whose owner it checks, with the key PadForge handed it
         /// (WebHelper.RunAsync), and answers 4 itself when no pipe stands. It
-        /// runs as the signed-in user, who may not be PadForge's (a user
-        /// without rights who typed an administrator's password), and such a
-        /// user may not read PadForge's process to find its window. So the
-        /// helper runs whether or not the running copy is seen.</summary>
+        /// needs no sight of the running copy's window, so the helper runs
+        /// whether or not the running copy is seen.</summary>
         [Fact]
         public void Web_RunsTheHelper_WhetherOrNotTheRunningCopyIsSeen()
         {

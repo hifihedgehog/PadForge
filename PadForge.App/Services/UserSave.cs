@@ -12,25 +12,9 @@ namespace PadForge.Services
     /// </summary>
     internal static class UserSave
     {
-        /// <summary>A staged file's name starts with this.</summary>
-        internal const string StagedPrefix = "PadForge Save ";
-
-        /// <summary>And ends with this.</summary>
-        internal const string StagedSuffix = ".part";
-
         /// <summary>Test seam: whether this process has rights the shell does
         /// not. Null reads both tokens.</summary>
         internal static Func<bool> RightsSeam;
-
-        /// <summary>Whether a file in the recordings' folder is a save staged
-        /// here, by its name.</summary>
-        internal static bool IsStaged(string path)
-        {
-            string name = Path.GetFileName(path ?? string.Empty);
-            return name.StartsWith(StagedPrefix, StringComparison.OrdinalIgnoreCase)
-                && name.EndsWith(StagedSuffix, StringComparison.OrdinalIgnoreCase)
-                && name.Length > StagedPrefix.Length + StagedSuffix.Length;
-        }
 
         /// <summary>Writes what <paramref name="write"/> writes to
         /// <paramref name="target"/>. False when it could not be

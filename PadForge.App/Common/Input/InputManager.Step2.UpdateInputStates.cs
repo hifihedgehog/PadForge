@@ -475,9 +475,10 @@ namespace PadForge.Common.Input
         /// dispatcher's ticks on its own clock. Null in the app.</summary>
         internal Func<long> SteeringResistanceClockForTest;
 
-        // The force each slot's steering resistance last wrote, as the
-        // dispatcher writes it, and when it last changed. Poll thread only.
-        private readonly byte[] _steeringResistanceForce = new byte[MaxPads];
+        // What each slot's steering resistance last wrote, as the dispatcher
+        // writes it (UserEffectsDispatcher.SteeringResistanceWritten), and
+        // when it last changed. Poll thread only.
+        private readonly int[] _steeringResistanceForce = new int[MaxPads];
         private readonly long[] _steeringResistanceMovedAt = new long[MaxPads];
 
         /// <summary>The slots with a DualSense assigned, the pads whose
@@ -495,7 +496,7 @@ namespace PadForge.Common.Input
         /// before it. Poll thread.</summary>
         private bool SteeringResistanceMoved(int padIndex, long nowMs)
         {
-            byte force = (byte)Math.Clamp((int)(SteeringAtResistance[padIndex] * 255f), 0, 255);
+            int force = UserEffectsDispatcher.SteeringResistanceWritten(SteeringAtResistance[padIndex]);
             if (force != _steeringResistanceForce[padIndex])
             {
                 _steeringResistanceForce[padIndex] = force;

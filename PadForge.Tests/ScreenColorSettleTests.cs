@@ -379,11 +379,10 @@ public sealed class ScreenColorSettleTests : IDisposable
             Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
         Assert.False(Holds(now[160], Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(127)), "the release kept the resistance");
         // Ticks 0 to 61 run before the color settles and the timer sleeps.
-        // Each move runs its own tick and the three inside the 100 ms hold. A
-        // pass that writes a resistance settles nothing, so the timer stays
-        // awake from 124 to 159, through the held forces of 0.5 and 0.8. The
-        // release's tick 164 repeats the settled pass and sleeps.
-        Assert.Equal(62 + 40 + 5, ran);
+        // Each of the three moves runs five: its own tick, the three inside
+        // the 100 ms hold, and the tick after it, which repeats the settled
+        // pass, the held force's included, and sleeps.
+        Assert.Equal(62 + 3 * 5, ran);
     }
 
     /// <summary>On a slot whose lighting keeps no timer, the resistance reaches

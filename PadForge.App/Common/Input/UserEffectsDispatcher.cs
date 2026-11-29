@@ -2677,9 +2677,19 @@ namespace PadForge.Common.Input
         private readonly record struct SeenDevice(UserDevice Device, bool Online, string Path, object Input, bool Lit);
 
         /// <summary>One DualSense or DualShock 4 a pass wrote, and the inputs
-        /// its frame took that no event announces.</summary>
+        /// its frame took that no event announces. <c>Steering</c> is the
+        /// steering resistance its frame took (<see cref="SteeringResistanceWritten"/>),
+        /// or -1 for a pad whose frame takes none.</summary>
         private readonly record struct SettledPad(Guid Id, bool IsDs5, string Path, DeviceSlotConfig Config,
-            int Identity, byte Battery, int OutputPath);
+            int Identity, byte Battery, int OutputPath, int Steering);
+
+        /// <summary>What a DualSense's frame takes for a steering resistance of
+        /// <paramref name="force"/>: 0 for no resistance, otherwise 1 plus the
+        /// force byte of its block. The poll pass wakes the writer when this
+        /// changes, and a pass that took one value repeats only while the
+        /// resistance still gives it.</summary>
+        internal static int SteeringResistanceWritten(float force)
+            => force > 0f ? 1 + Math.Clamp((int)(force * 255f), 0, 255) : 0;
 
         /// <summary>A pass whose every write landed and whose next pass, with
         /// the same inputs, writes the same frames and moves no state: no
@@ -2883,6 +2893,8 @@ namespace PadForge.Common.Input
                 if (identity <= 0) identity = player;
                 if (identity != pad.Identity
                     || (SlotBatteryPercentProvider?.Invoke(_padIndex, pad.Id) ?? (byte)100) != pad.Battery
+                    || (pad.Steering >= 0
+                        && SteeringResistanceWritten(SteeringAtResistanceProvider?.Invoke(_padIndex) ?? 0f) != pad.Steering)
                     || AudioPassthroughService.ResolveOutputPath((int)pad.Config.AudioOutputPath, pad.Id) != pad.OutputPath
                     || PlaysToSpeaker(pad.Id)
                     || (pad.IsDs5 && AudioPassthroughService.PeekSpeakerPathCleared(pad.Id))
@@ -4203,6 +4215,7 @@ namespace PadForge.Common.Input
                     // impulse-trigger writes (testTarget == Empty) apply to
                     // every assigned Sony pad with the per-device scaling
                     // already baked into the provider's returned byte.
+                    int steeringWritten = -1;
                     if (isDs5 && (testTarget == Guid.Empty || ud.InstanceGuid == testTarget))
                     {
                         var (impR, impL) = SlotImpulseTriggerForDeviceProvider?.Invoke(_padIndex, ud.InstanceGuid)
@@ -4241,10 +4254,13 @@ namespace PadForge.Common.Input
                                 devOverrides.LeftTriggerEffect = Ds5EffectSynthesizer.BuildAtVibrationOverrideBlock(strength);
                         }
 
+                        // A resistance that holds still writes the same block
+                        // on every pass, so the pass records what it took and
+                        // settles: the poll pass wakes the writer when it moves.
                         float steerRes = SteeringAtResistanceProvider?.Invoke(_padIndex) ?? 0f;
+                        steeringWritten = SteeringResistanceWritten(steerRes);
                         if (steerRes > 0f)
                         {
-                            t_unsettled = true;
                             byte force = (byte)Math.Clamp((int)(steerRes * 255f), 0, 255);
                             if (devCfg.RightTriggerMode == AdaptiveTriggerMode.Off && devOverrides.RightTriggerEffect == null)
                                 devOverrides.RightTriggerEffect = Ds5EffectSynthesizer.BuildAtResistanceOverrideBlock(force);
@@ -4620,7 +4636,7 @@ namespace PadForge.Common.Input
                             btConnectRelease ? ud.InstanceGuid : Guid.Empty,
                             (hpVol, pathVal, ds4MicArmed, ds4UsbRoute)));
                         if (RemoteLinkOutputRouter.IsPeerPath(path)) t_unsettled = true;
-                        pads?.Add(new SettledPad(ud.InstanceGuid, isDs5, path, devCfg, devPlayerNumber, pctByte, pathVal));
+                        pads?.Add(new SettledPad(ud.InstanceGuid, isDs5, path, devCfg, devPlayerNumber, pctByte, pathVal, steeringWritten));
                     }
                     catch
                     {

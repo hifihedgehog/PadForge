@@ -5273,6 +5273,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Conduzir com</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>A entrada física que conduz a célula destacada enquanto a camada mantém este menu aberto.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lida a partir dos comandos físicos atribuídos a este slot. A camada abre o menu e esta entrada condu-lo. As células do menu indicam o que ele emite.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>A entrada que conduz este menu, lida a partir dos comandos físicos atribuídos ao slot. Enquanto Opens With estiver vazio, também abre o menu: um manípulo quando é empurrado para lá da Zona morta de ativação, um painel tátil ao ser tocado.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Tamanho do ícone</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Tamanho do ícone em relação ao tamanho normal dos ícones do menu, de 25% a 200%. Limpar o ícone repõe-no em 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mantém premida a associação da célula destacada enquanto a Entrada de clique estiver premida. Um centro radial destacado pode disparar com o manípulo em repouso.</value></data>
@@ -6295,4 +6296,7 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Tátil</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ocultar</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Mudar de pad</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Empurrar {0} abre o menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Premir {0} abre o menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tocar em {0} abre o menu</value></data>
 </root>

@@ -5258,6 +5258,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Llywio Gyda</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Y mewnbwn ffisegol sy'n llywio'r gell amlygedig tra bydd yr haen yn cadw'r ddewislen hon ar agor.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Wedi'i ddarllen o'r rheolyddion ffisegol a neilltuwyd i'r slot hwn. Mae'r haen yn agor y ddewislen, ac mae'r mewnbwn hwn yn ei llywio. Mae ei chelloedd yn dweud beth y mae'n ei allbynnu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Y mewnbwn sy'n llywio'r ddewislen hon, wedi'i ddarllen o reolyddion ffisegol a neilltuwyd i'r slot. Tra bydd Opens With yn wag, mae hefyd yn agor y ddewislen: ffon pan gaiff ei gwthio heibio'r Parth marw ymgysylltu, pad cyffwrdd wrth gyffwrdd.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Maint Eicon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Maint yr eicon o'i gymharu â maint eicon arferol y ddewislen, o 25% i 200%. Mae clirio'r eicon yn ei ailosod i 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Yn dal rhwymiad y gell amlygedig tra bydd y Mewnbwn Clic yn cael ei ddal. Gall canol rheiddiol amlygedig danio tra bydd y ffon yn gorffwys.</value></data>
@@ -6258,4 +6259,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Cyffwrdd</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Cuddio</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Newid Pad</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Mae gwthio {0} yn agor y ddewislen</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Mae pwyso {0} yn agor y ddewislen</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Mae cyffwrdd {0} yn agor y ddewislen</value></data>
 </root>

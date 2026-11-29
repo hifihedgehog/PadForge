@@ -5617,6 +5617,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Управувај со</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физичкиот влез што ја управува означената ќелија додека слојот го држи менито отворено.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Се чита од физичките контролери доделени на овој слот. Слојот го отвора менито, а овој влез го управува. Неговите ќелии одредуваат што дава на излез.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Влезот што го управува ова мени, читан од доделените физички контролери на слотот. Додека „Се отвора со“ е празно, тој го отвора и менито: палката кога ќе се турне над мртвата зона за активирање, допирната табла при допир.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Големина на иконата</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Големина на иконата во однос на нормалната големина на иконите во менито, од 25% до 200%. Бришењето на иконата ја ресетира на 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Го држи поврзувањето на означената ќелија додека се држи „Влез за клик“. Означениот радијален центар може да се изврши додека палката мирува.</value></data>
@@ -6722,6 +6723,19 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ја отвора или затвора тастатурата кога „Се отвора со“ ќе се пушти пред времето на држење. Подолг притисок не прави ништо.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ја отвора или затвора тастатурата кога „Се отвора со“ ќе се притисне три пати во прозорецот за притисок.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ја отвора или затвора тастатурата кога ќе заврши прозорецот за притисок по еден притисок на „Се отвора со“. Втор притисок во прозорецот го откажува тоа.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Кој било влез на уред доделен на овој слот, вклучувајќи гест на допирна табла или ќелија на меню, или два држени заедно. „Се отвора при“ одредува како неговиот притисок го отвора и затвора менито, а „Управувај со“ потоа само ја придвижува означената ќелија. Празно значи дека менито го отвора „Управувај со“.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Туркањето на {0} го отвора менито</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Притискањето на {0} го отвора менито</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Допирот на {0} го отвора менито</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Притисокот на „Се отвора со“ што го отвора или затвора менито.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Го отвора или затвора менито веднаш штом ќе се притисне „Се отвора со“.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Го отвора или затвора менито кога „Се отвора со“ ќе се пушти.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Го отвора менито додека се држи „Се отвора со“ и го затвора кога тој притисок ќе се пушти.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Го отвора или затвора менито откако „Се отвора со“ ќе се држи за времето на држење. Покус притисок не прави ништо.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Го отвора или затвора менито кога „Се отвора со“ ќе се пушти пред времето на држење. Подолг притисок не прави ништо.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Го отвора или затвора менито кога „Се отвора со“ ќе се притисне двапати во прозорецот за притисок.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Го отвора или затвора менито кога „Се отвора со“ ќе се притисне три пати во прозорецот за притисок.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Го отвора или затвора менито кога ќе заврши прозорецот за притисок по еден притисок на „Се отвора со“. Втор притисок во прозорецот го откажува тоа.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Исклучено. Ниту една програма не може да стигне до PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} и {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

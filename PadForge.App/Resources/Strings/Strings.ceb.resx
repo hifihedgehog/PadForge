@@ -3655,6 +3655,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Igiya gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang pisikal nga input nga mogiya sa gi-highlight nga cell samtang ang layer nagpabiling abli niini nga menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gibasa gikan sa pisikal nga mga controller nga na-assign niini nga slot. Ang layer moabli sa menu, ug kini nga input mogiya niini. Ang mga cell niini maoy motino sa iyang output.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input nga mogiya niini nga menu, gibasa gikan sa pisikal nga mga controller nga na-assign sa slot. Samtang walay sulod ang Opens With, moabli usab kini sa menu: ang stick kon iduso lapas sa Engage Deadzone, ang touchpad kon hikapon.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Gidak-on sa icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Gidak-on sa icon kumpara sa normal nga gidak-on sa icon sa menu, gikan 25% hangtod 200%. Ang paghawan sa icon mo-reset niini sa 100%.</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Mag-enable og dugang nga mga button ug motion sensor sa gisuportahang mga Flydigi controller.</value></data>
@@ -5044,4 +5045,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Miaging pad</value></data>
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (samtang gikuptan)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ipakita ang pad sa Touch Controller samtang gikuptan kini nga macro. I-set kini sa panid sa Touch Controller.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagduso sa {0} moabli sa menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpislit sa {0} moabli sa menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang paghikap sa {0} moabli sa menu</value></data>
 </root>

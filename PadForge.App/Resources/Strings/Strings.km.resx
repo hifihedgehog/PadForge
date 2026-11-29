@@ -5269,6 +5269,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ដឹកនាំដោយ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ការបញ្ចូលរូបវន្តដែលដឹកនាំក្រឡាដែលបានរំលេច ខណៈស្រទាប់រក្សាម៉ឺនុយនេះឱ្យបើក។</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>អានពីឧបករណ៍បញ្ជារូបវន្តដែលបានចាត់តាំងទៅរន្ធនេះ។ ស្រទាប់បើកម៉ឺនុយ ហើយការបញ្ចូលនេះដឹកនាំវា។ ក្រឡារបស់ម៉ឺនុយប្រាប់ថាវាបញ្ចេញអ្វី។</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ការបញ្ចូលដែលដឹកនាំម៉ឺនុយនេះ ដែលអានពីឧបករណ៍បញ្ជារូបវន្តដែលបានកំណត់ឱ្យរន្ធ។ ខណៈ «Opens With» នៅទទេ វាក៏បើកម៉ឺនុយដែរ៖ ដងបញ្ជាបើកវានៅពេលរុញលើស «តំបន់ងាប់សម្រាប់បើក» ផ្ទាំងប៉ះបើកវាពេលប៉ះ។</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ទំហំរូបតំណាង</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ទំហំរូបតំណាងធៀបនឹងទំហំរូបតំណាងធម្មតារបស់ម៉ឺនុយ ពី 25% ដល់ 200%។ ការសម្អាតរូបតំណាងកំណត់វាឡើងវិញទៅ 100%។</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>សង្កត់ការភ្ជាប់របស់ក្រឡាដែលបានរំលេចជាប់ ខណៈ «ការបញ្ចូលចុច» ត្រូវបានសង្កត់ជាប់។ កណ្ដាលរង្វង់ដែលបានរំលេចអាចដំណើរការបាន ខណៈដងបញ្ជានៅស្ងៀម។</value></data>
@@ -6290,4 +6291,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ប៉ះ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>លាក់</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ប្ដូរផ្ទាំងបញ្ជា</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>ការរុញ {0} បើកម៉ឺនុយ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>ការចុច {0} បើកម៉ឺនុយ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>ការប៉ះ {0} បើកម៉ឺនុយ</value></data>
 </root>

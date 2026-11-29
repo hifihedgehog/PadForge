@@ -5259,6 +5259,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>جووڵاندن بە</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ئەو تێخراوە فیزیکییەی خانە دیارکراوەکە دەجووڵێنێت لەکاتێکدا چینەکە ئەم مێنیوە کراوە ڕادەگرێت.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>لە کۆنترۆڵەرە فیزیکییەکانی دیاریکراو بۆ ئەم شوێنە دەخوێندرێتەوە. چینەکە مێنیوەکە دەکاتەوە، و ئەم تێخراوە دەیجووڵێنێت. خانەکانی دیاری دەکەن کە چی دەری دەکات.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ئەو تێخراوەی ئەم مێنیوە ئاڕاستە دەکات، کە لە کۆنترۆڵەرە فیزیکییە دراوەکانی ئەم شوێنەوە دەخوێنرێتەوە. کاتێک Opens With بەتاڵە، مێنیوەکەش دەکاتەوە: ستیک کاتێک لە ناوچەی مردووی چالاکبوون تێپەڕێنرا، تاچپاد بە دەستلێدان.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>قەبارەی ئایکۆن</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>قەبارەی ئایکۆن بە بەراورد بە قەبارەی ئاسایی ئایکۆنی مێنیوەکە، لە 25% تا 200%. سڕینەوەی ئایکۆنەکە دەیگەڕێنێتەوە بۆ 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>بەستنەوەی خانە دیارکراوەکە ڕادەگرێت لەکاتێکدا تێخراوی کلیک ڕاگیراوە. ناوەندێکی بازنەیی دیارکراو دەتوانێت کار بکات لەکاتێکدا ستیکەکە لە شوێنی خۆیدایە.</value></data>
@@ -6287,4 +6288,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>تاچ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>شاردنەوە</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>گۆڕینی پاد</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>پاڵنانی {0} مێنیوەکە دەکاتەوە</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>داگرتنی {0} مێنیوەکە دەکاتەوە</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>دەستلێدان لە {0} مێنیوەکە دەکاتەوە</value></data>
 </root>

@@ -5617,6 +5617,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Điều hướng bằng</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Đầu vào vật lý điều hướng ô được tô sáng trong khi lớp giữ menu này mở.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Được đọc từ các tay cầm vật lý đã gán cho khe này. Lớp mở menu, và đầu vào này điều hướng nó. Các ô của menu cho biết menu xuất ra gì.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Đầu vào điều hướng menu này, được đọc từ các tay cầm vật lý đã gán cho khe. Khi Mở bằng để trống, nó cũng mở menu: cần analog khi được đẩy vượt quá Vùng chết kích hoạt, bàn cảm ứng khi được chạm.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Kích thước biểu tượng</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Kích thước biểu tượng so với kích thước biểu tượng bình thường của menu, từ 25% đến 200%. Xóa biểu tượng sẽ đặt lại về 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Giữ phép gán của ô được tô sáng trong khi Đầu vào nhấp được giữ. Ô giữa của vòng tròn đang được tô sáng có thể kích hoạt khi cần analog nghỉ.</value></data>
@@ -6722,6 +6723,19 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Mở hoặc đóng bàn phím khi Mở bằng được thả ra trước thời gian giữ. Nhấn lâu hơn thì không làm gì.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Mở hoặc đóng bàn phím khi Mở bằng được nhấn ba lần trong khoảng thời gian nhấn.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Mở hoặc đóng bàn phím khi khoảng thời gian nhấn kết thúc sau một lần nhấn Mở bằng. Nhấn lần thứ hai trong khoảng đó sẽ hủy.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Mở khi quyết định kiểu nhấn của nó để mở và đóng menu, và Điều hướng bằng khi đó chỉ di chuyển ô được tô sáng. Để trống nghĩa là Điều hướng bằng mở menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Đẩy {0} sẽ mở menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Nhấn {0} sẽ mở menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Chạm {0} sẽ mở menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kiểu nhấn của Mở bằng để mở hoặc đóng menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Mở hoặc đóng menu ngay khi Mở bằng được nhấn.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi Mở bằng được thả ra.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Mở menu trong khi Mở bằng được giữ và đóng nó khi thả ra.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi Mở bằng được giữ đủ thời gian giữ. Nhấn ngắn hơn thì không làm gì.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi Mở bằng được thả ra trước thời gian giữ. Nhấn lâu hơn thì không làm gì.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi Mở bằng được nhấn hai lần trong khoảng thời gian nhấn.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi Mở bằng được nhấn ba lần trong khoảng thời gian nhấn.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi khoảng thời gian nhấn kết thúc sau một lần nhấn Mở bằng. Nhấn lần thứ hai trong khoảng đó sẽ hủy.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Đang tắt. Không chương trình nào truy cập được PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} và {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -5592,6 +5592,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Sturen met</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>De fysieke invoer die de gemarkeerde cel stuurt zolang de laag het menu openhoudt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gelezen van de fysieke controllers die aan dit slot zijn toegewezen. De laag opent het menu en deze invoer stuurt het. De cellen van het menu bepalen wat het uitvoert.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>De invoer die dit menu stuurt, gelezen van de fysieke controllers die aan het slot zijn toegewezen. Zolang Opent met leeg is, opent die invoer ook het menu: een stick wanneer je hem voorbij de activeringsdeadzone duwt, een touchpad bij aanraking.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Pictogramgrootte</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Pictogramgrootte ten opzichte van de normale grootte in het menu, van 25% tot 200%. Het pictogram wissen zet dit terug op 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Houdt de toewijzing van de gemarkeerde cel vast zolang de klikinvoer wordt ingedrukt. Een gemarkeerd radiaal midden kan vuren terwijl de stick in rust is.</value></data>
@@ -6697,6 +6698,19 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Opent of sluit het toetsenbord als Opent met wordt losgelaten vóór de vasthoudtijd. Een langere druk doet niets.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Opent of sluit het toetsenbord als Opent met drie keer binnen het tijdvenster wordt ingedrukt.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Opent of sluit het toetsenbord als het tijdvenster eindigt na één druk op Opent met. Een tweede druk binnen het venster annuleert dit.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan dit slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Opent bij bepaalt hoe die druk het menu opent en sluit, en Sturen met beweegt dan alleen de markering. Leeg betekent dat Sturen met het menu opent.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Het menu opent als je {0} duwt</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Het menu opent als je {0} indrukt</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Het menu opent als je {0} aanraakt</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>De druk op Opent met die het menu opent of sluit.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Opent of sluit het menu zodra Opent met wordt ingedrukt.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Opent of sluit het menu als Opent met wordt losgelaten.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Opent het menu zolang Opent met is ingehouden en sluit het als die druk wordt losgelaten.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Opent of sluit het menu zodra Opent met de vasthoudtijd is ingehouden. Een kortere druk doet niets.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Opent of sluit het menu als Opent met wordt losgelaten vóór de vasthoudtijd. Een langere druk doet niets.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Opent of sluit het menu als Opent met twee keer binnen het tijdvenster wordt ingedrukt.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Opent of sluit het menu als Opent met drie keer binnen het tijdvenster wordt ingedrukt.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Opent of sluit het menu als het tijdvenster eindigt na één druk op Opent met. Een tweede druk binnen het venster annuleert dit.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Uit. Geen enkel programma kan PadForge bereiken.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} en {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

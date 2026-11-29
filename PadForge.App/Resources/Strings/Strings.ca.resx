@@ -5269,6 +5269,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirigeix amb</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L'entrada física que mou la cel·la ressaltada mentre la capa manté aquest menú obert.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Es llegeix dels comandaments físics assignats a aquesta ranura. La capa obre el menú i aquesta entrada el dirigeix. Les seves cel·les indiquen què genera.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L'entrada que dirigeix aquest menú, llegida dels comandaments físics assignats a la ranura. Mentre Opens With és buit, també obre el menú: una palanca quan s'empeny més enllà de la zona morta d'activació, un panell tàctil en tocar-lo.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Mida de la icona</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Mida de la icona respecte a la mida normal de les icones del menú, del 25% al 200%. Si s'esborra la icona, es restableix al 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Manté la vinculació de la cel·la ressaltada mentre es manté premuda l'Entrada de clic. Un centre radial ressaltat es pot activar mentre la palanca és en repòs.</value></data>
@@ -6302,4 +6303,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Tàctil</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Amaga</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Canvia de pad</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Obre el menú en empènyer: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Obre el menú en prémer: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Obre el menú en tocar: {0}</value></data>
 </root>

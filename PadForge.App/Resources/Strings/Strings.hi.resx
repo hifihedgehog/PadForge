@@ -5617,6 +5617,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>इससे चलाएँ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>वह भौतिक इनपुट जो लेयर के इस मेनू को खुला रखने के दौरान हाइलाइट किए गए सेल को चलाता है।</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>इस स्लॉट को असाइन किए गए भौतिक कंट्रोलर से पढ़ा जाता है। लेयर मेनू खोलती है, और यह इनपुट उसे चलाता है। उसके सेल बताते हैं कि वह क्या आउटपुट करता है।</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>वह इनपुट जो इस मेनू को चलाता है, स्लॉट के असाइन किए गए भौतिक कंट्रोलर से पढ़ा जाता है। “इससे खुलता है” खाली होने पर यह मेनू को खोलता भी है: स्टिक सक्रियण डेडज़ोन के पार धकेलने पर, टचपैड छूने पर।</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>आइकन का आकार</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>मेनू के सामान्य आइकन आकार की तुलना में आइकन का आकार, 25% से 200% तक। आइकन साफ़ करने पर यह 100% पर रीसेट हो जाता है।</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>क्लिक इनपुट दबा रहने तक हाइलाइट किए गए सेल की बाइंडिंग को दबाए रखता है। हाइलाइट किया गया रेडियल केंद्र स्टिक के टिके रहने पर भी चल सकता है।</value></data>
@@ -6722,6 +6723,19 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाए रखने के समय से पहले छोड़ने पर कीबोर्ड खुलता या बंद होता है। इससे लंबा दबाना कुछ नहीं करता।</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाने की समय-सीमा के भीतर तीन बार दबाने पर कीबोर्ड खुलता या बंद होता है।</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“इससे खुलता है” को एक बार दबाने के बाद दबाने की समय-सीमा पूरी होते ही कीबोर्ड खुलता या बंद होता है। समय-सीमा के भीतर दूसरी बार दबाने से यह रद्द हो जाता है।</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>इस स्लॉट को सौंपे गए किसी डिवाइस का कोई भी इनपुट, टचपैड जेस्चर या मेनू सेल सहित, या एक साथ दबाए गए दो इनपुट। “इस पर खुलता है” तय करता है कि उसका दबाना मेनू को कैसे खोलता और बंद करता है, और “इससे चलाएँ” तब केवल हाइलाइट को चलाता है। खाली होने पर “इससे चलाएँ” मेनू को खोलता है।</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} को धकेलने पर मेनू खुलता है</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} को दबाने पर मेनू खुलता है</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} को छूने पर मेनू खुलता है</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>“इससे खुलता है” का वह दबाना जो मेनू को खोलता या बंद करता है।</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाते ही मेनू खुलता या बंद होता है।</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>“इससे खुलता है” को छोड़ते ही मेनू खुलता या बंद होता है।</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाए रखने तक मेनू खुला रहता है, और दबाना छोड़ते ही बंद हो जाता है।</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाए रखने का समय पूरा होते ही मेनू खुलता या बंद होता है। इससे छोटा दबाना कुछ नहीं करता।</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाए रखने के समय से पहले छोड़ने पर मेनू खुलता या बंद होता है। इससे लंबा दबाना कुछ नहीं करता।</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाने की समय-सीमा के भीतर दो बार दबाने पर मेनू खुलता या बंद होता है।</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>“इससे खुलता है” को दबाने की समय-सीमा के भीतर तीन बार दबाने पर मेनू खुलता या बंद होता है।</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>“इससे खुलता है” को एक बार दबाने के बाद दबाने की समय-सीमा पूरी होते ही मेनू खुलता या बंद होता है। समय-सीमा के भीतर दूसरी बार दबाने से यह रद्द हो जाता है।</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>बंद। कोई प्रोग्राम PadForge तक नहीं पहुँच सकता।</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} और {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

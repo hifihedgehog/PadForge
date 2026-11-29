@@ -5268,6 +5268,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>მართვა ამით</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ფიზიკური შეყვანა, რომელიც მართავს გამოკვეთილ უჯრედს, სანამ შრე მენიუს ღიად ინარჩუნებს.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>იკითხება ამ სლოტზე მიბმული ფიზიკური კონტროლერებიდან. შრე ხსნის მენიუს, ეს შეყვანა კი მართავს მას. მისი უჯრები განსაზღვრავს, რას გასცემს.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>შეყვანა, რომელიც ამ მენიუს მართავს, იკითხება სლოტზე მიბმული ფიზიკური კონტროლერებიდან. სანამ „Opens With“ ცარიელია, ის მენიუს ხსნის კიდეც: სტიკი, როცა „ჩართვის მკვდარ ზონას“ გადააჭარბებს, ტაჩპედი კი შეხებისას.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ხატულის ზომა</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ხატულის ზომა მენიუს ჩვეულებრივ ხატულასთან შედარებით, 25%-დან 200%-მდე. ხატულის გასუფთავება აბრუნებს 100%-ზე.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ინახავს გამოკვეთილი უჯრედის მიბმას, სანამ დაწკაპუნების შეყვანა დაჭერილია. გამოკვეთილ რადიალურ ცენტრს შეუძლია ჩაირთოს, სანამ სტიკი უძრავია.</value></data>
@@ -6276,4 +6277,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>შეხება</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>დამალვა</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>პადის გადართვა</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>მენიუს ხსნის გადაწევა: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>მენიუს ხსნის დაჭერა: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>მენიუს ხსნის შეხება: {0}</value></data>
 </root>

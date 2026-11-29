@@ -5617,6 +5617,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kendalikan dengan</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input fisik yang mengendalikan sel tersorot selama lapisan menjaga menu ini tetap terbuka.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Dibaca dari kontroler fisik yang ditetapkan ke slot ini. Lapisan membuka menu, dan input ini mengendalikannya. Sel menu menentukan outputnya.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input yang mengendalikan menu ini, dibaca dari kontroler fisik yang ditetapkan ke slot. Selama Dibuka dengan kosong, input ini juga membuka menu: stik saat didorong melewati Zona mati aktivasi, panel sentuh saat disentuh.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ukuran ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ukuran ikon relatif terhadap ukuran ikon normal menu, dari 25% hingga 200%. Menghapus ikon mengatur ulang ukurannya ke 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Menahan ikatan sel tersorot selama Input klik ditahan. Tengah radial yang tersorot dapat terpicu selagi stik diam.</value></data>
@@ -6722,6 +6723,19 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Membuka atau menutup keyboard saat Dibuka dengan dilepas sebelum waktu tahan. Penekanan yang lebih lama tidak melakukan apa pun.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Membuka atau menutup keyboard saat Dibuka dengan ditekan tiga kali dalam jendela penekanan.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Membuka atau menutup keyboard saat jendela penekanan berakhir setelah Dibuka dengan ditekan sekali. Penekanan kedua di dalam jendela membatalkannya.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Dibuka saat menentukan bagaimana penekanannya membuka dan menutup menu, dan Kendalikan dengan hanya menggerakkan sel tersorot. Kosong berarti Kendalikan dengan membuka menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Mendorong {0} membuka menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menekan {0} membuka menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyentuh {0} membuka menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Penekanan Dibuka dengan yang membuka atau menutup menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Membuka atau menutup menu segera setelah Dibuka dengan ditekan.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Membuka atau menutup menu saat Dibuka dengan dilepas.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Membuka menu selama Dibuka dengan ditahan dan menutupnya saat penekanan itu dilepas.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Membuka atau menutup menu setelah Dibuka dengan ditahan selama waktu tahan. Penekanan yang lebih singkat tidak melakukan apa pun.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Membuka atau menutup menu saat Dibuka dengan dilepas sebelum waktu tahan. Penekanan yang lebih lama tidak melakukan apa pun.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Membuka atau menutup menu saat Dibuka dengan ditekan dua kali dalam jendela penekanan.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Membuka atau menutup menu saat Dibuka dengan ditekan tiga kali dalam jendela penekanan.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Membuka atau menutup menu saat jendela penekanan berakhir setelah Dibuka dengan ditekan sekali. Penekanan kedua di dalam jendela membatalkannya.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Nonaktif. Tidak ada program yang dapat menjangkau PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} dan {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

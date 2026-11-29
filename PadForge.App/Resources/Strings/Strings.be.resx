@@ -5617,6 +5617,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Кіраваць праз</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізічны ўвод, які кіруе вылучанай ячэйкай, пакуль слой трымае гэтае меню адкрытым.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Чытаецца з фізічных кантролераў, прызначаных гэтаму слоту. Слой адкрывае меню, а гэты ўвод ім кіруе. Яго ячэйкі вызначаюць, што яно выдае.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Увод, які кіруе гэтым меню, чытаецца з фізічных кантролераў, прызначаных слоту. Пакуль Адкрываецца праз пустое, ён адкрывае і меню: стык, калі яго адхіліць за мёртвую зону ўключэння, сэнсарная панэль пры дотыку.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Памер значка</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Памер значка адносна звычайнага памеру значкоў меню, ад 25% да 200%. Ачыстка значка скідае яго на 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утрымлівае прывязку вылучанай ячэйкі, пакуль утрымліваецца «Увод пстрычкі». Вылучаны цэнтр радыяльнага меню можа спрацаваць, пакуль стык у спакоі.</value></data>
@@ -6722,6 +6723,19 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Адкрывае або закрывае клавіятуру, калі Адкрываецца праз адпушчана раней, чым мінуў час утрымання. Больш доўгі націск нічога не робіць.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Адкрывае або закрывае клавіятуру, калі Адкрываецца праз націснута тройчы ў акне націску.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Адкрывае або закрывае клавіятуру, калі акно націску заканчваецца пасля аднаго націску Адкрываецца праз. Другі націск у акне скасоўвае гэта.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Любы ўвод на прыладзе, прызначанай гэтаму слоту, уключна з жэстам сэнсарнай панэлі або ячэйкай меню, або два ўводы разам. Адкрываецца пры вызначае, як яго націск адкрывае і закрывае меню, а Кіраваць праз тады толькі перамяшчае вылучэнне. Пустое поле значыць, што меню адкрывае Кіраваць праз.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню адкрываецца, калі адхіліць: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню адкрываецца пры націску: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню адкрываецца пры дотыку: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Націск Адкрываецца праз, які адкрывае або закрывае меню.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, як толькі націснута Адкрываецца праз.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі Адкрываецца праз адпушчана.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Адкрывае меню, пакуль Адкрываецца праз утрымліваецца, і закрывае яго, калі націск адпушчаны.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі Адкрываецца праз утрымліваецца на працягу часу ўтрымання. Кароткі націск нічога не робіць.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі Адкрываецца праз адпушчана раней, чым мінуў час утрымання. Больш доўгі націск нічога не робіць.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі Адкрываецца праз націснута двойчы ў акне націску.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі Адкрываецца праз націснута тройчы ў акне націску.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі акно націску заканчваецца пасля аднаго націску Адкрываецца праз. Другі націск у акне скасоўвае гэта.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Выключана. Ніводная праграма не можа дасягнуць PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} і {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

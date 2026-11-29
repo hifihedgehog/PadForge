@@ -5617,6 +5617,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>اس سے چلائیں</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>وہ فزیکل ان پٹ جو نمایاں خانے کو چلاتا ہے جب لیئر اس مینو کو کھلا رکھے۔</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>اس سلاٹ کو تفویض کردہ فزیکل کنٹرولرز سے پڑھا جاتا ہے۔ لیئر مینو کھولتی ہے، اور یہ ان پٹ اسے چلاتا ہے۔ اس کے خانے بتاتے ہیں کہ وہ کیا آؤٹ پٹ کرتا ہے۔</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>وہ ان پٹ جو اس مینو کو چلاتا ہے، اور سلاٹ کو تفویض کردہ فزیکل کنٹرولرز سے پڑھا جاتا ہے۔ جب "اس سے کھلتا ہے" خالی ہو تو یہ مینو کو کھولتا بھی ہے: اسٹک "فعال ہونے کا ڈیڈ زون" سے آگے دھکیلنے پر، ٹچ پیڈ چھونے پر۔</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>آئیکن کا سائز</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>مینو کے عام آئیکن سائز کے لحاظ سے آئیکن کا سائز، 25% سے 200% تک۔ آئیکن صاف کرنے پر یہ 100% پر ری سیٹ ہو جاتا ہے۔</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>جب تک کلک ان پٹ دبا ہو، نمایاں خانے کی بائنڈنگ دبائے رکھتا ہے۔ نمایاں ریڈیل مرکز اسٹک کے ساکن ہونے پر بھی چل سکتا ہے۔</value></data>
@@ -6722,6 +6723,19 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبائے رکھنے کے وقت سے پہلے چھوڑ دیا جائے تو کی بورڈ کھلتا یا بند ہوتا ہے۔ اس سے زیادہ دیر دبانے پر کچھ نہیں ہوتا۔</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبانے کی مہلت کے اندر تین بار دبایا جائے تو کی بورڈ کھلتا یا بند ہوتا ہے۔</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>"اس سے کھلتا ہے" کو ایک بار دبانے کے بعد جب دبانے کی مہلت ختم ہو تو کی بورڈ کھلتا یا بند ہوتا ہے۔ مہلت کے اندر دوسری بار دبانے سے یہ منسوخ ہو جاتا ہے۔</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ "اس پر کھلتا ہے" طے کرتا ہے کہ اس کا دبانا مینو کو کیسے کھولتا اور بند کرتا ہے، اور "اس سے چلائیں" پھر صرف نمایاں خانے کو حرکت دیتا ہے۔ خالی کا مطلب ہے "اس سے چلائیں" مینو کو کھولتا ہے۔</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} کو دھکیلنے سے مینو کھلتا ہے</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} کو دبانے سے مینو کھلتا ہے</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} کو چھونے سے مینو کھلتا ہے</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>"اس سے کھلتا ہے" کا وہ دبانا جو مینو کو کھولتا یا بند کرتا ہے۔</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>جیسے ہی "اس سے کھلتا ہے" کو دبایا جائے، مینو کھلتا یا بند ہوتا ہے۔</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو چھوڑا جائے تو مینو کھلتا یا بند ہوتا ہے۔</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>جب تک "اس سے کھلتا ہے" دبا رہے، مینو کھلا رہتا ہے اور دبانا چھوڑنے پر بند ہو جاتا ہے۔</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبائے رکھنے کے وقت تک دبایا جائے تو مینو کھلتا یا بند ہوتا ہے۔ اس سے مختصر دبانے پر کچھ نہیں ہوتا۔</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبائے رکھنے کے وقت سے پہلے چھوڑ دیا جائے تو مینو کھلتا یا بند ہوتا ہے۔ اس سے زیادہ دیر دبانے پر کچھ نہیں ہوتا۔</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبانے کی مہلت کے اندر دو بار دبایا جائے تو مینو کھلتا یا بند ہوتا ہے۔</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبانے کی مہلت کے اندر تین بار دبایا جائے تو مینو کھلتا یا بند ہوتا ہے۔</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>"اس سے کھلتا ہے" کو ایک بار دبانے کے بعد جب دبانے کی مہلت ختم ہو تو مینو کھلتا یا بند ہوتا ہے۔ مہلت کے اندر دوسری بار دبانے سے یہ منسوخ ہو جاتا ہے۔</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>آف۔ کوئی پروگرام PadForge تک نہیں پہنچ سکتا۔</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} اور {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}، {1}</value></data>

@@ -5572,6 +5572,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>조작 입력</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>레이어가 메뉴를 열어 두는 동안 강조된 셀을 조작하는 물리 입력입니다.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>이 슬롯에 할당된 물리 컨트롤러에서 읽습니다. 레이어가 메뉴를 열고 이 입력이 조작합니다. 출력은 메뉴의 셀이 결정합니다.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>이 메뉴를 조작하는 입력으로, 슬롯에 할당된 실제 컨트롤러에서 읽습니다. 여는 입력이 비어 있으면 메뉴도 엽니다. 스틱은 활성화 데드존을 넘어 기울이면, 터치패드는 터치하면 열립니다.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>아이콘 크기</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>메뉴 기본 아이콘 크기에 대한 비율로, 25%에서 200%까지. 아이콘을 지우면 100%로 되돌아갑니다.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>클릭 입력을 누르고 있는 동안 강조된 셀의 바인딩을 유지합니다. 스틱이 중앙에 있을 때 강조된 원형 중심도 발동할 수 있습니다.</value></data>
@@ -6677,6 +6678,19 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>유지 시간 전에 여는 입력에서 손을 떼면 키보드를 열거나 닫습니다. 더 길게 누르면 아무 일도 일어나지 않습니다.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>연속 누르기 시간 안에 여는 입력을 세 번 누르면 키보드를 열거나 닫습니다.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>여는 입력을 한 번 누르고 연속 누르기 시간이 끝나면 키보드를 열거나 닫습니다. 그 시간 안에 두 번째로 누르면 취소됩니다.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>이 슬롯에 할당된 장치의 입력 하나(터치패드 제스처나 메뉴 셀 포함) 또는 동시에 누른 입력 두 개입니다. 여는 방식이 이 입력을 누르는 방식으로 메뉴를 열고 닫을지 정하며, 조작 입력은 강조된 셀만 움직입니다. 비워 두면 조작 입력이 메뉴를 엽니다.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} 밀면 메뉴가 열립니다</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} 누르면 메뉴가 열립니다</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} 터치하면 메뉴가 열립니다</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>메뉴를 열거나 닫는 여는 입력의 누르기 방식입니다.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>여는 입력을 누르는 즉시 메뉴를 열거나 닫습니다.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>여는 입력에서 손을 뗄 때 메뉴를 열거나 닫습니다.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>여는 입력을 누르고 있는 동안 메뉴를 열고, 뗄 때 닫습니다.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>여는 입력을 유지 시간 동안 누르고 있으면 메뉴를 열거나 닫습니다. 더 짧게 누르면 아무 일도 일어나지 않습니다.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>유지 시간 전에 여는 입력에서 손을 떼면 메뉴를 열거나 닫습니다. 더 길게 누르면 아무 일도 일어나지 않습니다.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>연속 누르기 시간 안에 여는 입력을 두 번 누르면 메뉴를 열거나 닫습니다.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>연속 누르기 시간 안에 여는 입력을 세 번 누르면 메뉴를 열거나 닫습니다.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>여는 입력을 한 번 누르고 연속 누르기 시간이 끝나면 메뉴를 열거나 닫습니다. 그 시간 안에 두 번째로 누르면 취소됩니다.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>꺼짐. 어떤 프로그램도 PadForge에 접근할 수 없습니다.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} 및 {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

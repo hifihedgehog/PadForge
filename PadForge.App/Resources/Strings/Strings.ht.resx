@@ -4297,6 +4297,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirije ak</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Antre fizik ki dirije selil ki an evidans lan pandan kouch la kenbe meni sa a louvri.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Li soti nan kontwolè fizik ki atribiye ak plas sa a. Kouch la louvri meni an, epi antre sa a dirije l. Se selil li yo ki di sa li voye.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Antre ki dirije meni sa a, li soti nan kontwolè fizik ki atribiye ak plas sa a. Pandan Opens With vid, li louvri meni an tou: yon stick lè ou pouse l pi lwen pase Engage Deadzone, yon touchpad lè ou manyen l.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Gwosè ikòn</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Gwosè ikòn lan konpare ak gwosè ikòn nòmal meni an, soti 25% rive 200%. Lè w efase ikòn lan, li tounen 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Kenbe asiyasyon selil ki an evidans lan pandan w ap kenbe Antre klik la. Yon sant radyal ki an evidans ka deklanche pandan stick la an repo.</value></data>
@@ -5593,4 +5594,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anvan</value></data>
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (pandan w kenbe)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Montre pad Touch Controller la pandan w kenbe makwo sa a. Konfigire l nan paj Touch Controller la.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Si ou pouse {0}, meni an louvri</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Si ou peze {0}, meni an louvri</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Si ou manyen {0}, meni an louvri</value></data>
 </root>

@@ -5617,6 +5617,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Řídit pomocí</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fyzický vstup, který řídí zvýrazněnou buňku, dokud vrstva drží tuto nabídku otevřenou.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Čte se z fyzických ovladačů přiřazených k tomuto slotu. Nabídku otevírá vrstva a tento vstup ji řídí. Výstup nabídky určují její buňky.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Vstup, který tuto nabídku řídí, čtený z fyzických ovladačů přiřazených ke slotu. Dokud je „Otevírá se pomocí“ prázdné, nabídku také otevírá: páčka po vychýlení za Aktivační mrtvou zónu, touchpad při dotyku.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Velikost ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Velikost ikony vůči běžné velikosti ikon nabídky, od 25 % do 200 %. Vymazáním ikony se resetuje na 100 %.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Drží vazbu zvýrazněné buňky, dokud je držený Vstup kliknutí. Zvýrazněný střed radiální nabídky se může spustit, i když je páčka v klidu.</value></data>
@@ -6722,6 +6723,19 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Otevře nebo zavře klávesnici, když je „Otevírá se pomocí“ uvolněno před uplynutím doby podržení. Delší stisk nic neudělá.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Otevře nebo zavře klávesnici, když je „Otevírá se pomocí“ stisknuto třikrát v časovém okně stisku.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Otevře nebo zavře klávesnici, když skončí časové okno stisku po jednom stisku „Otevírá se pomocí“. Druhý stisk uvnitř okna to zruší.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Libovolný vstup na zařízení přiřazeném k tomuto slotu, včetně gesta touchpadu nebo buňky nabídky, nebo dva držené současně. „Otevírá se při“ určuje, jak jeho stisk nabídku otevírá a zavírá, a „Řídit pomocí“ pak jen posouvá zvýraznění. Prázdné pole znamená, že nabídku otevírá „Řídit pomocí“.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Vychýlením otevřete nabídku: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Stiskem otevřete nabídku: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Dotykem otevřete nabídku: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Stisk vstupu „Otevírá se pomocí“, který nabídku otevře nebo zavře.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, jakmile je „Otevírá se pomocí“ stisknuto.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, když je „Otevírá se pomocí“ uvolněno.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Otevře nabídku, dokud je „Otevírá se pomocí“ drženo, a zavře ji, když je stisk uvolněn.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, jakmile je „Otevírá se pomocí“ podrženo po dobu podržení. Kratší stisk nic neudělá.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, když je „Otevírá se pomocí“ uvolněno před uplynutím doby podržení. Delší stisk nic neudělá.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, když je „Otevírá se pomocí“ stisknuto dvakrát v časovém okně stisku.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, když je „Otevírá se pomocí“ stisknuto třikrát v časovém okně stisku.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, když skončí časové okno stisku po jednom stisku „Otevírá se pomocí“. Druhý stisk uvnitř okna to zruší.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Vypnuto. K programu PadForge se nedostane žádný program.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} a {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

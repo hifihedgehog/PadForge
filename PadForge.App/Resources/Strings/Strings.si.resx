@@ -5229,6 +5229,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>හසුරුවන ආදානය</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ස්ථරය මෙම මෙනුව විවෘතව තබා ඇති අතරතුර උද්දීපිත කොටුව හසුරුවන භෞතික ආදානය.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති භෞතික පාලකවලින් කියවේ. ස්ථරය මෙනුව විවෘත කරන අතර, මෙම ආදානය එය හසුරුවයි. එය ප්‍රතිදානය කරන දේ එහි කොටු පවසයි.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>මෙම මෙනුව හසුරුවන ආදානය, ස්ලොට් එකට පවරා ඇති භෞතික පාලකවලින් කියවයි. Opens With හිස්ව ඇති අතරතුර, එය මෙනුවද විවෘත කරයි: ස්ටික් එකක් සක්‍රිය කිරීමේ ඩෙඩ්සෝන් පසු කර තල්ලු කළ විට, ටච්පෑඩ් එකක් ස්පර්ශයේදී.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>අයිකන ප්‍රමාණය</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>මෙනුවේ සාමාන්‍ය අයිකන ප්‍රමාණයට සාපේක්ෂව අයිකන ප්‍රමාණය, 25% සිට 200% දක්වා. අයිකනය ඉවත් කිරීමෙන් එය 100% වෙත යළි සැකසේ.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>"ක්ලික් ආදානය" ඔබාගෙන සිටින අතරතුර උද්දීපිත කොටුවේ බැඳීම රඳවා තබයි. ස්ටික් එක නිශ්චලව ඇති විට උද්දීපිත රේඩියල් මධ්‍යයක් ක්‍රියාත්මක විය හැක.</value></data>
@@ -6251,4 +6252,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ස්පර්ශ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>සඟවන්න</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>පෑඩ් මාරු කරන්න</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} තල්ලු කිරීමෙන් මෙනුව විවෘත වේ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} එබීමෙන් මෙනුව විවෘත වේ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ස්පර්ශ කිරීමෙන් මෙනුව විවෘත වේ</value></data>
 </root>

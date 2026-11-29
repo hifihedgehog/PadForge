@@ -5269,6 +5269,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kemudi Dengan</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input fizikal yang mengemudi sel tersorot semasa lapisan mengekalkan menu ini terbuka.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Dibaca daripada pengawal fizikal yang diumpukkan kepada slot ini. Lapisan membuka menu, dan input ini mengemudikannya. Sel menu menyatakan apa yang dikeluarkannya.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input yang mengemudi menu ini, dibaca daripada pengawal fizikal yang ditetapkan kepada slot. Semasa Opens With kosong, input ini turut membuka menu: kayu bedik apabila ditolak melepasi Zon Mati Penglibatan, pad sentuh apabila disentuh.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Saiz Ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Saiz ikon berbanding saiz ikon biasa menu, dari 25% hingga 200%. Mengosongkan ikon menetapkannya semula kepada 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Menahan ikatan sel tersorot semasa Input Klik ditahan. Pusat jejari yang tersorot boleh mencetus semasa kayu bedik berehat.</value></data>
@@ -6291,4 +6292,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Sentuh</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Sembunyi</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Tukar Pad</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menolak {0} membuka menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menekan {0} membuka menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyentuh {0} membuka menu</value></data>
 </root>

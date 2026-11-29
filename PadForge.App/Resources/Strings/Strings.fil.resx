@@ -5068,6 +5068,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ituro Gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang pisikal na input na nagtuturo sa naka-highlight na cell habang pinananatiling bukas ng layer ang menu na ito.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Binabasa mula sa mga pisikal na controller na naka-assign sa slot na ito. Binubuksan ng layer ang menu, at ang input na ito ang nagtuturo rito. Sinasabi ng mga cell nito kung ano ang inilalabas ng menu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input na nagtuturo sa menu na ito, binabasa mula sa mga nakatalagang pisikal na controller ng slot. Kapag walang laman ang Opens With, binubuksan din nito ang menu: ang stick kapag itinulak nang lampas sa Engage Deadzone, ang touchpad sa pagdampi.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Laki ng Icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Laki ng icon kaugnay ng karaniwang laki ng icon ng menu, mula 25% hanggang 200%. Ang pag-clear ng icon ay nagre-reset nito sa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hinahawakan ang binding ng naka-highlight na cell habang hawak ang Click Input. Ang naka-highlight na radial center ay maaaring mag-fire habang nakapahinga ang stick.</value></data>
@@ -6101,4 +6102,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Itago</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Palitan ang Pad</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagtulak sa {0} ay nagbubukas ng menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpindot sa {0} ay nagbubukas ng menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang pagdampi sa {0} ay nagbubukas ng menu</value></data>
 </root>

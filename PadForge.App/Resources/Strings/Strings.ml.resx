@@ -5238,6 +5238,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ഇതുകൊണ്ട് നയിക്കുക</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ലെയർ ഈ മെനു തുറന്നുവയ്ക്കുമ്പോൾ ഹൈലൈറ്റ് ചെയ്ത സെല്ലിനെ നയിക്കുന്ന ഫിസിക്കൽ ഇൻപുട്ട്.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിലേക്ക് അസൈൻ ചെയ്ത ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. ലെയർ മെനു തുറക്കുന്നു, ഈ ഇൻപുട്ട് അതിനെ നയിക്കുന്നു. അത് എന്ത് ഔട്ട്പുട്ട് ചെയ്യുന്നുവെന്ന് അതിന്റെ സെല്ലുകൾ പറയുന്നു.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ഈ മെനുവിനെ നയിക്കുന്ന ഇൻപുട്ട്, സ്ലോട്ടിന് നൽകിയ ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. Opens With ശൂന്യമായിരിക്കുമ്പോൾ ഇത് മെനു തുറക്കുകയും ചെയ്യുന്നു: സ്റ്റിക്ക് ഇടപഴകൽ ഡെഡ് സോൺ കടന്ന് തള്ളുമ്പോൾ, ടച്ച്പാഡ് സ്പർശിക്കുമ്പോൾ.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ഐക്കൺ വലുപ്പം</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>മെനുവിന്റെ സാധാരണ ഐക്കൺ വലുപ്പത്തിനെ അപേക്ഷിച്ചുള്ള ഐക്കൺ വലുപ്പം, 25% മുതൽ 200% വരെ. ഐക്കൺ മായ്ച്ചാൽ ഇത് 100% ആയി പുനഃസജ്ജമാകും.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ക്ലിക്ക് ഇൻപുട്ട് അമർത്തിപ്പിടിച്ചിരിക്കുന്നിടത്തോളം ഹൈലൈറ്റ് ചെയ്ത സെല്ലിന്റെ ബൈൻഡിംഗ് അമർത്തിപ്പിടിക്കുന്നു. സ്റ്റിക്ക് വിശ്രമത്തിലായിരിക്കുമ്പോഴും ഹൈലൈറ്റ് ചെയ്ത റേഡിയൽ കേന്ദ്രം പ്രവർത്തിക്കാം.</value></data>
@@ -6260,4 +6261,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ടച്ച്</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>മറയ്ക്കുക</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>പാഡ് മാറ്റുക</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} തള്ളുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} അമർത്തുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} സ്പർശിക്കുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
 </root>

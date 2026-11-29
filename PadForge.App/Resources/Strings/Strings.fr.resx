@@ -5572,6 +5572,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Diriger avec</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L'entrée physique qui dirige la cellule en surbrillance tant que le calque garde le menu ouvert.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lu depuis les manettes physiques assignées à cet emplacement. Le calque ouvre le menu, et cette entrée le dirige. Ses cellules indiquent ce qu'il émet.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L'entrée qui dirige ce menu, lue sur les manettes physiques assignées à l'emplacement. Tant que S'ouvre avec est vide, elle ouvre aussi le menu : un stick quand on le pousse au-delà de la zone morte d'activation, un pavé tactile au toucher.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Taille de l'icône</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Taille de l'icône par rapport à la taille normale du menu, de 25 % à 200 %. Effacer l'icône la rétablit à 100 %.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Maintient l'affectation de la cellule en surbrillance tant que l'entrée de clic est maintenue. Un centre radial en surbrillance peut se déclencher pendant que le stick est au repos.</value></data>
@@ -6677,6 +6678,19 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ouvre ou ferme le clavier quand S'ouvre avec est relâché avant la durée de maintien. Un appui plus long ne fait rien.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ouvre ou ferme le clavier quand S'ouvre avec est appuyé trois fois dans la fenêtre d'appui.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ouvre ou ferme le clavier quand la fenêtre d'appui se termine après un seul appui sur S'ouvre avec. Un second appui dans la fenêtre l'annule.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>N'importe quelle entrée d'un appareil assigné à cet emplacement, y compris un geste du pavé tactile ou une case de menu, ou deux maintenues ensemble. S'ouvre sur décide comment son appui ouvre et ferme le menu, et Diriger avec ne fait alors que déplacer la surbrillance. Vide : Diriger avec ouvre le menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Pousser {0} ouvre le menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Appuyer sur {0} ouvre le menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Toucher {0} ouvre le menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>L'appui sur S'ouvre avec qui ouvre ou ferme le menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu dès que S'ouvre avec est appuyé.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu quand S'ouvre avec est relâché.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ouvre le menu tant que S'ouvre avec est maintenu et le ferme quand cet appui est relâché.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu quand S'ouvre avec est maintenu pendant la durée de maintien. Un appui plus court ne fait rien.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu quand S'ouvre avec est relâché avant la durée de maintien. Un appui plus long ne fait rien.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu quand S'ouvre avec est appuyé deux fois dans la fenêtre d'appui.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu quand S'ouvre avec est appuyé trois fois dans la fenêtre d'appui.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ouvre ou ferme le menu quand la fenêtre d'appui se termine après un seul appui sur S'ouvre avec. Un second appui dans la fenêtre l'annule.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Désactivé. Aucun programme ne peut joindre PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} et {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

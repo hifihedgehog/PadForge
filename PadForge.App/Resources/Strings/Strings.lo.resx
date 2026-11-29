@@ -5254,6 +5254,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ບັງຄັບດ້ວຍ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ອິນພຸດທາງກາຍະພາບທີ່ບັງຄັບເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ຊັ້ນເປີດເມນູນີ້ຄ້າງໄວ້</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຊັ້ນເປັນຕົວເປີດເມນູ ແລະ ອິນພຸດນີ້ເປັນຕົວບັງຄັບມັນ. ເຊວຂອງມັນບອກວ່າມັນສົ່ງອອກຫຍັງ.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ອິນພຸດທີ່ບັງຄັບເມນູນີ້, ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຂະນະທີ່ Opens With ຫວ່າງຢູ່, ມັນຍັງເປີດເມນູນຳ: ສະຕິກເມື່ອດັນເກີນ ເດດໂຊນເປີດ, ທັດແພດເມື່ອສຳຜັດ.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ຂະໜາດໄອຄອນ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ຂະໜາດໄອຄອນທຽບກັບຂະໜາດປົກກະຕິຂອງເມນູ ຈາກ 25% ຫາ 200% ການລຶບໄອຄອນຈະຄືນຄ່າເປັນ 100%</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ກົດຄ້າງການຜູກຂອງເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ກົດຄ້າງ “ອິນພຸດຄລິກ” ຈຸດກາງຂອງເມນູວົງມົນທີ່ຖືກເນັ້ນສາມາດເຮັດວຽກໄດ້ໃນຂະນະທີ່ສະຕິກຢູ່ກັບທີ່</value></data>
@@ -6275,4 +6276,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ສຳຜັດ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ເຊື່ອງ</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ສະຫຼັບແພດ</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>ການດັນ {0} ຈະເປີດເມນູ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>ການກົດ {0} ຈະເປີດເມນູ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>ການສຳຜັດ {0} ຈະເປີດເມນູ</value></data>
 </root>

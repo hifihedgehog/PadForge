@@ -5220,6 +5220,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Drejto me</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Hyrja fizike që drejton qelizën e theksuar ndërsa shtresa e mban këtë meny të hapur.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lexohet nga kontrolluesit fizikë të caktuar në këtë slot. Shtresa e hap menynë dhe kjo hyrje e drejton atë. Qelizat e saj tregojnë çfarë jep ajo.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Hyrja që drejton këtë meny, e lexuar nga kontrolluesit fizikë të caktuar për slotin. Kur „Opens With“ është bosh, ajo e hap menynë gjithashtu: një levë kur shtyhet përtej „Zonë e vdekur e aktivizimit“, një touchpad me prekje.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Madhësia e ikonës</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Madhësia e ikonës në raport me madhësinë normale të ikonës së menysë, nga 25% në 200%. Pastrimi i ikonës e rikthen në 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mban lidhjen e qelizës së theksuar ndërsa mbahet Hyrja e klikimit. Qendra e theksuar e një menyje radiale mund të aktivizohet ndërsa leva është në prehje.</value></data>
@@ -6239,4 +6240,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Prekje</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fshih</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Ndërro padin</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menyja hapet kur shtyhet: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menyja hapet kur shtypet: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyja hapet kur preket: {0}</value></data>
 </root>

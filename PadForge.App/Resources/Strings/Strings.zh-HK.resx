@@ -5617,6 +5617,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操控輸入</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>層保持此選單開啟期間，用來操控醒目提示格子的實體輸入。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>從指派到此插槽的實體控制器讀取。層負責開啟選單，而此輸入負責操控。選單的格子決定其輸出。</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>用來操控此選單的輸入，從指派到插槽的實體控制器讀取。「開啟方式」留空時，它亦會開啟選單：搖桿推過啟動死區時，或觸控板一經觸碰。</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>圖示大小</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>相對於選單正常圖示大小的圖示大小，由 25% 至 200%。清除圖示會把它重設為 100%。</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>按住「點擊輸入」期間，保持醒目提示格子的綁定。搖桿靜止時，醒目提示的徑向中央格亦可觸發。</value></data>
@@ -6722,6 +6723,19 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>在按住時間之前放開「開啟方式」，便會開啟或關閉鍵盤。較長的按壓不會有任何作用。</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>在按下時限內按三次「開啟方式」，便會開啟或關閉鍵盤。</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>按一次「開啟方式」後，按下時限結束時便會開啟或關閉鍵盤。時限內再按第二次則會取消。</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任何裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。「開啟時機」決定其按壓如何開啟和關閉選單，而「操控輸入」則只移動醒目提示。留空表示由「操控輸入」開啟選單。</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>推動{0}便會開啟選單</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>按下{0}便會開啟選單</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>觸碰{0}便會開啟選單</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>按下「開啟方式」的哪種按法會開啟或關閉選單。</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>一按下「開啟方式」，便會開啟或關閉選單。</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>放開「開啟方式」時，便會開啟或關閉選單。</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>按住「開啟方式」期間開啟選單，放開該按壓時關閉選單。</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>按住「開啟方式」達到按住時間後，開啟或關閉選單。較短的按壓不會有任何作用。</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>在按住時間之前放開「開啟方式」，便會開啟或關閉選單。較長的按壓不會有任何作用。</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>在按下時限內按兩次「開啟方式」，便會開啟或關閉選單。</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>在按下時限內按三次「開啟方式」，便會開啟或關閉選單。</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>按一次「開啟方式」後，按下時限結束時便會開啟或關閉選單。時限內再按第二次則會取消。</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>關。沒有程式可以連到 PadForge。</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0}和{1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}、{1}</value></data>

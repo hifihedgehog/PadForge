@@ -5572,6 +5572,7 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirigir con</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>La entrada física que dirige la celda resaltada mientras la capa mantiene el menú abierto.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Se lee de los mandos físicos asignados a esta ranura. La capa abre el menú y esta entrada lo dirige. Sus celdas indican lo que emite.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>La entrada que dirige este menú, leída de los mandos físicos asignados a la ranura. Mientras Se abre con está vacío, también abre el menú: un stick al empujarlo más allá de la zona muerta de activación, un panel táctil al tocarlo.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Tamaño del icono</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Tamaño del icono relativo al tamaño normal del menú, del 25 % al 200 %. Quitar el icono lo restablece al 100 %.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mantiene la asignación de la celda resaltada mientras se mantiene la entrada de clic. Un centro radial resaltado puede disparar mientras el stick descansa.</value></data>
@@ -6677,6 +6678,19 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Abre o cierra el teclado cuando Se abre con se suelta antes del tiempo de retención. Una pulsación más larga no hace nada.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre o cierra el teclado cuando Se abre con se pulsa tres veces dentro de la ventana de pulsación.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Abre o cierra el teclado cuando termina la ventana de pulsación tras una pulsación de Se abre con. Una segunda pulsación dentro de la ventana la cancela.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Cualquier entrada de un dispositivo asignado a este slot, incluidos un gesto del touchpad o una celda de menú, o dos mantenidas a la vez. Se abre al decide cómo su pulsación abre y cierra el menú, y Dirigir con solo mueve la celda resaltada. Vacío significa que Dirigir con abre el menú.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Empujar {0} abre el menú</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Pulsar {0} abre el menú</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tocar {0} abre el menú</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>La pulsación de Se abre con que abre o cierra el menú.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Abre o cierra el menú en cuanto se pulsa Se abre con.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Abre o cierra el menú cuando se suelta Se abre con.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Abre el menú mientras se mantiene Se abre con y lo cierra cuando se suelta.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Abre o cierra el menú cuando Se abre con se mantiene durante el tiempo de retención. Una pulsación más corta no hace nada.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Abre o cierra el menú cuando Se abre con se suelta antes del tiempo de retención. Una pulsación más larga no hace nada.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Abre o cierra el menú cuando Se abre con se pulsa dos veces dentro de la ventana de pulsación.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre o cierra el menú cuando Se abre con se pulsa tres veces dentro de la ventana de pulsación.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Abre o cierra el menú cuando termina la ventana de pulsación tras una pulsación de Se abre con. Una segunda pulsación dentro de la ventana la cancela.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Desactivada. Ningún programa puede acceder a PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} y {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

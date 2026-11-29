@@ -5572,6 +5572,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steuern mit</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Die physische Eingabe, die die hervorgehobene Zelle steuert, während die Ebene das Menü offen hält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Wird von den diesem Slot zugewiesenen physischen Controllern gelesen. Die Ebene öffnet das Menü, und diese Eingabe steuert es. Seine Felder legen fest, was es ausgibt.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Die Eingabe, die dieses Menü steuert, gelesen von den dem Slot zugewiesenen physischen Controllern. Solange „Öffnet mit“ leer ist, öffnet sie das Menü ebenfalls: ein Stick beim Auslenken über die Aktivierungs-Deadzone hinaus, ein Touchpad bei Berührung.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Symbolgröße</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Symbolgröße relativ zur normalen Symbolgröße des Menüs, von 25 % bis 200 %. Das Entfernen des Symbols setzt sie auf 100 % zurück.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hält die Belegung der hervorgehobenen Zelle, solange die Klick-Eingabe gehalten wird. Eine hervorgehobene Radialmitte kann auslösen, während der Stick ruht.</value></data>
@@ -6677,6 +6678,19 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Öffnet oder schließt die Tastatur, wenn „Öffnet mit“ vor Ablauf der Haltezeit losgelassen wird. Ein längerer Druck bewirkt nichts.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Öffnet oder schließt die Tastatur, wenn „Öffnet mit“ innerhalb des Zeitfensters dreimal gedrückt wird.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Öffnet oder schließt die Tastatur, wenn das Zeitfenster nach einem Druck auf „Öffnet mit“ endet. Ein zweiter Druck innerhalb des Zeitfensters bricht es ab.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. „Öffnet bei“ legt fest, wie ihr Druck das Menü öffnet und schließt, und „Steuern mit“ bewegt dann nur die Hervorhebung. Leer bedeutet, dass „Steuern mit“ das Menü öffnet.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} auslenken öffnet das Menü</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} drücken öffnet das Menü</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} berühren öffnet das Menü</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Der Druck auf „Öffnet mit“, der das Menü öffnet oder schließt.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, sobald „Öffnet mit“ gedrückt wird.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, wenn „Öffnet mit“ losgelassen wird.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Öffnet das Menü, solange „Öffnet mit“ gehalten wird, und schließt es, wenn der Druck losgelassen wird.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, sobald „Öffnet mit“ für die Haltezeit gehalten wird. Ein kürzerer Druck bewirkt nichts.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, wenn „Öffnet mit“ vor Ablauf der Haltezeit losgelassen wird. Ein längerer Druck bewirkt nichts.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, wenn „Öffnet mit“ innerhalb des Zeitfensters zweimal gedrückt wird.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, wenn „Öffnet mit“ innerhalb des Zeitfensters dreimal gedrückt wird.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, wenn das Zeitfenster nach einem Druck auf „Öffnet mit“ endet. Ein zweiter Druck innerhalb des Zeitfensters bricht es ab.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Aus. Kein Programm kann PadForge erreichen.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} und {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

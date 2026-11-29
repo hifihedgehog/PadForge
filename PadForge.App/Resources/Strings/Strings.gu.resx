@@ -5263,6 +5263,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>આનાથી દોરો</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>લેયર આ મેનૂ ખુલ્લું રાખે ત્યારે હાઇલાઇટ કરેલા સેલને દોરતું ભૌતિક ઇનપુટ.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>આ સ્લોટને અસાઇન કરેલા ભૌતિક કંટ્રોલરમાંથી વાંચે છે. લેયર મેનૂ ખોલે છે, અને આ ઇનપુટ તેને દોરે છે. તેના સેલ જણાવે છે કે તે શું આઉટપુટ કરે છે.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>આ મેનૂને દોરતું ઇનપુટ, સ્લોટને સોંપેલા ભૌતિક કંટ્રોલરમાંથી વંચાય છે. Opens With ખાલી હોય ત્યારે તે મેનૂ પણ ખોલે છે: સ્ટિક સક્રિય ડેડઝોનથી આગળ ધકેલાય ત્યારે, ટચપેડ સ્પર્શ પર.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>આઇકનનું કદ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>મેનૂના સામાન્ય આઇકન કદની સરખામણીમાં આઇકનનું કદ, 25% થી 200%. આઇકન સાફ કરવાથી તે 100% પર રીસેટ થાય છે.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ક્લિક ઇનપુટ પકડી રાખ્યો હોય ત્યાં સુધી હાઇલાઇટ કરેલા સેલનું બાઇન્ડિંગ પકડી રાખે છે. હાઇલાઇટ કરેલ રેડિયલ કેન્દ્ર સ્ટિક સ્થિર હોય ત્યારે પણ ચાલી શકે છે.</value></data>
@@ -6285,4 +6286,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ટચ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>છુપાવો</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>પૅડ બદલો</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ધકેલવાથી મેનૂ ખુલે છે</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} દબાવવાથી મેનૂ ખુલે છે</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} સ્પર્શવાથી મેનૂ ખુલે છે</value></data>
 </root>

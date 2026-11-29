@@ -5617,6 +5617,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>सार्ने इनपुट</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>लेयरले यो मेनु खुला राख्दा हाइलाइट गरिएको सेल सार्ने भौतिक इनपुट।</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>यो स्लटमा असाइन गरिएका भौतिक कन्ट्रोलरहरूबाट पढिन्छ। लेयरले मेनु खोल्छ, र यो इनपुटले यसलाई सार्छ। यसले के आउटपुट दिन्छ भनेर यसका सेलहरूले बताउँछन्।</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>यो मेनु सार्ने इनपुट, स्लटमा तोकिएका भौतिक कन्ट्रोलरहरूबाट पढिन्छ। "खोल्ने इनपुट" खाली हुँदा यसले मेनु पनि खोल्छ: स्टिकले सक्रियता डेडजोनभन्दा पर धकेलिँदा, टचप्याडले छुँदा।</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>आइकनको आकार</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>मेनुको सामान्य आइकन आकारको तुलनामा आइकनको आकार, 25% देखि 200% सम्म। आइकन हटाउँदा यो 100% मा रिसेट हुन्छ।</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>"क्लिक इनपुट" थिचिराखिएसम्म हाइलाइट गरिएको सेलको बाइन्डिङ थिचिराख्छ। स्टिक विश्राममा हुँदा पनि हाइलाइट गरिएको रेडियल केन्द्र सक्रिय हुन सक्छ।</value></data>
@@ -6722,6 +6723,19 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" थिचिराख्ने समयभन्दा पहिले छोडिँदा किबोर्ड खोल्छ वा बन्द गर्छ। त्योभन्दा लामो थिचाइले केही गर्दैन।</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>थिचाइ अवधिभित्र "खोल्ने इनपुट" तीन पटक थिचिँदा किबोर्ड खोल्छ वा बन्द गर्छ।</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" एक पटक थिचिएपछि थिचाइ अवधि सकिँदा किबोर्ड खोल्छ वा बन्द गर्छ। अवधिभित्र दोस्रो थिचाइले यसलाई रद्द गर्छ।</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>यस स्लटमा तोकिएको यन्त्रको कुनै पनि इनपुट, टचप्याड इसारा वा मेनु सेल समेत, वा सँगै थिचिराखिएका दुई इनपुट। यसको थिचाइले मेनु कसरी खोल्छ र बन्द गर्छ भनेर "खोल्ने थिचाइ" ले तय गर्छ, अनि "सार्ने इनपुट" ले हाइलाइट मात्र सार्छ। खाली भए "सार्ने इनपुट" ले मेनु खोल्छ।</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} धकेल्दा मेनु खुल्छ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} थिच्दा मेनु खुल्छ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} छुँदा मेनु खुल्छ</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>"खोल्ने इनपुट" को त्यो थिचाइ जसले मेनु खोल्छ वा बन्द गर्छ।</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" थिचिनेबित्तिकै मेनु खोल्छ वा बन्द गर्छ।</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" छोडिँदा मेनु खोल्छ वा बन्द गर्छ।</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" थिचिराख्दा मेनु खोल्छ र त्यो थिचाइ छोडिँदा बन्द गर्छ।</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" थिचिराख्ने समयसम्म थिचिराखेपछि मेनु खोल्छ वा बन्द गर्छ। त्योभन्दा छोटो थिचाइले केही गर्दैन।</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" थिचिराख्ने समयभन्दा पहिले छोडिँदा मेनु खोल्छ वा बन्द गर्छ। त्योभन्दा लामो थिचाइले केही गर्दैन।</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>थिचाइ अवधिभित्र "खोल्ने इनपुट" दुई पटक थिचिँदा मेनु खोल्छ वा बन्द गर्छ।</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>थिचाइ अवधिभित्र "खोल्ने इनपुट" तीन पटक थिचिँदा मेनु खोल्छ वा बन्द गर्छ।</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>"खोल्ने इनपुट" एक पटक थिचिएपछि थिचाइ अवधि सकिँदा मेनु खोल्छ वा बन्द गर्छ। अवधिभित्र दोस्रो थिचाइले यसलाई रद्द गर्छ।</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>अफ। कुनै प्रोग्राम PadForge सम्म पुग्न सक्दैन।</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} र {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -5617,6 +5617,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>هدایت با</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ورودی فیزیکی‌ای که تا وقتی لایه این منو را باز نگه داشته، خانه برجسته را هدایت می‌کند.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>از کنترلرهای فیزیکی اختصاص‌یافته به این اسلات خوانده می‌شود. لایه منو را باز می‌کند و این ورودی آن را هدایت می‌کند. خانه‌های منو خروجی آن را تعیین می‌کنند.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ورودی‌ای که این منو را هدایت می‌کند و از کنترلرهای فیزیکی اختصاص‌یافته به اسلات خوانده می‌شود. تا وقتی «باز شدن با» خالی باشد، منو را هم باز می‌کند: استیک وقتی از «ناحیه مرده فعال‌سازی» فراتر برود، تاچ‌پد با لمس.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>اندازه نماد</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>اندازه نماد نسبت به اندازه عادی نماد منو، از 25% تا 200%. پاک کردن نماد آن را به 100% بازنشانی می‌کند.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>تا وقتی «ورودی کلیک» نگه داشته شده، نگاشت خانه برجسته را نگه می‌دارد. مرکز شعاعی برجسته می‌تواند در حالی که استیک در حال سکون است اجرا شود.</value></data>
@@ -6722,6 +6723,19 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>وقتی «باز شدن با» پیش از زمان نگه داشتن رها شود، صفحه‌کلید را باز یا بسته می‌کند. فشار طولانی‌تر کاری نمی‌کند.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>وقتی «باز شدن با» سه بار در پنجره زمانی فشار فشرده شود، صفحه‌کلید را باز یا بسته می‌کند.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>وقتی پنجره زمانی فشار پس از یک بار فشردن «باز شدن با» تمام شود، صفحه‌کلید را باز یا بسته می‌کند. فشار دوم درون پنجره آن را لغو می‌کند.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. «باز شدن در» تعیین می‌کند فشار آن چگونه منو را باز و بسته کند و «هدایت با» دیگر فقط خانه برجسته را جابه‌جا می‌کند. خالی یعنی «هدایت با» منو را باز می‌کند.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>هل دادن {0} منو را باز می‌کند</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>فشار دادن {0} منو را باز می‌کند</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>لمس {0} منو را باز می‌کند</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>نوع فشار «باز شدن با» که منو را باز یا بسته می‌کند.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>به‌محض فشار دادن «باز شدن با»، منو را باز یا بسته می‌کند.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>وقتی «باز شدن با» رها شود، منو را باز یا بسته می‌کند.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>تا وقتی «باز شدن با» نگه داشته شود، منو را باز نگه می‌دارد و با رها شدن آن فشار، می‌بندد.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>وقتی «باز شدن با» به‌اندازه زمان نگه داشتن نگه داشته شود، منو را باز یا بسته می‌کند. فشار کوتاه‌تر کاری نمی‌کند.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>وقتی «باز شدن با» پیش از زمان نگه داشتن رها شود، منو را باز یا بسته می‌کند. فشار طولانی‌تر کاری نمی‌کند.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>وقتی «باز شدن با» دو بار در پنجره زمانی فشار فشرده شود، منو را باز یا بسته می‌کند.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>وقتی «باز شدن با» سه بار در پنجره زمانی فشار فشرده شود، منو را باز یا بسته می‌کند.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>وقتی پنجره زمانی فشار پس از یک بار فشردن «باز شدن با» تمام شود، منو را باز یا بسته می‌کند. فشار دوم درون پنجره آن را لغو می‌کند.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>خاموش. هیچ برنامه‌ای نمی‌تواند به PadForge برسد.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} و {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}، {1}</value></data>

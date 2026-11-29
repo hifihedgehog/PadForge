@@ -5265,6 +5265,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Gidatu honekin</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Geruzak menu hau irekita mantentzen duen bitartean nabarmendutako gelaxka gidatzen duen sarrera fisikoa.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako kontrolagailu fisikoetatik irakurtzen da. Geruzak menua irekitzen du, eta sarrera honek gidatzen du. Menuaren gelaxkek adierazten dute zer igortzen duen.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Menu hau gidatzen duen sarrera, zirrikituari esleitutako kontrolagailu fisikoetatik irakurria. Opens With hutsik dagoen bitartean, menua ere irekitzen du: palanka batek aktibatze-gune hila gainditzen duenean, ukipen-panel batek ukitzean.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonoaren tamaina</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonoaren tamaina, menuaren ikono-tamaina arruntaren aldean, %25 eta %200 artean. Ikonoa garbitzeak %100era berrezartzen du.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Nabarmendutako gelaxkaren esleipenari eutsi egiten dio Klik sarrerari eutsi bitartean. Nabarmendutako zentro erradial bat aktiba daiteke palanka geldirik dagoen bitartean.</value></data>
@@ -6287,4 +6288,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Ukitu</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ezkutatu</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Aldatu padak</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} bultzatzeak menua irekitzen du</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} sakatzeak menua irekitzen du</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ukitzeak menua irekitzen du</value></data>
 </root>

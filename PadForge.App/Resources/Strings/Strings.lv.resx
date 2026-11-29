@@ -5617,6 +5617,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Vadīt ar</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fiziskā ievade, kas vada iezīmēto šūnu, kamēr slānis tur šo izvēlni atvērtu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Tiek nolasīts no šim slotam piešķirtajiem fiziskajiem kontrolleriem. Slānis atver izvēlni, un šī ievade to vada. Tās šūnas nosaka, ko tā izvada.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ievade, kas vada šo izvēlni, nolasīta no slotam piešķirtajiem fiziskajiem kontrolleriem. Kamēr „Atver ar” ir tukša, tā izvēlni arī atver: svira, kad tiek novirzīta pāri aktivizēšanas nejutības zonai, skārienpaliktnis pieskaroties.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonas izmērs</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonas izmērs attiecībā pret izvēlnes parasto ikonas izmēru, no 25% līdz 200%. Notīrot ikonu, tas tiek atiestatīts uz 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Notur iezīmētās šūnas piesaisti, kamēr tiek turēta klikšķa ievade. Iezīmēts radiālās izvēlnes centrs var izpildīties, kamēr svira ir miera stāvoklī.</value></data>
@@ -6722,6 +6723,19 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Atver vai aizver tastatūru, kad „Atver ar” tiek atlaista pirms turēšanas laika beigām. Ilgāka nospiešana neko nedara.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Atver vai aizver tastatūru, kad „Atver ar” tiek nospiesta trīsreiz nospiešanas loga laikā.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Atver vai aizver tastatūru, kad nospiešanas logs beidzas pēc vienas „Atver ar” nospiešanas. Otra nospiešana loga laikā to atceļ.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. „Atver pie” nosaka, kā tās nospiešana izvēlni atver un aizver, un „Vadīt ar” tad tikai pārvieto iezīmējumu. Ja lauks ir tukšs, izvēlni atver „Vadīt ar”.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Izvēlni atver, pagrūžot: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Izvēlni atver, nospiežot: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Izvēlni atver, pieskaroties: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Nospiešanas veids „Atver ar” ievadei, kas atver vai aizver izvēlni.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, tiklīdz „Atver ar” tiek nospiesta.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad „Atver ar” tiek atlaista.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Atver izvēlni, kamēr „Atver ar” ir turēta, un aizver to, kad nospiešana tiek atlaista.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad „Atver ar” ir turēta tik ilgi, cik ilgs ir turēšanas laiks. Īsāka nospiešana neko nedara.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad „Atver ar” tiek atlaista pirms turēšanas laika beigām. Ilgāka nospiešana neko nedara.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad „Atver ar” tiek nospiesta divreiz nospiešanas loga laikā.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad „Atver ar” tiek nospiesta trīsreiz nospiešanas loga laikā.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad nospiešanas logs beidzas pēc vienas „Atver ar” nospiešanas. Otra nospiešana loga laikā to atceļ.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Izslēgts. Neviena programma nevar piekļūt PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} un {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

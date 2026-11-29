@@ -5237,6 +5237,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>መምሪያ ግብዓት</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ንብርብሩ ይህን ምናሌ ክፍት በሚያቆይበት ጊዜ የደመቀውን ሕዋስ የሚመራው አካላዊ ግብዓት።</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ ከተመደቡት አካላዊ መቆጣጠሪያዎች ይነበባል። ንብርብሩ ምናሌውን ይከፍታል፣ ይህ ግብዓት ደግሞ ይመራዋል። የምናሌው ሕዋሶች ምን እንደሚያወጣ ይገልጻሉ።</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ይህን ምናሌ የሚመራ ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። Opens With ባዶ ሳለ ምናሌውንም ይከፍታል፦ ስቲክ ከመክፈቻ የሞተ ቀጠናው በላይ ሲገፋ፣ የመዳሰሻ ሰሌዳ ሲነካ።</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>የአዶ መጠን</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ከምናሌው መደበኛ የአዶ መጠን አንጻር የአዶ መጠን፣ ከ25% እስከ 200%። አዶውን ማጽዳት ወደ 100% ይመልሰዋል።</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>«የጠቅታ ግብዓት» ተጭኖ እስካለ ድረስ የደመቀውን ሕዋስ ማያያዣ ተጭኖ ይይዛል። የደመቀ የክብ ምናሌ መሃል ስቲኩ ባረፈ ጊዜ ሊነሳ ይችላል።</value></data>
@@ -6263,4 +6264,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ንክኪ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ደብቅ</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ፓድ ቀይር</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ሲገፋ ምናሌው ይከፈታል</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ሲጫን ምናሌው ይከፈታል</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ሲነካ ምናሌው ይከፈታል</value></data>
 </root>

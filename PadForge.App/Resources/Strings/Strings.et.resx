@@ -5271,6 +5271,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Juhtimise sisend</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Füüsiline sisend, mis juhib esiletõstetud lahtrit, kuni kiht hoiab seda menüüd avatuna.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Loetakse sellele pesale määratud füüsilistest kontrolleritest. Kiht avab menüü ja see sisend juhib seda. Menüü lahtrid määravad selle väljundi.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Sisend, mis seda menüüd juhib, loetakse pesale määratud füüsilistest kontrolleritest. Kui Opens With on tühi, avab see ka menüü: kang siis, kui see lükatakse rakendumise surnud tsoonist kaugemale, puuteplaat puudutamisel.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikooni suurus</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikooni suurus menüü tavalise ikoonisuuruse suhtes, 25% kuni 200%. Ikooni eemaldamine lähtestab selle väärtusele 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hoiab esiletõstetud lahtri sidumist, kuni klõpsusisendit hoitakse all. Esiletõstetud radiaalne keskosa võib käivituda ka siis, kui kang on puhkeasendis.</value></data>
@@ -6293,4 +6294,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Puude</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Peida</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Vaheta pulti</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menüü avamiseks lükka: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menüü avamiseks vajuta: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menüü avamiseks puuduta: {0}</value></data>
 </root>

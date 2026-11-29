@@ -5264,6 +5264,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ရွှေ့ရန် အဝင်</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>အလွှာက ဤမီနူးကို ဖွင့်ထားစဉ် မီးမောင်းထိုးထားသော ကွက်ကို ရွှေ့သည့် ရုပ်ပိုင်းဆိုင်ရာ အဝင်။</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ အလွှာက မီနူးကို ဖွင့်ပြီး ဤအဝင်က ၎င်းကို ရွှေ့သည်။ ၎င်း၏ အကွက်များက မီနူး၏ အထွက်ကို ဖော်ပြသည်။</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ဤမီနူးကို ရွှေ့သည့် အဝင်၊ ဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ “Opens With” ဗလာဖြစ်နေစဉ် ၎င်းက မီနူးကိုလည်း ဖွင့်သည်: စတစ်သည် “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းလျှင်၊ တာ့ချ်ပက်သည် ထိလျှင် ဖွင့်သည်။</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>အိုင်ကွန် အရွယ်အစား</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>မီနူး၏ ပုံမှန်အိုင်ကွန်အရွယ်အစားနှင့် နှိုင်းယှဉ်ထားသော အိုင်ကွန်အရွယ်အစား၊ 25% မှ 200% အထိ။ အိုင်ကွန်ကို ရှင်းလင်းလျှင် 100% သို့ ပြန်သတ်မှတ်သည်။</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>“ကလစ်အဝင်” ကို ဖိထားစဉ် မီးမောင်းထိုးထားသော ကွက်၏ ချိတ်ဆက်ချက်ကို ဖိထားသည်။ မီးမောင်းထိုးထားသော အဝိုင်းမီနူး ဗဟိုသည် စတစ် ငြိမ်နေစဉ် အလုပ်လုပ်နိုင်သည်။</value></data>
@@ -6284,4 +6285,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ထိ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ဖျောက်</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ပက်ဒ်ပြောင်း</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ကို တွန်းလျှင် မီနူးကို ဖွင့်သည်</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ကို နှိပ်လျှင် မီနူးကို ဖွင့်သည်</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ကို ထိလျှင် မီနူးကို ဖွင့်သည်</value></data>
 </root>

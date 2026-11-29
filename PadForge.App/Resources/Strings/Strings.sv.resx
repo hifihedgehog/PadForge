@@ -5617,6 +5617,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Styr med</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Den fysiska inmatning som styr den markerade cellen medan lagret håller den här menyn öppen.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Läses av från de fysiska handkontroller som är tilldelade den här platsen. Lagret öppnar menyn, och den här inmatningen styr den. Menyns celler anger vad den matar ut.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Den inmatning som styr den här menyn, avläst från platsens tilldelade fysiska handkontroller. Medan Öppnas med är tomt öppnar den också menyn: en spak när den förs förbi Aktiveringsdödzon, en styrplatta vid beröring.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonstorlek</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonstorlek i förhållande till menyns normala ikonstorlek, från 25 % till 200 %. Om ikonen rensas återställs den till 100 %.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Håller den markerade cellens bindning medan Klickinmatning hålls ned. En markerad radiell mitt kan utlösas medan spaken vilar.</value></data>
@@ -6722,6 +6723,19 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Öppnar eller stänger tangentbordet när Öppnas med släpps före hålltiden. Ett längre tryck gör ingenting.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Öppnar eller stänger tangentbordet när Öppnas med trycks tre gånger inom tryckfönstret.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Öppnar eller stänger tangentbordet när tryckfönstret tar slut efter ett tryck på Öppnas med. Ett andra tryck inom fönstret avbryter det.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Valfri inmatning på en enhet som är tilldelad den här platsen, inklusive en gest på styrplattan eller en menycell, eller två som hålls ned samtidigt. Öppnas vid avgör hur trycket öppnar och stänger menyn, och Styr med flyttar då bara markeringen. Tomt betyder att Styr med öppnar menyn.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menyn öppnas när {0} förs ut</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menyn öppnas när {0} trycks ned</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyn öppnas när {0} berörs</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Trycket på Öppnas med som öppnar eller stänger menyn.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn så fort Öppnas med trycks ned.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn när Öppnas med släpps.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Öppnar menyn medan Öppnas med hålls ned och stänger den när trycket släpps.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn när Öppnas med hållits ned under hålltiden. Ett kortare tryck gör ingenting.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn när Öppnas med släpps före hålltiden. Ett längre tryck gör ingenting.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn när Öppnas med trycks två gånger inom tryckfönstret.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn när Öppnas med trycks tre gånger inom tryckfönstret.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Öppnar eller stänger menyn när tryckfönstret tar slut efter ett tryck på Öppnas med. Ett andra tryck inom fönstret avbryter det.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Av. Inget program kan nå PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} och {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -5264,6 +5264,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Valdyti su</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizinė įvestis, valdanti pažymėtą langelį, kol sluoksnis laiko šį meniu atidarytą.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Skaitoma iš šiam lizdui priskirtų fizinių valdiklių. Sluoksnis atidaro meniu, o ši įvestis jį valdo. Ką meniu išveda, nurodo jo langeliai.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Įvestis, kuri valdo šį meniu, skaitoma iš lizdui priskirtų fizinių valdiklių. Kol Opens With tuščia, ji meniu ir atidaro: svirtelė, kai pastumiama už įsijungimo nejautros zonos, jutiklinis skydelis palietus.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Piktogramos dydis</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Piktogramos dydis, palyginti su įprastu meniu piktogramos dydžiu, nuo 25% iki 200%. Pašalinus piktogramą, grąžinama 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Laiko pažymėto langelio priskyrimą, kol laikoma spustelėjimo įvestis. Pažymėtas radialinio meniu centras gali suveikti, kol svirtelė nejuda.</value></data>
@@ -6290,4 +6291,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Jutiklis</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Slėpti</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Keisti pultelį</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0}: pastūmus atidaromas meniu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0}: paspaudus atidaromas meniu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}: palietus atidaromas meniu</value></data>
 </root>

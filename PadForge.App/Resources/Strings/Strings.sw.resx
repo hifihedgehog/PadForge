@@ -5207,6 +5207,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Elekeza Kwa</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ingizo halisi linaloelekeza kisanduku kilichoangaziwa tabaka linaposhikilia menyu hii wazi.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Husomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi hii. Tabaka hufungua menyu, na ingizo hili huielekeza. Seli zake huonyesha kile inachotoa.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ingizo linaloelekeza menyu hii, linalosomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi. Opens With ikiwa tupu, linafungua menyu pia: kijiti kikisukumwa kupita Deadzone ya Kuanza, touchpad ikiguswa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ukubwa wa Ikoni</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ukubwa wa ikoni ukilinganishwa na ukubwa wa kawaida wa ikoni ya menyu, kutoka 25% hadi 200%. Kufuta ikoni huirejesha kuwa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hushikilia kiambatisho cha kisanduku kilichoangaziwa Click Input inaposhikiliwa. Kituo cha radial kilichoangaziwa kinaweza kuwaka kijiti kikiwa kimetulia.</value></data>
@@ -6225,4 +6226,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Mguso</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ficha</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Badili Padi</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Kusukuma {0} hufungua menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Kubonyeza {0} hufungua menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kugusa {0} hufungua menyu</value></data>
 </root>

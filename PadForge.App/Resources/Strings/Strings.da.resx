@@ -5617,6 +5617,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Styr med</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Det fysiske input, der styrer den markerede celle, mens laget holder denne menu åben.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Læses fra de fysiske controllere, der er tildelt denne plads. Laget åbner menuen, og dette input styrer den. Dens celler angiver, hvad den sender ud.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Det input, der styrer denne menu, læst fra pladsens tildelte fysiske controllere. Mens Åbnes med er tom, åbner det også menuen: en stick, når den skubbes forbi Aktiveringsdødzone, en touchpad ved berøring.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonstørrelse</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonstørrelse i forhold til menuens normale ikonstørrelse, fra 25% til 200%. Hvis ikonet ryddes, nulstilles den til 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Holder den markerede celles binding, mens Klikinput holdes nede. En markeret radial midte kan udløses, mens sticken hviler.</value></data>
@@ -6722,6 +6723,19 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Åbner eller lukker tastaturet, når Åbnes med slippes inden holdetiden. Et længere tryk gør ingenting.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Åbner eller lukker tastaturet, når Åbnes med trykkes tre gange inden for tryktidsvinduet.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Åbner eller lukker tastaturet, når tryktidsvinduet slutter efter ét tryk på Åbnes med. Et andet tryk inden for vinduet annullerer det.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ethvert input på en enhed, der er tildelt denne slot, en touchpad-bevægelse eller en menucelle medregnet, eller to input holdt nede sammen. Åbnes ved afgør, hvordan trykket åbner og lukker menuen, og Styr med flytter så kun markeringen. Tom betyder, at Styr med åbner menuen.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Skub på {0} for at åbne menuen</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Tryk på {0} for at åbne menuen</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Berør {0} for at åbne menuen</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Det tryk på Åbnes med, der åbner eller lukker menuen.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, så snart Åbnes med trykkes.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når Åbnes med slippes.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Åbner menuen, mens Åbnes med holdes nede, og lukker den, når trykket slippes.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når Åbnes med holdes nede i holdetiden. Et kortere tryk gør ingenting.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når Åbnes med slippes inden holdetiden. Et længere tryk gør ingenting.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når Åbnes med trykkes to gange inden for tryktidsvinduet.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når Åbnes med trykkes tre gange inden for tryktidsvinduet.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når tryktidsvinduet slutter efter ét tryk på Åbnes med. Et andet tryk inden for vinduet annullerer det.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Slået fra. Intet program kan nå PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} og {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

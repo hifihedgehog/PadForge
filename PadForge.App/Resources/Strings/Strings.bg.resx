@@ -5617,6 +5617,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Управление с</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физическият вход, който управлява маркираната клетка, докато слоят държи това меню отворено.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Чете се от физическите контролери, назначени към този слот. Слоят отваря менюто, а този вход го управлява. Клетките на менюто определят изхода му.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Входът, който управлява това меню, прочетен от назначените към слота физически контролери. Докато „Отваря се с“ е празно, той отваря и менюто: стикът, когато бъде отклонен извън „Мъртва зона за активиране“, тъчпадът при докосване.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Размер на иконата</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Размер на иконата спрямо нормалния размер на иконите в менюто, от 25% до 200%. Изчистването на иконата го връща на 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Задържа присвояването на маркираната клетка, докато „Вход за щракване“ е задържан. Маркиран радиален център може да се задейства, докато стикът е в покой.</value></data>
@@ -6722,6 +6723,19 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Отваря или затваря клавиатурата, когато „Отваря се с“ е отпуснат преди времето за задържане. По-дълго натискане не прави нищо.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Отваря или затваря клавиатурата, когато „Отваря се с“ е натиснат три пъти в рамките на прозореца за натискане.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Отваря или затваря клавиатурата, когато прозорецът за натискане изтече след едно натискане на „Отваря се с“. Второ натискане в прозореца го отменя.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Всеки вход на устройство, зададено на този слот, включително жест на тъчпад или клетка на меню, или два входа, задържани заедно. „Отваря се при“ определя как натискането му отваря и затваря менюто, а „Управление с“ тогава само премества маркираното. Празно означава, че менюто се отваря от „Управление с“.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Отклоняването на {0} отваря менюто</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Натискането на {0} отваря менюто</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Докосването на {0} отваря менюто</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Натискането на „Отваря се с“, което отваря или затваря менюто.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Отваря или затваря менюто веднага щом „Отваря се с“ е натиснат.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Отваря или затваря менюто, когато „Отваря се с“ е отпуснат.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Отваря менюто, докато „Отваря се с“ е задържан, и го затваря, когато натискането се прекрати.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Отваря или затваря менюто, щом „Отваря се с“ е задържан за времето за задържане. По-кратко натискане не прави нищо.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Отваря или затваря менюто, когато „Отваря се с“ е отпуснат преди времето за задържане. По-дълго натискане не прави нищо.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Отваря или затваря менюто, когато „Отваря се с“ е натиснат два пъти в рамките на прозореца за натискане.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Отваря или затваря менюто, когато „Отваря се с“ е натиснат три пъти в рамките на прозореца за натискане.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Отваря или затваря менюто, когато прозорецът за натискане изтече след едно натискане на „Отваря се с“. Второ натискане в прозореца го отменя.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Изключено. Никоя програма не може да стигне до PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} и {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

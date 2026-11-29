@@ -5617,6 +5617,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Чем управлять</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физический ввод, который управляет выделением ячейки, пока слой держит это меню открытым.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Читается с физических контроллеров, назначенных этому слоту. Слой открывает меню, а этот ввод им управляет. Что выдает меню, определяют его ячейки.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ввод, который управляет этим меню. Он читается с физических контроллеров, назначенных слоту. Пока поле «Чем открывать» пустое, этот ввод тоже открывает меню: стик при отклонении дальше мертвой зоны срабатывания, тачпад при прикосновении.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Размер значка</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Размер значка относительно обычного размера значков меню, от 25% до 200%. При очистке значка он сбрасывается до 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Удерживает привязку выделенной ячейки, пока удерживается «Ввод нажатия». Выделенный центр радиального меню может срабатывать, пока стик в покое.</value></data>
@@ -6722,6 +6723,19 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Открывает или закрывает клавиатуру, когда «Чем открывать» отпускается раньше, чем истекает время удержания. Более долгое нажатие ничего не делает.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Открывает или закрывает клавиатуру, когда «Чем открывать» нажимается трижды в пределах окна нажатия.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Открывает или закрывает клавиатуру, когда окно нажатия заканчивается после одного нажатия «Чем открывать». Второе нажатие внутри окна отменяет это.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Любой ввод на устройстве, назначенном этому слоту, включая жест тачпада или ячейку меню, или два ввода одновременно. «Когда открывать» определяет, как его нажатие открывает и закрывает меню, а «Чем управлять» тогда только перемещает выделение. Если поле пустое, меню открывает «Чем управлять».</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню открывает отклонение: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню открывает нажатие: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню открывает касание: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Нажатие «Чем открывать», которое открывает или закрывает меню.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Открывает или закрывает меню, как только нажимается «Чем открывать».</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда «Чем открывать» отпускается.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Открывает меню, пока «Чем открывать» удерживается, и закрывает его, когда нажатие отпущено.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда «Чем открывать» удерживается в течение времени удержания. Более короткое нажатие ничего не делает.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда «Чем открывать» отпускается раньше, чем истекает время удержания. Более долгое нажатие ничего не делает.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда «Чем открывать» нажимается дважды в пределах окна нажатия.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда «Чем открывать» нажимается трижды в пределах окна нажатия.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда окно нажатия заканчивается после одного нажатия «Чем открывать». Второе нажатие внутри окна отменяет это.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Выключено. Ни одна программа не может подключиться к PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} и {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

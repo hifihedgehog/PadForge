@@ -5101,6 +5101,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Stuur met</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Die fisiese invoer wat die uitgeligte sel stuur terwyl die laag hierdie kieslys oophou.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gelees vanaf die fisiese controllers wat aan hierdie gleuf toegewys is. Die laag open die kieslys, en hierdie invoer stuur dit. Sy selle bepaal wat dit uitvoer.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Die invoer wat hierdie kieslys stuur, gelees van die fisiese controllers wat aan die gleuf toegewys is. Terwyl Opens With leeg is, maak dit ook die kieslys oop: ’n stokkie wanneer dit verby die aktiveringsdooisone gedruk word, ’n raakplaat by aanraking.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikoongrootte</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikoongrootte relatief tot die kieslys se normale ikoongrootte, van 25% tot 200%. As die ikoon uitgevee word, word dit na 100% teruggestel.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hou die uitgeligte sel se toewysing vas terwyl die Klik-invoer vasgehou word. 'n Uitgeligte radiale middelpunt kan afgaan terwyl die stokkie rus.</value></data>
@@ -6098,4 +6099,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Raak</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Versteek</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Wissel pad</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>As {0} gestoot word, gaan die kieslys oop</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>As {0} gedruk word, gaan die kieslys oop</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>As {0} aangeraak word, gaan die kieslys oop</value></data>
 </root>

@@ -5256,6 +5256,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Удирдах оролт</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Давхарга энэ цэсийг нээлттэй барьж байх үед тодруулсан нүдийг удирдах физик оролт.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Энэ слотод хуваарилсан физик контроллеруудаас уншина. Давхарга цэсийг нээж, энэ оролт түүнийг удирдана. Цэс юу гаргахыг түүний нүднүүд заана.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Энэ цэсийг удирдах оролт. Слотод оноосон физик контроллеруудаас уншина. «Opens With» хоосон байх үед энэ оролт цэсийг бас нээнэ: стикийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэхэд, мэдрэгч самбарт хүрэхэд.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Дүрсний хэмжээ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Цэсийн энгийн дүрсний хэмжээтэй харьцуулсан хэмжээ, 25%-аас 200% хүртэл. Дүрсийг арилгахад 100% болж дахин тохируулагдана.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Тодруулсан нүдний холболтыг Дарах оролт дарагдаж байх хугацаанд барина. Тодруулсан радиаль төв нь стик тайван байхад ч ажиллаж болно.</value></data>
@@ -6276,4 +6277,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Мэдрэгч</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Нуух</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Пад солих</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} түлхэхэд цэс нээгдэнэ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} дарахад цэс нээгдэнэ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}-д хүрэхэд цэс нээгдэнэ</value></data>
 </root>

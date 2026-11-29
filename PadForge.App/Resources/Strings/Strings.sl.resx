@@ -5617,6 +5617,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Upravljaj z</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizični vnos, ki upravlja označeno celico, dokler plast drži ta meni odprt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Prebrano iz fizičnih krmilnikov, dodeljenih tej reži. Plast odpre meni, ta vnos pa ga upravlja. Njegove celice določajo, kaj odda.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Vnos, ki upravlja ta meni, prebran iz fizičnih krmilnikov, dodeljenih reži. Dokler je „Odpre se z“ prazno, meni odpre tudi on: palica, ko je potisnjena čez mrtvo območje za aktivacijo, sledilna ploščica ob dotiku.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Velikost ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Velikost ikone glede na običajno velikost ikon menija, od 25% do 200%. Če ikono počistite, se ponastavi na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Povezavo označene celice drži, dokler je vnos za klik pridržan. Označena radialna sredina se lahko sproži, ko palica miruje.</value></data>
@@ -6722,6 +6723,19 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Tipkovnico odpre ali zapre, ko je „Odpre se z“ spuščeno pred časom držanja. Daljši pritisk ne naredi nič.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Tipkovnico odpre ali zapre, ko je „Odpre se z“ pritisnjeno trikrat znotraj okna pritiska.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Tipkovnico odpre ali zapre, ko se okno pritiska izteče po enem pritisku „Odpre se z“. Drugi pritisk znotraj okna to prekliče.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. „Odpre se ob“ določa, kako njegov pritisk meni odpre in zapre, „Upravljaj z“ pa nato samo premika označeno celico. Prazno pomeni, da meni odpre „Upravljaj z“.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Meni se odpre s potiskom: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Meni se odpre s pritiskom: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Meni se odpre z dotikom: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pritisk „Odpre se z“, ki meni odpre ali zapre.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Meni se odpre ali zapre takoj, ko je „Odpre se z“ pritisnjeno.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko je „Odpre se z“ spuščeno.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Meni se odpre, dokler je „Odpre se z“ držano, in zapre, ko je pritisk spuščen.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko je „Odpre se z“ držano toliko časa, kot je čas držanja. Krajši pritisk ne naredi nič.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko je „Odpre se z“ spuščeno pred časom držanja. Daljši pritisk ne naredi nič.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko je „Odpre se z“ pritisnjeno dvakrat znotraj okna pritiska.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko je „Odpre se z“ pritisnjeno trikrat znotraj okna pritiska.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko se okno pritiska izteče po enem pritisku „Odpre se z“. Drugi pritisk znotraj okna to prekliče.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Izklopljeno. Noben program ne more doseči programa PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} in {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

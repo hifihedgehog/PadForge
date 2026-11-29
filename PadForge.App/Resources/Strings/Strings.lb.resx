@@ -5238,6 +5238,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steiere mat</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Déi physesch Agab, déi déi markéiert Zell steiert, wärend d'Schicht dëse Menü ophält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gëtt vun de physesche Controller gelies, déi dësem Slot zougewise sinn. D'Schicht mécht de Menü op, an dës Agab steiert en. Seng Zelle soen, wat en ausgëtt.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>D'Agab, déi dëse Menü steiert, gelies vun de physesche Controller, déi dem Slot zougewise sinn. Soulaang Opens With eidel ass, mécht se de Menü och op: e Stick, wann en iwwer d'Aktivéierungs-Doudzon eraus gedréckt gëtt, en Touchpad bei Beréierung.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonegréisst</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonegréisst relativ zur normaler Ikonegréisst vum Menü, vu 25 % bis 200 %. Wann d'Ikon geläscht gëtt, gëtt se op 100 % zréckgesat.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hält d'Beleeung vun der markéierter Zell, soulaang d'Klick-Agab gehale gëtt. Eng markéiert radial Mëtt kann ausléisen, wärend de Stick roueg ass.</value></data>
@@ -6251,4 +6252,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Verstoppen</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Pad wiesselen</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} drécken mécht de Menü op</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} drécken mécht de Menü op</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} beréieren mécht de Menü op</value></data>
 </root>

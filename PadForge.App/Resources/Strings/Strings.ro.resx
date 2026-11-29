@@ -5617,6 +5617,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Controlat cu</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Intrarea fizică ce controlează celula evidențiată cât timp stratul menține acest meniu deschis.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Citit de pe controlerele fizice atribuite acestui slot. Stratul deschide meniul, iar această intrare îl controlează. Celulele sale stabilesc ce emite.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Intrarea care controlează acest meniu, citită de pe controlerele fizice atribuite slotului. Cât timp „Se deschide cu” este gol, ea deschide și meniul: un stick când este împins dincolo de Zona moartă de activare, un touchpad la atingere.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Dimensiunea pictogramei</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Dimensiunea pictogramei raportată la dimensiunea normală a pictogramelor meniului, de la 25% la 200%. Golirea pictogramei o resetează la 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Menține legătura celulei evidențiate cât timp Intrarea de clic este ținută apăsată. Un centru radial evidențiat se poate declanșa cât timp stickul este în repaus.</value></data>
@@ -6722,6 +6723,19 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Deschide sau închide tastatura când „Se deschide cu” este eliberat înainte de timpul de menținere. O apăsare mai lungă nu face nimic.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Deschide sau închide tastatura când „Se deschide cu” este apăsat de trei ori în fereastra de apăsare.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Deschide sau închide tastatura când fereastra de apăsare se încheie după o singură apăsare a lui „Se deschide cu”. O a doua apăsare în fereastră o anulează.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. „Se deschide la” stabilește cum deschide și închide meniul apăsarea sa, iar „Controlat cu” doar mută celula evidențiată. Gol înseamnă că „Controlat cu” deschide meniul.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Deschidere meniu prin împingere: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Deschidere meniu prin apăsare: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Deschidere meniu prin atingere: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Apăsarea lui „Se deschide cu” care deschide sau închide meniul.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Deschide sau închide meniul imediat ce „Se deschide cu” este apăsat.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Deschide sau închide meniul când „Se deschide cu” este eliberat.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Deschide meniul cât timp „Se deschide cu” este ținut și îl închide când apăsarea este eliberată.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Deschide sau închide meniul după ce „Se deschide cu” este menținut cât timpul de menținere. O apăsare mai scurtă nu face nimic.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Deschide sau închide meniul când „Se deschide cu” este eliberat înainte de timpul de menținere. O apăsare mai lungă nu face nimic.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Deschide sau închide meniul când „Se deschide cu” este apăsat de două ori în fereastra de apăsare.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Deschide sau închide meniul când „Se deschide cu” este apăsat de trei ori în fereastra de apăsare.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Deschide sau închide meniul când fereastra de apăsare se încheie după o singură apăsare a lui „Se deschide cu”. O a doua apăsare în fereastră o anulează.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Dezactivată. Niciun program nu poate ajunge la PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} și {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

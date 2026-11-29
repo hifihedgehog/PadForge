@@ -5617,6 +5617,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>దీనితో నడిపించు</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>లేయర్ ఈ మెనును తెరిచి ఉంచినప్పుడు హైలైట్ అయిన సెల్ను నడిపించే భౌతిక ఇన్పుట్.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ఈ స్లాట్కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది. లేయర్ మెనును తెరుస్తుంది, ఈ ఇన్పుట్ దాన్ని నడిపిస్తుంది. అది ఏమి అవుట్పుట్ చేస్తుందో దాని సెల్లు చెబుతాయి.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ఈ మెనూను నడిపే ఇన్పుట్, స్లాట్‌కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది. దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు అది మెనూను కూడా తెరుస్తుంది: ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టినప్పుడు స్టిక్, తాకినప్పుడు టచ్ ప్యాడ్.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ఐకాన్ పరిమాణం</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>మెను యొక్క సాధారణ ఐకాన్ పరిమాణానికి సంబంధించి ఐకాన్ పరిమాణం, 25% నుండి 200% వరకు. ఐకాన్ను క్లియర్ చేస్తే అది 100% కి రీసెట్ అవుతుంది.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>క్లిక్ ఇన్పుట్ను నొక్కి ఉంచినంతసేపు హైలైట్ అయిన సెల్ బైండింగ్ను నొక్కి ఉంచుతుంది. స్టిక్ విశ్రాంతిలో ఉన్నప్పుడు హైలైట్ అయిన రేడియల్ కేంద్రం పనిచేయవచ్చు.</value></data>
@@ -6722,6 +6723,19 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది హోల్డ్ సమయానికి ముందే వదిలినప్పుడు కీబోర్డ్‌ను తెరుస్తుంది లేదా మూసివేస్తుంది. ఎక్కువసేపు నొక్కు ఏమీ చేయదు.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కు విండో లోపల మూడుసార్లు నొక్కినప్పుడు కీబోర్డ్‌ను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది ఒకసారి నొక్కిన తర్వాత నొక్కు విండో ముగిసినప్పుడు కీబోర్డ్‌ను తెరుస్తుంది లేదా మూసివేస్తుంది. విండో లోపల రెండవ నొక్కు దాన్ని రద్దు చేస్తుంది.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. దీనిపై తెరుచుకుంటుంది దాని నొక్కు మెనూను ఎలా తెరుస్తుందో, మూసివేస్తుందో నిర్ణయిస్తుంది, దీనితో నడిపించు హైలైట్‌ను మాత్రమే కదిలిస్తుంది. ఖాళీగా ఉంటే దీనితో నడిపించు మెనూను తెరుస్తుంది.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} నెట్టితే మెనూ తెరుచుకుంటుంది</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} నొక్కితే మెనూ తెరుచుకుంటుంది</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} తాకితే మెనూ తెరుచుకుంటుంది</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>మెనూను తెరిచే లేదా మూసివేసే దీనితో తెరుచుకుంటుంది యొక్క నొక్కు.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కిన వెంటనే మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది వదిలినప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కి ఉన్నంతసేపు మెనూను తెరుస్తుంది, ఆ నొక్కును వదిలినప్పుడు మూసివేస్తుంది.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది హోల్డ్ సమయం వరకు పట్టుకున్నప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది. చిన్న నొక్కు ఏమీ చేయదు.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది హోల్డ్ సమయానికి ముందే వదిలినప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది. ఎక్కువసేపు నొక్కు ఏమీ చేయదు.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కు విండో లోపల రెండుసార్లు నొక్కినప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కు విండో లోపల మూడుసార్లు నొక్కినప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది ఒకసారి నొక్కిన తర్వాత నొక్కు విండో ముగిసినప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది. విండో లోపల రెండవ నొక్కు దాన్ని రద్దు చేస్తుంది.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ఆఫ్. ఏ ప్రోగ్రామ్ PadForge ను చేరలేదు.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} మరియు {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

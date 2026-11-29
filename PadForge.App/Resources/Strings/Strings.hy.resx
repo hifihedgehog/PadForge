@@ -5233,6 +5233,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ղեկավարել սրանով</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ֆիզիկական մուտքը, որը ղեկավարում է ընդգծված վանդակը, մինչ շերտը պահում է այս ընտրացանկը բաց։</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Կարդացվում է այս սլոթին նշանակված ֆիզիկական կառավարիչներից։ Շերտը բացում է ընտրացանկը, և այս մուտքը ղեկավարում է այն։ Ընտրացանկի ելքը որոշում են նրա բջիջները։</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Մուտքը, որը ղեկավարում է այս ընտրացանկը, կարդացվում է սլոթին վերագրված ֆիզիկական կառավարիչներից։ Երբ «Opens With»-ը դատարկ է, այն նաև բացում է ընտրացանկը․ ձողը՝ երբ հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ, հպահարթակը՝ հպելիս։</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Պատկերակի չափ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Պատկերակի չափը ընտրացանկի սովորական պատկերակի չափի նկատմամբ՝ 25%-ից 200%։ Պատկերակը մաքրելը վերականգնում է այն 100%-ի։</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Պահում է ընդգծված վանդակի կապակցումը, քանի դեռ պահվում է Սեղմման մուտքը։ Ընդգծված շառավղային կենտրոնը կարող է գործարկվել, մինչ ձողը հանգստի վիճակում է։</value></data>
@@ -6255,4 +6256,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Հպում</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Թաքցնել</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Փոխել վահանակը</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} հրելիս ընտրացանկը բացվում է</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} սեղմելիս ընտրացանկը բացվում է</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} հպելիս ընտրացանկը բացվում է</value></data>
 </root>

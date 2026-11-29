@@ -5207,6 +5207,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Cāokòng shūrù</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Zài céng bǎochí càidān dǎkāi qījiān, yòngyú yídòng gāoliàng dānyuángé de wùlǐ shūrù.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Cóng fēnpèi gěi cǐ cáowèi de wùlǐ kòngzhìqì dúqǔ. Céng dǎkāi càidān, cǐ shūrù jìnxíng cāokòng. Shūchū yóu qí dānyuángé juédìng.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Cāokòng cǐ càidān de shūrù, dúqǔ zì fēnpèi dào gāi cáowèi de wùlǐ kòngzhìqì. Opens With wéi kōng shí, tā yě huì dǎkāi càidān: yáogǎn tuī guò Jīhuó sǐqū hòu dǎkāi, chùkòngbǎn chùpèng jí dǎkāi.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Túbiāo dàxiǎo</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Xiāngduì yú càidān mòrèn túbiāo dàxiǎo de bǐlì, fànwéi 25% dào 200%. Qīngchú túbiāo hòu huīfù wéi 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Àn zhù diǎnjī shūrù qījiān, bǎochí gāoliàng dānyuángé de bǎngdìng. Yáogǎn jìngzhǐ shí, gāoliàng de lúnpán zhōngxīn yě kě chùfā.</value></data>
@@ -6190,4 +6191,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Chùmō</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Yǐncáng</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Qiēhuàn shǒubǐng</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Tuīdòng {0} jí kě dǎkāi càidān</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ànxià {0} jí kě dǎkāi càidān</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Chùpèng {0} jí kě dǎkāi càidān</value></data>
 </root>

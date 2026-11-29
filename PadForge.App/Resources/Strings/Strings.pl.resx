@@ -5617,6 +5617,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steruj za pomocą</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizyczne wejście, które steruje podświetloną komórką, gdy warstwa utrzymuje to menu otwarte.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Odczytywane z fizycznych kontrolerów przypisanych do tego slotu. Warstwa otwiera menu, a to wejście nim steruje. O wyjściu decydują komórki menu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Wejście, które steruje tym menu, odczytywane z fizycznych kontrolerów przypisanych do slotu. Gdy „Otwierane przez” jest puste, otwiera ono też menu: drążek po wychyleniu poza Martwą strefę aktywacji, panel dotykowy przy dotknięciu.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Rozmiar ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Rozmiar ikony względem zwykłego rozmiaru ikon menu, od 25% do 200%. Wyczyszczenie ikony resetuje go do 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Utrzymuje powiązanie podświetlonej komórki, gdy Wejście kliknięcia jest przytrzymane. Podświetlony środek menu promieniowego może działać, gdy drążek spoczywa.</value></data>
@@ -6722,6 +6723,19 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Otwiera lub zamyka klawiaturę, gdy „Otwierane przez” zostanie zwolnione przed upływem czasu przytrzymania. Dłuższe naciśnięcie nic nie robi.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Otwiera lub zamyka klawiaturę, gdy „Otwierane przez” zostanie naciśnięte trzy razy w oknie naciśnięć.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Otwiera lub zamyka klawiaturę, gdy okno naciśnięć kończy się po jednym naciśnięciu „Otwierane przez”. Drugie naciśnięcie w tym oknie anuluje to.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Dowolne wejście na urządzeniu przypisanym do tego slotu, w tym gest panelu dotykowego lub komórka menu, albo dwa przytrzymane razem. „Otwiera przy” określa, jak jego naciśnięcie otwiera i zamyka menu, a „Steruj za pomocą” tylko przesuwa podświetlenie. Puste pole oznacza, że menu otwiera „Steruj za pomocą”.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Wychylenie: {0} otwiera menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Naciśnięcie: {0} otwiera menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Dotknięcie: {0} otwiera menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Rodzaj naciśnięcia „Otwierane przez”, które otwiera lub zamyka menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu od razu po naciśnięciu „Otwierane przez”.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu, gdy „Otwierane przez” zostanie zwolnione.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Otwiera menu, gdy „Otwierane przez” jest przytrzymane, i zamyka je po zwolnieniu.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu, gdy „Otwierane przez” jest przytrzymane przez czas przytrzymania. Krótsze naciśnięcie nic nie robi.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu, gdy „Otwierane przez” zostanie zwolnione przed upływem czasu przytrzymania. Dłuższe naciśnięcie nic nie robi.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu, gdy „Otwierane przez” zostanie naciśnięte dwa razy w oknie naciśnięć.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu, gdy „Otwierane przez” zostanie naciśnięte trzy razy w oknie naciśnięć.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Otwiera lub zamyka menu, gdy okno naciśnięć kończy się po jednym naciśnięciu „Otwierane przez”. Drugie naciśnięcie w tym oknie anuluje to.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Wyłączona. Żaden program nie może dotrzeć do programu PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} i {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

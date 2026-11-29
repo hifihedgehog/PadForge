@@ -5617,6 +5617,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Управљај помоћу</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физички улаз који помера истакнуту ћелију док слој држи овај мени отвореним.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Очитава се са физичких контролера додељених овом слоту. Слој отвара мени, а овај улаз њиме управља. Његове ћелије одређују шта даје на излазу.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Улаз који управља овим менијем, очитан са физичких контролера додељених слоту. Док је „Отвара се помоћу“ празно, он отвара и мени: палица када се помери изван мртве зоне активирања, тачпед додиром.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Величина иконе</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Величина иконе у односу на нормалну величину иконе менија, од 25% до 200%. Брисање иконе ресетује ово на 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Држи повезивање истакнуте ћелије док се држи „Улаз за клик“. Истакнути радијални центар може да се активира док палица мирује.</value></data>
@@ -6722,6 +6723,19 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Отвара или затвара тастатуру када се „Отвара се помоћу“ отпусти пре времена држања. Дужи притисак не ради ништа.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Отвара или затвара тастатуру када се „Отвара се помоћу“ притисне три пута у оквиру прозора притиска.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Отвара или затвара тастатуру када прозор притиска истекне после једног притиска „Отвара се помоћу“. Други притисак унутар прозора то поништава.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Било који улаз на уређају додељеном овом слоту, укључујући покрет на тачпеду или ћелију менија, или два држана заједно. „Отвара се при“ одређује како његов притисак отвара и затвара мени, а „Управљај помоћу“ тада само помера истакнуту ћелију. Празно значи да мени отвара „Управљај помоћу“.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Гурање ({0}) отвара мени</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Притисак ({0}) отвара мени</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Додир ({0}) отвара мени</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Притисак „Отвара се помоћу“ који отвара или затвара мени.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Отвара или затвара мени чим се притисне „Отвара се помоћу“.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Отвара или затвара мени када се „Отвара се помоћу“ отпусти.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Отвара мени док се „Отвара се помоћу“ држи и затвара га када се тај притисак отпусти.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Отвара или затвара мени када се „Отвара се помоћу“ држи колико траје време држања. Краћи притисак не ради ништа.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Отвара или затвара мени када се „Отвара се помоћу“ отпусти пре времена држања. Дужи притисак не ради ништа.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Отвара или затвара мени када се „Отвара се помоћу“ притисне два пута у оквиру прозора притиска.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Отвара или затвара мени када се „Отвара се помоћу“ притисне три пута у оквиру прозора притиска.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Отвара или затвара мени када прозор притиска истекне после једног притиска „Отвара се помоћу“. Други притисак унутар прозора то поништава.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Искључено. Ниједан програм не може да досегне PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} и {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

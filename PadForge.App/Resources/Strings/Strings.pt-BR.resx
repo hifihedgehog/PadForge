@@ -5566,6 +5566,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Direcionar Com</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>A entrada física que direciona a célula destacada enquanto a camada mantém o menu aberto.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lido dos controles físicos atribuídos a este slot. A camada abre o menu e esta entrada o direciona. Suas células dizem o que ele emite.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>A entrada que direciona este menu, lida dos controles físicos atribuídos ao slot. Enquanto Abre com está vazio, ela também abre o menu: um analógico ao ser empurrado além da Zona Morta de Ativação, um touchpad ao toque.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Tamanho do Ícone</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Tamanho do ícone em relação ao tamanho normal do menu, de 25% a 200%. Remover o ícone redefine para 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mantém o mapeamento da célula destacada enquanto a entrada de clique é mantida. Um centro radial destacado pode disparar com o analógico em repouso.</value></data>
@@ -6671,6 +6672,19 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é solto antes do Tempo de Retenção. Um toque mais longo não faz nada.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é pressionado três vezes dentro da Janela de Pressão.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando a Janela de Pressão termina após um toque em Abre com. Um segundo toque dentro da janela o cancela.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto de touchpad ou uma célula de menu, ou duas seguradas juntas. Abre ao decide como o toque nela abre e fecha o menu, e Direcionar Com passa a apenas mover o destaque. Vazio significa que Direcionar Com abre o menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Empurrar {0} abre o menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Pressionar {0} abre o menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tocar em {0} abre o menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>O toque em Abre com que abre ou fecha o menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Abre ou fecha o menu assim que Abre com é pressionado.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é solto.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Abre o menu enquanto Abre com é segurado e o fecha quando esse toque é solto.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é segurado pelo Tempo de Retenção. Um toque mais curto não faz nada.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é solto antes do Tempo de Retenção. Um toque mais longo não faz nada.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é pressionado duas vezes dentro da Janela de Pressão.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é pressionado três vezes dentro da Janela de Pressão.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando a Janela de Pressão termina após um toque em Abre com. Um segundo toque dentro da janela o cancela.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Desativado. Nenhum programa pode alcançar o PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} e {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

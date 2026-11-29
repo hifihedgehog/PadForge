@@ -5269,6 +5269,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Керувати через</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізичний вхід, що керує виділеною коміркою, поки шар тримає це меню відкритим.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Зчитується з фізичних контролерів, призначених цьому слоту. Шар відкриває меню, а цей вхід керує ним. Що меню видає, визначають його комірки.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Вхід, який керує цим меню, зчитується з фізичних контролерів, призначених слоту. Поки Opens With порожній, він також відкриває меню: стік, коли його відхилено за мертву зону активації, сенсорна панель дотиком.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Розмір піктограми</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Розмір піктограми відносно звичайного розміру піктограм меню, від 25% до 200%. Очищення піктограми скидає його до 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утримує прив'язку виділеної комірки, поки утримується «Вхід клацання». Виділений центр радіального меню може спрацьовувати, поки стік нерухомий.</value></data>
@@ -6291,4 +6292,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Дотик</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Сховати</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Інший пад</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню відкривається відхиленням: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню відкривається натисканням: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню відкривається дотиком: {0}</value></data>
 </root>

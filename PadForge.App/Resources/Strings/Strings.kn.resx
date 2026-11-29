@@ -5249,6 +5249,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ಲೇಯರ್ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಟ್ಟಿರುವಾಗ ಹೈಲೈಟ್ ಆದ ಕೋಶವನ್ನು ನಿರ್ದೇಶಿಸುವ ಭೌತಿಕ ಇನ್‌ಪುಟ್.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಈ ಇನ್‌ಪುಟ್ ಅದನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಅದು ಏನನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಅದರ ಕೋಶಗಳು ಹೇಳುತ್ತವೆ.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ನಿರ್ದೇಶಿಸುವ ಇನ್ಪುಟ್, ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. Opens With ಖಾಲಿ ಇದ್ದಾಗ ಅದು ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ: ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿದಾಗ ಸ್ಟಿಕ್, ಸ್ಪರ್ಶಿಸಿದಾಗ ಟಚ್‌ಪ್ಯಾಡ್.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ಐಕಾನ್ ಗಾತ್ರ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ಮೆನುವಿನ ಸಾಮಾನ್ಯ ಐಕಾನ್ ಗಾತ್ರಕ್ಕೆ ಹೋಲಿಸಿದ ಐಕಾನ್ ಗಾತ್ರ, 25% ರಿಂದ 200%. ಐಕಾನ್ ತೆರವುಗೊಳಿಸಿದರೆ ಅದು 100% ಗೆ ಮರುಹೊಂದುತ್ತದೆ.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವವರೆಗೆ ಹೈಲೈಟ್ ಆದ ಕೋಶದ ಬೈಂಡಿಂಗ್ ಅನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ. ಸ್ಟಿಕ್ ವಿಶ್ರಾಂತಿಯಲ್ಲಿರುವಾಗಲೂ ಹೈಲೈಟ್ ಆದ ರೇಡಿಯಲ್ ಕೇಂದ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸಬಹುದು.</value></data>
@@ -6258,4 +6259,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>ಸ್ಪರ್ಶ</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>ಮರೆಮಾಡಿ</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಬದಲಿಸಿ</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ತಳ್ಳಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ಒತ್ತಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ಸ್ಪರ್ಶಿಸಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
 </root>

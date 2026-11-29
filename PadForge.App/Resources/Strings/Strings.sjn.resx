@@ -5664,6 +5664,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Perno gu</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>I minnad i perna i sad sílannen lo i dalan heb hen narth edrannen.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Hennannen o i maethais annannen na hen rein. I dalan edra i narth, a hen minnad perna hon. I sad tanar i etholad în.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>I minnad i perna narth hen, hennen o maethais o garf annannen na rein. Ir Edra gu lost, edra i narth sui: bang ir nistannen or Sad lost echuidad, plad aphas vi aphad.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Raeth em</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Raeth em o i raeth senu i narth, o 25% na 200%. Covrad i em redhia hon na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Heb i theinas i sad sílannen lo i Minnad nistad mangannen. Enedh rind sílannen pol echuida lo i bang sedh.</value></data>
@@ -6798,6 +6799,19 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Edra egor hol pan ledil ir Edra gu leithiannen nui lû manc. Nistad ann car alnad.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Edra egor hol pan ledil ir Edra gu nistannen neledh lû mi lû nistad.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Edra egor hol pan ledil ir lû nistad metha ab nistad min Edra gu. Nistad tadui mi lû dammen hon.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Pân minnad bo garf annannen na i rein hen, hant plad aphas egor sath narth sui, egor tâd mangannen godref. Edra ir cila i nistad dîn i edra a hol i narth, a Perno gu perna ero i sad sílannen. Lost: Perno gu edra i narth.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} edra i narth ir nistannen</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} edra i narth ir nistannen</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} edra i narth vi aphad</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>I nistad Edra gu i edra egor hol i narth.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Edra egor hol i narth lim ir Edra gu nistannen.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Edra egor hol i narth ir Edra gu leithiannen.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Edra i narth ir Edra gu mangannen, a hol hon ir i nistad hen leithiannen.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Edra egor hol i narth ir Edra gu mangannen an lû manc. Nistad thent car alnad.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Edra egor hol i narth ir Edra gu leithiannen nui lû manc. Nistad ann car alnad.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Edra egor hol i narth ir Edra gu nistannen tâd lû mi lû nistad.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Edra egor hol i narth ir Edra gu nistannen neledh lû mi lû nistad.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Edra egor hol i narth ir lû nistad metha ab nistad min Edra gu. Nistad tadui mi lû dammen hon.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Lorn. Alnad curu pol raetha PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} a {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

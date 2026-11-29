@@ -5617,6 +5617,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>இதைக் கொண்டு செலுத்து</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>அடுக்கு இந்த மெனுவைத் திறந்து வைத்திருக்கும்போது, தனிப்படுத்தப்பட்ட கலத்தைச் செலுத்தும் இயற்பியல் உள்ளீடு.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். அடுக்கு மெனுவைத் திறக்கும், இந்த உள்ளீடு அதைச் செலுத்தும். அது எதை வெளியீடாகத் தரும் என்பதை அதன் கலங்கள் சொல்லும்.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>இந்த மெனுவைச் செலுத்தும் உள்ளீடு, ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். திறக்கும் உள்ளீடு காலியாக இருக்கும்போது இதுவும் மெனுவைத் திறக்கும்: ஸ்டிக் செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளப்படும்போது, டச்பேட் தொடும்போது.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ஐகான் அளவு</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>மெனுவின் இயல்பான ஐகான் அளவைப் பொறுத்த ஐகான் அளவு, 25% முதல் 200% வரை. ஐகானை அழித்தால் இது 100%-க்கு மீட்டமைக்கப்படும்.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>கிளிக் உள்ளீடு பிடிக்கப்பட்டிருக்கும்போது தனிப்படுத்தப்பட்ட கலத்தின் பிணைப்பைப் பிடித்து வைக்கும். ஸ்டிக் ஓய்வில் இருக்கும்போது தனிப்படுத்தப்பட்ட ஆரவழி மையம் தூண்டப்படலாம்.</value></data>
@@ -6722,6 +6723,19 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>பிடிப்பு நேரத்துக்கு முன் திறக்கும் உள்ளீடு விடப்படும்போது விசைப்பலகையைத் திறக்கும் அல்லது மூடும். நீண்ட அழுத்தம் எதுவும் செய்யாது.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>அழுத்தக் கால வரம்புக்குள் திறக்கும் உள்ளீடு மும்முறை அழுத்தப்படும்போது விசைப்பலகையைத் திறக்கும் அல்லது மூடும்.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு ஒருமுறை அழுத்தப்பட்டு அழுத்தக் கால வரம்பு முடியும்போது விசைப்பலகையைத் திறக்கும் அல்லது மூடும். வரம்புக்குள் இரண்டாவது அழுத்தம் அதை ரத்து செய்யும்.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. அதன் அழுத்தம் மெனுவை எப்படித் திறக்கும், மூடும் என்பதை திறக்கும் அழுத்தம் தீர்மானிக்கும், இதைக் கொண்டு செலுத்து என்பது தனிப்படுத்தப்பட்டதை மட்டும் நகர்த்தும். காலியாக இருந்தால் இதைக் கொண்டு செலுத்து என்பது மெனுவைத் திறக்கும்.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} தள்ளப்பட்டால் மெனு திறக்கும்</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} அழுத்தப்பட்டால் மெனு திறக்கும்</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} தொடப்பட்டால் மெனு திறக்கும்</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>மெனுவைத் திறக்கும் அல்லது மூடும் அழுத்தம், திறக்கும் உள்ளீடு என்பதில் செய்யப்படுவது.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு அழுத்தப்பட்டவுடன் மெனுவைத் திறக்கும் அல்லது மூடும்.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு விடப்படும்போது மெனுவைத் திறக்கும் அல்லது மூடும்.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு பிடிக்கப்பட்டிருக்கும்போது மெனுவைத் திறக்கும், அந்த அழுத்தம் விடப்பட்டதும் மூடும்.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு பிடிப்பு நேரம் வரை பிடிக்கப்பட்டதும் மெனுவைத் திறக்கும் அல்லது மூடும். குறுகிய அழுத்தம் எதுவும் செய்யாது.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>பிடிப்பு நேரத்துக்கு முன் திறக்கும் உள்ளீடு விடப்படும்போது மெனுவைத் திறக்கும் அல்லது மூடும். நீண்ட அழுத்தம் எதுவும் செய்யாது.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>அழுத்தக் கால வரம்புக்குள் திறக்கும் உள்ளீடு இருமுறை அழுத்தப்படும்போது மெனுவைத் திறக்கும் அல்லது மூடும்.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>அழுத்தக் கால வரம்புக்குள் திறக்கும் உள்ளீடு மும்முறை அழுத்தப்படும்போது மெனுவைத் திறக்கும் அல்லது மூடும்.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு ஒருமுறை அழுத்தப்பட்டு அழுத்தக் கால வரம்பு முடியும்போது மெனுவைத் திறக்கும் அல்லது மூடும். வரம்புக்குள் இரண்டாவது அழுத்தம் அதை ரத்து செய்யும்.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ஆஃப். எந்த நிரலும் PadForge-ஐ அடைய முடியாது.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} மற்றும் {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -5274,6 +5274,7 @@
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>التوجيه بواسطة</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>المدخل الفعلي الذي يوجه الخلية المميزة ما دامت الطبقة تبقي هذه القائمة مفتوحة.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>يقرأ من وحدات التحكم الفعلية المعينة لهذه الخانة. الطبقة تفتح القائمة، وهذا المدخل يوجهها. خلاياها تحدد ما تخرجه.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>المدخل الذي يوجه هذه القائمة، ويقرأ من وحدات التحكم الفعلية المعينة للخانة. ما دام «Opens With» فارغًا، يفتح القائمة أيضًا: العصا عند دفعها إلى ما بعد «المنطقة الميتة للتفعيل»، ولوحة اللمس عند اللمس.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>حجم الأيقونة</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>حجم الأيقونة نسبة إلى حجم الأيقونة العادي في القائمة، من 25% إلى 200%. مسح الأيقونة يعيده إلى 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>يبقي ارتباط الخلية المميزة مضغوطا ما دام «مدخل الضغطة» مضغوطا. مركز شعاعي مميز يمكن أن ينطلق والعصا ساكنة.</value></data>
@@ -6303,4 +6304,7 @@
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>لمس</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>إخفاء</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>تبديل اللوحة</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>دفع {0} يفتح القائمة</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>الضغط على {0} يفتح القائمة</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>لمس {0} يفتح القائمة</value></data>
 </root>

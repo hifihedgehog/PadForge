@@ -3602,4 +3602,7 @@
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Siguiente pad</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad anterior</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Ordená</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ora bo empuha {0}, e menu ta habri</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ora bo primi {0}, e menu ta habri</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ora bo mishi {0}, e menu ta habri</value></data>
 </root>

@@ -5268,6 +5268,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Басқару құралы</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Қабат осы мәзірді ашық ұстап тұрғанда бөлектелген элементті басқаратын физикалық кіріс.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған физикалық контроллерлерден оқылады. Қабат мәзірді ашады, ал бұл кіріс оны басқарады. Мәзірдің не шығаратынын оның торкөздері көрсетеді.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Бұл мәзірді басқаратын, ұяшыққа тағайындалған физикалық контроллерлерден оқылатын кіріс. Opens With бос болса, ол мәзірді де ашады: стик «Іске қосылу өлі аймағынан» асыра итерілгенде, сенсорлық тақта жанасқанда.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Белгіше өлшемі</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Белгішенің мәзірдің әдеттегі белгіше өлшеміне қатысты өлшемі, 25%-дан 200%-ға дейін. Белгішені тазалау оны 100%-ға қайтарады.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Басу кірісі басылып тұрғанда бөлектелген элементтің тағайындауын ұстап тұрады. Бөлектелген радиалды орталық стик тыныш тұрғанда да іске қосыла алады.</value></data>
@@ -6290,4 +6291,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Сенсор</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Жасыру</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Пэдті ауыстыру</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} итерілсе, мәзір ашылады</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} басылса, мәзір ашылады</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} түртілсе, мәзір ашылады</value></data>
 </root>

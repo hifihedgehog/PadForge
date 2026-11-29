@@ -5260,6 +5260,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>यावरून चालवा</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>लेयर हा मेनू उघडा ठेवत असताना हायलाइट केलेला सेल चालवणारे भौतिक इनपुट.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचले जाते. लेयर मेनू उघडतो आणि हे इनपुट तो चालवते. तो काय आउटपुट देतो ते त्याचे सेल सांगतात.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>हा मेनू चालवणारे इनपुट, स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचलेले. Opens With रिकामे असताना ते मेनूही उघडते: सक्रिय होण्याच्या डेडझोनच्या पुढे ढकलल्यावर स्टिक, स्पर्श केल्यावर टचपॅड.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>आयकॉन आकार</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>मेनूच्या सामान्य आयकॉन आकाराच्या तुलनेत आयकॉन आकार, 25% ते 200%. आयकॉन साफ केल्यास तो 100% वर रीसेट होतो.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>क्लिक इनपुट दाबून ठेवेपर्यंत हायलाइट केलेल्या सेलचे बाइंडिंग दाबून ठेवते. स्टिक स्थिर असतानाही हायलाइट केलेला रेडियल केंद्र चालू शकतो.</value></data>
@@ -6275,4 +6276,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>स्पर्श</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>लपवा</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>पॅड बदला</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ढकलल्यावर मेनू उघडतो</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} दाबल्यावर मेनू उघडतो</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ला स्पर्श केल्यावर मेनू उघडतो</value></data>
 </root>

@@ -5617,6 +5617,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Irányítás ezzel</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Az a fizikai bemenet, amely a kijelölt cellát irányítja, amíg a réteg nyitva tartja a menüt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>A foglalathoz rendelt fizikai kontrollerekről olvasva. A réteg megnyitja a menüt, és ez a bemenet irányítja. A kimenetét a cellái határozzák meg.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Az a bemenet, amely irányítja ezt a menüt, a foglalathoz rendelt fizikai kontrollerekről olvasva. Amíg a Megnyitás ezzel üres, a menüt is megnyitja: a kar, ha az Aktiválási holtzónán túl tolják, az érintőpad pedig érintésre.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonméret</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Az ikon mérete a menü normál ikonméretéhez képest, 25% és 200% között. Az ikon törlésekor visszaáll 100%-ra.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Nyomva tartja a kijelölt cella hozzárendelését, amíg a Kattintási bemenet le van nyomva. A kijelölt radiális közép akkor is aktiválódhat, amikor a kar nyugalomban van.</value></data>
@@ -6722,6 +6723,19 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a billentyűzetet, ha a Megnyitás ezzel bemenetet a Tartási idő letelte előtt engedik fel. A hosszabb lenyomás nem csinál semmit.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a billentyűzetet, ha a Megnyitás ezzel bemenetet háromszor nyomják meg a Lenyomási időablakon belül.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a billentyűzetet, amikor a Lenyomási időablak véget ér a Megnyitás ezzel bemenet egyszeri lenyomása után. Ha az időablakon belül másodszor is megnyomják, megszakad.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bármely, a foglalathoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. A Megnyitás módja dönti el, hogyan nyitja meg és zárja be a menüt a lenyomása, az Irányítás ezzel pedig ilyenkor csak a kijelölést mozgatja. Ha üres, az Irányítás ezzel nyitja meg a menüt.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} eltolása megnyitja a menüt</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} megnyomása megnyitja a menüt</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} megérintése megnyitja a menüt</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>A Megnyitás ezzel bemenet lenyomása, amely megnyitja vagy bezárja a menüt.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, amint a Megnyitás ezzel bemenetet megnyomják.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, amikor a Megnyitás ezzel bemenetet felengedik.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Megnyitja a menüt, amíg a Megnyitás ezzel bemenetet nyomva tartják, és bezárja, amikor felengedik.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, amint a Megnyitás ezzel bemenetet a Tartási idő alatt nyomva tartják. A rövidebb lenyomás nem csinál semmit.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, ha a Megnyitás ezzel bemenetet a Tartási idő letelte előtt engedik fel. A hosszabb lenyomás nem csinál semmit.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, ha a Megnyitás ezzel bemenetet kétszer nyomják meg a Lenyomási időablakon belül.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, ha a Megnyitás ezzel bemenetet háromszor nyomják meg a Lenyomási időablakon belül.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, amikor a Lenyomási időablak véget ér a Megnyitás ezzel bemenet egyszeri lenyomása után. Ha az időablakon belül másodszor is megnyomják, megszakad.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Ki. Egy program sem érheti el a PadForge-ot.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} és {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

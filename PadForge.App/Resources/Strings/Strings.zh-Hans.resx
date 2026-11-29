@@ -5572,6 +5572,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操控输入</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>在层保持菜单打开期间，用于移动高亮单元格的物理输入。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>从分配给此插槽的物理控制器读取。层打开菜单，此输入进行操控。输出内容由其单元格决定。</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>操控此菜单的输入,读取自分配到该插槽的物理控制器。“打开方式”为空时,它也会打开菜单：摇杆推过激活死区后打开,触摸板触碰即打开。</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>图标大小</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>相对于菜单默认图标大小的比例，范围 25% 到 200%。清除图标后恢复为 100%。</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>按住点击输入期间保持高亮单元格的绑定。摇杆静止时，高亮的轮盘中心也可触发。</value></data>
@@ -6677,6 +6678,19 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>“打开方式”在保持时间之前松开时，打开或关闭键盘。更长的按压不起作用。</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>“打开方式”在连按时间内按下三次时，打开或关闭键盘。</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“打开方式”按下一次后连按时间结束时，打开或关闭键盘。在该时间内再按第二次则取消。</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>分配给此槽位的设备上的任意输入（包括触控板手势或菜单单元格），或同时按住的两个输入。“打开时机”决定其按法如何打开和关闭菜单，此后“操控输入”只负责移动高亮。留空表示由“操控输入”打开菜单。</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>推动{0}即可打开菜单</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>按下{0}即可打开菜单</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>触碰{0}即可打开菜单</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>“打开方式”中用于打开或关闭菜单的按法。</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>“打开方式”一按下，就打开或关闭菜单。</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>“打开方式”松开时，打开或关闭菜单。</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>“打开方式”按住期间打开菜单，松开该按压时关闭菜单。</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>“打开方式”按住达到保持时间后，打开或关闭菜单。更短的按压不起作用。</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>“打开方式”在保持时间之前松开时，打开或关闭菜单。更长的按压不起作用。</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>“打开方式”在连按时间内按下两次时，打开或关闭菜单。</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>“打开方式”在连按时间内按下三次时，打开或关闭菜单。</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>“打开方式”按下一次后连按时间结束时，打开或关闭菜单。在该时间内再按第二次则取消。</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>关。没有程序能访问 PadForge。</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} 和 {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}、{1}</value></data>

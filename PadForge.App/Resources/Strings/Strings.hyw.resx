@@ -5229,6 +5229,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ուղղորդիչ մուտք</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ֆիզիքական մուտքը, որ կ'ուղղորդէ ընդգծուած բջիջը, մինչ շերտը այս ցանկը բաց կը պահէ։</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Կը կարդացուի այս խցիկին նշանակուած ֆիզիքական կառավարիչներէն։ Շերտը կը բանայ ցանկը, եւ այս մուտքը կ'ուղղորդէ զայն։ Ցանկին բջիջները կ'որոշեն անոր ելքը։</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Այն մուտքը, որ կ'ուղղորդէ այս ցանկը, կարդացուած խցիկին յատկացուած ֆիզիքական կառավարիչներէն։ Երբ «Opens With»-ը պարապ է, ան նաեւ կը բանայ ցանկը, լծակը՝ «Միացման մեռեալ գօտի»-էն անդին հրուելով, իսկ հպման վահանակը՝ հպումով։</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Պատկերակի չափ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Պատկերակի չափը՝ ցանկին սովորական պատկերակի չափին նկատմամբ, 25%-էն մինչեւ 200%։ Պատկերակը մաքրելը զայն կը վերակայէ 100%-ի։</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Ընդգծուած բջիջին կապը սեղմած կը պահէ, մինչ «Սեղմման մուտքը» սեղմած կը պահուի։ Ընդգծուած շրջանաձեւ կեդրոն մը կրնայ գործել, մինչ լծակը հանգիստ է։</value></data>
@@ -6247,4 +6248,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Հպում</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Թաքցնել</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Փոխել վահանակը</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} հրելով</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} սեղմելով</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} հպումով</value></data>
 </root>

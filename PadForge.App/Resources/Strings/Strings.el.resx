@@ -5617,6 +5617,7 @@
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Κατεύθυνση με</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Η φυσική είσοδος που κατευθύνει το επισημασμένο κελί όσο το επίπεδο κρατά αυτό το μενού ανοιχτό.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Διαβάζεται από τα φυσικά χειριστήρια που έχουν ανατεθεί σε αυτή την υποδοχή. Το επίπεδο ανοίγει το μενού και αυτή η είσοδος το κατευθύνει. Τα κελιά του ορίζουν τι δίνει ως έξοδο.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Η είσοδος που κατευθύνει αυτό το μενού, η οποία διαβάζεται από τα φυσικά χειριστήρια που έχουν ανατεθεί στην υποδοχή. Όσο το «Ανοίγει με» είναι κενό, ανοίγει και το μενού: ένας μοχλός όταν σπρωχτεί πέρα από τη «Νεκρή ζώνη ενεργοποίησης», μια επιφάνεια αφής με την επαφή.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Μέγεθος εικονιδίου</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Μέγεθος εικονιδίου σε σχέση με το κανονικό μέγεθος εικονιδίου του μενού, από 25% έως 200%. Η εκκαθάριση του εικονιδίου το επαναφέρει στο 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Κρατά την αντιστοίχιση του επισημασμένου κελιού όσο κρατιέται η «Είσοδος κλικ». Ένα επισημασμένο ακτινικό κέντρο μπορεί να εκτελεστεί ενώ ο μοχλός είναι σε ηρεμία.</value></data>
@@ -6722,6 +6723,19 @@
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το πληκτρολόγιο όταν το «Ανοίγει με» αφεθεί πριν από τον χρόνο κρατήματος. Ένα μεγαλύτερο πάτημα δεν κάνει τίποτα.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το πληκτρολόγιο όταν το «Ανοίγει με» πατηθεί τρεις φορές μέσα στο χρονικό παράθυρο πατήματος.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το πληκτρολόγιο όταν τελειώσει το χρονικό παράθυρο πατήματος μετά από ένα πάτημα του «Ανοίγει με». Ένα δεύτερο πάτημα μέσα στο παράθυρο το ακυρώνει.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Το «Ανοίγει στο» ορίζει πώς το πάτημά της ανοίγει και κλείνει το μενού, και η «Κατεύθυνση με» μετακινεί τότε μόνο την επισήμανση. Αν μείνει κενό, το μενού ανοίγει με την «Κατεύθυνση με».</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Άνοιγμα μενού με ώθηση: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Άνοιγμα μενού με πάτημα: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Άνοιγμα μενού με αφή: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Το πάτημα του «Ανοίγει με» που ανοίγει ή κλείνει το μενού.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού μόλις πατηθεί το «Ανοίγει με».</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν αφεθεί το «Ανοίγει με».</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ανοίγει το μενού όσο κρατιέται το «Ανοίγει με» και το κλείνει όταν αφεθεί αυτό το πάτημα.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν το «Ανοίγει με» κρατηθεί για τον χρόνο κρατήματος. Ένα συντομότερο πάτημα δεν κάνει τίποτα.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν το «Ανοίγει με» αφεθεί πριν από τον χρόνο κρατήματος. Ένα μεγαλύτερο πάτημα δεν κάνει τίποτα.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν το «Ανοίγει με» πατηθεί δύο φορές μέσα στο χρονικό παράθυρο πατήματος.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν το «Ανοίγει με» πατηθεί τρεις φορές μέσα στο χρονικό παράθυρο πατήματος.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν τελειώσει το χρονικό παράθυρο πατήματος μετά από ένα πάτημα του «Ανοίγει με». Ένα δεύτερο πάτημα μέσα στο παράθυρο το ακυρώνει.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Ανενεργό. Κανένα πρόγραμμα δεν μπορεί να φτάσει το PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} και {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

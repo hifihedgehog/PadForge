@@ -5594,6 +5594,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Guida con</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L'input fisico che guida la cella evidenziata mentre il livello tiene aperto il menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Letto dai controller fisici assegnati a questo slot. Il livello apre il menu e questo input lo guida. Le sue celle indicano cosa emette.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L'input che guida questo menu, letto dai controller fisici assegnati allo slot. Finché «Si apre con» è vuoto, apre anche il menu: uno stick quando viene spinto oltre la zona morta di attivazione, un touchpad al tocco.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Dimensione icona</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Dimensione dell'icona rispetto a quella normale del menu, dal 25% al 200%. Rimuovendo l'icona torna al 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Tiene attiva l'assegnazione della cella evidenziata mentre l'input di clic è premuto. Un centro radiale evidenziato può attivarsi mentre lo stick è a riposo.</value></data>
@@ -6699,6 +6700,19 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Apre o chiude la tastiera quando «Si apre con» viene rilasciato prima del tempo di mantenimento. Una pressione più lunga non fa nulla.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Apre o chiude la tastiera quando «Si apre con» viene premuto tre volte entro la finestra di pressione.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Apre o chiude la tastiera quando la finestra di pressione termina dopo una sola pressione di «Si apre con». Una seconda pressione dentro la finestra la annulla.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualsiasi input di un dispositivo assegnato a questo slot, compresi un gesto del touchpad o una cella del menu, oppure due tenuti premuti insieme. «Si apre con la» decide come la sua pressione apre e chiude il menu, e «Guida con» si limita a muovere la cella evidenziata. Vuoto significa che «Guida con» apre il menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Spingendo {0} si apre il menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Premendo {0} si apre il menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Toccando {0} si apre il menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>La pressione di «Si apre con» che apre o chiude il menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Apre o chiude il menu non appena «Si apre con» viene premuto.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Apre o chiude il menu quando «Si apre con» viene rilasciato.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Apre il menu finché «Si apre con» resta premuto e lo chiude quando la pressione viene rilasciata.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Apre o chiude il menu quando «Si apre con» resta premuto per il tempo di mantenimento. Una pressione più breve non fa nulla.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Apre o chiude il menu quando «Si apre con» viene rilasciato prima del tempo di mantenimento. Una pressione più lunga non fa nulla.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Apre o chiude il menu quando «Si apre con» viene premuto due volte entro la finestra di pressione.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Apre o chiude il menu quando «Si apre con» viene premuto tre volte entro la finestra di pressione.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Apre o chiude il menu quando la finestra di pressione termina dopo una sola pressione di «Si apre con». Una seconda pressione dentro la finestra la annulla.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Disattivata. Nessun programma può raggiungere PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} e {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

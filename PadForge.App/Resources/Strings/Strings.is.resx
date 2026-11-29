@@ -5617,6 +5617,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Stýra með</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Raunverulega inntakið sem stýrir auðkennda reitnum á meðan lagið heldur þessari valmynd opinni.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lesið úr raunverulegu leikjastýringunum sem úthlutað er á þessa rauf. Lagið opnar valmyndina og þetta inntak stýrir henni. Reitir hennar segja til um hvað hún sendir frá sér.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Inntakið sem stýrir þessari valmynd, lesið úr raunverulegum leikjastýringum sem úthlutað er á raufina. Á meðan „Opnast með“ er tómt opnar það valmyndina líka: pinni þegar honum er ýtt út fyrir „Dautt svæði virkjunar“, snertiflötur við snertingu.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Stærð tákns</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Stærð tákns miðað við venjulega táknastærð valmyndarinnar, frá 25% upp í 200%. Ef táknið er hreinsað fer stærðin aftur í 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Heldur bindingu auðkennda reitsins á meðan smellinntakinu er haldið inni. Auðkennd miðja hringvalmyndar getur virkjast á meðan pinninn er í hvíld.</value></data>
@@ -6722,6 +6723,19 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Opnar eða lokar lyklaborðinu þegar „Opnast með“ er sleppt áður en haldtíminn líður. Lengri ýting gerir ekkert.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Opnar eða lokar lyklaborðinu þegar ýtt er þrisvar á „Opnast með“ innan tímaglugga ýtinga.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Opnar eða lokar lyklaborðinu þegar tímaglugga ýtinga lýkur eftir eina ýtingu á „Opnast með“. Önnur ýting innan gluggans hættir við það.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. „Opnast við“ ræður hvernig ýting á það opnar og lokar valmyndinni og „Stýra með“ færir þá aðeins auðkenninguna. Tómt þýðir að „Stýra með“ opnar valmyndina.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Valmyndin opnast við ýtingu: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Valmyndin opnast við ýtingu: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Valmyndin opnast við snertingu: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ýtingin á „Opnast með“ sem opnar eða lokar valmyndinni.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni um leið og ýtt er á „Opnast með“.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar „Opnast með“ er sleppt.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Opnar valmyndina á meðan „Opnast með“ er haldið og lokar henni þegar sleppt er.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar „Opnast með“ hefur verið haldið í haldtímann. Styttri ýting gerir ekkert.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar „Opnast með“ er sleppt áður en haldtíminn líður. Lengri ýting gerir ekkert.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar ýtt er tvisvar á „Opnast með“ innan tímaglugga ýtinga.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar ýtt er þrisvar á „Opnast með“ innan tímaglugga ýtinga.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar tímaglugga ýtinga lýkur eftir eina ýtingu á „Opnast með“. Önnur ýting innan gluggans hættir við það.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Slökkt. Ekkert forrit kemst í PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} og {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

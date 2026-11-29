@@ -133,7 +133,9 @@ namespace PadForge.Tests
         public void TheAction_IsAppendedAt71_AndSitsInBothLoops()
         {
             Assert.Equal(71, (int)MacroActionType.CenterMouseSteering);
-            Assert.Equal(MacroActionType.CenterMouseSteering, Enum.GetValues<MacroActionType>()[^2]);
+            // Problem Recording 72 (#597) and the Touch Controller's three 73
+            // to 75 (#599) follow it.
+            Assert.Equal(MacroActionType.CenterMouseSteering, Enum.GetValues<MacroActionType>()[^5]);
 
             string loops = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "InputManager.Step4b.EvaluateMacros.cs");
             Assert.Equal(2, loops.Split("case MacroActionType.CenterMouseSteering:").Length - 1);

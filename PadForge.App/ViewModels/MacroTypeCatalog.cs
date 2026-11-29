@@ -172,6 +172,9 @@ namespace PadForge.ViewModels
                 Add(MacroActionType.ToggleCrosshair, S.MacroAction_ToggleCrosshair, S.Macro_Cat_Layers, null);
                 Add(MacroActionType.ToggleMagnifier, S.MacroAction_ToggleMagnifier, S.Macro_Cat_Layers, null);
                 Add(MacroActionType.MagnifierWhileHeld, S.MacroAction_Type_MagnifierWhileHeld, S.Macro_Cat_Layers, S.MacroAction_MagnifierWhileHeld_Tooltip);
+                Add(MacroActionType.ToggleTouchController, S.MacroAction_ToggleTouchController, S.Macro_Cat_Layers, S.MacroAction_ToggleTouchController_Tooltip);
+                Add(MacroActionType.ShowTouchControllerPad, S.MacroAction_Type_ShowTouchControllerPad, S.Macro_Cat_Layers, S.MacroAction_ShowTouchControllerPad_Tooltip);
+                Add(MacroActionType.TouchControllerWhileHeld, S.MacroAction_Type_TouchControllerWhileHeld, S.Macro_Cat_Layers, S.MacroAction_TouchControllerWhileHeld_Tooltip);
                 Add(MacroActionType.ProfileShortcut, S.MacroAction_Type_ProfileShortcut, S.Macro_Cat_System, S.MacroAction_ProfileShortcut_Tooltip);
                 Add(MacroActionType.ProblemRecording, S.MacroAction_Type_ProblemRecording, S.Macro_Cat_System, S.MacroAction_ProblemRecording_Tooltip);
                 Add(MacroActionType.RunProgram, S.MacroAction_Type_RunProgram, S.Macro_Cat_System, S.MacroAction_RunProgram_Tooltip);

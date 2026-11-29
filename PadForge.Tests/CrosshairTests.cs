@@ -1259,7 +1259,7 @@ namespace PadForge.Tests
             Assert.Equal(2, CountOf(loops, "RequestCrosshairToggle(action.CrosshairNumber);"));
             Assert.Equal(2, CountOf(loops, "RequestMagnifierToggle();"));
             Assert.Equal(2, CountOf(loops, "NoteMagnifierHeld();"));
-            Assert.Contains("or MacroActionType.MagnifierWhileHeld;", loops);
+            Assert.Contains("or MacroActionType.MagnifierWhileHeld", loops);
             string catalog = RepoText("PadForge.App", "ViewModels", "MacroTypeCatalog.cs");
             Assert.Contains("ToggleCrosshair, S.MacroAction_ToggleCrosshair", catalog);
             Assert.Contains("ToggleMagnifier, S.MacroAction_ToggleMagnifier", catalog);

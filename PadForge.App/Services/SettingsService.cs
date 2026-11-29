@@ -2948,6 +2948,15 @@ namespace PadForge.Services
 
             // Load touchpad overlay settings.
             _mainVm.Dashboard.EnableTouchpadOverlay = appSettings.EnableTouchpadOverlay;
+            // The Touch Controller (#599): the switch and pad of the profile
+            // in force when the file was saved, kept here as the Touchpad
+            // Overlay's switch is (the active profile's load below puts that
+            // profile's in again), the app-wide rest, and the pads, which the
+            // store brings inside its rules.
+            _mainVm.Dashboard.EnableTouchController = appSettings.EnableTouchController;
+            _mainVm.Dashboard.TouchControllerPadId = appSettings.TouchControllerPadId;
+            _mainVm.Dashboard.LoadTouchController(appSettings.TouchController);
+            PadForge.Common.CustomPads.CustomPads.Load(appSettings.TouchController?.Pads);
             _mainVm.Dashboard.EnableMenuOverlay = appSettings.EnableMenuOverlay;
             _mainVm.Dashboard.EnableShiftLayerFlyout = appSettings.EnableShiftLayerFlyout;
             _mainVm.Dashboard.EnableProfileOverlay = appSettings.EnableProfileOverlay;
@@ -4527,7 +4536,9 @@ namespace PadForge.Services
                 KeyRestB = ad.KeyRestB,
                 ProfileShortcutMode = ad.ProfileShortcutMode,
                 ProfileShortcutName = ad.ProfileShortcutName,
-                ProblemRecordingMode = ad.ProblemRecordingMode
+                ProblemRecordingMode = ad.ProblemRecordingMode,
+                TouchControllerPadStep = ad.TouchControllerPadStep,
+                TouchControllerPadName = ad.TouchControllerPadName,
             };
             // The effect's mode and values together (#531): set apart, the
             // mode's change would start the values over.
@@ -4764,6 +4775,8 @@ namespace PadForge.Services
                 if (active.WebControllerPort >= 1024 && active.WebControllerPort <= 65535)
                     _mainVm.Dashboard.WebControllerPort = active.WebControllerPort;
                 _mainVm.Dashboard.EnableTouchpadOverlay = active.EnableTouchpadOverlay;
+                _mainVm.Dashboard.EnableTouchController = active.EnableTouchController;
+                _mainVm.Dashboard.TouchControllerPadId = active.TouchControllerPadId;
                 _mainVm.Dashboard.EnableMenuOverlay = active.EnableMenuOverlay;
                 _mainVm.Dashboard.EnableShiftLayerFlyout = active.EnableShiftLayerFlyout;
                 _mainVm.Dashboard.EnableProfileOverlay = active.EnableProfileOverlay;
@@ -4951,6 +4964,8 @@ namespace PadForge.Services
             profile.EnableWebController = _mainVm.Dashboard.EnableWebController;
             profile.WebControllerPort = _mainVm.Dashboard.WebControllerPort;
             profile.EnableTouchpadOverlay = _mainVm.Dashboard.EnableTouchpadOverlay;
+            profile.EnableTouchController = _mainVm.Dashboard.EnableTouchController;
+            profile.TouchControllerPadId = _mainVm.Dashboard.TouchControllerPadId;
             profile.EnableMenuOverlay = _mainVm.Dashboard.EnableMenuOverlay;
             profile.EnableShiftLayerFlyout = _mainVm.Dashboard.EnableShiftLayerFlyout;
             profile.EnableProfileOverlay = _mainVm.Dashboard.EnableProfileOverlay;
@@ -5419,6 +5434,10 @@ namespace PadForge.Services
             }
             catch { /* view preference; never blocks a save */ }
 
+            // The Touch Controller's settings with its pads (#599).
+            var touchController = _mainVm.Dashboard.SnapshotTouchController();
+            touchController.Pads = PadForge.Common.CustomPads.CustomPads.Saved();
+
             return new AppSettingsData
             {
                 SoundPackages = soundPackages,
@@ -5557,6 +5576,9 @@ namespace PadForge.Services
                 RemoteLinkAutoReconnect = _mainVm.Dashboard.AutoReconnect,
                 RemoteLinkPort = _mainVm.Dashboard.RemoteLinkPort,
                 EnableTouchpadOverlay = _mainVm.Dashboard.EnableTouchpadOverlay,
+                EnableTouchController = _mainVm.Dashboard.EnableTouchController,
+                TouchControllerPadId = _mainVm.Dashboard.TouchControllerPadId,
+                TouchController = touchController,
                 EnableMenuOverlay = _mainVm.Dashboard.EnableMenuOverlay,
                 EnableShiftLayerFlyout = _mainVm.Dashboard.EnableShiftLayerFlyout,
                 EnableProfileOverlay = _mainVm.Dashboard.EnableProfileOverlay,
@@ -6092,6 +6114,8 @@ namespace PadForge.Services
                 ProfileShortcutMode = a.ProfileShortcutMode,
                 ProfileShortcutName = a.Type == MacroActionType.ProfileShortcut ? a.ProfileShortcutName : null,
                 ProblemRecordingMode = a.ProblemRecordingMode,
+                TouchControllerPadStep = a.TouchControllerPadStep,
+                TouchControllerPadName = a.Type == MacroActionType.ShowTouchControllerPad ? a.TouchControllerPadName : null,
                 KeyColorTargets = a.Type is MacroActionType.SetKeyColors or MacroActionType.ClearKeyColors
                     ? a.KeyColorTargets : null,
                 KeyColorStyle = a.KeyColorStyle,
@@ -8369,6 +8393,31 @@ namespace PadForge.Services
         [XmlElement]
         public bool EnableTouchpadOverlay { get; set; }
 
+        /// <summary>Whether the Touch Controller shows its pad (#599), as the
+        /// profile in force at the save had it. Off by default, so a file
+        /// from before it reads off.</summary>
+        [XmlElement]
+        public bool EnableTouchController { get; set; }
+
+        /// <summary>The store id of the pad the Touch Controller shows, as
+        /// the profile in force at the save had it. Empty for none chosen,
+        /// which is how a file from before it reads.</summary>
+        [XmlElement]
+        public string TouchControllerPadId
+        {
+            get => _touchControllerPadId;
+            set => _touchControllerPadId = value ?? string.Empty;
+        }
+        private string _touchControllerPadId = string.Empty;
+
+        /// <summary>Written only when a pad is chosen.</summary>
+        public bool ShouldSerializeTouchControllerPadId() => !string.IsNullOrEmpty(_touchControllerPadId);
+
+        /// <summary>The Touch Controller's app-wide settings (#599). Null in a
+        /// file from before it, which reads as the defaults.</summary>
+        [XmlElement]
+        public TouchControllerData TouchController { get; set; }
+
         /// <summary>Radial / touch menu overlay (#9 B-17). Default on;
         /// menus still hover and commit blind when disabled.</summary>
         [XmlElement]
@@ -9178,6 +9227,14 @@ namespace PadForge.Services
         [XmlElement] public ViewModels.ProblemRecordingMode ProblemRecordingMode { get; set; }
         public bool ShouldSerializeProblemRecordingMode() => ProblemRecordingMode != ViewModels.ProblemRecordingMode.Toggle;
 
+        /// <summary>Show Touch Controller Pad (#599): which pad, and its name
+        /// for a step that names one. Written only for that step.</summary>
+        [XmlElement] public PadForge.Services.TouchController.TouchControllerPadStep TouchControllerPadStep { get; set; }
+            = PadForge.Services.TouchController.TouchControllerPadStep.Next;
+        public bool ShouldSerializeTouchControllerPadStep() => Type == MacroActionType.ShowTouchControllerPad;
+        [XmlElement] public string TouchControllerPadName { get; set; }
+        public bool ShouldSerializeTouchControllerPadName() => Type == MacroActionType.ShowTouchControllerPad && !string.IsNullOrEmpty(TouchControllerPadName);
+
         /// <summary>Set Key Colors and Clear Key Colors (#557): the lights
         /// named, in the order picked ("kUU", "gNAME", "all"), the style,
         /// how long it holds, the time, and what the other lights show, with
@@ -9571,6 +9628,25 @@ namespace PadForge.Services
 
         [XmlElement]
         public bool EnableTouchpadOverlay { get; set; }
+
+        /// <summary>Whether the Touch Controller shows its pad in this
+        /// profile (#599). Off in a profile from before it.</summary>
+        [XmlElement]
+        public bool EnableTouchController { get; set; }
+
+        /// <summary>The store id of the pad the Touch Controller shows in this
+        /// profile, so a game's profile shows that game's pad. Empty for none
+        /// chosen.</summary>
+        [XmlElement]
+        public string TouchControllerPadId
+        {
+            get => _touchControllerPadId;
+            set => _touchControllerPadId = value ?? string.Empty;
+        }
+        private string _touchControllerPadId = string.Empty;
+
+        /// <summary>Written only when a pad is chosen.</summary>
+        public bool ShouldSerializeTouchControllerPadId() => !string.IsNullOrEmpty(_touchControllerPadId);
 
         /// <summary>Radial / touch menu overlay (#9 B-17), per-profile
         /// copy. Default on.</summary>

@@ -14849,6 +14849,25 @@
                                         <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="CrosshairNumber" SettingLabel="{Binding Macro_Crosshair, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_CrosshairNumber_14090"/>
                                     </controls:FlexLinePanel>
                                                         </DataTemplate>
+                                    <!-- Show Touch Controller Pad (#599): the pad of a name, the
+                                         next pad or the previous one, as the Profile Shortcut
+                                         step names its profile. -->
+                                                        <DataTemplate x:Key="StepFieldsTouchControllerPad">
+                                    <controls:FlexLinePanel common:Reach.Class="Asks" Style="{DynamicResource RowOptionLine}">
+                                        <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding MacroAction_Type_ShowTouchControllerPad, Source={x:Static strings:Strings.Instance}}"/>
+                                        <ComboBox VerticalAlignment="Center" SelectedIndex="{Binding TouchControllerPadStepIndex}" MinWidth="200"
+                                                  AutomationProperties.Name="{Binding MacroAction_Type_ShowTouchControllerPad, Source={x:Static strings:Strings.Instance}}">
+                                            <ComboBoxItem Content="{Binding MacroAction_ShowTouchControllerPad_Named, Source={x:Static strings:Strings.Instance}}"/>
+                                            <ComboBoxItem Content="{Binding MacroAction_ShowTouchControllerPad_Next, Source={x:Static strings:Strings.Instance}}"/>
+                                            <ComboBoxItem Content="{Binding MacroAction_ShowTouchControllerPad_Previous, Source={x:Static strings:Strings.Instance}}"/>
+                                        </ComboBox>
+                                        <ComboBox VerticalAlignment="Center" IsEditable="True" Text="{Binding TouchControllerPadName, UpdateSourceTrigger=LostFocus}" MinWidth="200" Margin="8,0,0,0"
+                                                  ItemsSource="{Binding TouchControllerPadChoices}"
+                                                  Visibility="{Binding ShowsTouchControllerPadName, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                  AutomationProperties.Name="{Binding MacroAction_ShowTouchControllerPad_Named, Source={x:Static strings:Strings.Instance}}"/>
+                                        <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="TouchControllerPadStep" SettingLabel="{Binding MacroAction_Type_ShowTouchControllerPad, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_TouchControllerPadStep_14852"/>
+                                    </controls:FlexLinePanel>
+                                                        </DataTemplate>
                                     <!-- Show Keyboard Screen card (#519): the Show Dreamcast
                                          Screen card's shape, the pictures drawn as the kind's
                                          screen draws them (click one to remove it). -->
@@ -15911,6 +15930,7 @@
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsProblemRecording}" Show="{Binding IsProblemRecordingType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsScreenOverlayTarget}" Show="{Binding IsScreenOverlayTargetType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsCrosshairTarget}" Show="{Binding IsCrosshairTargetType}"/>
+                                                                <controls:ShownPart PartTemplate="{StaticResource StepFieldsTouchControllerPad}" Show="{Binding IsTouchControllerPadType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsShowKeyboardScreen}" Show="{Binding IsShowKeyboardScreenType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsKeyboardScreenMode}" Show="{Binding IsKeyboardScreenModeType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsStopwatch}" Show="{Binding IsStopwatchType}"/>

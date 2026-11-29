@@ -138,7 +138,7 @@ namespace PadForge.Tests
             "MouseTravel", "Touchpads", "TouchSenseMice", "PressureRows", "PeripheralRows", "Tablets",
             "Crosshairs", "MotionRows", "BlissBox", "Falcon", "WinUsbKeyboards", "GameTelemetry",
             "TwitchChat", "SteeringAngleRumble", "Step3.SteeringLockFeedback", "Step6.PublishSteeringAngles",
-            "QuietCount", "SlotQuiet",
+            "QuietCount", "SlotQuiet", "TouchController",
         };
 
         /// <summary>The members of InputManager.cs in the inventory: the
@@ -192,6 +192,8 @@ namespace PadForge.Tests
             new("PressureRows", "PressureRowsActive", "long now = Environment.TickCount64;", 1, "PR-1"),
             new("Crosshairs", "NoteMagnifierHeld", "Environment.TickCount64 + MagnifierHoldMs", 1, "CH-1"),
             new("Crosshairs", "MagnifierHeld", "Environment.TickCount64 < Interlocked.Read(ref _magnifierHeldUntil)", 1, "CH-1"),
+            new("TouchController", "NoteTouchControllerHeld", "Environment.TickCount64 + TouchControllerHoldMs", 1, "TC-1"),
+            new("TouchController", "TouchControllerHeld", "Environment.TickCount64 < Interlocked.Read(ref _touchControllerHeldUntil)", 1, "TC-1"),
             new("BlissBox", "RetryPendingBlissBoxRows", "Environment.TickCount64", 2, "P-8"),
             new("Falcon", "UpdateFalconDevices", "long now = Environment.TickCount64;", 1, "P-6"),
             new("Falcon", "FalconSweep", "FalconRuntime.Acquire(Environment.TickCount64,", 1, "P-6"),

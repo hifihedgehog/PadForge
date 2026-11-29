@@ -528,9 +528,10 @@ namespace PadForge.Tests
             // 64 and 65 for #557's key colors pair, 66 for #560's Toggle
             // Screen Overlay, 67 for #561's Profile Shortcut, 68 to 70 for
             // #585's crosshair and magnifier actions, 71 and 72 for #597's
-            // Center Mouse Steering and Problem Recording).
+            // Center Mouse Steering and Problem Recording, 73 to 75 for
+            // #599's Touch Controller actions).
             // The pins above are what this test protects.
-            Assert.Equal(MacroActionType.AxisScale, values[^22]);
+            Assert.Equal(MacroActionType.AxisScale, values[^25]);
         }
     }
 

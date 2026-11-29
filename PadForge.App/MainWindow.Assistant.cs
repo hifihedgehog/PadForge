@@ -305,6 +305,7 @@ namespace PadForge
                     if (data.EnableGameModServer) detail.ExtrasOn.Add(s.Dashboard_GameMods);
                     if (data.EnableGameTelemetry) detail.ExtrasOn.Add(s.Dashboard_GameTelemetry);
                     if (data.EnableTouchpadOverlay) detail.ExtrasOn.Add(s.Dashboard_TouchpadOverlay);
+                    if (data.EnableTouchController) detail.ExtrasOn.Add(s.Dashboard_TouchController);
                 }
                 return detail;
             }

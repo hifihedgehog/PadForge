@@ -34,7 +34,7 @@ namespace PadForge.Tests
         /// <summary>The tick and every section it calls in InputService's files.</summary>
         internal static readonly string[] Sections =
         {
-            "UiTimer_Tick", "TickCrosshairs", "TickBlissBox", "TickKeyboardScreens", "UpdatePadMirrors", "UpdateHomeHeld",
+            "UiTimer_Tick", "TickCrosshairs", "TickTouchController", "TickBlissBox", "TickKeyboardScreens", "UpdatePadMirrors", "UpdateHomeHeld",
             "UpdateGravityEstimates", "UpdateDeviceNotes", "UpdateShiftLayerFlyout", "UpdateMenuOverlayWindow",
             "UpdateOnScreenKeyboard", "UpdatePageLanes", "UpdateBatteryIndicators", "ApplyGuideLeds",
             "UpdateMacroTriggerRecording", "UpdateExpressionVariableRecording", "UpdateMacroActionAxisRecording",
@@ -65,6 +65,9 @@ namespace PadForge.Tests
             ["engine.ToggleCrosshairMask"] = (Wake, new[] { "InputManager.Crosshairs.cs|Interlocked.Or(ref ToggleCrosshairMask" }),
             ["engine.ToggleMagnifierRequested"] = (Wake, new[] { "InputManager.Crosshairs.cs|Interlocked.Exchange(ref ToggleMagnifierRequested, 1);" }),
             ["engine.MagnifierHeld"] = (Wake, new[] { "InputManager.Crosshairs.cs|Interlocked.Exchange(ref _magnifierHeldUntil" }),
+            ["engine.ToggleTouchControllerRequested"] = (Wake, new[] { "InputManager.TouchController.cs|Interlocked.Exchange(ref ToggleTouchControllerRequested, 1);" }),
+            ["engine.PendingTouchControllerPad"] = (Wake, new[] { "InputManager.TouchController.cs|Interlocked.Exchange(ref PendingTouchControllerPad, new TouchControllerPadRequest(" }),
+            ["engine.TouchControllerHeld"] = (Wake, new[] { "InputManager.TouchController.cs|Interlocked.Exchange(ref _touchControllerHeldUntil" }),
             ["engine.PendingProfileSwitchId"] = (Wake, new[] { "InputManager.Step4b.EvaluateMacros.cs|PendingProfileSwitchIsManual = true;" }),
             ["engine.PendingProfileSwitchIsManual"] = (Wake, new[] { "InputManager.Step4b.EvaluateMacros.cs|PendingProfileSwitchIsManual = true;" }),
             ["engine.PendingToggleWindow"] = (Wake, new[] { "InputManager.Step4b.EvaluateMacros.cs|PendingToggleWindow = true;" }),

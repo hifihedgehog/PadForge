@@ -2951,7 +2951,8 @@ namespace PadForge.Common.Input
                  or MacroActionType.RepeatVcButtonWhileHeld
                  or MacroActionType.RepeatVcAxisWhileHeld
                  or MacroActionType.VoiceListenWhileHeld
-                 or MacroActionType.MagnifierWhileHeld;
+                 or MacroActionType.MagnifierWhileHeld
+                 or MacroActionType.TouchControllerWhileHeld;
 
         /// <summary>True when every action in the macro is continuous, i.e.
         /// the run can never complete a sequence pass and only a release can
@@ -3165,6 +3166,11 @@ namespace PadForge.Common.Input
                     // The magnifier while held (#585): Voice Listen While
                     // Held's heartbeat, which lapses after the last beat.
                     NoteMagnifierHeld();
+                    break;
+                case MacroActionType.TouchControllerWhileHeld:
+                    // The Touch Controller's pad while held (#599): the
+                    // magnifier's heartbeat.
+                    NoteTouchControllerHeld();
                     break;
                 case MacroActionType.RepeatVcButtonWhileHeld:
                     // Turbo for a VC button (issue #9 wave 1b): the ON half of
@@ -3737,6 +3743,16 @@ namespace PadForge.Common.Input
 
                 case MacroActionType.ToggleMagnifier:
                     RequestMagnifierToggle();
+                    AdvanceAction(macro);
+                    break;
+
+                case MacroActionType.ToggleTouchController:
+                    RequestTouchControllerToggle();
+                    AdvanceAction(macro);
+                    break;
+
+                case MacroActionType.ShowTouchControllerPad:
+                    RequestTouchControllerPad(action.TouchControllerPadStep, action.TouchControllerPadName);
                     AdvanceAction(macro);
                     break;
 
@@ -6237,6 +6253,10 @@ namespace PadForge.Common.Input
                     // The twin of the slot-macro dispatch above (#585).
                     NoteMagnifierHeld();
                     break;
+                case MacroActionType.TouchControllerWhileHeld:
+                    // The twin of the slot-macro dispatch above (#599).
+                    NoteTouchControllerHeld();
+                    break;
                 case MacroActionType.RepeatVcButtonWhileHeld:
                     // Extended twin of the Gamepad-path turbo (issue #9 wave
                     // 1b): the ON half ORs the action's wide button words in,
@@ -6792,6 +6812,16 @@ namespace PadForge.Common.Input
 
                 case MacroActionType.ToggleMagnifier:
                     RequestMagnifierToggle();
+                    AdvanceAction(macro);
+                    break;
+
+                case MacroActionType.ToggleTouchController:
+                    RequestTouchControllerToggle();
+                    AdvanceAction(macro);
+                    break;
+
+                case MacroActionType.ShowTouchControllerPad:
+                    RequestTouchControllerPad(action.TouchControllerPadStep, action.TouchControllerPadName);
                     AdvanceAction(macro);
                     break;
 

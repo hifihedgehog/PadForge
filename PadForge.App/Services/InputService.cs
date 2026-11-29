@@ -587,6 +587,7 @@ namespace PadForge.Services
             _dispatcher = Dispatcher.CurrentDispatcher;
             _controllerRelease.RowsPending = EngineIsListing;
             _deviceNotes.Silenced = LogDeviceNoteSilence;
+            TouchController = new PadForge.Services.TouchController.TouchControllerService(_mainVm, _dispatcher);
 
             // Refresh server status strings when language changes.
             Strings.CultureChanged += OnCultureChanged;
@@ -2551,6 +2552,10 @@ namespace PadForge.Services
             // The crosshairs and the magnifier that are on (#585).
             OpenCrosshairs();
 
+            // The Touch Controller's device joins this engine, and its pad
+            // shows when it is on (#599).
+            TouchController.EngineStarted(_inputManager);
+
             // Start audio bass rumble detector if any slot has it enabled.
             SyncAudioBassDetector();
 
@@ -2697,6 +2702,10 @@ namespace PadForge.Services
                 }
                 CloseScreenOverlays();
                 CloseCrosshairs();
+                // The Touch Controller lets go of every control, leaves the
+                // device list and takes its windows down (#599).
+                TouchController.EngineStopped();
+                _touchControllerHeld = false;
                 if (_switchOverlay != null)
                 {
                     _switchOverlay.StopTimers();
@@ -3447,6 +3456,9 @@ namespace PadForge.Services
                 // ── Crosshairs and the magnifier (#585): their macros, the
                 //    magnifier's hold, and staying above a game ──
                 TickCrosshairs();
+
+                // ── The Touch Controller's macros and While Held's hold (#599) ──
+                TickTouchController();
 
                 // ── Bliss-Box Dreamcast screens (#469): ungated, like the
                 //    macro requests above ──
@@ -8741,6 +8753,7 @@ namespace PadForge.Services
                 case "aggregate://touchpads": return Strings.Instance.Devices_AllTouchpadsMerged;
                 case "aggregate://consumercontrols": return Strings.Instance.Devices_AllConsumerControlsMerged;
                 case "overlay://touchpad":    return Strings.Instance.Dashboard_TouchpadOverlay;
+                case TouchControllerDevice.TouchControllerPath: return Strings.Instance.Dashboard_TouchController;
                 default: return BuiltInName(ud) ?? ud.ResolvedName ?? ud.ProductName ?? ud.InstanceName;
             }
         }
@@ -17652,10 +17665,12 @@ namespace PadForge.Services
         /// web://, peer://, overlay://, midi://, nfc://, mic://,
         /// handheld://, sensor://, headtrack://, openxr://, logigkeys://,
         /// keyboardscreen://, falcon://, telemetry://, twitch://, program://,
-        /// analogkb://, a vendor lighting program's row and lightunit://.
+        /// analogkb://, a vendor lighting program's row and lightunit://, and
+        /// the Touch Controller's overlay://pad (#599).
         /// Each writes its own path, so the type stands for the scheme.</summary>
         internal static bool IsOwnSchemeWrapper(ISdlInputDevice device) => device is
             WebControllerDevice or RemotePeerDevice or TouchpadOverlayDevice
+            or TouchControllerDevice
             or MidiInputDevice or NfcReaderDevice or MicrophoneInputDevice
             or HandheldButtonsDevice or SystemMotionDevice or HeadTrackerDevice
             or OpenXrHandDevice or LogitechGKeysDevice or KeyboardScreenDevice
@@ -17729,6 +17744,7 @@ namespace PadForge.Services
                            : ud.DevicePath == "aggregate://touchpads" ? Strings.Instance.Devices_AllTouchpadsMerged
                            : ud.DevicePath == "aggregate://consumercontrols" ? Strings.Instance.Devices_AllConsumerControlsMerged
                            : ud.DevicePath == "overlay://touchpad" ? Strings.Instance.Dashboard_TouchpadOverlay
+                           : ud.DevicePath == TouchControllerDevice.TouchControllerPath ? Strings.Instance.Dashboard_TouchController
                            : BuiltInName(ud) ?? ud.ResolvedName;
             row.ProductName = ud.ProductName;
             row.ProductGuid = ud.ProductGuid;
@@ -21183,6 +21199,8 @@ namespace PadForge.Services
                 EnableWebController = _mainVm.Dashboard.EnableWebController,
                 WebControllerPort = _mainVm.Dashboard.WebControllerPort,
                 EnableTouchpadOverlay = _mainVm.Dashboard.EnableTouchpadOverlay,
+                EnableTouchController = _mainVm.Dashboard.EnableTouchController,
+                TouchControllerPadId = _mainVm.Dashboard.TouchControllerPadId,
                 EnableMenuOverlay = _mainVm.Dashboard.EnableMenuOverlay,
                 EnableShiftLayerFlyout = _mainVm.Dashboard.EnableShiftLayerFlyout,
                 EnableProfileOverlay = _mainVm.Dashboard.EnableProfileOverlay,
@@ -22245,6 +22263,10 @@ namespace PadForge.Services
 
             // ── Apply touchpad overlay settings ──
             _mainVm.Dashboard.EnableTouchpadOverlay = profile.EnableTouchpadOverlay;
+            // The Touch Controller's switch and the pad it shows (#599), so a
+            // game's profile shows that game's pad.
+            _mainVm.Dashboard.EnableTouchController = profile.EnableTouchController;
+            _mainVm.Dashboard.TouchControllerPadId = profile.TouchControllerPadId;
             _mainVm.Dashboard.EnableMenuOverlay = profile.EnableMenuOverlay;
             _mainVm.Dashboard.EnableShiftLayerFlyout = profile.EnableShiftLayerFlyout;
             _mainVm.Dashboard.EnableProfileOverlay = profile.EnableProfileOverlay;
@@ -22618,6 +22640,8 @@ namespace PadForge.Services
                     profile.EnableWebController = snapshot.EnableWebController;
                     profile.WebControllerPort = snapshot.WebControllerPort;
                     profile.EnableTouchpadOverlay = snapshot.EnableTouchpadOverlay;
+                    profile.EnableTouchController = snapshot.EnableTouchController;
+                    profile.TouchControllerPadId = snapshot.TouchControllerPadId;
                     profile.EnableMenuOverlay = snapshot.EnableMenuOverlay;
                     profile.EnableShiftLayerFlyout = snapshot.EnableShiftLayerFlyout;
                     profile.EnableProfileOverlay = snapshot.EnableProfileOverlay;
@@ -23216,6 +23240,8 @@ namespace PadForge.Services
             // risked a use-after-dispose (round-4 finding), so it lives there.
             try { Stop(); } catch { /* Best effort on shutdown */ }
             _controllerRelease.Dispose();
+            // The Touch Controller hears nothing more (#599).
+            TouchController?.Dispose();
 
             // The adoption-migration queue is STATIC on InputManager, so
             // anything queued while the poll loop was still winding down

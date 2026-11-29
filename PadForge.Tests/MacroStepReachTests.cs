@@ -65,6 +65,7 @@ namespace PadForge.Tests
             ["ProblemRecording"] = None,
             ["ScreenOverlayTarget"] = None,
             ["CrosshairTarget"] = None,
+            ["TouchControllerPad"] = None,
             ["ShowKeyboardScreen"] = None,
             ["KeyboardScreenMode"] = None,
             ["Stopwatch"] = None,

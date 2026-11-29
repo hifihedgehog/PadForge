@@ -4876,6 +4876,8 @@ namespace PadForge.Common.Input
             // The devices programs added outlive this manager (#600): the
             // next start's manager takes them, and this one's handler leaves them.
             ReleaseProgramDevices();
+            // So does the Touch Controller's device (#599).
+            ReleaseTouchControllerDevices();
             // Tear down NFC here, after Stop() has halted the poll loop (so the
             // suppression latch + a stopped sweep prevent a re-Start) but BEFORE
             // ShutdownSdl() tears down the device list that ShutdownNfcReaders'

@@ -140,6 +140,10 @@ namespace PadForge.Services
             if (_touchpadOverlay?.IsVisible == true) return true;
             // Crosshairs and the magnifier: the hold, and staying on top.
             if (_crosshairs.Count > 0 || _magnifier?.IsShowing == true || _magnifierHeld) return true;
+            // Touch Controller While Held's hold, which lapses a moment
+            // after its last beat (#599). The touch windows themselves need
+            // no pass: their own thread draws them and writes the device.
+            if (_touchControllerHeld) return true;
             // Bliss-Box screens and keyboard screens hold their own four
             // passes a second.
             if (BlissBoxRuntime.Ports.Length > 0 || _dreamcastScreen != null) return true;

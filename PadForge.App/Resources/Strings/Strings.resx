@@ -996,6 +996,12 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Opacity</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Reset Position</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Right-click and hold to drag</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Touch Controller</value></data>
+  <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Full Gamepad</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Racing Pad</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Handheld Pad</value></data>
+  <data name="TouchController_Starter_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
+  <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Touch</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>No device</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -6343,6 +6349,16 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Toggle Magnifier</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Magnifier (While Held)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Shows the magnifier while this macro is held, for aiming down sights. Set it up on the Magnifier page.</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Toggle Touch Controller</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Turns the Touch Controller on or off in the profile in use. Set it up on the Touch Controller page.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Show Touch Controller Pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Shows a pad on the Touch Controller and turns it on: the pad of a name, the next pad or the previous one.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Show Touch Controller Pad: {0}</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pad by Name</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Next Pad</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Previous Pad</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (While Held)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Shows the Touch Controller’s pad while this macro is held. Set it up on the Touch Controller page.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Show {0} pictures: {1} × {2} ms, until the next show or mode macro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Import Profile</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, a {1} file.</value></data>

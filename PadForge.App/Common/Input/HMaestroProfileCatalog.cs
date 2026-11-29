@@ -1005,6 +1005,7 @@ namespace PadForge.Common.Input
         /// partitioned so the class of device is legible in hex dumps and
         /// joy.cpl:
         ///   0xCA7x: input sources (web, overlay touchpad)
+        ///   0xCA7D: the Touch Controller's device
         ///   0xF0xx: Forge synthetic output devices (this profile + any
         ///           future custom-shaped VC variants)
         /// This is squatting, not a registered allocation. No real USB-IF

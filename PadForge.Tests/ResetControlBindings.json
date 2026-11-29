@@ -871,6 +871,12 @@
   },
   {
     "File": "PadForge.App/Views/PadPage.xaml",
+    "Id": "Reset_MacroAction_TouchControllerPadStep_14852",
+    "Owner": "PadForge.ViewModels.MacroAction",
+    "Property": "TouchControllerPadStep"
+  },
+  {
+    "File": "PadForge.App/Views/PadPage.xaml",
     "Id": "Reset_MacroAction_ScreenFrames_13102",
     "Owner": "PadForge.ViewModels.MacroAction",
     "Property": "ScreenFrames"

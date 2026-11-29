@@ -3052,6 +3052,8 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(IsProfileShortcutType));
                     OnPropertyChanged(nameof(ShowsProfileShortcutName));
                     OnPropertyChanged(nameof(IsProblemRecordingType));
+                    OnPropertyChanged(nameof(IsTouchControllerPadType));
+                    OnPropertyChanged(nameof(ShowsTouchControllerPadName));
                     OnPropertyChanged(nameof(IsTextBlockType));
                     OnPropertyChanged(nameof(IsRumbleReactiveHold));
                     OnPropertyChanged(nameof(IsRumbleStickyHold));
@@ -3410,6 +3412,15 @@ namespace PadForge.ViewModels
 
         /// <summary>True when Type is Problem Recording (#600).</summary>
         public bool IsProblemRecordingType => _type == MacroActionType.ProblemRecording;
+
+        /// <summary>True when Type is ShowTouchControllerPad (#599).</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        public bool IsTouchControllerPadType => _type == MacroActionType.ShowTouchControllerPad;
+
+        /// <summary>The Pad box shows for a step that names its pad.</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        public bool ShowsTouchControllerPadName => IsTouchControllerPadType
+            && _touchControllerPadStep == PadForge.Services.TouchController.TouchControllerPadStep.Named;
 
         /// <summary>True when Type is TextBlock (#201). Gates the multiline
         /// text editor panel.</summary>
@@ -4909,6 +4920,69 @@ namespace PadForge.ViewModels
             _ => string.IsNullOrWhiteSpace(_profileShortcutName)
                 ? Strings.Instance.MacroAction_Type_ProfileShortcut
                 : string.Format(Strings.Instance.MacroAction_ProfileShortcut_Format, _profileShortcutName),
+        };
+
+        // ── Show Touch Controller Pad (for MacroActionType.ShowTouchControllerPad, #599) ──
+
+        private PadForge.Services.TouchController.TouchControllerPadStep _touchControllerPadStep
+            = PadForge.Services.TouchController.TouchControllerPadStep.Next;
+
+        /// <summary>Which pad the step shows: the one named, the next or the
+        /// previous one.</summary>
+        public PadForge.Services.TouchController.TouchControllerPadStep TouchControllerPadStep
+        {
+            get => _touchControllerPadStep;
+            set
+            {
+                if (!Enum.IsDefined(value)) value = PadForge.Services.TouchController.TouchControllerPadStep.Next;
+                if (SetProperty(ref _touchControllerPadStep, value))
+                {
+                    OnPropertyChanged(nameof(TouchControllerPadStepIndex));
+                    OnPropertyChanged(nameof(ShowsTouchControllerPadName));
+                    OnPropertyChanged(nameof(DisplayText));
+                }
+            }
+        }
+
+        /// <summary>The Show list's position, in
+        /// <see cref="PadForge.Services.TouchController.TouchControllerPadStep"/>'s
+        /// order: by name, next, previous.</summary>
+        public int TouchControllerPadStepIndex
+        {
+            get => (int)_touchControllerPadStep;
+            set => TouchControllerPadStep = (PadForge.Services.TouchController.TouchControllerPadStep)value;
+        }
+
+        private string _touchControllerPadName = string.Empty;
+
+        /// <summary>The pad's name, for a step that names its pad.</summary>
+        public string TouchControllerPadName
+        {
+            get => _touchControllerPadName;
+            set
+            {
+                if (SetProperty(ref _touchControllerPadName, value ?? string.Empty))
+                    OnPropertyChanged(nameof(DisplayText));
+            }
+        }
+
+        /// <summary>The pad names the Pad box offers, in the pads' order. It
+        /// takes a name no pad has yet, since that pad can be made later.</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        public System.Collections.Generic.IEnumerable<string> TouchControllerPadChoices
+            => PadForge.Common.CustomPads.CustomPads.Ordered().Select(p => p.Name).Distinct(StringComparer.CurrentCultureIgnoreCase).ToList();
+
+        private string TouchControllerPadSummary => _touchControllerPadStep switch
+        {
+            PadForge.Services.TouchController.TouchControllerPadStep.Next
+                => string.Format(Strings.Instance.MacroAction_ShowTouchControllerPad_Format, Strings.Instance.MacroAction_ShowTouchControllerPad_Next),
+            PadForge.Services.TouchController.TouchControllerPadStep.Previous
+                => string.Format(Strings.Instance.MacroAction_ShowTouchControllerPad_Format, Strings.Instance.MacroAction_ShowTouchControllerPad_Previous),
+            // A step that names no pad shows nothing, so it reads as the step
+            // alone, as a Profile Shortcut naming no profile does.
+            _ => string.IsNullOrWhiteSpace(_touchControllerPadName)
+                ? Strings.Instance.MacroAction_Type_ShowTouchControllerPad
+                : string.Format(Strings.Instance.MacroAction_ShowTouchControllerPad_Format, _touchControllerPadName),
         };
 
         // ── Problem Recording (for MacroActionType.ProblemRecording, #600) ──
@@ -6546,6 +6620,9 @@ namespace PadForge.ViewModels
                     MacroActionType.ToggleTouchpadOverlay => Strings.Instance.MacroAction_ToggleTouchpadOverlay,
                     MacroActionType.ProfileShortcut => ProfileShortcutSummary,
                     MacroActionType.ProblemRecording => ProblemRecordingSummary,
+                    MacroActionType.ToggleTouchController => Strings.Instance.MacroAction_ToggleTouchController,
+                    MacroActionType.ShowTouchControllerPad => TouchControllerPadSummary,
+                    MacroActionType.TouchControllerWhileHeld => Strings.Instance.MacroAction_Type_TouchControllerWhileHeld,
                     MacroActionType.ToggleScreenOverlay => _screenOverlayNumber == 0
                         ? Strings.Instance.MacroAction_ToggleScreenOverlay
                         : string.Format(Strings.Instance.MacroAction_ToggleScreenOverlay_Format, _screenOverlayNumber),
@@ -7690,7 +7767,26 @@ namespace PadForge.ViewModels
         /// runs, or saves the last minute kept (#600), from the controller,
         /// so nobody has to leave the game to do it. One-shot. Ordinal
         /// pinned.</summary>
-        ProblemRecording = 72
+        ProblemRecording = 72,
+
+        /// <summary>Turns the Touch Controller on or off (#599), its switch in
+        /// the profile in use, the way <see cref="ToggleTouchpadOverlay"/>
+        /// does the Touchpad Overlay. One-shot. Ordinal pinned.</summary>
+        ToggleTouchController = 73,
+
+        /// <summary>Shows a Touch Controller pad (#599): the one of
+        /// <see cref="MacroAction.TouchControllerPadName"/>, or the next or
+        /// the previous one in the pads' order, by
+        /// <see cref="MacroAction.TouchControllerPadStep"/>, and turns the
+        /// Touch Controller on. It names its pad by name, so a pad made after
+        /// the macro is found. One-shot. Ordinal pinned.</summary>
+        ShowTouchControllerPad = 74,
+
+        /// <summary>Shows the Touch Controller's pad while the macro's input
+        /// is held (#599): a beat each frame while held, lapsing a moment
+        /// after the last, as <see cref="MagnifierWhileHeld"/> does.
+        /// Continuous. Ordinal pinned.</summary>
+        TouchControllerWhileHeld = 75
     }
 
     /// <summary>What a <see cref="MacroActionType.ProblemRecording"/> step

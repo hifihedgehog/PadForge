@@ -42,7 +42,9 @@ namespace PadForge.Views
         private const uint MONITOR_DEFAULTTONEAREST = 2;
         private const int MDT_EFFECTIVE_DPI = 0;
 
-        private static double GetMonitorScaleAtPoint(int physicalX, int physicalY)
+        /// <summary>The scale of the display holding a point given in
+        /// physical pixels, 1.5 at 150%, or 1 when Windows gives none.</summary>
+        internal static double GetMonitorScaleAtPoint(int physicalX, int physicalY)
         {
             var pt = new POINT { X = physicalX, Y = physicalY };
             var hMon = MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST);

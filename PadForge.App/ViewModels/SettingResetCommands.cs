@@ -346,7 +346,22 @@ namespace PadForge.ViewModels
             nameof(EnablePlugins) or
             nameof(TestControllerOn) or
             nameof(ReplayOn) or
-            nameof(ReplayRepeat);
+            nameof(ReplayRepeat) or
+            nameof(EnableTouchController) or
+            nameof(TouchControllerOpacity) or
+            nameof(TouchControllerOpacityPercent) or
+            nameof(TouchControllerFadeIdleSeconds) or
+            nameof(TouchControllerFadeWhileOtherPlays) or
+            nameof(TouchControllerSize) or
+            nameof(TouchControllerSizePercent) or
+            nameof(TouchControllerLabelsIndex) or
+            nameof(TouchControllerNewSticksIndex) or
+            nameof(TouchControllerNewDpadsIndex) or
+            nameof(TouchControllerSlideBetweenButtons) or
+            nameof(TouchControllerPressSound) or
+            nameof(TouchControllerPressRumble) or
+            nameof(TouchControllerDisplay) or
+            nameof(TouchControllerHideFromRecordings);
 
         private void ResetSetting(string name)
         {
@@ -477,6 +492,77 @@ namespace PadForge.ViewModels
                 case nameof(ReplayRepeat):
                 {
                     ReplayRepeat = false;
+                    break;
+                }
+                // The Touch Controller (#599): off, and each setting at the
+                // default TouchControllerData gives it.
+                case nameof(EnableTouchController):
+                {
+                    EnableTouchController = false;
+                    break;
+                }
+                // A percent box resets under the name it binds, so its typed
+                // text is read again.
+                case nameof(TouchControllerOpacity):
+                case nameof(TouchControllerOpacityPercent):
+                {
+                    TouchControllerOpacity = PadForge.Services.TouchControllerData.DefaultOpacity;
+                    break;
+                }
+                case nameof(TouchControllerFadeIdleSeconds):
+                {
+                    TouchControllerFadeIdleSeconds = 0;
+                    break;
+                }
+                case nameof(TouchControllerFadeWhileOtherPlays):
+                {
+                    TouchControllerFadeWhileOtherPlays = false;
+                    break;
+                }
+                case nameof(TouchControllerSize):
+                case nameof(TouchControllerSizePercent):
+                {
+                    TouchControllerSize = PadForge.Services.TouchControllerData.DefaultSize;
+                    break;
+                }
+                case nameof(TouchControllerLabelsIndex):
+                {
+                    TouchControllerLabels = PadForge.Services.TouchControllerLabels.AsWritten;
+                    break;
+                }
+                case nameof(TouchControllerNewSticksIndex):
+                {
+                    TouchControllerNewSticks = PadForge.Services.TouchControllerNewStick.Floating;
+                    break;
+                }
+                case nameof(TouchControllerNewDpadsIndex):
+                {
+                    TouchControllerNewDpadWays = 8;
+                    break;
+                }
+                case nameof(TouchControllerSlideBetweenButtons):
+                {
+                    TouchControllerSlideBetweenButtons = true;
+                    break;
+                }
+                case nameof(TouchControllerPressSound):
+                {
+                    TouchControllerPressSound = false;
+                    break;
+                }
+                case nameof(TouchControllerPressRumble):
+                {
+                    TouchControllerPressRumble = false;
+                    break;
+                }
+                case nameof(TouchControllerDisplay):
+                {
+                    TouchControllerDisplay = string.Empty;
+                    break;
+                }
+                case nameof(TouchControllerHideFromRecordings):
+                {
+                    TouchControllerHideFromRecordings = false;
                     break;
                 }
                 default: return;
@@ -1603,6 +1689,7 @@ namespace PadForge.ViewModels
             nameof(CrosshairNumber) or
             nameof(ProfileShortcutMode) or
             nameof(ProblemRecordingMode) or
+            nameof(TouchControllerPadStep) or
             nameof(ScreenFrames) or
             nameof(ScreenFrameMs) or
             nameof(ScreenRepeat) or
@@ -1951,6 +2038,10 @@ namespace PadForge.ViewModels
                     break;
                 case nameof(ProblemRecordingMode):
                     ProblemRecordingMode = ProblemRecordingMode.Toggle;
+                    break;
+                case nameof(TouchControllerPadStep):
+                    TouchControllerPadStep = PadForge.Services.TouchController.TouchControllerPadStep.Next;
+                    TouchControllerPadName = string.Empty;
                     break;
                 case nameof(ScreenOverlayNumber):
                 {

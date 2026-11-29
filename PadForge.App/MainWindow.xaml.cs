@@ -699,6 +699,20 @@ namespace PadForge
                      or nameof(DashboardViewModel.TouchpadOverlayTop)
                      or nameof(DashboardViewModel.TouchpadOverlayWidth)
                      or nameof(DashboardViewModel.TouchpadOverlayHeight)
+                     or nameof(DashboardViewModel.EnableTouchController)
+                     or nameof(DashboardViewModel.TouchControllerPadId)
+                     or nameof(DashboardViewModel.TouchControllerOpacity)
+                     or nameof(DashboardViewModel.TouchControllerFadeIdleSeconds)
+                     or nameof(DashboardViewModel.TouchControllerFadeWhileOtherPlays)
+                     or nameof(DashboardViewModel.TouchControllerSize)
+                     or nameof(DashboardViewModel.TouchControllerLabels)
+                     or nameof(DashboardViewModel.TouchControllerNewSticks)
+                     or nameof(DashboardViewModel.TouchControllerNewDpadWays)
+                     or nameof(DashboardViewModel.TouchControllerSlideBetweenButtons)
+                     or nameof(DashboardViewModel.TouchControllerPressSound)
+                     or nameof(DashboardViewModel.TouchControllerPressRumble)
+                     or nameof(DashboardViewModel.TouchControllerDisplay)
+                     or nameof(DashboardViewModel.TouchControllerHideFromRecordings)
                      or nameof(DashboardViewModel.ScreenOverlays)
                      or nameof(DashboardViewModel.Crosshairs)
                      or nameof(DashboardViewModel.Magnifier)
@@ -727,6 +741,15 @@ namespace PadForge
                 if (e.PropertyName == nameof(DashboardViewModel.EnableGameTelemetry))
                     foreach (var pad in _viewModel.Pads) pad.RaiseMouseTravelRoadChanged();
             };
+
+            // A Touch Controller pad saved or removed by Arrange or the Pads
+            // card (#599) is a change of PadForge.xml, as a theme list's edit
+            // is. MarkDirty takes any thread.
+            PadForge.Common.CustomPads.CustomPads.Changed += _settingsService.MarkDirty;
+
+            // A save of the settings may follow a mapping edit, whose words a
+            // Touch Controller pad shows when its labels follow the mapping.
+            _settingsService.AutoSaved += (_, _) => _inputService?.TouchController?.MappingMayHaveChanged();
 
             // Wire HidHide install/uninstall commands.
             _viewModel.Settings.InstallHidHideRequested += async (s, e) => await RunDriverOperationAsync(

@@ -1153,8 +1153,9 @@ namespace PadForge.Tests
             // Set Key Colors and Clear Key Colors at 64 and 65 (#557),
             // Toggle Screen Overlay at 66 (#560), Profile Shortcut at 67
             // (#561), the crosshair and magnifier actions at 68 to 70 (#585),
-            // Center Mouse Steering at 71 and Problem Recording at 72 (#597).
-            Assert.Equal(MacroActionType.PanKeyboardScreen, Enum.GetValues<MacroActionType>()[^12]);
+            // Center Mouse Steering at 71 and Problem Recording at 72 (#597),
+            // the Touch Controller's three at 73 to 75 (#599).
+            Assert.Equal(MacroActionType.PanKeyboardScreen, Enum.GetValues<MacroActionType>()[^15]);
             Assert.Equal(0, (int)KeyboardScreenMode.Off);
             Assert.Equal(8, (int)KeyboardScreenMode.Lightbar);
             // Offline Devices (#600 item 43), appended after it.

@@ -4827,7 +4827,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_Binding_Key" xml:space="preserve"><value>કીબોર્ડ કી</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>કંટ્રોલર બટન</value></data>
   <data name="Menu_Style_Tip" xml:space="preserve"><value>રેડિયલ રિંગ દિશા પ્રમાણે સેલ પસંદ કરે છે, વેપન વ્હીલની જેમ. ટચ ગ્રિડ સ્થાન પ્રમાણે સેલ પસંદ કરે છે: આંગળી પેડ પર જ્યાં હોય ત્યાં, અથવા સ્ટિક જ્યાં ચીંધે ત્યાં.</value></data>
-  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>આ મેનૂને ખોલતું અને દોરતું ઇનપુટ, સ્લોટને સોંપેલા ભૌતિક કંટ્રોલરમાંથી વંચાય છે. સ્ટિક સક્રિય ડેડઝોનથી આગળ ધકેલાય ત્યારે તેને ખોલે છે. ટચપેડ સ્પર્શ પર તેને ખોલે છે.</value></data>
+  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>જે ઇનપુટની ચાર દિશાઓ આ બારના ખાલી નિયંત્રણો ભરે છે, સ્લોટને સોંપેલા ભૌતિક કંટ્રોલરમાંથી વંચાય છે. નીચે બારને બતાવે કે છુપાવે છે, ડાબે અને જમણે તેમાં આગળ-પાછળ જાય છે, અને ઉપર પસંદ કરેલા સેલને ફાયર કરે છે. સ્ટિક અથવા ટચપેડ પરની આંગળી સક્રિય ડેડઝોનથી આગળ જાય ત્યારે ગણાય છે, ટચપેડ ફક્ત ક્લિક કરેલું હોય ત્યારે. કસ્ટમ અક્ષો કોઈ ભરતા નથી.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>આ મેનૂને ટ્રૅકપેડના એક અડધા ભાગ સુધી સીમિત કરો, જેથી બે મેનૂ પેડ વહેંચી શકે.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>હાઇલાઇટ કરેલો સેલ તેનું બાઇન્ડિંગ ક્યારે ચલાવે. દરેક પસંદગી નીચે સમજાવી છે.</value></data>
   <data name="Menu_Fire_Click_Desc" xml:space="preserve"><value>સ્ટિક કે ટ્રૅકપેડ અંદર દબાવેલું હોય ત્યારે ચાલે છે: સેલ તરફ ચીંધો, પછી સ્ટિકને નીચે દબાવો (સ્ટિક ક્લિક) અથવા ટ્રૅકપેડ ક્લિક કરો. ક્લિક છૂટે ત્યાં સુધી બાઇન્ડિંગ પકડેલું રહે છે.</value></data>

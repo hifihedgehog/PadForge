@@ -4838,7 +4838,7 @@
   <data name="Menu_Binding_Key" xml:space="preserve"><value>مفتاح لوحة المفاتيح</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>زر وحدة التحكم</value></data>
   <data name="Menu_Style_Tip" xml:space="preserve"><value>«حلقة شعاعية» تختار الخلية بالاتجاه، مثل عجلة الأسلحة. «شبكة لمس» تختار الخلية بالموضع: حيث يستقر الإصبع على اللوحة، أو حيث تشير العصا.</value></data>
-  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>المدخل الذي يفتح هذه القائمة ويوجهها، ويقرأ من وحدات التحكم الفعلية المعينة للخانة. العصا تفتحها عند دفعها إلى ما بعد «المنطقة الميتة للتفعيل». لوحة اللمس تفتحها عند اللمس.</value></data>
+  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>المدخل الذي تملأ اتجاهاته الأربعة عناصر التحكم الفارغة في هذا الشريط، ويقرأ من وحدات التحكم الفعلية المعينة للخانة. الاتجاه لأسفل يُظهر الشريط أو يخفيه، ولليسار ولليمين ينتقل على طوله، ولأعلى يُطلق الخلية المحددة. تُحتسب العصا أو إصبع على لوحة اللمس عند تجاوز «المنطقة الميتة للتفعيل»، ولا تُحتسب لوحة اللمس إلا أثناء النقر عليها. «محاور مخصصة» لا تملأ شيئاً.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>قصر هذه القائمة على نصف واحد من لوحة التتبع، فتتشارك قائمتان اللوحة.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>متى تطلق الخلية المميزة ارتباطها. كل خيار مشروح أدناه.</value></data>
   <data name="Menu_Fire_Click_Desc" xml:space="preserve"><value>ينطلق ما دامت العصا أو لوحة التتبع مضغوطة: أشر إلى الخلية، ثم اضغط العصا للأسفل (ضغطة العصا) أو اضغط لوحة التتبع. يبقى الارتباط مضغوطا حتى تحرير الضغطة.</value></data>

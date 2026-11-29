@@ -58,6 +58,7 @@ namespace PadForge.Tests
             Assert.False(h.ShowsOpensOnRow);
             Assert.Equal(Strings.Instance.Menu_HostInput, h.HostInputLabel);
             Assert.Equal(Strings.Instance.Menu_Reset_HostInput, h.HostResetTip);
+            Assert.Equal(Strings.Instance.Menu_HostInput_Tip, h.HostInputTip);
             Assert.Equal(Strings.Instance.Menu_ClickDefault, h.OpenRow.Subtitle);
         }
 

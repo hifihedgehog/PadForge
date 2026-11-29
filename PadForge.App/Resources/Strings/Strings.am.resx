@@ -4801,7 +4801,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Binding_Key" xml:space="preserve"><value>የቁልፍ ሰሌዳ ቁልፍ</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>የመቆጣጠሪያ አዝራር</value></data>
   <data name="Menu_Style_Tip" xml:space="preserve"><value>ክብ ቀለበት ሕዋስን በአቅጣጫ ይመርጣል፣ እንደ የጦር መሣሪያ ጎማ። የመንካት ፍርግርግ ሕዋስን በአቀማመጥ ይመርጣል፦ ጣቱ በፓዱ ላይ ባለበት፣ ወይም ስቲኩ በሚያመለክትበት።</value></data>
-  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>ይህን ምናሌ የሚከፍትና የሚመራ ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። ስቲክ ከመክፈቻ የሞተ ቀጠናው በላይ ሲገፋ ይከፍተዋል። የመዳሰሻ ሰሌዳ ሲነካ ይከፍተዋል።</value></data>
+  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>አራቱ አቅጣጫዎቹ የዚህን አሞሌ ባዶ መቆጣጠሪያዎች የሚሞሉት ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። ወደ ታች አሞሌውን ያሳያል ወይም ይደብቃል፣ ወደ ግራና ወደ ቀኝ በአሞሌው ላይ ይራመዳሉ፣ ወደ ላይ ደግሞ የተመረጠውን ሕዋስ ያስጀምራል። ስቲክ ወይም በመዳሰሻ ሰሌዳ ላይ ያለ ጣት የሚቆጠረው ከመክፈቻ የሞተ ቀጠናው ካለፈ በኋላ ነው፣ የመዳሰሻ ሰሌዳው ግን ሲጫን ብቻ። ብጁ ዘንጎች ምንም አይሞሉም።</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>ሁለት ምናሌዎች ሰሌዳውን እንዲጋሩ ይህን ምናሌ በመዳሰሻ ሰሌዳው አንድ ግማሽ ላይ ይገድቡት።</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>የደመቀው ሕዋስ ማሰሪያውን የሚፈጽምበት ጊዜ። እያንዳንዱ ምርጫ ከታች ተብራርቷል።</value></data>
   <data name="Menu_Fire_Click_Desc" xml:space="preserve"><value>ስቲኩ ወይም የመዳሰሻ ሰሌዳው ተጭኖ እያለ ይፈጸማል፦ ሕዋሱን ያመልክቱ፣ ከዚያ ስቲኩን ወደ ታች ይጫኑ (የስቲክ ጠቅታ) ወይም የመዳሰሻ ሰሌዳውን ጠቅ ያድርጉ። ማሰሪያው ጠቅታው እስኪለቀቅ ድረስ ተይዞ ይቆያል።</value></data>

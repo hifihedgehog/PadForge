@@ -5195,7 +5195,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Ledil</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Sarn maethas</value></data>
   <data name="Menu_Style_Tip" xml:space="preserve"><value>Rind gu raith cila sad gu râd, sui rind escar. Raew aphad cila sad gu sad: ir i leber sedh bo i blad, egor ir i bang tana. Rib ferui tana rib said, pada ab hon a echuida i sad cilen, ilphen gu maeth în.</value></data>
-  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>I minnad i edra a perna narth hen, hennen o maethais o garf annannen na rein. Bang edra hon ir nistannen or Sad lost echuidad. Plad aphas edra hon vi aphad.</value></data>
+  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>I minnad hen, i raid canad dîn anna i maethaid lyst i rib hen, hennen o maethais o garf annannen na rein. Dad tana egor tobla i rib, hair a fuir padar na hon, a am hada i sath cilen. Bang egor leber bo plad aphas nediannen ir or Sad lost echuidad, i plad aphas ero ir nistannen. Tholos cilen ú anna maethad.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Sesto narth hen na ardh erui i blad aphas, an narth tâd maethar i blad ain.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Ir i sad tanannen echuida i theinas în. Ilphen cilith tanannen nu.</value></data>
   <data name="Menu_Fire_Click_Desc" xml:space="preserve"><value>Echuida lo i bang egor i blad nistannen: tano i sad, a nisto i bang (nistad bang) egor i blad. I theinas mangannen naden i nistad leithiannen.</value></data>

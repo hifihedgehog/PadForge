@@ -5118,7 +5118,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Binding_Key" xml:space="preserve"><value>键盘按键</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>控制器按钮</value></data>
   <data name="Menu_Style_Tip" xml:space="preserve"><value>径向环按方向选择单元格，像武器轮盘一样。触摸网格按位置选择单元格：手指在触摸板上的位置，或摇杆指向的方向。快捷栏显示一排单元格，在其中逐格移动并触发选中的单元格，各有自己的控制。</value></data>
-  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>打开并操控此菜单的输入,读取自分配到该插槽的物理控制器。摇杆推过触发死区后打开,触摸板触碰即打开。</value></data>
+  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>其四个方向填充此快捷栏空置控制的输入，读取自分配到该插槽的物理控制器。下显示或隐藏快捷栏，左和右在其中逐格移动，上触发选中的单元格。摇杆或触控板上的手指推过“激活死区”后才算数，触控板还须处于按下状态。“自定义轴”不填充任何控制。</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>将此菜单限制在触摸板的一半上,这样两个菜单可以共用一块触摸板。</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>高亮单元格的绑定何时触发。每个选项在下方均有说明。</value></data>
   <data name="Menu_Fire_Click_Desc" xml:space="preserve"><value>按下摇杆或触摸板时持续触发:指向单元格,然后按下摇杆(摇杆按键)或按下触摸板。绑定会一直保持,直到松开按压。</value></data>

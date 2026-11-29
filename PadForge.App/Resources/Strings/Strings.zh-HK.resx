@@ -5174,7 +5174,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Binding_Key" xml:space="preserve"><value>鍵盤按鍵</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>控制器按鈕</value></data>
   <data name="Menu_Style_Tip" xml:space="preserve"><value>「徑向環」按方向選擇格子，就像武器輪盤。「觸控格」按位置選擇格子：手指在觸控板上的位置，或搖桿所指的方向。「快捷列」顯示一列格子，沿著它移動並觸發所選取的格子，各有自己的控制項。</value></data>
-  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>用來開啟和操控此選單的輸入，從指派到插槽的實體控制器讀取。搖桿推過啟動死區時便會開啟選單。觸控板則一經觸碰便會開啟。</value></data>
+  <data name="Menu_HostInput_Tip" xml:space="preserve"><value>用來以四個方向填入此快捷列留空控制項的輸入，從指派到插槽的實體控制器讀取。下會顯示或隱藏快捷列，左和右沿著快捷列移動，上則觸發所選取的格子。搖桿或觸控板上的手指推過啟動死區才算數，而觸控板還要按下去才算。自訂軸不會填入任何控制項。</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>把此選單限制在軌跡板的其中一半，讓兩個選單可共用同一塊板。</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>醒目提示的格子何時觸發其綁定。每個選項在下方均有說明。</value></data>
   <data name="Menu_Fire_Click_Desc" xml:space="preserve"><value>按下搖桿或軌跡板期間觸發：指向格子，然後按下搖桿（搖桿點擊）或按下軌跡板。綁定會一直保持，直至放開點擊為止。</value></data>

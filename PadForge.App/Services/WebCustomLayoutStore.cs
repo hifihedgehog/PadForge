@@ -73,8 +73,9 @@ namespace PadForge.Services
                 string name = root.TryGetProperty("name", out var nameProp) && nameProp.ValueKind == JsonValueKind.String
                     ? PadForge.Engine.Common.XmlSafeText.Clean(nameProp.GetString()).Trim()
                     : "";
+                // Cut, then trimmed again: a cut can leave a space at the end.
+                name = Cut(name, 40).TrimEnd();
                 if (string.IsNullOrEmpty(name)) name = "Custom Pad";
-                if (name.Length > 40) name = name.Substring(0, 40);
 
                 // The shape of the screen each arrangement was made on. The
                 // second counts only beside a first and only when it is for
@@ -148,6 +149,15 @@ namespace PadForge.Services
             return v.ToString();
         }
 
+        /// <summary>Text cut to at most that many UTF-16 units, never
+        /// between the two halves of a surrogate pair. A half left alone
+        /// is stored as U+FFFD.</summary>
+        private static string Cut(string text, int most)
+        {
+            if (text == null || text.Length <= most) return text;
+            return text.Substring(0, char.IsHighSurrogate(text[most - 1]) ? most - 1 : most);
+        }
+
         private static bool IsSafeId(string id)
         {
             if (string.IsNullOrEmpty(id) || id.Length > 32) return false;
@@ -219,7 +229,7 @@ namespace PadForge.Services
                 }
                 string label = w.TryGetProperty("label", out var lp) && lp.ValueKind == JsonValueKind.String
                     ? lp.GetString() : "";
-                if (label?.Length > 12) label = label.Substring(0, 12);
+                label = Cut(label, 12);
 
                 var clean = new Dictionary<string, object>
                 {

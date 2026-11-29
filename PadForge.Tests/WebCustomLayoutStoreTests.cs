@@ -168,6 +168,96 @@ namespace PadForge.Tests
             Assert.Equal("[]", WebCustomLayoutStore.Json);
         }
 
+        /// <summary>A pad's name is cut to 40 characters without splitting a
+        /// character kept as a surrogate pair, and trimmed after the cut, so
+        /// a cut never leaves it ending in a space. Spaces before a name
+        /// never take its room.</summary>
+        [Theory]
+        [InlineData("123456789012345678901234567890123456789\U0001F3AE", "123456789012345678901234567890123456789")]
+        [InlineData("123456789012345678901234567890123456789 tail", "123456789012345678901234567890123456789")]
+        [InlineData("   1234567890123456789012345678901234567890", "1234567890123456789012345678901234567890")]
+        [InlineData("1234567890123456789012345678901234567\U0001F3AE ", "1234567890123456789012345678901234567\U0001F3AE")]
+        [InlineData("                                         x", "x")]
+        [InlineData("Couch Pad", "Couch Pad")]
+        public void Upsert_CutsANameWhole_ThenTrimsIt(string sent, string kept)
+        {
+            WebCustomLayoutStore.LoadFrom("[]");
+            var id = WebCustomLayoutStore.Upsert(
+                "{\"name\":" + JsonSerializer.Serialize(sent) + ",\"widgets\":[" +
+                "{\"kind\":\"button\",\"x\":0.5,\"y\":0.5,\"w\":0.1,\"h\":0.1,\"code\":1}]}");
+            Assert.NotNull(id);
+            using var doc = JsonDocument.Parse(WebCustomLayoutStore.Find(id));
+            Assert.Equal(kept, doc.RootElement.GetProperty("name").GetString());
+        }
+
+        /// <summary>A control's label is cut to 12 characters without
+        /// splitting a surrogate pair. A label is stored as sent otherwise:
+        /// it is never trimmed.</summary>
+        [Theory]
+        [InlineData("12345678901\U0001F3AE", "12345678901")]
+        [InlineData("1234567890\U0001F3AE", "1234567890\U0001F3AE")]
+        [InlineData("1234567890123", "123456789012")]
+        [InlineData("A", "A")]
+        public void Upsert_CutsALabelWhole(string sent, string kept)
+        {
+            WebCustomLayoutStore.LoadFrom("[]");
+            var id = WebCustomLayoutStore.Upsert(
+                "{\"name\":\"Labels\",\"widgets\":[" +
+                "{\"kind\":\"button\",\"x\":0.5,\"y\":0.5,\"w\":0.1,\"h\":0.1,\"code\":1,\"label\":" +
+                JsonSerializer.Serialize(sent) + "}]}");
+            Assert.NotNull(id);
+            using var doc = JsonDocument.Parse(WebCustomLayoutStore.Find(id));
+            Assert.Equal(kept, doc.RootElement.GetProperty("widgets")[0].GetProperty("label").GetString());
+        }
+
+        /// <summary>A pad a phone saves or deletes raises Changed once, and a
+        /// load from the settings file or a delete that finds nothing raises
+        /// none: the window marks the settings changed on each one, and a
+        /// close saves only changed settings.</summary>
+        [Fact]
+        public void Changed_RisesOncePerSaveOrDelete_AndNeverForALoad()
+        {
+            WebCustomLayoutStore.LoadFrom("[]");
+            int raised = 0;
+            void Count() => raised++;
+            WebCustomLayoutStore.Changed += Count;
+            try
+            {
+                var id = WebCustomLayoutStore.Upsert(Layout("Phone"));
+                Assert.NotNull(id);
+                Assert.Equal(1, raised);
+                WebCustomLayoutStore.LoadFrom(WebCustomLayoutStore.Json);
+                Assert.Equal(1, raised);
+                Assert.True(WebCustomLayoutStore.Delete(id));
+                Assert.Equal(2, raised);
+                Assert.False(WebCustomLayoutStore.Delete(id));
+                Assert.Null(WebCustomLayoutStore.Upsert("{\"name\":\"Empty\",\"widgets\":[]}"));
+                Assert.Equal(2, raised);
+            }
+            finally
+            {
+                WebCustomLayoutStore.Changed -= Count;
+            }
+        }
+
+        /// <summary>The window marks the settings changed when the store
+        /// changes, on its own thread, since a phone's save arrives on the
+        /// web server's. Nothing else marks them for a pad, so without it a
+        /// close, which saves only changed settings, left the pad out of
+        /// PadForge.xml. The settings file's text carries the store's.</summary>
+        [Fact]
+        public void TheWindow_MarksTheSettingsChanged_WhenAPhoneSavesOrDeletesAPad()
+        {
+            string window = OffLimitsSource.Read("PadForge.App/MainWindow.Web.cs");
+            Assert.Contains(
+                "WebCustomLayoutStore.Changed += () => Dispatcher.BeginInvoke(new Action(() => _settingsService?.MarkDirty()));",
+                window);
+            string settings = OffLimitsSource.Read("PadForge.App/Services/SettingsService.cs");
+            Assert.Contains("WebCustomLayoutsJson = PadForge.Services.WebCustomLayoutStore.Json,", settings);
+            string close = OffLimitsSource.Read("PadForge.App/MainWindow.xaml.cs");
+            Assert.Contains("if (_settingsService.IsDirty)\n                    _settingsService.Save();", close);
+        }
+
         [Fact]
         public void Find_And_Delete_RejectUnsafeIds()
         {

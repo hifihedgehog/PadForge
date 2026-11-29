@@ -1,5 +1,6 @@
 using System;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 using PadForge.Services.Automation.Web;
 using PadForge.ViewModels;
 
@@ -21,6 +22,12 @@ namespace PadForge
             // A change the user or a sign-in made is kept. A file read in
             // starts the helper through the door when its switch is on.
             WebAccessStore.Shared.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(() => _settingsService?.MarkDirty()));
+            // A pad a phone saves or deletes on the Web Controller's page is
+            // kept the same way. The change arrives on the web server's
+            // thread, and a close saves only changed settings, so a pad
+            // saved with nothing else changed was lost when PadForge closed.
+            // A load from the file raises nothing.
+            WebCustomLayoutStore.Changed += () => Dispatcher.BeginInvoke(new Action(() => _settingsService?.MarkDirty()));
             // Reset to Defaults turns both doors off as their switches do,
             // before it empties the store.
             if (_settingsService != null)

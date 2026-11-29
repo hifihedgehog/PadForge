@@ -110,6 +110,10 @@ namespace PadForge.Tests
                 "Dragging moves a zoomed picture in its window. The Pan boxes in the overlay's dialog set the same place from the keyboard."),
             ("PadForge.App/Views/OnScreenKeyboardWindow.xaml", XamlA11yAudit.MouseOnly, "Path|ResizeGrip",
                 "The grip sizes the On-Screen Keyboard, a window that never takes focus. Its menu's Size box on the Menus tab sets the same size from the keyboard."),
+            ("PadForge.App/Views/TouchControllerArrangeWindow.xaml", XamlA11yAudit.MouseOnly, "Border|Surface",
+                "Arrange's surface is the pad on its screen, for the mouse, a pen or a finger. From the keyboard, Page Down and Page Up pick a control, the arrows move it a grid step, Shift with the arrows sizes it, and Delete removes it."),
+            ("PadForge.App/Views/TouchControllerArrangeWindow.xaml", XamlA11yAudit.MouseOnly, "Border|ToolsGrip",
+                "The grip moves Arrange's panel off the controls under it. From the keyboard the controls themselves move, so none needs uncovering."),
         };
 
         private static bool Allowed(XamlA11yAudit.Finding f)

@@ -226,6 +226,7 @@ namespace PadForge.Tests
         private const string WebDocuments = Services + "Automation/Web/WebClientDocuments.cs";
         private const string RecorderReadersFile = "PadForge.App/Common/Recording/RecorderReaders.cs";
         private const string DialogWindowFile = "PadForge.App/Views/DialogWindow.cs";
+        private const string ArrangeWindowFile = "PadForge.App/Views/TouchControllerArrangeWindow.xaml.cs";
         private const string TouchpadReaderFile = "PadForge.Engine/Common/PrecisionTouchpadReader.cs";
 
         private const string RefusesHost = "if (PadForge.Engine.Common.OutboundNetworkGate.RefusesHost(host))";
@@ -281,6 +282,7 @@ namespace PadForge.Tests
             (WebTunnelsFile, "WebTunnels"),
             (RecorderReadersFile, "RecorderReaders"),
             (DialogWindowFile, "DialogWindow"),
+            (ArrangeWindowFile, "TouchControllerArrangeWindow"),
             (TouchpadReaderFile, "PrecisionTouchpadReader"),
         };
 
@@ -345,6 +347,7 @@ namespace PadForge.Tests
             Assert.True(PadForge.Services.Automation.Web.WebTunnels.OffLimitsForTest);
             Assert.True(PadForge.Common.Recording.RecorderReaders.OffLimitsForTest);
             Assert.True(PadForge.Views.DialogWindow.OffLimitsForTest);
+            Assert.True(PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest);
             Assert.True(PadForge.Engine.PrecisionTouchpadReader.OffLimitsForTest);
         }
 

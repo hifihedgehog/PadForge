@@ -158,6 +158,15 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Views.DialogWindow.OffLimitsForTest = true;
     }
 
+    /// <summary>The Touch Controller's Arrange surface a test shows lies off
+    /// every monitor and takes no focus, where neither the desktop's clicks
+    /// nor the keys typed on it reach it (#599).</summary>
+    internal static class ArrangeSurfaceOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Views.TouchControllerArrangeWindow.OffLimitsForTest = true;
+    }
+
     /// <summary>The logon task and the legacy Run value are left
     /// alone.</summary>
     internal static class StartupOffLimits

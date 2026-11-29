@@ -181,6 +181,7 @@ namespace PadForge.Tests
                 ["MouseGlyph.cs"] = 3,
                 ["OnScreenKeyboardWindow.xaml.cs"] = 2,
                 ["PadPage.xaml.cs"] = 4,
+                ["TouchControllerArrangeWindow.xaml.cs"] = 1,
                 ["TouchpadGestureRecorderDialog.xaml.cs"] = 1,
                 ["TriggerEffectGraph.xaml.cs"] = 2,
                 ["TriggerTravelArc.xaml.cs"] = 2,

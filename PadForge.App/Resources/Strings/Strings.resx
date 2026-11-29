@@ -6420,6 +6420,36 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Previous Pad</value></data>
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Touch Controller (While Held)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Shows the Touch Controller’s pad while this macro is held. Set it up on the Touch Controller page.</value></data>
+  <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Arrange</value></data>
+  <data name="TouchController_Arrange_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Buttons</value></data>
+  <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sticks</value></data>
+  <data name="TouchController_Arrange_LeftStick" xml:space="preserve"><value>Left Stick</value></data>
+  <data name="TouchController_Arrange_RightStick" xml:space="preserve"><value>Right Stick</value></data>
+  <data name="TouchController_Arrange_Triggers" xml:space="preserve"><value>Triggers</value></data>
+  <data name="TouchController_Arrange_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="TouchController_Arrange_TouchArea" xml:space="preserve"><value>Touch Area</value></data>
+  <data name="TouchController_Arrange_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="TouchController_Arrange_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="TouchController_Arrange_EightWay" xml:space="preserve"><value>8-Way</value></data>
+  <data name="TouchController_Arrange_FourWay" xml:space="preserve"><value>4-Way</value></data>
+  <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Move these tools</value></data>
+  <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="TouchController_Arrange_Name" xml:space="preserve"><value>Pad Name</value></data>
+  <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Auto-Fit</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Drops this screen’s own arrangement and fits the pad here from the one made for the other way of holding the screen.</value></data>
+  <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Round</value></data>
+  <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pill</value></data>
+  <data name="TouchController_Arrange_Floating" xml:space="preserve"><value>Floating</value></data>
+  <data name="TouchController_Arrange_Fixed" xml:space="preserve"><value>Fixed</value></data>
+  <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Slide</value></data>
+  <data name="TouchController_Arrange_Press" xml:space="preserve"><value>Press</value></data>
+  <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Label</value></data>
+  <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Fitted to this screen. Move a control to arrange it here.</value></data>
+  <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Add at least one control first.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>A pad holds {0} controls at most.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>The pad was not saved.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Show {0} pictures: {1} × {2} ms, until the next show or mode macro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Import Profile</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, a {1} file.</value></data>

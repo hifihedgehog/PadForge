@@ -377,6 +377,9 @@ namespace PadForge
             // leads to raises no message unless a setting changed too.
             CardFoldState.Changed += (_, _) => _settingsService.MarkViewStateDirty();
             _inputService = new InputService(_viewModel) { SettingsService = _settingsService };
+            // The Touch Controller's Arrange (#599), on the screen the pad
+            // is played on.
+            _inputService.TouchController.ArrangeHost = new Services.TouchController.TouchControllerArrangeHost(_viewModel);
             // Crash / ProcessExit net: quiet all hardware outputs so an
             // abnormal exit can't leave a pad rumbling (discussion #179).
             App.PanicQuiesce = () => _inputService.PanicQuiesceOutputs();

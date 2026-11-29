@@ -611,11 +611,18 @@ namespace PadForge.Tests
         {
             var host = new TouchControllerOverlay(() => null);
             _hosts.Add(host);
+            // The window is timed around both reads, so the bound grows when a
+            // busy PC runs the thread late: a full suite on every core once took
+            // 19 ms over this 2.5 ms spin. A clock in TickCount64's 15.6 ms steps
+            // still fails whenever the thread runs on time, since across the
+            // spin it reads 0 or a whole step the timed window does not hold.
+            var window = System.Diagnostics.Stopwatch.StartNew();
             long first = host.NowForTest;
             var spin = System.Diagnostics.Stopwatch.StartNew();
             while (spin.Elapsed.TotalMilliseconds < 2.5) { }
             long second = host.NowForTest;
-            Assert.InRange(second - first, 2, 15);
+            long held = (long)Math.Ceiling(window.Elapsed.TotalMilliseconds);
+            Assert.InRange(second - first, 2, held + 1);
         }
 
         /// <summary>A release before its frame is due, on a 240 Hz display

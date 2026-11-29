@@ -4970,7 +4970,7 @@ namespace PadForge.ViewModels
         /// takes a name no pad has yet, since that pad can be made later.</summary>
         [System.Xml.Serialization.XmlIgnore]
         public System.Collections.Generic.IEnumerable<string> TouchControllerPadChoices
-            => PadForge.Common.CustomPads.CustomPads.Ordered().Select(p => p.Name).Distinct(StringComparer.CurrentCultureIgnoreCase).ToList();
+            => PadForge.Common.TouchController.TouchControllerPads.Ordered().Select(p => p.Name).Distinct(StringComparer.CurrentCultureIgnoreCase).ToList();
 
         private string TouchControllerPadSummary => _touchControllerPadStep switch
         {

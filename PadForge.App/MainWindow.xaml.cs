@@ -748,7 +748,7 @@ namespace PadForge
             // A Touch Controller pad saved or removed by Arrange or the Pads
             // card (#599) is a change of PadForge.xml, as a theme list's edit
             // is. MarkDirty takes any thread.
-            PadForge.Common.CustomPads.CustomPads.Changed += _settingsService.MarkDirty;
+            PadForge.Common.TouchController.TouchControllerPads.Changed += _settingsService.MarkDirty;
 
             // A save of the settings may follow a mapping edit, whose words a
             // Touch Controller pad shows when its labels follow the mapping.

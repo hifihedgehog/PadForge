@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 using PadForge.Common.Themes;
 using PadForge.Services;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>How a pad is drawn: its opacity at rest, a fade, and what
     /// the pixels around the controls hold.</summary>
@@ -348,7 +348,7 @@ namespace PadForge.Common.CustomPads
 
         private static void DrawControl(DrawingContext dc, PadScene scene, int i, PadRenderOptions options)
         {
-            var w = scene.Widget(i);
+            var w = scene.Control(i);
             var r = scene.Rect(i);
             if (r.W <= 0 || r.H <= 0) return;
             var look = scene.Looks[i];
@@ -358,11 +358,11 @@ namespace PadForge.Common.CustomPads
             dc.PushOpacity(alpha);
             switch (w.Kind)
             {
-                case CustomPadKinds.Button: DrawButton(dc, scene, i, w, r, look, stroke, label); break;
-                case CustomPadKinds.Stick: DrawStick(dc, scene.Palette, w, r, look, stroke); break;
-                case CustomPadKinds.Dpad: DrawDpad(dc, scene.Palette, r, look, stroke); break;
-                case CustomPadKinds.Slider: DrawSlider(dc, scene, i, r, look, stroke, label); break;
-                case CustomPadKinds.Touch: DrawTouch(dc, scene, i, r, look, stroke, label); break;
+                case TouchControllerControlKinds.Button: DrawButton(dc, scene, i, w, r, look, stroke, label); break;
+                case TouchControllerControlKinds.Stick: DrawStick(dc, scene.Palette, w, r, look, stroke); break;
+                case TouchControllerControlKinds.Dpad: DrawDpad(dc, scene.Palette, r, look, stroke); break;
+                case TouchControllerControlKinds.Slider: DrawSlider(dc, scene, i, r, look, stroke, label); break;
+                case TouchControllerControlKinds.Touch: DrawTouch(dc, scene, i, r, look, stroke, label); break;
             }
             dc.Pop();
             if (options.Arranging) DrawArrangeMarks(dc, scene, r, look, stroke, options.Fade);
@@ -370,15 +370,15 @@ namespace PadForge.Common.CustomPads
 
         /// <summary>A button's face, where its words go: a round button's
         /// circle's square, or a pill's box inside its stroke.</summary>
-        private static Rect ButtonFace(CustomPadWidget w, PadRect r, double stroke)
+        private static Rect ButtonFace(TouchControllerControl w, PadRect r, double stroke)
         {
             double small = Math.Min(r.W, r.H), inset = stroke / 2;
-            return w.Shape == CustomPadWidget.ShapeRound
+            return w.Shape == TouchControllerControl.ShapeRound
                 ? new Rect(r.X + r.W / 2 - small / 2, r.Y + r.H / 2 - small / 2, small, small)
                 : new Rect(r.X + inset, r.Y + inset, Math.Max(0, r.W - stroke), Math.Max(0, r.H - stroke));
         }
 
-        private static void DrawButton(DrawingContext dc, PadScene scene, int i, CustomPadWidget w, PadRect r, PadControlLook look, double stroke, string label)
+        private static void DrawButton(DrawingContext dc, PadScene scene, int i, TouchControllerControl w, PadRect r, PadControlLook look, double stroke, string label)
         {
             var p = scene.Palette;
             double small = Math.Min(r.W, r.H);
@@ -386,7 +386,7 @@ namespace PadForge.Common.CustomPads
             var pen = PenOf(look.Pressed ? p.Ember : RingBrush, stroke);
             double inset = stroke / 2;
             var face = ButtonFace(w, r, stroke);
-            if (w.Shape == CustomPadWidget.ShapeRound)
+            if (w.Shape == TouchControllerControl.ShapeRound)
                 dc.DrawEllipse(fill, pen, new Point(r.X + r.W / 2, r.Y + r.H / 2), small / 2 - inset, small / 2 - inset);
             else
             {
@@ -420,7 +420,7 @@ namespace PadForge.Common.CustomPads
             return (new Point(cx, cy), half, new Point(cx + kx * travel, cy + ky * travel), baseSize * KnobShare / 2);
         }
 
-        private static void DrawStick(DrawingContext dc, PadPalette p, CustomPadWidget w, PadRect r, PadControlLook look, double stroke)
+        private static void DrawStick(DrawingContext dc, PadPalette p, TouchControllerControl w, PadRect r, PadControlLook look, double stroke)
         {
             double side = Math.Min(r.W, r.H);
             double ox = r.X + (r.W - side) / 2, oy = r.Y + (r.H - side) / 2;
@@ -579,7 +579,7 @@ namespace PadForge.Common.CustomPads
         {
             string text = scene.Labels[i];
             if (string.IsNullOrEmpty(text)) return null;
-            var w = scene.Widget(i);
+            var w = scene.Control(i);
             var r = scene.Rect(i);
             if (r.W <= 0 || r.H <= 0) return null;
             Rect box;
@@ -587,13 +587,13 @@ namespace PadForge.Common.CustomPads
             FontWeight weight;
             switch (w.Kind)
             {
-                case CustomPadKinds.Button:
+                case TouchControllerControlKinds.Button:
                     box = ButtonFace(w, r, Stroke(scene));
                     usual = Math.Min(r.W, r.H) * ButtonWordShare;
                     weight = FontWeights.Bold;
                     break;
-                case CustomPadKinds.Slider:
-                case CustomPadKinds.Touch:
+                case TouchControllerControlKinds.Slider:
+                case TouchControllerControlKinds.Touch:
                     box = BoxOf(scene, r).Box;
                     usual = Math.Min(r.W, r.H) * AreaWordShare;
                     weight = FontWeights.Normal;

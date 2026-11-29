@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using PadForge.Common;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 
 namespace PadForge.Services.TouchController
 {

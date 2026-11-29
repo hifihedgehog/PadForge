@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using PadForge.Common.Crosshairs;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -24,7 +24,7 @@ namespace PadForge.Tests
     /// settings and macro tests replace the settings every class of the
     /// SettingsManagerStatics collection reads (the device and setting lists,
     /// the slot arrays, the profiles) and fill the Touch Controller's pads
-    /// (CustomPads), which any class's load of the app settings puts in
+    /// (TouchControllerPads), which any class's load of the app settings puts in
     /// place. The InputService the macro tests
     /// build reaches HidHideController's statics when it is disposed, as
     /// AudioProfileLifecycle's does. DisableParallelization keeps them from
@@ -68,7 +68,7 @@ namespace PadForge.Tests
         private readonly bool[] _created = SettingsManager.SlotCreated;
         private readonly bool[] _enabled = SettingsManager.SlotEnabled;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
-        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
+        private readonly TouchControllerPadData[] _pads = TouchControllerPads.Saved();
         private readonly Func<string, Int32Rect> _displays = DisplayBounds.Seam;
 
         public TouchControllerServiceTests()
@@ -81,7 +81,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
             SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
             SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
-            CustomPads.Load(null);
+            TouchControllerPads.Load(null);
             DisplayBounds.Seam = name => name == @"\\.\DISPLAY2" ? new Int32Rect(1920, 0, 1280, 800) : new Int32Rect(0, 0, 1920, 1080);
         }
 
@@ -95,7 +95,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = _created;
             SettingsManager.SlotEnabled = _enabled;
             SettingsManager.SlotMappingSets = _sets;
-            CustomPads.Load(_pads);
+            TouchControllerPads.Load(_pads);
             DisplayBounds.Seam = _displays;
         }
 
@@ -115,9 +115,9 @@ namespace PadForge.Tests
         private sealed class RecordingArrange : ITouchControllerArrangeHost
         {
             public TouchControllerArrangeRequest Request;
-            public Action<CustomPad> Done;
+            public Action<TouchControllerPad> Done;
             public bool Canceled;
-            public void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done) { Request = request; Done = done; }
+            public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done) { Request = request; Done = done; }
             public void Cancel() { Canceled = true; Done?.Invoke(null); }
             public bool IsArranging => Done != null;
         }
@@ -156,8 +156,8 @@ namespace PadForge.Tests
             }
         }
 
-        private static string Save(CustomPadStarter starter, string name)
-            => CustomPads.Save(CustomPadStarters.Make(starter, name));
+        private static string Save(TouchControllerStarter starter, string name)
+            => TouchControllerPads.Save(TouchControllerStarters.Make(starter, name));
 
         private static (MainViewModel Vm, TouchControllerService Service, RecordingHost Host) Arrange()
         {
@@ -183,7 +183,7 @@ namespace PadForge.Tests
                 vm.Dashboard.TouchControllerPadId = "nothere";
                 service.Flush();
                 Assert.Equal(TouchControllerAbsence.PadMissing, service.Status.Absence);
-                string id = Save(CustomPadStarter.Racing, "Rally");
+                string id = Save(TouchControllerStarter.Racing, "Rally");
                 vm.Dashboard.TouchControllerPadId = id;
                 service.Flush();
                 Assert.Equal(TouchControllerAbsence.EngineStopped, service.Status.Absence);
@@ -217,8 +217,8 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string a = Save(CustomPadStarter.FullGamepad, "Alpha");
-                string b = Save(CustomPadStarter.TouchArea, "Bravo");
+                string a = Save(TouchControllerStarter.FullGamepad, "Alpha");
+                string b = Save(TouchControllerStarter.TouchArea, "Bravo");
                 service.Flush();
                 host.Calls.Clear();
                 int statuses = 0;
@@ -236,7 +236,7 @@ namespace PadForge.Tests
                 // the pad set. The old pad is never shown against the new
                 // store.
                 host.Calls.Clear();
-                CustomPads.Load(CustomPads.Saved());
+                TouchControllerPads.Load(TouchControllerPads.Saved());
                 vm.Dashboard.EnableTouchController = true;
                 vm.Dashboard.TouchControllerPadId = b;
                 service.Flush();
@@ -257,7 +257,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.FullGamepad, "Main");
+                string id = Save(TouchControllerStarter.FullGamepad, "Main");
                 var d = vm.Dashboard;
                 d.TouchControllerPadId = id;
                 d.TouchControllerDisplay = @"\\.\DISPLAY2";
@@ -266,9 +266,9 @@ namespace PadForge.Tests
                 service.Flush();
                 var show = host.Last;
                 Assert.Equal(new TouchControllerDisplay(@"\\.\DISPLAY2", 1920, 0, 1280, 800), show.Display);
-                var expected = PadPlacement.Place(PadPlacement.Read(CustomPads.Find(id)), 1280, 800, 1.25);
+                var expected = PadPlacement.Place(PadPlacement.Read(TouchControllerPads.Find(id)), 1280, 800, 1.25);
                 Assert.Equal(expected.Rects, show.Scene.Placement.Rects);
-                Assert.Equal(PadLabels.For(CustomPads.Find(id), TouchControllerLabels.AsWritten), show.Scene.Labels);
+                Assert.Equal(PadLabels.For(TouchControllerPads.Find(id), TouchControllerLabels.AsWritten), show.Scene.Labels);
                 Assert.Same(service.Device, show.Device);
                 Assert.Equal(1.25, show.Look.Size);
                 Assert.False(show.HiddenToGrip);
@@ -306,7 +306,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Racing, "Drive");
+                string id = Save(TouchControllerStarter.Racing, "Drive");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -327,7 +327,7 @@ namespace PadForge.Tests
                 Assert.True(row.IsOnline);
 
                 // The pad removed from the store.
-                CustomPads.Delete(id);
+                TouchControllerPads.Delete(id);
                 service.Flush();
                 Assert.Equal(TouchControllerAbsence.PadMissing, service.Status.Absence);
                 Assert.False(row.IsOnline);
@@ -346,8 +346,8 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string a = Save(CustomPadStarter.FullGamepad, "A pad");
-                string b = Save(CustomPadStarter.Racing, "B pad");
+                string a = Save(TouchControllerStarter.FullGamepad, "A pad");
+                string b = Save(TouchControllerStarter.Racing, "B pad");
                 vm.Dashboard.TouchControllerPadId = a;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -400,7 +400,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.FullGamepad, "Same");
+                string id = Save(TouchControllerStarter.FullGamepad, "Same");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -430,7 +430,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string a = Save(CustomPadStarter.FullGamepad, "A");
+                string a = Save(TouchControllerStarter.FullGamepad, "A");
                 vm.Dashboard.TouchControllerPadId = a;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -461,7 +461,7 @@ namespace PadForge.Tests
                 service.HoldHidden(second, true);
                 service.ReportExclusiveFullScreen(second, true);
                 Assert.True(host.Last.HiddenToGrip);
-                string b = Save(CustomPadStarter.Racing, "B");
+                string b = Save(TouchControllerStarter.Racing, "B");
                 vm.Dashboard.TouchControllerPadId = b;
                 service.Flush();
                 Assert.Equal("show", host.Calls[^1]);
@@ -482,7 +482,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Racing, "Held");
+                string id = Save(TouchControllerStarter.Racing, "Held");
                 vm.Dashboard.TouchControllerPadId = id;
                 service.SetWhileHeld(true);
                 service.Flush();
@@ -507,7 +507,7 @@ namespace PadForge.Tests
             => OnSta(() =>
             {
                 var vm = new MainViewModel();
-                string id = Save(CustomPadStarter.Racing, "Early");
+                string id = Save(TouchControllerStarter.Racing, "Early");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 var service = new TouchControllerService(vm, Dispatcher.CurrentDispatcher);
@@ -526,7 +526,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.FullGamepad, "Hide");
+                string id = Save(TouchControllerStarter.FullGamepad, "Hide");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -590,7 +590,7 @@ namespace PadForge.Tests
                 service.OverlayHost = host;
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Racing, "Report");
+                string id = Save(TouchControllerStarter.Racing, "Report");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -606,7 +606,7 @@ namespace PadForge.Tests
 
         private sealed class ThrowingArrange : ITouchControllerArrangeHost
         {
-            public void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done) => throw new InvalidOperationException("arrange");
+            public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done) => throw new InvalidOperationException("arrange");
             public void Cancel() { }
             public bool IsArranging => false;
         }
@@ -621,7 +621,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Racing, "Ends");
+                string id = Save(TouchControllerStarter.Racing, "Ends");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -664,7 +664,7 @@ namespace PadForge.Tests
         private sealed class SilentArrange : ITouchControllerArrangeHost
         {
             public bool Canceled;
-            public void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done) { }
+            public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done) { }
             public void Cancel() => Canceled = true;
             public bool IsArranging => !Canceled;
         }
@@ -678,7 +678,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Handheld, "Close");
+                string id = Save(TouchControllerStarter.Handheld, "Close");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -702,7 +702,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Racing, "Look");
+                string id = Save(TouchControllerStarter.Racing, "Look");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -731,8 +731,8 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string a = Save(CustomPadStarter.FullGamepad, "Arcade");
-                string b = Save(CustomPadStarter.Handheld, "Handheld");
+                string a = Save(TouchControllerStarter.FullGamepad, "Arcade");
+                string b = Save(TouchControllerStarter.Handheld, "Handheld");
                 var d = vm.Dashboard;
                 service.Toggle();
                 Assert.True(d.EnableTouchController);
@@ -792,7 +792,7 @@ namespace PadForge.Tests
                 service.ArrangeHost = arrange;
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string a = Save(CustomPadStarter.Racing, "Race");
+                string a = Save(TouchControllerStarter.Racing, "Race");
                 var d = vm.Dashboard;
                 d.TouchControllerPadId = a;
                 d.EnableTouchController = true;
@@ -802,19 +802,19 @@ namespace PadForge.Tests
                 service.Device.SetButton(0, true);
                 Assert.True(service.Device.PeekState().Buttons[0]);
 
-                service.ArrangeNewPad(CustomPadStarter.FullGamepad);
+                service.ArrangeNewPad(TouchControllerStarter.FullGamepad);
                 Assert.True(service.Status.Arranging);
                 Assert.False(service.Status.Showing);
                 Assert.Equal("down", host.Calls[^1]);
                 Assert.False(service.Device.PeekState().Buttons[0]);
                 Assert.Null(arrange.Request.Pad.Id);
-                Assert.All(arrange.Request.Pad.Widgets.Where(w => w.Kind == CustomPadKinds.Stick), w => Assert.Equal("fixed", w.StickMode));
-                Assert.All(arrange.Request.Pad.Widgets.Where(w => w.Kind == CustomPadKinds.Dpad), w => Assert.Equal(4, w.DpadWays));
+                Assert.All(arrange.Request.Pad.Controls.Where(w => w.Kind == TouchControllerControlKinds.Stick), w => Assert.Equal("fixed", w.StickMode));
+                Assert.All(arrange.Request.Pad.Controls.Where(w => w.Kind == TouchControllerControlKinds.Dpad), w => Assert.Equal(4, w.DpadWays));
                 // A second Arrange while one runs is ignored.
                 service.ArrangePad(a);
 
-                string saved = CustomPads.Save(arrange.Request.Pad);
-                arrange.Done(CustomPads.Find(saved));
+                string saved = TouchControllerPads.Save(arrange.Request.Pad);
+                arrange.Done(TouchControllerPads.Find(saved));
                 service.Flush();
                 Assert.False(service.Status.Arranging);
                 Assert.Equal(saved, d.TouchControllerPadId);
@@ -856,7 +856,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Handheld, "Hand");
+                string id = Save(TouchControllerStarter.Handheld, "Hand");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -916,7 +916,7 @@ namespace PadForge.Tests
                 var (vm, service, host) = Arrange();
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.TouchArea, "Area");
+                string id = Save(TouchControllerStarter.TouchArea, "Area");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();
@@ -928,7 +928,7 @@ namespace PadForge.Tests
                 Assert.False(Assert.Single(SettingsManager.UserDevices.Items).IsOnline);
                 int calls = host.Calls.Count;
                 vm.Dashboard.TouchControllerOpacity = 0.3;
-                CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Racing, "Late"));
+                TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Late"));
                 service.RequestRefresh();
                 service.Flush();
                 Assert.Equal(calls, host.Calls.Count);
@@ -948,7 +948,7 @@ namespace PadForge.Tests
                 Assert.IsType<NullTouchControllerArrangeHost>(service.ArrangeHost);
                 var engine = new InputManager();
                 service.EngineStarted(engine);
-                string id = Save(CustomPadStarter.Racing, "Null");
+                string id = Save(TouchControllerStarter.Racing, "Null");
                 vm.Dashboard.TouchControllerPadId = id;
                 vm.Dashboard.EnableTouchController = true;
                 service.Flush();

@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using PadForge.Common;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine.Data;
 using PadForge.Services;
 using Xunit;
@@ -39,7 +39,7 @@ namespace PadForge.Tests
             if (failure != null) throw new Exception(failure.Message, failure);
         }
 
-        internal static PadScene SceneOf(CustomPad pad, int width, int height, double size = 0)
+        internal static PadScene SceneOf(TouchControllerPad pad, int width, int height, double size = 0)
         {
             var placement = PadPlacement.Place(PadPlacement.Read(pad), width, height, size);
             var scene = new PadScene(pad, placement, width, height);
@@ -48,12 +48,12 @@ namespace PadForge.Tests
             return scene;
         }
 
-        private static IEnumerable<CustomPad> Pads()
+        private static IEnumerable<TouchControllerPad> Pads()
         {
-            foreach (var starter in CustomPadStarters.All)
+            foreach (var starter in TouchControllerStarters.All)
             {
-                yield return CustomPadStarters.Make(starter, null, "fixed", 8);
-                yield return CustomPadStarters.Make(starter, null, "floating", 4);
+                yield return TouchControllerStarters.Make(starter, null, "fixed", 8);
+                yield return TouchControllerStarters.Make(starter, null, "floating", 4);
             }
         }
 
@@ -169,7 +169,7 @@ namespace PadForge.Tests
                         double grown = art.X - hit.X;
                         Assert.Equal(grown, hit.Right - art.Right, 9);
                         Assert.Equal(grown, art.Y - hit.Y, 9);
-                        if (scene.Widget(i).Kind == CustomPadKinds.Touch) Assert.Equal(PadScene.TouchAreaMarginPixels, grown, 9);
+                        if (scene.Control(i).Kind == TouchControllerControlKinds.Touch) Assert.Equal(PadScene.TouchAreaMarginPixels, grown, 9);
                         else Assert.True(grown >= PadScene.TouchAreaMarginPixels && grown <= PadScene.HitMarginUnits * scene.Placement.Scale + 1e-9);
                     }
                     var windows = scene.ClusterWindows();
@@ -203,7 +203,7 @@ namespace PadForge.Tests
         [Fact]
         public void ATouchLandsOnTheControlWhoseHitShapeHoldsIt()
         {
-            var scene = SceneOf(CustomPadStarters.Make(CustomPadStarter.FullGamepad), 1920, 1080);
+            var scene = SceneOf(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad), 1920, 1080);
             for (int i = 0; i < scene.Count; i++)
             {
                 var r = scene.Rect(i);
@@ -224,9 +224,9 @@ namespace PadForge.Tests
         public void APressedControlLightsInEmber_AtFullOpacity()
             => OnSta(() =>
             {
-                var pad = CustomPadStarters.Make(CustomPadStarter.FullGamepad);
+                var pad = TouchControllerStarters.Make(TouchControllerStarter.FullGamepad);
                 var scene = SceneOf(pad, 1920, 1080);
-                int a = pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Button && w.Code == 0);
+                int a = pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Button && w.Code == 0);
                 var r = scene.Rect(a);
                 var area = new PadPixelRect((int)(r.X + r.W / 2) - 2, (int)(r.Y + r.H * 0.15), 4, 4);
                 var rest = new byte[area.W * area.H * 4];
@@ -251,7 +251,7 @@ namespace PadForge.Tests
         public void ThePagesPicture_IsTheSameDrawingAsAFrozenBitmap()
             => OnSta(() =>
             {
-                var scene = SceneOf(CustomPadStarters.Make(CustomPadStarter.Racing), 480, 270);
+                var scene = SceneOf(TouchControllerStarters.Make(TouchControllerStarter.Racing), 480, 270);
                 var area = new PadPixelRect(0, 0, 480, 270);
                 var picture = PadRenderer.RenderBitmap(scene, null, area, new PadRenderOptions { HitFill = false });
                 Assert.True(picture.IsFrozen);
@@ -271,7 +271,7 @@ namespace PadForge.Tests
         public void ABufferSmallerThanTheArea_IsRefused()
             => OnSta(() =>
             {
-                var scene = SceneOf(CustomPadStarters.Make(CustomPadStarter.TouchArea), 800, 480);
+                var scene = SceneOf(TouchControllerStarters.Make(TouchControllerStarter.TouchArea), 800, 480);
                 Assert.Throws<ArgumentException>(() =>
                     PadRenderer.Render(scene, null, new PadPixelRect(0, 0, 10, 10), new PadRenderOptions(), new byte[399]));
             });
@@ -282,7 +282,7 @@ namespace PadForge.Tests
         public void APartDrawnAgain_KeepsItsNeighborsTouch()
             => OnSta(() =>
             {
-                var scene = SceneOf(CustomPadStarters.Make(CustomPadStarter.FullGamepad), 1920, 1080);
+                var scene = SceneOf(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad), 1920, 1080);
                 var window = scene.ClusterWindows().OrderByDescending(c => c.Controls.Length).First();
                 var whole = new byte[window.Place.W * window.Place.H * 4];
                 PadRenderer.Render(scene, window.Controls, window.Place, new PadRenderOptions(), whole);
@@ -346,10 +346,10 @@ namespace PadForge.Tests
             {
                 var pads = new[]
                 {
-                    CustomPadStarters.Make(CustomPadStarter.FullGamepad, null, "fixed", 8),
-                    CustomPadStarters.Make(CustomPadStarter.FullGamepad, null, "floating", 4),
-                    CustomPadStarters.Make(CustomPadStarter.Handheld),
-                    CustomPadStarters.Make(CustomPadStarter.Racing),
+                    TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, null, "fixed", 8),
+                    TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, null, "floating", 4),
+                    TouchControllerStarters.Make(TouchControllerStarter.Handheld),
+                    TouchControllerStarters.Make(TouchControllerStarter.Racing),
                 };
                 foreach (var p in pads)
                 {
@@ -361,14 +361,14 @@ namespace PadForge.Tests
                             var after = before;
                             var r = scene.Rect(i);
                             after.Pressed = true;
-                            switch (scene.Widget(i).Kind)
+                            switch (scene.Control(i).Kind)
                             {
-                                case CustomPadKinds.Stick:
+                                case TouchControllerControlKinds.Stick:
                                     after.KnobX = 0.8; after.KnobY = -0.4; after.BaseShown = true; after.BaseX = r.W * 0.3; after.BaseY = r.H * 0.7;
                                     break;
-                                case CustomPadKinds.Slider: after.Pull = 0.6; break;
-                                case CustomPadKinds.Touch: after.Fingers = new[] { (0.3, 0.4), (0.8, 0.2) }; break;
-                                case CustomPadKinds.Dpad: after.DpadWay = 3; break;
+                                case TouchControllerControlKinds.Slider: after.Pull = 0.6; break;
+                                case TouchControllerControlKinds.Touch: after.Fingers = new[] { (0.3, 0.4), (0.8, 0.2) }; break;
+                                case TouchControllerControlKinds.Dpad: after.DpadWay = 3; break;
                             }
                             var place = window.Place;
                             var old = new byte[place.W * place.H * 4];
@@ -412,14 +412,14 @@ namespace PadForge.Tests
         [Fact]
         public void TheLabels_FollowTheSetting()
         {
-            var pad = new CustomPad { Name = "Words", Aspect = 2 };
-            pad.Widgets.Add(new CustomPadWidget { Kind = "button", Code = 0 });
-            pad.Widgets.Add(new CustomPadWidget { Kind = "button", Code = 15 });
-            pad.Widgets.Add(new CustomPadWidget { Kind = "button", Code = 30, Label = "Jump" });
-            pad.Widgets.Add(new CustomPadWidget { Kind = "slider", Code = 5 });
-            pad.Widgets.Add(new CustomPadWidget { Kind = "slider", Code = 1 });
-            pad.Widgets.Add(new CustomPadWidget { Kind = "stick", Code = 0 });
-            pad.Widgets.Add(new CustomPadWidget { Kind = "touch" });
+            var pad = new TouchControllerPad { Name = "Words", Aspect = 2 };
+            pad.Controls.Add(new TouchControllerControl { Kind = "button", Code = 0 });
+            pad.Controls.Add(new TouchControllerControl { Kind = "button", Code = 15 });
+            pad.Controls.Add(new TouchControllerControl { Kind = "button", Code = 30, Label = "Jump" });
+            pad.Controls.Add(new TouchControllerControl { Kind = "slider", Code = 5 });
+            pad.Controls.Add(new TouchControllerControl { Kind = "slider", Code = 1 });
+            pad.Controls.Add(new TouchControllerControl { Kind = "stick", Code = 0 });
+            pad.Controls.Add(new TouchControllerControl { Kind = "touch" });
             Assert.Equal(new[] { "A", "LP2", "Jump", "RT", "AX1", null, PadForge.Resources.Strings.Strings.Instance.TouchController_TouchAreaTag },
                 PadLabels.For(pad, TouchControllerLabels.AsWritten));
             Assert.All(PadLabels.For(pad, TouchControllerLabels.None), Assert.Null);
@@ -436,9 +436,9 @@ namespace PadForge.Tests
         {
             var device = PadForge.Engine.TouchControllerDevice.TouchControllerInstanceGuid;
             var other = Guid.NewGuid();
-            var pad = new CustomPad { Name = "Map", Aspect = 2 };
+            var pad = new TouchControllerPad { Name = "Map", Aspect = 2 };
             foreach (var (kind, code) in new[] { ("button", 0), ("button", 1), ("button", 2), ("slider", 2), ("slider", 5), ("touch", 0), ("stick", 0), ("button", 9) })
-                pad.Widgets.Add(new CustomPadWidget { Kind = kind, Code = code });
+                pad.Controls.Add(new TouchControllerControl { Kind = kind, Code = code });
             MappingRow Row(string target, string layer, params (string Device, string Descriptor)[] sources)
             {
                 var row = new MappingRow { Target = target, LayerMask = layer };
@@ -470,9 +470,9 @@ namespace PadForge.Tests
         public void TheMappingIsReadAsTheEngineReadsItsSources()
         {
             var device = PadForge.Engine.TouchControllerDevice.TouchControllerInstanceGuid;
-            var pad = new CustomPad { Name = "Kinds", Aspect = 2 };
+            var pad = new TouchControllerPad { Name = "Kinds", Aspect = 2 };
             foreach (var (kind, code) in new[] { ("button", 0), ("button", 1), ("slider", 5), ("button", 3) })
-                pad.Widgets.Add(new CustomPadWidget { Kind = kind, Code = code });
+                pad.Controls.Add(new TouchControllerControl { Kind = kind, Code = code });
             var set = new MappingSet();
             var invert = new MappingRow { Target = "ButtonY", LayerMask = "Base" };
             invert.Sources.Add(new MappingSource { DeviceGuid = device.ToString(), Kind = "InvertOnHold", Descriptor = "Button 0" });
@@ -494,8 +494,8 @@ namespace PadForge.Tests
             => OnSta(() =>
             {
                 var green = Color.FromRgb(0x00, 0xFF, 0x00);
-                var pad = new CustomPad { Name = "Lit", Aspect = 2 };
-                pad.Widgets.Add(new CustomPadWidget { Kind = CustomPadKinds.Button, Code = 0, X = 0.4, Y = 0.4, W = 0.1, H = 0.2, Shape = CustomPadWidget.ShapeRound });
+                var pad = new TouchControllerPad { Name = "Lit", Aspect = 2 };
+                pad.Controls.Add(new TouchControllerControl { Kind = TouchControllerControlKinds.Button, Code = 0, X = 0.4, Y = 0.4, W = 0.1, H = 0.2, Shape = TouchControllerControl.ShapeRound });
                 var scene = SceneOf(pad, 2000, 1000);
                 scene.Palette = new PadPalette(green, Colors.Black, Colors.Blue);
                 scene.Looks[0].Pressed = true;
@@ -521,13 +521,13 @@ namespace PadForge.Tests
         public void OverlappingWindows_AreSeeThroughOverEachOthersControls()
             => OnSta(() =>
             {
-                var l = new CustomPad { Name = "L", Aspect = 2 };
+                var l = new TouchControllerPad { Name = "L", Aspect = 2 };
                 void Add(int code, double x, double y, double w, double h)
-                    => l.Widgets.Add(new CustomPadWidget { Kind = CustomPadKinds.Button, Code = code, X = x, Y = y, W = w, H = h });
+                    => l.Controls.Add(new TouchControllerControl { Kind = TouchControllerControlKinds.Button, Code = code, X = x, Y = y, W = w, H = h });
                 Add(0, 0.05, 0.1, 0.05, 0.3);
                 Add(1, 0.11, 0.3, 0.14, 0.1);
                 Add(2, 0.15, 0.1, 0.05, 0.1);
-                var pads = new[] { l, CustomPadStarters.Make(CustomPadStarter.FullGamepad), CustomPadStarters.Make(CustomPadStarter.Racing), CustomPadStarters.Make(CustomPadStarter.Handheld) };
+                var pads = new[] { l, TouchControllerStarters.Make(TouchControllerStarter.FullGamepad), TouchControllerStarters.Make(TouchControllerStarter.Racing), TouchControllerStarters.Make(TouchControllerStarter.Handheld) };
                 bool overlapSeen = false;
                 foreach (var p in pads)
                 {
@@ -566,8 +566,8 @@ namespace PadForge.Tests
             int screenW = 1280, int screenH = 720, double pixelsPerDip = 1)
         {
             var b = PadPlacement.Board(16.0 / 9);
-            var pad = new CustomPad { Name = "Label", Aspect = 16.0 / 9 };
-            pad.Widgets.Add(new CustomPadWidget { Kind = "button", X = 0.4, Y = 0.4, W = w / b.W, H = h / b.H, Label = label });
+            var pad = new TouchControllerPad { Name = "Label", Aspect = 16.0 / 9 };
+            pad.Controls.Add(new TouchControllerControl { Kind = "button", X = 0.4, Y = 0.4, W = w / b.W, H = h / b.H, Label = label });
             var scene = SceneOf(pad, screenW, screenH);
             scene.PixelsPerDip = pixelsPerDip;
             var drawn = new List<(string, double)>();
@@ -654,7 +654,7 @@ namespace PadForge.Tests
         public void AFortyCharacterLabel_ShowsWholeWhereItFitsAt12_AndIsCutWholeOnASmallerControl()
             => OnSta(() =>
             {
-                string label = string.Concat(Enumerable.Repeat("abcdefghijklmnopqrstuvwxyz", 2)).Substring(0, CustomPadRules.MaxLabelLength);
+                string label = string.Concat(Enumerable.Repeat("abcdefghijklmnopqrstuvwxyz", 2)).Substring(0, TouchControllerPadRules.MaxLabelLength);
                 var face = new Typeface(TextFaces.StandardBody, System.Windows.FontStyles.Normal, System.Windows.FontWeights.Normal, System.Windows.FontStretches.Normal);
                 double needed = new FormattedText(label, System.Globalization.CultureInfo.CurrentUICulture, System.Windows.FlowDirection.LeftToRight,
                     face, PadRenderer.LeastWordSize, Brushes.Black, 1.0).Width;
@@ -664,8 +664,8 @@ namespace PadForge.Tests
                 var b = PadPlacement.Board((double)width / height);
                 (string Text, double Size) Draw(double units)
                 {
-                    var pad = new CustomPad { Name = "Wide", Aspect = (double)width / height };
-                    pad.Widgets.Add(new CustomPadWidget { Kind = "touch", X = 0.05, Y = 0.5, W = units / b.W, H = 10 / b.H, Label = label });
+                    var pad = new TouchControllerPad { Name = "Wide", Aspect = (double)width / height };
+                    pad.Controls.Add(new TouchControllerControl { Kind = "touch", X = 0.05, Y = 0.5, W = units / b.W, H = 10 / b.H, Label = label });
                     var scene = SceneOf(pad, width, height);
                     var drawn = new List<(string, double)>();
                     PadRenderer.WordsDrawnForTest = (t, s) => drawn.Add((t, s));
@@ -698,9 +698,9 @@ namespace PadForge.Tests
         public void ASceneFitsItsLabelsOnce_AndARedrawMeasuresNoText()
             => OnSta(() =>
             {
-                var pad = CustomPadStarters.Make(CustomPadStarter.FullGamepad);
-                for (int i = 0; i < pad.Widgets.Count; i++)
-                    if (pad.Widgets[i].Kind == "button") pad.Widgets[i].Label = i % 2 == 0 ? "Quick Save" : "";
+                var pad = TouchControllerStarters.Make(TouchControllerStarter.FullGamepad);
+                for (int i = 0; i < pad.Controls.Count; i++)
+                    if (pad.Controls[i].Kind == "button") pad.Controls[i].Label = i % 2 == 0 ? "Quick Save" : "";
                 var scene = SceneOf(pad, 1280, 800);
                 int before = PadRenderer.WordsMeasuredForTest;
                 scene.FitLabels();
@@ -716,7 +716,7 @@ namespace PadForge.Tests
                     PadRenderer.Render(scene, null, area, new PadRenderOptions(), bgra);
                     var first = words.ToList();
                     Assert.NotEmpty(first);
-                    int button = Enumerable.Range(0, scene.Count).First(i => !string.IsNullOrEmpty(scene.Labels[i]) && scene.Widget(i).Kind == "button");
+                    int button = Enumerable.Range(0, scene.Count).First(i => !string.IsNullOrEmpty(scene.Labels[i]) && scene.Control(i).Kind == "button");
                     for (int k = 0; k < 10; k++)
                     {
                         var look = scene.Looks[button];
@@ -750,9 +750,9 @@ namespace PadForge.Tests
         public void ASceneMadeForAChange_TakesTheEarlierFitting_AndFitsOnlyWhatMoved()
             => OnSta(() =>
             {
-                var pad = CustomPadStarters.Make(CustomPadStarter.FullGamepad);
-                for (int i = 0; i < pad.Widgets.Count; i++)
-                    if (pad.Widgets[i].Kind == "button") pad.Widgets[i].Label = "Quick Save";
+                var pad = TouchControllerStarters.Make(TouchControllerStarter.FullGamepad);
+                for (int i = 0; i < pad.Controls.Count; i++)
+                    if (pad.Controls[i].Kind == "button") pad.Controls[i].Label = "Quick Save";
                 var first = SceneOf(pad, 1280, 800);
                 first.FitLabels();
                 var labeled = Enumerable.Range(0, first.Count).Where(i => first.FittedWords[i] != null).ToList();
@@ -773,8 +773,8 @@ namespace PadForge.Tests
                 Assert.Same(first.FittedWords[kept], changed.FittedWords[kept]);
 
                 var bigger = pad.Clone();
-                bigger.Widgets[kept].W *= 1.5;
-                bigger.Widgets[kept].H *= 1.5;
+                bigger.Controls[kept].W *= 1.5;
+                bigger.Controls[kept].H *= 1.5;
                 var sized = SceneOf(bigger, 1280, 800);
                 sized.FitLabels(first);
                 Assert.NotEqual(first.Rect(kept).W, sized.Rect(kept).W);
@@ -802,7 +802,7 @@ namespace PadForge.Tests
         public void OneClustersDrawing_Bench()
             => TouchControllerRendererTests.OnSta(() =>
             {
-                var scene = TouchControllerRendererTests.SceneOf(CustomPadStarters.Make(CustomPadStarter.FullGamepad), 1920, 1080);
+                var scene = TouchControllerRendererTests.SceneOf(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad), 1920, 1080);
                 // The labels fitted once, as the Touch Controller's service
                 // fits a scene's before it shows it.
                 scene.FitLabels();
@@ -829,8 +829,8 @@ namespace PadForge.Tests
                 }
                 double whole = Time(window.Place, window.Controls, new PadRenderOptions());
                 double drawingOnly = Time(window.Place, window.Controls, new PadRenderOptions { HitFill = false });
-                int stick = window.Controls.First(i => scene.Widget(i).Kind == CustomPadKinds.Stick);
-                int button = window.Controls.First(i => scene.Widget(i).Kind == CustomPadKinds.Button);
+                int stick = window.Controls.First(i => scene.Control(i).Kind == TouchControllerControlKinds.Stick);
+                int button = window.Controls.First(i => scene.Control(i).Kind == TouchControllerControlKinds.Button);
                 var stickPart = PartOf(stick);
                 var buttonPart = PartOf(button);
                 double stickAlone = Time(stickPart, scene.ControlsMeeting(stickPart, window.Controls), new PadRenderOptions());

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using Xunit;
 
 namespace PadForge.Tests
@@ -53,10 +53,10 @@ namespace PadForge.Tests
         /// some with a second arrangement, some with no screen's shape (read
         /// as made on the fallback), and some packed so close that the pad
         /// is drawn smaller.</summary>
-        internal static CustomPad MadePad(int number)
+        internal static TouchControllerPad MadePad(int number)
         {
             var r = new Seeded(number);
-            var pad = new CustomPad { Name = "Pad " + number };
+            var pad = new TouchControllerPad { Name = "Pad " + number };
             int shape = r.Int(10);
             if (shape > 0)
             {
@@ -69,7 +69,7 @@ namespace PadForge.Tests
             {
                 double w = packed ? 0.05 + r.Next() * 0.3 : 0.03 + r.Next() * 0.25;
                 double h = packed ? 0.05 + r.Next() * 0.3 : 0.03 + r.Next() * 0.25;
-                var wd = new CustomPadWidget
+                var wd = new TouchControllerControl
                 {
                     Kind = Kinds[r.Int(Kinds.Length)],
                     X = r.Next() * (1 - w), Y = r.Next() * (1 - h), W = w, H = h,
@@ -82,16 +82,16 @@ namespace PadForge.Tests
                     wd.HasSecond = true;
                     wd.X2 = r.Next() * (1 - w2); wd.Y2 = r.Next() * (1 - h2); wd.W2 = w2; wd.H2 = h2;
                 }
-                pad.Widgets.Add(wd);
+                pad.Controls.Add(wd);
             }
-            return CustomPadRules.Clean(pad);
+            return TouchControllerPadRules.Clean(pad);
         }
 
-        private static CustomPad Starter(CustomPadStarter starter) => CustomPadRules.Clean(CustomPadStarters.Make(starter, "S"));
+        private static TouchControllerPad Starter(TouchControllerStarter starter) => TouchControllerPadRules.Clean(TouchControllerStarters.Make(starter, "S"));
 
-        private static IEnumerable<(string Name, CustomPad Pad)> Pads(int made)
+        private static IEnumerable<(string Name, TouchControllerPad Pad)> Pads(int made)
         {
-            foreach (var s in CustomPadStarters.All) yield return (s.ToString(), Starter(s));
+            foreach (var s in TouchControllerStarters.All) yield return (s.ToString(), Starter(s));
             for (int n = 1; n <= made; n++) yield return ("made pad " + n, MadePad(n));
         }
 
@@ -106,13 +106,13 @@ namespace PadForge.Tests
         /// and a stick and a D-pad made square at the middle of their box.</summary>
         private static PadRect[] UnitsOf(FitPad fit, int face, (double W, double H) b)
         {
-            var units = new PadRect[fit.Widgets.Count];
+            var units = new PadRect[fit.Controls.Count];
             for (int i = 0; i < units.Length; i++)
             {
-                var a = fit.Widgets[i].At[face].Value;
+                var a = fit.Controls[i].At[face].Value;
                 double w = Math.Clamp(a.W, 0, 1) * b.W, h = Math.Clamp(a.H, 0, 1) * b.H;
                 double x = Math.Clamp(a.X, 0, 1) * b.W, y = Math.Clamp(a.Y, 0, 1) * b.H;
-                if (fit.Widgets[i].Kind is "stick" or "dpad")
+                if (fit.Controls[i].Kind is "stick" or "dpad")
                 {
                     double side = Math.Min(w, h);
                     x += (w - side) / 2; y += (h - side) / 2; w = h = side;
@@ -207,7 +207,7 @@ namespace PadForge.Tests
         /// own size the groups would meet or one would leave the screen, and
         /// then at the largest size that fits.
         /// </summary>
-        private static void HoldEveryRule(CustomPad pad, double width, double height, double size, string what)
+        private static void HoldEveryRule(TouchControllerPad pad, double width, double height, double size, string what)
         {
             var fit = PadPlacement.Read(pad);
             var placed = PadPlacement.Place(fit, width, height, size);
@@ -276,22 +276,22 @@ namespace PadForge.Tests
         [Fact]
         public void Sizes_KeepTheirShape_AgainstTheShorterSide()
         {
-            foreach (var starter in CustomPadStarters.All)
+            foreach (var starter in TouchControllerStarters.All)
             {
                 var pad = Starter(starter);
                 foreach (var (w, h) in BothWays())
                 {
                     var p = PadPlacement.Place(PadPlacement.Read(pad), w, h);
-                    for (int i = 0; i < pad.Widgets.Count; i++)
+                    for (int i = 0; i < pad.Controls.Count; i++)
                     {
-                        if (pad.Widgets[i].Kind is "stick" or "dpad") Assert.Equal(p.Rects[i].W, p.Rects[i].H, 9);
-                        if (pad.Widgets[i].Shape == CustomPadWidget.ShapeRound)
+                        if (pad.Controls[i].Kind is "stick" or "dpad") Assert.Equal(p.Rects[i].W, p.Rects[i].H, 9);
+                        if (pad.Controls[i].Shape == TouchControllerControl.ShapeRound)
                             Assert.InRange(Math.Abs(p.Rects[i].W - p.Rects[i].H), 0, 1e-4 * Math.Max(w, h));
                     }
                 }
                 var small = PadPlacement.Place(PadPlacement.Read(pad), 1280, 720);
                 var large = PadPlacement.Place(PadPlacement.Read(pad), 3840, 2160);
-                for (int i = 0; i < pad.Widgets.Count; i++)
+                for (int i = 0; i < pad.Controls.Count; i++)
                 {
                     Assert.Equal(small.Rects[i].W / 720, large.Rects[i].W / 2160, 9);
                     Assert.Equal(small.Rects[i].X / 720, large.Rects[i].X / 2160, 9);
@@ -306,14 +306,14 @@ namespace PadForge.Tests
         [Fact]
         public void TheStarters_KeepOffTheSideEdges_OnEveryScreen()
         {
-            foreach (var starter in CustomPadStarters.All)
+            foreach (var starter in TouchControllerStarters.All)
             {
                 var pad = Starter(starter);
                 foreach (var (w, h) in BothWays())
                 {
                     HoldEveryRule(pad, w, h, 0, $"{starter} on {w}x{h}");
                     var p = PadPlacement.Place(PadPlacement.Read(pad), w, h);
-                    double edge = CustomPadStarters.EdgeUnits * p.Scale - 1e-6;
+                    double edge = TouchControllerStarters.EdgeUnits * p.Scale - 1e-6;
                     foreach (var r in p.Rects)
                     {
                         Assert.True(r.X >= edge, $"{starter} on {w}x{h}: {r.X} from the left edge");
@@ -330,12 +330,12 @@ namespace PadForge.Tests
         [Fact]
         public void AWiderScreen_MovesTheSidesToTheirEdges_AndKeepsTheMiddle()
         {
-            var pad = Starter(CustomPadStarter.FullGamepad);
+            var pad = Starter(TouchControllerStarter.FullGamepad);
             var narrow = PadPlacement.Place(PadPlacement.Read(pad), 1920, 1080);
             var wide = PadPlacement.Place(PadPlacement.Read(pad), 2520, 1080);
             Assert.Equal(narrow.Scale, wide.Scale);
             int left = 0, right = 0, middle = 0;
-            for (int i = 0; i < pad.Widgets.Count; i++)
+            for (int i = 0; i < pad.Controls.Count; i++)
             {
                 var a = narrow.Rects[i];
                 var z = wide.Rects[i];
@@ -359,7 +359,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTwoArrangements_TheFirstEditHeldTheOtherWay_AndAutoFit()
         {
-            foreach (var starter in CustomPadStarters.All)
+            foreach (var starter in TouchControllerStarters.All)
             {
                 var both = PadPlacement.Read(Starter(starter));
                 Assert.True(both.Faces[0] > 1 && both.Faces[1] < 1);
@@ -369,7 +369,7 @@ namespace PadForge.Tests
                 // Auto-fit on the upright screen leaves the sideways one alone.
                 Assert.True(PadPlacement.AutoFit(both, 1080, 1920));
                 Assert.Equal(0, both.Faces[1]);
-                Assert.All(both.Widgets, w => Assert.Null(w.At[1]));
+                Assert.All(both.Controls, w => Assert.Null(w.At[1]));
                 Assert.False(PadPlacement.AutoFit(both, 1080, 1920));
                 Assert.False(PadPlacement.AutoFit(both, 1920, 1080));
                 var borrowed = PadPlacement.Place(both, 1080, 1920);
@@ -389,7 +389,7 @@ namespace PadForge.Tests
                     Assert.Equal(borrowed.Rects[i].H, adopted.Rects[i].H, 6);
                 }
                 // Saved and read again, it keeps both.
-                var kept = PadPlacement.Read(CustomPadRules.Clean(PadPlacement.Write(both)));
+                var kept = PadPlacement.Read(TouchControllerPadRules.Clean(PadPlacement.Write(both)));
                 Assert.True(kept.Faces[0] > 1 && kept.Faces[1] < 1);
 
                 // Auto-fit gives the upright one up, and the pad is drawn
@@ -409,10 +409,10 @@ namespace PadForge.Tests
         [Fact]
         public void AControlWithoutAPlace_GoesToTheMiddle()
         {
-            var pad = new CustomPad { Name = "Half", Aspect = 16.0 / 9, Aspect2 = 9.0 / 16 };
-            pad.Widgets.Add(new CustomPadWidget { Kind = "button", X = 0.1, Y = 0.1, W = 0.09, H = 0.16 });
-            var fit = PadPlacement.Read(CustomPadRules.Clean(pad));
-            var second = fit.Widgets[0].At[1].Value;
+            var pad = new TouchControllerPad { Name = "Half", Aspect = 16.0 / 9, Aspect2 = 9.0 / 16 };
+            pad.Controls.Add(new TouchControllerControl { Kind = "button", X = 0.1, Y = 0.1, W = 0.09, H = 0.16 });
+            var fit = PadPlacement.Read(TouchControllerPadRules.Clean(pad));
+            var second = fit.Controls[0].At[1].Value;
             var b = BoardOf(9.0 / 16);
             Assert.Equal(16, second.W * b.W, 1);
             Assert.Equal(16, second.H * b.H, 1);
@@ -420,7 +420,7 @@ namespace PadForge.Tests
             Assert.Equal(0.5, second.Y + second.H / 2, 9);
 
             var made = PadPlacement.Starter(1280, 720);
-            int before = made.Widgets.Count;
+            int before = made.Controls.Count;
             var first = PadPlacement.Add(made, "button", 2, "", 1280, 720);
             var middle = first.At[0].Value;
             Assert.Equal(0.5, middle.X + middle.W / 2, 9);
@@ -430,7 +430,7 @@ namespace PadForge.Tests
             double room = PadPlacement.GapLeast * 7.2;
             Assert.True(Gap(next.X * 1280, next.W * 1280, middle.X * 1280, middle.W * 1280) >= room - 1e-6
                 || Gap(next.Y * 720, next.H * 720, middle.Y * 720, middle.H * 720) >= room - 1e-6);
-            Assert.Equal(before + 2, made.Widgets.Count);
+            Assert.Equal(before + 2, made.Controls.Count);
         }
 
         /// <summary>The four starters' rectangles on three named screens:
@@ -440,7 +440,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheStartersRectangles_AreThePinnedOnes()
         {
-            foreach (var starter in CustomPadStarters.All)
+            foreach (var starter in TouchControllerStarters.All)
             {
                 var pad = PadPlacement.Read(Starter(starter));
                 foreach (var (w, h) in new[] { (1280, 800), (1080, 1920), (1000, 1000) })

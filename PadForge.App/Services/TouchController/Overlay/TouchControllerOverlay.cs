@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using static PadForge.Services.TouchController.OverlayNative;

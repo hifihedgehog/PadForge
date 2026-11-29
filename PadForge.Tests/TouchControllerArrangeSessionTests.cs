@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Services.TouchController;
 using Xunit;
 
@@ -19,21 +19,21 @@ namespace PadForge.Tests
         private const double W = 1920, H = 1080;
         private const int Mouse = -1, Finger = 7;
 
-        private static TouchControllerArrangeSession Open(CustomPad pad = null, double w = W, double h = H, string sticks = "floating", int ways = 4)
-            => new(pad ?? CustomPadStarters.Make(CustomPadStarter.FullGamepad, "Mine"), w, h, sticks, ways);
+        private static TouchControllerArrangeSession Open(TouchControllerPad pad = null, double w = W, double h = H, string sticks = "floating", int ways = 4)
+            => new(pad ?? TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Mine"), w, h, sticks, ways);
 
         /// <summary>A pad of one control of a kind, built on a screen held
         /// sideways, at (x, y) with that size, in units of that screen.</summary>
-        private static CustomPad One(string kind, double x, double y, double w, double h, string shape = null)
+        private static TouchControllerPad One(string kind, double x, double y, double w, double h, string shape = null)
         {
             var board = PadPlacement.Board(16.0 / 9);
-            return new CustomPad
+            return new TouchControllerPad
             {
                 Name = "One",
                 Aspect = 16.0 / 9,
-                Widgets =
+                Controls =
                 {
-                    new CustomPadWidget { Kind = kind, X = x / board.W, Y = y / board.H, W = w / board.W, H = h / board.H, Shape = shape },
+                    new TouchControllerControl { Kind = kind, X = x / board.W, Y = y / board.H, W = w / board.W, H = h / board.H, Shape = shape },
                 },
             };
         }
@@ -67,7 +67,7 @@ namespace PadForge.Tests
         [Fact]
         public void ATap_PicksAControl_AndMovesNothing()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
             var before = s.RectOf(0);
             var (x, y) = Middle(before);
             s.Down(Mouse, x, y);
@@ -91,7 +91,7 @@ namespace PadForge.Tests
         [Fact]
         public void AMouse_DragsOnlyOutOfWindowsDragRectangle_AFingerPastTwentyPixels()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
             Assert.Equal(TouchControllerArrangeSession.MouseDragDefault, s.MouseDragX);
             s.SetMouseDragDistance(9, 7);
             var (x, y) = Middle(s.RectOf(0));
@@ -123,7 +123,7 @@ namespace PadForge.Tests
         public void ACommandThatAddsOrRemovesControls_EndsTheDragInHand()
         {
             foreach (var command in new Action<TouchControllerArrangeSession>[]
-                { s => { s.Pick(1); Assert.True(s.Remove()); }, s => Assert.True(s.Add(CustomPadKinds.Button, 2)), s => Assert.True(s.AutoFit()) })
+                { s => { s.Pick(1); Assert.True(s.Remove()); }, s => Assert.True(s.Add(TouchControllerControlKinds.Button, 2)), s => Assert.True(s.AutoFit()) })
             {
                 var s = Open();
                 var (x, y) = Middle(s.RectOf(0));
@@ -150,16 +150,16 @@ namespace PadForge.Tests
             // it leaves the upright arrangement as the starter made it and
             // adds the new control there.
             var s = Open();
-            var upright = s.Pad.Widgets.Select(w => w.At[PadPlacement.Upright]).ToArray();
+            var upright = s.Pad.Controls.Select(w => w.At[PadPlacement.Upright]).ToArray();
             var (x, y) = Middle(s.RectOf(0));
             s.Down(Finger, x, y, touch: true);
             s.Move(Finger, x + 60, y);
             s.ScreenChanged(1080, 1920);
             Assert.Equal(1920.0, s.Width);
-            Assert.True(s.Add(CustomPadKinds.Button, 2));
+            Assert.True(s.Add(TouchControllerControlKinds.Button, 2));
             Assert.Equal(1080.0, s.Width);
             Assert.Equal(PadPlacement.Upright, s.Shown.Face);
-            Assert.Equal(upright, s.Pad.Widgets.Take(upright.Length).Select(w => w.At[PadPlacement.Upright]).ToArray());
+            Assert.Equal(upright, s.Pad.Controls.Take(upright.Length).Select(w => w.At[PadPlacement.Upright]).ToArray());
             Assert.True(s.Shown.Own);
             Assert.Equal(s.Count, s.Shown.Rects.Length);
         }
@@ -167,7 +167,7 @@ namespace PadForge.Tests
         [Fact]
         public void ADrag_MovesTheControl_ItsMiddleOnTheGridFromTheScreensMiddle()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
             var from = s.RectOf(0);
             var (x, y) = Middle(from);
             Drag(s, Mouse, x, y, 137.3, -61.9);
@@ -179,7 +179,7 @@ namespace PadForge.Tests
             Assert.True(Math.Abs(mx - (x + 137.3)) <= step / 2 + 1e-9);
             Assert.Equal(from.W, r.W);
             // Kept as the pad's arrangement for this screen, as shares of it.
-            var at = s.Pad.Widgets[0].At[PadPlacement.Sideways].Value;
+            var at = s.Pad.Controls[0].At[PadPlacement.Sideways].Value;
             Near(r.X / W, at.X);
             Near(r.Y / H, at.Y);
         }
@@ -190,7 +190,7 @@ namespace PadForge.Tests
             // The grid runs through the middle, so a drag to a place left of
             // the middle and one to the same place right of it land alike,
             // whatever the screen's width (1366 is no number of steps).
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 13, 13), 1366, 768);
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 13, 13), 1366, 768);
             var (x, y) = Middle(s.RectOf(0));
             Drag(s, Mouse, x, y, 300 - x, 0);
             double left = Middle(s.RectOf(0)).X;
@@ -203,7 +203,7 @@ namespace PadForge.Tests
         [Fact]
         public void WithoutGrid_AControlFollowsThePointerExactly()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
             s.Grid = false;
             var from = s.RectOf(0);
             var (x, y) = Middle(from);
@@ -215,7 +215,7 @@ namespace PadForge.Tests
         [Fact]
         public void AMovedControl_StaysInsideTheScreen()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
             var (x, y) = Middle(s.RectOf(0));
             Drag(s, Mouse, x, y, 5000, 5000);
             var r = s.RectOf(0);
@@ -229,7 +229,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheHandle_SizesFromTheUpperLeft_SnappedToWholeSteps_NeverPastTheScreen()
         {
-            var s = Open(One(CustomPadKinds.Slider, 80, 40, 14, 40));
+            var s = Open(One(TouchControllerControlKinds.Slider, 80, 40, 14, 40));
             var from = s.RectOf(0);
             var (hx, hy, _) = s.HandleOf(0);
             Drag(s, Mouse, hx, hy, 51, 23);
@@ -248,20 +248,20 @@ namespace PadForge.Tests
         [Fact]
         public void AControl_IsNeverSizedBelowItsLeast()
         {
-            var s = Open(One(CustomPadKinds.Slider, 80, 40, 14, 40));
+            var s = Open(One(TouchControllerControlKinds.Slider, 80, 40, 14, 40));
             var (hx, hy, _) = s.HandleOf(0);
             Drag(s, Mouse, hx, hy, -5000, -5000);
             Near(s.LeastSide, s.RectOf(0).W);
             Near(s.LeastSide, s.RectOf(0).H);
             Near(Math.Max(PadPlacement.Smallest * H / 100, 44), s.LeastSide);
             // On a small screen a finger still finds it: 44 pixels.
-            var small = Open(One(CustomPadKinds.Slider, 80, 40, 14, 40), 800, 480);
+            var small = Open(One(TouchControllerControlKinds.Slider, 80, 40, 14, 40), 800, 480);
             Near(44, small.LeastSide);
         }
 
         [Theory]
-        [InlineData(CustomPadKinds.Stick)]
-        [InlineData(CustomPadKinds.Dpad)]
+        [InlineData(TouchControllerControlKinds.Stick)]
+        [InlineData(TouchControllerControlKinds.Dpad)]
         public void AStickAndADpad_StayAsWideAsTheyAreTall(string kind)
         {
             var s = Open(One(kind, 60, 40, 34, 34));
@@ -275,16 +275,16 @@ namespace PadForge.Tests
         [Fact]
         public void AButtonsShape_FollowsItsBox()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16, CustomPadWidget.ShapeRound));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16, TouchControllerControl.ShapeRound));
             var (hx, hy, _) = s.HandleOf(0);
             // Drawn wide, a round button is a pill.
             Drag(s, Mouse, hx, hy, 160, 0);
-            Assert.Equal(CustomPadWidget.ShapePill, s.Pad.Widgets[0].Choices.Shape);
+            Assert.Equal(TouchControllerControl.ShapePill, s.Pad.Controls[0].Choices.Shape);
             Assert.True(s.RectOf(0).W > s.RectOf(0).H * 1.5);
             // Drawn nearly round again, it is round and square.
             var (hx2, hy2, _) = s.HandleOf(0);
             Drag(s, Mouse, hx2, hy2, -(s.RectOf(0).W - s.RectOf(0).H) + 4, 0);
-            Assert.Equal(CustomPadWidget.ShapeRound, s.Pad.Widgets[0].Choices.Shape);
+            Assert.Equal(TouchControllerControl.ShapeRound, s.Pad.Controls[0].Choices.Shape);
             Near(s.RectOf(0).W, s.RectOf(0).H);
         }
 
@@ -293,21 +293,21 @@ namespace PadForge.Tests
         {
             var s = Open();
             // A shoulder is a pill in both of the starter's arrangements.
-            int lb = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Button && w.Code == 4);
-            var up = s.Pad.Widgets[lb].At[PadPlacement.Upright].Value;
+            int lb = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Button && w.Code == 4);
+            var up = s.Pad.Controls[lb].At[PadPlacement.Upright].Value;
             var board = PadPlacement.Board(s.Pad.Faces[PadPlacement.Upright]);
             Assert.False(PadPlacement.NearSquare(up.W * board.W, up.H * board.H));
             s.Pick(lb);
-            Assert.True(s.SetShape(CustomPadWidget.ShapeRound));
-            var round = s.Pad.Widgets[lb].At[PadPlacement.Upright].Value;
+            Assert.True(s.SetShape(TouchControllerControl.ShapeRound));
+            var round = s.Pad.Controls[lb].At[PadPlacement.Upright].Value;
             Near(round.W * board.W, round.H * board.H, 1e-9);
             // Around its middle there.
             Near(up.X * board.W + up.W * board.W / 2, round.X * board.W + round.W * board.W / 2, 1e-9);
             Near(up.Y * board.H + up.H * board.H / 2, round.Y * board.H + round.H * board.H / 2, 1e-9);
             // A pill again keeps that square box: a pill is drawn as wide as
             // its box, and this screen's box is the one made wide.
-            Assert.True(s.SetShape(CustomPadWidget.ShapePill));
-            Assert.Equal(round, s.Pad.Widgets[lb].At[PadPlacement.Upright].Value);
+            Assert.True(s.SetShape(TouchControllerControl.ShapePill));
+            Assert.Equal(round, s.Pad.Controls[lb].At[PadPlacement.Upright].Value);
         }
 
         [Fact]
@@ -316,14 +316,14 @@ namespace PadForge.Tests
             // Two buttons whose corners meet: the handle of the lower right
             // corner of the first lies on the second.
             var board = PadPlacement.Board(16.0 / 9);
-            var pad = new CustomPad
+            var pad = new TouchControllerPad
             {
                 Name = "Two",
                 Aspect = 16.0 / 9,
-                Widgets =
+                Controls =
                 {
-                    new CustomPadWidget { Kind = CustomPadKinds.Button, X = 60 / board.W, Y = 40 / board.H, W = 16 / board.W, H = 16 / board.H },
-                    new CustomPadWidget { Kind = CustomPadKinds.Button, X = 76 / board.W, Y = 56 / board.H, W = 16 / board.W, H = 16 / board.H },
+                    new TouchControllerControl { Kind = TouchControllerControlKinds.Button, X = 60 / board.W, Y = 40 / board.H, W = 16 / board.W, H = 16 / board.H },
+                    new TouchControllerControl { Kind = TouchControllerControlKinds.Button, X = 76 / board.W, Y = 56 / board.H, W = 16 / board.W, H = 16 / board.H },
                 },
             };
             var s = Open(pad);
@@ -339,7 +339,7 @@ namespace PadForge.Tests
         [Fact]
         public void ASecondPointer_WaitsForTheFirst_AndALostOneEndsTheDrag()
         {
-            var s = Open(One(CustomPadKinds.Button, 80, 40, 16, 16));
+            var s = Open(One(TouchControllerControlKinds.Button, 80, 40, 16, 16));
             var from = s.RectOf(0);
             var (x, y) = Middle(from);
             s.Down(Finger, x, y, touch: true);
@@ -362,30 +362,30 @@ namespace PadForge.Tests
         {
             var s = Open(sticks: "floating", ways: 4);
             int n = s.Count;
-            Assert.True(s.Add(CustomPadKinds.Button, 11));
+            Assert.True(s.Add(TouchControllerControlKinds.Button, 11));
             Assert.Equal(n, s.Picked);
-            var b = s.Pad.Widgets[n];
+            var b = s.Pad.Controls[n];
             Assert.Equal(11, b.Code);
-            Assert.Equal(CustomPadWidget.ShapeRound, b.Choices.Shape);
+            Assert.Equal(TouchControllerControl.ShapeRound, b.Choices.Shape);
             Near(s.RectOf(n).W, s.RectOf(n).H);
-            Assert.True(s.Add(CustomPadKinds.Stick, 3));
-            Assert.Equal(CustomPadWidget.StickFloating, s.Pad.Widgets[n + 1].Choices.StickMode);
-            Assert.True(s.Add(CustomPadKinds.Dpad, 0));
-            Assert.Equal(4, s.Pad.Widgets[n + 2].Choices.DpadWays);
-            Assert.True(s.Add(CustomPadKinds.Slider, 5));
-            Assert.Equal(CustomPadWidget.TriggerSlide, s.Pad.Widgets[n + 3].Choices.TriggerStyle);
-            Assert.True(s.Add(CustomPadKinds.Touch, 0));
-            Assert.Equal(CustomPadKinds.Touch, s.Pad.Widgets[n + 4].Kind);
+            Assert.True(s.Add(TouchControllerControlKinds.Stick, 3));
+            Assert.Equal(TouchControllerControl.StickFloating, s.Pad.Controls[n + 1].Choices.StickMode);
+            Assert.True(s.Add(TouchControllerControlKinds.Dpad, 0));
+            Assert.Equal(4, s.Pad.Controls[n + 2].Choices.DpadWays);
+            Assert.True(s.Add(TouchControllerControlKinds.Slider, 5));
+            Assert.Equal(TouchControllerControl.TriggerSlide, s.Pad.Controls[n + 3].Choices.TriggerStyle);
+            Assert.True(s.Add(TouchControllerControlKinds.Touch, 0));
+            Assert.Equal(TouchControllerControlKinds.Touch, s.Pad.Controls[n + 4].Kind);
             Assert.False(s.Add("nonsense", 0));
             // The starter keeps an arrangement for each way of holding the
             // screen, and a new control has a place in both.
-            foreach (var wd in s.Pad.Widgets.Skip(n)) Assert.True(wd.At[0] != null && wd.At[1] != null);
+            foreach (var wd in s.Pad.Controls.Skip(n)) Assert.True(wd.At[0] != null && wd.At[1] != null);
             // New Sticks fixed: a stick plays as fixed.
             var f = Open(sticks: "fixed", ways: 8);
-            f.Add(CustomPadKinds.Stick, 0);
-            Assert.Equal(CustomPadWidget.StickFixed, f.Pad.Widgets[^1].Choices.StickMode);
-            f.Add(CustomPadKinds.Dpad, 0);
-            Assert.Equal(8, f.Pad.Widgets[^1].Choices.DpadWays);
+            f.Add(TouchControllerControlKinds.Stick, 0);
+            Assert.Equal(TouchControllerControl.StickFixed, f.Pad.Controls[^1].Choices.StickMode);
+            f.Add(TouchControllerControlKinds.Dpad, 0);
+            Assert.Equal(8, f.Pad.Controls[^1].Choices.DpadWays);
             // The first new button lands on no control already there.
             var r = s.RectOf(n);
             for (int i = 0; i < n; i++)
@@ -398,10 +398,10 @@ namespace PadForge.Tests
         [Fact]
         public void APad_HoldsSixtyFourControlsAtMost()
         {
-            var s = Open(One(CustomPadKinds.Button, 10, 10, 8, 8), 3840, 2160);
-            while (s.Count < TouchControllerArrangeSession.MostControls) Assert.True(s.Add(CustomPadKinds.Button, 0));
+            var s = Open(One(TouchControllerControlKinds.Button, 10, 10, 8, 8), 3840, 2160);
+            while (s.Count < TouchControllerArrangeSession.MostControls) Assert.True(s.Add(TouchControllerControlKinds.Button, 0));
             Assert.False(s.CanAdd);
-            Assert.False(s.Add(CustomPadKinds.Button, 1));
+            Assert.False(s.Add(TouchControllerControlKinds.Button, 1));
             Assert.Equal(ArrangeNotice.Full, s.Notice);
             Assert.Equal(TouchControllerArrangeSession.MostControls, s.Count);
         }
@@ -412,15 +412,15 @@ namespace PadForge.Tests
             var s = Open();
             Assert.False(s.Remove());
             int n = s.Count;
-            var second = s.Pad.Widgets[1];
+            var second = s.Pad.Controls[1];
             s.Pick(0);
             Assert.True(s.CanRemove);
             Assert.True(s.Remove());
             Assert.Equal(n - 1, s.Count);
             Assert.Equal(-1, s.Picked);
-            Assert.Same(second, s.Pad.Widgets[0]);
-            Assert.Equal(n - 1, s.Result().Widgets.Count);
-            Assert.All(s.Result().Widgets, w => Assert.True(w.HasSecond));
+            Assert.Same(second, s.Pad.Controls[0]);
+            Assert.Equal(n - 1, s.Result().Controls.Count);
+            Assert.All(s.Result().Controls, w => Assert.True(w.HasSecond));
         }
 
         [Fact]
@@ -438,10 +438,10 @@ namespace PadForge.Tests
         {
             // A pad with only a screen held upright, arranged on one held
             // sideways.
-            var pad = CustomPadStarters.Make(CustomPadStarter.Racing, "Up");
+            var pad = TouchControllerStarters.Make(TouchControllerStarter.Racing, "Up");
             pad.Aspect = pad.Aspect2;
             pad.Aspect2 = 0;
-            foreach (var w in pad.Widgets)
+            foreach (var w in pad.Controls)
             {
                 (w.X, w.Y, w.W, w.H) = (w.X2, w.Y2, w.W2, w.H2);
                 w.HasSecond = false;
@@ -480,14 +480,14 @@ namespace PadForge.Tests
         public void TheWayTheScreenIsHeld_PicksTheArrangementEdited()
         {
             var s = Open();
-            var sidewaysBefore = s.Pad.Widgets.Select(w => w.At[PadPlacement.Sideways]).ToArray();
+            var sidewaysBefore = s.Pad.Controls.Select(w => w.At[PadPlacement.Sideways]).ToArray();
             s.ScreenChanged(1080, 1920);
             Assert.Equal(PadPlacement.Upright, s.Shown.Face);
             Assert.True(s.Shown.Own);
             var (x, y) = Middle(s.RectOf(0));
             Drag(s, Mouse, x, y, 0, 120);
-            Assert.Equal(sidewaysBefore, s.Pad.Widgets.Select(w => w.At[PadPlacement.Sideways]).ToArray());
-            Near(s.RectOf(0).Y / 1920, s.Pad.Widgets[0].At[PadPlacement.Upright].Value.Y);
+            Assert.Equal(sidewaysBefore, s.Pad.Controls.Select(w => w.At[PadPlacement.Sideways]).ToArray());
+            Near(s.RectOf(0).Y / 1920, s.Pad.Controls[0].At[PadPlacement.Upright].Value.Y);
         }
 
         [Fact]
@@ -531,10 +531,10 @@ namespace PadForge.Tests
         [Fact]
         public void AGripMovedOnAScreenThePadHasNoArrangementFor_TakesTheScreenFirst()
         {
-            var pad = CustomPadStarters.Make(CustomPadStarter.TouchArea, "Up");
+            var pad = TouchControllerStarters.Make(TouchControllerStarter.TouchArea, "Up");
             pad.Aspect = pad.Aspect2;
             pad.Aspect2 = 0;
-            foreach (var w in pad.Widgets) { (w.X, w.Y, w.W, w.H) = (w.X2, w.Y2, w.W2, w.H2); w.HasSecond = false; }
+            foreach (var w in pad.Controls) { (w.X, w.Y, w.W, w.H) = (w.X2, w.Y2, w.W2, w.H2); w.HasSecond = false; }
             var s = Open(pad);
             Assert.False(s.Shown.Own);
             var g = s.GripRect;
@@ -556,11 +556,11 @@ namespace PadForge.Tests
             // A pad with only an upright arrangement, its grip placed there,
             // arranged on a screen held sideways: the grip is drawn at its
             // upright place, and the first edit keeps it there.
-            var pad = CustomPadStarters.Make(CustomPadStarter.Racing, "G");
+            var pad = TouchControllerStarters.Make(TouchControllerStarter.Racing, "G");
             pad.Aspect = pad.Aspect2;
             pad.Aspect2 = 0;
-            foreach (var w in pad.Widgets) { (w.X, w.Y, w.W, w.H) = (w.X2, w.Y2, w.W2, w.H2); w.HasSecond = false; }
-            pad.Grip = new CustomPadGrip { HasFirst = true, X = 0.8, Y = 0.3 };
+            foreach (var w in pad.Controls) { (w.X, w.Y, w.W, w.H) = (w.X2, w.Y2, w.W2, w.H2); w.HasSecond = false; }
+            pad.Grip = new TouchControllerGrip { HasFirst = true, X = 0.8, Y = 0.3 };
             var s = Open(pad);
             Assert.False(s.Shown.Own);
             Assert.Null(s.Pad.Grip[PadPlacement.Sideways]);
@@ -581,43 +581,43 @@ namespace PadForge.Tests
         public void TheChoices_OfThePickedControl()
         {
             var s = Open();
-            int stick = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Stick);
-            int dpad = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Dpad);
-            int trigger = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Slider);
-            int button = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Button && w.Code == 0);
+            int stick = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Stick);
+            int dpad = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Dpad);
+            int trigger = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Slider);
+            int button = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Button && w.Code == 0);
             s.Pick(stick);
-            Assert.True(s.SetStickMode(CustomPadWidget.StickFloating));
+            Assert.True(s.SetStickMode(TouchControllerControl.StickFloating));
             Assert.False(s.SetDpadWays(4));
-            Assert.Equal(CustomPadWidget.StickFloating, s.Result().Widgets[stick].StickMode);
+            Assert.Equal(TouchControllerControl.StickFloating, s.Result().Controls[stick].StickMode);
             s.Pick(dpad);
             Assert.True(s.SetDpadWays(4));
-            Assert.Equal(4, s.Result().Widgets[dpad].DpadWays);
+            Assert.Equal(4, s.Result().Controls[dpad].DpadWays);
             s.Pick(trigger);
-            Assert.True(s.SetTriggerStyle(CustomPadWidget.TriggerPress));
-            Assert.Equal(CustomPadWidget.TriggerPress, s.Result().Widgets[trigger].TriggerStyle);
+            Assert.True(s.SetTriggerStyle(TouchControllerControl.TriggerPress));
+            Assert.Equal(TouchControllerControl.TriggerPress, s.Result().Controls[trigger].TriggerStyle);
             s.Pick(button);
             var round = s.RectOf(button);
-            Assert.True(s.SetShape(CustomPadWidget.ShapePill));
+            Assert.True(s.SetShape(TouchControllerControl.ShapePill));
             Assert.True(s.RectOf(button).W >= 2 * round.H - 1e-9);
             Near(round.X + round.W / 2, s.RectOf(button).X + s.RectOf(button).W / 2);
-            Assert.True(s.SetShape(CustomPadWidget.ShapeRound));
+            Assert.True(s.SetShape(TouchControllerControl.ShapeRound));
             Near(s.RectOf(button).W, s.RectOf(button).H);
-            Assert.Equal(CustomPadWidget.ShapeRound, s.Result().Widgets[button].Shape);
+            Assert.Equal(TouchControllerControl.ShapeRound, s.Result().Controls[button].Shape);
             // The label box keeps a space typed at its end, and Done keeps
             // the label as the store does.
             Assert.True(s.SetLabel("Jump "));
             Assert.Equal("Jump ", s.PickedControl.Label);
-            Assert.Equal("Jump", s.Result().Widgets[button].Label);
+            Assert.Equal("Jump", s.Result().Controls[button].Label);
             string longest = "Jump and Run Fast, then Slide Under the Gate";
             Assert.True(s.SetLabel(longest));
-            Assert.Equal(CustomPadRules.LabelOf(longest), s.Result().Widgets[button].Label);
-            Assert.Equal("Jump and Run Fast, then Slide Under the", s.Result().Widgets[button].Label);
+            Assert.Equal(TouchControllerPadRules.LabelOf(longest), s.Result().Controls[button].Label);
+            Assert.Equal("Jump and Run Fast, then Slide Under the", s.Result().Controls[button].Label);
         }
 
         [Fact]
         public void TheKeyboard_MovesAndSizesThePickedControl_AndPicksTheNext()
         {
-            var s = Open(One(CustomPadKinds.Slider, 80, 40, 14, 40));
+            var s = Open(One(TouchControllerControlKinds.Slider, 80, 40, 14, 40));
             Assert.False(s.Nudge(1, 0, size: false));
             s.PickStep(1);
             Assert.Equal(0, s.Picked);
@@ -640,7 +640,7 @@ namespace PadForge.Tests
             // at its own size: Arrange draws the pad at its own size,
             // whatever the Size setting does in play, so no size is stored
             // twice.
-            var s = Open(CustomPadStarters.Make(CustomPadStarter.FullGamepad, "S"), 1920, 1200);
+            var s = Open(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "S"), 1920, 1200);
             var before = Enumerable.Range(0, s.Count).Select(s.RectOf).ToArray();
             Near(1200 / 100.0, s.Shown.Scale, 1e-9);
             var (x, y) = Middle(s.RectOf(3));
@@ -653,7 +653,7 @@ namespace PadForge.Tests
                 Near(before[i].Y, s.RectOf(i).Y, 1e-6);
                 Near(before[i].W, s.RectOf(i).W, 1e-6);
                 Near(before[i].H, s.RectOf(i).H, 1e-6);
-                Near(before[i].X / 1920, s.Pad.Widgets[i].At[PadPlacement.Sideways].Value.X, 1e-9);
+                Near(before[i].X / 1920, s.Pad.Controls[i].At[PadPlacement.Sideways].Value.X, 1e-9);
             }
         }
 

@@ -10,7 +10,7 @@
              xmlns:reset="clr-namespace:PadForge.Controls"
              xmlns:controls="clr-namespace:PadForge.Controls"
              xmlns:views="clr-namespace:PadForge.Views"
-             xmlns:pads="clr-namespace:PadForge.Common.CustomPads">
+             xmlns:pads="clr-namespace:PadForge.Common.TouchController">
 
     <!-- The Extras page (#574): the optional features that were the ten
          Services cards of the Dashboard, and those added since. It opens
@@ -2101,7 +2101,7 @@
                                                        RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{Binding Name, TargetNullValue=''}"/>
                                             </Border>
                                             <StackPanel controls:FlexLinePanel.Basis="200" controls:FlexLinePanel.Grow="1" VerticalAlignment="Center">
-                                                <TextBox Style="{StaticResource PeerNameEdit}" MaxLength="{x:Static pads:CustomPadRules.MaxNameLength}" HorizontalAlignment="Left"
+                                                <TextBox Style="{StaticResource PeerNameEdit}" MaxLength="{x:Static pads:TouchControllerPadRules.MaxNameLength}" HorizontalAlignment="Left"
                                                          Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                                          AutomationProperties.AutomationId="{Binding NameId}"
                                                          AutomationProperties.Name="{Binding Extras_TouchController_PadName, Source={x:Static strings:Strings.Instance}}"

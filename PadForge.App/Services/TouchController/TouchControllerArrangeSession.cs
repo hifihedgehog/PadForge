@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 
 namespace PadForge.Services.TouchController
 {
@@ -52,15 +52,15 @@ namespace PadForge.Services.TouchController
     {
         /// <summary>The most controls a pad holds: the pad store's limit,
         /// which refuses a pad with more.</summary>
-        public const int MostControls = CustomPadRules.MaxControls;
+        public const int MostControls = TouchControllerPadRules.MaxControls;
 
         /// <summary>The longest label a control keeps: the pad store's
         /// limit, which cuts a longer one.</summary>
-        public const int LabelMost = CustomPadRules.MaxLabelLength;
+        public const int LabelMost = TouchControllerPadRules.MaxLabelLength;
 
         /// <summary>The longest name a pad keeps: the pad store's limit,
         /// which cuts a longer one.</summary>
-        public const int NameMost = CustomPadRules.MaxNameLength;
+        public const int NameMost = TouchControllerPadRules.MaxNameLength;
 
         /// <summary>Windows' drag distance before the surface reads the
         /// display's (SM_CXDRAG and SM_CYDRAG at 96 DPI).</summary>
@@ -119,13 +119,13 @@ namespace PadForge.Services.TouchController
         /// <param name="newStickMode">New Sticks: "floating" or "fixed", what
         /// a stick added here plays as.</param>
         /// <param name="newDpadWays">New D-Pads: 8 or 4.</param>
-        public TouchControllerArrangeSession(CustomPad pad, double width, double height, string newStickMode, int newDpadWays)
+        public TouchControllerArrangeSession(TouchControllerPad pad, double width, double height, string newStickMode, int newDpadWays)
         {
             if (pad == null) throw new ArgumentNullException(nameof(pad));
             Pad = PadPlacement.Read(pad);
             _firstName = pad.Name ?? "";
             _name = _firstName;
-            _newStickMode = newStickMode is CustomPadWidget.StickFloating or CustomPadWidget.StickFixed ? newStickMode : null;
+            _newStickMode = newStickMode is TouchControllerControl.StickFloating or TouchControllerControl.StickFixed ? newStickMode : null;
             _newDpadWays = newDpadWays is 4 or 8 ? newDpadWays : 0;
             Width = width;
             Height = height;
@@ -143,7 +143,7 @@ namespace PadForge.Services.TouchController
         /// control's box in pixels.</summary>
         public PadPlacementResult Shown => _shown;
 
-        public int Count => Pad.Widgets.Count;
+        public int Count => Pad.Controls.Count;
 
         /// <summary>Raised after anything drawn or shown on the panel
         /// changed.</summary>
@@ -160,7 +160,7 @@ namespace PadForge.Services.TouchController
         /// opens.</summary>
         public int Picked => _picked;
 
-        public FitWidget PickedControl => _picked >= 0 && _picked < Count ? Pad.Widgets[_picked] : null;
+        public FitControl PickedControl => _picked >= 0 && _picked < Count ? Pad.Controls[_picked] : null;
 
         /// <summary>Grid: moves and sizes snap to a step of
         /// <see cref="PadPlacement.Grid"/> units. On as Arrange opens, so
@@ -422,7 +422,7 @@ namespace PadForge.Services.TouchController
         /// many controls as the store keeps.</summary>
         public bool Add(string kind, int code)
         {
-            if (!CustomPadKinds.IsKind(kind) || !CanAdd) return false;
+            if (!TouchControllerControlKinds.IsKind(kind) || !CanAdd) return false;
             EndDrag();
             _notice = ArrangeNotice.None;
             TakeScreen();
@@ -430,10 +430,10 @@ namespace PadForge.Services.TouchController
             var c = wd.Choices;
             switch (kind)
             {
-                case CustomPadKinds.Button: c.Shape = CustomPadWidget.ShapeRound; break;
-                case CustomPadKinds.Stick: c.StickMode = _newStickMode; break;
-                case CustomPadKinds.Dpad: c.DpadWays = _newDpadWays; break;
-                case CustomPadKinds.Slider: c.TriggerStyle = CustomPadWidget.TriggerSlide; break;
+                case TouchControllerControlKinds.Button: c.Shape = TouchControllerControl.ShapeRound; break;
+                case TouchControllerControlKinds.Stick: c.StickMode = _newStickMode; break;
+                case TouchControllerControlKinds.Dpad: c.DpadWays = _newDpadWays; break;
+                case TouchControllerControlKinds.Slider: c.TriggerStyle = TouchControllerControl.TriggerSlide; break;
             }
             Structure++;
             Fit();
@@ -448,7 +448,7 @@ namespace PadForge.Services.TouchController
             if (PickedControl == null) return false;
             EndDrag();
             _notice = ArrangeNotice.None;
-            Pad.Widgets.RemoveAt(_picked);
+            Pad.Controls.RemoveAt(_picked);
             _picked = -1;
             Structure++;
             Fit();
@@ -476,11 +476,11 @@ namespace PadForge.Services.TouchController
         public bool SetShape(string shape)
         {
             var wd = PickedControl;
-            if (wd?.Kind != CustomPadKinds.Button || shape is not (CustomPadWidget.ShapeRound or CustomPadWidget.ShapePill)) return false;
+            if (wd?.Kind != TouchControllerControlKinds.Button || shape is not (TouchControllerControl.ShapeRound or TouchControllerControl.ShapePill)) return false;
             if (wd.Choices.Shape == shape) return false;
             TakeScreen();
             var r = _shown.Rects[_picked];
-            if (shape == CustomPadWidget.ShapeRound)
+            if (shape == TouchControllerControl.ShapeRound)
             {
                 double side = Math.Min(r.W, r.H);
                 r = new PadRect(r.X + (r.W - side) / 2, r.Y + (r.H - side) / 2, side, side);
@@ -503,8 +503,8 @@ namespace PadForge.Services.TouchController
         public bool SetStickMode(string mode)
         {
             var wd = PickedControl;
-            if (wd?.Kind != CustomPadKinds.Stick || mode is not (CustomPadWidget.StickFloating or CustomPadWidget.StickFixed)) return false;
-            if (wd.Choices.StickMode == mode || (mode == CustomPadWidget.StickFixed && wd.Choices.StickMode == null)) return false;
+            if (wd?.Kind != TouchControllerControlKinds.Stick || mode is not (TouchControllerControl.StickFloating or TouchControllerControl.StickFixed)) return false;
+            if (wd.Choices.StickMode == mode || (mode == TouchControllerControl.StickFixed && wd.Choices.StickMode == null)) return false;
             wd.Choices.StickMode = mode;
             Raise();
             return true;
@@ -514,7 +514,7 @@ namespace PadForge.Services.TouchController
         public bool SetDpadWays(int ways)
         {
             var wd = PickedControl;
-            if (wd?.Kind != CustomPadKinds.Dpad || ways is not (4 or 8)) return false;
+            if (wd?.Kind != TouchControllerControlKinds.Dpad || ways is not (4 or 8)) return false;
             if (wd.Choices.DpadWays == ways || (ways == 8 && wd.Choices.DpadWays == 0)) return false;
             wd.Choices.DpadWays = ways;
             Raise();
@@ -526,8 +526,8 @@ namespace PadForge.Services.TouchController
         public bool SetTriggerStyle(string style)
         {
             var wd = PickedControl;
-            if (wd?.Kind != CustomPadKinds.Slider || style is not (CustomPadWidget.TriggerSlide or CustomPadWidget.TriggerPress)) return false;
-            if (wd.Choices.TriggerStyle == style || (style == CustomPadWidget.TriggerSlide && wd.Choices.TriggerStyle == null)) return false;
+            if (wd?.Kind != TouchControllerControlKinds.Slider || style is not (TouchControllerControl.TriggerSlide or TouchControllerControl.TriggerPress)) return false;
+            if (wd.Choices.TriggerStyle == style || (style == TouchControllerControl.TriggerSlide && wd.Choices.TriggerStyle == null)) return false;
             wd.Choices.TriggerStyle = style;
             Raise();
             return true;
@@ -544,7 +544,7 @@ namespace PadForge.Services.TouchController
             // the next word can follow it. Done keeps the label as the store
             // does (Result).
             label ??= "";
-            if (label.Length > LabelMost) label = CustomPadRules.LabelOf(label);
+            if (label.Length > LabelMost) label = TouchControllerPadRules.LabelOf(label);
             if (wd.Label == label) return false;
             wd.Label = label;
             wd.Choices.Label = label;
@@ -580,13 +580,13 @@ namespace PadForge.Services.TouchController
 
         /// <summary>The pad as Done saves it, in the store's format: the
         /// name typed, or the name it came with when none is, and each label,
-        /// as the store keeps them (CustomPadRules).</summary>
-        public CustomPad Result()
+        /// as the store keeps them (TouchControllerPadRules).</summary>
+        public TouchControllerPad Result()
         {
-            string typed = CustomPadRules.TypedName(_name);
+            string typed = TouchControllerPadRules.TypedName(_name);
             Pad.Name = typed.Length > 0 ? typed : _firstName;
             var pad = PadPlacement.Write(Pad);
-            foreach (var control in pad.Widgets) control.Label = CustomPadRules.LabelOf(control.Label);
+            foreach (var control in pad.Controls) control.Label = TouchControllerPadRules.LabelOf(control.Label);
             return pad;
         }
 
@@ -663,7 +663,7 @@ namespace PadForge.Services.TouchController
         /// box.</summary>
         public PadRect Resized(int i, PadRect from, double dx, double dy)
         {
-            var wd = Pad.Widgets[i];
+            var wd = Pad.Controls[i];
             double least = LeastSide;
             double mostW = Width - from.X, mostH = Height - from.Y;
             double w, h;
@@ -675,11 +675,11 @@ namespace PadForge.Services.TouchController
             {
                 w = Math.Max(least, Math.Min(mostW, SnapSize(from.W + dx)));
                 h = Math.Max(least, Math.Min(mostH, SnapSize(from.H + dy)));
-                if (wd.Kind == CustomPadKinds.Button)
+                if (wd.Kind == TouchControllerControlKinds.Button)
                 {
                     bool round = PadPlacement.NearSquare(w, h);
                     if (round) w = h = Math.Min(w, h);
-                    wd.Choices.Shape = round ? CustomPadWidget.ShapeRound : CustomPadWidget.ShapePill;
+                    wd.Choices.Shape = round ? TouchControllerControl.ShapeRound : TouchControllerControl.ShapePill;
                 }
             }
             return new PadRect(from.X, from.Y, w, h);
@@ -705,16 +705,16 @@ namespace PadForge.Services.TouchController
         private void KeepBox(int i, PadRect r)
         {
             _shown.Rects[i] = r;
-            var wd = Pad.Widgets[i];
+            var wd = Pad.Controls[i];
             wd.At[_shown.Face] = new PadRect(r.X / Width, r.Y / Height, r.W / Width, r.H / Height);
-            if (wd.Kind == CustomPadKinds.Button && wd.Choices.Shape == CustomPadWidget.ShapeRound) SquareOther(wd);
+            if (wd.Kind == TouchControllerControlKinds.Button && wd.Choices.Shape == TouchControllerControl.ShapeRound) SquareOther(wd);
         }
 
         /// <summary>A round button is square in each arrangement, so its
         /// box in the other one is made square around its middle, as wide as
         /// it was short: round there too, and no wider outline than its
         /// circle when that arrangement is arranged.</summary>
-        private void SquareOther(FitWidget wd)
+        private void SquareOther(FitControl wd)
         {
             int other = 1 - _shown.Face;
             if (Pad.Faces[other] == 0 || wd.At[other] is not { } at) return;

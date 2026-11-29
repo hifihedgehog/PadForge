@@ -1,5 +1,5 @@
 using System;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using Xunit;
 
 namespace PadForge.Tests

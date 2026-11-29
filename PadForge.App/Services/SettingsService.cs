@@ -2956,7 +2956,7 @@ namespace PadForge.Services
             _mainVm.Dashboard.EnableTouchController = appSettings.EnableTouchController;
             _mainVm.Dashboard.TouchControllerPadId = appSettings.TouchControllerPadId;
             _mainVm.Dashboard.LoadTouchController(appSettings.TouchController);
-            PadForge.Common.CustomPads.CustomPads.Load(appSettings.TouchController?.Pads);
+            PadForge.Common.TouchController.TouchControllerPads.Load(appSettings.TouchController?.Pads);
             _mainVm.Dashboard.EnableMenuOverlay = appSettings.EnableMenuOverlay;
             _mainVm.Dashboard.EnableShiftLayerFlyout = appSettings.EnableShiftLayerFlyout;
             _mainVm.Dashboard.EnableProfileOverlay = appSettings.EnableProfileOverlay;
@@ -5436,7 +5436,7 @@ namespace PadForge.Services
 
             // The Touch Controller's settings with its pads (#599).
             var touchController = _mainVm.Dashboard.SnapshotTouchController();
-            touchController.Pads = PadForge.Common.CustomPads.CustomPads.Saved();
+            touchController.Pads = PadForge.Common.TouchController.TouchControllerPads.Saved();
 
             return new AppSettingsData
             {

@@ -9,7 +9,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Xml.Serialization;
 using PadForge.Common;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine;
 using PadForge.Resources.Strings;
 using PadForge.Services;
@@ -29,11 +29,11 @@ namespace PadForge.Tests
     [Collection("TouchControllerStatics")]
     public sealed class TouchControllerPadStoreTests : IDisposable
     {
-        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
+        private readonly TouchControllerPadData[] _pads = TouchControllerPads.Saved();
 
-        public TouchControllerPadStoreTests() => CustomPads.Load(null);
+        public TouchControllerPadStoreTests() => TouchControllerPads.Load(null);
 
-        public void Dispose() => CustomPads.Load(_pads);
+        public void Dispose() => TouchControllerPads.Load(_pads);
 
         private static AppSettingsData BuildApp(SettingsService settings)
             => (AppSettingsData)typeof(SettingsService).GetMethod("BuildAppSettings", BindingFlags.Instance | BindingFlags.NonPublic)
@@ -60,11 +60,11 @@ namespace PadForge.Tests
             return data;
         }
 
-        private static CustomPadWidget Control(string kind, int code = 0, double x = 0.1, double y = 0.1, double w = 0.1, double h = 0.1)
+        private static TouchControllerControl Control(string kind, int code = 0, double x = 0.1, double y = 0.1, double w = 0.1, double h = 0.1)
             => new() { Kind = kind, Code = code, X = x, Y = y, W = w, H = h };
 
-        private static CustomPad Pad(params CustomPadWidget[] controls)
-            => new() { Name = "Pad", Aspect = 16.0 / 9, Widgets = controls.ToList() };
+        private static TouchControllerPad Pad(params TouchControllerControl[] controls)
+            => new() { Name = "Pad", Aspect = 16.0 / 9, Controls = controls.ToList() };
 
         private static readonly double Sideways = Math.Round(16.0 / 9, 4), Upright = Math.Round(9.0 / 16, 4);
 
@@ -76,28 +76,28 @@ namespace PadForge.Tests
         [Fact]
         public void AFileWithNoPads_LoadsNone_AndASaveWithoutPadsWritesNoElementForThem()
         {
-            CustomPads.Save(Pad(Control("button")));
+            TouchControllerPads.Save(Pad(Control("button")));
             var old = ReadFile("<PadForgeSettings><AppSettings><EnableTouchpadOverlay>true</EnableTouchpadOverlay></AppSettings></PadForgeSettings>");
             Assert.Null(old.AppSettings.TouchController);
             int reloads = 0;
             void OnReloaded() => reloads++;
-            CustomPads.Reloaded += OnReloaded;
+            TouchControllerPads.Reloaded += OnReloaded;
             try
             {
                 LoadApp(new SettingsService(new MainViewModel()), old.AppSettings);
-                Assert.Empty(CustomPads.All());
+                Assert.Empty(TouchControllerPads.All());
                 Assert.Equal(1, reloads);
 
-                CustomPads.Save(Pad(Control("button")));
+                TouchControllerPads.Save(Pad(Control("button")));
                 var settingsOnly = ReadFile("<PadForgeSettings><AppSettings><TouchController><Opacity>0.5</Opacity></TouchController></AppSettings></PadForgeSettings>");
                 Assert.Null(settingsOnly.AppSettings.TouchController.Pads);
                 LoadApp(new SettingsService(new MainViewModel()), settingsOnly.AppSettings);
-                Assert.Empty(CustomPads.All());
+                Assert.Empty(TouchControllerPads.All());
                 Assert.Equal(2, reloads);
             }
-            finally { CustomPads.Reloaded -= OnReloaded; }
+            finally { TouchControllerPads.Reloaded -= OnReloaded; }
 
-            Assert.Null(CustomPads.Saved());
+            Assert.Null(TouchControllerPads.Saved());
             string xml = WriteFile(BuildApp(new SettingsService(new MainViewModel())));
             Assert.Contains("<TouchController>", xml);
             Assert.DoesNotContain("<Pads", xml);
@@ -110,21 +110,21 @@ namespace PadForge.Tests
         public void ThePads_SurviveTheActualSaveAndLoad()
         {
             var ids = new List<string>();
-            foreach (var starter in CustomPadStarters.All)
-                ids.Add(CustomPads.Save(CustomPadStarters.Make(starter, null, CustomPadWidget.StickFloating, 4)));
+            foreach (var starter in TouchControllerStarters.All)
+                ids.Add(TouchControllerPads.Save(TouchControllerStarters.Make(starter, null, TouchControllerControl.StickFloating, 4)));
             var own = Pad(Control("button", 3), Control("stick", 3, 0.6, 0.5, 0.2, 0.3), Control("slider", 2, 0.05, 0.2, 0.06, 0.3), Control("dpad"), Control("touch", 0, 0.3, 0.1, 0.4, 0.3));
             own.Name = "Mine";
             own.Aspect2 = 9.0 / 16;
-            own.Widgets[0].Label = "Jump";
-            own.Widgets[0].Shape = CustomPadWidget.ShapeRound;
-            own.Widgets[0].HasSecond = true;
-            (own.Widgets[0].X2, own.Widgets[0].Y2, own.Widgets[0].W2, own.Widgets[0].H2) = (0.7, 0.8, 0.2, 0.1);
-            own.Widgets[1].StickMode = CustomPadWidget.StickFixed;
-            own.Widgets[2].TriggerStyle = CustomPadWidget.TriggerPress;
-            own.Widgets[3].DpadWays = 8;
-            own.Grip = new CustomPadGrip { HasFirst = true, X = 0.5, Y = 0.05, HasSecond = true, X2 = 0.45, Y2 = 0.02 };
-            ids.Add(CustomPads.Save(own));
-            var before = CustomPads.All();
+            own.Controls[0].Label = "Jump";
+            own.Controls[0].Shape = TouchControllerControl.ShapeRound;
+            own.Controls[0].HasSecond = true;
+            (own.Controls[0].X2, own.Controls[0].Y2, own.Controls[0].W2, own.Controls[0].H2) = (0.7, 0.8, 0.2, 0.1);
+            own.Controls[1].StickMode = TouchControllerControl.StickFixed;
+            own.Controls[2].TriggerStyle = TouchControllerControl.TriggerPress;
+            own.Controls[3].DpadWays = 8;
+            own.Grip = new TouchControllerGrip { HasFirst = true, X = 0.5, Y = 0.05, HasSecond = true, X2 = 0.45, Y2 = 0.02 };
+            ids.Add(TouchControllerPads.Save(own));
+            var before = TouchControllerPads.All();
 
             string xml = WriteFile(BuildApp(new SettingsService(new MainViewModel())));
             Assert.Contains("<Pads>", xml);
@@ -132,16 +132,16 @@ namespace PadForge.Tests
             Assert.Contains("Label=\"Jump\" Shape=\"round\"", xml);
             Assert.Contains("<Grip2 X=\"0.45\" Y=\"0.02\" />", xml);
 
-            CustomPads.Load(null);
+            TouchControllerPads.Load(null);
             LoadApp(new SettingsService(new MainViewModel()), ReadFile(xml).AppSettings);
-            var after = CustomPads.All();
+            var after = TouchControllerPads.All();
             Assert.Equal(ids, after.Select(p => p.Id));
             for (int i = 0; i < before.Count; i++) Assert.True(before[i].SameAs(after[i]), before[i].Name);
-            var mine = CustomPads.Find(ids[^1]);
-            Assert.Equal("Jump", mine.Widgets[0].Label);
-            Assert.True(mine.Widgets[0].HasSecond);
-            Assert.False(mine.Widgets[1].HasSecond);
-            Assert.Equal(CustomPadWidget.TriggerPress, mine.Widgets[2].TriggerStyle);
+            var mine = TouchControllerPads.Find(ids[^1]);
+            Assert.Equal("Jump", mine.Controls[0].Label);
+            Assert.True(mine.Controls[0].HasSecond);
+            Assert.False(mine.Controls[1].HasSecond);
+            Assert.Equal(TouchControllerControl.TriggerPress, mine.Controls[2].TriggerStyle);
         }
 
         /// <summary>Names and labels are text the user typed, and a lone
@@ -153,16 +153,16 @@ namespace PadForge.Tests
         {
             var pad = Pad(Control("button"));
             pad.Name = "Pad\uD800 One\u0001\tTwo";
-            pad.Widgets[0].Label = "A\uDC00\nB";
-            string id = CustomPads.Save(pad);
-            Assert.Equal("Pad One Two", CustomPads.Find(id).Name);
-            Assert.Equal("A B", CustomPads.Find(id).Widgets[0].Label);
+            pad.Controls[0].Label = "A\uDC00\nB";
+            string id = TouchControllerPads.Save(pad);
+            Assert.Equal("Pad One Two", TouchControllerPads.Find(id).Name);
+            Assert.Equal("A B", TouchControllerPads.Find(id).Controls[0].Label);
 
             string xml = WriteFile(BuildApp(new SettingsService(new MainViewModel())));
-            CustomPads.Load(null);
-            CustomPads.Load(ReadFile(xml).AppSettings.TouchController.Pads);
-            Assert.Equal("Pad One Two", CustomPads.Find(id).Name);
-            Assert.Equal("A B", CustomPads.Find(id).Widgets[0].Label);
+            TouchControllerPads.Load(null);
+            TouchControllerPads.Load(ReadFile(xml).AppSettings.TouchController.Pads);
+            Assert.Equal("Pad One Two", TouchControllerPads.Find(id).Name);
+            Assert.Equal("A B", TouchControllerPads.Find(id).Controls[0].Label);
         }
 
         /// <summary>A pad written by hand into PadForge.xml comes inside the
@@ -194,17 +194,17 @@ namespace PadForge.Tests
                 + "<Pad Id=\"m1\" Name=\"Many\" Aspect=\"1.5\">" + many + "</Pad>"
                 + "</Pads></TouchController></AppSettings></PadForgeSettings>";
             var file = ReadFile(xml);
-            CustomPads.Load(file.AppSettings.TouchController.Pads);
-            var all = CustomPads.All();
+            TouchControllerPads.Load(file.AppSettings.TouchController.Pads);
+            var all = TouchControllerPads.All();
             Assert.Equal(new[] { "Hand Made", "No Id", "Same Id", "Bad Id", "Many" }, all.Select(p => p.Name));
 
-            var hand = CustomPads.Find("a1");
+            var hand = TouchControllerPads.Find("a1");
             Assert.Equal("Hand Made", hand.Name);
             Assert.Equal(PadPlacement.AspectMost, hand.Aspect);
             Assert.Equal(0, hand.Aspect2);
-            Assert.Equal(new[] { "button", "stick", "slider", "dpad" }, hand.Widgets.Select(w => w.Kind));
-            var button = hand.Widgets[0];
-            Assert.Equal(CustomPadRules.MaxButtonCode, button.Code);
+            Assert.Equal(new[] { "button", "stick", "slider", "dpad" }, hand.Controls.Select(w => w.Kind));
+            var button = hand.Controls[0];
+            Assert.Equal(TouchControllerPadRules.MaxButtonCode, button.Code);
             Assert.Equal("Reloading", button.Label);
             Assert.Null(button.Shape);
             Assert.Null(button.TriggerStyle);
@@ -212,18 +212,18 @@ namespace PadForge.Tests
             Assert.Equal(0, button.X);
             Assert.Equal(0, button.Y);
             // The narrowest side: two strokes on the board's 100 units.
-            Assert.Equal(Math.Round(CustomPadRules.MinSideUnits / 100, 4), button.H);
-            var stick = hand.Widgets[1];
-            Assert.Equal(CustomPadRules.MaxStickCode, stick.Code);
+            Assert.Equal(Math.Round(TouchControllerPadRules.MinSideUnits / 100, 4), button.H);
+            var stick = hand.Controls[1];
+            Assert.Equal(TouchControllerPadRules.MaxStickCode, stick.Code);
             Assert.Equal(0, stick.X);
-            Assert.Equal(CustomPadWidget.StickFloating, stick.StickMode);
+            Assert.Equal(TouchControllerControl.StickFloating, stick.StickMode);
             Assert.Equal(0, stick.DpadWays);
-            var slider = hand.Widgets[2];
+            var slider = hand.Controls[2];
             Assert.Equal(0, slider.Code);
-            Assert.Equal(CustomPadWidget.TriggerPress, slider.TriggerStyle);
+            Assert.Equal(TouchControllerControl.TriggerPress, slider.TriggerStyle);
             Assert.Null(slider.Shape);
             Assert.False(slider.HasSecond);
-            var dpad = hand.Widgets[3];
+            var dpad = hand.Controls[3];
             Assert.Equal(0, dpad.Code);
             Assert.Equal(0, dpad.DpadWays);
             Assert.Equal(0.1235, dpad.Y);
@@ -233,25 +233,25 @@ namespace PadForge.Tests
             Assert.Null(hand.Grip);
 
             var noId = all[1];
-            Assert.True(CustomPadRules.IsId(noId.Id));
+            Assert.True(TouchControllerPadRules.IsId(noId.Id));
             Assert.Equal(12, noId.Id.Length);
             Assert.Equal(0.5, noId.Aspect);
             Assert.Equal(1.5, noId.Aspect2);
-            Assert.Equal(0, noId.Widgets[0].Code);
-            Assert.True(noId.Widgets[0].HasSecond);
-            Assert.Equal((0.2, 0.2, 0.3, 0.3), (noId.Widgets[0].X2, noId.Widgets[0].Y2, noId.Widgets[0].W2, noId.Widgets[0].H2));
+            Assert.Equal(0, noId.Controls[0].Code);
+            Assert.True(noId.Controls[0].HasSecond);
+            Assert.Equal((0.2, 0.2, 0.3, 0.3), (noId.Controls[0].X2, noId.Controls[0].Y2, noId.Controls[0].W2, noId.Controls[0].H2));
             Assert.True(noId.Grip.HasFirst && noId.Grip.HasSecond);
             Assert.Equal((1.0, 0.1, 0.4, 0.6), (noId.Grip.X, noId.Grip.Y, noId.Grip.X2, noId.Grip.Y2));
 
             Assert.NotEqual("a1", all[2].Id);
-            Assert.True(CustomPadRules.IsId(all[2].Id));
+            Assert.True(TouchControllerPadRules.IsId(all[2].Id));
             var badId = all[3];
-            Assert.True(CustomPadRules.IsId(badId.Id));
+            Assert.True(TouchControllerPadRules.IsId(badId.Id));
             Assert.Equal(Math.Round(PadPlacement.FallbackAspect, 4), badId.Aspect);
-            Assert.Null(CustomPads.Find("z9"));
-            var manyPad = CustomPads.Find("m1");
-            Assert.Equal(CustomPadRules.MaxControls, manyPad.Widgets.Count);
-            Assert.Equal(Enumerable.Range(0, 64).Select(i => i % 12), manyPad.Widgets.Select(w => w.Code));
+            Assert.Null(TouchControllerPads.Find("z9"));
+            var manyPad = TouchControllerPads.Find("m1");
+            Assert.Equal(TouchControllerPadRules.MaxControls, manyPad.Controls.Count);
+            Assert.Equal(Enumerable.Range(0, 64).Select(i => i % 12), manyPad.Controls.Select(w => w.Code));
             Assert.Equal(5, all.Select(p => p.Id).Distinct().Count());
         }
 
@@ -266,21 +266,21 @@ namespace PadForge.Tests
         public void AName_IsCutWhole_ThenTrimmed()
         {
             string a39 = new('a', 39);
-            Assert.Equal(new string('n', 40), CustomPadRules.NameOf(new string('n', 41)));
-            Assert.Equal(a39, CustomPadRules.NameOf(a39 + "\U0001F600"));
-            Assert.Equal(a39, CustomPadRules.NameOf(a39 + "e\u0301"));
-            Assert.Equal(new string('a', 38) + "e\u0301", CustomPadRules.NameOf(new string('a', 38) + "e\u0301x"));
-            Assert.Equal(a39, CustomPadRules.NameOf(a39 + " bbb"));
-            Assert.Equal("Pad", CustomPadRules.NameOf("   Pad   "));
-            Assert.Equal(new string('b', 40), CustomPadRules.NameOf("  " + new string('b', 40) + "  "));
-            Assert.Equal(Strings.Instance.Dashboard_TouchController, CustomPadRules.NameOf("   "));
-            Assert.Equal(Strings.Instance.Dashboard_TouchController, CustomPadRules.NameOf(null));
-            Assert.Equal(40, CustomPadRules.MaxNameLength);
+            Assert.Equal(new string('n', 40), TouchControllerPadRules.NameOf(new string('n', 41)));
+            Assert.Equal(a39, TouchControllerPadRules.NameOf(a39 + "\U0001F600"));
+            Assert.Equal(a39, TouchControllerPadRules.NameOf(a39 + "e\u0301"));
+            Assert.Equal(new string('a', 38) + "e\u0301", TouchControllerPadRules.NameOf(new string('a', 38) + "e\u0301x"));
+            Assert.Equal(a39, TouchControllerPadRules.NameOf(a39 + " bbb"));
+            Assert.Equal("Pad", TouchControllerPadRules.NameOf("   Pad   "));
+            Assert.Equal(new string('b', 40), TouchControllerPadRules.NameOf("  " + new string('b', 40) + "  "));
+            Assert.Equal(Strings.Instance.Dashboard_TouchController, TouchControllerPadRules.NameOf("   "));
+            Assert.Equal(Strings.Instance.Dashboard_TouchController, TouchControllerPadRules.NameOf(null));
+            Assert.Equal(40, TouchControllerPadRules.MaxNameLength);
 
             // Through the store, the same.
             var pad = Pad(Control("button"));
             pad.Name = new string('x', 39) + "\U0001F600";
-            Assert.Equal(new string('x', 39), CustomPads.Find(CustomPads.Save(pad)).Name);
+            Assert.Equal(new string('x', 39), TouchControllerPads.Find(TouchControllerPads.Save(pad)).Name);
         }
 
         /// <summary>A label takes 40 characters, as a name does, cut whole and
@@ -291,25 +291,25 @@ namespace PadForge.Tests
         [Fact]
         public void ALabel_TakesFortyCharacters_AsAName()
         {
-            Assert.Equal(40, CustomPadRules.MaxLabelLength);
-            Assert.Equal(CustomPadRules.MaxNameLength, CustomPadRules.MaxLabelLength);
+            Assert.Equal(40, TouchControllerPadRules.MaxLabelLength);
+            Assert.Equal(TouchControllerPadRules.MaxNameLength, TouchControllerPadRules.MaxLabelLength);
             foreach (string label in new[] { "Select", "Reload", "Sprint", "Quick Save", "Reloading" })
-                Assert.Equal(label, CustomPadRules.LabelOf(label));
-            Assert.Equal("Jump", CustomPadRules.LabelOf("  Jump  "));
-            Assert.Equal("Quick Save", CustomPadRules.LabelOf("Quick\u2028Save"));
-            Assert.Equal("Pad One", CustomPadRules.NameOf("Pad\u2029One"));
-            string most = new('a', CustomPadRules.MaxLabelLength);
-            Assert.Equal(most, CustomPadRules.LabelOf(most + "b"));
-            string pairAtTheEnd = new string('a', CustomPadRules.MaxLabelLength - 1) + "\U0001F600";
-            Assert.Equal(new string('a', CustomPadRules.MaxLabelLength - 1), CustomPadRules.LabelOf(pairAtTheEnd));
-            Assert.Equal("ab", CustomPadRules.LabelOf("ab" + new string(' ', CustomPadRules.MaxLabelLength) + "cd"));
-            Assert.Equal("", CustomPadRules.LabelOf("   "));
-            Assert.Equal("", CustomPadRules.LabelOf(null));
+                Assert.Equal(label, TouchControllerPadRules.LabelOf(label));
+            Assert.Equal("Jump", TouchControllerPadRules.LabelOf("  Jump  "));
+            Assert.Equal("Quick Save", TouchControllerPadRules.LabelOf("Quick\u2028Save"));
+            Assert.Equal("Pad One", TouchControllerPadRules.NameOf("Pad\u2029One"));
+            string most = new('a', TouchControllerPadRules.MaxLabelLength);
+            Assert.Equal(most, TouchControllerPadRules.LabelOf(most + "b"));
+            string pairAtTheEnd = new string('a', TouchControllerPadRules.MaxLabelLength - 1) + "\U0001F600";
+            Assert.Equal(new string('a', TouchControllerPadRules.MaxLabelLength - 1), TouchControllerPadRules.LabelOf(pairAtTheEnd));
+            Assert.Equal("ab", TouchControllerPadRules.LabelOf("ab" + new string(' ', TouchControllerPadRules.MaxLabelLength) + "cd"));
+            Assert.Equal("", TouchControllerPadRules.LabelOf("   "));
+            Assert.Equal("", TouchControllerPadRules.LabelOf(null));
 
             // Through the store and the settings file, the same.
             var pad = Pad(Control("button"));
-            pad.Widgets[0].Label = "Quick Save";
-            Assert.Equal("Quick Save", CustomPads.Find(CustomPads.Save(pad)).Widgets[0].Label);
+            pad.Controls[0].Label = "Quick Save";
+            Assert.Equal("Quick Save", TouchControllerPads.Find(TouchControllerPads.Save(pad)).Controls[0].Label);
         }
 
         /// <summary>A pad holds 64 controls: the smallest controls whose whole
@@ -321,19 +321,19 @@ namespace PadForge.Tests
         public void APad_Holds1To64Controls_TheSmallestWithWholeHitShapesOnASquareScreen()
             => TouchControllerRendererTests.OnSta(() =>
             {
-                Assert.Equal(8, CustomPadRules.ControlsPerSide);
-                Assert.Equal(64, CustomPadRules.MaxControls);
+                Assert.Equal(8, TouchControllerPadRules.ControlsPerSide);
+                Assert.Equal(64, TouchControllerPadRules.MaxControls);
                 double pitch = PadPlacement.Smallest + 2 * PadScene.HitMarginUnits;
                 Assert.Equal(12, pitch);
-                var pad = new CustomPad { Name = "Grid", Aspect = 1 };
+                var pad = new TouchControllerPad { Name = "Grid", Aspect = 1 };
                 for (int row = 0; row < 8; row++)
                     for (int col = 0; col < 8; col++)
-                        pad.Widgets.Add(Control("button", 0, (2 + col * pitch) / 100, (2 + row * pitch) / 100,
+                        pad.Controls.Add(Control("button", 0, (2 + col * pitch) / 100, (2 + row * pitch) / 100,
                             PadPlacement.Smallest / 100, PadPlacement.Smallest / 100));
-                string id = CustomPads.Save(pad);
+                string id = TouchControllerPads.Save(pad);
                 Assert.NotNull(id);
-                var kept = CustomPads.Find(id);
-                Assert.Equal(64, kept.Widgets.Count);
+                var kept = TouchControllerPads.Find(id);
+                Assert.Equal(64, kept.Controls.Count);
                 var placement = PadPlacement.Place(PadPlacement.Read(kept), 1000, 1000);
                 Assert.Equal(placement.Natural, placement.Scale);
                 var scene = new PadScene(kept, placement, 1000, 1000);
@@ -353,12 +353,12 @@ namespace PadForge.Tests
                 }
 
                 pad.Id = null;
-                pad.Widgets.Add(Control("button"));
-                Assert.Null(CustomPads.Save(pad));
+                pad.Controls.Add(Control("button"));
+                Assert.Null(TouchControllerPads.Save(pad));
                 Assert.Null(pad.Id);
-                Assert.Null(CustomPads.Save(new CustomPad { Name = "Empty", Aspect = 1 }));
-                Assert.Null(CustomPads.Save(new CustomPad { Name = "Unknown", Aspect = 1, Widgets = { Control("lever") } }));
-                Assert.Single(CustomPads.All());
+                Assert.Null(TouchControllerPads.Save(new TouchControllerPad { Name = "Empty", Aspect = 1 }));
+                Assert.Null(TouchControllerPads.Save(new TouchControllerPad { Name = "Unknown", Aspect = 1, Controls = { Control("lever") } }));
+                Assert.Single(TouchControllerPads.All());
             });
 
         /// <summary>A control's code is one the device carries for its kind:
@@ -370,14 +370,14 @@ namespace PadForge.Tests
         [Fact]
         public void ACode_IsOneTheDeviceCarriesForItsKind()
         {
-            Assert.Equal(21, CustomPadRules.MaxButtonCode);
-            Assert.Equal(4, CustomPadRules.MaxStickCode);
-            Assert.Equal(5, CustomPadRules.MaxTriggerCode);
+            Assert.Equal(21, TouchControllerPadRules.MaxButtonCode);
+            Assert.Equal(4, TouchControllerPadRules.MaxStickCode);
+            Assert.Equal(5, TouchControllerPadRules.MaxTriggerCode);
 
             var pad = Pad(Control("button", 21), Control("stick", 4), Control("slider", 5), Control("button", 0), Control("stick", 0), Control("slider", 0));
-            var kept = CustomPads.Find(CustomPads.Save(pad));
-            Assert.Equal(new[] { 21, 4, 5, 0, 0, 0 }, kept.Widgets.Select(w => w.Code));
-            var surface = CustomPadSurface.Of(kept);
+            var kept = TouchControllerPads.Find(TouchControllerPads.Save(pad));
+            Assert.Equal(new[] { 21, 4, 5, 0, 0, 0 }, kept.Controls.Select(w => w.Code));
+            var surface = TouchControllerPadSurface.Of(kept);
             Assert.Equal(new[] { 0, 21 }, surface.Controls.Buttons);
             Assert.Equal(new[] { 0, 1, 4, 5 }, surface.Controls.Axes);
             var device = new TouchControllerDevice();
@@ -398,9 +398,9 @@ namespace PadForge.Tests
 
             var odd = Pad(Control("button", 22), Control("button", -1), Control("button", 16), Control("stick", 5), Control("stick", -2),
                 Control("slider", 6), Control("dpad", 9), Control("touch", 4));
-            var brought = CustomPads.Find(CustomPads.Save(odd));
-            Assert.Equal(new[] { "button", "button", "stick", "stick", "slider", "dpad", "touch" }, brought.Widgets.Select(w => w.Kind));
-            Assert.Equal(new[] { 21, 0, 4, 0, 5, 0, 0 }, brought.Widgets.Select(w => w.Code));
+            var brought = TouchControllerPads.Find(TouchControllerPads.Save(odd));
+            Assert.Equal(new[] { "button", "button", "stick", "stick", "slider", "dpad", "touch" }, brought.Controls.Select(w => w.Kind));
+            Assert.Equal(new[] { 21, 0, 4, 0, 5, 0, 0 }, brought.Controls.Select(w => w.Code));
         }
 
         /// <summary>Each choice stays only on its own kind and only as one of
@@ -412,18 +412,18 @@ namespace PadForge.Tests
         public void ChoicesPlacesAndTheGrip_AreKeptAsTheirRulesSay()
         {
             var b = Control("button", 0, 0.123456, 0.95, 0.1, 0.1);
-            b.Shape = CustomPadWidget.ShapePill; b.StickMode = CustomPadWidget.StickFixed; b.DpadWays = 4; b.TriggerStyle = CustomPadWidget.TriggerSlide;
-            var s = Control("stick"); s.StickMode = "wobbly"; s.Shape = CustomPadWidget.ShapeRound;
-            var d = Control("dpad"); d.DpadWays = 4; d.TriggerStyle = CustomPadWidget.TriggerPress;
-            var t = Control("slider", 2); t.TriggerStyle = CustomPadWidget.TriggerSlide; t.StickMode = CustomPadWidget.StickFloating;
+            b.Shape = TouchControllerControl.ShapePill; b.StickMode = TouchControllerControl.StickFixed; b.DpadWays = 4; b.TriggerStyle = TouchControllerControl.TriggerSlide;
+            var s = Control("stick"); s.StickMode = "wobbly"; s.Shape = TouchControllerControl.ShapeRound;
+            var d = Control("dpad"); d.DpadWays = 4; d.TriggerStyle = TouchControllerControl.TriggerPress;
+            var t = Control("slider", 2); t.TriggerStyle = TouchControllerControl.TriggerSlide; t.StickMode = TouchControllerControl.StickFloating;
             var pad = Pad(b, s, d, t);
-            pad.Grip = new CustomPadGrip { HasFirst = true, X = double.NaN, Y = 0.1, HasSecond = true, X2 = 0.5, Y2 = 0.5 };
-            var kept = CustomPads.Find(CustomPads.Save(pad));
-            var (kb, ks, kd, kt) = (kept.Widgets[0], kept.Widgets[1], kept.Widgets[2], kept.Widgets[3]);
-            Assert.Equal((CustomPadWidget.ShapePill, (string)null, 0, (string)null), (kb.Shape, kb.StickMode, kb.DpadWays, kb.TriggerStyle));
+            pad.Grip = new TouchControllerGrip { HasFirst = true, X = double.NaN, Y = 0.1, HasSecond = true, X2 = 0.5, Y2 = 0.5 };
+            var kept = TouchControllerPads.Find(TouchControllerPads.Save(pad));
+            var (kb, ks, kd, kt) = (kept.Controls[0], kept.Controls[1], kept.Controls[2], kept.Controls[3]);
+            Assert.Equal((TouchControllerControl.ShapePill, (string)null, 0, (string)null), (kb.Shape, kb.StickMode, kb.DpadWays, kb.TriggerStyle));
             Assert.Equal(((string)null, (string)null), (ks.StickMode, ks.Shape));
             Assert.Equal((4, (string)null), (kd.DpadWays, kd.TriggerStyle));
-            Assert.Equal((CustomPadWidget.TriggerSlide, (string)null), (kt.TriggerStyle, kt.StickMode));
+            Assert.Equal((TouchControllerControl.TriggerSlide, (string)null), (kt.TriggerStyle, kt.StickMode));
             Assert.Equal(0.1235, kb.X);
             Assert.Equal(0.9, kb.Y);
             Assert.Null(kept.Grip);
@@ -432,20 +432,20 @@ namespace PadForge.Tests
             // place or grip pair with it.
             var same = Pad(Control("button"));
             same.Aspect2 = 1.5;
-            same.Widgets[0].HasSecond = true;
-            same.Widgets[0].W2 = same.Widgets[0].H2 = 0.2;
-            same.Grip = new CustomPadGrip { HasSecond = true, X2 = 0.5, Y2 = 0.5 };
-            var sameKept = CustomPads.Find(CustomPads.Save(same));
+            same.Controls[0].HasSecond = true;
+            same.Controls[0].W2 = same.Controls[0].H2 = 0.2;
+            same.Grip = new TouchControllerGrip { HasSecond = true, X2 = 0.5, Y2 = 0.5 };
+            var sameKept = TouchControllerPads.Find(TouchControllerPads.Save(same));
             Assert.Equal(0, sameKept.Aspect2);
-            Assert.False(sameKept.Widgets[0].HasSecond);
+            Assert.False(sameKept.Controls[0].HasSecond);
             Assert.Null(sameKept.Grip);
 
             // The other way: both kept.
             same.Id = null;
             same.Aspect2 = 9.0 / 16;
-            var otherKept = CustomPads.Find(CustomPads.Save(same));
+            var otherKept = TouchControllerPads.Find(TouchControllerPads.Save(same));
             Assert.Equal(Upright, otherKept.Aspect2);
-            Assert.True(otherKept.Widgets[0].HasSecond);
+            Assert.True(otherKept.Controls[0].HasSecond);
             Assert.True(otherKept.Grip.HasSecond && !otherKept.Grip.HasFirst);
             Assert.Equal(Sideways, otherKept.Aspect);
         }
@@ -460,34 +460,34 @@ namespace PadForge.Tests
         public void Ids_AreTheStoresAndNeverChange()
         {
             var first = Pad(Control("button"));
-            string id = CustomPads.Save(first);
+            string id = TouchControllerPads.Save(first);
             Assert.Matches("^[0-9a-f]{12}$", id);
             Assert.Equal(id, first.Id);
-            string second = CustomPads.Save(Pad(Control("stick")));
+            string second = TouchControllerPads.Save(Pad(Control("stick")));
             Assert.NotEqual(id, second);
             first.Name = "Renamed";
-            Assert.Equal(id, CustomPads.Save(first));
-            Assert.Equal(new[] { id, second }, CustomPads.All().Select(p => p.Id));
-            Assert.Equal("Renamed", CustomPads.Find(id).Name);
+            Assert.Equal(id, TouchControllerPads.Save(first));
+            Assert.Equal(new[] { id, second }, TouchControllerPads.All().Select(p => p.Id));
+            Assert.Equal("Renamed", TouchControllerPads.Find(id).Name);
 
             var back = Pad(Control("dpad"));
             back.Id = "Kept42";
-            Assert.Equal("Kept42", CustomPads.Save(back));
+            Assert.Equal("Kept42", TouchControllerPads.Save(back));
             var bad = Pad(Control("dpad"));
             bad.Id = "not an id";
-            string given = CustomPads.Save(bad);
+            string given = TouchControllerPads.Save(bad);
             Assert.Matches("^[0-9a-f]{12}$", given);
             Assert.Equal(given, bad.Id);
-            Assert.False(CustomPadRules.IsId(new string('a', 33)));
-            Assert.Null(CustomPads.Find(null));
-            Assert.False(CustomPads.Delete("not an id"));
-            Assert.True(CustomPads.Delete(id));
-            Assert.False(CustomPads.Delete(id));
-            Assert.Null(CustomPads.Find(id));
+            Assert.False(TouchControllerPadRules.IsId(new string('a', 33)));
+            Assert.Null(TouchControllerPads.Find(null));
+            Assert.False(TouchControllerPads.Delete("not an id"));
+            Assert.True(TouchControllerPads.Delete(id));
+            Assert.False(TouchControllerPads.Delete(id));
+            Assert.Null(TouchControllerPads.Find(id));
         }
 
         /// <summary>The store hands out copies and keeps one of its own: a
-        /// change to a pad <see cref="CustomPads.Find"/> or All gave, or to the
+        /// change to a pad <see cref="TouchControllerPads.Find"/> or All gave, or to the
         /// pad passed to Save after it was saved, reaches nothing. Save
         /// changes nothing of the pad passed in but its id.</summary>
         [Fact]
@@ -496,22 +496,22 @@ namespace PadForge.Tests
             var pad = Pad(Control("button", 0, 0.123456789));
             pad.Name = "  Spaced  ";
             var before = pad.Clone();
-            string id = CustomPads.Save(pad);
+            string id = TouchControllerPads.Save(pad);
             before.Id = id;
             Assert.True(before.SameAs(pad));
-            Assert.Equal("Spaced", CustomPads.Find(id).Name);
+            Assert.Equal("Spaced", TouchControllerPads.Find(id).Name);
 
-            pad.Widgets[0].X = 0.9;
-            pad.Widgets.Clear();
-            var found = CustomPads.Find(id);
+            pad.Controls[0].X = 0.9;
+            pad.Controls.Clear();
+            var found = TouchControllerPads.Find(id);
             found.Name = "Edited";
-            found.Widgets[0].Code = 3;
-            CustomPads.All()[0].Widgets.Clear();
-            var kept = CustomPads.Find(id);
+            found.Controls[0].Code = 3;
+            TouchControllerPads.All()[0].Controls.Clear();
+            var kept = TouchControllerPads.Find(id);
             Assert.Equal("Spaced", kept.Name);
-            Assert.Single(kept.Widgets);
-            Assert.Equal(0, kept.Widgets[0].Code);
-            Assert.Equal(0.1235, kept.Widgets[0].X);
+            Assert.Single(kept.Controls);
+            Assert.Equal(0, kept.Controls[0].Code);
+            Assert.Equal(0.1235, kept.Controls[0].X);
         }
 
         /// <summary>Changed comes with each save and removal, and not with a
@@ -523,24 +523,24 @@ namespace PadForge.Tests
             int changed = 0, reloaded = 0;
             void OnChanged() => changed++;
             void OnReloaded() => reloaded++;
-            CustomPads.Changed += OnChanged;
-            CustomPads.Reloaded += OnReloaded;
+            TouchControllerPads.Changed += OnChanged;
+            TouchControllerPads.Reloaded += OnReloaded;
             try
             {
-                string id = CustomPads.Save(Pad(Control("button")));
+                string id = TouchControllerPads.Save(Pad(Control("button")));
                 Assert.Equal((1, 0), (changed, reloaded));
-                Assert.Null(CustomPads.Save(Pad()));
-                Assert.False(CustomPads.Delete("abc"));
+                Assert.Null(TouchControllerPads.Save(Pad()));
+                Assert.False(TouchControllerPads.Delete("abc"));
                 Assert.Equal((1, 0), (changed, reloaded));
-                Assert.True(CustomPads.Delete(id));
+                Assert.True(TouchControllerPads.Delete(id));
                 Assert.Equal((2, 0), (changed, reloaded));
-                CustomPads.Load(null);
+                TouchControllerPads.Load(null);
                 Assert.Equal((2, 1), (changed, reloaded));
             }
             finally
             {
-                CustomPads.Changed -= OnChanged;
-                CustomPads.Reloaded -= OnReloaded;
+                TouchControllerPads.Changed -= OnChanged;
+                TouchControllerPads.Reloaded -= OnReloaded;
             }
         }
 
@@ -555,23 +555,23 @@ namespace PadForge.Tests
                 var p = Pad(Control("button"));
                 p.Id = id;
                 p.Name = name;
-                return CustomPads.Save(p);
+                return TouchControllerPads.Save(p);
             }
             Save("c3", "bravo");
             Save("a1", "Alpha");
             Save("b2", "alpha");
             Save("d4", "Charlie");
-            Assert.Equal(new[] { "a1", "b2", "c3", "d4" }, CustomPads.Ordered().Select(p => p.Id));
-            Assert.Equal("a1", CustomPads.FindByName("  ALPHA ").Id);
-            Assert.Null(CustomPads.FindByName("Delta"));
-            Assert.Null(CustomPads.FindByName(" "));
-            Assert.Equal("b2", CustomPads.Step("a1", 1).Id);
-            Assert.Equal("a1", CustomPads.Step("d4", 1).Id);
-            Assert.Equal("d4", CustomPads.Step("a1", -1).Id);
-            Assert.Equal("a1", CustomPads.Step("gone", 1).Id);
-            Assert.Equal("d4", CustomPads.Step("gone", -1).Id);
-            CustomPads.Load(null);
-            Assert.Null(CustomPads.Step("a1", 1));
+            Assert.Equal(new[] { "a1", "b2", "c3", "d4" }, TouchControllerPads.Ordered().Select(p => p.Id));
+            Assert.Equal("a1", TouchControllerPads.FindByName("  ALPHA ").Id);
+            Assert.Null(TouchControllerPads.FindByName("Delta"));
+            Assert.Null(TouchControllerPads.FindByName(" "));
+            Assert.Equal("b2", TouchControllerPads.Step("a1", 1).Id);
+            Assert.Equal("a1", TouchControllerPads.Step("d4", 1).Id);
+            Assert.Equal("d4", TouchControllerPads.Step("a1", -1).Id);
+            Assert.Equal("a1", TouchControllerPads.Step("gone", 1).Id);
+            Assert.Equal("d4", TouchControllerPads.Step("gone", -1).Id);
+            TouchControllerPads.Load(null);
+            Assert.Null(TouchControllerPads.Step("a1", 1));
         }
 
         /// <summary>The pads have no form but their own: no text format, and
@@ -580,24 +580,22 @@ namespace PadForge.Tests
         public void ThePads_HaveNoFormButTheirOwn()
         {
             foreach (string name in new[] { "Parse", "ToJson", "RawJson", "FromElement" })
-                Assert.Null(typeof(CustomPad).GetMethod(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance));
+                Assert.Null(typeof(TouchControllerPad).GetMethod(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance));
             foreach (var parts in new[]
             {
-                new[] { "PadForge.App", "Common", "CustomPads", "CustomPad.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "CustomPadRules.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "CustomPadStarters.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "CustomPadSurface.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "PadPlacement.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "PadLabels.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "PadRenderer.cs" },
-                new[] { "PadForge.App", "Common", "CustomPads", "PadScene.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "TouchControllerPad.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "TouchControllerPadRules.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "TouchControllerStarters.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "TouchControllerPadSurface.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "PadPlacement.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "PadLabels.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "PadRenderer.cs" },
+                new[] { "PadForge.App", "Common", "TouchController", "PadScene.cs" },
                 new[] { "PadForge.App", "Services", "TouchControllerData.cs" },
                 new[] { "PadForge.App", "Services", "TouchController", "TouchControllerService.cs" },
                 new[] { "PadForge.App", "Services", "TouchController", "TouchControllerHosts.cs" },
                 new[] { "PadForge.App", "ViewModels", "DashboardViewModel.TouchController.cs" },
                 new[] { "PadForge.Engine", "Common", "TouchControllerDevice.cs" },
-                new[] { "PadForge.Engine", "Common", "GamepadSurface.cs" },
-                new[] { "PadForge.Engine", "Common", "CopyOnWriteInputState.cs" },
             })
             {
                 string text = ExtrasPageTests.RepoText(parts);

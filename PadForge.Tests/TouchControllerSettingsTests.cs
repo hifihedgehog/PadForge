@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Xml.Serialization;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine.Data;
 using PadForge.Services;
@@ -36,7 +36,7 @@ namespace PadForge.Tests
         private readonly List<int> _extended = SettingsManager.ExtendedSlotOrder;
         private readonly List<int> _kbm = SettingsManager.KeyboardMouseSlotOrder;
         private readonly List<int> _midi = SettingsManager.MidiSlotOrder;
-        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
+        private readonly TouchControllerPadData[] _pads = TouchControllerPads.Saved();
 
         public TouchControllerSettingsTests()
         {
@@ -72,7 +72,7 @@ namespace PadForge.Tests
             SettingsManager.ExtendedSlotOrder = _extended;
             SettingsManager.KeyboardMouseSlotOrder = _kbm;
             SettingsManager.MidiSlotOrder = _midi;
-            CustomPads.Load(_pads);
+            TouchControllerPads.Load(_pads);
         }
 
         private static AppSettingsData BuildApp(SettingsService settings)
@@ -247,8 +247,8 @@ namespace PadForge.Tests
 
         private static class CommonPadStick
         {
-            public const string Fixed = PadForge.Common.CustomPads.CustomPadWidget.StickFixed;
-            public const string Floating = PadForge.Common.CustomPads.CustomPadWidget.StickFloating;
+            public const string Fixed = PadForge.Common.TouchController.TouchControllerControl.StickFixed;
+            public const string Floating = PadForge.Common.TouchController.TouchControllerControl.StickFloating;
         }
 
         /// <summary>The switch and the pad ride each profile: the snapshot
@@ -314,25 +314,25 @@ namespace PadForge.Tests
         [Fact]
         public void AProgramsUndo_PutsEveryTouchControllerSettingBack()
         {
-            CustomPads.Load(null);
+            TouchControllerPads.Load(null);
             var vm = new MainViewModel();
             var settings = new SettingsService(vm);
             var input = new InputService(vm) { SettingsService = settings };
-            string padId = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Racing));
-            var kept = CustomPads.Find(padId);
+            string padId = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing));
+            var kept = TouchControllerPads.Find(padId);
             var undo = new AssistantUndo(() => AssistantUndoStore.Take(input, settings),
                 state => AssistantUndoStore.Restore(state, input, settings, vm, null));
 
             undo.BeginChange(7, "set_setting", "Touch Controller");
             SetValues(vm.Dashboard);
-            Assert.True(CustomPads.Delete(padId));
-            string other = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.TouchArea));
+            Assert.True(TouchControllerPads.Delete(padId));
+            string other = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.TouchArea));
             undo.UndoNewestOf(7);
 
             AssertDefaults(vm.Dashboard);
-            Assert.True(kept.SameAs(CustomPads.Find(padId)));
-            Assert.Null(CustomPads.Find(other));
-            Assert.Single(CustomPads.All());
+            Assert.True(kept.SameAs(TouchControllerPads.Find(padId)));
+            Assert.Null(TouchControllerPads.Find(other));
+            Assert.Single(TouchControllerPads.All());
 
             // And the other way: a run that put the defaults back is undone
             // to the values set before it.
@@ -362,7 +362,7 @@ namespace PadForge.Tests
             var kept = typeof(TouchControllerData).GetProperties().Where(p => p.Name != nameof(TouchControllerData.Pads))
                 .Select(p => "TouchController" + p.Name).OrderBy(n => n);
             Assert.Equal(kept, DashboardViewModel.TouchControllerAppSettings.OrderBy(n => n));
-            Assert.Contains("PadForge.Common.CustomPads.CustomPads.Changed += _settingsService.MarkDirty;", window);
+            Assert.Contains("PadForge.Common.TouchController.TouchControllerPads.Changed += _settingsService.MarkDirty;", window);
         }
 
         /// <summary>Each setting has its reset, which puts its default back

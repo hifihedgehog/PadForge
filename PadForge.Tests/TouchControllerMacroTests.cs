@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Threading;
 using System.Windows.Threading;
 using System.Xml.Serialization;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -39,7 +39,7 @@ namespace PadForge.Tests
         private readonly bool[] _created = SettingsManager.SlotCreated;
         private readonly bool[] _enabled = SettingsManager.SlotEnabled;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
-        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
+        private readonly TouchControllerPadData[] _pads = TouchControllerPads.Saved();
 
         public TouchControllerMacroTests()
         {
@@ -51,7 +51,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
             SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
             SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
-            CustomPads.Load(null);
+            TouchControllerPads.Load(null);
         }
 
         public void Dispose()
@@ -64,7 +64,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = _created;
             SettingsManager.SlotEnabled = _enabled;
             SettingsManager.SlotMappingSets = _sets;
-            CustomPads.Load(_pads);
+            TouchControllerPads.Load(_pads);
         }
 
         private static string Text(params string[] parts) => ExtrasPageTests.RepoText(parts).Replace("\r", "");
@@ -207,9 +207,9 @@ namespace PadForge.Tests
             // The name box offers the pads' names once each, in the pads'
             // order.
             Assert.Empty(step.TouchControllerPadChoices);
-            CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Racing, "Zed"));
-            CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.FullGamepad, "Arcade"));
-            CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Handheld, "Arcade"));
+            TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Zed"));
+            TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Arcade"));
+            TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Handheld, "Arcade"));
             Assert.Equal(new[] { "Arcade", "Zed" }, step.TouchControllerPadChoices);
         }
 
@@ -350,8 +350,8 @@ namespace PadForge.Tests
                 {
                     var touch = input.TouchController;
                     Assert.NotNull(touch);
-                    string racing = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Racing, "Racing"));
-                    string arcade = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.FullGamepad, "Arcade"));
+                    string racing = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Racing"));
+                    string arcade = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Arcade"));
 
                     Press(engine, new[] { PressMacro(Step(MacroActionType.ToggleTouchController), false) }, false, true);
                     Tick(input);

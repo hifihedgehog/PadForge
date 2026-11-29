@@ -8,7 +8,7 @@ using PadForge.Resources.Strings;
 using PadForge.Services;
 using PadForge.ViewModels;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>
     /// The words on each control of a pad (#599), by the Labels setting:
@@ -32,15 +32,15 @@ namespace PadForge.Common.CustomPads
         /// label or LT, RT or AX and its axis, a touch area's own label or
         /// the touch area's tag, and a stick's or a D-pad's own label, which
         /// is none unless one was written.</summary>
-        public static string AsWritten(CustomPadWidget w)
+        public static string AsWritten(TouchControllerControl w)
         {
             if (w == null) return null;
             string own = string.IsNullOrWhiteSpace(w.Label) ? null : w.Label;
             return w.Kind switch
             {
-                CustomPadKinds.Button => own ?? (SlotNames.TryGetValue(w.Code, out string name) ? name : "B" + w.Code),
-                CustomPadKinds.Slider => own ?? (w.Code == 2 ? "LT" : w.Code == 5 ? "RT" : "AX" + w.Code),
-                CustomPadKinds.Touch => own ?? Strings.Instance.TouchController_TouchAreaTag,
+                TouchControllerControlKinds.Button => own ?? (SlotNames.TryGetValue(w.Code, out string name) ? name : "B" + w.Code),
+                TouchControllerControlKinds.Slider => own ?? (w.Code == 2 ? "LT" : w.Code == 5 ? "RT" : "AX" + w.Code),
+                TouchControllerControlKinds.Touch => own ?? Strings.Instance.TouchController_TouchAreaTag,
                 _ => own,
             };
         }
@@ -49,15 +49,15 @@ namespace PadForge.Common.CustomPads
         /// Following the mapping, a control the mapping gives no word for
         /// (<paramref name="following"/>'s entry null or empty) keeps its
         /// label as written.</summary>
-        public static string[] For(CustomPad pad, TouchControllerLabels mode, IReadOnlyList<string> following = null)
+        public static string[] For(TouchControllerPad pad, TouchControllerLabels mode, IReadOnlyList<string> following = null)
         {
-            int n = pad?.Widgets.Count ?? 0;
+            int n = pad?.Controls.Count ?? 0;
             var labels = new string[n];
             if (mode == TouchControllerLabels.None) return labels;
             for (int i = 0; i < n; i++)
             {
                 string mapped = mode == TouchControllerLabels.FollowMapping && following != null && i < following.Count ? following[i] : null;
-                labels[i] = !string.IsNullOrEmpty(mapped) ? mapped : AsWritten(pad.Widgets[i]);
+                labels[i] = !string.IsNullOrEmpty(mapped) ? mapped : AsWritten(pad.Controls[i]);
             }
             return labels;
         }
@@ -81,19 +81,19 @@ namespace PadForge.Common.CustomPads
         /// <summary>The labels from one controller's mapping set.
         /// <paramref name="targetLabel"/> names a row's target, or gives null
         /// for one it has no name for, which leaves the target's own name.</summary>
-        public static string[] Resolve(CustomPad pad, MappingSet set, Guid device, Func<string, string> targetLabel)
+        public static string[] Resolve(TouchControllerPad pad, MappingSet set, Guid device, Func<string, string> targetLabel)
         {
-            int n = pad?.Widgets.Count ?? 0;
+            int n = pad?.Controls.Count ?? 0;
             var labels = new string[n];
             if (set?.Rows == null || n == 0) return labels;
             for (int i = 0; i < n; i++)
             {
-                string wanted = DescriptorOf(pad.Widgets[i]);
+                string wanted = DescriptorOf(pad.Controls[i]);
                 if (wanted == null) continue;
                 foreach (var row in set.Rows)
                 {
                     if (row == null || !string.Equals(row.LayerMask ?? "Base", "Base", StringComparison.Ordinal)) continue;
-                    if (!Reads(row, device, wanted, pad.Widgets[i].Kind == CustomPadKinds.Touch)) continue;
+                    if (!Reads(row, device, wanted, pad.Controls[i].Kind == TouchControllerControlKinds.Touch)) continue;
                     string name = targetLabel?.Invoke(row.Target);
                     labels[i] = string.IsNullOrEmpty(name) ? row.Target : name;
                     break;
@@ -105,12 +105,12 @@ namespace PadForge.Common.CustomPads
         /// <summary>The labels for the virtual controller the device is
         /// assigned to, from the window's view models. Interface thread.
         /// Every label is null when the device is on no controller.</summary>
-        public static string[] Resolve(CustomPad pad, Guid device, MainViewModel vm)
+        public static string[] Resolve(TouchControllerPad pad, Guid device, MainViewModel vm)
         {
             int slot = SlotOf(device);
             var sets = SettingsManager.SlotMappingSets;
             if (slot < 0 || vm == null || slot >= vm.Pads.Count || sets == null || slot >= sets.Length)
-                return new string[pad?.Widgets.Count ?? 0];
+                return new string[pad?.Controls.Count ?? 0];
             var mappings = vm.Pads[slot].Mappings;
             return Resolve(pad, sets[slot], device, target =>
             {
@@ -138,11 +138,11 @@ namespace PadForge.Common.CustomPads
 
         /// <summary>The device's descriptor a control is read by, or null for
         /// a control that is named by none.</summary>
-        internal static string DescriptorOf(CustomPadWidget w) => w.Kind switch
+        internal static string DescriptorOf(TouchControllerControl w) => w.Kind switch
         {
-            CustomPadKinds.Button => "Button " + w.Code,
-            CustomPadKinds.Slider => "Axis " + w.Code,
-            CustomPadKinds.Touch => "Touchpad 0",
+            TouchControllerControlKinds.Button => "Button " + w.Code,
+            TouchControllerControlKinds.Slider => "Axis " + w.Code,
+            TouchControllerControlKinds.Touch => "Touchpad 0",
             _ => null,
         };
 

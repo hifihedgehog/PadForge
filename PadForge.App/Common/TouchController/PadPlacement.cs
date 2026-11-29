@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>A control's box, in units on a pad's board, as shares of a
     /// screen, or in a screen's pixels, by where it is used.</summary>
@@ -19,21 +19,21 @@ namespace PadForge.Common.CustomPads
     /// slot code, label and choices, and its place in each arrangement,
     /// sideways at index 0 and upright at 1, as shares of that arrangement's
     /// screen (null where it has none).</summary>
-    public sealed class FitWidget
+    public sealed class FitControl
     {
-        public string Kind = CustomPadKinds.Button;
+        public string Kind = TouchControllerControlKinds.Button;
         public int Code;
         public string Label = "";
 
         /// <summary>The control as the store keeps it, for its kind's
         /// choice (shape, mode, style). Written back as it came.</summary>
-        public CustomPadWidget Choices = new();
+        public TouchControllerControl Choices = new();
 
         public readonly PadRect?[] At = new PadRect?[2];
 
-        public FitWidget Clone()
+        public FitControl Clone()
         {
-            var copy = new FitWidget { Kind = Kind, Code = Code, Label = Label, Choices = Choices.Clone() };
+            var copy = new FitControl { Kind = Kind, Code = Code, Label = Label, Choices = Choices.Clone() };
             copy.At[0] = At[0];
             copy.At[1] = At[1];
             return copy;
@@ -49,7 +49,7 @@ namespace PadForge.Common.CustomPads
         public string Id;
         public string Name = "";
         public readonly double[] Faces = new double[2];
-        public List<FitWidget> Widgets = new();
+        public List<FitControl> Controls = new();
         public readonly PadGripPlace?[] Grip = new PadGripPlace?[2];
 
         public FitPad Clone()
@@ -59,7 +59,7 @@ namespace PadForge.Common.CustomPads
             copy.Faces[1] = Faces[1];
             copy.Grip[0] = Grip[0];
             copy.Grip[1] = Grip[1];
-            foreach (var w in Widgets) copy.Widgets.Add(w.Clone());
+            foreach (var w in Controls) copy.Controls.Add(w.Clone());
             return copy;
         }
     }
@@ -159,11 +159,11 @@ namespace PadForge.Common.CustomPads
         /// <summary>A new control's width and height, in units, by kind.</summary>
         public static (double W, double H) SizeOf(string kind) => kind switch
         {
-            CustomPadKinds.Button => (16, 16),
-            CustomPadKinds.Stick => (34, 34),
-            CustomPadKinds.Dpad => (34, 34),
-            CustomPadKinds.Slider => (14, 40),
-            CustomPadKinds.Touch => (64, 36),
+            TouchControllerControlKinds.Button => (16, 16),
+            TouchControllerControlKinds.Stick => (34, 34),
+            TouchControllerControlKinds.Dpad => (34, 34),
+            TouchControllerControlKinds.Slider => (14, 40),
+            TouchControllerControlKinds.Touch => (64, 36),
             _ => (16, 16),
         };
 
@@ -181,7 +181,7 @@ namespace PadForge.Common.CustomPads
         public static int Held(double width, double height) => width >= height ? Sideways : Upright;
 
         /// <summary>A stick and a D-pad are as wide as they are tall.</summary>
-        public static bool IsSquare(string kind) => kind is CustomPadKinds.Stick or CustomPadKinds.Dpad;
+        public static bool IsSquare(string kind) => kind is TouchControllerControlKinds.Stick or TouchControllerControlKinds.Dpad;
 
         public static bool NearSquare(double w, double h)
         {
@@ -199,9 +199,9 @@ namespace PadForge.Common.CustomPads
         /// same size. A pad without a screen's shape inside the range reads
         /// as made on <see cref="FallbackAspect"/> (the store never keeps
         /// one).</summary>
-        public static FitPad Read(CustomPad stored)
+        public static FitPad Read(TouchControllerPad stored)
         {
-            var list = stored?.Widgets ?? new List<CustomPadWidget>();
+            var list = stored?.Controls ?? new List<TouchControllerControl>();
             bool known = IsAspect(stored?.Aspect ?? 0);
             double aspect = known ? stored.Aspect : FallbackAspect;
             int one = aspect >= 1 ? Sideways : Upright;
@@ -211,7 +211,7 @@ namespace PadForge.Common.CustomPads
             if (two) pad.Faces[1 - one] = stored.Aspect2;
             foreach (var wd in list)
             {
-                var made = new FitWidget { Kind = wd.Kind, Code = wd.Code, Label = wd.Label ?? "", Choices = wd.Clone() };
+                var made = new FitControl { Kind = wd.Kind, Code = wd.Code, Label = wd.Label ?? "", Choices = wd.Clone() };
                 var first = Box(wd.X, wd.Y, wd.W, wd.H);
                 made.At[one] = first;
                 if (two)
@@ -220,7 +220,7 @@ namespace PadForge.Common.CustomPads
                         ? Box(wd.X2, wd.Y2, wd.W2, wd.H2)
                         : MiddleOf(pad.Faces[1 - one], first, aspect);
                 }
-                pad.Widgets.Add(made);
+                pad.Controls.Add(made);
             }
             // The Touch Controller's grip, by its middle in each arrangement.
             var g = stored?.Grip;
@@ -234,16 +234,16 @@ namespace PadForge.Common.CustomPads
 
         /// <summary>The pad as the store keeps it: the sideways arrangement
         /// first when it has one, and the upright one second.</summary>
-        public static CustomPad Write(FitPad pad)
+        public static TouchControllerPad Write(FitPad pad)
         {
             int one = pad.Faces[Sideways] != 0 ? Sideways : Upright;
             bool two = pad.Faces[Sideways] != 0 && pad.Faces[Upright] != 0;
-            var output = new CustomPad { Id = pad.Id, Name = pad.Name ?? "", Aspect = pad.Faces[one] };
+            var output = new TouchControllerPad { Id = pad.Id, Name = pad.Name ?? "", Aspect = pad.Faces[one] };
             if (two) output.Aspect2 = pad.Faces[Upright];
-            foreach (var wd in pad.Widgets)
+            foreach (var wd in pad.Controls)
             {
                 var a = wd.At[one] ?? default;
-                var w = wd.Choices?.Clone() ?? new CustomPadWidget();
+                var w = wd.Choices?.Clone() ?? new TouchControllerControl();
                 w.Kind = wd.Kind;
                 w.X = a.X; w.Y = a.Y; w.W = a.W; w.H = a.H;
                 w.Code = wd.Code;
@@ -258,13 +258,13 @@ namespace PadForge.Common.CustomPads
                 {
                     w.X2 = w.Y2 = w.W2 = w.H2 = 0;
                 }
-                output.Widgets.Add(w);
+                output.Controls.Add(w);
             }
             var gOne = pad.Grip[one];
             var gTwo = two ? pad.Grip[Upright] : null;
             if (gOne != null || gTwo != null)
             {
-                output.Grip = new CustomPadGrip();
+                output.Grip = new TouchControllerGrip();
                 if (gOne is { } p) { output.Grip.HasFirst = true; output.Grip.X = p.X; output.Grip.Y = p.Y; }
                 if (gTwo is { } q) { output.Grip.HasSecond = true; output.Grip.X2 = q.X; output.Grip.Y2 = q.Y; }
             }
@@ -285,10 +285,10 @@ namespace PadForge.Common.CustomPads
         private static PadRect[] Boxes(FitPad pad, int face)
         {
             var b = Board(pad.Faces[face]);
-            var result = new PadRect[pad.Widgets.Count];
+            var result = new PadRect[pad.Controls.Count];
             for (int i = 0; i < result.Length; i++)
             {
-                var wd = pad.Widgets[i];
+                var wd = pad.Controls[i];
                 var at = wd.At[face] ?? default;
                 double w = Clamp(at.W, 0, 1) * b.W, h = Clamp(at.H, 0, 1) * b.H;
                 double x = Clamp(at.X, 0, 1) * b.W, y = Clamp(at.Y, 0, 1) * b.H;
@@ -365,7 +365,7 @@ namespace PadForge.Common.CustomPads
             int way = Held(width, height);
             int face = pad.Faces[way] != 0 ? way : 1 - way;
             var output = new PadPlacementResult { Face = face, Own = face == way };
-            if (pad.Widgets.Count == 0 || !(width > 0) || !(height > 0) || pad.Faces[face] == 0) return output;
+            if (pad.Controls.Count == 0 || !(width > 0) || !(height > 0) || pad.Faces[face] == 0) return output;
             var b = Board(pad.Faces[face]);
             var units = Boxes(pad, face);
             var cluster = Clusters(units);
@@ -441,9 +441,9 @@ namespace PadForge.Common.CustomPads
         {
             int way = Held(width, height);
             pad.Faces[way] = Clamp(width / height, AspectLeast, AspectMost);
-            for (int i = 0; i < pad.Widgets.Count; i++)
+            for (int i = 0; i < pad.Controls.Count; i++)
             {
-                var wd = pad.Widgets[i];
+                var wd = pad.Controls[i];
                 if (rects != null && i < rects.Count)
                 {
                     var r = rects[i];
@@ -461,7 +461,7 @@ namespace PadForge.Common.CustomPads
             int way = Held(width, height);
             if (pad.Faces[way] == 0 || pad.Faces[1 - way] == 0) return false;
             pad.Faces[way] = 0;
-            foreach (var wd in pad.Widgets) wd.At[way] = null;
+            foreach (var wd in pad.Controls) wd.At[way] = null;
             pad.Grip[way] = null;
             return true;
         }
@@ -474,17 +474,17 @@ namespace PadForge.Common.CustomPads
         /// every other control. The pad's arrangement for this screen is its
         /// own by now. In the other arrangement, when there is one, it goes
         /// at that board's middle at the same size.</summary>
-        public static FitWidget Add(FitPad pad, string kind, int code, string label, double width, double height)
+        public static FitControl Add(FitPad pad, string kind, int code, string label, double width, double height)
         {
             int way = Held(width, height);
             double unit = Math.Min(width, height) / Short;
             var size = SizeOf(kind);
             double w = Math.Min(size.W * unit, width), h = Math.Min(size.H * unit, height);
             double step = Grid * unit, room = GapLeast * unit;
-            var there = new PadRect?[pad.Widgets.Count];
+            var there = new PadRect?[pad.Controls.Count];
             for (int i = 0; i < there.Length; i++)
             {
-                var a = pad.Widgets[i].At[way];
+                var a = pad.Controls[i].At[way];
                 there[i] = a is { } p ? new PadRect(p.X * width, p.Y * height, p.W * width, p.H * height) : null;
             }
             bool Free(double x0, double y0)
@@ -507,20 +507,20 @@ namespace PadForge.Common.CustomPads
                     }
                 }
             }
-            var wd = new FitWidget { Kind = kind, Code = code, Label = label ?? "" };
+            var wd = new FitControl { Kind = kind, Code = code, Label = label ?? "" };
             wd.Choices.Kind = kind;
             wd.Choices.Code = code;
             wd.Choices.Label = label ?? "";
             wd.At[way] = Box(x / width, y / height, w / width, h / height);
             if (pad.Faces[1 - way] != 0) wd.At[1 - way] = MiddleOf(pad.Faces[1 - way], wd.At[way].Value, pad.Faces[way]);
-            pad.Widgets.Add(wd);
+            pad.Controls.Add(wd);
             return wd;
         }
 
         /// <summary>A small pad made on this screen alone: a stick at the
         /// lower left, A and B at the lower right and the right trigger above
         /// them. The four starters New Pad offers are
-        /// <see cref="CustomPadStarters"/>.</summary>
+        /// <see cref="TouchControllerStarters"/>.</summary>
         public static FitPad Starter(double width, double height)
         {
             // A screen of no size yet is taken as 1280 by 720.
@@ -534,16 +534,16 @@ namespace PadForge.Common.CustomPads
             double wide = width / unit, tall = height / unit;
             void Put(string kind, int code, double x, double y, double w, double h)
             {
-                var wd = new FitWidget { Kind = kind, Code = code, Label = "" };
+                var wd = new FitControl { Kind = kind, Code = code, Label = "" };
                 wd.Choices.Kind = kind;
                 wd.Choices.Code = code;
                 wd.At[way] = Box(x / wide, y / tall, w / wide, h / tall);
-                pad.Widgets.Add(wd);
+                pad.Controls.Add(wd);
             }
-            Put(CustomPadKinds.Stick, 0, 8, tall - 44, 34, 34);
-            Put(CustomPadKinds.Button, 0, wide - 38, tall - 28, 16, 16);
-            Put(CustomPadKinds.Button, 1, wide - 22, tall - 44, 16, 16);
-            Put(CustomPadKinds.Slider, 5, wide - 21, tall - 84, 14, 34);
+            Put(TouchControllerControlKinds.Stick, 0, 8, tall - 44, 34, 34);
+            Put(TouchControllerControlKinds.Button, 0, wide - 38, tall - 28, 16, 16);
+            Put(TouchControllerControlKinds.Button, 1, wide - 22, tall - 44, 16, 16);
+            Put(TouchControllerControlKinds.Slider, 5, wide - 21, tall - 84, 14, 34);
             return pad;
         }
     }

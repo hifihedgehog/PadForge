@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using PadForge.Common.Crosshairs;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine.Data;
 using PadForge.Services;
@@ -37,7 +37,7 @@ namespace PadForge.Tests
         private readonly bool[] _enabled = SettingsManager.SlotEnabled;
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
         // The pads there were, as the file keeps them, put back after.
-        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
+        private readonly TouchControllerPadData[] _pads = TouchControllerPads.Saved();
         private readonly Func<string, Int32Rect> _displays = DisplayBounds.Seam;
 
         public TouchControllerArrangeHostTests()
@@ -50,7 +50,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = new bool[InputManager.MaxPads];
             SettingsManager.SlotEnabled = new bool[InputManager.MaxPads];
             SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
-            CustomPads.Load(null);
+            TouchControllerPads.Load(null);
             DisplayBounds.Seam = name => name == @"\\.\DISPLAY2" ? new Int32Rect(1920, 0, 1080, 1920) : new Int32Rect(0, 0, 1920, 1080);
         }
 
@@ -64,7 +64,7 @@ namespace PadForge.Tests
             SettingsManager.SlotCreated = _created;
             SettingsManager.SlotEnabled = _enabled;
             SettingsManager.SlotMappingSets = _sets;
-            CustomPads.Load(_pads);
+            TouchControllerPads.Load(_pads);
             DisplayBounds.Seam = _displays;
         }
 
@@ -89,8 +89,8 @@ namespace PadForge.Tests
             => WithApp(() =>
             {
                 var host = new TouchControllerArrangeHost();
-                var handed = new List<CustomPad>();
-                host.Arrange(new TouchControllerArrangeRequest(CustomPadStarters.Make(CustomPadStarter.Racing, "Rally"),
+                var handed = new List<TouchControllerPad>();
+                host.Arrange(new TouchControllerArrangeRequest(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Rally"),
                     TouchControllerArrangeWindowTests.Display, TouchControllerArrangeWindowTests.Look()), handed.Add);
                 TouchControllerArrangeWindowTests.Pump();
                 var window = host.Window;
@@ -104,7 +104,7 @@ namespace PadForge.Tests
                 window.PointerMove(TouchControllerArrangeWindow.MousePointer, new Point(grip.X + grip.W / 2 - 400, grip.Y + grip.H / 2 + 300));
                 window.PointerUp(TouchControllerArrangeWindow.MousePointer);
                 var gripMiddle = MiddleOf(window.Session.GripRect);
-                int trigger = window.Session.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Slider);
+                int trigger = window.Session.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Slider);
                 window.Session.Pick(trigger);
                 window.LabelBox.Text = "Gas";
                 window.TriggerPress.IsChecked = true;
@@ -115,21 +115,21 @@ namespace PadForge.Tests
                 Assert.NotNull(saved.Id);
                 Assert.False(host.IsArranging);
                 Assert.False(window.IsVisible);
-                var kept = CustomPads.Find(saved.Id);
+                var kept = TouchControllerPads.Find(saved.Id);
                 Assert.NotNull(kept);
                 Assert.Equal("Rally Two", kept.Name);
-                Assert.Equal(kept.Widgets.Count, saved.Widgets.Count);
-                Assert.Single(CustomPads.All());
+                Assert.Equal(kept.Controls.Count, saved.Controls.Count);
+                Assert.Single(TouchControllerPads.All());
                 // The control is where it was put, to the store's four places.
-                Assert.Equal(Math.Round(moved.X / 1920, 4), kept.Widgets[0].X, 4);
-                Assert.Equal(Math.Round(moved.Y / 1080, 4), kept.Widgets[0].Y, 4);
+                Assert.Equal(Math.Round(moved.X / 1920, 4), kept.Controls[0].X, 4);
+                Assert.Equal(Math.Round(moved.Y / 1080, 4), kept.Controls[0].Y, 4);
                 // The upright arrangement the starter brought is kept too.
-                Assert.True(kept.Aspect2 > 0 && kept.Widgets.All(w => w.HasSecond));
+                Assert.True(kept.Aspect2 > 0 && kept.Controls.All(w => w.HasSecond));
                 Assert.True(kept.Grip.HasFirst);
                 Assert.Equal(Math.Round(gripMiddle.X / 1920, 4), kept.Grip.X, 3);
                 Assert.Equal(Math.Round(gripMiddle.Y / 1080, 4), kept.Grip.Y, 3);
-                Assert.Equal("Gas", kept.Widgets[trigger].Label);
-                Assert.Equal(CustomPadWidget.TriggerPress, kept.Widgets[trigger].TriggerStyle);
+                Assert.Equal("Gas", kept.Controls[trigger].Label);
+                Assert.Equal(TouchControllerControl.TriggerPress, kept.Controls[trigger].TriggerStyle);
                 // Placed again from the store, the pad is drawn as it was left.
                 var again = PadPlacement.Place(PadPlacement.Read(kept), 1920, 1080);
                 Assert.True(again.Own);
@@ -140,10 +140,10 @@ namespace PadForge.Tests
         public void Cancel_LeavesThePadAsItWas()
             => WithApp(() =>
             {
-                string id = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.FullGamepad, "Kept"));
-                var before = CustomPads.Find(id);
+                string id = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Kept"));
+                var before = TouchControllerPads.Find(id);
                 var host = new TouchControllerArrangeHost();
-                var handed = new List<CustomPad>();
+                var handed = new List<TouchControllerPad>();
                 host.Arrange(new TouchControllerArrangeRequest(before.Clone(), TouchControllerArrangeWindowTests.Display,
                     TouchControllerArrangeWindowTests.Look()), handed.Add);
                 TouchControllerArrangeWindowTests.Pump();
@@ -154,14 +154,14 @@ namespace PadForge.Tests
                 window.NameBox.Text = "Changed";
                 Press(window.CancelButton);
                 TouchControllerArrangeWindowTests.Pump();
-                Assert.Equal(new CustomPad[] { null }, handed);
-                var after = CustomPads.Find(id);
+                Assert.Equal(new TouchControllerPad[] { null }, handed);
+                var after = TouchControllerPads.Find(id);
                 Assert.Equal(before.Name, after.Name);
-                Assert.Equal(before.Widgets.Count, after.Widgets.Count);
-                for (int i = 0; i < before.Widgets.Count; i++)
+                Assert.Equal(before.Controls.Count, after.Controls.Count);
+                for (int i = 0; i < before.Controls.Count; i++)
                 {
-                    Assert.Equal(before.Widgets[i].X, after.Widgets[i].X);
-                    Assert.Equal(before.Widgets[i].Y, after.Widgets[i].Y);
+                    Assert.Equal(before.Controls[i].X, after.Controls[i].X);
+                    Assert.Equal(before.Controls[i].Y, after.Controls[i].Y);
                 }
             });
 
@@ -170,8 +170,8 @@ namespace PadForge.Tests
             => WithApp(() =>
             {
                 var host = new TouchControllerArrangeHost();
-                var first = new List<CustomPad>();
-                host.Arrange(new TouchControllerArrangeRequest(CustomPadStarters.Make(CustomPadStarter.TouchArea),
+                var first = new List<TouchControllerPad>();
+                host.Arrange(new TouchControllerArrangeRequest(TouchControllerStarters.Make(TouchControllerStarter.TouchArea),
                     TouchControllerService.DisplayOf(@"\\.\DISPLAY2"), TouchControllerArrangeWindowTests.Look()), first.Add);
                 TouchControllerArrangeWindowTests.Pump();
                 var one = host.Window;
@@ -179,18 +179,18 @@ namespace PadForge.Tests
                 Assert.Equal(1080.0, one.Session.Width);
                 Assert.Equal(1920.0, one.Session.Height);
                 Assert.Equal(PadPlacement.Upright, one.Session.Shown.Face);
-                var second = new List<CustomPad>();
-                host.Arrange(new TouchControllerArrangeRequest(CustomPadStarters.Make(CustomPadStarter.Racing),
+                var second = new List<TouchControllerPad>();
+                host.Arrange(new TouchControllerArrangeRequest(TouchControllerStarters.Make(TouchControllerStarter.Racing),
                     TouchControllerArrangeWindowTests.Display, TouchControllerArrangeWindowTests.Look()), second.Add);
-                Assert.Equal(new CustomPad[] { null }, first);
+                Assert.Equal(new TouchControllerPad[] { null }, first);
                 Assert.False(one.IsVisible);
                 Assert.NotSame(one, host.Window);
                 host.Cancel();
-                Assert.Equal(new CustomPad[] { null }, second);
+                Assert.Equal(new TouchControllerPad[] { null }, second);
                 // No request, nothing arranged.
-                var none = new List<CustomPad>();
+                var none = new List<TouchControllerPad>();
                 host.Arrange(null, none.Add);
-                Assert.Equal(new CustomPad[] { null }, none);
+                Assert.Equal(new TouchControllerPad[] { null }, none);
                 Assert.False(host.IsArranging);
             });
 
@@ -205,26 +205,26 @@ namespace PadForge.Tests
                 vm.Dashboard.TouchControllerNewSticks = TouchControllerNewStick.Fixed;
                 service.Flush();
 
-                service.ArrangeNewPad(CustomPadStarter.FullGamepad);
+                service.ArrangeNewPad(TouchControllerStarter.FullGamepad);
                 Assert.True(host.IsArranging);
                 Assert.True(service.Status.Arranging);
                 var window = host.Window;
                 // New Sticks reached the starter and Arrange's own Add.
-                Assert.All(window.Session.Pad.Widgets.Where(w => w.Kind == CustomPadKinds.Stick),
-                    w => Assert.Equal(CustomPadWidget.StickFixed, w.Choices.StickMode));
-                window.Session.Add(CustomPadKinds.Stick, 3);
-                Assert.Equal(CustomPadWidget.StickFixed, window.Session.Pad.Widgets[^1].Choices.StickMode);
+                Assert.All(window.Session.Pad.Controls.Where(w => w.Kind == TouchControllerControlKinds.Stick),
+                    w => Assert.Equal(TouchControllerControl.StickFixed, w.Choices.StickMode));
+                window.Session.Add(TouchControllerControlKinds.Stick, 3);
+                Assert.Equal(TouchControllerControl.StickFixed, window.Session.Pad.Controls[^1].Choices.StickMode);
                 Press(window.DoneButton);
                 TouchControllerArrangeWindowTests.Pump();
                 service.Flush();
                 Assert.False(service.Status.Arranging);
                 string id = vm.Dashboard.TouchControllerPadId;
-                var saved = CustomPads.Find(id);
+                var saved = TouchControllerPads.Find(id);
                 Assert.NotNull(saved);
-                Assert.Equal(CustomPadStarters.NameOf(CustomPadStarter.FullGamepad), saved.Name);
+                Assert.Equal(TouchControllerStarters.NameOf(TouchControllerStarter.FullGamepad), saved.Name);
 
                 // From the page's row: the pad that shows stays chosen.
-                string other = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Racing, "Other"));
+                string other = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Other"));
                 service.ArrangePad(other);
                 Assert.True(host.IsArranging);
                 Press(host.Window.DoneButton);
@@ -243,7 +243,7 @@ namespace PadForge.Tests
                 TouchControllerArrangeWindowTests.Pump();
                 Assert.False(host.IsArranging);
                 Assert.False(service.Status.Arranging);
-                Assert.Equal(saved.Widgets.Count, CustomPads.Find(id).Widgets.Count);
+                Assert.Equal(saved.Controls.Count, TouchControllerPads.Find(id).Controls.Count);
                 service.Dispose();
             });
     }

@@ -1,5 +1,5 @@
 using System;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine;
 
 namespace PadForge.Services.TouchController
@@ -74,7 +74,7 @@ namespace PadForge.Services.TouchController
     /// </summary>
     public sealed class TouchControllerShow
     {
-        public TouchControllerShow(CustomPad pad, PadScene scene, TouchControllerLook look, TouchControllerDisplay display,
+        public TouchControllerShow(TouchControllerPad pad, PadScene scene, TouchControllerLook look, TouchControllerDisplay display,
             TouchControllerDevice device, Func<bool> anotherDevicePlays, bool hiddenToGrip, int version)
         {
             Version = version;
@@ -88,7 +88,7 @@ namespace PadForge.Services.TouchController
         }
 
         /// <summary>The pad that shows, a copy: the host does not save it.</summary>
-        public CustomPad Pad { get; }
+        public TouchControllerPad Pad { get; }
 
         /// <summary>The pad placed on <see cref="Display"/>: rectangles in the
         /// display's pixels from its top-left, clusters, hit shapes, labels.
@@ -198,7 +198,7 @@ namespace PadForge.Services.TouchController
     /// <summary>What Arrange is given (#599): the pad (a copy, or a new one
     /// from a starter, with no id yet), the display to arrange it on and the
     /// look.</summary>
-    public sealed record TouchControllerArrangeRequest(CustomPad Pad, TouchControllerDisplay Display, TouchControllerLook Look);
+    public sealed record TouchControllerArrangeRequest(TouchControllerPad Pad, TouchControllerDisplay Display, TouchControllerLook Look);
 
     /// <summary>
     /// The arrange lane's surface, as the Touch Controller's service drives
@@ -208,9 +208,9 @@ namespace PadForge.Services.TouchController
     {
         /// <summary>Arranges a pad on its display. The host saves the pad
         /// through the store on Done and calls <paramref name="done"/> with
-        /// the pad as the store kept it (CustomPads.Find of its id), or with
+        /// the pad as the store kept it (TouchControllerPads.Find of its id), or with
         /// null on Cancel, on the interface's thread, once.</summary>
-        void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done);
+        void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done);
 
         /// <summary>Ends an Arrange in progress as a Cancel: PadForge
         /// closing or the engine stopping. Calls its done with null.</summary>
@@ -261,7 +261,7 @@ namespace PadForge.Services.TouchController
     /// ends at once as a Cancel.</summary>
     public sealed class NullTouchControllerArrangeHost : ITouchControllerArrangeHost
     {
-        public void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done) => done?.Invoke(null);
+        public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done) => done?.Invoke(null);
 
         public void Cancel() { }
 

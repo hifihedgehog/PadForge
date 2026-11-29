@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Resources.Strings;
 using PadForge.Services;
@@ -41,7 +41,7 @@ namespace PadForge.Tests
             WithPage((dash, page, store) =>
             {
                 page.PictureScale = 1.5;
-                var starters = CustomPadStarters.All;
+                var starters = TouchControllerStarters.All;
                 for (int i = 0; i < 12; i++) store.Add(starters[i % starters.Count], "Pad " + i.ToString("00", System.Globalization.CultureInfo.InvariantCulture));
                 page.Rebuild();
                 var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -68,18 +68,18 @@ namespace PadForge.Tests
 
         internal sealed class FakeStore : ITouchControllerPadStore
         {
-            public readonly List<CustomPad> Pads = new();
+            public readonly List<TouchControllerPad> Pads = new();
             private int _next;
             public int Saves, Deletes, Reads;
-            public List<CustomPad> Ordered()
+            public List<TouchControllerPad> Ordered()
             {
                 Reads++;
                 var list = Pads.Select(p => p.Clone()).ToList();
-                list.Sort(CustomPads.Compare);
+                list.Sort(TouchControllerPads.Compare);
                 return list;
             }
-            public CustomPad Find(string id) => Pads.FirstOrDefault(p => p.Id == id)?.Clone();
-            public string Save(CustomPad pad)
+            public TouchControllerPad Find(string id) => Pads.FirstOrDefault(p => p.Id == id)?.Clone();
+            public string Save(TouchControllerPad pad)
             {
                 Saves++;
                 var kept = pad.Clone();
@@ -100,7 +100,7 @@ namespace PadForge.Tests
             }
             public event Action Changed;
             public event Action Reloaded { add { } remove { } }
-            public string Add(CustomPadStarter starter, string name) => Save(CustomPadStarters.Make(starter, name));
+            public string Add(TouchControllerStarter starter, string name) => Save(TouchControllerStarters.Make(starter, name));
         }
 
         private sealed class FakeActions : ITouchControllerPageActions
@@ -108,11 +108,11 @@ namespace PadForge.Tests
             public TouchControllerStatus Status { get; set; }
             public event EventHandler StatusChanged;
             public readonly List<string> Arranged = new();
-            public readonly List<CustomPadStarter> New = new();
+            public readonly List<TouchControllerStarter> New = new();
             public void Raise() => StatusChanged?.Invoke(this, EventArgs.Empty);
             public void ArrangePad(string padId) => Arranged.Add(padId);
-            public void ArrangeNewPad(CustomPadStarter starter) => New.Add(starter);
-            public IReadOnlyList<string> MappingLabels(CustomPad pad) => new string[pad.Widgets.Count];
+            public void ArrangeNewPad(TouchControllerStarter starter) => New.Add(starter);
+            public IReadOnlyList<string> MappingLabels(TouchControllerPad pad) => new string[pad.Controls.Count];
         }
 
         private static TouchControllerStatus StatusOf(TouchControllerAbsence absence, bool hidden = false, bool arranging = false, string display = "")
@@ -210,8 +210,8 @@ namespace PadForge.Tests
             WithPage((dash, page, store) =>
             {
                 Assert.True(page.HasNoPads);
-                string b = store.Add(CustomPadStarter.Racing, "Beta");
-                string a = store.Add(CustomPadStarter.FullGamepad, "Alpha");
+                string b = store.Add(TouchControllerStarter.Racing, "Beta");
+                string a = store.Add(TouchControllerStarter.FullGamepad, "Alpha");
                 page.Rebuild();
                 Assert.False(page.HasNoPads);
                 Assert.Equal(new[] { a, b }, page.Pads.Select(r => r.Id));
@@ -241,7 +241,7 @@ namespace PadForge.Tests
 
                 // A row that stands for the same pad stays the same object.
                 var first = page.Pads[0];
-                store.Add(CustomPadStarter.TouchArea, "Gamma");
+                store.Add(TouchControllerStarter.TouchArea, "Gamma");
                 page.Rebuild();
                 Assert.Same(first, page.Pads[0]);
                 Assert.Equal(3, page.Pads.Count);
@@ -253,13 +253,13 @@ namespace PadForge.Tests
         {
             WithPage((dash, page, store) =>
             {
-                store.Add(CustomPadStarter.Racing, "One");
+                store.Add(TouchControllerStarter.Racing, "One");
                 // Raised on the saving thread: the rows wait for the page's thread.
                 Assert.Empty(page.Pads);
                 page.Flush();
                 Assert.Single(page.Pads);
                 page.PageShown = false;
-                store.Add(CustomPadStarter.Racing, "Two");
+                store.Add(TouchControllerStarter.Racing, "Two");
                 page.Flush();
                 Assert.Single(page.Pads);
                 // Shown again, the rows are made from the store as it stands.
@@ -274,9 +274,9 @@ namespace PadForge.Tests
             WithPage((dash, page, store) =>
             {
                 var s = Strings.Instance;
-                string a = store.Add(CustomPadStarter.FullGamepad, "A");
-                string b = store.Add(CustomPadStarter.Racing, "B");
-                string b2 = store.Add(CustomPadStarter.Handheld, "B");
+                string a = store.Add(TouchControllerStarter.FullGamepad, "A");
+                string b = store.Add(TouchControllerStarter.Racing, "B");
+                string b2 = store.Add(TouchControllerStarter.Handheld, "B");
                 page.Rebuild();
                 // None first, then the pads in the rows' order, a repeated name told apart.
                 Assert.Equal(new[] { "", a, b, b2 }, page.PadChoices.Select(c => c.Id));
@@ -345,8 +345,8 @@ namespace PadForge.Tests
                 SettingsManager.PendingDefaultSnapshot = null;
                 WithPage((dash, page, store) =>
                 {
-                    string a = store.Add(CustomPadStarter.FullGamepad, "A");
-                    string b = store.Add(CustomPadStarter.Racing, "B");
+                    string a = store.Add(TouchControllerStarter.FullGamepad, "A");
+                    string b = store.Add(TouchControllerStarter.Racing, "B");
                     dash.TouchControllerPadId = a;
                     page.Rebuild();
                     bool answer = false;
@@ -362,7 +362,7 @@ namespace PadForge.Tests
                     Assert.Equal(new[] { "", b }, page.PadChoices.Select(c => c.Id));
                     // A pad no profile shows leaves the choice as it is.
                     dash.TouchControllerPadId = b;
-                    store.Add(CustomPadStarter.TouchArea, "C");
+                    store.Add(TouchControllerStarter.TouchArea, "C");
                     page.Rebuild();
                     page.Pads.Single(r => r.Name == "C").RemoveCommand.Execute(null);
                     Assert.Equal(b, dash.TouchControllerPadId);
@@ -384,7 +384,7 @@ namespace PadForge.Tests
             {
                 var actions = new FakeActions { Status = StatusOf(TouchControllerAbsence.Off) };
                 page.Attach(actions);
-                string a = store.Add(CustomPadStarter.Racing, "Racing");
+                string a = store.Add(TouchControllerStarter.Racing, "Racing");
                 page.Rebuild();
                 var row = page.Pads[0];
                 row.ArrangeCommand.Execute(null);
@@ -395,7 +395,7 @@ namespace PadForge.Tests
                 Assert.Equal(2, page.Pads.Count);
                 var copy = page.Pads.Single(r => r.Id != a);
                 Assert.Equal(string.Format(Strings.Instance.Extras_TouchController_CopyName_Format, "Racing"), copy.Name);
-                Assert.Equal(store.Find(a).Widgets.Count, store.Find(copy.Id).Widgets.Count);
+                Assert.Equal(store.Find(a).Controls.Count, store.Find(copy.Id).Controls.Count);
                 // A long name's copy keeps 40 characters.
                 var longRow = page.Pads.Single(r => r.Id == a);
                 longRow.Name = new string('x', 60);
@@ -414,9 +414,9 @@ namespace PadForge.Tests
                 Assert.Equal("Drift", renamed.Name);
 
                 // New Pad: each starter by its name, and nothing for a word no starter has.
-                foreach (var starter in CustomPadStarters.All) page.NewPadCommand.Execute(starter.ToString());
+                foreach (var starter in TouchControllerStarters.All) page.NewPadCommand.Execute(starter.ToString());
                 page.NewPadCommand.Execute("Nothing");
-                Assert.Equal(CustomPadStarters.All, actions.New);
+                Assert.Equal(TouchControllerStarters.All, actions.New);
                 page.Attach(null);
             });
         }
@@ -431,9 +431,9 @@ namespace PadForge.Tests
             {
                 WithPage((dash, page, store) =>
                 {
-                    string a = store.Add(CustomPadStarter.FullGamepad, "A");
-                    string b = store.Add(CustomPadStarter.Racing, "B");
-                    string c = store.Add(CustomPadStarter.Handheld, "C");
+                    string a = store.Add(TouchControllerStarter.FullGamepad, "A");
+                    string b = store.Add(TouchControllerStarter.Racing, "B");
+                    string c = store.Add(TouchControllerStarter.Handheld, "C");
                     SettingsManager.Profiles = new List<ProfileData>
                     {
                         new() { Id = "race", Name = "Racing", TouchControllerPadId = b },
@@ -491,12 +491,12 @@ namespace PadForge.Tests
         [Fact]
         public void APadsName_TakesFortyCharacters()
         {
-            Assert.Equal(CustomPadRules.MaxNameLength, TouchControllerPage.NameMost);
+            Assert.Equal(TouchControllerPadRules.MaxNameLength, TouchControllerPage.NameMost);
             Assert.Equal(40, TouchControllerPage.NameMost);
             Assert.Equal(new string('a', 40), TouchControllerPage.NameWithin(" " + new string('a', 45) + " "));
             Assert.Equal(string.Empty, TouchControllerPage.NameWithin(null));
             string page = ExtrasPageTests.RepoText("PadForge.App", "Views", "ExtrasPage.xaml");
-            Assert.Matches(new Regex(@"<TextBox Style=""\{StaticResource PeerNameEdit\}"" MaxLength=""\{x:Static pads:CustomPadRules\.MaxNameLength\}""[^>]*Text=""\{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus\}"""), page);
+            Assert.Matches(new Regex(@"<TextBox Style=""\{StaticResource PeerNameEdit\}"" MaxLength=""\{x:Static pads:TouchControllerPadRules\.MaxNameLength\}""[^>]*Text=""\{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus\}"""), page);
         }
 
         // ── The Display box ──

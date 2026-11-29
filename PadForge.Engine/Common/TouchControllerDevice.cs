@@ -6,18 +6,18 @@ namespace PadForge.Engine
 {
     /// <summary>
     /// What the Touch Controller's device has (#599): the showing pad's
-    /// axes, buttons and hat (<see cref="GamepadSurface"/>), a touchpad of
+    /// axes, buttons and hat (<see cref="TouchControllerGamepadSurface"/>), a touchpad of
     /// <see cref="TouchControllerDevice.MaxFingers"/> fingers when the pad
     /// has a touch area, and where each axis rests. Immutable.
     /// </summary>
     public sealed class TouchControllerSurface
     {
         /// <summary>No controls: no pad shows.</summary>
-        public static readonly TouchControllerSurface Empty = new(GamepadSurface.Empty, Array.Empty<int>(), false);
+        public static readonly TouchControllerSurface Empty = new(TouchControllerGamepadSurface.Empty, Array.Empty<int>(), false);
 
         private readonly int[] _slideAxes;
 
-        private TouchControllerSurface(GamepadSurface controls, int[] slideAxes, bool touchArea)
+        private TouchControllerSurface(TouchControllerGamepadSurface controls, int[] slideAxes, bool touchArea)
         {
             Controls = controls;
             _slideAxes = slideAxes;
@@ -41,14 +41,14 @@ namespace PadForge.Engine
                 if (!sticks.Contains(a)) slides.Add(a);
             var all = new SortedSet<int>(sticks);
             all.UnionWith(slides);
-            var controls = GamepadSurface.Of(all, buttons, hasPov);
+            var controls = TouchControllerGamepadSurface.Of(all, buttons, hasPov);
             var slideList = new List<int>();
             foreach (int a in slides) if (controls.HasAxis(a)) slideList.Add(a);
             return new TouchControllerSurface(controls, slideList.ToArray(), hasTouchArea);
         }
 
         /// <summary>The axes, buttons and hat.</summary>
-        public GamepadSurface Controls { get; }
+        internal TouchControllerGamepadSurface Controls { get; }
 
         /// <summary>Whether the pad has a touch area: the device's touchpad.</summary>
         public bool HasTouchArea { get; }
@@ -72,7 +72,7 @@ namespace PadForge.Engine
     ///
     /// <para>The touch windows' own thread writes the state through the
     /// setters and <see cref="Edit{T}"/>, copy-on-write, as a device that
-    /// writes its own state keeps it (<see cref="CopyOnWriteInputState"/>,
+    /// writes its own state keeps it (<see cref="TouchControllerStateCell"/>,
     /// the way of <see cref="ProgramDevice"/>): each change
     /// clones the state under a lock, edits it and publishes it, and the
     /// poll thread's read takes one Volatile.Read with no lock, so the
@@ -115,10 +115,24 @@ namespace PadForge.Engine
         /// ceiling, as the Touchpad Overlay has.</summary>
         public const int MaxFingers = TouchpadOverlayDevice.OverlayMaxFingers;
 
+        /// <summary>The gamepad layout's six axes.</summary>
+        public const int AxisSlots = 6;
+
+        /// <summary>The standard XInput-shaped buttons, A to Guide.</summary>
+        public const int StandardButtons = 11;
+
+        /// <summary>The touchpad click's slot.</summary>
+        public const int TouchpadClick = 16;
+
+        /// <summary>The last of the gamepad layout's extended buttons, Misc
+        /// 6: as far as the device's slot range reaches
+        /// (TouchControllerGamepadSurface.ExtendedMax, NumButtons).</summary>
+        public const int LastExtendedButton = 21;
+
         /// <summary>A stick's axis at rest: the middle of 0 to 65535.</summary>
         public const int AxisMiddle = 32767;
 
-        private readonly CopyOnWriteInputState _cell;
+        private readonly TouchControllerStateCell _cell;
         private TouchControllerSurface _surface = TouchControllerSurface.Empty;
         private volatile bool _attached;
         private int _nextContact = 1;
@@ -126,7 +140,7 @@ namespace PadForge.Engine
 
         public TouchControllerDevice()
         {
-            _cell = new CopyOnWriteInputState(RestState(TouchControllerSurface.Empty));
+            _cell = new TouchControllerStateCell(RestState(TouchControllerSurface.Empty));
             _edit = new TouchControllerEdit(this);
             SdlInstanceId = SyntheticInstanceId.From(TouchControllerPath);
         }
@@ -169,7 +183,7 @@ namespace PadForge.Engine
             // so an axis the showing pad lacks can still be mapped, and at 0
             // a stick's axis reads as pushed to its corner.
             var s = new CustomInputState();
-            for (int i = 0; i < GamepadSurface.AxisSlots; i++) s.Axis[i] = i is 2 or 5 ? 0 : AxisMiddle;
+            for (int i = 0; i < TouchControllerDevice.AxisSlots; i++) s.Axis[i] = i is 2 or 5 ? 0 : AxisMiddle;
             foreach (int axis in surface.Controls.Axes) s.Axis[axis] = surface.RestOf(axis);
             if (surface.HasTouchArea)
             {
@@ -228,7 +242,7 @@ namespace PadForge.Engine
         {
             var c = surface.Controls;
             foreach (int b in c.Buttons) if (s.Buttons[b]) return false;
-            if (s.Buttons[GamepadSurface.TouchpadClick]) return false;
+            if (s.Buttons[TouchControllerDevice.TouchpadClick]) return false;
             foreach (int a in c.Axes) if (s.Axis[a] != surface.RestOf(a)) return false;
             if (s.Povs[0] != -1) return false;
             var pad = s.Touchpads is { Length: > 0 } ? s.Touchpads[0] : null;
@@ -275,7 +289,7 @@ namespace PadForge.Engine
 
         /// <summary>The gamepad layout's six axis slots.
         /// <see cref="SupportedAxisIndices"/> says which the pad has.</summary>
-        public int NumAxes => GamepadSurface.AxisSlots;
+        public int NumAxes => TouchControllerDevice.AxisSlots;
 
         /// <summary>The slot range: the standard eleven, reaching to the
         /// highest extended button
@@ -288,9 +302,9 @@ namespace PadForge.Engine
                 var surface = Surface;
                 int extended = surface.Controls.ExtendedMax;
                 bool touch = surface.HasTouchArea;
-                return extended >= 0 ? Math.Max(extended + 1, touch ? GamepadSurface.TouchpadClick + 1 : 0)
-                    : touch ? GamepadSurface.TouchpadClick + 1
-                    : GamepadSurface.StandardButtons;
+                return extended >= 0 ? Math.Max(extended + 1, touch ? TouchControllerDevice.TouchpadClick + 1 : 0)
+                    : touch ? TouchControllerDevice.TouchpadClick + 1
+                    : TouchControllerDevice.StandardButtons;
             }
         }
 
@@ -425,9 +439,9 @@ namespace PadForge.Engine
         {
             if (!_surface.HasTouchArea) return;
             var s = Current;
-            if (s.Buttons[GamepadSurface.TouchpadClick] == down && s.Touchpads[0].Clicked == down) return;
+            if (s.Buttons[TouchControllerDevice.TouchpadClick] == down && s.Touchpads[0].Clicked == down) return;
             var w = Writable;
-            w.Buttons[GamepadSurface.TouchpadClick] = down;
+            w.Buttons[TouchControllerDevice.TouchpadClick] = down;
             w.Touchpads[0].Clicked = down;
         }
 
@@ -444,6 +458,202 @@ namespace PadForge.Engine
                 for (int f = 0; f < TouchControllerDevice.MaxFingers; f++)
                     if (Current.Touchpads[0].FingerDown[f]) SetFinger(f, 0, 0, false);
             }
+        }
+    }
+
+    /// <summary>
+    /// The Touch Controller's axes, buttons and hat (#599), by their
+    /// canonical slot numbers in SDL's gamepad layout (axes 0 Left X to 5
+    /// Right Trigger, buttons as <see cref="CustomInputState"/> numbers them,
+    /// one hat): the part of <see cref="TouchControllerSurface"/> a pad's
+    /// sticks, triggers, buttons and D-pad provide. The device lists exactly
+    /// what the showing pad's controls provide, so the picker offers only
+    /// inputs the pad can send and the Devices page draws the pad that
+    /// exists. Button 16, the touchpad's click, is the touch area's, so it is
+    /// never on this list. Immutable: a change makes a new surface. The
+    /// device and its surface are all that read it, so it is the device's
+    /// own.
+    /// </summary>
+    internal sealed class TouchControllerGamepadSurface
+    {
+        internal static readonly Guid[] AxisGuids =
+        {
+            ObjectGuid.XAxis,  ObjectGuid.YAxis,  ObjectGuid.ZAxis,
+            ObjectGuid.RxAxis, ObjectGuid.RyAxis, ObjectGuid.RzAxis
+        };
+
+        internal static readonly string[] AxisNames =
+            { "Left X", "Left Y", "Left Trigger", "Right X", "Right Y", "Right Trigger" };
+
+        internal static readonly string[] ButtonNames =
+            { "A", "B", "X", "Y", "Left Shoulder", "Right Shoulder", "Back", "Start", "Left Stick Button", "Right Stick Button", "Guide" };
+
+        /// <summary>No axes, no buttons and no hat.</summary>
+        public static readonly TouchControllerGamepadSurface Empty = new(Array.Empty<int>(), Array.Empty<int>(), false);
+
+        private TouchControllerGamepadSurface(int[] axes, int[] buttons, bool hasPov)
+        {
+            Axes = axes;
+            Buttons = buttons;
+            HasPov = hasPov;
+        }
+
+        /// <summary>The surface of those axes, buttons and hat: axes inside
+        /// the six slots, buttons inside the state's range and not the
+        /// touchpad click, each once and in order.</summary>
+        public static TouchControllerGamepadSurface Of(IEnumerable<int> axes, IEnumerable<int> buttons, bool hasPov)
+        {
+            var a = new SortedSet<int>();
+            if (axes != null)
+                foreach (int x in axes) if (x >= 0 && x < TouchControllerDevice.AxisSlots) a.Add(x);
+            var b = new SortedSet<int>();
+            if (buttons != null)
+                foreach (int x in buttons) if (x >= 0 && x < CustomInputState.MaxButtons && x != TouchControllerDevice.TouchpadClick) b.Add(x);
+            var axisList = new int[a.Count];
+            a.CopyTo(axisList);
+            var buttonList = new int[b.Count];
+            b.CopyTo(buttonList);
+            return new TouchControllerGamepadSurface(axisList, buttonList, hasPov);
+        }
+
+        /// <summary>The axes, in order. Empty when the pad has none, which
+        /// is a claim of none (ISdlInputDevice.SupportedAxisIndices).</summary>
+        public int[] Axes { get; }
+
+        /// <summary>The buttons, in order, without the touchpad click.</summary>
+        public int[] Buttons { get; }
+
+        /// <summary>Whether the pad has a D-pad, its one hat.</summary>
+        public bool HasPov { get; }
+
+        public bool HasAxis(int axis) => Array.BinarySearch(Axes, axis) >= 0;
+
+        public bool HasButton(int button) => Array.BinarySearch(Buttons, button) >= 0;
+
+        /// <summary>The buttons the Devices page shows, in order: the
+        /// surface's, and the touchpad click when the pad has a touchpad.</summary>
+        public int[] ButtonIndices(bool touchpad)
+        {
+            var list = new List<int>(Buttons.Length + 1);
+            list.AddRange(Buttons);
+            if (touchpad) list.Add(TouchControllerDevice.TouchpadClick);
+            list.Sort();
+            return list.ToArray();
+        }
+
+        /// <summary>The highest extended button (11 to
+        /// <see cref="TouchControllerDevice.LastExtendedButton"/>, the touchpad click aside) on the
+        /// surface, or -1: what the pad's slot range reaches past the
+        /// standard eleven.</summary>
+        public int ExtendedMax
+        {
+            get
+            {
+                int max = -1;
+                foreach (int b in Buttons)
+                    if (b > TouchControllerDevice.StandardButtons - 1 && b <= TouchControllerDevice.LastExtendedButton && b != TouchControllerDevice.TouchpadClick && b > max) max = b;
+                return max;
+            }
+        }
+
+        /// <summary>Each axis, button and the hat as a mapping source, named
+        /// as the gamepad layout names them. The touchpad's fingers and click
+        /// are not here: the mapping picker lists a touchpad's own sources
+        /// once, from its touchpad.</summary>
+        public DeviceObjectItem[] Objects()
+        {
+            var items = new DeviceObjectItem[Axes.Length + Buttons.Length + (HasPov ? 1 : 0)];
+            int i = 0;
+            foreach (int a in Axes)
+                items[i++] = new DeviceObjectItem
+                {
+                    InputIndex = a,
+                    ObjectTypeGuid = AxisGuids[a],
+                    Name = AxisNames[a],
+                    ObjectType = DeviceObjectTypeFlags.AbsoluteAxis,
+                    Offset = a * 4
+                };
+            foreach (int b in Buttons)
+                items[i++] = new DeviceObjectItem
+                {
+                    InputIndex = b,
+                    ObjectTypeGuid = ObjectGuid.Button,
+                    Name = b < TouchControllerDevice.StandardButtons ? ButtonNames[b] : GamepadObjectNames.Button(b),
+                    ObjectType = DeviceObjectTypeFlags.PushButton,
+                    Offset = (TouchControllerDevice.AxisSlots + b) * 4
+                };
+            if (HasPov)
+                items[i] = new DeviceObjectItem
+                {
+                    InputIndex = 0,
+                    ObjectTypeGuid = ObjectGuid.PovController,
+                    Name = "D-Pad",
+                    ObjectType = DeviceObjectTypeFlags.PointOfViewController,
+                    Offset = (TouchControllerDevice.AxisSlots + TouchControllerDevice.StandardButtons) * 4
+                };
+            return items;
+        }
+
+        /// <summary>Whether two surfaces have the same axes, buttons and hat.</summary>
+        public bool SameAs(TouchControllerGamepadSurface other)
+            => other != null && HasPov == other.HasPov
+               && Axes.AsSpan().SequenceEqual(other.Axes) && Buttons.AsSpan().SequenceEqual(other.Buttons);
+    }
+
+    /// <summary>
+    /// The Touch Controller device's state (#599) as the touch windows'
+    /// thread writes it and the poll thread reads it with no lock: the
+    /// copy-on-write way a device that writes its own state keeps it, as
+    /// <see cref="ProgramDevice"/> does in its own fields.
+    ///
+    /// <para>Every change takes <see cref="Gate"/>, clones the state it finds
+    /// <see cref="Published"/>, edits the clone and publishes it with
+    /// <see cref="PublishHeld"/>, one <c>Volatile.Write</c>. The device's
+    /// surface is read and set under the same lock, so a change never lands
+    /// on a surface it was not made for. A published state is never changed
+    /// again, so the poll thread's one <c>Volatile.Read</c> sees a whole
+    /// change or none of it, and copies it into a pooled buffer
+    /// (<see cref="ReadPooled"/>) that lives one pass, as every device read
+    /// does (<see cref="PooledInputStatePair"/>). Only the device keeps
+    /// one.</para>
+    /// </summary>
+    internal sealed class TouchControllerStateCell
+    {
+        // Not volatile: it is read and written with Volatile by reference,
+        // which a volatile field refuses (CS0420), as ProgramDevice notes.
+        private CustomInputState _state;
+        private readonly object _gate = new object();
+
+        // The poll thread's two buffers. One reader thread by contract.
+        private PooledInputStatePair _pool;
+
+        public TouchControllerStateCell(CustomInputState initial)
+        {
+            Volatile.Write(ref _state, initial ?? new CustomInputState());
+        }
+
+        /// <summary>The lock every change takes.</summary>
+        public object Gate => _gate;
+
+        /// <summary>The state last published. Never changed after it was
+        /// published: a change clones it first.</summary>
+        public CustomInputState Published => Volatile.Read(ref _state);
+
+        /// <summary>Publishes <paramref name="next"/>, the caller holding
+        /// <see cref="Gate"/>.</summary>
+        public void PublishHeld(CustomInputState next) => Volatile.Write(ref _state, next);
+
+        /// <summary>The poll thread's read: the state last published, copied
+        /// into a pooled buffer with no lock taken.</summary>
+        public CustomInputState ReadPooled() => CopyPooled(Volatile.Read(ref _state));
+
+        /// <summary>A state copied into the next pooled buffer. The poll
+        /// thread only.</summary>
+        private CustomInputState CopyPooled(CustomInputState source)
+        {
+            var dst = _pool.Next();
+            source.CopyInto(dst);
+            return dst;
         }
     }
 }

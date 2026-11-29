@@ -30,7 +30,7 @@ namespace PadForge.ViewModels
 
         private string _touchControllerPadId = string.Empty;
 
-        /// <summary>The id of the pad that shows (CustomPads), empty for none
+        /// <summary>The id of the pad that shows (TouchControllerPads), empty for none
         /// chosen.</summary>
         public string TouchControllerPadId
         {

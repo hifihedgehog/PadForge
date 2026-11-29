@@ -9,7 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Common;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Resources.Strings;
 using PadForge.Services;
@@ -29,36 +29,36 @@ namespace PadForge.ViewModels
         TouchControllerStatus Status { get; }
         event EventHandler StatusChanged;
         void ArrangePad(string padId);
-        void ArrangeNewPad(CustomPadStarter starter);
+        void ArrangeNewPad(TouchControllerStarter starter);
         /// <summary>The words each control of <paramref name="pad"/> shows
         /// under Follow the Mapping, null where the mapping names
         /// nothing.</summary>
-        IReadOnlyList<string> MappingLabels(CustomPad pad);
+        IReadOnlyList<string> MappingLabels(TouchControllerPad pad);
     }
 
     /// <summary>The page's pads (#599), the Touch Controller's store
-    /// (CustomPads). A seam, so a test or a picture of the page never
+    /// (TouchControllerPads). A seam, so a test or a picture of the page never
     /// writes the store PadForge.xml keeps.</summary>
     internal interface ITouchControllerPadStore
     {
-        List<CustomPad> Ordered();
-        CustomPad Find(string id);
-        string Save(CustomPad pad);
+        List<TouchControllerPad> Ordered();
+        TouchControllerPad Find(string id);
+        string Save(TouchControllerPad pad);
         bool Delete(string id);
         event Action Changed;
         event Action Reloaded;
     }
 
-    /// <summary>The store PadForge.xml keeps (CustomPads).</summary>
+    /// <summary>The store PadForge.xml keeps (TouchControllerPads).</summary>
     internal sealed class SharedPadStore : ITouchControllerPadStore
     {
         internal static readonly SharedPadStore Instance = new();
-        public List<CustomPad> Ordered() => CustomPads.Ordered();
-        public CustomPad Find(string id) => CustomPads.Find(id);
-        public string Save(CustomPad pad) => CustomPads.Save(pad);
-        public bool Delete(string id) => CustomPads.Delete(id);
-        public event Action Changed { add => CustomPads.Changed += value; remove => CustomPads.Changed -= value; }
-        public event Action Reloaded { add => CustomPads.Reloaded += value; remove => CustomPads.Reloaded -= value; }
+        public List<TouchControllerPad> Ordered() => TouchControllerPads.Ordered();
+        public TouchControllerPad Find(string id) => TouchControllerPads.Find(id);
+        public string Save(TouchControllerPad pad) => TouchControllerPads.Save(pad);
+        public bool Delete(string id) => TouchControllerPads.Delete(id);
+        public event Action Changed { add => TouchControllerPads.Changed += value; remove => TouchControllerPads.Changed -= value; }
+        public event Action Reloaded { add => TouchControllerPads.Reloaded += value; remove => TouchControllerPads.Reloaded -= value; }
     }
 
     /// <summary>The service as the page reaches it.</summary>
@@ -82,9 +82,9 @@ namespace PadForge.ViewModels
         }
 
         public void ArrangePad(string padId) => _service.ArrangePad(padId);
-        public void ArrangeNewPad(CustomPadStarter starter) => _service.ArrangeNewPad(starter);
+        public void ArrangeNewPad(TouchControllerStarter starter) => _service.ArrangeNewPad(starter);
 
-        public IReadOnlyList<string> MappingLabels(CustomPad pad)
+        public IReadOnlyList<string> MappingLabels(TouchControllerPad pad)
             => PadMappingLabels.Resolve(pad, _service.Device.InstanceGuid, _vm);
     }
 
@@ -283,7 +283,7 @@ namespace PadForge.ViewModels
         // ── The pads ──
 
         /// <summary>One row for each pad, in the order Show Touch Controller
-        /// Pad steps through (CustomPads.Ordered).</summary>
+        /// Pad steps through (TouchControllerPads.Ordered).</summary>
         public ObservableCollection<TouchControllerPadRow> Pads { get; } = new();
 
         /// <summary>Whether the store holds no pad: the card says how to make
@@ -403,7 +403,7 @@ namespace PadForge.ViewModels
         /// (PadRenderer) without the hit rule, which would clear everything
         /// between the controls. The controls are drawn at full strength so
         /// a pad is told by its picture whatever the Opacity.</summary>
-        internal BitmapSource Draw(CustomPad pad)
+        internal BitmapSource Draw(TouchControllerPad pad)
         {
             if (pad == null) return null;
             try
@@ -445,7 +445,7 @@ namespace PadForge.ViewModels
         /// the profile holds.</summary>
         public IReadOnlyList<TouchControllerPadChoice> PadChoices => _padChoices ??= ChoicesOf(_store.Ordered());
 
-        private List<TouchControllerPadChoice> ChoicesOf(List<CustomPad> pads)
+        private List<TouchControllerPadChoice> ChoicesOf(List<TouchControllerPad> pads)
         {
             var s = Strings.Instance;
             var list = new List<TouchControllerPadChoice> { new(string.Empty, s.Extras_TouchController_PadNone) };
@@ -468,7 +468,7 @@ namespace PadForge.ViewModels
         /// the box's selection, which writes nothing (see
         /// <see cref="PadShown"/>), so the choice goes back to the box after
         /// it, as the Display box's does.</summary>
-        internal void RefreshPadChoices(List<CustomPad> pads = null)
+        internal void RefreshPadChoices(List<TouchControllerPad> pads = null)
         {
             var now = ChoicesOf(pads ?? _store.Ordered());
             if (_padChoices != null && _padChoices.SequenceEqual(now)) return;
@@ -529,11 +529,11 @@ namespace PadForge.ViewModels
 
         /// <summary>The longest name a pad keeps: the pad store's limit,
         /// which the name box holds to.</summary>
-        public const int NameMost = CustomPadRules.MaxNameLength;
+        public const int NameMost = TouchControllerPadRules.MaxNameLength;
 
         /// <summary>A name as the store keeps it, or empty when nothing of it
         /// is kept.</summary>
-        internal static string NameWithin(string name) => CustomPadRules.TypedName(name);
+        internal static string NameWithin(string name) => TouchControllerPadRules.TypedName(name);
 
         /// <summary>Removes the pad. A pad a profile shows is removed only
         /// when the user says so, since those profiles then show no pad, and
@@ -581,14 +581,14 @@ namespace PadForge.ViewModels
         /// screen. Saved with Done, it is the pad that shows.</summary>
         public RelayCommand<string> NewPadCommand => _newPadCommand ??= new RelayCommand<string>(name =>
         {
-            if (Enum.TryParse(name, out CustomPadStarter starter) && Enum.IsDefined(starter))
+            if (Enum.TryParse(name, out TouchControllerStarter starter) && Enum.IsDefined(starter))
                 _actions?.ArrangeNewPad(starter);
         });
 
-        public string StarterFullGamepad => CustomPadStarters.NameOf(CustomPadStarter.FullGamepad);
-        public string StarterRacing => CustomPadStarters.NameOf(CustomPadStarter.Racing);
-        public string StarterHandheld => CustomPadStarters.NameOf(CustomPadStarter.Handheld);
-        public string StarterTouchArea => CustomPadStarters.NameOf(CustomPadStarter.TouchArea);
+        public string StarterFullGamepad => TouchControllerStarters.NameOf(TouchControllerStarter.FullGamepad);
+        public string StarterRacing => TouchControllerStarters.NameOf(TouchControllerStarter.Racing);
+        public string StarterHandheld => TouchControllerStarters.NameOf(TouchControllerStarter.Handheld);
+        public string StarterTouchArea => TouchControllerStarters.NameOf(TouchControllerStarter.TouchArea);
 
         // ── Reset All, one for each card ──
 
@@ -691,19 +691,19 @@ namespace PadForge.ViewModels
     {
         private readonly TouchControllerPage _page;
 
-        internal TouchControllerPadRow(TouchControllerPage page, CustomPad pad)
+        internal TouchControllerPadRow(TouchControllerPage page, TouchControllerPad pad)
         {
             _page = page;
             Pad = pad;
             _name = pad.Name ?? string.Empty;
         }
 
-        internal CustomPad Pad { get; private set; }
+        internal TouchControllerPad Pad { get; private set; }
 
         public string Id => Pad.Id;
 
         /// <summary>The pad as the store has it now.</summary>
-        internal void Take(CustomPad pad)
+        internal void Take(TouchControllerPad pad)
         {
             if (pad == null) return;
             Pad = pad;

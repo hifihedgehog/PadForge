@@ -1,5 +1,5 @@
 using System;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine;
 using PadForge.ViewModels;
 using PadForge.Views;
@@ -20,7 +20,7 @@ namespace PadForge.Services.TouchController
     {
         private readonly MainViewModel _vm;
         private TouchControllerArrangeWindow _window;
-        private Action<CustomPad> _done;
+        private Action<TouchControllerPad> _done;
 
         /// <param name="vm">The view model labels that follow the mapping
         /// are read from, or null to show every label as written.</param>
@@ -34,7 +34,7 @@ namespace PadForge.Services.TouchController
         /// <summary>The surface open now, for tests.</summary>
         internal TouchControllerArrangeWindow Window => _window;
 
-        public void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done)
+        public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done)
         {
             if (request?.Pad == null)
             {
@@ -74,7 +74,7 @@ namespace PadForge.Services.TouchController
 
         /// <summary>Each control's label as the Labels setting shows it, the
         /// mapping's words when it follows the mapping.</summary>
-        private string[] LabelsOf(CustomPad pad, TouchControllerLook look)
+        private string[] LabelsOf(TouchControllerPad pad, TouchControllerLook look)
         {
             var mode = look?.Labels ?? TouchControllerLabels.AsWritten;
             var following = mode == TouchControllerLabels.FollowMapping && _vm != null
@@ -92,24 +92,24 @@ namespace PadForge.Services.TouchController
             var pad = session.Result();
             // An empty pad would be a device that can never send anything,
             // and the store keeps none.
-            if (pad.Widgets.Count == 0)
+            if (pad.Controls.Count == 0)
             {
                 session.Say(ArrangeNotice.NeedsControl);
                 return;
             }
-            string id = CustomPads.Save(pad);
+            string id = TouchControllerPads.Save(pad);
             if (id == null)
             {
                 session.Say(ArrangeNotice.NotSaved);
                 return;
             }
-            End(window, CustomPads.Find(id));
+            End(window, TouchControllerPads.Find(id));
         }
 
         /// <summary>Ends the Arrange of <paramref name="window"/> once: the
         /// host stops arranging, the surface closes, and done hears the pad
         /// saved or null.</summary>
-        private void End(TouchControllerArrangeWindow window, CustomPad saved)
+        private void End(TouchControllerArrangeWindow window, TouchControllerPad saved)
         {
             if (!ReferenceEquals(window, _window)) return;
             _window = null;

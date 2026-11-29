@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine;
 using PadForge.Services;
 using PadForge.Services.TouchController;
@@ -72,7 +72,7 @@ namespace PadForge.Tests
             => new(opacity, fadeIdle, fadeOther, size, TouchControllerLabels.AsWritten, TouchControllerNewStick.Floating, 8,
                 slide, sound, rumble, "", hide);
 
-        private TouchControllerShow ShowOf(CustomPad pad, TouchControllerDevice device, TouchControllerLook look = null,
+        private TouchControllerShow ShowOf(TouchControllerPad pad, TouchControllerDevice device, TouchControllerLook look = null,
             int width = 1920, int height = 1080, int left = 0, int top = 0, bool hidden = false, int version = 1)
         {
             look ??= Look();
@@ -81,10 +81,10 @@ namespace PadForge.Tests
                 device, () => _otherPlays, hidden, version);
         }
 
-        private static TouchControllerDevice DeviceOf(CustomPad pad)
+        private static TouchControllerDevice DeviceOf(TouchControllerPad pad)
         {
             var device = new TouchControllerDevice();
-            device.SetSurface(CustomPadSurface.Of(pad));
+            device.SetSurface(TouchControllerPadSurface.Of(pad));
             return device;
         }
 
@@ -123,7 +123,7 @@ namespace PadForge.Tests
         private static (string Kind, PadPixelRect Place, IntPtr Hwnd, bool Shown, int[] Controls) Grip(TouchControllerOverlay host)
             => host.WindowsForTest().Single(w => w.Kind == "Grip");
 
-        private (TouchControllerOverlay Host, TouchControllerShow Show, TouchControllerDevice Device) Up(CustomPad pad, TouchControllerLook look = null)
+        private (TouchControllerOverlay Host, TouchControllerShow Show, TouchControllerDevice Device) Up(TouchControllerPad pad, TouchControllerLook look = null)
         {
             var host = NewHost();
             var device = DeviceOf(pad);
@@ -216,7 +216,7 @@ namespace PadForge.Tests
             host.FlushForTest();
             Assert.Contains(parts, p => p.Kind == "Cluster");
             Assert.Contains(parts, p => p.Kind == "Grip");
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 1, ax, ay);
@@ -253,7 +253,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (x, y) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 11, x, y);
@@ -268,8 +268,8 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
-            int lb = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 4);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
+            int lb = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 4);
             var (ax, ay) = Middle(show.Scene, a);
             var (lx, ly) = Middle(show.Scene, lb);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
@@ -283,8 +283,8 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
-            int b = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 1);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
+            int b = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 1);
             var wa = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             var (bx, by) = Middle(show.Scene, b);
@@ -300,8 +300,8 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
-            int b = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 1);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
+            int b = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 1);
             var (ax, ay) = Middle(show.Scene, a);
             var (bx, by) = Middle(show.Scene, b);
             // The screen marks its intended contacts.
@@ -322,7 +322,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay, POINTER_FLAG_INCONTACT, new IntPtr(99));
             Assert.True(device.PeekState().Buttons[0]);
@@ -333,7 +333,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 1, ax, ay);
@@ -349,7 +349,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 1, ax, ay);
@@ -363,7 +363,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             var at = (IntPtr)((((int)ay - w.Place.Y) << 16) | (((int)ax - w.Place.X) & 0xFFFF));
@@ -378,7 +378,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var old = WindowOf(host, a).Hwnd;
             var (ax, ay) = Middle(show.Scene, a);
             // A Show replaces the windows; a message queued for the old ones
@@ -396,7 +396,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             IntPtr At(PadPixelRect place) => (IntPtr)((((int)ay - place.Y) << 16) | (((int)ax - place.X) & 0xFFFF));
             var w = WindowOf(host, a);
@@ -421,7 +421,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             // Posted together from the interface's thread: each runs whole,
@@ -448,7 +448,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad("fixed");
             var (host, show, device) = Up(pad);
-            int stick = TouchPlayTests.Find(show.Scene, CustomPadKinds.Stick);
+            int stick = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Stick);
             var w = WindowOf(host, stick);
             var r = show.Scene.Rect(stick);
             var (sx, sy) = Middle(show.Scene, stick);
@@ -456,7 +456,7 @@ namespace PadForge.Tests
             var presents = new List<long>();
             host.PresentedForTest = (k, _, ok) => { if (k == "Cluster") lock (presents) presents.Add(_now); };
             Down(host, w.Hwnd, 1, sx - half, sy);
-            int axis = show.Scene.Widget(stick).Code;
+            int axis = show.Scene.Control(stick).Code;
             long start = _now;
             int last = device.PeekState().Axis[axis];
             for (int m = 1; m <= 240; m++)
@@ -488,7 +488,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             var presents = new List<long>();
@@ -539,7 +539,7 @@ namespace PadForge.Tests
             var show = ShowOf(pad, device);
             host.Show(show);
             host.FlushForTest();
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, w.Hwnd, 1, ax, ay);
@@ -578,7 +578,7 @@ namespace PadForge.Tests
             host.Show(show);
             host.FlushForTest();
             Assert.Equal(most, host.FramesPerSecondOf(show.Display));
-            int stick = TouchPlayTests.Find(show.Scene, CustomPadKinds.Stick);
+            int stick = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Stick);
             var w = WindowOf(host, stick);
             var r = show.Scene.Rect(stick);
             var (sx, sy) = Middle(show.Scene, stick);
@@ -586,7 +586,7 @@ namespace PadForge.Tests
             var presents = new List<long>();
             host.PresentedForTest = (k, _, ok) => { if (k == "Cluster") lock (presents) presents.Add(_now); };
             Down(host, w.Hwnd, 1, sx - half, sy);
-            int axis = show.Scene.Widget(stick).Code;
+            int axis = show.Scene.Control(stick).Code;
             long start = _now;
             int last = device.PeekState().Axis[axis];
             for (int m = 1; m <= 240; m++)
@@ -636,7 +636,7 @@ namespace PadForge.Tests
             var show = ShowOf(pad, device);
             host.Show(show);
             host.FlushForTest();
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var w = WindowOf(host, a);
             var (ax, ay) = Middle(show.Scene, a);
             var at = new List<long>();
@@ -682,7 +682,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
 
             void Hold(uint id)
@@ -732,7 +732,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             host.Update(ShowOf(pad, device, Look(opacity: 0.4)));
@@ -770,7 +770,7 @@ namespace PadForge.Tests
             Assert.Equal(1920 / 2.0, g.X + g.W / 2.0, 0);
             Assert.True(g.Y < 1080 / 20, "the grip is not at the top");
             var moved = pad.Clone();
-            moved.Grip = new CustomPadGrip { HasFirst = true, X = 0.25, Y = 0.5 };
+            moved.Grip = new TouchControllerGrip { HasFirst = true, X = 0.25, Y = 0.5 };
             host.Show(ShowOf(moved, device, version: 2));
             var h = Grip(host).Place;
             Assert.Equal(1920 * 0.25, h.X + h.W / 2.0, 0);
@@ -798,12 +798,12 @@ namespace PadForge.Tests
             }
             Holds(PadGripMark.Default(1920, 1080));
             var moved = pad.Clone();
-            moved.Grip = new CustomPadGrip { HasFirst = true, X = 0.25, Y = 0.5 };
+            moved.Grip = new TouchControllerGrip { HasFirst = true, X = 0.25, Y = 0.5 };
             host.Show(ShowOf(moved, device, version: 2));
             host.FlushForTest();
             Holds(new PadGripPlace(0.25, 0.5));
             var corner = pad.Clone();
-            corner.Grip = new CustomPadGrip { HasFirst = true, X = 1, Y = 1 };
+            corner.Grip = new TouchControllerGrip { HasFirst = true, X = 1, Y = 1 };
             host.Show(ShowOf(corner, device, version: 3));
             host.FlushForTest();
             Holds(new PadGripPlace(1, 1));
@@ -903,7 +903,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad();
             var (host, show, device) = Up(pad);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             _covered = true;
@@ -955,7 +955,7 @@ namespace PadForge.Tests
                 _now += 50;
             }
             Assert.Equal(0, host.StateForTest().Fade);
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             Assert.True(device.PeekState().Buttons[0]);
@@ -1025,7 +1025,7 @@ namespace PadForge.Tests
             }
             // Every control lands where its hit shape is, the same on every
             // display.
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             Assert.True(device.PeekState().Buttons[0]);
@@ -1040,7 +1040,7 @@ namespace PadForge.Tests
             var (host, show, device) = Up(pad, Look(sound: true, rumble: true));
             var told = new List<(bool, bool)>();
             host.FeedbackForTest = (s, r) => { lock (told) told.Add((s, r)); };
-            int a = TouchPlayTests.Find(show.Scene, CustomPadKinds.Button, 0);
+            int a = TouchPlayTests.Find(show.Scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(show.Scene, a);
             Down(host, WindowOf(host, a).Hwnd, 1, ax, ay);
             Assert.Equal(new[] { (true, true) }, told);
@@ -1068,7 +1068,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad("floating");
             var device = new TouchControllerDevice();
-            device.SetSurface(CustomPadSurface.Of(pad));
+            device.SetSurface(TouchControllerPadSurface.Of(pad));
             var scene = TouchControllerRendererTests.SceneOf(pad, 1920, 1080);
             var show = new TouchControllerShow(pad, scene, TouchControllerOverlayTests.Look(), new TouchControllerDisplay("", 0, 0, 1920, 1080),
                 device, () => false, false, 1);
@@ -1079,8 +1079,8 @@ namespace PadForge.Tests
             {
                 host.Show(show);
                 host.FlushForTest();
-                int stick = TouchPlayTests.Find(scene, CustomPadKinds.Stick);
-                int button = TouchPlayTests.Find(scene, CustomPadKinds.Button, 0);
+                int stick = TouchPlayTests.Find(scene, TouchControllerControlKinds.Stick);
+                int button = TouchPlayTests.Find(scene, TouchControllerControlKinds.Button, 0);
                 var windows = host.WindowsForTest();
                 var stickWindow = windows.First(w => w.Kind == "Cluster" && w.Controls.Contains(stick)).Hwnd;
                 var buttonWindow = windows.First(w => w.Kind == "Cluster" && w.Controls.Contains(button)).Hwnd;
@@ -1149,7 +1149,7 @@ namespace PadForge.Tests
         {
             var pad = TouchPlayTests.Gamepad("floating");
             var device = new TouchControllerDevice();
-            device.SetSurface(CustomPadSurface.Of(pad));
+            device.SetSurface(TouchControllerPadSurface.Of(pad));
             var scene = TouchControllerRendererTests.SceneOf(pad, 1920, 1080);
             var show = new TouchControllerShow(pad, scene, TouchControllerOverlayTests.Look(), new TouchControllerDisplay("", 0, 0, 1920, 1080),
                 device, () => false, false, 1);
@@ -1165,7 +1165,7 @@ namespace PadForge.Tests
             {
                 host.Show(show);
                 host.FlushForTest();
-                int stick = TouchPlayTests.Find(scene, CustomPadKinds.Stick);
+                int stick = TouchPlayTests.Find(scene, TouchControllerControlKinds.Stick);
                 var stickWindow = host.WindowsForTest().First(w => w.Kind == "Cluster" && w.Controls.Contains(stick)).Hwnd;
                 var (ox, oy) = host.Origin;
                 var (sx, sy) = TouchPlayTests.Middle(scene, stick);

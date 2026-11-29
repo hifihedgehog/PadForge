@@ -445,9 +445,9 @@ namespace PadForge.Tests
                 drawing.Step("the Extras page is made");
                 drawing.Picture(ground, "touch-empty.png", Board, 1900, () => page.Show("TouchController"));
 
-                string racing = store.Add(PadForge.Common.CustomPads.CustomPadStarter.Racing, "Racing");
-                store.Add(PadForge.Common.CustomPads.CustomPadStarter.FullGamepad, "Full Gamepad");
-                store.Add(PadForge.Common.CustomPads.CustomPadStarter.Handheld, "Handheld");
+                string racing = store.Add(PadForge.Common.TouchController.TouchControllerStarter.Racing, "Racing");
+                store.Add(PadForge.Common.TouchController.TouchControllerStarter.FullGamepad, "Full Gamepad");
+                store.Add(PadForge.Common.TouchController.TouchControllerStarter.Handheld, "Handheld");
                 dash.EnableTouchController = true;
                 dash.TouchControllerPadId = racing;
                 status.Set(new PadForge.Services.TouchController.TouchControllerStatus(true, racing, "Racing",
@@ -484,15 +484,15 @@ namespace PadForge.Tests
 
         private sealed class DrawnPadStore : ITouchControllerPadStore
         {
-            private readonly List<PadForge.Common.CustomPads.CustomPad> _pads = new();
-            public List<PadForge.Common.CustomPads.CustomPad> Ordered()
+            private readonly List<PadForge.Common.TouchController.TouchControllerPad> _pads = new();
+            public List<PadForge.Common.TouchController.TouchControllerPad> Ordered()
             {
                 var list = _pads.Select(p => p.Clone()).ToList();
-                list.Sort(PadForge.Common.CustomPads.CustomPads.Compare);
+                list.Sort(PadForge.Common.TouchController.TouchControllerPads.Compare);
                 return list;
             }
-            public PadForge.Common.CustomPads.CustomPad Find(string id) => _pads.FirstOrDefault(p => p.Id == id)?.Clone();
-            public string Save(PadForge.Common.CustomPads.CustomPad pad)
+            public PadForge.Common.TouchController.TouchControllerPad Find(string id) => _pads.FirstOrDefault(p => p.Id == id)?.Clone();
+            public string Save(PadForge.Common.TouchController.TouchControllerPad pad)
             {
                 var kept = pad.Clone();
                 kept.Id ??= "d" + _pads.Count;
@@ -504,8 +504,8 @@ namespace PadForge.Tests
             public bool Delete(string id) => _pads.RemoveAll(p => p.Id == id) > 0;
             public event Action Changed { add { } remove { } }
             public event Action Reloaded { add { } remove { } }
-            public string Add(PadForge.Common.CustomPads.CustomPadStarter starter, string name)
-                => Save(PadForge.Common.CustomPads.CustomPadStarters.Make(starter, name));
+            public string Add(PadForge.Common.TouchController.TouchControllerStarter starter, string name)
+                => Save(PadForge.Common.TouchController.TouchControllerStarters.Make(starter, name));
         }
 
         private sealed class DrawnTouchStatus : ITouchControllerPageActions
@@ -520,8 +520,8 @@ namespace PadForge.Tests
                 StatusChanged?.Invoke(this, EventArgs.Empty);
             }
             public void ArrangePad(string padId) { }
-            public void ArrangeNewPad(PadForge.Common.CustomPads.CustomPadStarter starter) { }
-            public IReadOnlyList<string> MappingLabels(PadForge.Common.CustomPads.CustomPad pad) => new string[pad.Widgets.Count];
+            public void ArrangeNewPad(PadForge.Common.TouchController.TouchControllerStarter starter) { }
+            public IReadOnlyList<string> MappingLabels(PadForge.Common.TouchController.TouchControllerPad pad) => new string[pad.Controls.Count];
         }
 
         /// <summary>The Automation and Plugins extras (#597): the catalog with

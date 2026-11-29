@@ -6,7 +6,7 @@ using System.Threading;
 using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Common.Crosshairs;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -73,7 +73,7 @@ namespace PadForge.Services.TouchController
 
         // What the overlay host shows now.
         private bool _up;
-        private CustomPad _upPad;
+        private TouchControllerPad _upPad;
         private TouchControllerDisplay _upDisplay;
         private TouchControllerLook _upLook;
         private bool _upHidden;
@@ -93,8 +93,8 @@ namespace PadForge.Services.TouchController
             _dispatcher = dispatcher ?? throw new ArgumentNullException(nameof(dispatcher));
             _overlay.Attach(this);
             _vm.Dashboard.PropertyChanged += OnDashboardChanged;
-            CustomPads.Changed += RequestRefresh;
-            CustomPads.Reloaded += RequestRefresh;
+            TouchControllerPads.Changed += RequestRefresh;
+            TouchControllerPads.Reloaded += RequestRefresh;
             UserSetting.AssignmentNotice += OnAssignmentNotice;
             SettingsManager.ActiveProfileChanged += OnActiveProfileChanged;
             PadForge.Resources.Strings.Strings.CultureChanged += RequestRefresh;
@@ -193,8 +193,8 @@ namespace PadForge.Services.TouchController
             Unregister();
             _closed = true;
             _vm.Dashboard.PropertyChanged -= OnDashboardChanged;
-            CustomPads.Changed -= RequestRefresh;
-            CustomPads.Reloaded -= RequestRefresh;
+            TouchControllerPads.Changed -= RequestRefresh;
+            TouchControllerPads.Reloaded -= RequestRefresh;
             UserSetting.AssignmentNotice -= OnAssignmentNotice;
             SettingsManager.ActiveProfileChanged -= OnActiveProfileChanged;
             PadForge.Resources.Strings.Strings.CultureChanged -= RequestRefresh;
@@ -213,11 +213,11 @@ namespace PadForge.Services.TouchController
         public void ShowPad(TouchControllerPadStep step, string name)
         {
             var dash = _vm.Dashboard;
-            CustomPad pad = step switch
+            TouchControllerPad pad = step switch
             {
-                TouchControllerPadStep.Next => CustomPads.Step(dash.TouchControllerPadId, 1),
-                TouchControllerPadStep.Previous => CustomPads.Step(dash.TouchControllerPadId, -1),
-                _ => CustomPads.FindByName(name),
+                TouchControllerPadStep.Next => TouchControllerPads.Step(dash.TouchControllerPadId, 1),
+                TouchControllerPadStep.Previous => TouchControllerPads.Step(dash.TouchControllerPadId, -1),
+                _ => TouchControllerPads.FindByName(name),
             };
             if (pad?.Id == null) return;
             dash.TouchControllerPadId = pad.Id;
@@ -245,21 +245,21 @@ namespace PadForge.Services.TouchController
         /// pad that shows stays the one chosen.</summary>
         public void ArrangePad(string padId)
         {
-            var pad = CustomPads.Find(padId);
+            var pad = TouchControllerPads.Find(padId);
             if (pad != null) BeginArrange(pad, choose: false);
         }
 
         /// <summary>New Pad: a pad made from a starter, with the New Sticks
         /// and New D-Pads settings, arranged on the chosen display. Saved on
         /// Done, it is the pad that shows.</summary>
-        public void ArrangeNewPad(CustomPadStarter starter)
+        public void ArrangeNewPad(TouchControllerStarter starter)
         {
             var dash = _vm.Dashboard;
-            var pad = CustomPadStarters.Make(starter, null, TouchControllerData.StickModeOf(dash.TouchControllerNewSticks), dash.TouchControllerNewDpadWays);
+            var pad = TouchControllerStarters.Make(starter, null, TouchControllerData.StickModeOf(dash.TouchControllerNewSticks), dash.TouchControllerNewDpadWays);
             BeginArrange(pad, choose: true);
         }
 
-        private void BeginArrange(CustomPad pad, bool choose)
+        private void BeginArrange(TouchControllerPad pad, bool choose)
         {
             if (_closed || _arranging) return;
             _arranging = true;
@@ -268,7 +268,7 @@ namespace PadForge.Services.TouchController
             var request = new TouchControllerArrangeRequest(pad.Clone(), DisplayOf(_vm.Dashboard.TouchControllerDisplay), LookOf(_vm.Dashboard));
             bool finished = false;
             Action ended = null;
-            void End(CustomPad saved)
+            void End(TouchControllerPad saved)
             {
                 if (finished) return;
                 finished = true;
@@ -315,7 +315,7 @@ namespace PadForge.Services.TouchController
 
         public void Arrange() => OnUi(() =>
         {
-            var pad = CustomPads.Find(_vm.Dashboard.TouchControllerPadId);
+            var pad = TouchControllerPads.Find(_vm.Dashboard.TouchControllerPadId);
             if (pad != null) BeginArrange(pad, choose: false);
         });
 
@@ -435,7 +435,7 @@ namespace PadForge.Services.TouchController
             var dash = _vm.Dashboard;
             bool on = dash.EnableTouchController || _whileHeld;
             string padId = dash.TouchControllerPadId ?? string.Empty;
-            var pad = on && padId.Length > 0 ? CustomPads.Find(padId) : null;
+            var pad = on && padId.Length > 0 ? TouchControllerPads.Find(padId) : null;
             var display = DisplayOf(dash.TouchControllerDisplay);
             bool replace = Interlocked.Exchange(ref _replacePending, 0) != 0;
 
@@ -448,7 +448,7 @@ namespace PadForge.Services.TouchController
             }
             else
             {
-                Device.SetSurface(CustomPadSurface.Of(pad));
+                Device.SetSurface(TouchControllerPadSurface.Of(pad));
                 Register();
                 if (_arranging)
                 {
@@ -539,11 +539,11 @@ namespace PadForge.Services.TouchController
             var dash = _vm.Dashboard;
             bool on = dash.EnableTouchController || _whileHeld;
             string padId = dash.TouchControllerPadId ?? string.Empty;
-            var pad = on && padId.Length > 0 ? CustomPads.Find(padId) : null;
+            var pad = on && padId.Length > 0 ? TouchControllerPads.Find(padId) : null;
             return Compute(pad, on, padId, DisplayOf(dash.TouchControllerDisplay));
         }
 
-        private TouchControllerStatus Compute(CustomPad pad, bool on, string padId, TouchControllerDisplay display)
+        private TouchControllerStatus Compute(TouchControllerPad pad, bool on, string padId, TouchControllerDisplay display)
         {
             var absence = !on ? TouchControllerAbsence.Off
                 : padId.Length == 0 ? TouchControllerAbsence.NoPadChosen
@@ -585,7 +585,7 @@ namespace PadForge.Services.TouchController
 
         /// <summary>The pad placed on the display at the Size set, with its
         /// labels and the interface's face for its language.</summary>
-        private PadScene SceneOf(CustomPad pad, TouchControllerDisplay display, TouchControllerLook look)
+        private PadScene SceneOf(TouchControllerPad pad, TouchControllerDisplay display, TouchControllerLook look)
         {
             var placement = PadPlacement.Place(PadPlacement.Read(pad), display.Width, display.Height, look.Size);
             var scene = new PadScene(pad, placement, display.Width, display.Height);

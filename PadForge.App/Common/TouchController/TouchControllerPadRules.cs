@@ -5,16 +5,16 @@ using PadForge.Engine;
 using PadForge.Engine.Common;
 using PadForge.Resources.Strings;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>
     /// What a Touch Controller pad holds (#599), each limit set by what the
-    /// Touch Controller carries and draws. <see cref="CustomPads"/> keeps
+    /// Touch Controller carries and draws. <see cref="TouchControllerPads"/> keeps
     /// every pad through <see cref="Clean"/>, on a save and on a load of
     /// PadForge.xml, so a pad written by hand comes inside the same limits
     /// as one made in Arrange.
     /// </summary>
-    public static class CustomPadRules
+    public static class TouchControllerPadRules
     {
         /// <summary>The longest name, in UTF-16 units: what the page's and
         /// Arrange's name boxes take. A longer name is cut at the last whole
@@ -52,20 +52,20 @@ namespace PadForge.Common.CustomPads
 
         /// <summary>The highest button slot the device carries: Misc 6, the
         /// last of the gamepad layout's extended buttons, which is as far as
-        /// the device's slot range reaches (GamepadSurface.LastExtendedButton,
+        /// the device's slot range reaches (TouchControllerDevice.LastExtendedButton,
         /// TouchControllerDevice.NumButtons and RawButtonCount). A mapping
         /// recorded by pressing a control reads only the buttons below
         /// RawButtonCount, so a higher button could not be recorded. Slot 16
         /// is the touch area's click, which a button cannot be: a button
         /// there would press nothing, so it is not kept.</summary>
-        public const int MaxButtonCode = GamepadSurface.LastExtendedButton;
+        public const int MaxButtonCode = TouchControllerDevice.LastExtendedButton;
 
         /// <summary>A stick drives its code's axis and the next, so its code
         /// is at most the fifth of the device's six axes.</summary>
-        public const int MaxStickCode = GamepadSurface.AxisSlots - 2;
+        public const int MaxStickCode = TouchControllerDevice.AxisSlots - 2;
 
         /// <summary>A trigger drives its code's axis, one of the six.</summary>
-        public const int MaxTriggerCode = GamepadSurface.AxisSlots - 1;
+        public const int MaxTriggerCode = TouchControllerDevice.AxisSlots - 1;
 
         /// <summary>The narrowest side a control keeps, in units: two of the
         /// renderer's strokes, below which a control's drawing is all
@@ -115,9 +115,9 @@ namespace PadForge.Common.CustomPads
         /// 0: the device has one hat and one touchpad.</summary>
         public static int CodeOf(string kind, int code) => kind switch
         {
-            CustomPadKinds.Button => code == GamepadSurface.TouchpadClick ? -1 : Math.Clamp(code, 0, MaxButtonCode),
-            CustomPadKinds.Stick => Math.Clamp(code, 0, MaxStickCode),
-            CustomPadKinds.Slider => Math.Clamp(code, 0, MaxTriggerCode),
+            TouchControllerControlKinds.Button => code == TouchControllerDevice.TouchpadClick ? -1 : Math.Clamp(code, 0, MaxButtonCode),
+            TouchControllerControlKinds.Stick => Math.Clamp(code, 0, MaxStickCode),
+            TouchControllerControlKinds.Slider => Math.Clamp(code, 0, MaxTriggerCode),
             _ => 0,
         };
 
@@ -131,35 +131,35 @@ namespace PadForge.Common.CustomPads
         /// ids. Every control is kept, however many: the store refuses or
         /// cuts a pad of more than <see cref="MaxControls"/>.
         /// </summary>
-        internal static CustomPad Clean(CustomPad pad)
+        internal static TouchControllerPad Clean(TouchControllerPad pad)
         {
-            var clean = new CustomPad { Id = pad.Id, Name = NameOf(pad.Name) };
+            var clean = new TouchControllerPad { Id = pad.Id, Name = NameOf(pad.Name) };
             clean.Aspect = FirstAspect(pad.Aspect);
             clean.Aspect2 = SecondAspect(pad.Aspect2, clean.Aspect);
             var first = PadPlacement.Board(clean.Aspect);
             var second = clean.Aspect2 > 0 ? PadPlacement.Board(clean.Aspect2) : default;
-            foreach (var w in pad.Widgets ?? new())
+            foreach (var w in pad.Controls ?? new())
             {
-                if (w == null || !CustomPadKinds.IsKind(w.Kind)) continue;
+                if (w == null || !TouchControllerControlKinds.IsKind(w.Kind)) continue;
                 int code = CodeOf(w.Kind, w.Code);
                 if (code < 0) continue;
-                var c = new CustomPadWidget { Kind = w.Kind, Code = code, Label = LabelOf(w.Label) };
+                var c = new TouchControllerControl { Kind = w.Kind, Code = code, Label = LabelOf(w.Label) };
                 (c.X, c.Y, c.W, c.H) = Place(w.X, w.Y, w.W, w.H, w.Kind, first);
                 if (clean.Aspect2 > 0 && w.HasSecond)
                 {
                     c.HasSecond = true;
                     (c.X2, c.Y2, c.W2, c.H2) = Place(w.X2, w.Y2, w.W2, w.H2, w.Kind, second);
                 }
-                c.Shape = w.Kind == CustomPadKinds.Button && w.Shape is CustomPadWidget.ShapeRound or CustomPadWidget.ShapePill ? w.Shape : null;
-                c.StickMode = w.Kind == CustomPadKinds.Stick && w.StickMode is CustomPadWidget.StickFloating or CustomPadWidget.StickFixed ? w.StickMode : null;
-                c.DpadWays = w.Kind == CustomPadKinds.Dpad && w.DpadWays is 4 or 8 ? w.DpadWays : 0;
-                c.TriggerStyle = w.Kind == CustomPadKinds.Slider && w.TriggerStyle is CustomPadWidget.TriggerSlide or CustomPadWidget.TriggerPress ? w.TriggerStyle : null;
-                clean.Widgets.Add(c);
+                c.Shape = w.Kind == TouchControllerControlKinds.Button && w.Shape is TouchControllerControl.ShapeRound or TouchControllerControl.ShapePill ? w.Shape : null;
+                c.StickMode = w.Kind == TouchControllerControlKinds.Stick && w.StickMode is TouchControllerControl.StickFloating or TouchControllerControl.StickFixed ? w.StickMode : null;
+                c.DpadWays = w.Kind == TouchControllerControlKinds.Dpad && w.DpadWays is 4 or 8 ? w.DpadWays : 0;
+                c.TriggerStyle = w.Kind == TouchControllerControlKinds.Slider && w.TriggerStyle is TouchControllerControl.TriggerSlide or TouchControllerControl.TriggerPress ? w.TriggerStyle : null;
+                clean.Controls.Add(c);
             }
             var g = pad.Grip;
             if (g != null)
             {
-                var grip = new CustomPadGrip();
+                var grip = new TouchControllerGrip();
                 if (g.HasFirst && double.IsFinite(g.X) && double.IsFinite(g.Y))
                 {
                     grip.HasFirst = true;

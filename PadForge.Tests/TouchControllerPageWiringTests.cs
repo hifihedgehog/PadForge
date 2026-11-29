@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Windows.Threading;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Services;
 using PadForge.Services.TouchController;
@@ -15,7 +15,7 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The Touch Controller's page on the real pads' store and the real
-    /// service (#599): Duplicate, Rename and Remove through CustomPads, the
+    /// service (#599): Duplicate, Rename and Remove through TouchControllerPads, the
     /// status line read from TouchControllerService as InputService joins
     /// them (TouchControllerServiceActions), and New Pad and Arrange reaching
     /// the service's arrange host. The store and the profiles are statics the
@@ -26,14 +26,14 @@ namespace PadForge.Tests
     public sealed class TouchControllerPageStoreTests : IDisposable
     {
         // The pads there were, as the file keeps them, put back after.
-        private readonly TouchControllerPadData[] _pads = CustomPads.Saved();
+        private readonly TouchControllerPadData[] _pads = TouchControllerPads.Saved();
         private readonly List<ProfileData> _profiles = SettingsManager.Profiles;
         private readonly string _active = SettingsManager.ActiveProfileId;
         private readonly ProfileData _pendingDefault = SettingsManager.PendingDefaultSnapshot;
 
         public TouchControllerPageStoreTests()
         {
-            CustomPads.Load(null);
+            TouchControllerPads.Load(null);
             SettingsManager.Profiles = new List<ProfileData>();
             SettingsManager.ActiveProfileId = null;
             SettingsManager.PendingDefaultSnapshot = null;
@@ -41,7 +41,7 @@ namespace PadForge.Tests
 
         public void Dispose()
         {
-            CustomPads.Load(_pads);
+            TouchControllerPads.Load(_pads);
             SettingsManager.Profiles = _profiles;
             SettingsManager.ActiveProfileId = _active;
             SettingsManager.PendingDefaultSnapshot = _pendingDefault;
@@ -50,8 +50,8 @@ namespace PadForge.Tests
         private sealed class RecordingArrange : ITouchControllerArrangeHost
         {
             public readonly List<TouchControllerArrangeRequest> Requests = new();
-            private Action<CustomPad> _done;
-            public void Arrange(TouchControllerArrangeRequest request, Action<CustomPad> done) { Requests.Add(request); _done = done; }
+            private Action<TouchControllerPad> _done;
+            public void Arrange(TouchControllerArrangeRequest request, Action<TouchControllerPad> done) { Requests.Add(request); _done = done; }
             public void Cancel() { var done = _done; _done = null; done?.Invoke(null); }
             public bool IsArranging => _done != null;
             public void Finish() { var done = _done; _done = null; done?.Invoke(null); }
@@ -67,32 +67,32 @@ namespace PadForge.Tests
                 page.PageShown = true;
                 try
                 {
-                    string id = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Racing, "Drift"));
+                    string id = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Racing, "Drift"));
                     page.Rebuild();
                     var row = Assert.Single(page.Pads);
                     Assert.Equal(id, row.Id);
                     Assert.NotNull(row.Picture);
 
                     row.DuplicateCommand.Execute(null);
-                    var all = CustomPads.All();
+                    var all = TouchControllerPads.All();
                     Assert.Equal(2, all.Count);
                     var copy = all.Single(p => p.Id != id);
-                    var original = CustomPads.Find(id);
+                    var original = TouchControllerPads.Find(id);
                     Assert.Equal("Drift", original.Name);
-                    Assert.Equal(original.Widgets.Count, copy.Widgets.Count);
-                    Assert.Equal(original.Widgets.Select(w => (w.Kind, w.Code)), copy.Widgets.Select(w => (w.Kind, w.Code)));
+                    Assert.Equal(original.Controls.Count, copy.Controls.Count);
+                    Assert.Equal(original.Controls.Select(w => (w.Kind, w.Code)), copy.Controls.Select(w => (w.Kind, w.Code)));
                     Assert.Equal(2, page.Pads.Count);
 
                     // A rename is kept by the store, and a long one at 40 characters.
                     page.Pads.Single(r => r.Id == id).Name = "Rally";
-                    Assert.Equal("Rally", CustomPads.Find(id).Name);
+                    Assert.Equal("Rally", TouchControllerPads.Find(id).Name);
                     page.Pads.Single(r => r.Id == id).Name = new string('r', 55);
-                    Assert.Equal(new string('r', 40), CustomPads.Find(id).Name);
+                    Assert.Equal(new string('r', 40), TouchControllerPads.Find(id).Name);
                     Assert.Equal(new string('r', 40), page.Pads.Single(r => r.Id == id).Name);
 
                     // No profile shows the copy: Remove takes it at once.
                     page.Pads.Single(r => r.Id == copy.Id).RemoveCommand.Execute(null);
-                    Assert.Null(CustomPads.Find(copy.Id));
+                    Assert.Null(TouchControllerPads.Find(copy.Id));
                     Assert.Single(page.Pads);
                     // The profile in force shows the original: Remove asks.
                     dash.TouchControllerPadId = id;
@@ -100,7 +100,7 @@ namespace PadForge.Tests
                     page.ConfirmRemove = (_, _) => { asked++; return false; };
                     page.Pads.Single().RemoveCommand.Execute(null);
                     Assert.Equal(1, asked);
-                    Assert.NotNull(CustomPads.Find(id));
+                    Assert.NotNull(TouchControllerPads.Find(id));
                 }
                 finally { page.PageShown = false; }
             });
@@ -127,7 +127,7 @@ namespace PadForge.Tests
                     Assert.Equal(TouchControllerAbsence.NoPadChosen, service.Status.Absence);
                     Assert.Equal(s.Extras_TouchController_Status_NoPad, page.StatusLine);
 
-                    string id = CustomPads.Save(CustomPadStarters.Make(CustomPadStarter.Handheld, "Deck"));
+                    string id = TouchControllerPads.Save(TouchControllerStarters.Make(TouchControllerStarter.Handheld, "Deck"));
                     vm.Dashboard.TouchControllerPadId = id;
                     service.Flush();
                     Assert.Equal(TouchControllerAbsence.EngineStopped, service.Status.Absence);
@@ -136,11 +136,11 @@ namespace PadForge.Tests
 
                     // New Pad: a starter's pad, with New Sticks and the D-pad setting.
                     vm.Dashboard.TouchControllerNewSticks = TouchControllerNewStick.Fixed;
-                    page.NewPadCommand.Execute(nameof(CustomPadStarter.FullGamepad));
+                    page.NewPadCommand.Execute(nameof(TouchControllerStarter.FullGamepad));
                     var made = Assert.Single(arrange.Requests);
                     Assert.Null(made.Pad.Id);
-                    Assert.Equal(CustomPadStarters.NameOf(CustomPadStarter.FullGamepad), made.Pad.Name);
-                    Assert.All(made.Pad.Widgets.Where(w => w.Kind == CustomPadKinds.Stick), w => Assert.Equal(CustomPadWidget.StickFixed, w.StickMode));
+                    Assert.Equal(TouchControllerStarters.NameOf(TouchControllerStarter.FullGamepad), made.Pad.Name);
+                    Assert.All(made.Pad.Controls.Where(w => w.Kind == TouchControllerControlKinds.Stick), w => Assert.Equal(TouchControllerControl.StickFixed, w.StickMode));
                     arrange.Finish();
                     service.Flush();
 
@@ -174,7 +174,7 @@ namespace PadForge.Tests
                 var touch = dash.TouchControllerPage;
                 var store = new TouchControllerPageTests.FakeStore();
                 touch.Store = store;
-                store.Add(CustomPadStarter.Racing, "Racing");
+                store.Add(TouchControllerStarter.Racing, "Racing");
                 var page = new ExtrasPage { DataContext = dash };
                 Assert.NotNull(touch.ConfirmRemove);
                 Assert.False(touch.PageShown);

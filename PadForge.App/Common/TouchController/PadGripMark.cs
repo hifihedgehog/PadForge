@@ -1,11 +1,11 @@
 using System;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>
     /// The Touch Controller's grip on a screen (#599): its size and where it
     /// sits. A pad keeps the grip's middle as shares of each arrangement's
-    /// screen (CustomPadGrip, FitPad.Grip). A pad that keeps none shows the
+    /// screen (TouchControllerGrip, FitPad.Grip). A pad that keeps none shows the
     /// grip at the top's middle. Arrange draws and moves the grip with these
     /// numbers, and the overlay's grip takes the same ones, so the grip is
     /// where Arrange left it.

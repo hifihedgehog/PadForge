@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine;
 
 namespace PadForge.Services.TouchController
@@ -140,7 +140,7 @@ namespace PadForge.Services.TouchController
         {
             if (_scene == null || scene == null || scene.Count != _scene.Count) return false;
             for (int i = 0; i < scene.Count; i++)
-                if (scene.Rect(i) != _scene.Rect(i) || scene.Widget(i).Kind != _scene.Widget(i).Kind) return false;
+                if (scene.Rect(i) != _scene.Rect(i) || scene.Control(i).Kind != _scene.Control(i).Kind) return false;
             for (int i = 0; i < scene.Count; i++) scene.Looks[i] = _scene.Looks[i];
             _scene = scene;
             for (int i = 0; i < scene.Count; i++) _holdShapes[i] = HoldShapeOf(scene, i);
@@ -196,14 +196,14 @@ namespace PadForge.Services.TouchController
             int i = c.Control;
             if (i >= 0)
             {
-                var w = _scene.Widget(i);
+                var w = _scene.Control(i);
                 int other = SlideBetweenButtons && IsPressLike(w) ? _scene.ControlAt(x, y) : -1;
-                if (other >= 0 && other != i && IsPressLike(_scene.Widget(other)))
+                if (other >= 0 && other != i && IsPressLike(_scene.Control(other)))
                 {
                     Disengage(c);
                     pressed = Engage(c, other);
                 }
-                else if ((IsPressLike(w) || w.Kind == CustomPadKinds.Dpad) && !_holdShapes[i].Contains(x, y))
+                else if ((IsPressLike(w) || w.Kind == TouchControllerControlKinds.Dpad) && !_holdShapes[i].Contains(x, y))
                 {
                     // Past the range a held press keeps: the control is let
                     // go, and the touch takes no control until it lifts,
@@ -215,7 +215,7 @@ namespace PadForge.Services.TouchController
             else if (SlideBetweenButtons)
             {
                 int other = _scene.ControlAt(x, y);
-                if (other >= 0 && IsPressLike(_scene.Widget(other))) pressed = Engage(c, other);
+                if (other >= 0 && IsPressLike(_scene.Control(other))) pressed = Engage(c, other);
             }
             Publish();
             return pressed;
@@ -267,7 +267,7 @@ namespace PadForge.Services.TouchController
             _clickUntil = long.MinValue;
             if (_scene != null)
                 for (int i = 0; i < _scene.Count; i++)
-                    if (_scene.Widget(i).Kind == CustomPadKinds.Touch) UpdateLook(i);
+                    if (_scene.Control(i).Kind == TouchControllerControlKinds.Touch) UpdateLook(i);
             Publish();
         }
 
@@ -275,8 +275,8 @@ namespace PadForge.Services.TouchController
 
         private double Scale => _scene?.Placement.Scale ?? 1;
 
-        private static bool IsPressLike(CustomPadWidget w)
-            => w.Kind == CustomPadKinds.Button || w.IsPressTrigger;
+        private static bool IsPressLike(TouchControllerControl w)
+            => w.Kind == TouchControllerControlKinds.Button || w.IsPressTrigger;
 
         private Contact Find(uint id)
         {
@@ -293,12 +293,12 @@ namespace PadForge.Services.TouchController
         private bool Engage(Contact c, int i)
         {
             if (i < 0 || i >= _scene.Count) return false;
-            var w = _scene.Widget(i);
+            var w = _scene.Control(i);
             if (IsPressLike(w))
             {
                 _holders[i]++;
             }
-            else if (w.Kind == CustomPadKinds.Touch)
+            else if (w.Kind == TouchControllerControlKinds.Touch)
             {
                 int f = Array.IndexOf(_fingers, null);
                 if (f < 0) return false;
@@ -310,7 +310,7 @@ namespace PadForge.Services.TouchController
                 // A stick, a D-pad or a slide trigger follows one thumb.
                 if (_owners[i] != null) return false;
                 _owners[i] = c;
-                if (w.Kind == CustomPadKinds.Stick)
+                if (w.Kind == TouchControllerControlKinds.Stick)
                 {
                     var r = _scene.Rect(i);
                     var at = PadRenderer.StickParts(r, w.IsFloatingStick, PadControlLook.Rest);
@@ -341,9 +341,9 @@ namespace PadForge.Services.TouchController
         {
             int i = c.Control;
             if (i < 0) return;
-            var w = _scene.Widget(i);
+            var w = _scene.Control(i);
             if (IsPressLike(w)) _holders[i] = Math.Max(0, _holders[i] - 1);
-            else if (w.Kind == CustomPadKinds.Touch)
+            else if (w.Kind == TouchControllerControlKinds.Touch)
             {
                 if (c.Finger >= 0 && ReferenceEquals(_fingers[c.Finger], c)) _fingers[c.Finger] = null;
                 c.Finger = -1;
@@ -365,7 +365,7 @@ namespace PadForge.Services.TouchController
         /// the unit circle.</summary>
         private (double X, double Y) StickThrow(int i, Contact c)
         {
-            var w = _scene.Widget(i);
+            var w = _scene.Control(i);
             var r = _scene.Rect(i);
             double side = Math.Min(r.W, r.H);
             double reach = (w.IsFloatingStick ? side * PadRenderer.BaseShare : side) / 2;
@@ -384,7 +384,7 @@ namespace PadForge.Services.TouchController
             double half = Math.Min(r.W, r.H) / 2;
             if (!(half > 0)) return -1;
             double dx = (c.X - (r.X + r.W / 2)) / half, dy = (c.Y - (r.Y + r.H / 2)) / half;
-            return WayOf(dx, dy, _scene.Widget(i).IsFourWayDpad, _lowSlope, _highSlope);
+            return WayOf(dx, dy, _scene.Control(i).IsFourWayDpad, _lowSlope, _highSlope);
         }
 
         /// <summary>The way a push of (dx, dy) of the half side points: none
@@ -439,14 +439,14 @@ namespace PadForge.Services.TouchController
 
         private void UpdateLook(int i)
         {
-            var w = _scene.Widget(i);
+            var w = _scene.Control(i);
             var look = PadControlLook.Rest;
             if (IsPressLike(w))
             {
                 look.Pressed = _holders[i] > 0;
-                if (w.Kind == CustomPadKinds.Slider) look.Pull = look.Pressed ? 1 : 0;
+                if (w.Kind == TouchControllerControlKinds.Slider) look.Pull = look.Pressed ? 1 : 0;
             }
-            else if (w.Kind == CustomPadKinds.Touch)
+            else if (w.Kind == TouchControllerControlKinds.Touch)
             {
                 int n = 0;
                 foreach (var f in _fingers) if (f != null && f.Control == i) n++;
@@ -464,7 +464,7 @@ namespace PadForge.Services.TouchController
                 look.Pressed = true;
                 switch (w.Kind)
                 {
-                    case CustomPadKinds.Stick:
+                    case TouchControllerControlKinds.Stick:
                         var (nx, ny) = StickThrow(i, c);
                         look.KnobX = nx;
                         look.KnobY = ny;
@@ -476,10 +476,10 @@ namespace PadForge.Services.TouchController
                             look.BaseY = c.BaseY - r.Y;
                         }
                         break;
-                    case CustomPadKinds.Dpad:
+                    case TouchControllerControlKinds.Dpad:
                         look.DpadWay = DpadWay(i, c);
                         break;
-                    case CustomPadKinds.Slider:
+                    case TouchControllerControlKinds.Slider:
                         look.Pull = PullOf(i, c);
                         break;
                 }
@@ -528,20 +528,20 @@ namespace PadForge.Services.TouchController
             bool dpad = false, touch = false;
             for (int i = 0; i < scene.Count; i++)
             {
-                var w = scene.Widget(i);
+                var w = scene.Control(i);
                 switch (w.Kind)
                 {
-                    case CustomPadKinds.Button:
+                    case TouchControllerControlKinds.Button:
                         e.SetButton(w.Code, ButtonHeld(w.Code));
                         break;
-                    case CustomPadKinds.Slider:
+                    case TouchControllerControlKinds.Slider:
                         e.SetAxis(w.Code, AxisValue(w.Code));
                         break;
-                    case CustomPadKinds.Stick:
+                    case TouchControllerControlKinds.Stick:
                         e.SetAxis(w.Code, AxisValue(w.Code));
                         e.SetAxis(w.Code + 1, AxisValue(w.Code + 1));
                         break;
-                    case CustomPadKinds.Dpad:
+                    case TouchControllerControlKinds.Dpad:
                         dpad = true;
                         if (_owners[i] is { } d && d.Engaged > hatAt)
                         {
@@ -549,7 +549,7 @@ namespace PadForge.Services.TouchController
                             if (way >= 0) { hat = way * 4500; hatAt = d.Engaged; }
                         }
                         break;
-                    case CustomPadKinds.Touch:
+                    case TouchControllerControlKinds.Touch:
                         touch = true;
                         break;
                 }
@@ -575,8 +575,8 @@ namespace PadForge.Services.TouchController
         {
             for (int i = 0; i < _scene.Count; i++)
             {
-                var w = _scene.Widget(i);
-                if (w.Kind == CustomPadKinds.Button && w.Code == code && _holders[i] > 0) return true;
+                var w = _scene.Control(i);
+                if (w.Kind == TouchControllerControlKinds.Button && w.Code == code && _holders[i] > 0) return true;
             }
             return false;
         }
@@ -592,12 +592,12 @@ namespace PadForge.Services.TouchController
             double pull = -1;
             for (int i = 0; i < _scene.Count; i++)
             {
-                var w = _scene.Widget(i);
-                if (w.Kind == CustomPadKinds.Stick && (axis == w.Code || axis == w.Code + 1) && _owners[i] is { } c)
+                var w = _scene.Control(i);
+                if (w.Kind == TouchControllerControlKinds.Stick && (axis == w.Code || axis == w.Code + 1) && _owners[i] is { } c)
                 {
                     if (best == null || c.Engaged > best.Engaged) { best = c; bestControl = i; bestPart = axis - w.Code; }
                 }
-                else if (w.Kind == CustomPadKinds.Slider && w.Code == axis)
+                else if (w.Kind == TouchControllerControlKinds.Slider && w.Code == axis)
                 {
                     if (w.IsPressTrigger) { if (_holders[i] > 0) pull = Math.Max(pull, 1); }
                     else if (_owners[i] != null) pull = Math.Max(pull, _scene.Looks[i].Pull);

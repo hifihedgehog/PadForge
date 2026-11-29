@@ -94,12 +94,12 @@ namespace PadForge.Services
 
         /// <summary>
         /// Every pad built for the Touch Controller, once for every profile
-        /// to choose from: what <see cref="PadForge.Common.CustomPads.CustomPads"/>
+        /// to choose from: what <see cref="PadForge.Common.TouchController.TouchControllerPads"/>
         /// keeps, in the order the pads were made. Null when there are none,
         /// so a file without pads has no element for them, as
         /// AppSettingsData.KeyboardScreens has none at the defaults. The
         /// store brings a hand-edited pad inside its rules when the file is
-        /// loaded (CustomPadRules), so <see cref="Normalize"/> leaves them.
+        /// loaded (TouchControllerPadRules), so <see cref="Normalize"/> leaves them.
         /// </summary>
         [XmlArray("Pads")]
         [XmlArrayItem("Pad")]
@@ -131,8 +131,8 @@ namespace PadForge.Services
         /// <summary>A stick's mode for a new stick.</summary>
         public static string StickModeOf(TouchControllerNewStick stick)
             => stick == TouchControllerNewStick.Fixed
-                ? PadForge.Common.CustomPads.CustomPadWidget.StickFixed
-                : PadForge.Common.CustomPads.CustomPadWidget.StickFloating;
+                ? PadForge.Common.TouchController.TouchControllerControl.StickFixed
+                : PadForge.Common.TouchController.TouchControllerControl.StickFloating;
     }
 }
 
@@ -145,7 +145,7 @@ namespace PadForge.Services
     /// each arrangement, width over height, its controls and the grip's
     /// place in each arrangement. A part that is absent is null, and a
     /// number that is absent reads as no number, which the store's rules
-    /// give a value (CustomPadRules.Clean).
+    /// give a value (TouchControllerPadRules.Clean).
     /// </summary>
     public class TouchControllerPadData
     {

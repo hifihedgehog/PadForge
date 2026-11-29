@@ -10,7 +10,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using PadForge.Common;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Themes;
 using PadForge.Engine;
 using PadForge.Resources.Strings;
@@ -99,7 +99,7 @@ namespace PadForge.Views
         private const double ToolsAsideOpacity = 0.2;
 
         private readonly TouchControllerArrangeSession _session;
-        private readonly Func<CustomPad, string[]> _labelsOf;
+        private readonly Func<TouchControllerPad, string[]> _labelsOf;
         private readonly double _opacity;
         private TouchControllerDisplay _display;
 
@@ -132,7 +132,7 @@ namespace PadForge.Views
         /// service gives them.</param>
         /// <param name="labelsOf">Each control's label for a pad, by the
         /// Labels setting, in the pad's order.</param>
-        internal TouchControllerArrangeWindow(TouchControllerArrangeRequest request, Func<CustomPad, string[]> labelsOf)
+        internal TouchControllerArrangeWindow(TouchControllerArrangeRequest request, Func<TouchControllerPad, string[]> labelsOf)
         {
             if (request?.Pad == null) throw new ArgumentNullException(nameof(request));
             // The panel takes the dialogs' buttons, boxes and segments, which
@@ -444,7 +444,7 @@ namespace PadForge.Views
             var options = new PadRenderOptions { Opacity = _opacity, HitFill = false, Arranging = true };
             for (int i = 0; i < scene.Count; i++)
             {
-                var w = scene.Widget(i);
+                var w = scene.Control(i);
                 var key = new DrawnKey(scene.Rect(i), scene.Looks[i].Selected, w.Kind, w.Shape, w.StickMode, w.DpadWays, w.TriggerStyle,
                     scene.Labels[i], scene.Placement.Scale, _lookVersion);
                 if (key == _drawn[i] && _images[i].Source != null) continue;
@@ -498,23 +498,23 @@ namespace PadForge.Views
                 var wd = _session.PickedControl;
                 PickedRow.Visibility = wd != null ? Visibility.Visible : Visibility.Collapsed;
                 string kind = wd?.Kind;
-                ShapeChoice.Visibility = kind == CustomPadKinds.Button ? Visibility.Visible : Visibility.Collapsed;
-                StickChoice.Visibility = kind == CustomPadKinds.Stick ? Visibility.Visible : Visibility.Collapsed;
-                DpadChoice.Visibility = kind == CustomPadKinds.Dpad ? Visibility.Visible : Visibility.Collapsed;
-                TriggerChoice.Visibility = kind == CustomPadKinds.Slider ? Visibility.Visible : Visibility.Collapsed;
+                ShapeChoice.Visibility = kind == TouchControllerControlKinds.Button ? Visibility.Visible : Visibility.Collapsed;
+                StickChoice.Visibility = kind == TouchControllerControlKinds.Stick ? Visibility.Visible : Visibility.Collapsed;
+                DpadChoice.Visibility = kind == TouchControllerControlKinds.Dpad ? Visibility.Visible : Visibility.Collapsed;
+                TriggerChoice.Visibility = kind == TouchControllerControlKinds.Slider ? Visibility.Visible : Visibility.Collapsed;
                 if (wd != null)
                 {
                     var c = wd.Choices;
                     // A button with no shape is drawn as a pill, a circle
                     // when its box is square.
-                    ShapeRound.IsChecked = c.Shape == CustomPadWidget.ShapeRound;
-                    ShapePill.IsChecked = c.Shape != CustomPadWidget.ShapeRound;
-                    StickFloating.IsChecked = c.StickMode == CustomPadWidget.StickFloating;
-                    StickFixed.IsChecked = c.StickMode != CustomPadWidget.StickFloating;
+                    ShapeRound.IsChecked = c.Shape == TouchControllerControl.ShapeRound;
+                    ShapePill.IsChecked = c.Shape != TouchControllerControl.ShapeRound;
+                    StickFloating.IsChecked = c.StickMode == TouchControllerControl.StickFloating;
+                    StickFixed.IsChecked = c.StickMode != TouchControllerControl.StickFloating;
                     DpadFour.IsChecked = c.DpadWays == 4;
                     DpadEight.IsChecked = c.DpadWays != 4;
-                    TriggerPress.IsChecked = c.TriggerStyle == CustomPadWidget.TriggerPress;
-                    TriggerSlide.IsChecked = c.TriggerStyle != CustomPadWidget.TriggerPress;
+                    TriggerPress.IsChecked = c.TriggerStyle == TouchControllerControl.TriggerPress;
+                    TriggerSlide.IsChecked = c.TriggerStyle != TouchControllerControl.TriggerPress;
                     if (LabelBox.Text != wd.Label) LabelBox.Text = wd.Label ?? "";
                 }
 
@@ -654,18 +654,18 @@ namespace PadForge.Views
             }
             var buttons = new MenuItem { Header = s.TouchController_Arrange_Buttons };
             foreach (int code in AddableButtons)
-                buttons.Items.Add(Item(MappingDisplayResolver.LocalizeObjectName(GamepadObjectNames.Button(code)), CustomPadKinds.Button, code));
+                buttons.Items.Add(Item(MappingDisplayResolver.LocalizeObjectName(GamepadObjectNames.Button(code)), TouchControllerControlKinds.Button, code));
             var sticks = new MenuItem { Header = s.TouchController_Arrange_Sticks };
-            sticks.Items.Add(Item(s.TouchController_Arrange_LeftStick, CustomPadKinds.Stick, 0));
-            sticks.Items.Add(Item(s.TouchController_Arrange_RightStick, CustomPadKinds.Stick, 3));
+            sticks.Items.Add(Item(s.TouchController_Arrange_LeftStick, TouchControllerControlKinds.Stick, 0));
+            sticks.Items.Add(Item(s.TouchController_Arrange_RightStick, TouchControllerControlKinds.Stick, 3));
             var triggers = new MenuItem { Header = s.TouchController_Arrange_Triggers };
-            triggers.Items.Add(Item(MappingDisplayResolver.LocalizeObjectName(GamepadObjectNames.Axis(2)), CustomPadKinds.Slider, 2));
-            triggers.Items.Add(Item(MappingDisplayResolver.LocalizeObjectName(GamepadObjectNames.Axis(5)), CustomPadKinds.Slider, 5));
+            triggers.Items.Add(Item(MappingDisplayResolver.LocalizeObjectName(GamepadObjectNames.Axis(2)), TouchControllerControlKinds.Slider, 2));
+            triggers.Items.Add(Item(MappingDisplayResolver.LocalizeObjectName(GamepadObjectNames.Axis(5)), TouchControllerControlKinds.Slider, 5));
             AddMenu.Items.Add(buttons);
             AddMenu.Items.Add(sticks);
             AddMenu.Items.Add(triggers);
-            AddMenu.Items.Add(Item(s.Extras_TouchController_DPad, CustomPadKinds.Dpad, 0));
-            AddMenu.Items.Add(Item(s.TouchController_TouchArea, CustomPadKinds.Touch, 0));
+            AddMenu.Items.Add(Item(s.Extras_TouchController_DPad, TouchControllerControlKinds.Dpad, 0));
+            AddMenu.Items.Add(Item(s.TouchController_TouchArea, TouchControllerControlKinds.Touch, 0));
         }
 
         /// <summary>The buttons Add offers, by slot: A to Guide, Misc 1, the
@@ -716,14 +716,14 @@ namespace PadForge.Views
         private void Choice_Checked(object sender, RoutedEventArgs e)
         {
             if (_syncing) return;
-            if (ReferenceEquals(sender, ShapeRound)) _session.SetShape(CustomPadWidget.ShapeRound);
-            else if (ReferenceEquals(sender, ShapePill)) _session.SetShape(CustomPadWidget.ShapePill);
-            else if (ReferenceEquals(sender, StickFloating)) _session.SetStickMode(CustomPadWidget.StickFloating);
-            else if (ReferenceEquals(sender, StickFixed)) _session.SetStickMode(CustomPadWidget.StickFixed);
+            if (ReferenceEquals(sender, ShapeRound)) _session.SetShape(TouchControllerControl.ShapeRound);
+            else if (ReferenceEquals(sender, ShapePill)) _session.SetShape(TouchControllerControl.ShapePill);
+            else if (ReferenceEquals(sender, StickFloating)) _session.SetStickMode(TouchControllerControl.StickFloating);
+            else if (ReferenceEquals(sender, StickFixed)) _session.SetStickMode(TouchControllerControl.StickFixed);
             else if (ReferenceEquals(sender, DpadEight)) _session.SetDpadWays(8);
             else if (ReferenceEquals(sender, DpadFour)) _session.SetDpadWays(4);
-            else if (ReferenceEquals(sender, TriggerSlide)) _session.SetTriggerStyle(CustomPadWidget.TriggerSlide);
-            else if (ReferenceEquals(sender, TriggerPress)) _session.SetTriggerStyle(CustomPadWidget.TriggerPress);
+            else if (ReferenceEquals(sender, TriggerSlide)) _session.SetTriggerStyle(TouchControllerControl.TriggerSlide);
+            else if (ReferenceEquals(sender, TriggerPress)) _session.SetTriggerStyle(TouchControllerControl.TriggerPress);
             // A choice the session turned down (a pill on a screen too narrow
             // for one) shows as it stands.
             SyncPanel();

@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using PadForge.Resources.Strings;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>The Touch Controller's starter pads (#599), each a first pad
     /// to change. Saved by number nowhere: New Pad copies one into the store
     /// as a pad of the user's own.</summary>
-    public enum CustomPadStarter
+    public enum TouchControllerStarter
     {
         /// <summary>Two sticks, the D-pad, four face buttons, both shoulders
         /// and both triggers, Back, Start, Guide and both stick clicks.</summary>
@@ -41,28 +41,28 @@ namespace PadForge.Common.CustomPads
     /// whole, so that margin stays on every screen, in proportion. A pad the
     /// user moves to an edge stays there.</para>
     /// </summary>
-    public static class CustomPadStarters
+    public static class TouchControllerStarters
     {
         /// <summary>The least distance, in units, between a starter's
         /// controls and the left and right edges of each arrangement.</summary>
         public const double EdgeUnits = 8;
 
         /// <summary>The starters in the order New Pad offers them.</summary>
-        public static IReadOnlyList<CustomPadStarter> All { get; } = new[]
+        public static IReadOnlyList<TouchControllerStarter> All { get; } = new[]
         {
-            CustomPadStarter.FullGamepad, CustomPadStarter.Racing, CustomPadStarter.Handheld, CustomPadStarter.TouchArea,
+            TouchControllerStarter.FullGamepad, TouchControllerStarter.Racing, TouchControllerStarter.Handheld, TouchControllerStarter.TouchArea,
         };
 
         /// <summary>A starter's name in the language in use, which a new pad
         /// made from it takes.</summary>
-        public static string NameOf(CustomPadStarter starter)
+        public static string NameOf(TouchControllerStarter starter)
         {
             var s = Strings.Instance;
             return starter switch
             {
-                CustomPadStarter.Racing => s.TouchController_Starter_Racing,
-                CustomPadStarter.Handheld => s.TouchController_Starter_Handheld,
-                CustomPadStarter.TouchArea => s.TouchController_TouchArea,
+                TouchControllerStarter.Racing => s.TouchController_Starter_Racing,
+                TouchControllerStarter.Handheld => s.TouchController_Starter_Handheld,
+                TouchControllerStarter.TouchArea => s.TouchController_TouchArea,
                 _ => s.TouchController_Starter_FullGamepad,
             };
         }
@@ -84,9 +84,9 @@ namespace PadForge.Common.CustomPads
         /// D-Pads), when given. Null and 0 leave the choice out, which plays
         /// as a fixed stick and an eight-way D-pad.
         /// </summary>
-        public static CustomPad Make(CustomPadStarter starter, string name = null, string stickMode = null, int dpadWays = 0)
+        public static TouchControllerPad Make(TouchControllerStarter starter, string name = null, string stickMode = null, int dpadWays = 0)
         {
-            var pad = new CustomPad
+            var pad = new TouchControllerPad
             {
                 Name = string.IsNullOrWhiteSpace(name) ? NameOf(starter) : name.Trim(),
                 Aspect = SidewaysAspect,
@@ -94,7 +94,7 @@ namespace PadForge.Common.CustomPads
             };
             foreach (var (kind, code, side, up) in Controls(starter))
             {
-                var w = new CustomPadWidget
+                var w = new TouchControllerControl
                 {
                     Kind = kind,
                     Code = code,
@@ -103,13 +103,13 @@ namespace PadForge.Common.CustomPads
                     HasSecond = true,
                     X2 = up.X / UW, Y2 = up.Y / UH, W2 = up.W / UW, H2 = up.H / UH,
                 };
-                if (kind == CustomPadKinds.Stick && stickMode is CustomPadWidget.StickFloating or CustomPadWidget.StickFixed)
+                if (kind == TouchControllerControlKinds.Stick && stickMode is TouchControllerControl.StickFloating or TouchControllerControl.StickFixed)
                     w.StickMode = stickMode;
-                if (kind == CustomPadKinds.Dpad && dpadWays is 4 or 8) w.DpadWays = dpadWays;
-                if (kind == CustomPadKinds.Slider) w.TriggerStyle = CustomPadWidget.TriggerSlide;
-                if (kind == CustomPadKinds.Button)
-                    w.Shape = PadPlacement.NearSquare(side.W, side.H) ? CustomPadWidget.ShapeRound : CustomPadWidget.ShapePill;
-                pad.Widgets.Add(w);
+                if (kind == TouchControllerControlKinds.Dpad && dpadWays is 4 or 8) w.DpadWays = dpadWays;
+                if (kind == TouchControllerControlKinds.Slider) w.TriggerStyle = TouchControllerControl.TriggerSlide;
+                if (kind == TouchControllerControlKinds.Button)
+                    w.Shape = PadPlacement.NearSquare(side.W, side.H) ? TouchControllerControl.ShapeRound : TouchControllerControl.ShapePill;
+                pad.Controls.Add(w);
             }
             return pad;
         }
@@ -121,13 +121,13 @@ namespace PadForge.Common.CustomPads
         /// (100 by 177.8). Clusters are controls no more than 5 units apart,
         /// and the clusters of each arrangement stand on the left, at the
         /// middle or on the right, as the comments group them.</summary>
-        private static IEnumerable<(string Kind, int Code, PadRect Sideways, PadRect Upright)> Controls(CustomPadStarter starter)
+        private static IEnumerable<(string Kind, int Code, PadRect Sideways, PadRect Upright)> Controls(TouchControllerStarter starter)
         {
-            const string B = CustomPadKinds.Button, S = CustomPadKinds.Stick, T = CustomPadKinds.Slider,
-                D = CustomPadKinds.Dpad, A = CustomPadKinds.Touch;
+            const string B = TouchControllerControlKinds.Button, S = TouchControllerControlKinds.Stick, T = TouchControllerControlKinds.Slider,
+                D = TouchControllerControlKinds.Dpad, A = TouchControllerControlKinds.Touch;
             switch (starter)
             {
-                case CustomPadStarter.Racing:
+                case TouchControllerStarter.Racing:
                     // Left: the stick, and Left Shoulder. Middle: Back and
                     // Start. Right: Right Shoulder, A and B, and the two
                     // slide triggers, brake inside and gas outside.
@@ -142,7 +142,7 @@ namespace PadForge.Common.CustomPads
                     yield return (B, 7, R(SW / 2 + 2, 10, 12, 9), R(51, 80, 12, 8));
                     break;
 
-                case CustomPadStarter.Handheld:
+                case TouchControllerStarter.Handheld:
                     // Left: Left Paddle 1 over Left Paddle 2. Right: Right
                     // Paddle 1 over Right Paddle 2. Middle: Guide and Misc 1,
                     // and the touch area below them.
@@ -155,7 +155,7 @@ namespace PadForge.Common.CustomPads
                     yield return (A, 0, R(SW / 2 - 32, 46, 64, 36), R(28, 128, 44, 30));
                     break;
 
-                case CustomPadStarter.TouchArea:
+                case TouchControllerStarter.TouchArea:
                     // One touch area at the middle.
                     yield return (A, 0, R(SW / 2 - 48, 22, 96, 62), R(8, 84, 84, 74));
                     break;

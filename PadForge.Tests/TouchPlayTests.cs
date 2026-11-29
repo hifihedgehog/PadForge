@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Engine;
 using PadForge.Services.TouchController;
 using Xunit;
@@ -19,22 +19,22 @@ namespace PadForge.Tests
     {
         internal const int Width = 1920, Height = 1080;
 
-        internal static (TouchPlay Play, PadScene Scene, TouchControllerDevice Device) Make(CustomPad pad, int width = Width, int height = Height)
+        internal static (TouchPlay Play, PadScene Scene, TouchControllerDevice Device) Make(TouchControllerPad pad, int width = Width, int height = Height)
         {
             var device = new TouchControllerDevice();
-            device.SetSurface(CustomPadSurface.Of(pad));
+            device.SetSurface(TouchControllerPadSurface.Of(pad));
             var scene = TouchControllerRendererTests.SceneOf(pad, width, height);
             var play = new TouchPlay(device);
             play.Begin(scene);
             return (play, scene, device);
         }
 
-        internal static CustomPad Gamepad(string sticks = "fixed", int ways = 8) => CustomPadStarters.Make(CustomPadStarter.FullGamepad, null, sticks, ways);
+        internal static TouchControllerPad Gamepad(string sticks = "fixed", int ways = 8) => TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, null, sticks, ways);
 
         internal static int Find(PadScene scene, string kind, int code = -1)
         {
             for (int i = 0; i < scene.Count; i++)
-                if (scene.Widget(i).Kind == kind && (code < 0 || scene.Widget(i).Code == code)) return i;
+                if (scene.Control(i).Kind == kind && (code < 0 || scene.Control(i).Code == code)) return i;
             throw new InvalidOperationException("no " + kind + " " + code);
         }
 
@@ -46,14 +46,14 @@ namespace PadForge.Tests
 
         /// <summary>A pad of one control, alone in the middle of the screen,
         /// so the tests that need room around it have it.</summary>
-        internal static CustomPad Lone(string kind, int code = 0, string mode = null, int ways = 0, double w = 0.2, double h = 0.2)
+        internal static TouchControllerPad Lone(string kind, int code = 0, string mode = null, int ways = 0, double w = 0.2, double h = 0.2)
         {
-            var widget = new CustomPadWidget { Kind = kind, X = 0.4, Y = 0.4, W = w, H = h, Code = code };
-            if (kind == CustomPadKinds.Stick) widget.StickMode = mode;
-            if (kind == CustomPadKinds.Slider) widget.TriggerStyle = mode;
-            if (kind == CustomPadKinds.Dpad) widget.DpadWays = ways;
-            var pad = new CustomPad { Id = "lone", Name = "Lone", Aspect = 16.0 / 9 };
-            pad.Widgets.Add(widget);
+            var control = new TouchControllerControl { Kind = kind, X = 0.4, Y = 0.4, W = w, H = h, Code = code };
+            if (kind == TouchControllerControlKinds.Stick) control.StickMode = mode;
+            if (kind == TouchControllerControlKinds.Slider) control.TriggerStyle = mode;
+            if (kind == TouchControllerControlKinds.Dpad) control.DpadWays = ways;
+            var pad = new TouchControllerPad { Id = "lone", Name = "Lone", Aspect = 16.0 / 9 };
+            pad.Controls.Add(control);
             return pad;
         }
 
@@ -63,7 +63,7 @@ namespace PadForge.Tests
         public void AButton_IsDownWhileTouched_AndLitAsTheRendererDrawsIt()
         {
             var (play, scene, device) = Make(Gamepad());
-            int a = Find(scene, CustomPadKinds.Button, 0);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0);
             var (x, y) = Middle(scene, a);
             Assert.True(play.Down(1, x, y, 0));
             Assert.True(State(device).Buttons[0]);
@@ -78,7 +78,7 @@ namespace PadForge.Tests
         public void TheHitShape_TakesATouchJustOutsideTheDrawing()
         {
             var (play, scene, device) = Make(Gamepad());
-            int a = Find(scene, CustomPadKinds.Button, 0);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0);
             var art = scene.ArtShape(a).Bounds;
             var hit = scene.HitShapes[a].Bounds;
             Assert.True(hit.Right > art.Right + 1, "the hit shape is no wider than the drawing");
@@ -91,7 +91,7 @@ namespace PadForge.Tests
         [Fact]
         public void AHeldPress_StaysWhileTheThumbDrifts_AndGoesPastItsRange()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Button, 2));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Button, 2));
             play.SlideBetweenButtons = false;
             var hit = scene.HitShapes[0].Bounds;
             var (x, y) = Middle(scene, 0);
@@ -120,7 +120,7 @@ namespace PadForge.Tests
         public void SlideBetweenButtons_MovesThePressFromOneButtonToTheNext()
         {
             var (play, scene, device) = Make(Gamepad());
-            int a = Find(scene, CustomPadKinds.Button, 0), b = Find(scene, CustomPadKinds.Button, 1);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0), b = Find(scene, TouchControllerControlKinds.Button, 1);
             var (ax, ay) = Middle(scene, a);
             var (bx, by) = Middle(scene, b);
             play.Down(1, ax, ay, 0);
@@ -136,7 +136,7 @@ namespace PadForge.Tests
         {
             var (play, scene, device) = Make(Gamepad());
             play.SlideBetweenButtons = false;
-            int a = Find(scene, CustomPadKinds.Button, 0), b = Find(scene, CustomPadKinds.Button, 1);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0), b = Find(scene, TouchControllerControlKinds.Button, 1);
             var (ax, ay) = Middle(scene, a);
             var (bx, by) = Middle(scene, b);
             play.Down(1, ax, ay, 0);
@@ -148,7 +148,7 @@ namespace PadForge.Tests
         public void AFreeTouch_SlidingOntoAButton_PressesIt()
         {
             var (play, scene, device) = Make(Gamepad());
-            int a = Find(scene, CustomPadKinds.Button, 0);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0);
             var (ax, ay) = Middle(scene, a);
             // Lands on a pixel no control holds, then slides on.
             Assert.Equal(-1, scene.ControlAt(ax, 5));
@@ -189,7 +189,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheDpad_SetsTheHat_AndLightsItsWay()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Dpad, ways: 8));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Dpad, ways: 8));
             var r = scene.Rect(0);
             var (x, y) = Middle(scene, 0);
             double half = Math.Min(r.W, r.H) / 2;
@@ -208,7 +208,7 @@ namespace PadForge.Tests
         [Fact]
         public void AFourWayDpad_NeverSendsADiagonal()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Dpad, ways: 4));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Dpad, ways: 4));
             var r = scene.Rect(0);
             var (x, y) = Middle(scene, 0);
             double half = Math.Min(r.W, r.H) / 2;
@@ -219,7 +219,7 @@ namespace PadForge.Tests
         [Fact]
         public void AFixedStick_IsAtFullThrowAtItsEdge_AndRestsWhenLetGo()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Stick, 0, CustomPadWidget.StickFixed));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Stick, 0, TouchControllerControl.StickFixed));
             var r = scene.Rect(0);
             var (x, y) = Middle(scene, 0);
             double half = Math.Min(r.W, r.H) / 2;
@@ -240,7 +240,7 @@ namespace PadForge.Tests
         [Fact]
         public void AFloatingStick_PutsItsBaseWhereTheThumbLands_AndTakesItAwayOnLift()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Stick, 3, CustomPadWidget.StickFloating));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Stick, 3, TouchControllerControl.StickFloating));
             var r = scene.Rect(0);
             double side = Math.Min(r.W, r.H);
             // A quarter in from the left and the top: the base lands there.
@@ -262,7 +262,7 @@ namespace PadForge.Tests
         [Fact]
         public void AFloatingStick_TakesTheThumbAnywhereInItsBox()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Stick, 0, CustomPadWidget.StickFloating));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Stick, 0, TouchControllerControl.StickFloating));
             var r = scene.Rect(0);
             Assert.Equal(0, scene.ControlAt(r.X + 2, r.Y + 2));
             play.Down(1, r.X + 2, r.Y + 2, 0);
@@ -272,7 +272,7 @@ namespace PadForge.Tests
         [Fact]
         public void AStick_FollowsOneThumb_AndASecondTouchOnItTakesNothing()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Stick, 0, CustomPadWidget.StickFixed));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Stick, 0, TouchControllerControl.StickFixed));
             var r = scene.Rect(0);
             var (x, y) = Middle(scene, 0);
             double half = Math.Min(r.W, r.H) / 2;
@@ -286,7 +286,7 @@ namespace PadForge.Tests
         [Fact]
         public void ASlideTrigger_PullsAsFarAsTheThumbTravels()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Slider, 2, CustomPadWidget.TriggerSlide, w: 0.1, h: 0.4));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Slider, 2, TouchControllerControl.TriggerSlide, w: 0.1, h: 0.4));
             var r = scene.Rect(0);
             // Landing pulls nothing, wherever it lands.
             play.Down(1, r.X + r.W / 2, r.Y + r.H * 0.5, 0);
@@ -307,7 +307,7 @@ namespace PadForge.Tests
         [Fact]
         public void APressTrigger_PullsAllTheWayWhileTouched()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Slider, 5, CustomPadWidget.TriggerPress, w: 0.1, h: 0.4));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Slider, 5, TouchControllerControl.TriggerPress, w: 0.1, h: 0.4));
             var r = scene.Rect(0);
             Assert.True(play.Down(1, r.X + r.W / 2, r.Bottom - 2, 0));
             Assert.Equal(65535, State(device).Axis[5]);
@@ -319,7 +319,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTouchArea_IsATouchpadOfFiveFingers()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Touch, w: 0.5, h: 0.4));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Touch, w: 0.5, h: 0.4));
             var r = scene.Rect(0);
             for (uint f = 0; f < 6; f++) play.Down(10 + f, r.X + r.W * (0.1 + 0.15 * f), r.Y + r.H * 0.5, f);
             var pad = State(device).Touchpads[0];
@@ -345,28 +345,28 @@ namespace PadForge.Tests
         [Fact]
         public void ADoubleTapOnTheTouchArea_ClicksIt_ForAMoment()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Touch, w: 0.5, h: 0.4));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Touch, w: 0.5, h: 0.4));
             var (x, y) = Middle(scene, 0);
             play.Down(1, x, y, 0);
             play.Up(1, 80);
-            Assert.False(State(device).Buttons[GamepadSurface.TouchpadClick]);
+            Assert.False(State(device).Buttons[TouchControllerDevice.TouchpadClick]);
             play.Down(2, x, y, 200);
             play.Up(2, 260);
-            Assert.True(State(device).Buttons[GamepadSurface.TouchpadClick]);
+            Assert.True(State(device).Buttons[TouchControllerDevice.TouchpadClick]);
             Assert.True(State(device).Touchpads[0].Clicked);
             Assert.Equal(260 + TouchPlay.ClickPulseMs, play.NextDeadline);
             play.Tick(260 + TouchPlay.ClickPulseMs - 1);
             Assert.True(State(device).Touchpads[0].Clicked);
             play.Tick(260 + TouchPlay.ClickPulseMs);
             Assert.False(State(device).Touchpads[0].Clicked);
-            Assert.False(State(device).Buttons[GamepadSurface.TouchpadClick]);
+            Assert.False(State(device).Buttons[TouchControllerDevice.TouchpadClick]);
             Assert.Equal(long.MaxValue, play.NextDeadline);
         }
 
         [Fact]
         public void TwoTapsTooFarApart_OrASwipe_ClickNothing()
         {
-            var (play, scene, device) = Make(Lone(CustomPadKinds.Touch, w: 0.5, h: 0.4));
+            var (play, scene, device) = Make(Lone(TouchControllerControlKinds.Touch, w: 0.5, h: 0.4));
             var (x, y) = Middle(scene, 0);
             play.Down(1, x, y, 0);
             play.Up(1, 50);
@@ -382,9 +382,9 @@ namespace PadForge.Tests
         [Fact]
         public void TenFingersAtOnce_EachHoldTheirOwnControl()
         {
-            var pad = new CustomPad { Id = "ten", Name = "Ten", Aspect = 16.0 / 9 };
+            var pad = new TouchControllerPad { Id = "ten", Name = "Ten", Aspect = 16.0 / 9 };
             for (int k = 0; k < 10; k++)
-                pad.Widgets.Add(new CustomPadWidget { Kind = CustomPadKinds.Button, X = 0.05 + 0.09 * k, Y = 0.5, W = 0.05, H = 0.05, Code = k });
+                pad.Controls.Add(new TouchControllerControl { Kind = TouchControllerControlKinds.Button, X = 0.05 + 0.09 * k, Y = 0.5, W = 0.05, H = 0.05, Code = k });
             var (play, scene, device) = Make(pad);
             for (int k = 0; k < 10; k++)
             {
@@ -401,7 +401,7 @@ namespace PadForge.Tests
         public void ALostPointer_LetsGoOfWhatItHeld()
         {
             var (play, scene, device) = Make(Gamepad());
-            int a = Find(scene, CustomPadKinds.Button, 0);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0);
             var (x, y) = Middle(scene, a);
             play.Down(1, x, y, 0);
             play.Lose(1);
@@ -412,9 +412,9 @@ namespace PadForge.Tests
         [Fact]
         public void TwoButtonsOfOneSlot_StayDownWhileEitherIsHeld()
         {
-            var pad = new CustomPad { Id = "two", Name = "Two", Aspect = 16.0 / 9 };
-            pad.Widgets.Add(new CustomPadWidget { Kind = CustomPadKinds.Button, X = 0.1, Y = 0.5, W = 0.08, H = 0.08, Code = 4 });
-            pad.Widgets.Add(new CustomPadWidget { Kind = CustomPadKinds.Button, X = 0.8, Y = 0.5, W = 0.08, H = 0.08, Code = 4 });
+            var pad = new TouchControllerPad { Id = "two", Name = "Two", Aspect = 16.0 / 9 };
+            pad.Controls.Add(new TouchControllerControl { Kind = TouchControllerControlKinds.Button, X = 0.1, Y = 0.5, W = 0.08, H = 0.08, Code = 4 });
+            pad.Controls.Add(new TouchControllerControl { Kind = TouchControllerControlKinds.Button, X = 0.8, Y = 0.5, W = 0.08, H = 0.08, Code = 4 });
             var (play, scene, device) = Make(pad);
             var (x0, y0) = Middle(scene, 0);
             var (x1, y1) = Middle(scene, 1);
@@ -431,7 +431,7 @@ namespace PadForge.Tests
         {
             var pad = Gamepad();
             var (play, scene, device) = Make(pad);
-            int a = Find(scene, CustomPadKinds.Button, 0);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0);
             var (x, y) = Middle(scene, a);
             play.Down(1, x, y, 0);
             var again = TouchControllerRendererTests.SceneOf(pad, Width, Height);
@@ -448,7 +448,7 @@ namespace PadForge.Tests
         public void Clear_DropsEveryTouch_AndDrawsEveryControlAtRest()
         {
             var (play, scene, device) = Make(Gamepad());
-            int a = Find(scene, CustomPadKinds.Button, 0);
+            int a = Find(scene, TouchControllerControlKinds.Button, 0);
             var (x, y) = Middle(scene, a);
             play.Down(1, x, y, 0);
             play.Clear();

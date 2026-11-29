@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -59,10 +59,10 @@ namespace PadForge.Tests
             SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
         }
 
-        private static TouchControllerDevice Showing(CustomPadStarter starter)
+        private static TouchControllerDevice Showing(TouchControllerStarter starter)
         {
             var device = new TouchControllerDevice();
-            device.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(starter)));
+            device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(starter)));
             return device;
         }
 
@@ -123,7 +123,7 @@ namespace PadForge.Tests
             Assert.False(empty.HasTouchpad);
             Assert.Empty(empty.GetDeviceObjects());
 
-            var full = Showing(CustomPadStarter.FullGamepad);
+            var full = Showing(TouchControllerStarter.FullGamepad);
             Assert.Equal(new[] { 0, 1, 2, 3, 4, 5 }, full.SupportedAxisIndices);
             Assert.Equal(new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, full.SupportedButtonIndices);
             Assert.Equal(1, full.NumHats);
@@ -133,12 +133,12 @@ namespace PadForge.Tests
             Assert.Equal("Left Trigger", full.GetDeviceObjects().Single(o => o.InputIndex == 2 && o.ObjectType == DeviceObjectTypeFlags.AbsoluteAxis).Name);
             Assert.Equal("D-Pad", full.GetDeviceObjects().Single(o => o.ObjectType == DeviceObjectTypeFlags.PointOfViewController).Name);
 
-            var racing = Showing(CustomPadStarter.Racing);
+            var racing = Showing(TouchControllerStarter.Racing);
             Assert.Equal(new[] { 0, 1, 2, 5 }, racing.SupportedAxisIndices);
             Assert.Equal(new[] { 0, 1, 4, 5, 6, 7 }, racing.SupportedButtonIndices);
             Assert.Equal(0, racing.NumHats);
 
-            var handheld = Showing(CustomPadStarter.Handheld);
+            var handheld = Showing(TouchControllerStarter.Handheld);
             Assert.Empty(handheld.SupportedAxisIndices);
             Assert.Equal(new[] { 10, 11, 12, 13, 14, 15, 16 }, handheld.SupportedButtonIndices);
             Assert.True(handheld.HasTouchpad);
@@ -150,7 +150,7 @@ namespace PadForge.Tests
             Assert.DoesNotContain(handheld.GetDeviceObjects(), o => o.InputIndex == 16 && o.ObjectType == DeviceObjectTypeFlags.PushButton);
             Assert.Equal("Right Paddle 1", handheld.GetDeviceObjects().Single(o => o.InputIndex == 12).Name);
 
-            var touch = Showing(CustomPadStarter.TouchArea);
+            var touch = Showing(TouchControllerStarter.TouchArea);
             Assert.Empty(touch.SupportedAxisIndices);
             Assert.Equal(new[] { 16 }, touch.SupportedButtonIndices);
             Assert.Empty(touch.GetDeviceObjects());
@@ -167,8 +167,8 @@ namespace PadForge.Tests
             // An axis the pad lacks rests too: the row's mapping stays from
             // pad to pad, and a stick's axis left at 0 reads as pushed to its
             // corner.
-            var lacking = Showing(CustomPadStarter.Racing);
-            lacking.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(CustomPadStarter.Handheld)));
+            var lacking = Showing(TouchControllerStarter.Racing);
+            lacking.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.Handheld)));
             Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, lacking.PeekState().Axis.Take(6));
             Assert.Equal(new[] { 32767, 32767, 0, 32767, 32767, 0 }, new TouchControllerDevice().PeekState().Axis.Take(6));
             lacking.SetButton(10, true);
@@ -185,16 +185,16 @@ namespace PadForge.Tests
         [Fact]
         public void ANewSurface_LetsEverythingGo_AndIsHeardOnce()
         {
-            var device = Showing(CustomPadStarter.FullGamepad);
+            var device = Showing(TouchControllerStarter.FullGamepad);
             int heard = 0;
             device.CapabilitiesChanged += () => heard++;
             device.SetButton(0, true);
             device.SetStick(0, 65535, 0);
-            Assert.False(device.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(CustomPadStarter.FullGamepad, "Another", "floating", 4))));
+            Assert.False(device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Another", "floating", 4))));
             Assert.Equal(0, heard);
             Assert.True(device.PeekState().Buttons[0]);
 
-            Assert.True(device.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(CustomPadStarter.Racing))));
+            Assert.True(device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.Racing))));
             Assert.Equal(1, heard);
             var s = device.PeekState();
             Assert.False(s.Buttons[0]);
@@ -213,7 +213,7 @@ namespace PadForge.Tests
         [Fact]
         public void EveryChangeIsCopyOnWrite_AndNoChangePublishesNothing()
         {
-            var device = Showing(CustomPadStarter.FullGamepad);
+            var device = Showing(TouchControllerStarter.FullGamepad);
             var before = device.PeekState();
             device.SetButton(0, true);
             var pressed = device.PeekState();
@@ -253,7 +253,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTouchAreaIsATouchpadOfFiveFingers_WithItsClick()
         {
-            var device = Showing(CustomPadStarter.Handheld);
+            var device = Showing(TouchControllerStarter.Handheld);
             device.SetFinger(0, 0.25f, 0.5f, true, 0.8f);
             device.SetFinger(4, 1.5f, -2f, true);
             device.SetFinger(5, 0.5f, 0.5f, true);
@@ -278,7 +278,7 @@ namespace PadForge.Tests
             Assert.False(device.PeekState().Buttons[16]);
 
             // A pad with no touch area takes no finger and no click.
-            var full = Showing(CustomPadStarter.FullGamepad);
+            var full = Showing(TouchControllerStarter.FullGamepad);
             var state = full.PeekState();
             full.SetFinger(0, 0.5f, 0.5f, true);
             full.SetTouchpadClick(true);
@@ -326,7 +326,7 @@ namespace PadForge.Tests
         [Fact]
         public void AnEdit_LandsEveryControlInOneChange()
         {
-            var device = Showing(CustomPadStarter.FullGamepad);
+            var device = Showing(TouchControllerStarter.FullGamepad);
             var before = device.PeekState();
             var seen = new List<CustomInputState>();
             device.Edit(seen, (e, list) =>
@@ -353,17 +353,17 @@ namespace PadForge.Tests
         [Fact]
         public void APadsSurface_IsWhatItsControlsDrive()
         {
-            var pad = new CustomPad { Name = "Odd", Aspect = 2 };
+            var pad = new TouchControllerPad { Name = "Odd", Aspect = 2 };
             foreach (var (kind, code) in new[] { ("stick", 5), ("slider", 5), ("slider", 2), ("button", 16), ("button", 3), ("button", 300), ("dpad", 0), ("dpad", 0) })
-                pad.Widgets.Add(new CustomPadWidget { Kind = kind, Code = code });
-            var surface = CustomPadSurface.Of(pad);
+                pad.Controls.Add(new TouchControllerControl { Kind = kind, Code = code });
+            var surface = TouchControllerPadSurface.Of(pad);
             Assert.Equal(new[] { 2, 5 }, surface.Controls.Axes);
             Assert.Equal(new[] { 3 }, surface.Controls.Buttons);
             Assert.True(surface.Controls.HasPov);
             Assert.False(surface.HasTouchArea);
             Assert.Equal(32767, surface.RestOf(5));
             Assert.Equal(0, surface.RestOf(2));
-            Assert.Same(TouchControllerSurface.Empty, CustomPadSurface.Of(null));
+            Assert.Same(TouchControllerSurface.Empty, TouchControllerPadSurface.Of(null));
         }
 
         /// <summary>What the device costs the poll thread on each pass while
@@ -374,7 +374,7 @@ namespace PadForge.Tests
         [Fact]
         public void ThePollsReadAndATouch_Bench()
         {
-            var device = Showing(CustomPadStarter.FullGamepad);
+            var device = Showing(TouchControllerStarter.FullGamepad);
             const int passes = 200_000;
             for (int i = 0; i < 1000; i++) device.GetCurrentState();
             var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -398,7 +398,7 @@ namespace PadForge.Tests
         public void AQuietSlot_HearsAPress_AndItsRelease()
         {
             FreshLists();
-            var device = Showing(CustomPadStarter.Racing);
+            var device = Showing(TouchControllerStarter.Racing);
             var guid = TouchControllerDevice.TouchControllerInstanceGuid;
             var set = new MappingSet();
             set.Rows.Add(SlotQuietScript.Row("ButtonA", "Button 0", guid.ToString()));
@@ -436,7 +436,7 @@ namespace PadForge.Tests
         {
             FreshLists();
             var engine = new InputManager();
-            var device = Showing(CustomPadStarter.Racing);
+            var device = Showing(TouchControllerStarter.Racing);
             int updates = 0;
             engine.DevicesUpdated += (_, _) => updates++;
             engine.RegisterTouchControllerDevice(device);
@@ -450,7 +450,7 @@ namespace PadForge.Tests
             Assert.Equal(new[] { 0, 1, 4, 5, 6, 7 }, row.CapButtonIndices);
             Assert.Equal(1, updates);
 
-            device.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(CustomPadStarter.Handheld)));
+            device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.Handheld)));
             Assert.Null(row.CapAxisIndices);
             Assert.Equal(new[] { 10, 11, 12, 13, 14, 15, 16 }, row.CapButtonIndices);
             Assert.True(row.HasTouchpad);
@@ -462,7 +462,7 @@ namespace PadForge.Tests
             Assert.False(row.IsOnline);
             Assert.False(device.IsAttached);
             // Off the manager, a new pad reloads no row.
-            device.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(CustomPadStarter.FullGamepad)));
+            device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.FullGamepad)));
             Assert.Equal(new[] { 10, 11, 12, 13, 14, 15, 16 }, row.CapButtonIndices);
 
             // The same device on the next start's manager: one row, found
@@ -476,7 +476,7 @@ namespace PadForge.Tests
             // The stopped manager registers nothing and hears nothing.
             engine.RegisterTouchControllerDevice(device);
             int before = updates;
-            device.SetSurface(CustomPadSurface.Of(CustomPadStarters.Make(CustomPadStarter.TouchArea)));
+            device.SetSurface(TouchControllerPadSurface.Of(TouchControllerStarters.Make(TouchControllerStarter.TouchArea)));
             Assert.Equal(before, updates);
             next.ReleaseTouchControllerDevices();
         }
@@ -491,7 +491,7 @@ namespace PadForge.Tests
             var settings = new SettingsService(new MainViewModel());
             Assert.True(settings.SaveToFile(_path));
             var engine = new InputManager();
-            var device = Showing(CustomPadStarter.FullGamepad);
+            var device = Showing(TouchControllerStarter.FullGamepad);
             System.Threading.Thread reload = null;
             Exception reloadFailure = null;
             InputManager.RegistrationFoundForTest = () =>
@@ -517,14 +517,21 @@ namespace PadForge.Tests
 
         /// <summary>The Touch Controller's device keeps its state in its own
         /// copy-on-write cell, read through the cell's pooled buffers, and its
-        /// surface in its own class.</summary>
+        /// surface in its own class, both the device's own types in its
+        /// file.</summary>
         [Fact]
         public void TheDeviceKeepsItsOwnCellAndSurface()
         {
             string touch = ExtrasPageTests.RepoText("PadForge.Engine", "Common", "TouchControllerDevice.cs");
-            Assert.Contains("private readonly CopyOnWriteInputState _cell;", touch);
-            Assert.DoesNotContain("PooledInputStatePair", touch);
-            Assert.Contains("GamepadSurface.Of(all, buttons, hasPov)", touch);
+            int from = touch.IndexOf("public sealed class TouchControllerDevice", StringComparison.Ordinal);
+            int to = touch.IndexOf("public sealed class TouchControllerEdit", StringComparison.Ordinal);
+            Assert.True(from >= 0 && to > from);
+            string device = touch.Substring(from, to - from);
+            Assert.Contains("private readonly TouchControllerStateCell _cell;", device);
+            Assert.DoesNotContain("PooledInputStatePair", device);
+            Assert.Contains("TouchControllerGamepadSurface.Of(all, buttons, hasPov)", touch);
+            Assert.Contains("internal sealed class TouchControllerStateCell", touch);
+            Assert.Contains("internal sealed class TouchControllerGamepadSurface", touch);
         }
     }
 }

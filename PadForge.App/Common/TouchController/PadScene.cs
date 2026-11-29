@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Media;
 
-namespace PadForge.Common.CustomPads
+namespace PadForge.Common.TouchController
 {
     /// <summary>A rectangle of whole pixels: a window's place on the screen
     /// or a buffer's area.</summary>
@@ -118,13 +118,13 @@ namespace PadForge.Common.CustomPads
         /// smoothing of its edge, since the area is the surface.</summary>
         public const double TouchAreaMarginPixels = 2;
 
-        public PadScene(CustomPad pad, PadPlacementResult placement, double screenWidth, double screenHeight)
+        public PadScene(TouchControllerPad pad, PadPlacementResult placement, double screenWidth, double screenHeight)
         {
             Pad = pad ?? throw new ArgumentNullException(nameof(pad));
             Placement = placement ?? throw new ArgumentNullException(nameof(placement));
             ScreenWidth = screenWidth;
             ScreenHeight = screenHeight;
-            int n = Math.Min(pad.Widgets.Count, placement.Rects.Length);
+            int n = Math.Min(pad.Controls.Count, placement.Rects.Length);
             Count = n;
             Labels = new string[n];
             Looks = new PadControlLook[n];
@@ -132,7 +132,7 @@ namespace PadForge.Common.CustomPads
             HitShapes = BuildHitShapes();
         }
 
-        public CustomPad Pad { get; }
+        public TouchControllerPad Pad { get; }
         public PadPlacementResult Placement { get; }
         public double ScreenWidth { get; }
         public double ScreenHeight { get; }
@@ -200,7 +200,7 @@ namespace PadForge.Common.CustomPads
         /// size and the stroke the scale gives (PadRenderer.Fit).</summary>
         private bool FitsAlike(PadScene earlier, int i)
         {
-            CustomPadWidget a = Widget(i), b = earlier.Widget(i);
+            TouchControllerControl a = Control(i), b = earlier.Control(i);
             PadRect ra = Rect(i), rb = earlier.Rect(i);
             return a.Kind == b.Kind && a.Shape == b.Shape && ra.W.Equals(rb.W) && ra.H.Equals(rb.H)
                    && Placement.Scale.Equals(earlier.Placement.Scale);
@@ -209,7 +209,7 @@ namespace PadForge.Common.CustomPads
         /// <summary>Each control's hit shape, in screen pixels.</summary>
         public PadHitShape[] HitShapes { get; }
 
-        public CustomPadWidget Widget(int i) => Pad.Widgets[i];
+        public TouchControllerControl Control(int i) => Pad.Controls[i];
 
         public PadRect Rect(int i) => Placement.Rects[i];
 
@@ -246,24 +246,24 @@ namespace PadForge.Common.CustomPads
         /// area's box.</summary>
         internal PadHitShape ArtShape(int i)
         {
-            var w = Widget(i);
+            var w = Control(i);
             var r = Rect(i);
             double small = Math.Min(r.W, r.H);
             switch (w.Kind)
             {
-                case CustomPadKinds.Button when w.Shape == CustomPadWidget.ShapeRound:
+                case TouchControllerControlKinds.Button when w.Shape == TouchControllerControl.ShapeRound:
                     return new PadHitShape(PadHitKind.Ellipse,
                         new PadRect(r.X + (r.W - small) / 2, r.Y + (r.H - small) / 2, small, small), 0);
-                case CustomPadKinds.Button:
+                case TouchControllerControlKinds.Button:
                     return new PadHitShape(PadHitKind.RoundRect, r, small / 2);
-                case CustomPadKinds.Stick when w.IsFloatingStick:
+                case TouchControllerControlKinds.Stick when w.IsFloatingStick:
                     return new PadHitShape(PadHitKind.RoundRect, r, small * PadRenderer.ZoneCorner);
-                case CustomPadKinds.Stick:
+                case TouchControllerControlKinds.Stick:
                     return new PadHitShape(PadHitKind.Ellipse,
                         new PadRect(r.X + (r.W - small) / 2, r.Y + (r.H - small) / 2, small, small), 0);
-                case CustomPadKinds.Dpad:
+                case TouchControllerControlKinds.Dpad:
                     return new PadHitShape(PadHitKind.RoundRect, r, small * 0.08);
-                case CustomPadKinds.Slider:
+                case TouchControllerControlKinds.Slider:
                     return new PadHitShape(PadHitKind.RoundRect, r, PadRenderer.SliderCornerUnits * Placement.Scale);
                 default:
                     return new PadHitShape(PadHitKind.RoundRect, r, PadRenderer.SliderCornerUnits * Placement.Scale);
@@ -277,7 +277,7 @@ namespace PadForge.Common.CustomPads
             for (int i = 0; i < Count; i++)
             {
                 var art = ArtShape(i);
-                bool touch = Widget(i).Kind == CustomPadKinds.Touch;
+                bool touch = Control(i).Kind == TouchControllerControlKinds.Touch;
                 double margin = touch ? TouchAreaMarginPixels : Math.Max(TouchAreaMarginPixels, HitMarginUnits * Placement.Scale);
                 // Never past halfway to a control of another cluster. Two
                 // controls of two clusters are always apart along one way:
@@ -348,7 +348,7 @@ namespace PadForge.Common.CustomPads
         /// </summary>
         public PadPixelRect DirtyBetween(int i, PadControlLook before, PadControlLook after)
         {
-            var w = Widget(i);
+            var w = Control(i);
             var r = Rect(i);
             double pad = PadRenderer.Stroke(this) + 2;
             var whole = ArtShape(i).Bounds;
@@ -366,7 +366,7 @@ namespace PadForge.Common.CustomPads
             if (pressed) TakeRect(whole);
             switch (w.Kind)
             {
-                case CustomPadKinds.Stick:
+                case TouchControllerControlKinds.Stick:
                 {
                     var a = PadRenderer.StickParts(r, w.IsFloatingStick, before);
                     var b = PadRenderer.StickParts(r, w.IsFloatingStick, after);
@@ -382,17 +382,17 @@ namespace PadForge.Common.CustomPads
                     }
                     break;
                 }
-                case CustomPadKinds.Dpad:
+                case TouchControllerControlKinds.Dpad:
                     if (before.DpadWay != after.DpadWay) TakeRect(whole);
                     break;
-                case CustomPadKinds.Slider:
+                case TouchControllerControlKinds.Slider:
                 {
                     var (box, _) = PadRenderer.BoxOf(this, r);
                     double a = PadRenderer.FillTop(box, before.Pull), b = PadRenderer.FillTop(box, after.Pull);
                     if (a != b) Take(box.X, Math.Min(a, b), box.Right, Math.Max(a, b));
                     break;
                 }
-                case CustomPadKinds.Touch:
+                case TouchControllerControlKinds.Touch:
                 {
                     var (box, _) = PadRenderer.BoxOf(this, r);
                     void Dots(PadControlLook look)

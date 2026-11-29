@@ -8,7 +8,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
-using PadForge.Common.CustomPads;
+using PadForge.Common.TouchController;
 using PadForge.Services;
 using PadForge.Services.TouchController;
 using PadForge.Views;
@@ -63,7 +63,7 @@ namespace PadForge.Tests
         /// its display again by name when the displays or its scale change,
         /// as one off every monitor does when Windows gives it another
         /// scale.</summary>
-        private static void Run(Action<TouchControllerArrangeHost, TouchControllerArrangeWindow, Func<int>, Func<CustomPad>> body, CustomPad pad = null,
+        private static void Run(Action<TouchControllerArrangeHost, TouchControllerArrangeWindow, Func<int>, Func<TouchControllerPad>> body, TouchControllerPad pad = null,
             TouchControllerDisplay display = null)
             => PageRenderDumpPages.WithApp((_, _) =>
             {
@@ -74,13 +74,13 @@ namespace PadForge.Tests
                 finally { PadForge.Common.Crosshairs.DisplayBounds.Seam = displays; }
             }, TimeSpan.FromMinutes(2), "the arrange window's test timed out");
 
-        private static void Opened(Action<TouchControllerArrangeHost, TouchControllerArrangeWindow, Func<int>, Func<CustomPad>> body, CustomPad pad,
+        private static void Opened(Action<TouchControllerArrangeHost, TouchControllerArrangeWindow, Func<int>, Func<TouchControllerPad>> body, TouchControllerPad pad,
             TouchControllerDisplay display)
         {
             var host = new TouchControllerArrangeHost();
             int calls = 0;
-            CustomPad handed = null;
-            host.Arrange(new TouchControllerArrangeRequest(pad ?? CustomPadStarters.Make(CustomPadStarter.FullGamepad, "Mine"), display, Look()),
+            TouchControllerPad handed = null;
+            host.Arrange(new TouchControllerArrangeRequest(pad ?? TouchControllerStarters.Make(TouchControllerStarter.FullGamepad, "Mine"), display, Look()),
                 saved => { calls++; handed = saved; });
             Pump();
             var window = host.Window;
@@ -181,7 +181,7 @@ namespace PadForge.Tests
             Run((_, window, _, _) =>
             {
                 var s = window.Session;
-                s.Pick(s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Stick));
+                s.Pick(s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Stick));
                 Pump();
                 var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(window);
                 var root = (FrameworkElement)window.Content;
@@ -263,16 +263,16 @@ namespace PadForge.Tests
         /// that thread then takes to put the frame on the screen is not in
         /// the time.</summary>
         [Theory]
-        [InlineData(1920, 1080, CustomPadKinds.Button)]
-        [InlineData(1920, 1080, CustomPadKinds.Stick)]
-        [InlineData(3840, 2160, CustomPadKinds.Button)]
-        [InlineData(3840, 2160, CustomPadKinds.Stick)]
+        [InlineData(1920, 1080, TouchControllerControlKinds.Button)]
+        [InlineData(1920, 1080, TouchControllerControlKinds.Stick)]
+        [InlineData(3840, 2160, TouchControllerControlKinds.Button)]
+        [InlineData(3840, 2160, TouchControllerControlKinds.Stick)]
         public void ADragThroughTheSurface_MovesTheControl_AndDrawsOnlyIt(int width, int height, string kind)
         {
             Run((_, window, _, _) =>
             {
                 var s = window.Session;
-                int i = s.Pad.Widgets.FindIndex(w => w.Kind == kind);
+                int i = s.Pad.Controls.FindIndex(w => w.Kind == kind);
                 // Grid off, so every move of the mouse moves the box.
                 window.GridBox.IsChecked = false;
                 var from = s.RectOf(i);
@@ -359,7 +359,7 @@ namespace PadForge.Tests
                     Assert.Equal((uint)Math.Round(dpi.PixelsPerInchX), asked);
                     Assert.Equal(9.0, s.MouseDragX);
                     Assert.Equal(7.0, s.MouseDragY);
-                    int i = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Button);
+                    int i = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Button);
                     var from = s.RectOf(i);
                     var at = MiddleOf(from);
                     window.PointerDown(TouchControllerArrangeWindow.MousePointer, at);
@@ -384,7 +384,7 @@ namespace PadForge.Tests
             Run((_, window, _, _) =>
             {
                 var s = window.Session;
-                while (s.Count < TouchControllerArrangeSession.MostControls) Assert.True(s.Add(CustomPadKinds.Button, 0));
+                while (s.Count < TouchControllerArrangeSession.MostControls) Assert.True(s.Add(TouchControllerControlKinds.Button, 0));
                 Assert.False(window.AddButton.IsEnabled);
                 Assert.Equal(string.Format(System.Globalization.CultureInfo.CurrentCulture,
                     PadForge.Resources.Strings.Strings.Instance.TouchController_Arrange_Full_Format, TouchControllerArrangeSession.MostControls), window.NoticeText.Text);
@@ -400,21 +400,21 @@ namespace PadForge.Tests
             Run((_, window, _, _) =>
             {
                 var choices = window.AddChoices().ToList();
-                Assert.Equal(TouchControllerArrangeWindow.AddableButtons.Select(c => (CustomPadKinds.Button, c)),
-                    choices.Where(c => c.Kind == CustomPadKinds.Button));
-                Assert.Equal(new[] { 0, 3 }, choices.Where(c => c.Kind == CustomPadKinds.Stick).Select(c => c.Code));
-                Assert.Equal(new[] { 2, 5 }, choices.Where(c => c.Kind == CustomPadKinds.Slider).Select(c => c.Code));
-                Assert.Single(choices, c => c.Kind == CustomPadKinds.Dpad);
-                Assert.Single(choices, c => c.Kind == CustomPadKinds.Touch);
-                Assert.DoesNotContain(choices, c => c.Kind == CustomPadKinds.Button && c.Code == 16);
+                Assert.Equal(TouchControllerArrangeWindow.AddableButtons.Select(c => (TouchControllerControlKinds.Button, c)),
+                    choices.Where(c => c.Kind == TouchControllerControlKinds.Button));
+                Assert.Equal(new[] { 0, 3 }, choices.Where(c => c.Kind == TouchControllerControlKinds.Stick).Select(c => c.Code));
+                Assert.Equal(new[] { 2, 5 }, choices.Where(c => c.Kind == TouchControllerControlKinds.Slider).Select(c => c.Code));
+                Assert.Single(choices, c => c.Kind == TouchControllerControlKinds.Dpad);
+                Assert.Single(choices, c => c.Kind == TouchControllerControlKinds.Touch);
+                Assert.DoesNotContain(choices, c => c.Kind == TouchControllerControlKinds.Button && c.Code == 16);
                 var stick = window.AddMenu.Items.OfType<MenuItem>().SelectMany(m => m.Items.OfType<MenuItem>())
-                    .Single(m => m.Tag is ValueTuple<string, int> t && t.Item1 == CustomPadKinds.Stick && t.Item2 == 3);
+                    .Single(m => m.Tag is ValueTuple<string, int> t && t.Item1 == TouchControllerControlKinds.Stick && t.Item2 == 3);
                 int n = window.Session.Count;
                 stick.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
                 Assert.Equal(n + 1, window.Session.Count);
                 Assert.Equal(n, window.Session.Picked);
                 // New Sticks is floating in this look.
-                Assert.Equal(CustomPadWidget.StickFloating, window.Session.Pad.Widgets[n].Choices.StickMode);
+                Assert.Equal(TouchControllerControl.StickFloating, window.Session.Pad.Controls[n].Choices.StickMode);
                 Assert.Equal(n + 1, window.ControlImages.Count);
                 Assert.Equal(Visibility.Visible, window.StickChoice.Visibility);
                 Assert.True(window.StickFloating.IsChecked);
@@ -432,16 +432,16 @@ namespace PadForge.Tests
                 // The starter keeps both arrangements, and this screen's is its own.
                 Assert.Equal(Visibility.Visible, window.AutoFitButton.Visibility);
 
-                int dpad = s.Pad.Widgets.FindIndex(w => w.Kind == CustomPadKinds.Dpad);
+                int dpad = s.Pad.Controls.FindIndex(w => w.Kind == TouchControllerControlKinds.Dpad);
                 window.PointerDown(TouchControllerArrangeWindow.MousePointer, MiddleOf(s.RectOf(dpad)));
                 window.PointerUp(TouchControllerArrangeWindow.MousePointer);
                 Assert.Equal(Visibility.Visible, window.PickedRow.Visibility);
                 Assert.Equal(Visibility.Visible, window.DpadChoice.Visibility);
                 Assert.Equal(Visibility.Collapsed, window.StickChoice.Visibility);
                 window.DpadFour.IsChecked = true;
-                Assert.Equal(4, s.Pad.Widgets[dpad].Choices.DpadWays);
+                Assert.Equal(4, s.Pad.Controls[dpad].Choices.DpadWays);
                 window.LabelBox.Text = "Move";
-                Assert.Equal("Move", s.Pad.Widgets[dpad].Label);
+                Assert.Equal("Move", s.Pad.Controls[dpad].Label);
 
                 window.NameBox.Text = "Couch";
                 Assert.Equal("Couch", s.Result().Name);
@@ -533,7 +533,7 @@ namespace PadForge.Tests
                 Assert.Equal(ArrangeNotice.NeedsControl, s.Notice);
                 Assert.Equal(PadForge.Resources.Strings.Strings.Instance.TouchController_Arrange_NeedsControl, window.NoticeText.Text);
                 // Adding a control clears the line.
-                Assert.True(s.Add(CustomPadKinds.Button, 0));
+                Assert.True(s.Add(TouchControllerControlKinds.Button, 0));
                 Assert.Equal(ArrangeNotice.None, s.Notice);
             });
         }

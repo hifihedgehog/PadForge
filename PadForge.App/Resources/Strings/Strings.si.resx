@@ -5917,6 +5917,83 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>ගැටලු පටිගත කිරීම</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>පටිගත කිරීම අරඹන්න හෝ නවත්වන්න</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>පටිගත කිරීම සලකුණු කරන්න</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>යතුරුපුවරුව</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>හොට්බාර්</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>පෙන්වන්න හෝ සඟවන්න</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>තීරුව පෙන්වයි, ඊළඟ එබීමේදී එය සඟවයි. මේ ආකාරයට සඟවන ලද තීරුවක් ඊළඟ වතාවේ එහි මැද කොටුවෙන් විවෘත වේ.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>පෙර</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>කිසිවක් සකසා නැති කොටු මඟ හරිමින්, වම් පස ඇති කොටුව තෝරයි.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>ඊළඟ</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>කිසිවක් සකසා නැති කොටු මඟ හරිමින්, දකුණු පස ඇති කොටුව තෝරයි.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>ක්‍රියාත්මක කරන්න</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>“ක්‍රියාත්මක වන ප්‍රකාරය” පවසන පරිදි, තෝරාගත් කොටුව ක්‍රියාත්මක කරයි.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>“පෙන්වන්න හෝ සඟවන්න” කොටු පේළියක් පෙන්වයි, “පෙර” සහ “ඊළඟ” එය දිගේ පියවරෙන් පියවර ගමන් කරයි, “ක්‍රියාත්මක කරන්න” තෝරාගත් කොටුව ක්‍රියාත්මක කරයි. හිස්ව තබන පාලනයක් “විවෘත කරන්නේ” හි දිශාව ගනී: පහළ, වම, දකුණ හෝ ඉහළ.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>චක්‍රීයව යන්න</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>අවසාන කොටුව පසු කර යාමෙන් පළමු කොටුවට යයි, ආපසු යාමේදීද එසේමය. අක්‍රිය විට, තේරීම කෙළවර දෙකෙන් එකකදී නතර වේ.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>ක්‍රියාත්මක කළ පසු සඟවන්න</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>“ක්‍රියාත්මක කරන්න” තීරුව සඟවයි. අක්‍රිය විට, තීරුව පෙන්වමින් පවතින අතර එම කොටුවම නැවත ක්‍රියාත්මක කළ හැක.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>සෑම වරම මැදට ගෙනෙන්න</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>තීරුව සඟවා ඇති අතරතුර, තේරීම මැද කොටුවට ආපසු යයි. අක්‍රිය විට, “ක්‍රියාත්මක කරන්න” මඟින් සඟවන ලද තීරුවක් එය ක්‍රියාත්මක කළ කොටුවෙන් විවෘත වේ.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>පාලනය යළි සකසන්න</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>“ක්‍රියාත්මක කරන්න” තෝරාගත් කොටුව ඔබන අතර, “ක්‍රියාත්මක කරන්න” ඔබාගෙන සිටින තාක් එය රඳවා තබයි. “ක්‍රියාත්මක කළ පසු සඟවන්න” සක්‍රිය විට, එබීම කෙටි තට්ටුවකි.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>“ක්‍රියාත්මක කරන්න” මුදා හරින විට, තෝරාගත් කොටුව කෙටි තට්ටුවක් ලෙස එක් වරක් ක්‍රියාත්මක වේ. “ක්‍රියාත්මක කළ පසු සඟවන්න” සක්‍රිය විට, “ක්‍රියාත්මක කරන්න” තීරුව සැඟවූ විගස එය ක්‍රියාත්මක වේ.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>“ක්‍රියාත්මක කළ පසු සඟවන්න” සක්‍රිය විට “ක්‍රියාත්මක කරන්න” තීරුව සඟවන විට, කොටුවක් කෙටි තට්ටුවක් ලෙස එක් වරක් ක්‍රියාත්මක වේ. “සෑම වරම මැදට ගෙනෙන්න” සක්‍රිය විට, ක්‍රියාත්මක වන්නේ මැද කොටුවයි.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>තීරුව පෙන්වන මුළු කාලය පුරාම තෝරාගත් කොටුව ඔබා තබා ඇත. පියවරක් ගැනීමෙන් එක් කොටුවක් මුදා හැර ඊළඟ කොටුව ඔබා තබයි.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>“රේඩියල් වළල්ල”, “ස්පර්ශ ජාලකය” සහ “හොට්බාර්” ඒවායේ කොටුවල ක්‍රියා ක්‍රියාත්මක කරයි. “යතුරුපුවරුව” භාවිතයේ ඇති Windows පිරිසැලසුමේ යතුරු ටයිප් කරයි.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>පිරිසැලසුම</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>යතුරුපුවරුව එහි යතුරු සකස් කරන ආකාරය සහ පාලකයක් ඒවා තෝරන ආකාරය.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>ස්ටික් එකකින් හෝ ආදාන හතරකින් චලනය කරන එක් උද්දීපනයක්, Windows, Xbox සහ Steam භාවිත කරන පිරිසැලසුම.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>යතුරුපුවරුවේ සෑම අර්ධයකටම තමන්ගේම හැසිරවීමේ ආදානයක් සහ තමන්ගේම ටයිප් කිරීමේ ආදානයක් ලැබේ.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ඩේසි රෝදය: කණ්ඩායම් අටෙන් එකක් තෝරා, පසුව එහි අක්ෂර හතරෙන් එකක් තෝරන්න.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>පිරිසැලසුම යළි සකසන්න</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>විවෘත කරන්නේ</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති උපාංගයක ඕනෑම ආදානයක්, ටච්පෑඩ් ඉංගිතයක් හෝ මෙනු කොටුවක් ද ඇතුළුව, හෝ එකට ඔබාගෙන සිටින ආදාන දෙකක්. යතුරුපුවරු පාලනයක් ද එය භාවිත නොකරන්නේ නම්, එම ආදානයම යතුරුපුවරුව වසයි. හිස් නම් කිසිදු ආදානයක් එය විවෘත නොකරයි.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>විවෘත කරන ආදානය යළි සකසන්න</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>පාඨ පෙට්ටියක් තේරූ විට විවෘත කරන්න</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows යෙදුම් සහ බ්‍රවුසරවල, බොත්තමක් නොමැතිව. ක්‍රීඩා තමන්ගේම පාඨ පෙට්ටි අඳින නිසා, ක්‍රීඩාවක් තුළ එය විවෘත වන්නේ ඉහත ආදානයෙන්, හෝ “ස්ථරය මෙනුව විවෘතව තබයි” සක්‍රිය විට එහි ස්ථරයෙනි.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-පෑඩ්</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>මුහුණත බොත්තම්</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>යතුරුපුවරු පාලන</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} පිරිසැලසුම, පාලන: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති භෞතික පාලකවලින් කියවේ. සෑම පාලනයක්ම ඒවායින් ඕනෑම එකක ඇති බොත්තමක්, අක්ෂ දිශාවක්, හැට් එකක්, ටච්පෑඩ් එකක්, හෝ එකට ඔබාගෙන සිටින දෙකක් ගනී. අක්ෂයක් එහි “අක්ෂයෙන්-බොත්තමට ඩෙඩ්සෝන්” හිදී යතුරක් ඔබයි. යතුරුපුවරුව පාලකය නිශ්චලව තබා ඇති අතරතුර ඉංගිත සහ මෙනු කොටු නතර වේ, එබැවින් ඒවා ගන්නේ “විවෘත කරන්නේ” පමණි. පටිගත කිරීමේ බොත්තමක් ක්ලික් කර ආදානය ඔබන්න, නැතහොත් සංයෝජනයක් සඳහා එක් ආදානයක් ඔබාගෙන දෙවැන්නක් ඔබන්න. “සියල්ල සිතියම්ගත කරන්න” ඒවා පිළිවෙළින් පටිගත කරයි.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>සියල්ල සිතියම්ගත කරන්න</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>පිරිසැලසුමේ සෑම පාලනයක්ම පිළිවෙළින් පටිගත කරයි. ආදානයක් එබිය යුතු පාලනය තත්ත්ව පේළිය නම් කරයි.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>{0} සඳහා ආදානය ඔබන්න ({2} න් {1})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>සියලුම යතුරුපුවරු පාලන පටිගත කර ඇත.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>යතුරුපුවරු පාලන යළි සකසන්න</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} යළි {1} ලෙස සකසන්න</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති ඕනෑම උපාංගයක ආදානයක් ඔබන්න</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>යතුරුපුවරුව</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>ටයිප් කරන මාර්ගය</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>“Windows ආදානය” සෑම යතුරක්ම Windows හරහා ටයිප් කරයි, එය මෘදුකාංගයකින් පැමිණි බව වැඩසටහන්වලට හඳුනාගත හැක. “යතුරුපුවරුව + මූසිකය” ස්ලොට් එකක යතුරුපුවරුව එය ටයිප් කරන්නේ එම ස්ලොට් එකේ යතුරුපුවරු සැකසුම කරන ආකාරයටය. HIDMaestro අතථ්‍ය යතුරුපුවරුවක් එය ටයිප් කරන්නේ එම මාදිලියේ යතුරුපුවරුවක් ලෙසය, වැඩසටහන් එය දෘඪාංගයක් ලෙස දකී. යතුරුපුවරු මෙනුව එය තනිවම සාදන නිසා, එයට “යතුරුපුවරුව + මූසිකය” ස්ලොට් එකක් අවශ්‍ය නැත. තෝරාගත් යතුරුපුවරුවේ නැති යතුරක් සහ කිසිදු යතුරකින් ටයිප් නොවන අක්ෂරයක් තවමත් “Windows ආදානය” හරහා යයි.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>{0} හි ඇති යතුරුපුවරුවම</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>තවදුරටත් “යතුරුපුවරුව + මූසිකය” නොවන ස්ලොට් එකක යතුරුපුවරුව</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (මෙම පරිගණකයේ නැත)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>ටයිප් කරන මාර්ගය යළි සකසන්න</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ශ්‍රිත යතුරු පේළිය</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 සිට F12 දක්වා සහ Delete. යතුරුපුවරුවේ Fn යතුරද එය මාරු කරයි.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>වචන යෝජනා</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows හි ස්ථාපිත භාෂා සඳහා, Windows හි පාඨ පුරෝකථනයෙන්.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>සංකේත පිටුව</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>යතුරුපුවරුවේ සංකේත පිටුවේ ඇති අක්ෂර. ඒවා Unicode අක්ෂර ලෙස ටයිප් වේ.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>සංකේත පිටුව යළි සකසන්න</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>සෑම මෙනුවකම දැනටමත් ඇති පේළි. යතුරුපුවරුවේ ඉහළ තීරුව හෝ කෙළවරේ අල්ලුව ඇදීමෙන්, හෝ “යතුරුපුවරුව ගෙන යන්න” ඔබාගෙන සිටීමෙන්ද ඒවා සැකසේ.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>විවෘත වන එබීම</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>යතුරුපුවරුව විවෘත කරන හෝ වසන “විවෘත කරන්නේ” හි එබීම. Steam හි දිගු එබීම සහ දෙවරක් එබීම බැඳීම් “දිගු එබීමේදී” සහ “දෙවරක් එබීමේදී” ලෙස ආයාත වේ, එබැවින් එම ආදානයේම කෙටි එබීමක් තමන්ගේම බැඳීම තබා ගනී.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>විවෘත වන එබීම යළි සකසන්න</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” රඳවා තබන කාලය පුරා ඔබාගෙන සිටි පසු යතුරුපුවරුව විවෘත කරයි හෝ වසයි. ඊට වඩා කෙටි එබීමක් කිසිවක් නොකරයි.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>එබීමේ කාල සීමාව තුළ “විවෘත කරන්නේ” දෙවරක් එබූ විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>උද්දීපනය චලනය වීමට පෙර හැසිරවීමේ පාලනයක් කොතරම් තල්ලු කළ යුතුද යන්න. බොත්තමක් හෝ සක්‍රිය හෝ අක්‍රිය පමණක් වන වෙනත් ආදානයක් එය වහාම චලනය කරයි.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} අක්ෂයෙන්-බොත්තමට ඩෙඩ්සෝන්</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති ඕනෑම උපාංගයක අක්ෂයක් චලනය කරන්න</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (මෙම ස්ලොට් එකේ නැත)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” එබූ විගස යතුරුපුවරුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” මුදා හරින විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” ඔබාගෙන සිටින අතරතුර යතුරුපුවරුව විවෘත කර, එම එබීම මුදා හරින විට එය වසයි.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>රඳවා තබන කාලයට පෙර “විවෘත කරන්නේ” මුදා හරින විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි. ඊට වඩා දිගු එබීමක් කිසිවක් නොකරයි.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>එබීමේ කාල සීමාව තුළ “විවෘත කරන්නේ” තෙවරක් එබූ විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” එක් වරක් එබීමෙන් පසු එබීමේ කාල සීමාව අවසන් වන විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි. කාල සීමාව තුළ දෙවන එබීමක් එය අවලංගු කරයි.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති උපාංගයක ඕනෑම ආදානයක්, ටච්පෑඩ් ඉංගිතයක් හෝ මෙනු කොටුවක් ද ඇතුළුව, හෝ එකට ඔබාගෙන සිටින ආදාන දෙකක්. එහි එබීම මෙනුව විවෘත කරන සහ වසන ආකාරය “විවෘත වන එබීම” තීරණය කරයි, එවිට “හසුරුවන ආදානය” උද්දීපනය පමණක් චලනය කරයි. හිස් නම් “හසුරුවන ආදානය” මෙනුව විවෘත කරයි.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ඕවර්ලේ එක සම්බන්ධ නොවූ සිතියම්ගත උපාංග, උපාංග පිටුවේ පෙන්වන නම්වලින් ලැයිස්තුගත කරන අතර, කිසිවක් අඩු නොවන විට “සියල්ල සම්බන්ධයි” යැයි පවසයි.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ක්‍රියාවිරහිතයි. කිසිදු වැඩසටහනකට PadForge වෙත ළඟා විය නොහැක.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} සහ {1}</value></data>
@@ -6256,4 +6333,13 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} තල්ලු කිරීමෙන් මෙනුව විවෘත වේ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} එබීමෙන් මෙනුව විවෘත වේ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ස්පර්ශ කිරීමෙන් මෙනුව විවෘත වේ</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>මෙනුව විවෘත කරන හෝ වසන “විවෘත කරන්නේ” හි එබීම.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” එබූ විගස මෙනුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” මුදා හරින විට මෙනුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” ඔබාගෙන සිටින අතරතුර මෙනුව විවෘත කර, එම එබීම මුදා හරින විට එය වසයි.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” රඳවා තබන කාලය පුරා ඔබාගෙන සිටි පසු මෙනුව විවෘත කරයි හෝ වසයි. ඊට වඩා කෙටි එබීමක් කිසිවක් නොකරයි.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>රඳවා තබන කාලයට පෙර “විවෘත කරන්නේ” මුදා හරින විට මෙනුව විවෘත කරයි හෝ වසයි. ඊට වඩා දිගු එබීමක් කිසිවක් නොකරයි.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>එබීමේ කාල සීමාව තුළ “විවෘත කරන්නේ” දෙවරක් එබූ විට මෙනුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>එබීමේ කාල සීමාව තුළ “විවෘත කරන්නේ” තෙවරක් එබූ විට මෙනුව විවෘත කරයි හෝ වසයි.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” එක් වරක් එබීමෙන් පසු එබීමේ කාල සීමාව අවසන් වන විට මෙනුව විවෘත කරයි හෝ වසයි. කාල සීමාව තුළ දෙවන එබීමක් එය අවලංගු කරයි.</value></data>
 </root>

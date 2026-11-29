@@ -5953,6 +5953,81 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Arazoaren grabaketa</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Hasi edo gelditu grabaketa</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Markatu grabaketa</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teklatua</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Barra azkarra</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Erakutsi edo ezkutatu</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Barra erakusten du, eta hurrengo sakatzean ezkutatzen du. Horrela ezkutatutako barra erdiko gelaxkan irekitzen da hurrengoan.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Aurrekoa</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ezkerreko gelaxka hautatzen du, ezer ezarrita ez duten gelaxkak saltatuz.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Hurrengoa</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Eskuineko gelaxka hautatzen du, ezer ezarrita ez duten gelaxkak saltatuz.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Abiarazi</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Hautatutako gelaxka abiarazten du, «Abiarazte-modua» aukerak dioen moduan.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«Erakutsi edo ezkutatu» aukerak gelaxka-errenkada bat erakusten du, «Aurrekoa» eta «Hurrengoa» aukerek errenkadan zehar mugitzen dira, eta «Abiarazi» aukerak hautatutako gelaxka abiarazten du. Hutsik utzitako kontrol batek «Honekin irekitzen da» aukeraren norabidea hartzen du: behera, ezkerrera, eskuinera edo gora.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Biribilean mugitu</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Azken gelaxkaren ondoren lehenengora joaten da, eta alderantziz. Desaktibatuta, hautapena muturretan gelditzen da.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Ezkutatu abiarazi ondoren</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Abiarazteak barra ezkutatzen du. Desaktibatuta, barra irekita jarraitzen du eta gelaxka bera berriro abiarazi daiteke.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Zentratu berriro aldi bakoitzean</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Barra ezkutatuta dagoen bitartean, hautapena erdiko gelaxkara itzultzen da. Desaktibatuta, abiarazteak ezkutatutako barra abiarazitako gelaxkan irekitzen da.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Berrezarri kontrola</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«Abiarazi» aukerak hautatutako gelaxka sakatzen du eta eutsi egiten dio «Abiarazi» sakatuta dagoen bitartean. «Ezkutatu abiarazi ondoren» aktibatuta dagoenean, sakatzea ukitze labur bat da.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Hautatutako gelaxka behin abiarazten da, ukitze labur gisa, «Abiarazi» askatzean. «Ezkutatu abiarazi ondoren» aktibatuta dagoenean, «Abiarazi» barra ezkutatu bezain laster abiarazten da.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Gelaxka bat behin abiarazten da, ukitze labur gisa, «Abiarazi» aukerak barra ezkutatzen duenean «Ezkutatu abiarazi ondoren» aktibatuta dagoela. «Zentratu berriro aldi bakoitzean» aktibatuta dagoenean, erdiko gelaxka abiarazten da.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Hautatutako gelaxkari eutsi egiten zaio barra erakusten den denbora osoan. Mugitzean, gelaxka bati utzi eta hurrengoari eusten zaio.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«Eraztun erradiala», «Ukipen-sareta» eta «Barra azkarra» aukerek gelaxken ekintzak abiarazten dituzte. «Teklatua» aukerak erabiltzen ari den Windows diseinuaren teklak idazten ditu.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Diseinua</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Teklatuak teklak nola antolatzen dituen eta kontrolagailu batek nola hautatzen dituen.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Nabarmentze bakarra, palanka batekin edo lau sarrerarekin mugitua. Windows, Xbox eta Steam sistemek erabiltzen duten diseinua.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Teklatuaren erdi bakoitzak bere gidatze-sarrera eta bere idazte-sarrera ditu.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Berrezarri diseinua</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Honekin irekitzen da</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. Sarrera horrek berak teklatua ixten du, teklatuko kontrol batek ere erabiltzen ez badu. Hutsik badago, ez dago teklatua irekitzen duen sarrerarik.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Berrezarri «Honekin irekitzen da»</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ireki testu-koadro bat hautatzean</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplikazioetan eta nabigatzaileetan, botoirik gabe. Jokoek beren testu-koadroak marrazten dituzte, beraz jokoan goiko sarrerarekin irekitzen da, edo bere geruzarekin «Geruzak menua irekita mantentzen du» aktibatuta dagoenean.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Teklatuko kontrolak</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} diseinua, {1} kontrol</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Zirrikitu honi esleitutako kontrolagailu fisikoetatik irakurtzen da. Kontrol bakoitzak botoi bat, ardatz-norabide bat, hat bat, ukipen-panel bat edo batera sakatutako bi sarrera hartzen ditu, horietako edozeinetan. Ardatz batek tekla bat sakatzen du bere «Ardatzetik botoirako gune hila» gainditzean. Teklatuak kontrolagailua geldirik mantentzen duen bitartean keinuak eta menu-gelaxkak gelditu egiten dira, beraz «Honekin irekitzen da» aukerak soilik hartzen ditu. Egin klik grabatzeko botoi batean eta sakatu sarrera, edo eutsi sarrera bati eta sakatu bigarren bat konbinazio baterako. «Esleitu dena» aukerak ordenan grabatzen ditu.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Esleitu dena</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Diseinuko kontrol guztiak ordenan grabatzen ditu. Egoera-lerroak adierazten du zein kontroltarako sakatu behar den sarrera.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Sakatu {0} kontrolerako sarrera ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Teklatuko kontrol guztiak grabatuta daude.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Berrezarri teklatuko kontrolak</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Berrezarri {0} honetara: {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Sakatu sarrera bat zirrikitu honi esleitutako edozein gailutan</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Teklatua</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Honen bidez idazten du</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«Windows sarrera» aukerak tekla bakoitza Windows bidez idazten du, eta programek software-tik datorrela jakin dezakete. «Teklatua + sagua» zirrikitu baten teklatuak zirrikitu horren teklatu-ezarpenak bezala idazten du. HIDMaestro teklatu birtual batek teklatu eredu gisa idazten du, eta programek hardware gisa ikusten dute. Teklatu-menuak berak egiten du, beraz ez du «Teklatua + sagua» zirrikitu bat behar. Aukeratutako teklatuak ez duen tekla batek eta tekla batek idazten ez duen karaktere batek «Windows sarrera» bidetik pasatzen dira oraindik.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Teklatu bera: {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Jada «Teklatua + sagua» ez den zirrikitu baten teklatua</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ez dago PC honetan)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Berrezarri «Honen bidez idazten du»</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Funtzio-lerroa</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 eta F12 arteko teklak eta Delete. Teklatuko Fn teklak ere aldatzen ditu.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Hitz-iradokizunak</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows sistemaren testu-igarpenetik, Windows sisteman instalatutako hizkuntzetarako.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Sinboloen orria</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Teklatuaren sinboloen orriko karaktereak. Unicode karaktere gisa idazten dira.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Berrezarri sinboloen orria</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Menu guztiek dituzten errenkadak. Teklatuaren goiko barra edo izkinako heldulekua arrastatzeak, edo «Mugitu teklatua» sakatuta edukitzeak, hauek ere ezartzen ditu.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Irekitzeko unea</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>«Honekin irekitzen da» sarreraren sakatze mota, teklatua irekitzen edo ixten duena. Steam-en «Sakatze luzea» eta «Sakatze bikoitza» esleipenak «Sakatze luzean» eta «Sakatze bikoitzean» gisa inportatzen dira, beraz sarrera bereko sakatze labur batek bere esleipena mantentzen du.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Berrezarri «Irekitzeko unea»</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrerari eutsi-denbora osoan eusten zaionean. Sakatze laburragoak ez du ezer egiten.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatze-leihoaren barruan birritan sakatzen denean.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Gidatze-kontrol bat zenbat bultzatu behar den nabarmendutakoa mugitu aurretik. Botoi batek edo piztu/itzali motako beste sarrera batek berehala mugitzen du.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: ardatzetik botoirako gune hila</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Mugitu ardatz bat zirrikitu honi esleitutako edozein gailutan</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ez dago zirrikitu honetan)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatu bezain laster.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera askatzen denean.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Teklatua irekitzen du «Honekin irekitzen da» sarrerari eusten zaion bitartean, eta sakatzea askatzean ixten du.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera eutsi-denbora baino lehen askatzen denean. Sakatze luzeago batek ez du ezer egiten.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatze-leihoaren barruan hiru aldiz sakatzen denean.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du sakatze-leihoa «Honekin irekitzen da» sarrera behin sakatu ondoren amaitzen denean. Leihoaren barruan bigarren sakatze batek bertan behera uzten du.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. «Irekitzeko unea» aukerak erabakitzen du sakatzeak menua nola irekitzen eta ixten duen, eta «Gidatu honekin» aukerak nabarmendutakoa soilik mugitzen du. Hutsik badago, «Gidatu honekin» aukerak irekitzen du menua.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Gainjartzeak konektatuta ez dauden gailu mapatuak zerrendatzen ditu, Gailuak orriak erakusten dituen izenekin, eta Guztiak konektatuta jartzen du bat ere falta ez denean.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Desaktibatuta. Ezein programak ezin du PadForge atzitu.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} eta {1}</value></data>
@@ -6292,4 +6367,13 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} bultzatzeak menua irekitzen du</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} sakatzeak menua irekitzen du</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ukitzeak menua irekitzen du</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Menua irekitzen edo ixten duen «Honekin irekitzen da» sarreraren sakatze mota.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatu bezain laster.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera askatzen denean.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Menua irekitzen du «Honekin irekitzen da» sarrerari eusten zaion bitartean, eta sakatzea askatzean ixten du.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrerari eutsi-denbora osoan eusten zaionean. Sakatze laburragoak ez du ezer egiten.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera eutsi-denbora baino lehen askatzen denean. Sakatze luzeago batek ez du ezer egiten.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatze-leihoaren barruan birritan sakatzen denean.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatze-leihoaren barruan hiru aldiz sakatzen denean.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du sakatze-leihoa «Honekin irekitzen da» sarrera behin sakatu ondoren amaitzen denean. Leihoaren barruan bigarren sakatze batek bertan behera uzten du.</value></data>
 </root>

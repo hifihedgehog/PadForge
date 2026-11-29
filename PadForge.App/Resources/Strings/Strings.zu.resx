@@ -994,6 +994,7 @@
   <data name="Pad_KeepAwake_Reset_Axis" xml:space="preserve"><value>Setha kabusha i-eksisi ebanjiwe</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Setha kabusha ukuchezuka</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Setha kabusha isitayela</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Setha kabusha i-Steer With</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Setha kabusha ukuchofoza</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Setha kabusha ukuzwela</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Setha kabusha indawo efile</value></data>
@@ -2581,6 +2582,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Ungqimba</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (alubalwanga kulesi sikhala)</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Okokufaka okushayela le menyu, okufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Uma i-Opens With ingenalutho, kuvula nemenyu: induku uma isunduzwe yedlula i-Engage Deadzone, iphedi yokuthinta uma ithintwa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Usayizi wesithonjana</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Ivula izinkinobho ezengeziwe nezinzwa zokunyakaza kuzilawuli ze-Flydigi ezisekelwayo.</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
@@ -3634,4 +3636,89 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Shintsha iphedi</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Iphedi elandelayo</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Iphedi yangaphambilini</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Ikhibhodi</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>I-Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Bonisa noma fihla</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ibonisa ibha, bese iyifihla lapho ucindezela okulandelayo. Ibha efihlwe ngale ndlela ivuleka eselini layo eliphakathi ngokuzayo.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Okwangaphambili</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ikhetha iseli elingakwesobunxele, yeqe amaseli angenalutho olusethiwe.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Okulandelayo</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ikhetha iseli elingakwesokudla, yeqe amaseli angenalutho olusethiwe.</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Isebenzisa iseli elikhethiwe, njengoba i-Fire Mode isho.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Okuthi Bonisa noma fihla kuveza umugqa wamaseli, okuthi Okwangaphambili nokuthi Okulandelayo kuhamba kuwo, bese i-Fire isebenzisa iseli elikhethiwe. Ulawulo olushiywe lungenalutho luthatha uhlangothi lwe-Opens With: phansi, kwesobunxele, kwesokudla noma phezulu.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Buyela ekuqaleni</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Ukweqa iseli lokugcina kuya kwelokuqala, futhi kubuye emuva. Uma kuvaliwe, ukukhetha kuma kunoma yisiphi isiphetho.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Fihla ngemva kokusebenzisa</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>I-Fire ifihla ibha. Uma kuvaliwe, ibha ihlala ivulekile futhi iseli elifanayo lingasebenza futhi.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Buyisela maphakathi njalo</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Ngenkathi ibha ifihliwe, ukukhetha kubuyela eselini eliphakathi. Uma kuvaliwe, ibha efihlwe yi-Fire ivuleka eselini eyalisebenzisa.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Setha kabusha ulawulo</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>I-Fire icindezela iseli elikhethiwe futhi ilibambe ngenkathi i-Fire isabanjiwe. Uma okuthi Fihla ngemva kokusebenzisa kuvuliwe, ukucindezela kuwukuthepha okufushane.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Iseli elikhethiwe lisebenza kanye, njengokuthepha okufushane, lapho i-Fire iyekwa. Uma okuthi Fihla ngemva kokusebenzisa kuvuliwe, lisebenza ngokushesha lapho i-Fire ifihla ibha.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Iseli lisebenza kanye, njengokuthepha okufushane, lapho i-Fire ifihla ibha uma okuthi Fihla ngemva kokusebenzisa kuvuliwe. Uma okuthi Buyisela maphakathi njalo kuvuliwe, iseli eliphakathi yilo elisebenzayo.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Iseli elikhethiwe libanjwa sonke isikhathi ibha iboniswa. Ukuhamba kuyekela iseli elilodwa bese kubamba elilandelayo.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>I-Radial Ring, i-Touch Grid ne-Hotbar zisebenzisa izenzo zamaseli azo. Ikhibhodi ithayipha okhiye besakhiwo se-Windows esisetshenziswayo.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Isakhiwo</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Indlela ikhibhodi ehlela ngayo okhiye bayo nendlela isilawuli esibakhetha ngayo.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Ukugqamisa okukodwa, okuhanjiswa ngenduku noma ngokokufaka okune, isakhiwo esisetshenziswa yi-Windows, i-Xbox ne-Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ingxenye ngayinye yekhibhodi ithola okokufaka kwayo kokushayela nokokufaka kwayo kokuthayipha.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Isondo le-daisy: khetha elilodwa kwamaqembu ayisishiyagalombili, bese ukhetha olulodwa lwezinhlamvu zalo ezine.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Setha kabusha isakhiwo</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okokufaka okufanayo kuvala ikhibhodi, ngaphandle uma ulawulo lwekhibhodi nalo lukusebenzisa. Okungenalutho kusho ukuthi akukho okokufaka okuyivulayo.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Setha kabusha i-Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula uma ibhokisi lombhalo likhethiwe</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ezinhlelweni ze-Windows naseziphequluli, ngaphandle kwenkinobho. Imidlalo idweba amabhokisi ayo ombhalo, ngakho emdlalweni ivuleka ngokokufaka okungenhla, noma ngongqimba lwayo uma i-Layer Holds the Menu Open ivuliwe.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>I-D-Pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ulawulo lwekhibhodi</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Isakhiwo: {0}, ulawulo: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Kufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Ulawulo ngalunye luthatha inkinobho, uhlangothi lwe-eksisi, i-hat, iphedi yokuthinta, noma okubili okubanjwe ndawonye, kunoma yisiphi kuzo. I-eksisi icindezela ukhiye ku-Axis-to-Button Deadzone yayo. Ukunyakaza kwephedi yokuthinta namaseli emenyu kuyama ngenkathi ikhibhodi igcina isilawuli simile, ngakho yi-Opens With kuphela ekuthathayo. Chofoza inkinobho yokurekhoda bese ucindezela okokufaka, noma ubambe okokufaka okukodwa bese ucindezela okwesibili ukuze uthole inhlanganisela. Okuthi Mepha konke kukurekhoda ngokulandelana.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Mepha konke</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Irekhoda ulawulo ngalunye lwesakhiwo ngokulandelana. Umugqa wesimo ubiza ulawulo okufanele ucindezele okokufaka kwalo.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Cindezela okokufaka: {0} ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Lonke ulawulo lwekhibhodi lurekhodiwe.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Setha kabusha ulawulo lwekhibhodi</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Setha kabusha {0} ku-{1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Cindezela okokufaka kunoma iyiphi idivayisi eyabelwe lesi sikhala</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Ikhibhodi</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Ukuthayipha ngokusebenzisa</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Okokufaka kwe-Windows kuthayipha ukhiye ngamunye ngokusebenzisa i-Windows, futhi izinhlelo zingabona ukuthi kuvela kusofthiwe. Ikhibhodi yesikhala se-Keyboard + Mouse ithayipha ngendlela esethwe yisilungiselelo esithi Ikhibhodi saleso sikhala. Ikhibhodi ebonakalayo ye-HIDMaestro ithayipha njengaleyo modeli yekhibhodi, izinhlelo eziyibona njengehadiwe. Imenyu yekhibhodi iyazenzela leyo khibhodi, ngakho ayidingi isikhala se-Keyboard + Mouse. Ukhiye ongekho kwikhibhodi ekhethiwe, kanye nohlamvu olungathayiphwa yinoma yimuphi ukhiye, kusadlula ku-Okokufaka kwe-Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Ikhibhodi efanayo: {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Ikhibhodi yesikhala esingaseyona i-Keyboard + Mouse</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ayikho kule PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Setha kabusha ukuthayipha ngokusebenzisa</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Umugqa wemisebenzi</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>I-Esc, i-F1 kuya ku-F12 kanye ne-Susa. Nokhiye we-Fn osekhibhodini uyawushintsha.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Iziphakamiso zamagama</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Kusuka ekubikezeleni umbhalo ku-Windows, ezilimini ezifakwe ku-Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Ikhasi lezimpawu</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Izinhlamvu ezisekhasini lezimpawu lekhibhodi. Zithayipha njengezinhlamvu ze-Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Setha kabusha ikhasi lezimpawu</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Imigqa imenyu ngayinye esivele inayo. Ukudonsa ibha engenhla yekhibhodi noma isibambo sayo sasekhoneni, noma ukubamba okuthi Move the Keyboard, nakho kuyayisetha.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Indlela yokuvula</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ukucindezela kwe-Opens With okuvula noma okuvala ikhibhodi. Ukumepha kwe-Steam kokuthi Ukucindezela isikhathi eside nokucindezela kabili kungeniswa njengokuthi Ekucindezeleni isikhathi eside nokuthi Ekucindezeleni kabili, ngakho ukucindezela okufushane kokokufaka okufanayo kugcina ukumepha kwakho.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Setha kabusha indlela yokuvula</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho i-Opens With ibanjwe isikhathi sokubamba. Ukucindezela okufushane kunalokho akwenzi lutho.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho i-Opens With icindezelwa kabili ngaphakathi kwesikhathi sokucindezela.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Ukuthi ulawulo lokushayela kufanele lusunduzwe kangakanani ngaphambi kokuba ukugqamisa kunyakaze. Inkinobho noma okunye okokufaka okunezimo ezimbili kukunyakazisa ngokushesha.</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Nyakazisa i-eksisi kunoma iyiphi idivayisi eyabelwe lesi sikhala</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ayikho kulesi sikhala)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho nje i-Opens With icindezelwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho i-Opens With iyekwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Kuvula ikhibhodi ngenkathi i-Opens With ibanjiwe futhi kuyivale lapho lokho kucindezela kuyekwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho i-Opens With iyekwa ngaphambi kokuphela kwesikhathi sokubamba. Ukucindezela okude kunalokho akwenzi lutho.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho i-Opens With icindezelwa kathathu ngaphakathi kwesikhathi sokucindezela.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho isikhathi sokucindezela siphela ngemva kokucindezela okukodwa kwe-Opens With. Ukucindezela kwesibili ngaphakathi kwaleso sikhathi kuyakukhansela.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okuthi Indlela yokuvula kunquma ukuthi ukucindezela kwakho kuvula futhi kuvale kanjani imenyu, bese i-Steer With inyakazisa ukugqamisa kuphela. Okungenalutho kusho ukuthi i-Steer With ivula imenyu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ukusunduza {0} kuvula imenyu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ukucindezela {0} kuvula imenyu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ukuthinta {0} kuvula imenyu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ukucindezela kwe-Opens With okuvula noma okuvala imenyu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho nje i-Opens With icindezelwa.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho i-Opens With iyekwa.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Kuvula imenyu ngenkathi i-Opens With ibanjiwe futhi kuyivale lapho lokho kucindezela kuyekwa.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho i-Opens With ibanjwe isikhathi sokubamba. Ukucindezela okufushane kunalokho akwenzi lutho.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho i-Opens With iyekwa ngaphambi kokuphela kwesikhathi sokubamba. Ukucindezela okude kunalokho akwenzi lutho.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho i-Opens With icindezelwa kabili ngaphakathi kwesikhathi sokucindezela.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho i-Opens With icindezelwa kathathu ngaphakathi kwesikhathi sokucindezela.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho isikhathi sokucindezela siphela ngemva kokucindezela okukodwa kwe-Opens With. Ukucindezela kwesibili ngaphakathi kwaleso sikhathi kuyakukhansela.</value></data>
 </root>

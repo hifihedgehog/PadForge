@@ -5891,6 +5891,83 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Rekodi ya Tatizo</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Anza au Acha Kurekodi</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Weka Alama kwenye Rekodi</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Kibodi</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Onyesha au Ficha</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Huonyesha upau, na huuficha kwenye mbonyezo unaofuata. Upau uliofichwa kwa njia hii hufunguka kwenye seli yake ya kati wakati ujao.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Iliyotangulia</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Huchagua seli iliyo kushoto, ikiruka seli zisizo na kitu kilichowekwa.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Inayofuata</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Huchagua seli iliyo kulia, ikiruka seli zisizo na kitu kilichowekwa.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Tekeleza</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Hutekeleza seli iliyochaguliwa, kama Hali ya Kutekeleza inavyosema.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Onyesha au Ficha huleta safu ya seli, Iliyotangulia na Inayofuata husogea kando yake, na Tekeleza hutekeleza seli iliyochaguliwa. Kidhibiti kilichoachwa tupu huchukua mwelekeo wa Hufunguliwa Kwa: chini, kushoto, kulia au juu.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Zunguka</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Kupita seli ya mwisho huenda kwenye ya kwanza, na kinyume chake. Ikiwa imezimwa, uteuzi husimama kwenye ncha zote mbili.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Ficha Baada ya Kutekeleza</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Tekeleza huficha upau. Ikiwa imezimwa, upau hubaki na seli ile ile inaweza kutekelezwa tena.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Rudisha Katikati Kila Mara</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Upau ukiwa umefichwa, uteuzi hurudi kwenye seli ya kati. Ikiwa imezimwa, upau ambao Tekeleza uliuficha hufunguka kwenye seli iliyotekelezwa.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Weka Upya Kidhibiti</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Tekeleza hubonyeza seli iliyochaguliwa na kuishikilia Tekeleza inaposhikiliwa. Ficha Baada ya Kutekeleza ikiwa imewashwa, mbonyezo ni mguso mfupi.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Seli iliyochaguliwa hutekelezwa mara moja, kama mguso mfupi, Tekeleza inapoachiliwa. Ficha Baada ya Kutekeleza ikiwa imewashwa, hutekelezwa mara tu Tekeleza inapoficha upau.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Seli hutekelezwa mara moja, kama mguso mfupi, Tekeleza inapoficha upau na Ficha Baada ya Kutekeleza imewashwa. Rudisha Katikati Kila Mara ikiwa imewashwa, seli ya kati ndiyo hutekelezwa.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Seli iliyochaguliwa hushikiliwa muda wote upau unaonyeshwa. Kusogea huachilia seli moja na kushikilia inayofuata.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Pete ya Mviringo, Gridi ya Mguso na Hotbar hutekeleza vitendo vya seli zake. Kibodi huandika vitufe vya mpangilio wa Windows unaotumika.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Mpangilio</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Jinsi kibodi inavyopanga vitufe vyake na jinsi kidhibiti kinavyovichagua.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Mwangaza mmoja, unaosogezwa kwa kijiti au ingizo nne, mpangilio unaotumiwa na Windows, Xbox na Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kila nusu ya kibodi ina ingizo lake la kuelekeza na ingizo lake la kuandika.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Gurudumu la daisy: chagua kundi moja kati ya manane, kisha herufi moja kati ya nne zake.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Weka Upya Mpangilio</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Hufunguliwa Kwa</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Ingizo hilo hilo hufunga kibodi, isipokuwa kidhibiti cha kibodi kitumie pia. Tupu humaanisha hakuna ingizo linalofungua.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Weka Upya Hufunguliwa Kwa</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungua Kisanduku cha Maandishi Kinapochaguliwa</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kwenye programu na vivinjari vya Windows, bila kitufe. Michezo huchora visanduku vyake vya maandishi, kwa hivyo kwenye mchezo hufunguka kwa ingizo lililo juu, au kwa tabaka lake Tabaka Hushikilia Menyu Wazi ikiwa imewashwa.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Vitufe vya Mbele</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Vidhibiti vya Kibodi</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Mpangilio {0}, vidhibiti: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Husomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi hii. Kila kidhibiti huchukua kitufe, mwelekeo wa mhimili, hat, touchpad, au mbili zinazoshikiliwa pamoja, kwenye kifaa chochote. Mhimili hubonyeza kitufe kwenye Deadzone ya Mhimili-hadi-Kitufe. Ishara na seli za menyu husimama wakati kibodi inashikilia kidhibiti kimetulia, kwa hivyo ni Hufunguliwa Kwa pekee inayozipokea. Bofya kitufe cha kurekodi kisha bonyeza ingizo, au shikilia ingizo moja na kubonyeza la pili kwa mchanganyiko. Ramani Zote huzirekodi kwa mpangilio.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Ramani Zote</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Hurekodi kila kidhibiti cha mpangilio kwa mpangilio. Mstari wa hali hutaja kidhibiti cha kubonyezea ingizo.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Bonyeza ingizo la {0} ({1} kati ya {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Kila kidhibiti cha kibodi kimerekodiwa.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Weka Upya Vidhibiti vya Kibodi</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Weka Upya {0} kuwa {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Bonyeza ingizo kwenye kifaa chochote kilichokabidhiwa nafasi hii</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kibodi</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Huandika Kupitia</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Ingizo la Windows huandika kila kitufe kupitia Windows, na programu zinaweza kutambua kuwa kilitoka kwenye programu nyingine. Kibodi ya nafasi ya Kibodi + Kipanya huiandika jinsi mpangilio wa Kibodi wa nafasi hiyo unavyofanya. Kibodi pepe ya HIDMaestro huiandika kama modeli hiyo ya kibodi, ambayo programu huiona kama maunzi. Menyu ya kibodi huiunda yenyewe, kwa hivyo haihitaji nafasi ya Kibodi + Kipanya. Kitufe ambacho kibodi iliyochaguliwa haina, na herufi isiyoandikwa na kitufe chochote, bado hupitia Ingizo la Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Kibodi Sawa na {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kibodi ya nafasi ambayo si Kibodi + Kipanya tena</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (haipo kwenye Kompyuta hii)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Weka Upya Huandika Kupitia</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Safu ya Vitendakazi</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 hadi F12 na Delete. Kitufe cha Fn kwenye kibodi pia huibadilisha.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Mapendekezo ya Maneno</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Kutoka utabiri wa maandishi wa Windows, kwa lugha zilizosakinishwa kwenye Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Ukurasa wa Alama</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Herufi zilizo kwenye ukurasa wa alama wa kibodi. Huandikwa kama herufi za Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Weka Upya Ukurasa wa Alama</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Safu ambazo kila menyu tayari ina. Kuburuta upau wa juu wa kibodi au kishikio cha kona, au kushikilia Sogeza Kibodi, huziweka pia.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Hufunguliwa Wakati</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Mbonyezo wa Hufunguliwa Kwa unaofungua au kufunga kibodi. Viambatisho vya Steam vya Long Press na Double Press huingizwa kama Kwa Mbonyezo wa Muda Mrefu na Kwa Mbonyezo Maradufu, kwa hivyo mbonyezo mfupi wa ingizo hilo hilo hubaki na kiambatisho chake.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Weka Upya Hufunguliwa Wakati</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi mara Hufunguliwa Kwa inaposhikiliwa kwa muda wa kushikilia. Mbonyezo mfupi zaidi haufanyi chochote.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi Hufunguliwa Kwa inapobonyezwa mara mbili ndani ya dirisha la mbonyezo.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Umbali ambao kidhibiti cha kuelekeza husukumwa kabla mwangaza haujasogea. Kitufe au ingizo jingine la kuwasha na kuzima huusogeza mara moja.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} Deadzone ya Mhimili-hadi-Kitufe</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Sogeza mhimili kwenye kifaa chochote kilichokabidhiwa nafasi hii</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (haipo kwenye nafasi hii)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi mara tu Hufunguliwa Kwa inapobonyezwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi Hufunguliwa Kwa inapoachiliwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Hufungua kibodi wakati Hufunguliwa Kwa inashikiliwa na kuifunga mbonyezo huo unapoachiliwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi Hufunguliwa Kwa inapoachiliwa kabla ya muda wa kushikilia. Mbonyezo mrefu zaidi haufanyi chochote.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi Hufunguliwa Kwa inapobonyezwa mara tatu ndani ya dirisha la mbonyezo.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi dirisha la mbonyezo linapoisha baada ya mbonyezo mmoja wa Hufunguliwa Kwa. Mbonyezo wa pili ndani ya dirisha huughairi.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Hufunguliwa Wakati huamua jinsi mbonyezo wake unavyofungua na kufunga menyu, na Elekeza Kwa kisha husogeza mwangaza tu. Tupu humaanisha Elekeza Kwa hufungua menyu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Kifuniko huorodhesha vifaa vilivyoramaniwa ambavyo havijaunganishwa, kwa majina ambayo ukurasa wa Vifaa huonyesha, na husema Vyote vimeunganishwa pale hakuna kinachokosekana.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Imezimwa. Hakuna programu inayoweza kufikia PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} na {1}</value></data>
@@ -6230,4 +6307,13 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Kusukuma {0} hufungua menyu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Kubonyeza {0} hufungua menyu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kugusa {0} hufungua menyu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Mbonyezo wa Hufunguliwa Kwa unaofungua au kufunga menyu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu mara tu Hufunguliwa Kwa inapobonyezwa.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu Hufunguliwa Kwa inapoachiliwa.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Hufungua menyu wakati Hufunguliwa Kwa inashikiliwa na kuifunga mbonyezo huo unapoachiliwa.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu mara Hufunguliwa Kwa inaposhikiliwa kwa muda wa kushikilia. Mbonyezo mfupi zaidi haufanyi chochote.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu Hufunguliwa Kwa inapoachiliwa kabla ya muda wa kushikilia. Mbonyezo mrefu zaidi haufanyi chochote.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu Hufunguliwa Kwa inapobonyezwa mara mbili ndani ya dirisha la mbonyezo.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu Hufunguliwa Kwa inapobonyezwa mara tatu ndani ya dirisha la mbonyezo.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu dirisha la mbonyezo linapoisha baada ya mbonyezo mmoja wa Hufunguliwa Kwa. Mbonyezo wa pili ndani ya dirisha huughairi.</value></data>
 </root>

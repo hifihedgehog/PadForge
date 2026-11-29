@@ -570,6 +570,7 @@
   <data name="Menu_Half_Left" xml:space="preserve"><value>Ekitundu kya kkono</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Ekitundu kya ddyo</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Obunene</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Yongerako akasenge</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Wakati</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Tewali</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger ya kkono</value></data>
@@ -745,7 +746,10 @@
   <data name="Pad_IconPackages_FoldHint" xml:space="preserve"><value>Fayiro za Zip ez'ebifaananyi by'obusenge bwa menu</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu empya</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Ggyawo akasenge akasembayo</value></data>
+  <data name="Menu_EditCell" xml:space="preserve"><value>Kyusa akasenge</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Erinnya</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Ekikolwa</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Akabonero</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Ekyuma kino</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller yonna</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Kebera shakers</value></data>
@@ -1075,6 +1079,10 @@
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Olutimbe lulaga ebyuma ebigattiddwa ebitayungiddwa, mu mannya agalabikira ku lupapula Ebyuma, era lugamba Byonna biyungiddwa nga tewali kibulamu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay eraga ebyuma ebigattiddwa ebitayungiddwa, mu mannya agalabikira ku lupapula Ebyuma, era egamba Byonna biyungiddwa nga tewali kibulamu.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Kiibodi</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Laga oba kweka</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Ekiddako</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kiibodi</value></data>
   <data name="Automation_Export_Head_Format" xml:space="preserve"><value>Ebikoleddwa bya PadForge: okuyita {0}, okw'edda kwe kusooka. Okuyita okwakusooka: {1}.</value></data>
   <data name="Automation_Export_Head_One_Format" xml:space="preserve"><value>Ebikoleddwa bya PadForge: okuyita {0}. Okuyita okwakusooka: {1}.</value></data>
   <data name="Extras_Automation_ActivityDropped_Format" xml:space="preserve"><value>Okuyita {0:N0} okw'edda kuvuddewo. Ebikoleddwa bikuuma okuyita {1:N0} okusembayo.</value></data>

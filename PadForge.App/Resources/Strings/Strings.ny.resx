@@ -329,6 +329,7 @@
   <data name="Pad_MidiOutputPort" xml:space="preserve"><value>Poti yotulutsira</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Palibe</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Description" xml:space="preserve"><value>Makiyi onse awiri amadutsa osasinthidwa.</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Bwezeretsani Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Bwezeretsani sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Bwezeretsani deadzone</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Bwezeretsani nthawi yogwira</value></data>
@@ -1095,11 +1096,13 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Chipangizo chilichonse)</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menyu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Dzina la menyu</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Kutsegula</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stick yakumanzere</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Stick yakumanja</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Theka lakumanzere</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Theka lakumanja</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Kukula</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Onjezani selo</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Pakati</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Palibe</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger yakumanzere</value></data>
@@ -1410,6 +1413,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Chotsani selo lomaliza</value></data>
   <data name="Menu_EditCell" xml:space="preserve"><value>Sinthani selo</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Dzina</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Ntchito</value></data>
   <data name="Menu_Cell_Icon" xml:space="preserve"><value>Chithunzi</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Chipangizo ichi</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Kontrola yonse</value></data>
@@ -1846,6 +1850,48 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ikani chizindikiro pa kujambula</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Sikirini imalemba zipangizo zopangidwa mapu zomwe sizinalumikizidwe, ndi mayina omwe tsamba la Zipangizo limaonetsa, ndipo imanena Zonse zalumikizidwa ngati palibe chomwe chikusowa.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Chophimba chimalemba zipangizo zopangidwa mapu zomwe sizinalumikizidwe, ndi mayina omwe tsamba la Zipangizo limaonetsa, ndipo chimanena Zonse zalumikizidwa ngati palibe chomwe chikusowa.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Kiyibodi</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Onetsani kapena bisani</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Yam'mbuyo</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Imasankha selo lakumanzere, ndikudumpha maselo opanda kanthu.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Yotsatira</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Imasankha selo lakumanja, ndikudumpha maselo opanda kanthu.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Mawonekedwe</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Bwezeretsani mawonekedwe</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Imatseguka ndi</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Bwezeretsani Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tsegulani pamene bokosi la malemba lasankhidwa</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Zowongolera za kiyibodi</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Mawonekedwe: {0}, zowongolera: {1}</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Zowongolera zonse za kiyibodi zalembedwa.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Bwezeretsani zowongolera za kiyibodi</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Bwezeretsani {0} kukhala {1}</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kiyibodi</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Kiyibodi yofanana ndi {0}</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (palibe pa kompyuta iyi)</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Malingaliro a mawu</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Tsamba la zizindikiro</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Zilembo za patsamba la zizindikiro la kiyibodi. Zimalembedwa ngati zilembo za Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Bwezeretsani tsamba la zizindikiro</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Bwezeretsani Opens On</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka kiyibodi Opens With ikagwiridwa kwa nthawi yogwira. Kudina kwakufupi sikuchita kanthu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka kiyibodi mukadina Opens With kawiri mkati mwa nthawi yodinira.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka kiyibodi mukangodina Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka kiyibodi mukasiya Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Imatsegula kiyibodi pamene Opens With ikugwiridwa ndipo imaitseka mukaisiya.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka kiyibodi mukasiya Opens With nthawi yogwira isanathe. Kudina kwakutali sikuchita kanthu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka kiyibodi mukadina Opens With katatu mkati mwa nthawi yodinira.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Kukankha {0} kumatsegula menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Kudina {0} kumatsegula menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kukhudza {0} kumatsegula menyu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kudina kwa Opens With komwe kumatsegula kapena kutseka menyu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukangodina Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukasiya Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Imatsegula menyu pamene Opens With ikugwiridwa ndipo imaitseka mukaisiya.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu Opens With ikagwiridwa kwa nthawi yogwira. Kudina kwakufupi sikuchita kanthu.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukasiya Opens With nthawi yogwira isanathe. Kudina kwakutali sikuchita kanthu.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukadina Opens With kawiri mkati mwa nthawi yodinira.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukadina Opens With katatu mkati mwa nthawi yodinira.</value></data>
   <data name="Automation_Export_Head_Format" xml:space="preserve"><value>Zochitika za PadForge: zopempha {0}, zakale poyamba. Zopempha zomwe zinalipo zisanachitike: {1}.</value></data>
   <data name="Automation_Export_Head_One_Format" xml:space="preserve"><value>Zochitika za PadForge: pempho {0}. Zopempha zomwe zinalipo lisanachitike: {1}.</value></data>
   <data name="Extras_Automation_ActivityDropped_Format" xml:space="preserve"><value>Zopempha zakale {0:N0} zachoka. Zochitika zimasunga zatsopano {1:N0}.</value></data>

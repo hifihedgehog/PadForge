@@ -937,6 +937,7 @@
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Palanca akatúa</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Tuichakue</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Mbojoapy celda</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Mbyte</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Mba'eve</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Gatillo asu</value></data>
@@ -1181,7 +1182,9 @@
   <data name="Macro_Do_Header" xml:space="preserve"><value>Japo</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menú pyahu</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Nohẽ celda paha</value></data>
+  <data name="Menu_EditCell" xml:space="preserve"><value>Mbosako'i celda</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Téra</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Ta'ãngachu'i</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Ko mba'e'oka</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Control virtual</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Mokõive palanca</value></data>
@@ -1572,6 +1575,11 @@
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Pantalla ohechauka mba'e'oka oñemapeáva ojoaju'ỹva, Mba'e'oka kuéra kuatiarogue ohechaukaháicha héra, ha he'i Opavave ojoaju ndaipóriramo mba'eve ofaltáva.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay ohechauka mba'e'oka oñemapeáva ojoaju'ỹva, Mba'e'oka kuéra kuatiarogue ohechaukaháicha héra, ha he'i Opavave ojoaju ndaipóriramo mba'eve ofaltáva.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tairenda</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Mboyvegua</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Upeigua</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tairenda</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ndaipóri ko PC-pe)</value></data>
   <data name="Automation_Export_Head_Format" xml:space="preserve"><value>PadForge Tembiapo: {0} jehenói, itujavéva ypy. Jehenói ohasa va'ekue mboyve: {1}.</value></data>
   <data name="Automation_Export_Head_One_Format" xml:space="preserve"><value>PadForge Tembiapo: {0} jehenói. Jehenói ohasa va'ekue mboyve: {1}.</value></data>
   <data name="Extras_Automation_ActivityDropped_Format" xml:space="preserve"><value>{0:N0} jehenói itujavéva oho. Tembiapo oñongatu umi {1:N0} ipyahuvéva.</value></data>

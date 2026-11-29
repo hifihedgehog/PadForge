@@ -931,6 +931,7 @@
   <data name="Menu_Name" xml:space="preserve"><value>Pangaran kan menu</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Sukol</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Magdugang nin cell</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Tunga</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Mayo</value></data>
   <data name="Dashboard_MenuOverlay" xml:space="preserve"><value>Overlay kan menu</value></data>
@@ -1268,6 +1269,7 @@
   <data name="Common_Rename" xml:space="preserve"><value>Ribayan an pangaran</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Bagong menu</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Hal-on an huring cell</value></data>
+  <data name="Menu_EditCell" xml:space="preserve"><value>I-edit an cell</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Pangaran</value></data>
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Aksyon</value></data>
   <data name="Menu_Cell_Icon" xml:space="preserve"><value>Icon</value></data>
@@ -1588,6 +1590,24 @@
   <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Bukas o patay an mga controller</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Inililista kan screen an mga naka-map na device na dai nakakonektar, sa mga pangaran na ipinapahiling kan pahina na Mga device, asin sinasabi kaini an Gabos nakakonektar kun mayong nawawara.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Inililista kan overlay an mga naka-map na device na dai nakakonektar, sa mga pangaran na ipinapahiling kan pahina na Mga device, asin sinasabi kaini an Gabos nakakonektar kun mayong nawawara.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipahiling o itago</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sunod</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset an kontrol</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset an layout</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga kontrol kan keyboard</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>I-map an gabos</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Na-record na an gabos na kontrol kan keyboard.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset an mga kontrol kan keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>I-reset an {0} sa {1}</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (mayo sa PC na ini)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pahina nin mga simbolo</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset an pahina nin mga simbolo</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (mayo sa slot na ini)</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Patay. Mayong programang makakaabot sa PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} asin {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -5953,6 +5953,82 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>تۆماری کێشە</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>دەستپێکردن یان وەستاندنی تۆمارکردن</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>نیشانەکردنی تۆمارەکە</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>تەختەکلیل</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>هۆتبار</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>پیشاندان یان شاردنەوە</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>شریتەکە پیشان دەدات، و لە داگرتنی دواتردا دەیشارێتەوە. شریتێک کە بەم شێوەیە شاردرابێتەوە جاری داهاتوو لەسەر خانەی ناوەڕاستی دەکرێتەوە.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>پێشوو</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>خانەی لای چەپ هەڵدەبژێرێت، و ئەو خانانە تێدەپەڕێنێت کە هیچیان بۆ دانەنراوە.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>دواتر</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>خانەی لای ڕاست هەڵدەبژێرێت، و ئەو خانانە تێدەپەڕێنێت کە هیچیان بۆ دانەنراوە.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>جێبەجێکردن</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>خانە هەڵبژێردراوەکە جێبەجێ دەکات، بەو شێوەیەی «دۆخی جێبەجێکردن» دیاری دەکات.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«پیشاندان یان شاردنەوە» ڕیزێک خانە پیشان دەدات، «پێشوو» و «دواتر» بە درێژاییدا هەنگاو دەنێن، و «جێبەجێکردن» خانە هەڵبژێردراوەکە جێبەجێ دەکات. کۆنترۆڵێک کە بەتاڵ بهێڵرێتەوە ئاراستەیەکی «دەکرێتەوە بە» وەردەگرێت: خوارەوە، چەپ، ڕاست یان سەرەوە.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>گەڕانەوە بۆ سەرەتا</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>هەنگاونان لە دوای دوایین خانە دەچێتە سەر یەکەمین خانە، و بە پێچەوانەشەوە. کاتێک کوژاوەیە، هەڵبژاردنەکە لە هەر دوو سەرەکەدا دەوەستێت.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>شاردنەوە دوای جێبەجێکردن</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«جێبەجێکردن» شریتەکە دەشارێتەوە. کاتێک کوژاوەیە، شریتەکە پیشان دەدرێت و هەمان خانە دەتوانێت دووبارە جێبەجێ بکرێت.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>گەڕانەوە بۆ ناوەڕاست هەموو جارێک</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>لەکاتێکدا شریتەکە شاردراوەتەوە، هەڵبژاردنەکە دەگەڕێتەوە بۆ خانەی ناوەڕاست. کاتێک کوژاوەیە، شریتێک کە «جێبەجێکردن» شاردبێتیەوە لەسەر ئەو خانەیە دەکرێتەوە کە جێبەجێی کردبوو.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>گەڕاندنەوەی کۆنترۆڵ</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«جێبەجێکردن» خانە هەڵبژێردراوەکە دادەگرێت و ڕایدەگرێت تا «جێبەجێکردن» ڕاگیرابێت. کاتێک «شاردنەوە دوای جێبەجێکردن» چالاکە، داگرتنەکە لێدانێکی کورتە.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>خانە هەڵبژێردراوەکە یەک جار، وەک لێدانێکی کورت، جێبەجێ دەبێت کاتێک «جێبەجێکردن» بەردەدرێت. کاتێک «شاردنەوە دوای جێبەجێکردن» چالاکە، هەر کە «جێبەجێکردن» شریتەکە بشارێتەوە جێبەجێ دەبێت.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>خانەیەک یەک جار، وەک لێدانێکی کورت، جێبەجێ دەبێت کاتێک «جێبەجێکردن» شریتەکە دەشارێتەوە و «شاردنەوە دوای جێبەجێکردن» چالاکە. کاتێک «گەڕانەوە بۆ ناوەڕاست هەموو جارێک» چالاکە، خانەی ناوەڕاست ئەو خانەیەیە کە جێبەجێ دەبێت.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>خانە هەڵبژێردراوەکە تەواوی ئەو ماوەیە ڕادەگیرێت کە شریتەکە پیشان دەدرێت. هەنگاونان خانەیەک بەردەدات و خانەی دواتر ڕادەگرێت.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«ئەڵقەی بازنەیی»، «تۆڕی دەستلێدان» و «هۆتبار» کردارەکانی خانەکانیان جێبەجێ دەکەن. «تەختەکلیل» کلیلەکانی ئەو ڕیزبەندییەی Windows دەنووسێت کە بەکاردێت.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>ڕیزبەندی</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>تەختەکلیلەکە چۆن کلیلەکانی ڕیز دەکات و کۆنترۆڵەرێک چۆن هەڵیاندەبژێرێت.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>یەک دیارکەر، کە بە ستیکێک یان چوار تێخراو دەجووڵێنرێت، ئەو ڕیزبەندییەی Windows، Xbox و Steam بەکاری دەهێنن.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>هەر نیوەیەکی تەختەکلیلەکە تێخراوی ئاڕاستەکردن و تێخراوی نووسینی تایبەت بە خۆی هەیە.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>گەڕاندنەوەی ڕیزبەندی</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>دەکرێتەوە بە</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. هەمان تێخراو تەختەکلیلەکە دادەخات، مەگەر کۆنترۆڵێکی تەختەکلیل ئەویش بەکار بهێنێت. بەتاڵ واتە هیچ تێخراوێک نایکاتەوە.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>گەڕاندنەوەی «دەکرێتەوە بە»</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>کردنەوە کاتێک سندوقێکی دەق هەڵدەبژێردرێت</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>لە بەرنامەکانی Windows و وێبگەڕەکاندا، بێ دوگمە. یارییەکان سندوقی دەقی خۆیان دەکێشن، بۆیە لە یارییەکدا بە تێخراوەکەی سەرەوە دەکرێتەوە، یان بە چینەکەی کاتێک «چین مێنیوەکە کراوە ڕادەگرێت» چالاکە.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>پادی ئاراستە</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>دوگمە سەرەکییەکان</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>کۆنترۆڵەکانی تەختەکلیل</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>ڕیزبەندی {0}، کۆنترۆڵەکان: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>لە کۆنترۆڵەرە فیزیکییە دراوەکانی ئەم شوێنە دەخوێنرێتەوە. هەر کۆنترۆڵێک دوگمەیەک، ئاراستەیەکی تەوەر، POV، تاچپادێک، یان دوو تێخراو کە پێکەوە ڕاگیرابن وەردەگرێت، لەسەر هەر یەکێک لەو کۆنترۆڵەرانە. تەوەرێک لە «ناوچەی مردووی تەوەر بۆ دوگمە»ی خۆیدا کلیلێک دادەگرێت. جووڵەکانی تاچپاد و خانەکانی مێنیو دەوەستن لەکاتێکدا تەختەکلیلەکە کۆنترۆڵەرەکە وەستاو ڕادەگرێت، بۆیە تەنها «دەکرێتەوە بە» وەریاندەگرێت. کلیک لە دوگمەیەکی تۆمارکردن بکە و تێخراوەکە دابگرە، یان تێخراوێک ڕابگرە و دووەمێک دابگرە بۆ ئەوەی هەردووکیان پێکەوە تۆمار بکرێن. «بەستنەوەی هەموو» بە ڕیز تۆماریان دەکات.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>بەستنەوەی هەموو</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>هەموو کۆنترۆڵەکانی ڕیزبەندییەکە بە ڕیز تۆمار دەکات. هێڵی دۆخ ناوی ئەو کۆنترۆڵە دەڵێت کە دەبێت تێخراوێکی بۆ دابگریت.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>تێخراوەکە بۆ {0} دابگرە ({1} لە {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>هەموو کۆنترۆڵەکانی تەختەکلیل تۆمار کراون.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>گەڕاندنەوەی کۆنترۆڵەکانی تەختەکلیل</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>گەڕاندنەوەی {0} بۆ {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>تێخراوێک لەسەر هەر ئامێرێکی دراو بەم شوێنە دابگرە</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>تەختەکلیل</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>نووسین لە ڕێگەی</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«تێخستنی Windows» هەر کلیلێک لە ڕێگەی Windows ەوە دەنووسێت، و بەرنامەکان دەتوانن بزانن کە لە نەرمەکاڵاوە هاتووە. تەختەکلیلی شوێنێکی «تەختەکلیل + ماوس» بەو شێوەیە دەینووسێت کە ڕێکخستنی «تەختەکلیل»ی ئەو شوێنە دیاری دەکات. تەختەکلیلێکی مەجازیی HIDMaestro وەک ئەو مۆدێلەی تەختەکلیل دەینووسێت، کە بەرنامەکان وەک ڕەقەکاڵا دەیبینن. مێنیوی تەختەکلیل خۆی ئەو تەختەکلیلە دروست دەکات، بۆیە پێویستی بە شوێنی «تەختەکلیل + ماوس» نییە. کلیلێک کە تەختەکلیلە هەڵبژێردراوەکە نییەتی، و هێمایەک کە هیچ کلیلێک نایینووسێت، هێشتا لە ڕێگەی «تێخستنی Windows»ەوە دەڕۆن.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>هەمان تەختەکلیلی {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>تەختەکلیلی شوێنێک کە ئیتر «تەختەکلیل + ماوس» نییە</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (لەسەر ئەم کۆمپیوتەرە نییە)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>گەڕاندنەوەی «نووسین لە ڕێگەی»</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ڕیزی فەنکشن</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc، F1 تا F12 و Delete. کلیلی Fn لەسەر تەختەکلیلەکە ئەویش دەیگۆڕێت.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>پێشنیاری وشە</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>لە پێشبینیکردنی دەقی Windows ەوە، بۆ ئەو زمانانەی لە Windows دا دامەزراون.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>پەڕەی هێماکان</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>ئەو هێمایانەی لەسەر پەڕەی هێماکانی تەختەکلیلەکەن. وەک هێمای Unicode دەنووسرێن.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>گەڕاندنەوەی پەڕەی هێماکان</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ئەو ڕیزانەی هەموو مێنیوێک پێشتر هەیەتی. ڕاکێشانی شریتی سەرەوەی تەختەکلیلەکە یان دەسکی گۆشەکەی، یان ڕاگرتنی «جووڵاندنی تەختەکلیل»، ئەوانیش دیاری دەکات.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>کاتی کردنەوە</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ئەو داگرتنەی «دەکرێتەوە بە» کە تەختەکلیلەکە دەکاتەوە یان دادەخات. بەستنەوەکانی Long Press و Double Press ی Steam وەک «لە کاتی داگرتنی درێژدا» و «لە کاتی دوو جار داگرتندا» هاوردە دەکرێن، بۆیە داگرتنێکی کورتی هەمان تێخراو بەستنەوەی خۆی دەپارێزێت.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>گەڕاندنەوەی «کاتی کردنەوە»</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» بە ئەندازەی ماوەی ڕاگرتن ڕاگیرا. داگرتنێکی کورتتر هیچ ناکات.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» دوو جار لە ناو ماوەی داگرتندا دادەگیرێت.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>کۆنترۆڵێکی ئاڕاستەکردن چەند پاڵ بنرێت پێش ئەوەی دیارکەرەکە بجووڵێت. دوگمەیەک یان هەر تێخراوێکی تری دوو دۆخی دەستبەجێ دەیجووڵێنێت.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>ناوچەی مردووی تەوەر بۆ دوگمەی {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>تەوەرێک لەسەر هەر ئامێرێکی دراو بەم شوێنە بجووڵێنە</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (لەسەر ئەم شوێنە نییە)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات هەر کە «دەکرێتەوە بە» دادەگیرێت.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» بەردەدرێت.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە لەکاتێکدا «دەکرێتەوە بە» ڕاگیراوە، و دایدەخات کاتێک ئەو داگرتنە بەردەدرێت.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» پێش تەواوبوونی ماوەی ڕاگرتن بەردەدرێت. داگرتنێکی درێژتر هیچ ناکات.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» سێ جار لە ناو ماوەی داگرتندا دادەگیرێت.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک ماوەی داگرتن دوای یەک داگرتنی «دەکرێتەوە بە» کۆتایی دێت. داگرتنی دووەم لە ناو ماوەکەدا هەڵیدەوەشێنێتەوە.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. «کاتی کردنەوە» دیاری دەکات داگرتنەکەی چۆن مێنیوەکە دەکاتەوە و دادەخات، و ئینجا «جووڵاندن بە» تەنها دیارکەرەکە دەجووڵێنێت. بەتاڵ واتە «جووڵاندن بە» مێنیوەکە دەکاتەوە.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ئۆڤەرلەیەکە ئەو ئامێرە بەستراوانە ڕیز دەکات کە پەیوەست نین، بەو ناوانەی پەڕەی ئامێرەکان پیشانیان دەدات، و کاتێک هیچیان ون نەبێت دەڵێت «هەموو پەیوەستن».</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>داخراوە. هیچ بەرنامەیەک ناتوانێت بگاتە PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} و {1}</value></data>
@@ -6292,4 +6368,13 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>پاڵنانی {0} مێنیوەکە دەکاتەوە</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>داگرتنی {0} مێنیوەکە دەکاتەوە</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>دەستلێدان لە {0} مێنیوەکە دەکاتەوە</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ئەو داگرتنەی «دەکرێتەوە بە» کە مێنیوەکە دەکاتەوە یان دادەخات.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات هەر کە «دەکرێتەوە بە» دادەگیرێت.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» بەردەدرێت.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە لەکاتێکدا «دەکرێتەوە بە» ڕاگیراوە، و دایدەخات کاتێک ئەو داگرتنە بەردەدرێت.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» بە ئەندازەی ماوەی ڕاگرتن ڕاگیرا. داگرتنێکی کورتتر هیچ ناکات.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» پێش تەواوبوونی ماوەی ڕاگرتن بەردەدرێت. داگرتنێکی درێژتر هیچ ناکات.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» دوو جار لە ناو ماوەی داگرتندا دادەگیرێت.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» سێ جار لە ناو ماوەی داگرتندا دادەگیرێت.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک ماوەی داگرتن دوای یەک داگرتنی «دەکرێتەوە بە» کۆتایی دێت. داگرتنی دووەم لە ناو ماوەکەدا هەڵیدەوەشێنێتەوە.</value></data>
 </root>

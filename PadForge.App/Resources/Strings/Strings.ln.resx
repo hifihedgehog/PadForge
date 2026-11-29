@@ -639,6 +639,7 @@
   <data name="Pad_KeepAwake_Deflection_Label" xml:space="preserve"><value>Inclinaison</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Kozongisa inclinaison</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Kozongisa style</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Kozongisa Steer With</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Kozongisa clic</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Kozongisa sensibilité</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Kozongisa zone morte</value></data>
@@ -1517,6 +1518,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="MacroAction_ToggleVcButton_Format" xml:space="preserve"><value>Basculer {0}</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Nkombo ya menu</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Kofungola</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stick ya lobɔkɔ ya mwasi</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Stick ya lobɔkɔ ya mobali</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Pavé tactile {0}</value></data>
@@ -2028,6 +2030,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Kolongola case ya nsuka</value></data>
   <data name="Menu_EditCell" xml:space="preserve"><value>Kobongola case</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Nkombo</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Mosala</value></data>
   <data name="Menu_Cell_Icon" xml:space="preserve"><value>Icône</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Appareil oyo</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Manette mobimba</value></data>
@@ -2374,6 +2377,41 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Kotia elembo na enregistrement</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Écran elakisaka ba appareil oyo ezali na assignation mpe ekangani te, na ba nkombo oyo lokasa Ba appareil elakisaka, mpe elobaka Nyonso ekangani ntango moko te ezangi.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay elakisaka ba appareil oyo ezali na assignation mpe ekangani te, na ba nkombo oyo lokasa Ba appareil elakisaka, mpe elobaka Nyonso ekangani ntango moko te ezangi.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Clavier</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Kolakisa to kobomba</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Elakisaka barre, mpe ebombaka yango na kofina oyo elandi. Barre oyo ebombami boye ekofungwama na case ya katikati mbala ekoya.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Oyo eleki</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Eponaka case ya lobɔkɔ ya mwasi, eleki bacase oyo ezali na eloko te.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Oyo elandi</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Eponaka case ya lobɔkɔ ya mobali, eleki bacase oyo ezali na eloko te.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Kozonga na katikati mbala nyonso</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Kozongisa Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Kofungola ntango esika ya kokoma eponami</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Kozongisa {0} na {1}</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Clavier</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Clavier ndenge moko na {0}</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ezali na PC oyo te)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Lokasa ya bilembo</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Bilembo oyo ezali na lokasa ya bilembo ya clavier. Ekomamaka lokola bilembo ya Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Kozongisa lokasa ya bilembo</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Efungolaka to ekangaka clavier soki Opens With esimbami tii ntango ya kosimba esili. Kofina ya mokuse esalaka eloko te.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Efungolaka to ekangaka clavier ntango Opens With efinami mbala mibale na kati ya ntango ya kofina.</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ezali na esika oyo te)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Efungolaka to ekangaka clavier kaka ntango Opens With efinami.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Efungolaka to ekangaka clavier ntango Opens With etikami.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Efungolaka clavier ntango Opens With esimbami, mpe ekangaka yango ntango otiki kofina.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Efungolaka to ekangaka clavier ntango Opens With etikami liboso ntango ya kosimba esila. Kofina ya molai esalaka eloko te.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Efungolaka to ekangaka clavier ntango Opens With efinami mbala misato na kati ya ntango ya kofina.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Kotinda {0} efungolaka menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Kofina {0} efungolaka menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kofina ya Opens With oyo efungolaka to ekangaka menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Efungolaka to ekangaka menu kaka ntango Opens With efinami.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Efungolaka to ekangaka menu ntango Opens With etikami.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Efungolaka menu ntango Opens With esimbami, mpe ekangaka yango ntango otiki kofina.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Efungolaka to ekangaka menu soki Opens With esimbami tii ntango ya kosimba esili. Kofina ya mokuse esalaka eloko te.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Efungolaka to ekangaka menu ntango Opens With etikami liboso ntango ya kosimba esila. Kofina ya molai esalaka eloko te.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Efungolaka to ekangaka menu ntango Opens With efinami mbala mibale na kati ya ntango ya kofina.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Efungolaka to ekangaka menu ntango Opens With efinami mbala misato na kati ya ntango ya kofina.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Ezimi. Programme moko te ekoki kokoma na PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} mpe {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

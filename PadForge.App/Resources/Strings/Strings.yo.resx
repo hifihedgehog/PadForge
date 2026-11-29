@@ -2750,4 +2750,33 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Yí pad padà</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Pad tó kàn</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad tó ṣáájú</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Pátákó ìtẹ̀wé</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Fi hàn tàbí fi pamọ́</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Èyí tó ṣáájú</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ó ń yan sẹ́ẹ̀lì tó wà ní apá òsì, ó sì ń fo àwọn sẹ́ẹ̀lì tí a kò ṣètò nǹkankan sí.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Èyí tó kàn</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ó ń yan sẹ́ẹ̀lì tó wà ní apá ọ̀tún, ó sì ń fo àwọn sẹ́ẹ̀lì tí a kò ṣètò nǹkankan sí.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ṣí nígbà tí a bá yan àpótí ọ̀rọ̀</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Àwọn bọ́tìnnì iwájú</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Àwọn ìdarí pátákó ìtẹ̀wé</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Gbogbo ìdarí pátákó ìtẹ̀wé ni a ti gbà sílẹ̀.</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Pátákó ìtẹ̀wé</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Pátákó ìtẹ̀wé kan náà pẹ̀lú {0}</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (kò sí lórí kọ̀ǹpútà yìí)</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Àwọn àbá ọ̀rọ̀</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Ó ń ṣí pátákó ìtẹ̀wé tàbí pa á dé nígbà tí a bá tẹ Opens With lẹ́ẹ̀mejì láàrin àkókò títẹ̀.</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (kò sí lórí àyè yìí)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Ó ń ṣí pátákó ìtẹ̀wé tàbí pa á dé ní kété tí a bá tẹ Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Ó ń ṣí pátákó ìtẹ̀wé tàbí pa á dé nígbà tí a bá fi Opens With sílẹ̀.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ó ń ṣí pátákó ìtẹ̀wé nígbà tí a bá di Opens With mú, ó sì ń pa á dé nígbà tí a bá fi sílẹ̀.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ó ń ṣí pátákó ìtẹ̀wé tàbí pa á dé nígbà tí a bá tẹ Opens With lẹ́ẹ̀mẹ́ta láàrin àkókò títẹ̀.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Títì {0} ń ṣí àkójọ àṣàyàn</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Títẹ̀ {0} ń ṣí àkójọ àṣàyàn</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Fífọwọ́kan {0} ń ṣí àkójọ àṣàyàn</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Títẹ̀ Opens With tí ó ń ṣí àkójọ àṣàyàn tàbí tí ó ń pa á dé.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé ní kété tí a bá tẹ Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé nígbà tí a bá fi Opens With sílẹ̀.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn nígbà tí a bá di Opens With mú, ó sì ń pa á dé nígbà tí a bá fi sílẹ̀.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé nígbà tí a bá tẹ Opens With lẹ́ẹ̀mejì láàrin àkókò títẹ̀.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé nígbà tí a bá tẹ Opens With lẹ́ẹ̀mẹ́ta láàrin àkókò títẹ̀.</value></data>
 </root>

@@ -5956,6 +5956,83 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Problemos įrašymas</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Pradėti arba sustabdyti įrašymą</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Pažymėti įrašą</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Klaviatūra</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Greitųjų veiksmų juosta</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Rodyti arba slėpti</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Parodo juostą, o kitą kartą paspaudus ją paslepia. Taip paslėpta juosta kitą kartą atsidaro ties viduriniu langeliu.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ankstesnis</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Pasirenka langelį kairėje, praleisdamas langelius, kuriuose nieko nenustatyta.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Kitas</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Pasirenka langelį dešinėje, praleisdamas langelius, kuriuose nieko nenustatyta.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Paleisti</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Paleidžia pasirinktą langelį pagal tai, ką nurodo „Suveikimo režimas“.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>„Rodyti arba slėpti“ iškviečia langelių eilę, „Ankstesnis“ ir „Kitas“ juda per ją, o „Paleisti“ paleidžia pasirinktą langelį. Tuščias valdiklis perima „Atidaroma su“ kryptį: žemyn, kairėn, dešinėn arba aukštyn.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Sukti ratu</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Peržengus paskutinį langelį pereinama prie pirmojo ir atvirkščiai. Išjungus, pasirinkimas sustoja abiejuose galuose.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Slėpti po suveikimo</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Paleidus juosta paslepiama. Išjungus, juosta lieka, o tą patį langelį galima paleisti dar kartą.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Kaskart grąžinti į centrą</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Kol juosta paslėpta, pasirinkimas grįžta prie vidurinio langelio. Išjungus, juosta, kurią paslėpė paleidimas, atsidaro ties langeliu, kuris buvo paleistas.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Nustatyti valdiklį iš naujo</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Paleidimas paspaudžia pasirinktą langelį ir laiko jį, kol laikomas „Paleisti“. Įjungus „Slėpti po suveikimo“, paspaudimas būna trumpas bakstelėjimas.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Pasirinktas langelis suveikia vieną kartą, kaip trumpas bakstelėjimas, kai atleidžiamas „Paleisti“. Įjungus „Slėpti po suveikimo“, jis suveikia tą akimirką, kai „Paleisti“ paslepia juostą.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Langelis suveikia vieną kartą, kaip trumpas bakstelėjimas, kai „Paleisti“ paslepia juostą ir įjungta „Slėpti po suveikimo“. Įjungus „Kaskart grąžinti į centrą“, suveikia vidurinis langelis.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Pasirinktas langelis laikomas visą laiką, kol juosta rodoma. Pereinant vienas langelis paleidžiamas, o kitas laikomas.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>„Radialinis žiedas“, „Lietimo tinklelis“ ir „Greitųjų veiksmų juosta“ paleidžia savo langelių veiksmus. Klaviatūra rašo naudojamo Windows išdėstymo klavišus.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Išdėstymas</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kaip klaviatūra išdėsto klavišus ir kaip valdiklis juos parenka.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Vienas pažymėjimas, valdomas svirtele arba keturiomis įvestimis, kaip Windows, Xbox ir Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kiekviena klaviatūros pusė turi savo valdymo įvestį ir savo rašymo įvestį.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ratukas: pasirenkama viena iš aštuonių grupių, tada vienas iš keturių jos ženklų.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Nustatyti išdėstymą iš naujo</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Atidaroma su</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. Ta pati įvestis klaviatūrą ir uždaro, nebent ją naudoja ir klaviatūros valdiklis. Tuščia reiškia, kad jokia įvestis jos neatidaro.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Nustatyti „Atidaroma su“ iš naujo</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atidaryti pasirinkus teksto lauką</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows programose ir naršyklėse, be mygtuko. Žaidimai patys piešia savo teksto laukus, todėl žaidime ji atsidaro naudojant aukščiau nurodytą įvestį arba savo sluoksniu, kai įjungta „Sluoksnis laiko meniu atidarytą“.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Kryptinis klavišas</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Veiksmo mygtukai</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Klaviatūros valdikliai</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} išdėstymas, valdiklių: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Skaitoma iš šiam lizdui priskirtų fizinių valdiklių. Kiekvienam valdikliui galima priskirti mygtuką, ašies kryptį, kryptinį jungiklį, jutiklinį skydelį arba dvi kartu laikomas įvestis iš bet kurio jų. Ašis paspaudžia klavišą ties savo „Ašies į mygtuką nejautros zona“. Kol klaviatūra laiko valdiklį ramybės būsenoje, gestai ir meniu langeliai nustoja veikti, todėl juos priima tik „Atidaroma su“. Spustelėkite įrašymo mygtuką ir paspauskite įvestį arba laikykite vieną įvestį ir paspauskite antrą, kad gautumėte derinį. „Priskirti viską“ įrašo juos iš eilės.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Priskirti viską</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Iš eilės įrašo kiekvieną išdėstymo valdiklį. Būsenos eilutėje nurodoma, kuriam valdikliui paspausti įvestį.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Paspauskite įvestį: {0} ({1} iš {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Visi klaviatūros valdikliai įrašyti.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Nustatyti klaviatūros valdiklius iš naujo</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} nustatyti iš naujo į {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Paspauskite įvestį bet kuriame šiam lizdui priskirtame įrenginyje</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Klaviatūra</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Rašoma per</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>„Windows įvestis“ rašo kiekvieną klavišą per Windows, o programos gali atpažinti, kad jis atėjo iš programinės įrangos. Lizdo „Klaviatūra + pelė“ klaviatūra rašo taip, kaip nustato to lizdo klaviatūros nustatymas. Virtuali HIDMaestro klaviatūra rašo kaip to modelio klaviatūra, kurią programos mato kaip aparatinę įrangą. Klaviatūros meniu ją sukuria pats, todėl lizdo „Klaviatūra + pelė“ nereikia. Klavišas, kurio pasirinkta klaviatūra neturi, ir ženklas, kurio nerašo joks klavišas, vis tiek siunčiami per „Windows įvestį“.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Ta pati klaviatūra kaip {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Lizdo, kuris nebėra „Klaviatūra + pelė“, klaviatūra</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (šiame kompiuteryje nėra)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Nustatyti „Rašoma per“ iš naujo</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Funkcinių klavišų eilė</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 iki F12 ir Delete. Ją perjungia ir klaviatūros klavišas Fn.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Žodžių pasiūlymai</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Iš Windows teksto numatymo, Windows įdiegtoms kalboms.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Simbolių puslapis</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ženklai klaviatūros simbolių puslapyje. Jie rašomi kaip Unicode ženklai.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Nustatyti simbolių puslapį iš naujo</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Eilutės, kurias turi kiekvienas meniu. Jas nustato ir klaviatūros viršutinės juostos ar kampo rankenėlės tempimas, ir laikymas „Perkelti klaviatūrą“.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Atidarymo būdas</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>„Atidaroma su“ paspaudimas, kuris atidaro arba uždaro klaviatūrą. Steam paspaudimo ir dvigubo paspaudimo priskyrimai importuojami kaip „Ilgai paspaudus“ ir „Dukart paspaudus“, todėl trumpas tos pačios įvesties paspaudimas išlaiko savo priskyrimą.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Nustatyti „Atidarymo būdas“ iš naujo</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ palaikoma laikymo trukmę. Trumpesnis paspaudimas nieko nedaro.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ paspaudžiama du kartus per paspaudimų langą.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Kiek reikia pastumti valdymo valdiklį, kol pažymėjimas pasislenka. Mygtukas ar kita įjungimo ir išjungimo įvestis jį pajudina iš karto.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: ašies į mygtuką nejautros zona</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Pajudinkite ašį bet kuriame šiam lizdui priskirtame įrenginyje</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (šiame lizde nėra)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, vos paspaudus „Atidaroma su“.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ atleidžiama.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Atidaro klaviatūrą, kol laikoma „Atidaroma su“, ir uždaro, kai tas paspaudimas atleidžiamas.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ atleidžiama anksčiau nei laikymo trukmė. Ilgesnis paspaudimas nieko nedaro.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ paspaudžiama tris kartus per paspaudimų langą.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai paspaudimų langas baigiasi po vieno „Atidaroma su“ paspaudimo. Antras paspaudimas lange tai atšaukia.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. „Atidarymo būdas“ nusprendžia, kaip jos paspaudimas atidaro ir uždaro meniu, o „Valdyti su“ tada tik judina pažymėjimą. Tuščia reiškia, kad meniu atidaro „Valdyti su“.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Perdangoje išvardyti priskirti įrenginiai, kurie neprisijungę, tais pavadinimais, kuriuos rodo puslapis Įrenginiai, o kai nė vieno netrūksta, rodoma Visi prisijungę.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Išjungta. Jokia programa negali pasiekti „PadForge“.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ir {1}</value></data>
@@ -6295,4 +6372,13 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0}: pastūmus atidaromas meniu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0}: paspaudus atidaromas meniu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}: palietus atidaromas meniu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>„Atidaroma su“ paspaudimas, kuris atidaro arba uždaro meniu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, vos paspaudus „Atidaroma su“.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai „Atidaroma su“ atleidžiama.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Atidaro meniu, kol laikoma „Atidaroma su“, ir uždaro, kai tas paspaudimas atleidžiamas.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai „Atidaroma su“ palaikoma laikymo trukmę. Trumpesnis paspaudimas nieko nedaro.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai „Atidaroma su“ atleidžiama anksčiau nei laikymo trukmė. Ilgesnis paspaudimas nieko nedaro.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai „Atidaroma su“ paspaudžiama du kartus per paspaudimų langą.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai „Atidaroma su“ paspaudžiama tris kartus per paspaudimų langą.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai paspaudimų langas baigiasi po vieno „Atidaroma su“ paspaudimo. Antras paspaudimas lange tai atšaukia.</value></data>
 </root>

@@ -533,6 +533,7 @@
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Awan</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset ti Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>I-reset ti sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>I-reset ti deadzone</value></data>
   <data name="Pad_ResetAll" xml:space="preserve"><value>I-reset amin</value></data>
@@ -1676,6 +1677,18 @@
   <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>No naikeddeng ti DPI, ipakita met ti Mouse Travel ti travel-na iti sentimetro. Ti 0 ket kayatna a sawen a saan a naikeddeng.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ilista ti screen dagiti na-map a device a saan a nakakonekta, babaen kadagiti nagan nga ipakita ti panid a Dagiti device, ken ibagana ti Amin nakakonekta no awan ti mapukaw.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ilista ti overlay dagiti na-map a device a saan a nakakonekta, babaen kadagiti nagan nga ipakita ti panid a Dagiti device, ken ibagana ti Amin nakakonekta no awan ti mapukaw.</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita wenno ilemmeng</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sumaruno</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ti kontrol</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ti layout</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ti Opens With</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol ti keyboard</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Nairekord amin a kontrol ti keyboard.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset dagiti kontrol ti keyboard</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (awan iti daytoy a PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset ti Types Through</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>I-reset ti Opens On</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (awan iti daytoy a slot)</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Naiddep. Awan ti programa a makadanon iti PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ken {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

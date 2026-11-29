@@ -1189,6 +1189,8 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Qhipa celdata urquy</value></data>
   <data name="Menu_EditCell" xml:space="preserve"><value>Celdata allinchay</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Suti</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Ruway</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Ícono</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Chawpi</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Mana imapas</value></data>
   <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menú {0} celda {1}</value></data>
@@ -1949,6 +1951,16 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controlkuna hap'ichisqa utaq wañuchisqa</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Pantallaqa mana tinkisqa asignasqa dispositivokunata Dispositivokuna paginap rikuchisqan sutikunawan willan, mana mayqinpas pisiqtintaq Tukuy tinkisqa nin.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlayqa mana tinkisqa asignasqa dispositivokunata Dispositivokuna paginap rikuchisqan sutikunawan willan, mana mayqinpas pisiqtintaq Tukuy tinkisqa nin.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teclado</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Rikuchiy utaq pakay</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ñawpaqnin</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Qatiqnin</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Controlta ñawpaqman kutichiy</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Teclado</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (kay PC-pi mana kanchu)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Símbolokunap p'anqan</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Símbolokunap p'anqanta ñawpaqman kutichiy</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (kay ranurapi mana kanchu)</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Wañusqa. Mana ni mayqin programa PadForge nisqaman chayayta atinchu.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} hinallataq {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

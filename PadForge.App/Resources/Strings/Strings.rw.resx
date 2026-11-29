@@ -2131,6 +2131,29 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Search_Docs_Format" xml:space="preserve"><value>Shakisha “{0}” mu nyandiko</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Bikeneye kurebwa</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Mwandikisho</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Erekana cyangwa uhishe</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ikibanziriza</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Igikurikira</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Huza byose</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Mwandikisho</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Mwandikisho imwe n'iya {0}</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ntiri kuri iyi mudasobwa)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Urupapuro rw'ibimenyetso</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga mwandikisho iyo ukanze Opens With kabiri mu gihe cyagenwe.</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ntikiri kuri uyu mwanya)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga mwandikisho ukimara gukanda Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga mwandikisho iyo urekuye Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Bifungura mwandikisho igihe ukomeje gukanda Opens With, bikayifunga iyo urekuye.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga mwandikisho iyo ukanze Opens With gatatu mu gihe cyagenwe.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Gusunika {0} bifungura menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Gukanda {0} bifungura menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Gukora kuri {0} bifungura menu</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga menu ukimara gukanda Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga menu iyo urekuye Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Bifungura menu igihe ukomeje gukanda Opens With, bikayifunga iyo urekuye.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga menu iyo ukanze Opens With kabiri mu gihe cyagenwe.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga menu iyo ukanze Opens With gatatu mu gihe cyagenwe.</value></data>
   <data name="ProfileDialog_NewDescription" xml:space="preserve"><value>Utangira nta kontorola. Ufunguka ubwawo iyo umwe mu mikino yawo uri imbere.</value></data>
   <data name="ProfileDialog_AddRunningGame" xml:space="preserve"><value>Ongeraho umukino urimo gukora</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Nta rindi dirishya rifunguye ryabonetse.</value></data>

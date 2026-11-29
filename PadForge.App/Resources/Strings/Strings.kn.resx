@@ -5924,6 +5924,83 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>ಸಮಸ್ಯೆ ರೆಕಾರ್ಡಿಂಗ್</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ ಅಥವಾ ನಿಲ್ಲಿಸಿ</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಗುರುತು ಹಾಕಿ</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ಹಾಟ್‌ಬಾರ್</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>ಬಾರ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ, ಮುಂದಿನ ಒತ್ತುವಿಕೆಯಲ್ಲಿ ಮರೆಮಾಡುತ್ತದೆ. ಹೀಗೆ ಮರೆಮಾಡಿದ ಬಾರ್ ಮುಂದಿನ ಬಾರಿ ತನ್ನ ಮಧ್ಯದ ಕೋಶದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>ಹಿಂದಿನದು</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>ಎಡಭಾಗದ ಕೋಶವನ್ನು ಆರಿಸುತ್ತದೆ, ಏನೂ ಹೊಂದಿಸದ ಕೋಶಗಳನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>ಮುಂದಿನದು</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>ಬಲಭಾಗದ ಕೋಶವನ್ನು ಆರಿಸುತ್ತದೆ, ಏನೂ ಹೊಂದಿಸದ ಕೋಶಗಳನ್ನು ಬಿಟ್ಟುಬಿಡುತ್ತದೆ.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>ನಡೆಸಿ</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>ನಡೆಸುವ ಮೋಡ್ ಹೇಳಿದಂತೆ ಆಯ್ದ ಕೋಶವನ್ನು ನಡೆಸುತ್ತದೆ.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>ತೋರಿಸಿ ಅಥವಾ ಮರೆಮಾಡಿ ಕೋಶಗಳ ಸಾಲನ್ನು ತರುತ್ತದೆ, ಹಿಂದಿನದು ಮತ್ತು ಮುಂದಿನದು ಅದರ ಉದ್ದಕ್ಕೂ ಸಾಗುತ್ತವೆ, ನಡೆಸಿ ಆಯ್ದ ಕೋಶವನ್ನು ನಡೆಸುತ್ತದೆ. ಖಾಲಿ ಬಿಟ್ಟ ನಿಯಂತ್ರಣ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ದಿಕ್ಕನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ: ಕೆಳಗೆ, ಎಡ, ಬಲ ಅಥವಾ ಮೇಲೆ.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>ಸುತ್ತುವರಿಯಲಿ</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>ಕೊನೆಯ ಕೋಶವನ್ನು ದಾಟಿ ಹೋದರೆ ಮೊದಲನೆಯದಕ್ಕೆ ಹೋಗುತ್ತದೆ, ಹಿಂದಕ್ಕೂ ಹಾಗೆಯೇ. ಆಫ್ ಆಗಿದ್ದರೆ ಆಯ್ಕೆ ಯಾವುದೇ ತುದಿಯಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>ನಡೆಸಿದ ನಂತರ ಮರೆಮಾಡಿ</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>ನಡೆಸಿ ಬಾರ್ ಅನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಆಫ್ ಆಗಿದ್ದರೆ ಬಾರ್ ಹಾಗೆಯೇ ಇರುತ್ತದೆ ಮತ್ತು ಅದೇ ಕೋಶವನ್ನು ಮತ್ತೆ ನಡೆಸಬಹುದು.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>ಪ್ರತಿ ಬಾರಿ ಮರುಕೇಂದ್ರೀಕರಿಸಿ</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>ಬಾರ್ ಮರೆಯಾಗಿರುವಾಗ ಆಯ್ಕೆ ಮಧ್ಯದ ಕೋಶಕ್ಕೆ ಮರಳುತ್ತದೆ. ಆಫ್ ಆಗಿದ್ದರೆ, ನಡೆಸಿ ಮರೆಮಾಡಿದ ಬಾರ್ ತಾನು ನಡೆಸಿದ ಕೋಶದಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>ನಿಯಂತ್ರಣ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>ನಡೆಸಿ ಆಯ್ದ ಕೋಶವನ್ನು ಒತ್ತಿ, ನಡೆಸಿ ಹಿಡಿದಿರುವವರೆಗೆ ಅದನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ. ನಡೆಸಿದ ನಂತರ ಮರೆಮಾಡಿ ಆನ್ ಇದ್ದರೆ, ಒತ್ತುವಿಕೆ ಒಂದು ಚಿಕ್ಕ ಟ್ಯಾಪ್ ಆಗಿರುತ್ತದೆ.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>ನಡೆಸಿ ಬಿಟ್ಟಾಗ ಆಯ್ದ ಕೋಶ ಒಂದು ಚಿಕ್ಕ ಟ್ಯಾಪ್ ಆಗಿ ಒಮ್ಮೆ ನಡೆಯುತ್ತದೆ. ನಡೆಸಿದ ನಂತರ ಮರೆಮಾಡಿ ಆನ್ ಇದ್ದರೆ, ನಡೆಸಿ ಬಾರ್ ಅನ್ನು ಮರೆಮಾಡಿದ ಕ್ಷಣವೇ ಅದು ನಡೆಯುತ್ತದೆ.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>ನಡೆಸಿದ ನಂತರ ಮರೆಮಾಡಿ ಆನ್ ಇರುವಾಗ ನಡೆಸಿ ಬಾರ್ ಅನ್ನು ಮರೆಮಾಡಿದರೆ, ಒಂದು ಕೋಶ ಚಿಕ್ಕ ಟ್ಯಾಪ್ ಆಗಿ ಒಮ್ಮೆ ನಡೆಯುತ್ತದೆ. ಪ್ರತಿ ಬಾರಿ ಮರುಕೇಂದ್ರೀಕರಿಸಿ ಆನ್ ಇದ್ದರೆ, ನಡೆಯುವುದು ಮಧ್ಯದ ಕೋಶ.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>ಬಾರ್ ತೋರುತ್ತಿರುವ ಎಲ್ಲಾ ಸಮಯ ಆಯ್ದ ಕೋಶವನ್ನು ಹಿಡಿದಿಡಲಾಗುತ್ತದೆ. ಹೆಜ್ಜೆ ಹಾಕಿದಾಗ ಒಂದು ಕೋಶ ಬಿಡುಗಡೆಯಾಗಿ ಮುಂದಿನದನ್ನು ಹಿಡಿದಿಡಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>ರೇಡಿಯಲ್ ರಿಂಗ್, ಟಚ್ ಗ್ರಿಡ್ ಮತ್ತು ಹಾಟ್‌ಬಾರ್ ತಮ್ಮ ಕೋಶಗಳ ಕ್ರಿಯೆಗಳನ್ನು ನಡೆಸುತ್ತವೆ. ಕೀಬೋರ್ಡ್ ಬಳಕೆಯಲ್ಲಿರುವ Windows ಲೇಔಟ್‌ನ ಕೀಗಳನ್ನು ಟೈಪ್ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>ಲೇಔಟ್</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ತನ್ನ ಕೀಗಳನ್ನು ಹೇಗೆ ಜೋಡಿಸುತ್ತದೆ ಮತ್ತು ಕಂಟ್ರೋಲರ್ ಅವುಗಳನ್ನು ಹೇಗೆ ಆರಿಸುತ್ತದೆ.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಅಥವಾ ನಾಲ್ಕು ಇನ್‌ಪುಟ್‌ಗಳಿಂದ ಚಲಿಸುವ ಒಂದೇ ಹೈಲೈಟ್, Windows, Xbox ಮತ್ತು Steam ಬಳಸುವ ಲೇಔಟ್.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್‌ನ ಪ್ರತಿ ಅರ್ಧಕ್ಕೂ ತನ್ನದೇ ನಿರ್ದೇಶನ ಇನ್‌ಪುಟ್ ಮತ್ತು ತನ್ನದೇ ಟೈಪ್ ಇನ್‌ಪುಟ್ ಇರುತ್ತದೆ.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ಡೈಸಿ ವೀಲ್: ಎಂಟು ಗುಂಪುಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಿ, ನಂತರ ಅದರ ನಾಲ್ಕು ಅಕ್ಷರಗಳಲ್ಲಿ ಒಂದನ್ನು.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>ಲೇಔಟ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಕೀಬೋರ್ಡ್‌ನ ಯಾವುದೇ ನಿಯಂತ್ರಣ ಅದನ್ನೂ ಬಳಸದಿದ್ದರೆ, ಅದೇ ಇನ್‌ಪುಟ್ ಕೀಬೋರ್ಡ್ ಅನ್ನು ಮುಚ್ಚುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಯಾವ ಇನ್‌ಪುಟ್ ಕೂಡ ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ತೆರೆಯುವ ವಿಧಾನವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ಪಠ್ಯ ಪೆಟ್ಟಿಗೆ ಆಯ್ಕೆಯಾದಾಗ ತೆರೆಯಿರಿ</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ, ಬಟನ್ ಇಲ್ಲದೆ. ಆಟಗಳು ತಮ್ಮದೇ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಬರೆಯುತ್ತವೆ, ಹಾಗಾಗಿ ಆಟದಲ್ಲಿ ಅದು ಮೇಲಿನ ಇನ್‌ಪುಟ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ, ಅಥವಾ ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆದಿಡುತ್ತದೆ ಆನ್ ಇದ್ದರೆ ಅದರ ಲೇಯರ್‌ನಿಂದ.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>ಡಿ-ಪ್ಯಾಡ್</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ಮುಖ ಬಟನ್‌ಗಳು</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ನಿಯಂತ್ರಣಗಳು</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} ಲೇಔಟ್, ನಿಯಂತ್ರಣಗಳು: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಪ್ರತಿ ನಿಯಂತ್ರಣಕ್ಕೂ ಅವುಗಳಲ್ಲಿ ಯಾವುದರದ್ದಾದರೂ ಬಟನ್, ಅಕ್ಷದ ದಿಕ್ಕು, ಹ್ಯಾಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡನ್ನು ನೀಡಬಹುದು. ಅಕ್ಷ ತನ್ನ ಅಕ್ಷದಿಂದ-ಬಟನ್ ಡೆಡ್ ಜೋನ್‌ನಲ್ಲಿ ಕೀಯನ್ನು ಒತ್ತುತ್ತದೆ. ಕೀಬೋರ್ಡ್ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ವಿಶ್ರಾಂತಿಯಲ್ಲಿ ಹಿಡಿದಿರುವಾಗ ಗೆಸ್ಚರ್‌ಗಳು ಮತ್ತು ಮೆನು ಕೋಶಗಳು ನಿಲ್ಲುತ್ತವೆ, ಹಾಗಾಗಿ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಮಾತ್ರ ಅವನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ರೆಕಾರ್ಡ್ ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಇನ್‌ಪುಟ್ ಒತ್ತಿ, ಅಥವಾ ಒಂದು ಇನ್‌ಪುಟ್ ಹಿಡಿದು ಎರಡನೆಯದನ್ನು ಒತ್ತಿ ಸಂಯೋಜನೆ ಮಾಡಿ. ಎಲ್ಲವನ್ನೂ ಮ್ಯಾಪ್ ಮಾಡಿ ಅವನ್ನು ಕ್ರಮವಾಗಿ ದಾಖಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>ಎಲ್ಲವನ್ನೂ ಮ್ಯಾಪ್ ಮಾಡಿ</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>ಲೇಔಟ್‌ನ ಪ್ರತಿ ನಿಯಂತ್ರಣವನ್ನು ಕ್ರಮವಾಗಿ ದಾಖಲಿಸುತ್ತದೆ. ಯಾವ ನಿಯಂತ್ರಣಕ್ಕೆ ಇನ್‌ಪುಟ್ ಒತ್ತಬೇಕೆಂದು ಸ್ಥಿತಿ ಸಾಲು ಹೇಳುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>{0} ಗಾಗಿ ಇನ್‌ಪುಟ್ ಒತ್ತಿ ({2} ರಲ್ಲಿ {1})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>ಪ್ರತಿ ಕೀಬೋರ್ಡ್ ನಿಯಂತ್ರಣವನ್ನು ದಾಖಲಿಸಲಾಗಿದೆ.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ನಿಯಂತ್ರಣಗಳನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} ಅನ್ನು {1} ಗೆ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಯಾವುದೇ ಸಾಧನದಲ್ಲಿ ಇನ್‌ಪುಟ್ ಒತ್ತಿ</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>ಇದರ ಮೂಲಕ ಟೈಪ್ ಮಾಡುತ್ತದೆ</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows ಇನ್‌ಪುಟ್ ಪ್ರತಿ ಕೀಯನ್ನು Windows ಮೂಲಕ ಟೈಪ್ ಮಾಡುತ್ತದೆ, ಮತ್ತು ಅದು ಸಾಫ್ಟ್‌ವೇರ್‌ನಿಂದ ಬಂದಿದೆ ಎಂದು ಪ್ರೋಗ್ರಾಂಗಳು ಗುರುತಿಸಬಲ್ಲವು. ಕೀಬೋರ್ಡ್ + ಮೌಸ್ ಸ್ಲಾಟ್‌ನ ಕೀಬೋರ್ಡ್ ಅದನ್ನು ಆ ಸ್ಲಾಟ್‌ನ ಕೀಬೋರ್ಡ್ ಸೆಟ್ಟಿಂಗ್ ಮಾಡುವಂತೆಯೇ ಟೈಪ್ ಮಾಡುತ್ತದೆ. HIDMaestro ವರ್ಚುವಲ್ ಕೀಬೋರ್ಡ್ ಅದನ್ನು ಆ ಮಾದರಿಯ ಕೀಬೋರ್ಡ್ ಆಗಿ ಟೈಪ್ ಮಾಡುತ್ತದೆ, ಅದನ್ನು ಪ್ರೋಗ್ರಾಂಗಳು ಹಾರ್ಡ್‌ವೇರ್ ಎಂದು ಕಾಣುತ್ತವೆ. ಕೀಬೋರ್ಡ್ ಮೆನು ಅದನ್ನು ತಾನೇ ರಚಿಸಿಕೊಳ್ಳುತ್ತದೆ, ಹಾಗಾಗಿ ಅದಕ್ಕೆ ಕೀಬೋರ್ಡ್ + ಮೌಸ್ ಸ್ಲಾಟ್ ಬೇಕಿಲ್ಲ. ಆರಿಸಿದ ಕೀಬೋರ್ಡ್‌ನಲ್ಲಿ ಇಲ್ಲದ ಕೀ ಮತ್ತು ಯಾವ ಕೀಯೂ ಟೈಪ್ ಮಾಡದ ಅಕ್ಷರ ಈಗಲೂ Windows ಇನ್‌ಪುಟ್ ಮೂಲಕ ಹೋಗುತ್ತವೆ.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>{0} ನಂತೆಯೇ ಕೀಬೋರ್ಡ್</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>ಇನ್ನು ಕೀಬೋರ್ಡ್ + ಮೌಸ್ ಅಲ್ಲದ ಸ್ಲಾಟ್‌ನ ಕೀಬೋರ್ಡ್</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ಈ PC ಯಲ್ಲಿ ಇಲ್ಲ)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>ಟೈಪ್ ಮಾಡುವ ಮಾರ್ಗವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ಫಂಕ್ಷನ್ ಸಾಲು</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 ರಿಂದ F12 ಮತ್ತು Delete. ಕೀಬೋರ್ಡ್‌ನ Fn ಕೀಯೂ ಇದನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>ಪದ ಸಲಹೆಗಳು</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows ನಲ್ಲಿ ಸ್ಥಾಪಿಸಿದ ಭಾಷೆಗಳಿಗೆ, Windows ನ ಪಠ್ಯ ಮುನ್ಸೂಚನೆಯಿಂದ.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>ಚಿಹ್ನೆಗಳ ಪುಟ</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್‌ನ ಚಿಹ್ನೆಗಳ ಪುಟದಲ್ಲಿರುವ ಅಕ್ಷರಗಳು. ಅವು Unicode ಅಕ್ಷರಗಳಾಗಿ ಟೈಪ್ ಆಗುತ್ತವೆ.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>ಚಿಹ್ನೆಗಳ ಪುಟವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ಪ್ರತಿ ಮೆನುವಿಗೂ ಈಗಾಗಲೇ ಇರುವ ಸಾಲುಗಳು. ಕೀಬೋರ್ಡ್‌ನ ಮೇಲಿನ ಪಟ್ಟಿ ಅಥವಾ ಮೂಲೆಯ ಹಿಡಿಕೆಯನ್ನು ಎಳೆದರೂ, ಅಥವಾ ಕೀಬೋರ್ಡ್ ಸರಿಸಿ ಹಿಡಿದರೂ ಇವು ಹೊಂದುತ್ತವೆ.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುವ ಅಥವಾ ಮುಚ್ಚುವ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ. Steam ನ ದೀರ್ಘ ಒತ್ತುವಿಕೆ ಮತ್ತು ಡಬಲ್ ಒತ್ತುವಿಕೆ ಬೈಂಡಿಂಗ್‌ಗಳು ದೀರ್ಘ ಒತ್ತುವಿಕೆಯಲ್ಲಿ ಮತ್ತು ಡಬಲ್ ಒತ್ತುವಿಕೆಯಲ್ಲಿ ಆಗಿ ಆಮದಾಗುತ್ತವೆ, ಹಾಗಾಗಿ ಅದೇ ಇನ್‌ಪುಟ್‌ನ ಚಿಕ್ಕ ಒತ್ತುವಿಕೆ ತನ್ನದೇ ಬೈಂಡಿಂಗ್ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಹಿಡಿತದ ಸಮಯದವರೆಗೆ ಹಿಡಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಚಿಕ್ಕ ಒತ್ತುವಿಕೆ ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ ಕಿಟಕಿಯೊಳಗೆ ಎರಡು ಬಾರಿ ಒತ್ತಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ಹೈಲೈಟ್ ಚಲಿಸುವ ಮೊದಲು ನಿರ್ದೇಶನ ನಿಯಂತ್ರಣವನ್ನು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ಬಟನ್ ಅಥವಾ ಇತರ ಆನ್/ಆಫ್ ಇನ್‌ಪುಟ್ ಅದನ್ನು ತಕ್ಷಣ ಚಲಿಸುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} ಅಕ್ಷದಿಂದ-ಬಟನ್ ಡೆಡ್ ಜೋನ್</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಯಾವುದೇ ಸಾಧನದಲ್ಲಿ ಅಕ್ಷವನ್ನು ಚಲಿಸಿ</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ಇಲ್ಲ)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತಿದ ತಕ್ಷಣ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಬಿಟ್ಟಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಹಿಡಿದಿರುವಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ, ಆ ಒತ್ತುವಿಕೆ ಬಿಟ್ಟಾಗ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ಹಿಡಿತದ ಸಮಯಕ್ಕೆ ಮೊದಲೇ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಬಿಟ್ಟಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಉದ್ದದ ಒತ್ತುವಿಕೆ ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ ಕಿಟಕಿಯೊಳಗೆ ಮೂರು ಬಾರಿ ಒತ್ತಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒಂದು ಬಾರಿ ಒತ್ತಿದ ನಂತರ ಒತ್ತುವಿಕೆ ಕಿಟಕಿ ಮುಗಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಕಿಟಕಿಯೊಳಗೆ ಎರಡನೇ ಒತ್ತುವಿಕೆ ಅದನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಅದರ ಒತ್ತುವಿಕೆ ಮೆನುವನ್ನು ಹೇಗೆ ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಮುಚ್ಚುತ್ತದೆ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ, ಆಗ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಹೈಲೈಟ್ ಅನ್ನು ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸಂಪರ್ಕದಲ್ಲಿಲ್ಲದ ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನಗಳನ್ನು ಸಾಧನಗಳು ಪುಟ ತೋರಿಸುವ ಹೆಸರುಗಳಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ, ಯಾವುದೂ ಕಾಣೆಯಾಗದಿದ್ದಾಗ ಎಲ್ಲವೂ ಸಂಪರ್ಕಿತ ಎಂದು ಹೇಳುತ್ತದೆ.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ಆಫ್. ಯಾವ ಪ್ರೋಗ್ರಾಂ ಕೂಡ PadForge ಅನ್ನು ತಲುಪಲಾಗದು.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ಮತ್ತು {1}</value></data>
@@ -6263,4 +6340,13 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ತಳ್ಳಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ಒತ್ತಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ಸ್ಪರ್ಶಿಸಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ಮೆನುವನ್ನು ತೆರೆಯುವ ಅಥವಾ ಮುಚ್ಚುವ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತಿದ ತಕ್ಷಣ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಬಿಟ್ಟಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಹಿಡಿದಿರುವಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ, ಆ ಒತ್ತುವಿಕೆ ಬಿಟ್ಟಾಗ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಹಿಡಿತದ ಸಮಯದವರೆಗೆ ಹಿಡಿದಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಚಿಕ್ಕ ಒತ್ತುವಿಕೆ ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>ಹಿಡಿತದ ಸಮಯಕ್ಕೆ ಮೊದಲೇ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಬಿಟ್ಟಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಉದ್ದದ ಒತ್ತುವಿಕೆ ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ ಕಿಟಕಿಯೊಳಗೆ ಎರಡು ಬಾರಿ ಒತ್ತಿದಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ ಕಿಟಕಿಯೊಳಗೆ ಮೂರು ಬಾರಿ ಒತ್ತಿದಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒಂದು ಬಾರಿ ಒತ್ತಿದ ನಂತರ ಒತ್ತುವಿಕೆ ಕಿಟಕಿ ಮುಗಿದಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಕಿಟಕಿಯೊಳಗೆ ಎರಡನೇ ಒತ್ತುವಿಕೆ ಅದನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ.</value></data>
 </root>

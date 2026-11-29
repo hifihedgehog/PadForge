@@ -1003,6 +1003,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Menus" xml:space="preserve"><value>Dimenyu</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menyu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Lebitso la menyu</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Ho bula</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Halofo ya letshehadi</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Halofo ya letona</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Boholo</value></data>
@@ -1080,6 +1081,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Mapping_Scope_All" xml:space="preserve">
     <value>Tsohle</value>
   </data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Kenyo e kgannang menyu ena, e balwang ho tswa ho di-controller tsa sebele tse abetsweng slot. Ha Opens With e se na letho, le yona e bula menyu: stick ha e sutumetswa ho feta Engage Deadzone, touchpad ha e angwa.</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Profaele e sebetsang: {0}</value>
   </data>
@@ -1493,6 +1495,82 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Skrini se thathamisa disebediswa tse mmapuweng tse sa hokahanngwang, ka mabitso ao leqephe la Disebediswa le a bontshang, mme se re Kaofela di hokahantswe ha ho se se haellang.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay e thathamisa disebediswa tse mmapuweng tse sa hokahanngwang, ka mabitso ao leqephe la Disebediswa le a bontshang, mme e re Kaofela di hokahantswe ha ho se se haellang.</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Bontsha kapa pata</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>E bontsha bar, mme e e pata ha o tobetsa hape. Bar e patilweng ka tsela ena e bulwa seleng ya yona ya bohareng nakong e tlang.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>E fetileng</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>E kgetha sele e ka letshehadi, e tlola disele tse se nang letho.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>E latelang</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>E kgetha sele e ka letona, e tlola disele tse se nang letho.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Thunya</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>E thunya sele e kgethilweng, kamoo Fire Mode e bolelang kateng.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Bontsha kapa pata e hlahisa mola wa disele, E fetileng le E latelang di tsamaya hodima wona, mme Thunya e thunya sele e kgethilweng. Taolo e sa behwang letho e nka nqa ya Opens With: tlase, letshehadi, letona kapa hodimo.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Potoloha</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Ho feta sele ya ho qetela ho ya ho ya pele, le ho kgutla. Ha e timile, kgetho e emisa pheletsong efe kapa efe.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Pata ka mora ho thunya</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Thunya e pata bar. Ha e timile, bar e dula e bonahala mme sele e tshwanang e ka thunya hape.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Kgutlela bohareng nako le nako</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Ha bar e patilwe, kgetho e kgutlela seleng ya bohareng. Ha e timile, bar eo Thunya e e patileng e bulwa seleng eo e e thuntseng.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Reset taolo</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Thunya e tobetsa sele e kgethilweng mme e e tshwara ha Thunya e ntse e tshwerwe. Ha Pata ka mora ho thunya e buletswe, ho tobetsa ke tap e kgutshwane.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Sele e kgethilweng e thunya hanngwe, e le tap e kgutshwane, ha Thunya e lokollwa. Ha Pata ka mora ho thunya e buletswe, e thunya hang ha Thunya e pata bar.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Sele e thunya hanngwe, e le tap e kgutshwane, ha Thunya e pata bar mme Pata ka mora ho thunya e buletswe. Ha Kgutlela bohareng nako le nako e buletswe, sele ya bohareng ke yona e thunyang.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Sele e kgethilweng e tshwarwa nako yohle eo bar e bonahalang. Ho tsamaya ho tlohela sele e nngwe mme ho tshwara e latelang.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid le Hotbar di etsa diketso tsa disele tsa tsona. Keyboard e thaepa dinotlolo tsa moralo wa Windows o sebediswang.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Moralo</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kamoo keyboard e behang dinotlolo tsa yona, le kamoo controller e di kgethang kateng.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Halofo ka nngwe ya keyboard e na le kenyo ya yona ya ho kganna le kenyo ya yona ya ho thaepa.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: kgetha se seng sa dihlopha tse robedi, ebe e nngwe ya ditlhaku tse nne tsa sona.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reset moralo</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>E bulwa ka</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kenyo efe kapa efe sesebedisweng se abetsweng slot ena, ho akarelletsa gesture ya touchpad kapa sele ya menyu, kapa tse pedi tse tshwerweng mmoho. Kenyo yona eo e kwala keyboard, ntle le ha taolo ya keyboard le yona e e sebedisa. Ha e se na letho, ha ho kenyo e e bulang.</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bula ha lebokose la mongolo le kgethilwe</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Dikonopo tse ka pele</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ditaolo tsa keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Moralo: {0}, ditaolo: {1}</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Hokahanya tsohle</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Tobetsa kenyo ya {0} ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Taolo ka nngwe ya keyboard e rekotilwe.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Reset ditaolo tsa keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Reset {0} ho {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Tobetsa kenyo sesebedisweng sefe kapa sefe se abetsweng slot ena</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>E thaepa ka</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Keyboard e tshwanang le ya {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard ya slot eo e seng Keyboard + Mouse hape</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ha e teng ho PC ena)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Reset E thaepa ka</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Mola wa function</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 ho isa ho F12 le Delete. Konopo ya Fn ho keyboard le yona e a o fetola.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Ditlhahiso tsa mantswe</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Ho tswa ho ponelopele ya mongolo ya Windows, bakeng sa dipuo tse kentsweng ho Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Leqephe la matshwao</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ditlhaku tse leqepheng la matshwao la keyboard. Di thaepa e le ditlhaku tsa Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Reset leqephe la matshwao</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>E bulwa ha</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ho tobetsa ha Opens With ho bulang kapa ho kwalang keyboard. Di-binding tsa Long Press le Double Press tsa Steam di kenngwa e le Ha o tobetsa nako e telele le Ha o tobetsa habedi, kahoo ho tobetsa ho kgutshwane ha kenyo yona eo ho boloka binding ya hona.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Reset E bulwa ha</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard hang ha Opens With e tshwerwe ka nako ya ho tshwara. Ho tobetsa ho kgutshwane ho feta moo ha ho etse letho.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha Opens With e tobetswa habedi ka hara nako ya ho tobetsa.</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Tsamaisa axis sesebedisweng sefe kapa sefe se abetsweng slot ena</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ha e teng ho slot ena)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard hang ha Opens With e tobetswa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha Opens With e lokollwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>E bula keyboard ha Opens With e ntse e tshwerwe, mme e e kwala ha ho tobetsa hoo ho lokollwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha Opens With e lokollwa pele nako ya ho tshwara e fela. Ho tobetsa ho telele ho feta moo ha ho etse letho.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha Opens With e tobetswa hararo ka hara nako ya ho tobetsa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha nako ya ho tobetsa e fela ka mora ho tobetsa Opens With hanngwe. Ho tobetsa ha bobedi ka hara nako eo ho a ho hlakola.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ho sutumetsa {0} ho bula menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ho tobetsa {0} ho bula menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ho ama {0} ho bula menyu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ho tobetsa ha Opens With ho bulang kapa ho kwalang menyu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu hang ha Opens With e tobetswa.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu ha Opens With e lokollwa.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>E bula menyu ha Opens With e ntse e tshwerwe, mme e e kwala ha ho tobetsa hoo ho lokollwa.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu hang ha Opens With e tshwerwe ka nako ya ho tshwara. Ho tobetsa ho kgutshwane ho feta moo ha ho etse letho.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu ha Opens With e lokollwa pele nako ya ho tshwara e fela. Ho tobetsa ho telele ho feta moo ha ho etse letho.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu ha Opens With e tobetswa habedi ka hara nako ya ho tobetsa.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu ha Opens With e tobetswa hararo ka hara nako ya ho tobetsa.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu ha nako ya ho tobetsa e fela ka mora ho tobetsa Opens With hanngwe. Ho tobetsa ha bobedi ka hara nako eo ho a ho hlakola.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>E tjhesitswe. Ha ho lenaneo le ka fihlelang PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} le {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

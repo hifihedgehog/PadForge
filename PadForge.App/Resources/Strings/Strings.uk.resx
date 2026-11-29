@@ -5957,6 +5957,83 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Запис проблеми</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Почати або зупинити запис</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Позначити запис</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Клавіатура</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Панель швидкого доступу</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Показати або сховати</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Показує панель, а наступне натискання ховає її. Панель, схована так, наступного разу відкривається на середній комірці.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Попередня</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Вибирає комірку ліворуч, пропускаючи комірки без налаштувань.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Наступна</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Вибирає комірку праворуч, пропускаючи комірки без налаштувань.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Спрацьовування</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Запускає вибрану комірку так, як указано в «Режим спрацьовування».</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«Показати або сховати» виводить ряд комірок, «Попередня» і «Наступна» переміщують по ньому, а «Спрацьовування» запускає вибрану комірку. Порожній елемент керування бере напрямок із «Відкривається через»: вниз, вліво, вправо або вгору.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Циклічний перехід</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Перехід за останню комірку веде до першої, і навпаки. Коли вимкнено, вибір зупиняється на кожному краю.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Ховати після спрацьовування</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«Спрацьовування» ховає панель. Коли вимкнено, панель залишається, і ту саму комірку можна запустити знову.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Щоразу повертати до центру</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Поки панель схована, вибір повертається до середньої комірки. Коли вимкнено, панель, яку сховало «Спрацьовування», відкривається на комірці, що спрацювала.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Скинути елемент керування</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«Спрацьовування» натискає вибрану комірку й утримує її, поки утримується «Спрацьовування». Коли ввімкнено «Ховати після спрацьовування», натискання коротке.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Вибрана комірка спрацьовує один раз, коротким натисканням, коли відпущено «Спрацьовування». Коли ввімкнено «Ховати після спрацьовування», вона спрацьовує, щойно «Спрацьовування» ховає панель.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Комірка спрацьовує один раз, коротким натисканням, коли «Спрацьовування» ховає панель при ввімкненому «Ховати після спрацьовування». Коли ввімкнено «Щоразу повертати до центру», спрацьовує середня комірка.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Вибрана комірка утримується весь час, поки показано панель. Перехід відпускає одну комірку й утримує наступну.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«Радіальне кільце», «Сенсорна сітка» і «Панель швидкого доступу» запускають дії своїх комірок. «Клавіатура» вводить клавіші поточної розкладки Windows.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Розкладка</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Як клавіатура розташовує клавіші та як контролер їх вибирає.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Одне виділення, яке рухається стіком або чотирма входами. Так працюють Windows, Xbox і Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Кожна половина клавіатури має свій вхід керування й свій вхід введення.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Колесо з вісьмома групами: виберіть одну групу, а потім один із її чотирьох символів.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Скинути розкладку</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Відкривається через</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. Той самий вхід закриває клавіатуру, якщо його не використовує елемент керування клавіатури. Порожньо означає, що клавіатуру не відкриває жоден вхід.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Скинути «Відкривається через»</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Відкривати, коли вибрано текстове поле</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У програмах Windows і браузерах, без кнопки. Ігри малюють власні текстові поля, тож у грі клавіатура відкривається входом вище або шаром, якщо ввімкнено «Шар тримає меню відкритим».</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Хрестовина</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Основні кнопки</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Елементи керування клавіатури</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Розкладка {0}, елементів керування: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Зчитується з фізичних контролерів, призначених цьому слоту. Кожен елемент керування приймає кнопку, напрямок осі, хрестовину, сенсорну панель або два входи разом на будь-якому з них. Вісь натискає клавішу на межі «Мертва зона осі як кнопки». Жести й комірки меню не працюють, поки клавіатура тримає контролер у спокої, тож їх приймає лише «Відкривається через». Клацніть кнопку запису й натисніть вхід або утримуйте один вхід і натисніть другий для комбінації. «Прив'язати все» записує їх по черзі.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Прив'язати все</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Записує всі елементи керування розкладки по черзі. Рядок стану називає елемент, для якого треба натиснути вхід.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Натисніть вхід для {0} ({1} з {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Усі елементи керування клавіатури записано.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Скинути елементи керування клавіатури</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Скинути {0} до {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Натисніть вхід на будь-якому пристрої, призначеному цьому слоту</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Клавіатура</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Спосіб введення</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«Введення Windows» вводить кожну клавішу через Windows, і програми можуть розпізнати, що вона надійшла від програмного забезпечення. Клавіатура слота «Клавіатура + миша» вводить так, як налаштовано в цьому слоті. Віртуальна клавіатура HIDMaestro вводить як ця модель клавіатури, і програми бачать її як апаратну. Меню клавіатури створює її саме, тож слот «Клавіатура + миша» не потрібен. Клавіша, якої немає на вибраній клавіатурі, і символ, який не вводиться жодною клавішею, усе одно проходять через «Введення Windows».</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Та сама клавіатура, що й у {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Клавіатура слота, який більше не є «Клавіатура + миша»</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (немає на цьому ПК)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Скинути «Спосіб введення»</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Функціональний ряд</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 до F12 і «Видалити». Клавіша Fn на клавіатурі також перемикає його.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Підказки слів</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Із прогнозування тексту в Windows, для мов, установлених у Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Сторінка символів</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Символи на сторінці символів клавіатури. Вони вводяться як символи Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Скинути сторінку символів</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Рядки, які вже є в кожному меню. Перетягування верхньої смуги чи кутового маркера клавіатури або утримування «Перемістити клавіатуру» також задає їх.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Відкривається при</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Натискання «Відкривається через», яке відкриває або закриває клавіатуру. Прив'язки Steam «Довге натискання» і «Подвійне натискання» імпортуються як «Після довгого натискання» і «Після подвійного натискання», тож коротке натискання того самого входу зберігає власну прив'язку.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Скинути «Відкривається при»</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» утримується протягом часу утримання. Коротше натискання нічого не робить.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» натиснуто двічі впродовж вікна натискання.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Наскільки треба відхилити елемент керування, щоб виділення зрушило. Кнопка чи інший вхід увімк/вимк зрушує його одразу.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: мертва зона осі як кнопки</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Порухайте віссю на будь-якому пристрої, призначеному цьому слоту</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (немає в цьому слоті)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, щойно натиснуто «Відкривається через».</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» відпущено.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Відкриває клавіатуру, поки утримується «Відкривається через», і закриває її, коли це натискання відпущено.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» відпущено до закінчення часу утримання. Довше натискання нічого не робить.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» натиснуто тричі впродовж вікна натискання.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли вікно натискання закінчується після одного натискання «Відкривається через». Друге натискання у вікні скасовує це.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. «Відкривається при» визначає, як його натискання відкриває й закриває меню, а «Керувати через» лише рухає виділення. Порожньо означає, що меню відкриває «Керувати через».</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей перелічує зіставлені пристрої, які не підключені, за назвами зі сторінки «Пристрої» і пише «Усі підключено», коли жодного не бракує.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Вимкнено. Жодна програма не може дістатися до PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} і {1}</value></data>
@@ -6296,4 +6373,13 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню відкривається відхиленням: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню відкривається натисканням: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню відкривається дотиком: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Натискання «Відкривається через», яке відкриває або закриває меню.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Відкриває або закриває меню, щойно натиснуто «Відкривається через».</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли «Відкривається через» відпущено.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Відкриває меню, поки утримується «Відкривається через», і закриває його, коли це натискання відпущено.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли «Відкривається через» утримується протягом часу утримання. Коротше натискання нічого не робить.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли «Відкривається через» відпущено до закінчення часу утримання. Довше натискання нічого не робить.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли «Відкривається через» натиснуто двічі впродовж вікна натискання.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли «Відкривається через» натиснуто тричі впродовж вікна натискання.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли вікно натискання закінчується після одного натискання «Відкривається через». Друге натискання у вікні скасовує це.</value></data>
 </root>

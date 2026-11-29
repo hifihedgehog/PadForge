@@ -5969,6 +5969,83 @@
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>تسجيل المشكلة</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>بدء التسجيل أو إيقافه</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>وضع علامة في التسجيل</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>لوحة مفاتيح</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>شريط المهارات</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>إظهار أو إخفاء</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>يُظهر الشريط، ويخفيه عند الضغطة التالية. الشريط المخفي بهذه الطريقة يفتح على خليته الوسطى في المرة التالية.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>السابق</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>يحدد الخلية على اليسار، متخطيا الخلايا التي لم يُضبط فيها شيء.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>يحدد الخلية على اليمين، متخطيا الخلايا التي لم يُضبط فيها شيء.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>إطلاق</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>يطلق الخلية المحددة، بحسب «وضع الإطلاق».</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«إظهار أو إخفاء» يعرض صفا من الخلايا، و«السابق» و«التالي» ينتقلان على طوله، و«إطلاق» يطلق الخلية المحددة. عنصر التحكم الذي يُترك فارغا يأخذ اتجاه «الفتح بواسطة»: لأسفل أو لليسار أو لليمين أو لأعلى.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>الالتفاف</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>التخطي بعد الخلية الأخيرة ينتقل إلى الأولى، والعكس. عند الإيقاف يتوقف التحديد عند أي من الطرفين.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>إخفاء بعد الإطلاق</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«إطلاق» يخفي الشريط. عند الإيقاف يبقى الشريط ظاهرا ويمكن إطلاق الخلية نفسها مرة أخرى.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>إعادة التمركز في كل مرة</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>ما دام الشريط مخفيا، يعود التحديد إلى الخلية الوسطى. عند الإيقاف، الشريط الذي أخفاه «إطلاق» يفتح على الخلية التي أطلقها.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>إعادة ضبط عنصر التحكم</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«إطلاق» يضغط الخلية المحددة ويبقيها مضغوطة ما دام «إطلاق» مضغوطا. مع تفعيل «إخفاء بعد الإطلاق» تكون الضغطة نقرة قصيرة.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>تنطلق الخلية المحددة مرة واحدة، كنقرة قصيرة، عند تحرير «إطلاق». مع تفعيل «إخفاء بعد الإطلاق» تنطلق بمجرد أن يخفي «إطلاق» الشريط.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>تنطلق خلية مرة واحدة، كنقرة قصيرة، عندما يخفي «إطلاق» الشريط مع تفعيل «إخفاء بعد الإطلاق». مع تفعيل «إعادة التمركز في كل مرة» تكون الخلية الوسطى هي التي تنطلق.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>تبقى الخلية المحددة مضغوطة طوال ظهور الشريط. الانتقال يترك خلية ويضغط التالية.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«حلقة شعاعية» و«شبكة لمس» وشريط المهارات تطلق إجراءات خلاياها. لوحة المفاتيح تكتب مفاتيح تخطيط Windows المستخدم.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>التخطيط</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>كيف توزع لوحة المفاتيح مفاتيحها وكيف تختارها وحدة التحكم.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>تمييز واحد يتحرك بعصا أو بأربعة مدخلات، وهو التخطيط الذي تستخدمه Windows وXbox وSteam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>كل نصف من لوحة المفاتيح له مدخل توجيه خاص ومدخل كتابة خاص.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>العجلة الزهرية: اختر واحدة من ثماني مجموعات، ثم واحدا من أحرفها الأربعة.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>إعادة ضبط التخطيط</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>الفتح بواسطة</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>أي مدخل على جهاز معين لهذه الخانة، بما في ذلك إيماءة لوحة اللمس أو خلية قائمة، أو مدخلان مضغوطان معا. المدخل نفسه يغلق لوحة المفاتيح، ما لم يستخدمه أحد عناصر تحكمها. الفارغ يعني أنه لا مدخل يفتحها.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>إعادة ضبط «الفتح بواسطة»</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>الفتح عند تحديد مربع نص</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>في تطبيقات Windows والمتصفحات، دون زر. الألعاب ترسم مربعات النص بنفسها، لذا تفتح في اللعبة بالمدخل أعلاه، أو بطبقتها عند تفعيل «الطبقة تبقي القائمة مفتوحة».</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>الأسهم الاتجاهية</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>أزرار الوجه</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>عناصر تحكم لوحة المفاتيح</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>تخطيط {0}، {1} من عناصر التحكم</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>يقرأ من وحدات التحكم الفعلية المعينة لهذه الخانة. كل عنصر تحكم يقبل زرا أو اتجاه محور أو قبعة أو لوحة لمس أو مدخلين مضغوطين معا، على أي منها. المحور يضغط مفتاحا عند «المنطقة الميتة لتحويل المحور إلى زر». الإيماءات وخلايا القوائم تتوقف ما دامت لوحة المفاتيح تُبقي وحدة التحكم في حالة السكون، لذا لا يستقبلها إلا «الفتح بواسطة». انقر زر التسجيل واضغط المدخل، أو أبقِ مدخلا مضغوطا واضغط ثانيا للحصول على توليفة. «تعيين الكل» يسجلها بالترتيب.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>تعيين الكل</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>يسجل كل عنصر تحكم في التخطيط بالترتيب. سطر الحالة يسمي عنصر التحكم الذي يُضغط له مدخل.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>اضغط المدخل الخاص بـ{0} ({1} من {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>سُجلت كل عناصر تحكم لوحة المفاتيح.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>إعادة ضبط عناصر تحكم لوحة المفاتيح</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>إعادة ضبط {0} إلى {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>اضغط مدخلا على أي جهاز معين لهذه الخانة</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>لوحة المفاتيح</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>الكتابة عبر</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«إدخال Windows» يكتب كل مفتاح عبر Windows، ويمكن للبرامج أن تعرف أنه جاء من برنامج. لوحة مفاتيح خانة «لوحة مفاتيح + ماوس» تكتب بالطريقة التي يحددها إعداد لوحة المفاتيح في تلك الخانة. لوحة مفاتيح HIDMaestro الظاهرية تكتب على أنها ذلك الطراز من لوحات المفاتيح، وتراه البرامج كعتاد. قائمة لوحة المفاتيح تنشئها بنفسها، فلا تحتاج إلى خانة «لوحة مفاتيح + ماوس». المفتاح الذي تفتقده لوحة المفاتيح المختارة، والحرف الذي لا يكتبه أي مفتاح، يمران عبر «إدخال Windows» مع ذلك.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>لوحة المفاتيح نفسها في {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>لوحة مفاتيح خانة لم تعد «لوحة مفاتيح + ماوس»</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (غير موجودة على هذا الكمبيوتر)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>إعادة ضبط الكتابة عبر</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>صف الوظائف</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc وF1 إلى F12 وDelete. مفتاح Fn في لوحة المفاتيح يبدله أيضا.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>اقتراحات الكلمات</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>من التنبؤ بالنص في Windows، للغات المثبتة في Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>صفحة الرموز</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>الأحرف الموجودة في صفحة رموز لوحة المفاتيح. تُكتب كأحرف Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>إعادة ضبط صفحة الرموز</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>الصفوف التي تملكها كل قائمة أصلا. سحب الشريط العلوي للوحة المفاتيح أو مقبض زاويتها، أو إبقاء «Move the Keyboard» مضغوطا، يضبطها أيضا.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>الفتح عند</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ضغطة «الفتح بواسطة» التي تفتح لوحة المفاتيح أو تغلقها. ارتباطات Steam «Long Press» و«Double Press» تُستورد كـ«عند الضغطة المطولة» و«عند الضغطة المزدوجة»، فتحتفظ الضغطة القصيرة للمدخل نفسه بارتباطها الخاص.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>إعادة ضبط «الفتح عند»</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها حين يبقى «الفتح بواسطة» مضغوطا طوال مدة الإبقاء. الضغطة الأقصر لا تفعل شيئا.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها حين يُضغط «الفتح بواسطة» مرتين ضمن نافذة الضغط.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>مقدار دفع عنصر التوجيه قبل أن يتحرك التمييز. الزر أو أي مدخل تشغيل وإيقاف آخر يحركه فورا.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>المنطقة الميتة لتحويل المحور إلى زر في {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>حرّك محورا على أي جهاز معين لهذه الخانة</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (غير موجود في هذه الخانة)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها بمجرد ضغط «الفتح بواسطة».</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها حين يُترك «الفتح بواسطة».</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح ما دام «الفتح بواسطة» مضغوطا ويغلقها حين تُترك تلك الضغطة.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها حين يُترك «الفتح بواسطة» قبل مدة الإبقاء. الضغطة الأطول لا تفعل شيئا.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها حين يُضغط «الفتح بواسطة» ثلاث مرات ضمن نافذة الضغط.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>يفتح لوحة المفاتيح أو يغلقها حين تنتهي نافذة الضغط بعد ضغطة واحدة على «الفتح بواسطة». ضغطة ثانية داخل النافذة تلغي ذلك.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>أي مدخل على جهاز معين لهذه الخانة، بما في ذلك إيماءة لوحة اللمس أو خلية قائمة، أو مدخلان مضغوطان معا. «الفتح عند» يحدد كيف تفتح ضغطته القائمة وتغلقها، ثم يكتفي «التوجيه بواسطة» بتحريك التمييز. الفارغ يعني أن «التوجيه بواسطة» يفتح القائمة.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>يعرض التراكب الأجهزة المعينة غير المتصلة، بالأسماء التي تعرضها صفحة الأجهزة، ويقول «الكل متصل» حين لا ينقص جهاز.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>متوقف. لا يستطيع أي برنامج الوصول إلى PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} و{1}</value></data>
@@ -6308,4 +6385,13 @@
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>دفع {0} يفتح القائمة</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>الضغط على {0} يفتح القائمة</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>لمس {0} يفتح القائمة</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ضغطة «الفتح بواسطة» التي تفتح القائمة أو تغلقها.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها بمجرد ضغط «الفتح بواسطة».</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها حين يُترك «الفتح بواسطة».</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>يفتح القائمة ما دام «الفتح بواسطة» مضغوطا ويغلقها حين تُترك تلك الضغطة.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها حين يبقى «الفتح بواسطة» مضغوطا طوال مدة الإبقاء. الضغطة الأقصر لا تفعل شيئا.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها حين يُترك «الفتح بواسطة» قبل مدة الإبقاء. الضغطة الأطول لا تفعل شيئا.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها حين يُضغط «الفتح بواسطة» مرتين ضمن نافذة الضغط.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها حين يُضغط «الفتح بواسطة» ثلاث مرات ضمن نافذة الضغط.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>يفتح القائمة أو يغلقها حين تنتهي نافذة الضغط بعد ضغطة واحدة على «الفتح بواسطة». ضغطة ثانية داخل النافذة تلغي ذلك.</value></data>
 </root>

@@ -4664,6 +4664,83 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Import_NeedsALook" xml:space="preserve"><value>Kinahanglan susihon</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Hapsay nga na-import</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita o itago</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ipakita ang bar, ug itago kini sa sunod nga pislit. Ang bar nga gitago niini nga paagi moabli sa tunga nga cell niini sa sunod higayon.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Nauna</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Mopili sa cell sa wala, ug laktawan ang mga cell nga walay gitakda.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sunod</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Mopili sa cell sa tuo, ug laktawan ang mga cell nga walay gitakda.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Palihoka</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Palihokon ang napiling cell, sumala sa “Fire Mode”.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Ang “Ipakita o itago” magpagawas og laray sa mga cell, ang “Nauna” ug “Sunod” molihok subay niini, ug ang “Palihoka” mopalihok sa napiling cell. Ang control nga gibiyaang walay sulod mokuha sa direksyon sa “Moabli gamit ang”: ubos, wala, tuo o ibabaw.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Molibot balik</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Ang paglapas sa katapusang cell moadto sa una, ug pabalik. Kon naka-off, ang pagpili mohunong sa bisan asang tumoy.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Itago human sa pagpalihok</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Ang “Palihoka” motago sa bar. Kon naka-off, ang bar magpabilin ug ang samang cell makapalihok pag-usab.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ibalik sa tunga matag higayon</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Samtang nakatago ang bar, ang pagpili mobalik sa tunga nga cell. Kon naka-off, ang bar nga gitago sa “Palihoka” moabli sa cell nga iyang gipalihok.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ang control</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Ang “Palihoka” mopislit sa napiling cell ug mokupot niini samtang gikuptan ang “Palihoka”. Kon naka-on ang “Itago human sa pagpalihok”, ang pislit usa ka mubo nga tap.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Ang napiling cell mopalihok kausa, isip mubo nga tap, kon buhian ang “Palihoka”. Kon naka-on ang “Itago human sa pagpalihok”, mopalihok kini dayon kon itago sa “Palihoka” ang bar.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Ang usa ka cell mopalihok kausa, isip mubo nga tap, kon itago sa “Palihoka” ang bar samtang naka-on ang “Itago human sa pagpalihok”. Kon naka-on ang “Ibalik sa tunga matag higayon”, ang tunga nga cell ang mopalihok.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Ang napiling cell gikuptan sa tibuok panahon nga gipakita ang bar. Ang paglihok mobuhi sa usa ka cell ug mokupot sa sunod.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Ang “Radial Ring”, “Touch Grid” ug “Hotbar” mopalihok sa mga aksyon sa ilang mga cell. Ang “Keyboard” mo-type sa mga key sa layout sa Windows nga gigamit.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Giunsa paghan-ay sa keyboard ang mga key niini ug giunsa kini pagpili sa controller.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Usa ka highlight, gilihok gamit ang stick o upat ka input, ang layout nga gigamit sa Windows, Xbox ug Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ang matag katunga sa keyboard adunay kaugalingong input sa paggiya ug kaugalingong input sa pag-type.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ang daisy wheel: pagpili og usa sa walo ka grupo, unya usa sa upat ka karakter niini.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ang layout</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Moabli gamit ang</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang samang input mosira sa keyboard, gawas kon gigamit usab kini sa usa ka control sa keyboard. Kon walay sulod, walay input nga moabli niini.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Moabli gamit ang</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Moabli kon mapili ang text box</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Sa mga app sa Windows ug sa mga browser, walay button. Ang mga dula nagdrowing sa ilang kaugalingong text box, busa sa dula moabli kini gamit ang input sa ibabaw, o gamit ang layer niini kon naka-on ang “Ang layer magpabiling abli sa menu”.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Mga face button</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga control sa keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout nga {0}, {1} ka control</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Gibasa gikan sa pisikal nga mga controller nga na-assign niini nga slot. Ang matag control mokuha og button, direksyon sa axis, hat, touchpad, o duha nga dungan gikuptan, sa bisan hain kanila. Ang axis mopislit og key sa iyang “Deadzone sa axis-ngadto-sa-button”. Ang mga gesture ug mga cell sa menu mohunong samtang gipahulay sa keyboard ang controller, busa ang “Moabli gamit ang” ra ang mokuha niini. I-click ang record button ug pislita ang input, o kuptan ang usa ka input ug pislita ang ikaduha alang sa kombinasyon. Ang “I-map tanan” mo-record niini sunod-sunod.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>I-map tanan</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Mo-record sa matag control sa layout sunod-sunod. Ang status line mongalan sa control nga pislitan og input.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pislita ang input para sa {0} ({1} sa {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Na-record na ang tanang control sa keyboard.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset ang mga control sa keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>I-reset ang {0} ngadto sa {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pislita ang usa ka input sa bisan unsang device nga na-assign niini nga slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Mo-type pinaagi sa</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Ang “Input sa Windows” mo-type sa matag key pinaagi sa Windows, ug mahibal-an sa mga program nga gikan kini sa software. Ang keyboard sa “Keyboard + Mouse” nga slot mo-type niini sama sa setting nga Keyboard sa maong slot. Ang HIDMaestro nga virtual keyboard mo-type niini isip maong modelo sa keyboard, nga makita sa mga program isip hardware. Ang keyboard nga menu mohimo niini mismo, busa dili kini kinahanglan og “Keyboard + Mouse” nga slot. Ang key nga wala sa napiling keyboard, ug ang karakter nga walay key nga mo-type, moagi gihapon sa “Input sa Windows”.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Parehas nga keyboard sa {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard sa slot nga dili na Keyboard + Mouse</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (wala niini nga PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset ang Mo-type pinaagi sa</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Laray sa function</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 hangtod F12 ug Delete. Ang Fn key sa keyboard mobalhin usab niini.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Mga sugyot nga pulong</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Gikan sa text prediction sa Windows, para sa mga pinulongan nga na-install sa Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Panid sa mga simbolo</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ang mga karakter sa panid sa mga simbolo sa keyboard. Mo-type kini isip mga Unicode nga karakter.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset ang panid sa mga simbolo</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ang mga laray nga anaa na sa matag menu. Ang pagguyod sa ibabaw nga bar o sa kuptanan sa kanto sa keyboard, o ang pagkupot sa “Move the Keyboard”, motakda usab niini.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Moabli sa</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ang pislit sa “Moabli gamit ang” nga moabli o mosira sa keyboard. Ang Long Press ug Double Press nga mga binding sa Steam ma-import isip “Sa taas nga pislit” ug “Sa doble nga pislit”, busa ang mubo nga pislit sa samang input magpabilin sa kaugalingong binding niini.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>I-reset ang Moabli sa</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon makuptan ang “Moabli gamit ang” hangtod sa gidugayon sa pagkupot. Ang mas mubo nga pislit walay mahimo.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon pislitan ang “Moabli gamit ang” kaduha sulod sa panahon sa pagpislit.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Unsa ka layo iduso ang control sa paggiya sa dili pa molihok ang highlight. Ang button o laing on/off nga input molihok niini dayon.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Deadzone sa axis-ngadto-sa-button sa {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Lihoka ang usa ka axis sa bisan unsang device nga na-assign niini nga slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (wala niini nga slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard dayon kon pislitan ang “Moabli gamit ang”.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon buhian ang “Moabli gamit ang”.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Moabli sa keyboard samtang gikuptan ang “Moabli gamit ang” ug mosira niini kon buhian ang maong pislit.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon buhian ang “Moabli gamit ang” sa dili pa matapos ang gidugayon sa pagkupot. Ang mas taas nga pislit walay mahimo.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon pislitan ang “Moabli gamit ang” katulo sulod sa panahon sa pagpislit.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon matapos ang panahon sa pagpislit human sa usa ka pislit sa “Moabli gamit ang”. Ang ikaduhang pislit sulod sa maong panahon mokansela niini.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang “Moabli sa” maoy motino kon giunsa pag-abli ug pagsira sa menu sa pislit niini, ug ang “Igiya gamit ang” molihok na lang sa highlight. Kon walay sulod, ang “Igiya gamit ang” ang moabli sa menu.</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Pagpaminaw on o off, mode, kasiguroan</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Pagbutang og password</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Ablihi ang Remote Link</value></data>
@@ -5048,5 +5125,14 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagduso sa {0} moabli sa menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpislit sa {0} moabli sa menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang paghikap sa {0} moabli sa menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ang pislit sa “Moabli gamit ang” nga moabli o mosira sa menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Moabli o mosira sa menu dayon kon pislitan ang “Moabli gamit ang”.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon buhian ang “Moabli gamit ang”.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Moabli sa menu samtang gikuptan ang “Moabli gamit ang” ug mosira niini kon buhian ang maong pislit.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon makuptan ang “Moabli gamit ang” hangtod sa gidugayon sa pagkupot. Ang mas mubo nga pislit walay mahimo.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon buhian ang “Moabli gamit ang” sa dili pa matapos ang gidugayon sa pagkupot. Ang mas taas nga pislit walay mahimo.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon pislitan ang “Moabli gamit ang” kaduha sulod sa panahon sa pagpislit.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon pislitan ang “Moabli gamit ang” katulo sulod sa panahon sa pagpislit.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon matapos ang panahon sa pagpislit human sa usa ka pislit sa “Moabli gamit ang”. Ang ikaduhang pislit sulod sa maong panahon mokansela niini.</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset ang Igiya gamit ang</value></data>
 </root>

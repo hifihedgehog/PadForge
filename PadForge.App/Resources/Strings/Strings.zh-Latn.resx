@@ -5856,6 +5856,83 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Wèntí lùzhì</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kāishǐ huò tíngzhǐ lùzhì</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Zài lùzhì zhōng zuò biāojì</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Jiànpán</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Kuàijiélán</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Xiǎnshì huò yǐncáng</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Xiǎnshì cǐ lán, zài àn yí cì zé yǐncáng. Yǐ cǐ fāngshì yǐncáng de lán xià cì dǎkāi shí tíng zài zhōngjiān de dānyuángé shàng.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Shàng yí gè</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Xuǎnzé zuǒbian de dānyuángé, tiàoguò wèi shèzhì rènhé nèiróng de dānyuángé.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Xià yí gè</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Xuǎnzé yòubian de dānyuángé, tiàoguò wèi shèzhì rènhé nèiróng de dānyuángé.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Chùfā</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Àn “Chùfā móshì” de shèzhì chùfā xuǎnzhōng de dānyuángé.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>“Xiǎnshì huò yǐncáng” xiǎnshì yì pái dānyuángé, “Shàng yí gè” hé “Xià yí gè” zài qízhōng zhúgé yídòng, “Chùfā” chùfā xuǎnzhōng de dānyuángé. Liú kòng de kòngjiàn shǐyòng “Dǎkāi fāngshì” de fāngxiàng: xià, zuǒ, yòu huò shàng.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Xúnhuán</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Yídòng chāoguò zuìhòu yí gè dānyuángé shí huí dào dì yī gè, fǎnzhī yìrán. Guānbì shí, xuǎnzé zài liǎng duān tíngzhǐ.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Chùfā hòu yǐncáng</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>“Chùfā” huì yǐncáng cǐ lán. Guānbì shí, lán bǎochí xiǎnshì, tóng yí gè dānyuángé kěyǐ zàicì chùfā.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Měi cì chóngxīn jūzhōng</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Lán yǐncáng shí, xuǎnzé huí dào zhōngjiān de dānyuángé. Guānbì shí, yóu “Chùfā” yǐncáng de lán zài cì dǎkāi shí tíng zài tā chùfā de dānyuángé shàng.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Chóngzhì kòngjiàn</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>“Chùfā” ànxià xuǎnzhōng de dānyuángé, bìng zài àn zhù “Chùfā” qījiān bǎochí ànxià. Kāiqǐ “Chùfā hòu yǐncáng” shí, ànxià wéi yí cì duǎn àn.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Sōngkāi “Chùfā” shí, xuǎnzhōng de dānyuángé yǐ duǎn àn de xíngshì chùfā yí cì. Kāiqǐ “Chùfā hòu yǐncáng” shí, “Chùfā” yǐncáng cǐ lán hòu lìjí chùfā.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Kāiqǐ “Chùfā hòu yǐncáng” shí, “Chùfā” yǐncáng cǐ lán, yí gè dānyuángé yǐ duǎn àn de xíngshì chùfā yí cì. Kāiqǐ “Měi cì chóngxīn jūzhōng” shí, chùfā de shì zhōngjiān de dānyuángé.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Lán xiǎnshì qījiān, xuǎnzhōng de dānyuángé yìzhí bǎochí ànxià. Yídòng shí sōngkāi dāngqián dānyuángé bìng àn zhù xià yí gè.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Jìngxiàng huán, Chùmō wǎnggé hé Kuàijiélán chùfā qí dānyuángé de dòngzuò. Jiànpán àn dāngqián shǐyòng de Windows jiànpán bùjú shūrù ànjiàn.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Bùjú</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Jiànpán rúhé páiliè ànjiàn, yǐjí kòngzhìqì rúhé xuǎnzé ànjiàn.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Yí gè gāoliàng kuàng, yòng yáogǎn huò sì gè shūrù yídòng, jí Windows, Xbox hé Steam suǒ yòng de bùjú.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Jiànpán de měi yí bàn dōu yǒu zìjǐ de cāokòng shūrù hé dǎzì shūrù.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Chújú lúnpán: xiān cóng bā zǔ zhōng xuǎnzé yì zǔ, zài xuǎnzé gāi zǔ sì gè zìfú zhōng de yí gè.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Chóngzhì bùjú</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Dǎkāi fāngshì</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fēnpèi dào cǐ cáowèi de shèbèi shàng de rènhé shūrù, bāokuò chùkòngbǎn shǒushì huò càidān dānyuángé, huò tóngshí àn zhù de liǎng gè shūrù. Tóng yí shūrù huì guānbì jiànpán, chúfēi mǒu gè jiànpán kòngjiàn yě shǐyòng tā. Liú kòng zé méiyǒu shūrù néng dǎkāi tā.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Chóngzhì dǎkāi fāngshì</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Xuǎnzhōng wénběnkuàng shí dǎkāi</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Zài Windows yìngyòng hé liúlǎnqì zhōng, wúxū ànniǔ. Yóuxì huì zìxíng huìzhì wénběnkuàng, yīncǐ zài yóuxì zhōng, tā tōngguò shàngfāng de shūrù dǎkāi, huò zài kāiqǐ “Yóu céng bǎochí càidān dǎkāi” shí tōngguò qí céng dǎkāi.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Shízìjiàn</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Miànbǎn ànniǔ</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Jiànpán kòngjiàn</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} bùjú, {1} gè kòngjiàn</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Dúqǔ zì fēnpèi dào cǐ cáowèi de wùlǐ kòngzhìqì. Měi gè kòngjiàn kě shǐyòng qízhōng rènhé yí gè shèbèi shàng de ànniǔ, zhóu fāngxiàng, mào kāiguān, chùkòngbǎn huò tóngshí àn zhù de liǎng gè shūrù. Zhóu zài qí “Zhóu zhuǎn ànniǔ sǐqū” chù ànxià ànjiàn. Jiànpán shǐ kòngzhìqì bǎochí jìngzhǐ shí, shǒushì hé càidān dānyuángé huì tíngzhǐ, yīncǐ zhǐyǒu “Dǎkāi fāngshì” néng shǐyòng tāmen. Diǎnjī lùzhì ànniǔ bìng ànxià shūrù, huò àn zhù yí gè shūrù zài àn dì èr gè yǐ zǔchéng zǔhé. “Quánbù yìngshè” àn shùnxù lùzhì tāmen.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Quánbù yìngshè</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Àn shùnxù lùzhì bùjú zhōng de měi gè kòngjiàn. Zhuàngtài lán huì xiǎnshì xūyào wèi qí ànxià shūrù de kòngjiàn.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Qǐng wèi {0} ànxià shūrù (dì {1} gè, gòng {2} gè)</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Suǒyǒu jiànpán kòngjiàn jūn yǐ lùzhì.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Chóngzhì jiànpán kòngjiàn</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Jiāng {0} chóngzhì wéi {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Zài fēnpèi dào cǐ cáowèi de rènyì shèbèi shàng ànxià yí gè shūrù</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Jiànpán</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Shūrù tújìng</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>“Windows shūrù” tōngguò Windows shūrù měi gè ànjiàn, chéngxù kěyǐ shíbié chū tā láizì ruǎnjiàn. “Jiànpán + shǔbiāo” cáowèi de jiànpán àn gāi cáowèi “Jiànpán” shèzhì de fāngshì shūrù. HIDMaestro xūnǐ jiànpán yǐ gāi jiànpán xínghào de shēnfèn shūrù, chéngxù huì jiāng qí shìwéi yìngjiàn. Jiànpán càidān huì zìxíng chuàngjiàn gāi jiànpán, yīncǐ wúxū “Jiànpán + shǔbiāo” cáowèi. Suǒ xuǎn jiànpán quēshǎo de ànjiàn, yǐjí méiyǒu ànjiàn néng shūrù de zìfú, réng tōngguò “Windows shūrù” shūrù.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Yǔ {0} xiāngtóng de jiànpán</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Cáowèi jiànpán (gāi cáowèi yǐ bú shì Jiànpán + shǔbiāo)</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (cǐ diànnǎo shàng bù cúnzài)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Chóngzhì shūrù tújìng</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Gōngnéng jiàn háng</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 dào F12 hé Delete. Jiànpán shàng de Fn jiàn yě kěyǐ qiēhuàn tā.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Cíyǔ jiànyì</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Láizì Windows de wénběn yùcè, shìyòng yú Windows zhōng yǐ ānzhuāng de yǔyán.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Fúhào yè</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Jiànpán fúhào yè shàng de zìfú. Tāmen yǐ Unicode zìfú de xíngshì shūrù.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Chóngzhì fúhào yè</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Měi gè càidān dōu yǒu de háng. Tuōdòng jiànpán de dǐngbù lán huò jiǎoluò shǒubǐng, huò àn zhù “Yídòng jiànpán”, yě kěyǐ shèzhì zhèxiē háng.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Dǎkāi shíjī</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Dǎkāi huò guānbì jiànpán de “Dǎkāi fāngshì” ànyā lèixíng. Steam de chángàn hé shuāngjī bǎngdìng huì dǎorù wéi “Chángàn shí” hé “Shuāngjī shí”, yīncǐ tóng yí shūrù de duǎn àn bǎoliú qí zìshēn de bǎngdìng.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Chóngzhì dǎkāi shíjī</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>“Dǎkāi fāngshì” àn zhù dádào chángàn shíjiān hòu dǎkāi huò guānbì jiànpán. Gèng duǎn de ànyā bù chǎnshēng rènhé zuòyòng.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Zài ànyā shíjiān chuāngkǒu nèi liǎng cì ànxià “Dǎkāi fāngshì” shí dǎkāi huò guānbì jiànpán.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Cāokòng kòngjiàn xū tuīdòng duō yuǎn, gāoliàng cái huì yídòng. Ànniǔ huò qítā kāiguān shūrù huì lìjí yídòng gāoliàng.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} de zhóu zhuǎn ànniǔ sǐqū</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Zài fēnpèi dào cǐ cáowèi de rènyì shèbèi shàng yídòng yí gè zhóu</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (bú zài cǐ cáowèi zhōng)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Ànxià “Dǎkāi fāngshì” shí lìjí dǎkāi huò guānbì jiànpán.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Sōngkāi “Dǎkāi fāngshì” shí dǎkāi huò guānbì jiànpán.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Àn zhù “Dǎkāi fāngshì” shí dǎkāi jiànpán, sōngkāi shí guānbì.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Zài dádào chángàn shíjiān qián sōngkāi “Dǎkāi fāngshì” shí dǎkāi huò guānbì jiànpán. Gèng cháng de ànyā bù chǎnshēng rènhé zuòyòng.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Zài ànyā shíjiān chuāngkǒu nèi sān cì ànxià “Dǎkāi fāngshì” shí dǎkāi huò guānbì jiànpán.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ànxià yí cì “Dǎkāi fāngshì” hòu, ànyā shíjiān chuāngkǒu jiéshù shí dǎkāi huò guānbì jiànpán. Chuāngkǒu nèi de dì èr cì ànyā huì qǔxiāo cǐ cāozuò.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Fēnpèi dào cǐ cáowèi de shèbèi shàng de rènhé shūrù, bāokuò chùkòngbǎn shǒushì huò càidān dānyuángé, huò tóngshí àn zhù de liǎng gè shūrù. “Dǎkāi shíjī” juédìng qí ànyā rúhé dǎkāi hé guānbì càidān, cǐshí “Cāokòng shūrù” zhǐ yídòng gāoliàng. Liú kòng zé yóu “Cāokòng shūrù” dǎkāi càidān.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Diéjiācéng yǐ Shèbèi yèmiàn xiǎnshì de míngchēng liè chū wèi liánjiē de yìngshè shèbèi. Méiyǒu shèbèi quēshī shí, xiǎnshì Quánbù yǐ liánjiē.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Yǐ guānbì. Rènhé chéngxù dōu wúfǎ fǎngwèn PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} hé {1}</value></data>
@@ -6195,4 +6272,13 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Tuīdòng {0} jí kě dǎkāi càidān</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ànxià {0} jí kě dǎkāi càidān</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Chùpèng {0} jí kě dǎkāi càidān</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Dǎkāi huò guānbì càidān de “Dǎkāi fāngshì” ànyā lèixíng.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ànxià “Dǎkāi fāngshì” shí lìjí dǎkāi huò guānbì càidān.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Sōngkāi “Dǎkāi fāngshì” shí dǎkāi huò guānbì càidān.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Àn zhù “Dǎkāi fāngshì” shí dǎkāi càidān, sōngkāi shí guānbì.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>“Dǎkāi fāngshì” àn zhù dádào chángàn shíjiān hòu dǎkāi huò guānbì càidān. Gèng duǎn de ànyā bù chǎnshēng rènhé zuòyòng.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Zài dádào chángàn shíjiān qián sōngkāi “Dǎkāi fāngshì” shí dǎkāi huò guānbì càidān. Gèng cháng de ànyā bù chǎnshēng rènhé zuòyòng.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Zài ànyā shíjiān chuāngkǒu nèi liǎng cì ànxià “Dǎkāi fāngshì” shí dǎkāi huò guānbì càidān.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Zài ànyā shíjiān chuāngkǒu nèi sān cì ànxià “Dǎkāi fāngshì” shí dǎkāi huò guānbì càidān.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ànxià yí cì “Dǎkāi fāngshì” hòu, ànyā shíjiān chuāngkǒu jiéshù shí dǎkāi huò guānbì càidān. Chuāngkǒu nèi de dì èr cì ànyā huì qǔxiāo cǐ cāozuò.</value></data>
 </root>

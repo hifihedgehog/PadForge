@@ -5924,6 +5924,83 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Recordio Problem</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Dechrau neu Stopio Recordio</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Nodi'r Recordiad</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Bysellfwrdd</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Dangos neu Guddio</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Yn dangos y bar, ac yn ei guddio ar y wasgiad nesaf. Mae bar a guddiwyd fel hyn yn agor ar ei gell ganol y tro nesaf.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Blaenorol</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Yn dewis y gell ar y chwith, gan hepgor celloedd heb ddim wedi'i osod.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Nesaf</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Yn dewis y gell ar y dde, gan hepgor celloedd heb ddim wedi'i osod.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Tanio</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Yn tanio'r gell a ddewiswyd, fel y dywed Modd tanio.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Mae Dangos neu Guddio yn dod â rhes o gelloedd i'r golwg, mae Blaenorol a Nesaf yn symud ar hyd y rhes, ac mae Tanio yn tanio'r gell a ddewiswyd. Mae rheolydd a adawyd yn wag yn cymryd cyfeiriad Yn agor gyda: i lawr, i'r chwith, i'r dde neu i fyny.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Dolennu</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Mae camu heibio'r gell olaf yn mynd i'r gyntaf, ac yn ôl. Wedi'i ddiffodd, mae'r dewis yn aros ar y naill ben neu'r llall.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Cuddio ar Ôl Tanio</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Mae Tanio yn cuddio'r bar. Wedi'i ddiffodd, mae'r bar yn aros i fyny a gall yr un gell danio eto.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ailganoli Bob Tro</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Tra bydd y bar wedi'i guddio, mae'r dewis yn mynd yn ôl i'r gell ganol. Wedi'i ddiffodd, mae bar a guddiwyd gan Tanio yn agor ar y gell a daniodd.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Ailosod Rheolydd</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Mae Tanio yn pwyso'r gell a ddewiswyd ac yn ei dal tra bydd Tanio yn cael ei ddal. Gyda Cuddio ar Ôl Tanio wedi'i droi ymlaen, tap byr yw'r wasgiad.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Mae'r gell a ddewiswyd yn tanio unwaith, fel tap byr, pan fydd Tanio yn cael ei ryddhau. Gyda Cuddio ar Ôl Tanio wedi'i droi ymlaen, mae'n tanio cyn gynted ag y bydd Tanio yn cuddio'r bar.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Mae cell yn tanio unwaith, fel tap byr, pan fydd Tanio yn cuddio'r bar gyda Cuddio ar Ôl Tanio wedi'i droi ymlaen. Gydag Ailganoli Bob Tro wedi'i droi ymlaen, y gell ganol sy'n tanio.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Mae'r gell a ddewiswyd yn cael ei dal drwy'r amser y mae'r bar yn cael ei ddangos. Mae camu yn gollwng un gell ac yn dal y nesaf.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Mae Modrwy radial, Grid cyffwrdd a Hotbar yn tanio gweithredoedd eu celloedd. Mae Bysellfwrdd yn teipio bysellau'r cynllun Windows sydd ar waith.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Cynllun</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Sut mae'r bysellfwrdd yn trefnu ei fysellau a sut mae rheolydd yn eu dewis.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Un amlygiad, wedi'i symud gyda ffon neu bedwar mewnbwn, y cynllun a ddefnyddir gan Windows, Xbox a Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Mae pob hanner o'r bysellfwrdd yn cael ei fewnbwn llywio ei hun a'i fewnbwn teipio ei hun.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Yr olwyn llygad y dydd: dewiswch un o wyth grŵp, yna un o'i bedwar nod.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ailosod Cynllun</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Yn agor gyda</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae'r un mewnbwn yn cau'r bysellfwrdd, oni bai bod rheolydd bysellfwrdd yn ei ddefnyddio hefyd. Mae gwag yn golygu nad oes unrhyw fewnbwn yn ei agor.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ailosod Yn agor gyda</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Agor Pan Fydd Blwch Testun Wedi'i Ddewis</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mewn apiau Windows a phorwyr, heb fotwm. Mae gemau yn tynnu eu blychau testun eu hunain, felly mewn gêm mae'n agor gyda'r mewnbwn uchod, neu gyda'i haen pan fydd Mae'r Haen yn Cadw'r Ddewislen ar Agor wedi'i droi ymlaen.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botymau blaen</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Rheolyddion bysellfwrdd</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Cynllun {0}, rheolyddion: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Wedi'i ddarllen o'r rheolyddion ffisegol a neilltuwyd i'r slot hwn. Mae pob rheolydd yn cymryd botwm, cyfeiriad echelin, hat, pad cyffwrdd, neu ddau wedi'u dal gyda'i gilydd, ar unrhyw un ohonynt. Mae echelin yn pwyso bysell yn ôl y Parth Marw Echelin-i-Fotwm. Mae ystumiau a chelloedd dewislen yn stopio tra bydd y bysellfwrdd yn dal y rheolydd yn llonydd, felly dim ond Yn agor gyda sy'n eu cymryd. Cliciwch fotwm recordio a gwasgwch y mewnbwn, neu daliwch un mewnbwn a gwasgu ail ar gyfer cyfuniad. Mae Mapio Pob Un yn eu recordio yn eu trefn.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Mapio Pob Un</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Yn recordio pob rheolydd o'r cynllun yn eu trefn. Mae'r llinell statws yn enwi'r rheolydd y dylid gwasgu mewnbwn ar ei gyfer.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Gwasgwch y mewnbwn ar gyfer {0} ({1} o {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Mae pob rheolydd bysellfwrdd wedi'i recordio.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Ailosod Rheolyddion Bysellfwrdd</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Ailosod {0} i {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Gwasgwch fewnbwn ar unrhyw ddyfais a neilltuwyd i'r slot hwn</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Bysellfwrdd</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Yn teipio drwy</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Mae Mewnbwn Windows yn teipio pob bysell drwy Windows, a gall rhaglenni ddweud iddo ddod o feddalwedd. Mae bysellfwrdd slot Bysellfwrdd + Llygoden yn ei deipio yn y ffordd y mae gosodiad Bysellfwrdd y slot hwnnw yn ei wneud. Mae bysellfwrdd rhithwir HIDMaestro yn ei deipio fel y model hwnnw o fysellfwrdd, y mae rhaglenni yn ei weld fel caledwedd. Mae dewislen y bysellfwrdd yn creu hwnnw ei hun, felly nid oes angen slot Bysellfwrdd + Llygoden arni. Mae bysell nad yw'r bysellfwrdd a ddewiswyd yn ei chael, a nod nad oes bysell yn ei deipio, yn dal i fynd drwy Mewnbwn Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Yr un bysellfwrdd â {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Bysellfwrdd slot nad yw'n Bysellfwrdd + Llygoden mwyach</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (nid ar y PC hwn)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Ailosod Yn teipio drwy</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Rhes swyddogaeth</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 i F12 a Delete. Mae'r fysell Fn ar y bysellfwrdd yn ei newid hefyd.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Awgrymiadau geiriau</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>O ragfynegi testun Windows, ar gyfer yr ieithoedd sydd wedi'u gosod yn Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Tudalen symbolau</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Y nodau ar dudalen symbolau'r bysellfwrdd. Maent yn teipio fel nodau Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Ailosod Tudalen Symbolau</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Y rhesi sydd gan bob dewislen eisoes. Mae llusgo bar uchaf neu afael cornel y bysellfwrdd, neu ddal Symud y Bysellfwrdd, yn eu gosod hefyd.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Yn agor ar</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Y wasgiad o Yn agor gyda sy'n agor neu'n cau'r bysellfwrdd. Mae rhwymiadau Gwasgiad Hir a Gwasgiad Dwbl Steam yn mewnforio fel Ar wasgiad hir ac Ar wasgiad dwbl, felly mae gwasgiad byr o'r un mewnbwn yn cadw ei rwymiad ei hun.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Ailosod Yn agor ar</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd unwaith y bydd Yn agor gyda yn cael ei ddal am yr amser dal. Nid yw gwasgiad byrrach yn gwneud dim.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd Yn agor gyda yn cael ei wasgu ddwywaith o fewn y ffenestr wasgu.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Pa mor bell y caiff rheolydd llywio ei wthio cyn i'r amlygiad symud. Mae botwm neu fewnbwn ymlaen/i ffwrdd arall yn ei symud ar unwaith.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Parth Marw Echelin-i-Fotwm {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Symudwch echelin ar unrhyw ddyfais a neilltuwyd i'r slot hwn</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (nid ar y slot hwn)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd cyn gynted ag y caiff Yn agor gyda ei wasgu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd Yn agor gyda yn cael ei ollwng.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Yn agor y bysellfwrdd tra bydd Yn agor gyda yn cael ei ddal ac yn ei gau pan fydd y wasgiad honno'n cael ei gollwng.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd Yn agor gyda yn cael ei ollwng cyn yr amser dal. Nid yw gwasgiad hirach yn gwneud dim.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd Yn agor gyda yn cael ei wasgu deirgwaith o fewn y ffenestr wasgu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd y ffenestr wasgu yn dod i ben ar ôl un wasgiad o Yn agor gyda. Mae ail wasgiad y tu mewn i'r ffenestr yn ei ganslo.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae Yn agor ar yn penderfynu sut mae ei wasgiad yn agor ac yn cau'r ddewislen, ac yna dim ond symud yr amlygiad y mae Llywio Gyda yn ei wneud. Mae gwag yn golygu bod Llywio Gyda yn agor y ddewislen.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Mae'r troshaen yn rhestru'r dyfeisiau wedi'u mapio nad ydynt wedi cysylltu, yn ôl yr enwau y mae'r dudalen Dyfeisiau yn eu dangos, ac yn dweud Pob un wedi cysylltu pan nad oes yr un ar goll.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>I ffwrdd. Ni all unrhyw raglen gyrraedd PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} a {1}</value></data>
@@ -6263,4 +6340,13 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Mae gwthio {0} yn agor y ddewislen</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Mae pwyso {0} yn agor y ddewislen</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Mae cyffwrdd {0} yn agor y ddewislen</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Y wasgiad o Yn agor gyda sy'n agor neu'n cau'r ddewislen.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen cyn gynted ag y caiff Yn agor gyda ei wasgu.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen pan fydd Yn agor gyda yn cael ei ollwng.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Yn agor y ddewislen tra bydd Yn agor gyda yn cael ei ddal ac yn ei chau pan fydd y wasgiad honno'n cael ei gollwng.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen unwaith y bydd Yn agor gyda yn cael ei ddal am yr amser dal. Nid yw gwasgiad byrrach yn gwneud dim.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen pan fydd Yn agor gyda yn cael ei ollwng cyn yr amser dal. Nid yw gwasgiad hirach yn gwneud dim.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen pan fydd Yn agor gyda yn cael ei wasgu ddwywaith o fewn y ffenestr wasgu.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen pan fydd Yn agor gyda yn cael ei wasgu deirgwaith o fewn y ffenestr wasgu.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen pan fydd y ffenestr wasgu yn dod i ben ar ôl un wasgiad o Yn agor gyda. Mae ail wasgiad y tu mewn i'r ffenestr yn ei chanslo.</value></data>
 </root>

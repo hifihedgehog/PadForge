@@ -572,6 +572,7 @@
   <data name="Menu_Half_Left" xml:space="preserve"><value>Konga toʻohema</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Konga toʻomataʻu</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Lahi</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Tānaki ha puha</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Loto</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>ʻIkai ha meʻa</value></data>
   <data name="Pad_RumbleAudio_Test" xml:space="preserve"><value>Sivi</value></data>
@@ -746,8 +747,11 @@
   <data name="Pad_More_ForceFeedback" xml:space="preserve"><value>Gain ʻo e motor, tetetete trigger, Steering Angle Rumble, Constant Force</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Gain ʻo e trigger, fetongi motor, tetetete trigger adaptive, Constant Trigger Force</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu foʻou</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Fakaava</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Toʻo ʻa e puha fakaʻosi</value></data>
+  <data name="Menu_EditCell" xml:space="preserve"><value>Fakatonutonu ʻa e puha</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Hingoa</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Ngāue</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller kotoa</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Vakaiʻi ʻa e ngaahi shaker</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Player pe Māmani</value></data>
@@ -918,6 +922,11 @@
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>ʻOku lisi ʻe he sikilini ʻa e ngaahi naunau kuo mape ʻoku ʻikai fakafehokotaki, ʻaki honau hingoa ʻoku fakahaaʻi ʻi he peesi Ngaahi naunau, pea ʻoku ne pehē Fakafehokotaki kotoa ʻo kapau ʻoku ʻikai ha meʻa ʻoku mole.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ʻOku lisi ʻe he overlay ʻa e ngaahi naunau kuo mape ʻoku ʻikai fakafehokotaki, ʻaki honau hingoa ʻoku fakahaaʻi ʻi he peesi Ngaahi naunau, pea ʻoku ne pehē Fakafehokotaki kotoa ʻo kapau ʻoku ʻikai ha meʻa ʻoku mole.</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Fakahā pe fufū</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ki muʻa</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Fokotuʻutuʻu</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Fakaava ʻaki</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ʻikai ʻi he komipiuta ko ʻeni)</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ʻOku tāmateʻi. ʻOku ʻikai lava ha polokalama ʻo aʻu ki he PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} mo {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

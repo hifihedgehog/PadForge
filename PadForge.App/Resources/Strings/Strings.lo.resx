@@ -5941,6 +5941,83 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>ການບັນທຶກບັນຫາ</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>ເລີ່ມ ຫຼື ຢຸດການບັນທຶກ</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ໝາຍການບັນທຶກ</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>ແປ້ນພິມ</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ຮັອດບາ</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ສະແດງ ຫຼື ເຊື່ອງ</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>ສະແດງແຖບ ແລະ ເຊື່ອງມັນເມື່ອກົດຄັ້ງຕໍ່ໄປ. ແຖບທີ່ຖືກເຊື່ອງແບບນີ້ຈະເປີດທີ່ເຊວກາງໃນຄັ້ງຕໍ່ໄປ.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>ກ່ອນໜ້າ</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>ເລືອກເຊວທາງຊ້າຍ ໂດຍຂ້າມເຊວທີ່ບໍ່ໄດ້ຕັ້ງຫຍັງໄວ້.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>ຖັດໄປ</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>ເລືອກເຊວທາງຂວາ ໂດຍຂ້າມເຊວທີ່ບໍ່ໄດ້ຕັ້ງຫຍັງໄວ້.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>ທຳງານ</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>ໃຫ້ເຊວທີ່ເລືອກທຳງານ ຕາມທີ່ “ໂໝດການທຳງານ” ກຳນົດ.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>“ສະແດງ ຫຼື ເຊື່ອງ” ເອີ້ນແຖວເຊວຂຶ້ນມາ, “ກ່ອນໜ້າ” ແລະ “ຖັດໄປ” ເລື່ອນໄປຕາມແຖວ, ແລະ “ທຳງານ” ໃຫ້ເຊວທີ່ເລືອກທຳງານ. ປຸ່ມຄວບຄຸມທີ່ປະຫວ່າງໄວ້ຈະໃຊ້ທິດທາງຂອງ “ເປີດດ້ວຍ”: ລົງ, ຊ້າຍ, ຂວາ ຫຼື ຂຶ້ນ.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>ວົນຮອບ</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>ການເລື່ອນເກີນເຊວສຸດທ້າຍຈະໄປຫາເຊວທຳອິດ ແລະ ກັບກັນ. ເມື່ອປິດ, ການເລືອກຈະຢຸດຢູ່ທີ່ປາຍທັງສອງຂ້າງ.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>ເຊື່ອງຫຼັງທຳງານ</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>“ທຳງານ” ຈະເຊື່ອງແຖບ. ເມື່ອປິດ, ແຖບຈະຍັງສະແດງຢູ່ ແລະ ເຊວເດີມສາມາດທຳງານອີກໄດ້.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>ກັບໄປກາງທຸກຄັ້ງ</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>ຂະນະທີ່ແຖບຖືກເຊື່ອງ, ການເລືອກຈະກັບໄປທີ່ເຊວກາງ. ເມື່ອປິດ, ແຖບທີ່ “ທຳງານ” ເຊື່ອງໄວ້ຈະເປີດທີ່ເຊວທີ່ມັນໄດ້ທຳງານ.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>ຄືນຄ່າປຸ່ມຄວບຄຸມ</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>“ທຳງານ” ກົດເຊວທີ່ເລືອກ ແລະ ກົດຄ້າງໄວ້ ຂະນະທີ່ “ທຳງານ” ຖືກກົດຄ້າງຢູ່. ເມື່ອເປີດ “ເຊື່ອງຫຼັງທຳງານ”, ການກົດຈະເປັນການແຕະສັ້ນໆ.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>ເຊວທີ່ເລືອກຈະທຳງານໜຶ່ງເທື່ອ ເປັນການແຕະສັ້ນໆ ເມື່ອປ່ອຍ “ທຳງານ”. ເມື່ອເປີດ “ເຊື່ອງຫຼັງທຳງານ”, ມັນຈະທຳງານທັນທີທີ່ “ທຳງານ” ເຊື່ອງແຖບ.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>ເຊວຈະທຳງານໜຶ່ງເທື່ອ ເປັນການແຕະສັ້ນໆ ເມື່ອ “ທຳງານ” ເຊື່ອງແຖບ ໂດຍເປີດ “ເຊື່ອງຫຼັງທຳງານ” ໄວ້. ເມື່ອເປີດ “ກັບໄປກາງທຸກຄັ້ງ”, ເຊວກາງຈະເປັນເຊວທີ່ທຳງານ.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>ເຊວທີ່ເລືອກຈະຖືກກົດຄ້າງຕະຫຼອດເວລາທີ່ແຖບສະແດງຢູ່. ການເລື່ອນຈະປ່ອຍເຊວໜຶ່ງ ແລະ ກົດຄ້າງເຊວຖັດໄປ.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>ວົງມົນ, ຕາຕະລາງສຳຜັດ ແລະ ຮັອດບາ ເຮັດໃຫ້ການກະທຳຂອງເຊວທຳງານ. ແປ້ນພິມ ຈະພິມປຸ່ມຕາມໂຄງຮ່າງແປ້ນພິມ Windows ທີ່ກຳລັງໃຊ້ຢູ່.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>ໂຄງຮ່າງ</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>ວິທີທີ່ແປ້ນພິມຈັດວາງປຸ່ມ ແລະ ວິທີທີ່ຕົວຄວບຄຸມເລືອກປຸ່ມ.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>ຈຸດເນັ້ນອັນດຽວ ທີ່ເລື່ອນດ້ວຍສະຕິກ ຫຼື ອິນພຸດສີ່ອັນ, ເປັນໂຄງຮ່າງທີ່ Windows, Xbox ແລະ Steam ໃຊ້.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>ແຕ່ລະເຄິ່ງຂອງແປ້ນພິມມີອິນພຸດບັງຄັບ ແລະ ອິນພຸດພິມເປັນຂອງຕົວເອງ.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ວົງລໍ້ແບບດອກເດຊີ: ເລືອກໜຶ່ງໃນແປດກຸ່ມ, ແລ້ວເລືອກໜຶ່ງໃນສີ່ຕົວອັກສອນຂອງກຸ່ມນັ້ນ.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>ຄືນຄ່າໂຄງຮ່າງ</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ເປີດດ້ວຍ</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. ອິນພຸດດຽວກັນຈະປິດແປ້ນພິມ ເວັ້ນແຕ່ມີປຸ່ມຄວບຄຸມແປ້ນພິມໃຊ້ມັນຢູ່ນຳ. ຖ້າວ່າງ ໝາຍຄວາມວ່າບໍ່ມີອິນພຸດໃດເປີດມັນ.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ຄືນຄ່າ “ເປີດດ້ວຍ”</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ເປີດເມື່ອເລືອກກ່ອງຂໍ້ຄວາມ</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ໃນແອັບ Windows ແລະ ບຣາວເຊີ ໂດຍບໍ່ຕ້ອງກົດປຸ່ມ. ເກມແຕ້ມກ່ອງຂໍ້ຄວາມຂອງຕົວເອງ, ສະນັ້ນໃນເກມ ມັນຈະເປີດດ້ວຍອິນພຸດຂ້າງເທິງ ຫຼື ດ້ວຍຊັ້ນຂອງມັນເມື່ອເປີດ “ຊັ້ນເປີດເມນູຄ້າງໄວ້”.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>ປຸ່ມທິດທາງ</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ປຸ່ມດ້ານໜ້າ</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>ການຄວບຄຸມແປ້ນພິມ</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>ໂຄງຮ່າງ {0}, ປຸ່ມຄວບຄຸມ: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ແຕ່ລະປຸ່ມຄວບຄຸມຮັບປຸ່ມ, ທິດທາງແກນ, ປຸ່ມແຮັດ, ທັດແພດ ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ ຈາກອັນໃດກໍໄດ້ໃນນັ້ນ. ແກນຈະກົດປຸ່ມເມື່ອເຖິງ “ເດດໂຊນແກນເປັນປຸ່ມ” ຂອງມັນ. ທ່າທາງ ແລະ ເຊວເມນູຈະຢຸດ ຂະນະທີ່ແປ້ນພິມຖືຕົວຄວບຄຸມໄວ້ໃນສະພາບພັກ, ສະນັ້ນມີແຕ່ “ເປີດດ້ວຍ” ທີ່ຮັບພວກມັນ. ຄລິກປຸ່ມບັນທຶກ ແລ້ວກົດອິນພຸດ, ຫຼື ກົດຄ້າງອິນພຸດໜຶ່ງ ແລ້ວກົດອັນທີສອງເພື່ອເປັນການປະສົມ. “ແມັບທັງໝົດ” ຈະບັນທຶກພວກມັນຕາມລຳດັບ.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>ແມັບທັງໝົດ</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>ບັນທຶກທຸກປຸ່ມຄວບຄຸມຂອງໂຄງຮ່າງຕາມລຳດັບ. ແຖວສະຖານະຈະບອກຊື່ປຸ່ມຄວບຄຸມທີ່ຕ້ອງກົດອິນພຸດໃຫ້.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>ກົດອິນພຸດສຳລັບ {0} ({1} ຈາກ {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>ບັນທຶກທຸກປຸ່ມຄວບຄຸມແປ້ນພິມແລ້ວ.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>ຄືນຄ່າການຄວບຄຸມແປ້ນພິມ</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>ຄືນຄ່າ {0} ເປັນ {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>ກົດອິນພຸດໃນອຸປະກອນໃດກໍໄດ້ທີ່ກຳນົດໃຫ້ຊ່ອງນີ້</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>ແປ້ນພິມ</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>ພິມຜ່ານ</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>“ການປ້ອນຂໍ້ມູນ Windows” ພິມແຕ່ລະປຸ່ມຜ່ານ Windows, ແລະ ໂປຣແກຣມສາມາດຮູ້ໄດ້ວ່າມັນມາຈາກຊອບແວ. ແປ້ນພິມຂອງຊ່ອງ “ແປ້ນພິມ + ເມົ້າ” ຈະພິມຕາມທີ່ການຕັ້ງຄ່າແປ້ນພິມຂອງຊ່ອງນັ້ນກຳນົດ. ແປ້ນພິມສະເໝືອນ HIDMaestro ຈະພິມເປັນແປ້ນພິມລຸ້ນນັ້ນ ເຊິ່ງໂປຣແກຣມເຫັນວ່າເປັນຮາດແວ. ເມນູແປ້ນພິມສ້າງແປ້ນພິມນັ້ນເອງ, ສະນັ້ນຈຶ່ງບໍ່ຕ້ອງມີຊ່ອງ “ແປ້ນພິມ + ເມົ້າ”. ປຸ່ມທີ່ແປ້ນພິມທີ່ເລືອກບໍ່ມີ ແລະ ຕົວອັກສອນທີ່ບໍ່ມີປຸ່ມໃດພິມໄດ້ ຍັງຄົງຜ່ານ “ການປ້ອນຂໍ້ມູນ Windows”.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>ແປ້ນພິມດຽວກັບ {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>ແປ້ນພິມຂອງຊ່ອງທີ່ບໍ່ແມ່ນ “ແປ້ນພິມ + ເມົ້າ” ອີກແລ້ວ</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ບໍ່ມີໃນຄອມພິວເຕີນີ້)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>ຄືນຄ່າ “ພິມຜ່ານ”</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ແຖວປຸ່ມຟັງຊັນ</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 ຫາ F12 ແລະ Delete. ປຸ່ມ Fn ເທິງແປ້ນພິມກໍສະຫຼັບມັນໄດ້ຄືກັນ.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>ການແນະນຳຄຳສັບ</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>ຈາກການຄາດເດົາຂໍ້ຄວາມຂອງ Windows ສຳລັບພາສາທີ່ຕິດຕັ້ງໃນ Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>ໜ້າສັນຍາລັກ</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>ຕົວອັກສອນໃນໜ້າສັນຍາລັກຂອງແປ້ນພິມ. ພວກມັນຖືກພິມເປັນຕົວອັກສອນ Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>ຄືນຄ່າໜ້າສັນຍາລັກ</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ແຖວທີ່ທຸກເມນູມີຢູ່ແລ້ວ. ການລາກແຖບດ້ານເທິງ ຫຼື ມຸມຈັບຂອງແປ້ນພິມ, ຫຼື ການກົດຄ້າງ “ຍ້າຍແປ້ນພິມ”, ກໍຕັ້ງຄ່າພວກມັນໄດ້ຄືກັນ.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>ເປີດເມື່ອ</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>ແບບການກົດ “ເປີດດ້ວຍ” ທີ່ເປີດ ຫຼື ປິດແປ້ນພິມ. ການຜູກ Long Press ແລະ Double Press ຂອງ Steam ຈະນຳເຂົ້າເປັນ “ເມື່ອກົດຄ້າງດົນ” ແລະ “ເມື່ອກົດສອງເທື່ອ”, ສະນັ້ນການກົດສັ້ນຂອງອິນພຸດດຽວກັນຍັງຄົງການຜູກຂອງມັນເອງ.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>ຄືນຄ່າ “ເປີດເມື່ອ”</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມ ເມື່ອກົດ “ເປີດດ້ວຍ” ຄ້າງໄວ້ຄົບເວລາກົດຄ້າງ. ການກົດທີ່ສັ້ນກວ່ານັ້ນບໍ່ເຮັດຫຍັງ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມ ເມື່ອກົດ “ເປີດດ້ວຍ” ສອງເທື່ອພາຍໃນຊ່ວງເວລາກົດ.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ຕ້ອງດັນປຸ່ມບັງຄັບໄກເທົ່າໃດ ກ່ອນຈຸດເນັ້ນຈະເລື່ອນ. ປຸ່ມ ຫຼື ອິນພຸດເປີດ/ປິດອື່ນໆ ຈະເລື່ອນມັນທັນທີ.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>ເດດໂຊນແກນເປັນປຸ່ມ {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ເລື່ອນແກນໃນອຸປະກອນໃດກໍໄດ້ທີ່ກຳນົດໃຫ້ຊ່ອງນີ້</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ບໍ່ຢູ່ໃນຊ່ອງນີ້)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມທັນທີທີ່ກົດ “ເປີດດ້ວຍ”.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມເມື່ອປ່ອຍ “ເປີດດ້ວຍ”.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>ເປີດແປ້ນພິມຂະນະທີ່ກົດ “ເປີດດ້ວຍ” ຄ້າງໄວ້ ແລະ ປິດມັນເມື່ອປ່ອຍການກົດນັ້ນ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມເມື່ອປ່ອຍ “ເປີດດ້ວຍ” ກ່ອນຄົບເວລາກົດຄ້າງ. ການກົດທີ່ດົນກວ່ານັ້ນບໍ່ເຮັດຫຍັງ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມ ເມື່ອກົດ “ເປີດດ້ວຍ” ສາມເທື່ອພາຍໃນຊ່ວງເວລາກົດ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມເມື່ອຊ່ວງເວລາກົດສິ້ນສຸດລົງ ຫຼັງຈາກກົດ “ເປີດດ້ວຍ” ໜຶ່ງເທື່ອ. ການກົດເທື່ອທີສອງພາຍໃນຊ່ວງເວລານັ້ນຈະຍົກເລີກມັນ.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. “ເປີດເມື່ອ” ກຳນົດວ່າການກົດຂອງມັນເປີດ ແລະ ປິດເມນູແນວໃດ, ແລ້ວ “ບັງຄັບດ້ວຍ” ຈະພຽງແຕ່ເລື່ອນຈຸດເນັ້ນ. ຖ້າວ່າງ ໝາຍຄວາມວ່າ “ບັງຄັບດ້ວຍ” ຈະເປີດເມນູ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງລາຍການອຸປະກອນທີ່ແມັບໄວ້ທີ່ບໍ່ໄດ້ເຊື່ອມຕໍ່, ຕາມຊື່ທີ່ໜ້າ ອຸປະກອນ ສະແດງ, ແລະ ບອກວ່າ ເຊື່ອມຕໍ່ທັງໝົດ ເມື່ອບໍ່ມີອັນໃດຂາດ.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ປິດ. ບໍ່ມີໂປຣແກຣມໃດເຂົ້າເຖິງ PadForge ໄດ້.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ແລະ {1}</value></data>
@@ -6280,4 +6357,13 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>ການດັນ {0} ຈະເປີດເມນູ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>ການກົດ {0} ຈະເປີດເມນູ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>ການສຳຜັດ {0} ຈະເປີດເມນູ</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ແບບການກົດ “ເປີດດ້ວຍ” ທີ່ເປີດ ຫຼື ປິດເມນູ.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູທັນທີທີ່ກົດ “ເປີດດ້ວຍ”.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູເມື່ອປ່ອຍ “ເປີດດ້ວຍ”.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>ເປີດເມນູຂະນະທີ່ກົດ “ເປີດດ້ວຍ” ຄ້າງໄວ້ ແລະ ປິດມັນເມື່ອປ່ອຍການກົດນັ້ນ.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູ ເມື່ອກົດ “ເປີດດ້ວຍ” ຄ້າງໄວ້ຄົບເວລາກົດຄ້າງ. ການກົດທີ່ສັ້ນກວ່ານັ້ນບໍ່ເຮັດຫຍັງ.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູເມື່ອປ່ອຍ “ເປີດດ້ວຍ” ກ່ອນຄົບເວລາກົດຄ້າງ. ການກົດທີ່ດົນກວ່ານັ້ນບໍ່ເຮັດຫຍັງ.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູ ເມື່ອກົດ “ເປີດດ້ວຍ” ສອງເທື່ອພາຍໃນຊ່ວງເວລາກົດ.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູ ເມື່ອກົດ “ເປີດດ້ວຍ” ສາມເທື່ອພາຍໃນຊ່ວງເວລາກົດ.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູເມື່ອຊ່ວງເວລາກົດສິ້ນສຸດລົງ ຫຼັງຈາກກົດ “ເປີດດ້ວຍ” ໜຶ່ງເທື່ອ. ການກົດເທື່ອທີສອງພາຍໃນຊ່ວງເວລານັ້ນຈະຍົກເລີກມັນ.</value></data>
 </root>

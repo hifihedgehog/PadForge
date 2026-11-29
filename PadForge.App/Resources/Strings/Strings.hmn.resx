@@ -439,6 +439,7 @@
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Tsis muaj</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Kaw</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Rov pib dua Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Rov teeb tsa dua kev rhiab</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Rov teeb tsa dua deadzone</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>Hom</value></data>
@@ -1149,12 +1150,14 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Npe menu</value></data>
   <data name="Menu_Enabled" xml:space="preserve"><value>Qhib</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Kev qhib</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stick sab laug</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Stick sab xis</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Ib nrab sab laug</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Ib nrab sab xis</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Loj me</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Ntxiv cell</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Nruab nrab</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Tsis muaj</value></data>
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Overlay</value></data>
@@ -1252,6 +1255,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
     <value>Mouse</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Layer</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Qhov input uas txav menu no, nyeem los ntawm cov controller uas muab rau slot no. Thaum Opens With khoob, nws kuj qhib menu thiab: ib tug stick thaum thawb dhau Engage Deadzone, ib lub touchpad thaum kov.</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Profile siv tam sim no: {0}</value>
   </data>
@@ -1487,6 +1491,7 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Tshem tawm lub cell kawg</value></data>
   <data name="Menu_EditCell" xml:space="preserve"><value>Kho cell</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Npe</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Kev ua</value></data>
   <data name="Menu_Cell_Icon" xml:space="preserve"><value>Icon</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Lub khoom siv no</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Thoob lub controller</value></data>
@@ -1965,6 +1970,82 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller qhib los yog kaw</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Lub screen teev cov khoom siv uas map lawm tab sis tsis txuas, raws li cov npe uas nplooj Cov khoom siv qhia, thiab hais tias Txuas tag nrho thaum tsis muaj ib lub ploj.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Lub overlay teev cov khoom siv uas map lawm tab sis tsis txuas, raws li cov npe uas nplooj Cov khoom siv qhia, thiab hais tias Txuas tag nrho thaum tsis muaj ib lub ploj.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Qhia los sis zais</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Qhia lub bar, thiab zais nws thaum nias zaum tom ntej. Lub bar uas zais li no yuav qhib rau ntawm nws lub cell nruab nrab zaum tom ntej.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ua ntej</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Xaiv lub cell sab laug, hla cov cell uas tsis tau teeb dab tsi.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Tom ntej</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Xaiv lub cell sab xis, hla cov cell uas tsis tau teeb dab tsi.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Tua</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Tua lub cell uas xaiv, raws li Fire Mode teeb.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Qhia los sis zais coj ib kab cell tawm los, Ua ntej thiab Tom ntej txav raws nws, thiab Tua tua lub cell uas xaiv. Ib qho tswj uas tso khoob siv qhov kev taw qhia ntawm Opens With: hauv qab, sab laug, sab xis los sis saum toj.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Ncig rov los</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Hla dhau lub cell kawg mus rau thawj lub, thiab rov qab. Thaum kaw, qhov xaiv nres ntawm ob sab kawg.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Zais tom qab tua</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Tua yuav zais lub bar. Thaum kaw, lub bar nyob twj ywm thiab tib lub cell tua tau dua.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Rov mus nruab nrab txhua zaus</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Thaum lub bar zais, qhov xaiv rov mus rau lub cell nruab nrab. Thaum kaw, lub bar uas Tua zais yuav qhib rau ntawm lub cell uas nws tua.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Rov pib dua kev tswj</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Tua nias lub cell uas xaiv thiab tuav nws thaum tuav Tua. Thaum Zais tom qab tua qhib, qhov nias yog ib qho nias luv.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Lub cell uas xaiv tua ib zaug, ua ib qho nias luv, thaum tso Tua. Thaum Zais tom qab tua qhib, nws tua tam sim thaum Tua zais lub bar.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Ib lub cell tua ib zaug, ua ib qho nias luv, thaum Tua zais lub bar thaum Zais tom qab tua qhib. Thaum Rov mus nruab nrab txhua zaus qhib, lub cell nruab nrab yog lub uas tua.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Lub cell uas xaiv raug tuav tas li thaum lub bar tshwm. Kev txav tso ib lub cell thiab tuav lub tom ntej.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid thiab Hotbar tua lawv cov cell txoj kev ua. Keyboard ntaus cov yuam sij raws li Windows layout uas tab tom siv.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Qauv</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Keyboard teeb nws cov yuam sij li cas thiab tus controller xaiv lawv li cas.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Txhua ib nrab ntawm keyboard muaj nws tus kheej input txav thiab nws tus kheej input ntaus.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Rov pib dua qauv</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Tib qho input ntawd kaw keyboard, tshwj tsis yog ib qho tswj keyboard siv nws thiab. Khoob txhais tau tias tsis muaj input qhib nws.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rov pib dua Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Qhib thaum xaiv lub thawv ntawv</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kev tswj keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Qauv {0}, kev tswj: {1}</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Nias qhov input rau {0} ({1} ntawm {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Txhua yam tswj keyboard tau kaw lawm.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Rov pib dua kev tswj keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Rov pib dua {0} rau {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Nias ib qho input ntawm ib lub cuab yeej twg uas muab rau slot no</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Ntaus los ntawm</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Keyboard zoo ib yam li {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard ntawm ib qho slot uas tsis yog Keyboard + Mouse lawm</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (tsis nyob ntawm lub PC no)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Rov pib dua Ntaus los ntawm</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Kab function</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 txog F12 thiab Delete. Tus yuam sij Fn ntawm keyboard kuj hloov tau nws thiab.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Lo lus pom zoo</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Los ntawm kev kwv yees ntawv hauv Windows, rau cov lus uas teeb rau hauv Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Nplooj cim</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Cov cim ntawm keyboard nplooj cim. Lawv ntaus ua cov cim Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Rov pib dua Nplooj cim</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Cov kab uas txhua lub menu twb muaj lawm. Rub lub bar saum toj ntawm keyboard los sis nws lub kaum, los sis tuav Move the Keyboard, kuj teeb lawv thiab.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Qhib thaum</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Rov pib dua Qhib thaum</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum tuav Opens With txog lub sijhawm tuav. Nias luv dua tsis ua dab tsi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum nias Opens With ob zaug hauv lub sijhawm nias.</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Txav ib tug axis ntawm ib lub cuab yeej twg uas muab rau slot no</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (tsis nyob ntawm slot no)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard tam sim thaum nias Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum tso Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Qhib keyboard thaum tuav Opens With thiab kaw nws thaum tso qhov nias ntawd.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum tso Opens With ua ntej lub sijhawm tuav. Nias ntev dua tsis ua dab tsi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum nias Opens With peb zaug hauv lub sijhawm nias.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum lub sijhawm nias xaus tom qab nias Opens With ib zaug. Nias zaum ob hauv lub sijhawm ntawd yuav tso tseg nws.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Qhib thaum txiav txim seb nws qhov nias qhib thiab kaw menu li cas, thiab Steer With ces tsuas txav qhov highlight xwb. Khoob txhais tau tias Steer With qhib menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Thawb {0} qhib menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Nias {0} qhib menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kov {0} qhib menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Qhov nias Opens With uas qhib los sis kaw menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Qhib los sis kaw menu tam sim thaum nias Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum tso Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Qhib menu thaum tuav Opens With thiab kaw nws thaum tso qhov nias ntawd.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum tuav Opens With txog lub sijhawm tuav. Nias luv dua tsis ua dab tsi.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum tso Opens With ua ntej lub sijhawm tuav. Nias ntev dua tsis ua dab tsi.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum nias Opens With ob zaug hauv lub sijhawm nias.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum nias Opens With peb zaug hauv lub sijhawm nias.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum lub sijhawm nias xaus tom qab nias Opens With ib zaug. Nias zaum ob hauv lub sijhawm ntawd yuav tso tseg nws.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Kaw. Tsis muaj program twg mus txog tau PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} thiab {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

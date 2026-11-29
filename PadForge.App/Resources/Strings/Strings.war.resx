@@ -447,6 +447,7 @@
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Waray</value></data>
   <data name="Pad_Kbm_Socd_Pairs_Label" xml:space="preserve"><value>Mga pares han key</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset an Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>I-reset an sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>I-reset an deadzone</value></data>
   <data name="Pad_Socd_Pairs_Label" xml:space="preserve"><value>Mga pares han button</value></data>
@@ -1149,6 +1150,7 @@
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Tuo nga stick</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Kadako</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Idugang hin cell</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Butnga</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Waray</value></data>
   <data name="Dashboard_MenuOverlay" xml:space="preserve"><value>Overlay han menu</value></data>
@@ -1451,6 +1453,7 @@
   <data name="Menu_EditCell" xml:space="preserve"><value>I-edit an cell</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Ngaran</value></data>
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Aksyon</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Icon</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Ini nga device</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Bug-os nga controller</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Duha nga stick</value></data>
@@ -2143,4 +2146,24 @@
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Bayloi an pad</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Sunod nga pad</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Nauna nga pad</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita o itago</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sunod</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset an kontrol</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset an layout</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset an Opens With</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga kontrol han keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout: {0}, mga kontrol: {1}</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>I-map an ngatanan</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset an mga kontrol han keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>I-reset an {0} ngadto ha {1}</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (waray ha ini nga PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset an Types Through</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset an Symbols Page</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>I-reset an Opens On</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (waray ha ini nga slot)</value></data>
 </root>

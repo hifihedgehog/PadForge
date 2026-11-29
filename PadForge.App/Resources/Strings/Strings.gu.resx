@@ -5951,6 +5951,83 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>સમસ્યા રેકોર્ડિંગ</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>રેકોર્ડિંગ શરૂ કરો અથવા રોકો</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>રેકોર્ડિંગ પર નિશાન કરો</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>કીબોર્ડ</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>હૉટબાર</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>બતાવો અથવા છુપાવો</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>બારને બતાવે છે, અને આગલી વખતે દબાવતાં તેને છુપાવે છે. આ રીતે છુપાવેલો બાર ફરી ખુલે ત્યારે તેના વચ્ચેના સેલ પર ખુલે છે.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>પાછલું</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>ડાબી બાજુનો સેલ પસંદ કરે છે, કંઈ સેટ ન હોય તેવા સેલ છોડીને.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>આગળનું</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>જમણી બાજુનો સેલ પસંદ કરે છે, કંઈ સેટ ન હોય તેવા સેલ છોડીને.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>ફાયર</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>ફાયર મોડ કહે તે પ્રમાણે પસંદ કરેલા સેલને ચલાવે છે.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>બતાવો અથવા છુપાવો સેલની એક હરોળ લાવે છે, પાછલું અને આગળનું તેમાં આગળ પાછળ જાય છે, અને ફાયર પસંદ કરેલા સેલને ચલાવે છે. ખાલી રાખેલું નિયંત્રણ આનાથી ખુલે છે ની દિશા લે છે: નીચે, ડાબે, જમણે કે ઉપર.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>ફરતે ચાલુ રાખો</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>છેલ્લા સેલથી આગળ વધતાં પહેલા સેલ પર જાય છે, અને પાછળ પણ તેમ જ. બંધ હોય તો પસંદગી બંને છેડે અટકી જાય છે.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>ફાયર પછી છુપાવો</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>ફાયર બારને છુપાવે છે. બંધ હોય તો બાર ખુલ્લો રહે છે અને એ જ સેલ ફરી ચાલી શકે છે.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>દર વખતે ફરી કેન્દ્રમાં</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>બાર છુપાયેલો હોય ત્યારે પસંદગી વચ્ચેના સેલ પર પાછી જાય છે. બંધ હોય તો ફાયરે છુપાવેલો બાર જે સેલ ચલાવ્યો હતો તેના પર ખુલે છે.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>નિયંત્રણ રીસેટ કરો</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>ફાયર પસંદ કરેલા સેલને દબાવે છે અને ફાયર પકડેલું હોય ત્યાં સુધી તેને પકડી રાખે છે. ફાયર પછી છુપાવો ચાલુ હોય તો દબાણ ટૂંકું ટૅપ હોય છે.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>ફાયર છૂટે ત્યારે પસંદ કરેલો સેલ ટૂંકા ટૅપ તરીકે એકવાર ચાલે છે. ફાયર પછી છુપાવો ચાલુ હોય તો ફાયર બારને છુપાવે કે તરત તે ચાલે છે.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>ફાયર પછી છુપાવો ચાલુ હોય અને ફાયર બારને છુપાવે ત્યારે સેલ ટૂંકા ટૅપ તરીકે એકવાર ચાલે છે. દર વખતે ફરી કેન્દ્રમાં ચાલુ હોય તો વચ્ચેનો સેલ ચાલે છે.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>બાર દેખાતો હોય ત્યાં સુધી પસંદ કરેલો સેલ પકડેલો રહે છે. આગળ વધતાં એક સેલ છૂટે છે અને પછીનો પકડાય છે.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>રેડિયલ રિંગ, ટચ ગ્રિડ અને હૉટબાર તેમના સેલની ક્રિયાઓ ચલાવે છે. કીબોર્ડ વપરાશમાં રહેલા Windows લેઆઉટની કી ટાઇપ કરે છે.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>લેઆઉટ</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>કીબોર્ડ તેની કી કેવી રીતે ગોઠવે છે અને કંટ્રોલર તેમને કેવી રીતે પસંદ કરે છે.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>એક હાઇલાઇટ, સ્ટિક કે ચાર ઇનપુટથી ખસે છે, Windows, Xbox અને Steam વાપરે છે તે લેઆઉટ.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>કીબોર્ડના દરેક અડધા ભાગને પોતાનું દોરવાનું ઇનપુટ અને પોતાનું ટાઇપ ઇનપુટ મળે છે.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ડેઝી વ્હીલ: આઠ જૂથમાંથી એક પસંદ કરો, પછી તેના ચાર અક્ષરોમાંથી એક.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>લેઆઉટ રીસેટ કરો</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>આનાથી ખુલે છે</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>આ સ્લોટને સોંપેલા ઉપકરણ પરનું કોઈપણ ઇનપુટ, ટચપેડ હાવભાવ કે મેનૂ સેલ સહિત, અથવા બે સાથે પકડેલા. એ જ ઇનપુટ કીબોર્ડને બંધ કરે છે, સિવાય કે કીબોર્ડનું કોઈ નિયંત્રણ પણ તેને વાપરતું હોય. ખાલી હોય તો કોઈ ઇનપુટ તેને ખોલતું નથી.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>આનાથી ખુલે છે રીસેટ કરો</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ટેક્સ્ટ બૉક્સ પસંદ થાય ત્યારે ખોલો</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ઍપ્સ અને બ્રાઉઝરમાં, કોઈ બટન વિના. ગેમ પોતાના ટેક્સ્ટ બૉક્સ દોરે છે, તેથી ગેમમાં તે ઉપરના ઇનપુટથી ખુલે છે, અથવા લેયર મેનૂ ખુલ્લું રાખે છે ચાલુ હોય ત્યારે તેના લેયરથી.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>ડી પેડ</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ફેસ બટન</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>કીબોર્ડ નિયંત્રણો</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} લેઆઉટ, {1} નિયંત્રણો</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>આ સ્લોટને સોંપેલા ભૌતિક કંટ્રોલરમાંથી વંચાય છે. દરેક નિયંત્રણ તેમાંના કોઈપણ પર બટન, અક્ષ દિશા, હૅટ, ટચપેડ અથવા બે સાથે પકડેલા ઇનપુટ લે છે. અક્ષ તેના અક્ષ-થી-બટન ડેડઝોન પર કી દબાવે છે. કીબોર્ડ કંટ્રોલરને સ્થિર રાખે ત્યારે હાવભાવ અને મેનૂ સેલ બંધ થઈ જાય છે, તેથી ફક્ત આનાથી ખુલે છે તેમને લે છે. રેકોર્ડ બટન પર ક્લિક કરીને ઇનપુટ દબાવો, અથવા સંયોજન માટે એક ઇનપુટ પકડીને બીજું દબાવો. બધા મેપ કરો તેમને ક્રમમાં રેકોર્ડ કરે છે.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>બધા મેપ કરો</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>લેઆઉટના દરેક નિયંત્રણને ક્રમમાં રેકોર્ડ કરે છે. સ્ટેટસ લાઇન જે નિયંત્રણ માટે ઇનપુટ દબાવવાનું છે તેનું નામ જણાવે છે.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>{0} માટે ઇનપુટ દબાવો ({2} માંથી {1})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>કીબોર્ડના દરેક નિયંત્રણ રેકોર્ડ થઈ ગયા છે.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>કીબોર્ડ નિયંત્રણો રીસેટ કરો</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} ને {1} પર રીસેટ કરો</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>આ સ્લોટને સોંપેલા કોઈપણ ઉપકરણ પર ઇનપુટ દબાવો</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>કીબોર્ડ</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>આના દ્વારા ટાઇપ કરે છે</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows ઇનપુટ દરેક કીને Windows દ્વારા ટાઇપ કરે છે, અને પ્રોગ્રામ જાણી શકે છે કે તે સૉફ્ટવેરમાંથી આવ્યું છે. કીબોર્ડ + માઉસ સ્લોટનું કીબોર્ડ તેને એ સ્લોટની કીબોર્ડ સેટિંગની રીતે ટાઇપ કરે છે. HIDMaestro વર્ચ્યુઅલ કીબોર્ડ તેને એ મૉડલના કીબોર્ડ તરીકે ટાઇપ કરે છે, જેને પ્રોગ્રામ હાર્ડવેર તરીકે જુએ છે. કીબોર્ડ મેનૂ તે જાતે બનાવે છે, તેથી તેને કીબોર્ડ + માઉસ સ્લોટની જરૂર નથી. પસંદ કરેલા કીબોર્ડમાં ન હોય તેવી કી, અને કોઈ કી જે અક્ષર ટાઇપ ન કરી શકે, તે હજી પણ Windows ઇનપુટ દ્વારા જાય છે.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>{0} જેવું જ કીબોર્ડ</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>જે સ્લોટ હવે કીબોર્ડ + માઉસ નથી તેનું કીબોર્ડ</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (આ PC પર નથી)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>આના દ્વારા ટાઇપ કરે છે રીસેટ કરો</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ફંક્શન હરોળ</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 થી F12 અને Delete. કીબોર્ડ પરની Fn કી પણ તેને બદલે છે.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>શબ્દ સૂચનો</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows માં ઇન્સ્ટૉલ કરેલી ભાષાઓ માટે, Windows ના ટેક્સ્ટ અનુમાનમાંથી.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>ચિહ્નોનું પાનું</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>કીબોર્ડના ચિહ્નોના પાના પરના અક્ષરો. તે Unicode અક્ષરો તરીકે ટાઇપ થાય છે.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>ચિહ્નોનું પાનું રીસેટ કરો</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>દરેક મેનૂમાં પહેલેથી હોય તેવી હરોળો. કીબોર્ડની ઉપરની પટ્ટી કે ખૂણાની પકડ ખેંચવાથી, અથવા કીબોર્ડ ખસેડો પકડી રાખવાથી પણ તે સેટ થાય છે.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>આના પર ખુલે છે</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>આનાથી ખુલે છે નું જે દબાણ કીબોર્ડ ખોલે કે બંધ કરે. Steam ના લાંબું દબાવો અને બે વાર દબાવો બાઇન્ડિંગ લાંબું દબાવતાં અને બે વાર દબાવતાં તરીકે આયાત થાય છે, તેથી એ જ ઇનપુટનું ટૂંકું દબાણ પોતાનું બાઇન્ડિંગ રાખે છે.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>આના પર ખુલે છે રીસેટ કરો</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>આનાથી ખુલે છે પકડવાના સમય સુધી પકડાય ત્યારે કીબોર્ડ ખોલે કે બંધ કરે છે. ટૂંકું દબાણ કંઈ કરતું નથી.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>આનાથી ખુલે છે દબાણ સમયગાળામાં બે વાર દબાવાય ત્યારે કીબોર્ડ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>હાઇલાઇટ ખસે તે પહેલાં દોરવાનું નિયંત્રણ કેટલું ધકેલવું. બટન કે અન્ય ચાલુ બંધ ઇનપુટ તેને તરત ખસેડે છે.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} અક્ષ-થી-બટન ડેડઝોન</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>આ સ્લોટને સોંપેલા કોઈપણ ઉપકરણ પર અક્ષ ખસેડો</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (આ સ્લોટ પર નથી)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>આનાથી ખુલે છે દબાવાય કે તરત કીબોર્ડ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>આનાથી ખુલે છે છૂટે ત્યારે કીબોર્ડ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>આનાથી ખુલે છે પકડેલું હોય ત્યાં સુધી કીબોર્ડ ખોલે છે અને તે દબાણ છૂટે ત્યારે બંધ કરે છે.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>પકડવાના સમય પહેલાં આનાથી ખુલે છે છૂટે ત્યારે કીબોર્ડ ખોલે કે બંધ કરે છે. લાંબું દબાણ કંઈ કરતું નથી.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>આનાથી ખુલે છે દબાણ સમયગાળામાં ત્રણ વાર દબાવાય ત્યારે કીબોર્ડ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>આનાથી ખુલે છે એક વાર દબાવ્યા પછી દબાણ સમયગાળો પૂરો થાય ત્યારે કીબોર્ડ ખોલે કે બંધ કરે છે. સમયગાળામાં બીજું દબાણ તેને રદ કરે છે.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>આ સ્લોટને સોંપેલા ઉપકરણ પરનું કોઈપણ ઇનપુટ, ટચપેડ હાવભાવ કે મેનૂ સેલ સહિત, અથવા બે સાથે પકડેલા. આના પર ખુલે છે નક્કી કરે છે કે તેનું દબાણ મેનૂને કેવી રીતે ખોલે અને બંધ કરે, અને આનાથી દોરો પછી ફક્ત હાઇલાઇટ ખસેડે છે. ખાલી હોય તો આનાથી દોરો મેનૂ ખોલે છે.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ઓવરલે કનેક્ટ ન હોય તેવા મેપ કરેલા ઉપકરણોની યાદી ઉપકરણો પૃષ્ઠ બતાવે છે તે નામોથી આપે છે, અને કોઈ ખૂટતું ન હોય ત્યારે બધા કનેક્ટ છે કહે છે.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>બંધ. કોઈ પ્રોગ્રામ PadForge સુધી પહોંચી શકતો નથી.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} અને {1}</value></data>
@@ -6290,4 +6367,13 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ધકેલવાથી મેનૂ ખુલે છે</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} દબાવવાથી મેનૂ ખુલે છે</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} સ્પર્શવાથી મેનૂ ખુલે છે</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>આનાથી ખુલે છે નું જે દબાણ મેનૂ ખોલે કે બંધ કરે.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>આનાથી ખુલે છે દબાવાય કે તરત મેનૂ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>આનાથી ખુલે છે છૂટે ત્યારે મેનૂ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>આનાથી ખુલે છે પકડેલું હોય ત્યાં સુધી મેનૂ ખોલે છે અને તે દબાણ છૂટે ત્યારે બંધ કરે છે.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>આનાથી ખુલે છે પકડવાના સમય સુધી પકડાય ત્યારે મેનૂ ખોલે કે બંધ કરે છે. ટૂંકું દબાણ કંઈ કરતું નથી.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>પકડવાના સમય પહેલાં આનાથી ખુલે છે છૂટે ત્યારે મેનૂ ખોલે કે બંધ કરે છે. લાંબું દબાણ કંઈ કરતું નથી.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>આનાથી ખુલે છે દબાણ સમયગાળામાં બે વાર દબાવાય ત્યારે મેનૂ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>આનાથી ખુલે છે દબાણ સમયગાળામાં ત્રણ વાર દબાવાય ત્યારે મેનૂ ખોલે કે બંધ કરે છે.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>આનાથી ખુલે છે એક વાર દબાવ્યા પછી દબાણ સમયગાળો પૂરો થાય ત્યારે મેનૂ ખોલે કે બંધ કરે છે. સમયગાળામાં બીજું દબાણ તેને રદ કરે છે.</value></data>
 </root>

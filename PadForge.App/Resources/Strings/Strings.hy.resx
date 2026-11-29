@@ -5921,6 +5921,83 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Խնդրի գրառում</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Սկսել կամ կանգնեցնել գրառումը</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Նշել գրառումը</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Ստեղնաշար</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Արագ գոտի</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ցուցադրել կամ թաքցնել</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ցուցադրում է գոտին և հաջորդ սեղմելիս թաքցնում է այն։ Այս կերպ թաքցված գոտին հաջորդ անգամ բացվում է իր միջին բջջի վրա։</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Նախորդ</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ընտրում է ձախ կողմի բջիջը՝ բաց թողնելով դատարկ բջիջները։</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Հաջորդ</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ընտրում է աջ կողմի բջիջը՝ բաց թողնելով դատարկ բջիջները։</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Գործարկել</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Գործարկում է ընտրված բջիջը՝ ըստ «Գործարկման ռեժիմ»-ի։</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«Ցուցադրել կամ թաքցնել»-ը բացում է բջիջների շարք, «Նախորդ»-ը և «Հաջորդ»-ը տեղաշարժվում են նրա երկայնքով, իսկ «Գործարկել»-ը գործարկում է ընտրված բջիջը։ Դատարկ թողնված կառավարը վերցնում է «Բացվում է»-ի ուղղությունը՝ ներքև, ձախ, աջ կամ վերև։</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Շրջանաձև անցում</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Վերջին բջջից այն կողմ անցնելիս անցնում է առաջինին, և հակառակը։ Անջատված լինելիս ընտրությունը կանգ է առնում երկու ծայրերում։</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Թաքցնել գործարկումից հետո</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«Գործարկել»-ը թաքցնում է գոտին։ Անջատված լինելիս գոտին մնում է, և նույն բջիջը կարող է նորից գործարկվել։</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ամեն անգամ վերակենտրոնացնել</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Գոտու թաքցված ժամանակ ընտրությունը վերադառնում է միջին բջջին։ Անջատված լինելիս «Գործարկել»-ով թաքցված գոտին բացվում է այն բջջի վրա, որը գործարկվել էր։</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Վերականգնել կառավարը</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«Գործարկել»-ը սեղմում է ընտրված բջիջը և պահում է այն, քանի դեռ «Գործարկել»-ը պահվում է։ Երբ «Թաքցնել գործարկումից հետո»-ն միացված է, սեղմումը կարճ հպում է։</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Ընտրված բջիջը գործարկվում է մեկ անգամ՝ որպես կարճ հպում, երբ «Գործարկել»-ը բաց է թողնվում։ Երբ «Թաքցնել գործարկումից հետո»-ն միացված է, այն գործարկվում է հենց «Գործարկել»-ի՝ գոտին թաքցնելու պահին։</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Բջիջը գործարկվում է մեկ անգամ՝ որպես կարճ հպում, երբ «Գործարկել»-ը թաքցնում է գոտին՝ «Թաքցնել գործարկումից հետո»-ն միացված լինելիս։ Երբ «Ամեն անգամ վերակենտրոնացնել»-ը միացված է, գործարկվում է միջին բջիջը։</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Ընտրված բջիջը պահվում է այնքան ժամանակ, քանի դեռ գոտին ցուցադրվում է։ Տեղաշարժվելիս մեկ բջիջը բաց է թողնվում, և հաջորդը պահվում է։</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«Շառավղային օղակ»-ը, «Հպման ցանց»-ը և «Արագ գոտի»-ն գործարկում են իրենց բջիջների գործողությունները։ «Ստեղնաշար»-ը մուտքագրում է օգտագործվող Windows-ի դասավորության ստեղները։</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Դասավորություն</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Ինչպես է ստեղնաշարը դասավորում իր ստեղները և ինչպես է կառավարիչն ընտրում դրանք։</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Մեկ ընդգծում, որը շարժվում է ձողով կամ չորս մուտքով, այն դասավորությունը, որը օգտագործում են Windows-ը, Xbox-ը և Steam-ը։</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ստեղնաշարի յուրաքանչյուր կես ստանում է իր սեփական ղեկավարման մուտքը և իր սեփական մուտքագրման մուտքը։</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel դասավորությունը՝ ընտրեք ութ խմբից մեկը, ապա նրա չորս նիշերից մեկը։</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Վերականգնել դասավորությունը</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Բացվում է</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ Նույն մուտքը փակում է ստեղնաշարը, եթե ստեղնաշարի կառավարը նույնպես այն չի օգտագործում։ Դատարկը նշանակում է, որ ոչ մի մուտք այն չի բացում։</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Վերականգնել բացող մուտքը</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Բացել, երբ տեքստի դաշտն ընտրված է</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ի ծրագրերում և դիտարկիչներում՝ առանց կոճակի։ Խաղերը գծում են իրենց սեփական տեքստի դաշտերը, ուստի խաղում այն բացվում է վերևի մուտքով, կամ իր շերտով, երբ «Շերտը պահում է ընտրացանկը բաց»-ը միացված է։</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Դիմային կոճակներ</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ստեղնաշարի կառավարներ</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} դասավորություն, {1} կառավար</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Կարդացվում է այս սլոթին վերագրված ֆիզիկական կառավարիչներից։ Յուրաքանչյուր կառավար ընդունում է կոճակ, առանցքի ուղղություն, հեթ, հպահարթակ կամ երկու միասին պահվող մուտք՝ դրանցից ցանկացածի վրա։ Առանցքը ստեղն է սեղմում իր «Առանցքից կոճակի մեռյալ գոտի»-ում։ Ժեստերը և ընտրացանկի բջիջները կանգ են առնում, մինչ ստեղնաշարը կառավարիչը պահում է հանգստի վիճակում, ուստի դրանք ընդունում է միայն «Բացվում է»-ը։ Սեղմեք գրանցման կոճակը և սեղմեք մուտքը, կամ պահեք մեկ մուտք և սեղմեք երկրորդը՝ համակցության համար։ «Կապակցել բոլորը»-ը դրանք գրանցում է հերթականությամբ։</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Կապակցել բոլորը</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Գրանցում է դասավորության յուրաքանչյուր կառավարը հերթականությամբ։ Վիճակի տողը անվանում է այն կառավարը, որի համար պետք է սեղմել մուտք։</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Սեղմեք մուտքը՝ {0}-ի համար ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Ստեղնաշարի բոլոր կառավարները գրանցված են։</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Վերականգնել ստեղնաշարի կառավարները</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Վերականգնել {0}-ը՝ {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Սեղմեք մուտք այս սլոթին վերագրված ցանկացած սարքի վրա</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Ստեղնաշար</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Մուտքագրվում է սրանով</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«Windows-ի մուտքագրում»-ը յուրաքանչյուր ստեղն մուտքագրում է Windows-ի միջոցով, և ծրագրերը կարող են հասկանալ, որ այն ծրագրակազմից է։ «Ստեղնաշար + Մկնիկ» սլոթի ստեղնաշարը մուտքագրում է այնպես, ինչպես այդ սլոթի Ստեղնաշարի կարգավորումը։ HIDMaestro վիրտուալ ստեղնաշարը մուտքագրում է որպես ստեղնաշարի այդ մոդել, որը ծրագրերը տեսնում են որպես սարքավորում։ Ստեղնաշարի ընտրացանկն այն ինքն է ստեղծում, ուստի «Ստեղնաշար + Մկնիկ» սլոթ պետք չէ։ Ընտրված ստեղնաշարում բացակայող ստեղնը և նիշը, որը ոչ մի ստեղն չի մուտքագրում, դարձյալ անցնում են «Windows-ի մուտքագրում»-ով։</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Նույն ստեղնաշարը, ինչ {0}-ը</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Սլոթի ստեղնաշար, որն այլևս «Ստեղնաշար + Մկնիկ» չէ</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (այս համակարգչում չկա)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Վերականգնել մուտքագրման եղանակը</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Ֆունկցիոնալ շարք</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1-ից F12 և Delete։ Ստեղնաշարի Fn ստեղնը նույնպես փոխում է այն։</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Բառերի առաջարկներ</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows-ի տեքստի կանխատեսումից, Windows-ում տեղադրված լեզուների համար։</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Նշանների էջ</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ստեղնաշարի նշանների էջի նիշերը։ Դրանք մուտքագրվում են որպես Unicode նիշեր։</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Վերականգնել նշանների էջը</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Այն տողերը, որոնք արդեն ունի յուրաքանչյուր ընտրացանկ։ Ստեղնաշարի վերին գոտին կամ անկյունի բռնակը քաշելը, կամ «Տեղաշարժել ստեղնաշարը»-ը պահելը նույնպես սահմանում է դրանք։</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Բացվում է սեղմելիս</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>«Բացվում է»-ի այն սեղմումը, որը բացում կամ փակում է ստեղնաշարը։ Steam-ի «Long Press» և «Double Press» կապակցումները ներմուծվում են որպես «Երկար սեղմելիս» և «Կրկնակի սեղմելիս», ուստի նույն մուտքի կարճ սեղմումը պահում է իր սեփական կապակցումը։</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Վերականգնել բացումը սեղմելիս</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը պահվում է պահման ժամանակի չափով։ Ավելի կարճ սեղմումը ոչինչ չի անում։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը երկու անգամ սեղմվում է սեղմման պատուհանի ընթացքում։</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Որքան հեռու է հրվում ղեկավարման կառավարը, մինչև ընդգծումը շարժվի։ Կոճակը կամ մեկ այլ միացված/անջատված մուտք այն շարժում է անմիջապես։</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}՝ առանցքից կոճակի մեռյալ գոտի</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Շարժեք առանցք այս սլոթին վերագրված ցանկացած սարքի վրա</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (այս սլոթում չկա)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը հենց «Բացվում է»-ը սեղմելիս։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը բաց է թողնվում։</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Բացում է ստեղնաշարը, քանի դեռ «Բացվում է»-ը պահվում է, և փակում է, երբ այդ սեղմումը բաց է թողնվում։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը բաց է թողնվում պահման ժամանակից շուտ։ Ավելի երկար սեղմումը ոչինչ չի անում։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը երեք անգամ սեղմվում է սեղմման պատուհանի ընթացքում։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ սեղմման պատուհանն ավարտվում է «Բացվում է»-ի մեկ սեղմումից հետո։ Պատուհանի ներսում երկրորդ սեղմումը չեղարկում է այն։</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ «Բացվում է սեղմելիս»-ը որոշում է, թե նրա սեղմումն ինչպես է բացում և փակում ընտրացանկը, իսկ «Ղեկավարել սրանով»-ը միայն շարժում է ընդգծումը։ Դատարկը նշանակում է, որ ընտրացանկը բացում է «Ղեկավարել սրանով»-ը։</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Վերադիրը թվարկում է կապակցված այն սարքերը, որոնք միացված չեն, «Սարքեր» էջում ցուցադրվող անուններով, և ասում է «Բոլորը միացված են», երբ ոչ մեկը չի պակասում։</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Անջատված է։ Ոչ մի ծրագիր չի կարող հասնել PadForge-ին։</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} և {1}</value></data>
@@ -6260,4 +6337,13 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} հրելիս ընտրացանկը բացվում է</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} սեղմելիս ընտրացանկը բացվում է</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} հպելիս ընտրացանկը բացվում է</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>«Բացվում է»-ի այն սեղմումը, որը բացում կամ փակում է ընտրացանկը։</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը հենց «Բացվում է»-ը սեղմելիս։</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ «Բացվում է»-ը բաց է թողնվում։</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Բացում է ընտրացանկը, քանի դեռ «Բացվում է»-ը պահվում է, և փակում է, երբ այդ սեղմումը բաց է թողնվում։</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ «Բացվում է»-ը պահվում է պահման ժամանակի չափով։ Ավելի կարճ սեղմումը ոչինչ չի անում։</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ «Բացվում է»-ը բաց է թողնվում պահման ժամանակից շուտ։ Ավելի երկար սեղմումը ոչինչ չի անում։</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ «Բացվում է»-ը երկու անգամ սեղմվում է սեղմման պատուհանի ընթացքում։</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ «Բացվում է»-ը երեք անգամ սեղմվում է սեղմման պատուհանի ընթացքում։</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ սեղմման պատուհանն ավարտվում է «Բացվում է»-ի մեկ սեղմումից հետո։ Պատուհանի ներսում երկրորդ սեղմումը չեղարկում է այն։</value></data>
 </root>

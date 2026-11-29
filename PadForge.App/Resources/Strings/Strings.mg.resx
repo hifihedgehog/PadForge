@@ -545,6 +545,7 @@
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Averina ny deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Averina ny "Ampio fihetsehana"</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Averina ny endrika</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Averina ny Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Averina ny X manokana</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Averina ny Y manokana</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Averina ny kitika</value></data>
@@ -1804,6 +1805,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Layer</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (tsy ao amin'ity slot ity)</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ny fampidirana mitarika ity menu ity, vakiana avy amin'ireo contrôleur ara-batana nomena an'ilay slot. Raha mbola foana ny Opens With, izy koa no manokatra ny menu: stick rehefa atosika mihoatra ny Engage Deadzone, touchpad rehefa kasihina.</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Profil ampiasaina: {0}</value>
   </data>
@@ -2645,6 +2647,88 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Mandeha, amin'ny tanana.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Asio marika ny firaketana</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Mitanisa ny fitaovana voatendry tsy mifandray ny overlay, amin'ny anarana asehon'ny pejy Fitaovana, ary milaza hoe Mifandray daholo raha tsy misy tsy eo.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Fitendry</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Asehoy na afeno</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Mampiseho ny bara, ary manafina azy amin'ny tsindry manaraka. Ny bara nafenina toy izany dia misokatra amin'ny sela afovoany amin'ny manaraka.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Teo aloha</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Mifidy ny sela eo ankavia, ary mandingana ny sela tsy misy na inona na inona voafaritra.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Manaraka</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Mifidy ny sela eo ankavanana, ary mandingana ny sela tsy misy na inona na inona voafaritra.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Alefaso</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Mandefa ny sela voafidy, araka ny Fire Mode.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Ny Asehoy na afeno dia mampiseho andalana sela, ny Teo aloha sy ny Manaraka dia mandroso eo aminy, ary ny Alefaso dia mandefa ny sela voafidy. Ny bokotra avela ho foana dia maka ny lalan'ny Opens With: ambany, havia, havanana na ambony.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Miverina any am-boalohany</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Raha mihoatra ny sela farany dia mankany amin'ny voalohany, ary toy izany koa ny mifamadika. Raha tsy miasa, mijanona eo amin'ny tendrony iray na ilany ny safidy.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Afeno rehefa alefa</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Manafina ny bara ny Alefaso. Raha tsy miasa, mijanona miseho ny bara ary afaka alefa indray ilay sela ihany.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Averina eo afovoany isaky ny misokatra</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Raha mbola miafina ny bara, miverina eo amin'ny sela afovoany ny safidy. Raha tsy miasa, ny bara nafenin'ny Alefaso dia misokatra amin'ny sela nalefany.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Averina ny bokotra</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Manindry ny sela voafidy ny Alefaso ary mitazona azy raha mbola tazomina ny Alefaso. Raha miasa ny Afeno rehefa alefa, tsindry fohy ilay fanindriana.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Indray mandeha no alefa ny sela voafidy, ho tsindry fohy, rehefa avela ny Alefaso. Raha miasa ny Afeno rehefa alefa, alefa izy raha vao manafina ny bara ny Alefaso.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Indray mandeha no alefa ny sela iray, ho tsindry fohy, rehefa manafina ny bara ny Alefaso ary miasa ny Afeno rehefa alefa. Raha miasa ny Averina eo afovoany isaky ny misokatra, ny sela afovoany no alefa.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Tazomina mandritra ny fotoana rehetra isehoan'ny bara ny sela voafidy. Ny fandrosoana dia mamela ny sela iray ary mitazona ny manaraka.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Ny Radial Ring, ny Touch Grid ary ny Hotbar dia mandefa ny hetsiky ny selany. Ny Fitendry dia manoratra ny bokotra fitendry an'ny layout Windows ampiasaina.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Ny fomba filaharan'ny bokotra eo amin'ny fitendry sy ny fomba ifidianan'ny contrôleur azy ireo.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Fanasongadinana iray, ahetsika amin'ny stick na fampidirana efatra, ilay layout ampiasain'ny Windows, Xbox ary Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Samy manana ny fampidirana fitarihana sy ny fampidirana fanoratana azy manokana ny antsasaky ny fitendry tsirairay.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ny daisy wheel: mifidiana vondrona iray amin'ireo valo, avy eo litera iray amin'ireo efatra ao aminy.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Averina ny layout</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Io fampidirana io ihany no manidy ny fitendry, raha tsy misy bokotra amin'ny fitendry mampiasa azy koa. Raha foana dia tsy misy fampidirana manokatra azy.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Averina ny Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Sokafy rehefa voafidy ny boaty soratra</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ao amin'ny rindrambaiko Windows sy ny navigateur, tsy mila bokotra. Ny lalao dia mamorona ny boaty soratra azy manokana, koa ao anaty lalao dia misokatra amin'ny fampidirana etsy ambony izy, na amin'ny layer-ny rehefa miasa ny Layer Holds the Menu Open.</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Fitantanana ny fitendry</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout {0}, fitantanana {1}</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Mandrakitra misesy ny fitantanana rehetra amin'ny layout. Ny andalana sata no milaza ny fitantanana tokony hanindriana fampidirana.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Tsindrio ny fampidirana ho an'ny {0} ({1} amin'ny {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Voarakitra avokoa ny fitantanana rehetra amin'ny fitendry.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Averina ny fitantanana ny fitendry</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Averina ho {1} ny {0}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Tsindrio fampidirana amin'ny fitaovana iray nomena an'ity slot ity</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Fitendry</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Fitaovana fanoratana</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Fitendry mitovy amin'ny {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Fitendrin'ny slot iray tsy Keyboard + Mouse intsony</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (tsy ao amin'ity PC ity)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Averina ny fitaovana fanoratana</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Andalana Fn</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 hatramin'ny F12 ary Delete. Ny bokotra Fn eo amin'ny fitendry koa dia manova azy.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Teny atolotra</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Avy amin'ny vinavina soratra ao amin'ny Windows, ho an'ireo fiteny napetraka ao amin'ny Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pejin'ny marika</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ireo litera ao amin'ny pejin'ny marika amin'ny fitendry. Soratana ho litera Unicode izy ireo.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Averina ny pejin'ny marika</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ireo andalana efa ananan'ny menu rehetra. Ny fisintonana ny bara ambony na ny zoron'ny fitendry, na ny fitazonana ny Move the Keyboard, dia mametraka azy ireo koa.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Fomba fanokafana</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ny fanindriana ny Opens With izay manokatra na manidy ny fitendry. Ny fanendrena Long Press sy Double Press an'ny Steam dia miditra ho Amin'ny tsindry maharitra sy Amin'ny tsindry indroa, ka ny tsindry fohy amin'io fampidirana io ihany dia mitazona ny fanendrena azy manokana.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Averina ny fomba fanokafana</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa tazomina mandritra ny faharetan'ny fitazonana ny Opens With. Tsy manao na inona na inona ny tsindry fohy kokoa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa tsindriana indroa ao anatin'ny elanelam-potoana fanindriana ny Opens With.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Ny halaviran'ny fanosehana ny bokotra fitarihana vao mihetsika ny fanasongadinana. Ny bokotra na fampidirana hafa mandeha na tsy mandeha dia mampihetsika azy avy hatrany.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Deadzone axe mankany amin'ny bokotra an'ny {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Ahetseho axe iray amin'ny fitaovana iray nomena an'ity slot ity</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (tsy ao amin'ity slot ity)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry raha vao tsindriana ny Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa avela ny Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Manokatra ny fitendry raha mbola tazomina ny Opens With ary manidy azy rehefa avela io fanindriana io.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa avela alohan'ny faharetan'ny fitazonana ny Opens With. Tsy manao na inona na inona ny tsindry lava kokoa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa tsindriana intelo ao anatin'ny elanelam-potoana fanindriana ny Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa tapitra ny elanelam-potoana fanindriana aorian'ny tsindry iray amin'ny Opens With. Manafoana izany ny tsindry faharoa ao anatin'io elanelam-potoana io.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Ny Fomba fanokafana no manapaka ny fomba hanokafan'ny fanindriany sy hanidiany ny menu, ary ny Steer With avy eo dia mampihetsika ny fanasongadinana ihany. Raha foana dia ny Steer With no manokatra ny menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ny fanosehana ny {0} no manokatra ny menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ny fanindriana ny {0} no manokatra ny menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ny fikasihana ny {0} no manokatra ny menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ny fanindriana ny Opens With izay manokatra na manidy ny menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu raha vao tsindriana ny Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa avela ny Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Manokatra ny menu raha mbola tazomina ny Opens With ary manidy azy rehefa avela io fanindriana io.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa tazomina mandritra ny faharetan'ny fitazonana ny Opens With. Tsy manao na inona na inona ny tsindry fohy kokoa.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa avela alohan'ny faharetan'ny fitazonana ny Opens With. Tsy manao na inona na inona ny tsindry lava kokoa.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa tsindriana indroa ao anatin'ny elanelam-potoana fanindriana ny Opens With.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa tsindriana intelo ao anatin'ny elanelam-potoana fanindriana ny Opens With.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa tapitra ny elanelam-potoana fanindriana aorian'ny tsindry iray amin'ny Opens With. Manafoana izany ny tsindry faharoa ao anatin'io elanelam-potoana io.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Tsy mandeha. Tsy misy programa afaka mahatratra ny PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} sy {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

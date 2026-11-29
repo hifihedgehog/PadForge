@@ -605,6 +605,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Veimama i mawi</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Veimama i matau</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Vakuria e dua na sela</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Loma</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Sega</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger i mawi</value></data>
@@ -775,7 +776,9 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_Section_Hands" xml:space="preserve"><value>Liga</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu vou</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Kauta tani na sela i otioti</value></data>
+  <data name="Menu_EditCell" xml:space="preserve"><value>Veisautaka na sela</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Yaca</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Cakacaka</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Vakadikeva na shaker</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Dauqito se Vuravura</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Na vanua, na levu kei na matata ni dua na menu e tuvai ena menu ga, ena iwasewase [Macro kei na Menu] ni dua na controller.</value></data>
@@ -908,6 +911,9 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Sa semati kece</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Na screen e vakaraitaka na iyaya e mapped ka sega ni semati, ena yaca e vakaraitaka na tabana Devices, ka tukuna Sa semati kece ni sega ni dua e yali.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Na overlay e vakaraitaka na iyaya e mapped ka sega ni semati, ena yaca e vakaraitaka na tabana Devices, ka tukuna Sa semati kece ni sega ni dua e yali.</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Vakaraitaka se vunitaka</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Tarava</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (sega ni tiko ena PC oqo)</value></data>
   <data name="Extras_Automation_OpenRun" xml:space="preserve"><value>Dolava</value></data>
   <data name="Extras_Automation_Update" xml:space="preserve"><value>Vakavoui</value></data>
   <data name="Extras_Automation_RowMenu_Format" xml:space="preserve"><value>Eso tale me baleta na {0}</value></data>

@@ -689,6 +689,7 @@
   <data name="Pad_Kbm_Socd_Mode_Off_Description" xml:space="preserve"><value>Tupela ki i go long gem na i no senis.</value></data>
   <data name="Pad_Kbm_Socd_RemovePair_Tooltip" xml:space="preserve"><value>Rausim dispela tupela ki.</value></data>
   <data name="Pad_KeepAwake_Deflection_Label" xml:space="preserve"><value>Deflection</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Putim bek Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Reset sensitiviti</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Reset deadzone</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Reset taim bilong holim</value></data>
@@ -1723,12 +1724,14 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Menus" xml:space="preserve"><value>Ol menu</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Nem bilong menu</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Opim</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stik bilong lephan</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Stik bilong raithan</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Hap bilong lephan</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Hap bilong raithan</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Saiz</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Skruim sel</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Namel</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Nogat</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Ki bilong kibod</value></data>
@@ -1849,6 +1852,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Lea</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (i no stap long dispela slot)</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Dispela input i stiaim dispela menu, na em i kam long ol kontrola tru i stap long dispela slot. Taim Opens With i nogat samting, em i opim menu tu: stik taim yu pusim i go winim Engage Deadzone, touchpad taim yu tasim.</value></data>
   <data name="RemoteLink_AssignmentDescription" xml:space="preserve">
     <value>Makim wanpela masin, na bihain ol kontrola long dispela PC em i mas ronim.</value>
   </data>
@@ -2787,4 +2791,78 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Senisim pad</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Neks pad</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Pad bipo</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Kibod</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Soim o Haitim</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Em i soim ba, na i haitim em taim yu presim gen. Ba yu haitim long dispela rot bai i op long sel bilong namel long neks taim.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Paslain</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Em i makim sel long lephan, na i abrusim ol sel i nogat samting.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Neks</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Em i makim sel long raithan, na i abrusim ol sel i nogat samting.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Sutim</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Em i sutim sel yu makim, olsem Fire Mode i tok.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Soim o Haitim i kamapim wanpela lain sel, Paslain na Neks i go long dispela lain, na Sutim i sutim sel yu makim. Kontrol i nogat samting i kisim rot bilong Opens With: daun, lephan, raithan o antap.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Go raun</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Taim yu go winim las sel, yu go long namba wan sel, na i go bek tu. Taim em i of, makim i stop long wanpela en.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Haitim bihain long sutim</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Sutim i haitim ba. Taim em i of, ba i stap yet na wankain sel inap sut gen.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Go bek long namel olgeta taim</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Taim ba i hait, makim i go bek long sel bilong namel. Taim em i of, ba we Sutim i haitim i op long sel em i bin sutim.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Putim bek kontrol</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Sutim i presim sel yu makim na i holim em taim yu holim Sutim. Taim Haitim bihain long sutim i on, pres i sotpela tasol.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Sel yu makim i sut wanpela taim, olsem sotpela pres, taim yu lusim Sutim. Taim Haitim bihain long sutim i on, em i sut kwiktaim Sutim i haitim ba.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Wanpela sel i sut wanpela taim, olsem sotpela pres, taim Sutim i haitim ba na Haitim bihain long sutim i on. Taim Go bek long namel olgeta taim i on, sel bilong namel em i sut.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Sel yu makim i stap long holim olgeta taim ba i soim. Taim yu go long narapela, em i lusim wanpela sel na i holim neks sel.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid na Hotbar i sutim wok bilong ol sel bilong ol. Kibod i taipim ol ki bilong Windows layout yu yusim nau.</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Olsem wanem kibod i putim ol ki bilong en na olsem wanem kontrola i makim ol.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Wanpela mak, yu muvim long stik o long foapela input, olsem Windows, Xbox na Steam i save mekim.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Wan wan hap bilong kibod i gat input bilong stiaim na input bilong taip bilong em yet.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Wankain input i pasim kibod, sapos kontrol bilong kibod i no yusim em tu. Sapos i nogat samting, nogat input i opim em.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Putim bek Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opim taim yu makim boks bilong rait</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Long ol ap bilong Windows na ol brausa, i no nidim baten. Ol gem i wokim ol boks bilong rait bilong ol yet, olsem na long gem em i op long input i stap antap, o long lea bilong en taim Layer Holds the Menu Open i on.</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Ol baten long pes</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol bilong kibod</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Em i kam long ol kontrola tru i stap long dispela slot. Wan wan kontrol i kisim baten, rot bilong aksis, hat, touchpad, o tupela yu holim wantaim, long wanpela bilong ol. Aksis i presim ki long Axis-to-Button Deadzone bilong en. Ol gesture na ol menu sel i stop taim kibod i holim kontrola i stap isi, olsem na Opens With tasol i kisim ol. Klikim baten bilong rekod na presim input, o holim wanpela input na presim namba tu bilong kamapim wanpela bung. Map All i rekodim ol long lain.</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Em i rekodim olgeta kontrol bilong kibod long lain. Lain bilong stetas i kolim kontrol yu mas presim input bilong en.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Presim input bilong {0} ({1} bilong {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Olgeta kontrol bilong kibod i rekod pinis.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Putim bek kontrol bilong kibod</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Putim bek {0} long {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Presim input long wanpela masin i stap long dispela slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kibod</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Wankain kibod olsem {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kibod bilong slot i no Keyboard + Mouse moa</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (i no stap long dispela PC)</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 i go long F12 na Delete. Fn ki long kibod i senisim em tu.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pes bilong ol mak</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ol mak long pes bilong ol mak bilong kibod. Ol i taip olsem Unicode mak.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Putim bek pes bilong ol mak</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ol lain we olgeta menu i gat pinis. Taim yu pulim ba antap o kona bilong kibod, o holim Move the Keyboard, em i senisim ol tu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Pres bilong Opens With we i opim o pasim kibod. Ol binding Long Press na Double Press bilong Steam i kam insait olsem On Long Press na On Double Press, olsem na sotpela pres bilong wankain input i holim binding bilong en yet.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Putim bek Opens On</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu holim Opens With inap long taim bilong holim. Sotpela pres i no mekim wanpela samting.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu presim Opens With tupela taim insait long taim bilong pres.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Hamas yu mas pusim kontrol bilong stiaim bipo mak i muv. Baten o narapela input bilong on na of i muvim em kwiktaim.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Axis-to-Button Deadzone bilong {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Muvim wanpela aksis long wanpela masin i stap long dispela slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (i no stap long dispela slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Em i opim o pasim kibod kwiktaim yu presim Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu lusim Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Em i opim kibod taim yu holim Opens With na i pasim em taim yu lusim dispela pres.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu lusim Opens With bipo long taim bilong holim. Longpela pres i no mekim wanpela samting.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu presim Opens With tripela taim insait long taim bilong pres.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Em i opim o pasim kibod bihain long wanpela pres bilong Opens With, long en bilong taim bilong pres. Namba tu pres insait long dispela taim i katim em.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Opens On i makim olsem wanem pres bilong en i opim na pasim menu, na Steer With i muvim mak tasol. Sapos i nogat samting, Steer With i opim menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Pusim {0} i opim menu</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Presim {0} i opim menu</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tasim {0} i opim menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pres bilong Opens With we i opim o pasim menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Em i opim o pasim menu kwiktaim yu presim Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu lusim Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Em i opim menu taim yu holim Opens With na i pasim em taim yu lusim dispela pres.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu holim Opens With inap long taim bilong holim. Sotpela pres i no mekim wanpela samting.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu lusim Opens With bipo long taim bilong holim. Longpela pres i no mekim wanpela samting.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu presim Opens With tupela taim insait long taim bilong pres.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu presim Opens With tripela taim insait long taim bilong pres.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Em i opim o pasim menu bihain long wanpela pres bilong Opens With, long en bilong taim bilong pres. Namba tu pres insait long dispela taim i katim em.</value></data>
 </root>

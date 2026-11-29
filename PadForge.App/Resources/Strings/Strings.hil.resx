@@ -570,6 +570,7 @@
   <data name="Pad_KeepAwake_Deflection_Label" xml:space="preserve"><value>Deflection</value></data>
   <data name="Pad_KeepAwake_Motion" xml:space="preserve"><value>Idugang ang motion</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>I-reset ang deflection</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset ang Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>I-reset ang sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>I-reset ang deadzone</value></data>
   <data name="Pad_Socd_Pairs_Label" xml:space="preserve"><value>Mga pares sang button</value></data>
@@ -1314,6 +1315,7 @@
   <data name="Menu_Half_Right" xml:space="preserve"><value>Tuo nga tunga</value></data>
   <data name="Menu_ShowLabels" xml:space="preserve"><value>Ipakita ang mga label</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Kadakuon</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Magdugang sang cell</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Tunga</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Wala</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipakita sa web controller</value></data>
@@ -1882,6 +1884,28 @@
   <data name="Search_Docs_Format" xml:space="preserve"><value>Pangitaa sa dokumentasyon ang “{0}”</value></data>
   <data name="Import_NeedsALook" xml:space="preserve"><value>Kinahanglan Tan-awon</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita ukon itago</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Nauna</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Masunod</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ibalik sa tunga kada beses</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ang control</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ang layout</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga control sang keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} nga layout, {1} ka control</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Na-record na ang tanan nga control sang keyboard.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset ang mga control sang keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>I-reset ang {0} sa {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pinduta ang input sa bisan ano nga device nga gin-assign sa sini nga slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (wala sa sini nga PC)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pahina sang mga simbolo</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset ang pahina sang mga simbolo</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Ihulag ang axis sa bisan ano nga device nga gin-assign sa sini nga slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (wala sa sini nga slot)</value></data>
   <data name="Profiles_DeleteConfirmTitle_Format" xml:space="preserve"><value>Panason ang {0}?</value></data>
   <data name="ProfileDialog_NewDescription" xml:space="preserve"><value>Nagasugod nga wala sing controller. Kaugalingon ini nga nagaload kon ang isa sa iya mga game ara sa unahan.</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Wala sing iban nga bukas nga window nga nakit-an.</value></data>

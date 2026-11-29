@@ -926,6 +926,7 @@
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
   <data name="Menu_Half_Left" xml:space="preserve"><value>Afa agavale</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Afa taumatau</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Faʻaopoopo se sela</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Ogatotonu</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Leai</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(e leʻi setiina)</value></data>
@@ -1200,7 +1201,9 @@
   <data name="Pad_Vr_MapAllSkipsTouch" xml:space="preserve"><value>E lē puʻeina e le faʻamau Map All le paʻi i le A ma le B. Kiliki le liʻo faʻataʻamilo i le A po o le B e seti ai lona paʻi.</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu fou</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Aveʻese le sela mulimuli</value></data>
+  <data name="Menu_EditCell" xml:space="preserve"><value>Faʻasaʻo le sela</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Igoa</value></data>
+  <data name="Menu_Cell_Action" xml:space="preserve"><value>Gaioiga</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller atoa</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Stick uma e lua</value></data>
   <data name="Pad_SteamVr_Installed" xml:space="preserve"><value>Ua faʻapipiʻi le SteamVR</value></data>
@@ -1498,6 +1501,23 @@
   <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Ki pe Tape Masini Taʻalo</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>E lisi e le lau masini ua tofia e le o fesoʻotaʻi, i igoa o loʻo faʻaali i le itulau Masini, ma fai mai Ua fesoʻotaʻi uma pe a leai se mea e misi.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>E lisi e le overlay masini ua tofia e le o fesoʻotaʻi, i igoa o loʻo faʻaali i le itulau Masini, ma fai mai Ua fesoʻotaʻi uma pe a leai se mea e misi.</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Faʻaali pe nana</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sosoo ai</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (e le o i lenei PC)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>E tatala pe tapuni le keyboard pe a ʻoʻomi faʻalua le Opens With i totonu o le vaitaimi o le ʻoʻomi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>E tatala pe tapuni le keyboard i le taimi lava e ʻoʻomi ai le Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>E tatala pe tapuni le keyboard pe a tuʻu le Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>E tatala le keyboard aʻo uu pea le Opens With, ma tapuni pe a tuʻu lena ʻoʻomiga.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>E tatala pe tapuni le keyboard pe a ʻoʻomi faʻatolu le Opens With i totonu o le vaitaimi o le ʻoʻomi.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>E tatala le menu pe a tulei le {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>E tatala le menu pe a ʻoʻomi le {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>E tatala le menu pe a paʻi i le {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>O le ʻoʻomiga o le Opens With e tatala pe tapuni ai le menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E tatala pe tapuni le menu i le taimi lava e ʻoʻomi ai le Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E tatala pe tapuni le menu pe a tuʻu le Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>E tatala le menu aʻo uu pea le Opens With, ma tapuni pe a tuʻu lena ʻoʻomiga.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>E tatala pe tapuni le menu pe a ʻoʻomi faʻalua le Opens With i totonu o le vaitaimi o le ʻoʻomi.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>E tatala pe tapuni le menu pe a ʻoʻomi faʻatolu le Opens With i totonu o le vaitaimi o le ʻoʻomi.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Ua tape. E leai se polokalame e mafai ona oʻo atu i PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ma {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

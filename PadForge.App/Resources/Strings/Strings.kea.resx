@@ -1010,6 +1010,7 @@
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Ripoi diflekson</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Ripoi Adisiona muvimentu</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Ripoi stilu</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ripoi Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Ripoi X personalizadu</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Ripoi Y personalizadu</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Ripoi klik</value></data>
@@ -2942,6 +2943,7 @@
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Kamada</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ka sta na lista di es slot)</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Entrada ki ta dirijí es menu, lidu di komandu fíziku atribuídu a slot. Timenti Opens With sta bazio, e ta abri menu tanbe: un stick ora ki e empuradu alén di Engage Deadzone, un touchpad ku un toki.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Protokolu avansadu di Flydigi</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Perfil ativu: {0}</value>
@@ -3597,6 +3599,89 @@
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kumesa o para gravason</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Marka gravason</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tekladu</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Bara di atalhu</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Mostra o sukundi</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ta mostra bara, i ta sukundi-l na prósimu karga. Un bara sukundidu di es manera ta abri na se sélula sentral na prósimu bes.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ta seleciona sélula na skerda, ta pula sélula ki ka ten nada difinidu.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Prósimu</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ta seleciona sélula na direita, ta pula sélula ki ka ten nada difinidu.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Dispara</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Ta dispara sélula selecionadu, sima Fire Mode ta manda.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Mostra o sukundi ta traze un fila di sélula, Anterior i Prósimu ta anda na el, i Dispara ta dispara sélula selecionadu. Un kontrolu dexadu bazio ta toma diresan di Opens With: baxu, skerda, direita o riba.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Da volta</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Pasa últimu sélula ta bai pa primeru, i pa tras. Dizligadu, selesan ta para na kualker ponta.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Sukundi dipôs di dispara</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Dispara ta sukundi bara. Dizligadu, bara ta fika mostradu i mesmu sélula podi dispara otu bes.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Sentra kada bes</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Timenti bara sta sukundidu, selesan ta volta pa sélula sentral. Dizligadu, un bara ki Dispara sukundi ta abri na sélula ki el dispara.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Ripoi kontrolu</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Dispara ta karga sélula selecionadu i ta sigura-l timenti Dispara sta siguradu. Ku Sukundi dipôs di dispara ligadu, karga e un toki kurtu.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Sélula selecionadu ta dispara un bes, ku un toki kurtu, ora ki Dispara e largadu. Ku Sukundi dipôs di dispara ligadu, e ta dispara lógu ki Dispara sukundi bara.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Un sélula ta dispara un bes, ku un toki kurtu, ora ki Dispara sukundi bara ku Sukundi dipôs di dispara ligadu. Ku Sentra kada bes ligadu, sélula sentral e kel ki ta dispara.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Sélula selecionadu ta fika siguradu tudu tempu ki bara sta mostradu. Anda ta larga un sélula i ta sigura prósimu.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid i Bara di atalhu ta dispara ason di ses sélula. Tekladu ta skrebe tékla di disposison di Windows ki sta na uzu.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Disposison</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Manera ki tekladu ta organiza se tékla i manera ki un komandu ta skodje-s.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Un destaki, mexedu ku un stick o kuatu entrada, disposison ki Windows, Xbox i Steam ta uza.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kada metádi di tekladu ten se propi entrada di diresan i se propi entrada di skrita.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Roda di margarida: skodje un di oitu grupu, dipôs un di se kuatu karakter.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ripoi disposison</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Mesmu entrada ta fitxa tekladu, a menus ki un kontrolu di tekladu ta uza-l tanbe. Bazio ta signifika ki nenhun entrada ta abri-l.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ripoi Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abri ora ki un kaxa di testu e selecionadu</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Na aplikason di Windows i navegador, sen botãu. Jogu ta dezenha ses propi kaxa di testu, entãu na un jogu e ta abri ku entrada di riba, o ku se kamada ora ki Layer Holds the Menu Open sta ligadu.</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botãu frontal</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolu di tekladu</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Disposison {0}, kontrolu: {1}</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Mapia tudu</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Ta grava tudu kontrolu di disposison na orden. Linha di stadu ta fala kontrolu ki bu debe karga un entrada pa el.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Karga entrada pa {0} ({1} di {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Tudu kontrolu di tekladu sta gravadu.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Ripoi kontrolu di tekladu</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Ripoi {0} pa {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Karga un entrada na kualker aparelhu atribuídu a es slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tekladu</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Mesmu tekladu ki {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Tekladu di un slot ki ja ka e Tekladu + Mouse</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ka sta na es PC)</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Fila di funson</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 a F12 i Delete. Tékla Fn na tekladu ta muda-l tanbe.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Sujeston di palavra</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Di predison di testu di Windows, pa lingua instaladu na Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pájina di símbulu</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Karakter na pájina di símbulu di tekladu. Es ta sai sima karakter Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Ripoi pájina di símbulu</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Linhas ki tudu menu dja ten. Arastra bara di riba di tekladu o se kantu, o sigura Move the Keyboard, ta difini-s tanbe.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Abri na</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Karga di Opens With ki ta abri o fitxa tekladu. Ligason Long Press i Double Press di Steam ta importadu sima Karga kumpridu i Karga dobru, entãu un karga kurtu di mesmu entrada ta guarda se propi ligason.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Ripoi Abri na</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Opens With e siguradu pa tempu di sigura. Un karga más kurtu ka ta fazi nada.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Opens With e karegadu dós bes dentu di janela di karga.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Kantu un kontrolu di diresan debe ser empuradu antis di destaki mexe. Un botãu o otu entrada liga/dizliga ta mexe-l lógu.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Zona morta di eixu pa botãu di {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Mexe un eixu na kualker aparelhu atribuídu a es slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ka sta na es slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu lógu ki Opens With e karegadu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Opens With e largadu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ta abri tekladu timenti Opens With e siguradu i ta fitxa-l ora ki kel karga e largadu.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Opens With e largadu antis di tempu di sigura. Un karga más kumpridu ka ta fazi nada.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Opens With e karegadu tres bes dentu di janela di karga.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki janela di karga ta kaba dipôs di un karga di Opens With. Un sugundu karga dentu di janela ta kansela-l.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Abri na ta disidi modi se karga ta abri i fitxa menu, i Steer With dipôs ta mexe só destaki. Bazio ta signifika ki Steer With ta abri menu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ora ki bu empura {0}, menu ta abri</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ora ki bu karga {0}, menu ta abri</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ora ki bu toka {0}, menu ta abri</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Karga di Opens With ki ta abri o fitxa menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ta abri o fitxa menu lógu ki Opens With e karegadu.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Opens With e largadu.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ta abri menu timenti Opens With e siguradu i ta fitxa-l ora ki kel karga e largadu.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Opens With e siguradu pa tempu di sigura. Un karga más kurtu ka ta fazi nada.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Opens With e largadu antis di tempu di sigura. Un karga más kumpridu ka ta fazi nada.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Opens With e karegadu dós bes dentu di janela di karga.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Opens With e karegadu tres bes dentu di janela di karga.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki janela di karga ta kaba dipôs di un karga di Opens With. Un sugundu karga dentu di janela ta kansela-l.</value></data>
   <data name="Extras_Overlays_ControllersNoteHint" xml:space="preserve"><value>Si komandus virtual akaba di liga o disliga, pa atalhu o pa un macro.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Adisionadu pa {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Konfigurason di {0}</value></data>

@@ -5767,6 +5767,83 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Pag-record ng Problema</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Simulan o Ihinto ang Pag-record</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Markahan ang Recording</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ipakita o Itago</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ipinapakita ang bar, at itinatago ito sa susunod na pindot. Ang bar na itinago sa ganitong paraan ay magbubukas sa gitnang cell sa susunod.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Nakaraan</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Pinipili ang cell sa kaliwa, nilalaktawan ang mga cell na walang nakatakda.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Susunod</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Pinipili ang cell sa kanan, nilalaktawan ang mga cell na walang nakatakda.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Fire</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Pinapagana ang napiling cell, ayon sa sinasabi ng Fire Mode.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Ang Ipakita o Itago ay naglalabas ng hanay ng mga cell, ang Nakaraan at Susunod ay lumilipat dito, at ang Fire ay nagpapagana sa napiling cell. Ang kontrol na iniwang walang laman ay kukuha ng direksyon ng Binubuksan Gamit ang: pababa, pakaliwa, pakanan o pataas.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Umikot</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Ang paglipat lampas sa huling cell ay pupunta sa una, at pabalik. Kapag naka-off, humihinto ang pagpili sa magkabilang dulo.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Itago Pagkatapos Mag-fire</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Itinatago ng Fire ang bar. Kapag naka-off, nananatili ang bar at maaaring i-fire ulit ang parehong cell.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>I-center Ulit sa Bawat Beses</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Habang nakatago ang bar, bumabalik ang pagpili sa gitnang cell. Kapag naka-off, ang bar na itinago ng Fire ay magbubukas sa cell na kaka-fire lang.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ang Kontrol</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Pinipindot ng Fire ang napiling cell at hinahawakan ito habang hawak ang Fire. Kapag naka-on ang Itago Pagkatapos Mag-fire, maikling tap ang pindot.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Nagfi-fire nang isang beses ang napiling cell, bilang maikling tap, kapag binitawan ang Fire. Kapag naka-on ang Itago Pagkatapos Mag-fire, nagfi-fire ito sa sandaling itago ng Fire ang bar.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Nagfi-fire nang isang beses ang isang cell, bilang maikling tap, kapag itinago ng Fire ang bar habang naka-on ang Itago Pagkatapos Mag-fire. Kapag naka-on ang I-center Ulit sa Bawat Beses, ang gitnang cell ang nagfi-fire.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Hawak ang napiling cell sa buong oras na nakikita ang bar. Ang paglipat ay bumibitaw sa isang cell at humahawak sa susunod.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Ang Radial Ring, Touch Grid at Hotbar ay nagpapagana ng mga aksyon ng kanilang mga cell. Ang Keyboard ay nagta-type ng mga key ng Windows layout na ginagamit.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kung paano inaayos ng keyboard ang mga key nito at kung paano ito pinipili ng controller.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Isang highlight, inililipat gamit ang stick o apat na input, ang layout na ginagamit ng Windows, Xbox at Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Bawat kalahati ng keyboard ay may sariling input sa pagturo at sariling input sa pag-type.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ang daisy wheel: pumili ng isa sa walong grupo, saka isa sa apat na karakter nito.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ang Layout</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Binubuksan Gamit ang</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang parehong input ang nagsasara sa keyboard, maliban kung ginagamit din ito ng isang kontrol ng keyboard. Kapag walang laman, walang input na magbubukas dito.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Binubuksan Gamit ang</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buksan Kapag Napili ang Text Box</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Sa mga Windows app at browser, nang walang button. Gumuguhit ng sariling text box ang mga laro, kaya sa laro ay nagbubukas ito gamit ang input sa itaas, o gamit ang layer nito kapag naka-on ang Pinananatiling Bukas ng Layer ang Menu.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Mga Face Button</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga Kontrol ng Keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} na layout, {1} kontrol</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Binabasa mula sa mga pisikal na controller na nakatalaga sa slot na ito. Ang bawat kontrol ay tumatanggap ng button, direksyon ng axis, hat, touchpad, o dalawang sabay na hawak, sa alinman sa mga ito. Pinipindot ng axis ang isang key sa Deadzone ng Axis-to-Button nito. Humihinto ang mga gesture at menu cell habang pinananatiling nakapahinga ng keyboard ang controller, kaya ang Binubuksan Gamit ang lang ang tumatanggap sa mga ito. Mag-click ng record button at pindutin ang input, o hawakan ang isang input at pindutin ang pangalawa para sa kombinasyon. Itinatala ng I-map Lahat ang mga ito nang magkakasunod.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>I-map Lahat</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Itinatala ang bawat kontrol ng layout nang magkakasunod. Sinasabi ng status line kung aling kontrol ang pipindutan ng input.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pindutin ang input para sa {0} ({1} sa {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Naitala na ang bawat kontrol ng keyboard.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset ang Mga Kontrol ng Keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>I-reset ang {0} sa {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pindutin ang input sa anumang device na nakatalaga sa slot na ito</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Nagta-type Sa Pamamagitan ng</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Ang Windows Input ay nagta-type ng bawat key sa pamamagitan ng Windows, at nalalaman ng mga program na galing ito sa software. Ang keyboard ng slot na Keyboard + Mouse ay nagta-type ayon sa setting na Keyboard ng slot na iyon. Ang virtual keyboard ng HIDMaestro ay nagta-type bilang modelong iyon ng keyboard, na nakikita ng mga program bilang hardware. Ang keyboard menu mismo ang gumagawa nito, kaya hindi nito kailangan ng slot na Keyboard + Mouse. Ang key na wala sa napiling keyboard, at karakter na walang key na nagta-type, ay dumadaan pa rin sa Windows Input.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Parehong Keyboard ng {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard ng slot na hindi na Keyboard + Mouse</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (wala sa PC na ito)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>I-reset ang Nagta-type Sa Pamamagitan ng</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Function Row</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 hanggang F12 at Delete. Nililipat din ito ng Fn key sa keyboard.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Mga Mungkahing Salita</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Mula sa text prediction ng Windows, para sa mga wikang naka-install sa Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pahina ng Mga Simbolo</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ang mga karakter sa pahina ng mga simbolo ng keyboard. Tina-type ang mga ito bilang mga Unicode character.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>I-reset ang Pahina ng Mga Simbolo</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ang mga row na mayroon na ang bawat menu. Itinatakda rin ang mga ito ng pag-drag sa itaas na bar o sulok na grip ng keyboard, o ng paghawak sa Move the Keyboard.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Binubuksan Kapag</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ang pindot ng Binubuksan Gamit ang na nagbubukas o nagsasara sa keyboard. Ang mga binding na Long Press at Double Press ng Steam ay ini-import bilang Sa Mahabang Pindot at Sa Dobleng Pindot, kaya ang maikling pindot sa parehong input ay nananatili ang sariling binding.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>I-reset ang Binubuksan Kapag</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag hawak ang Binubuksan Gamit ang sa tagal ng paghawak. Walang gagawin ang mas maikling pindot.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag dalawang beses pinindot ang Binubuksan Gamit ang sa loob ng press window.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Gaano kalayo itutulak ang isang steering control bago gumalaw ang highlight. Ang button o iba pang on/off input ay agad itong inililipat.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Deadzone ng Axis-to-Button ng {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Igalaw ang axis sa anumang device na nakatalaga sa slot na ito</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (wala sa slot na ito)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard sa sandaling pinindot ang Binubuksan Gamit ang.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag binitawan ang Binubuksan Gamit ang.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Binubuksan ang keyboard habang hawak ang Binubuksan Gamit ang at isinasara ito kapag binitawan ang pindot na iyon.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag binitawan ang Binubuksan Gamit ang bago ang tagal ng paghawak. Walang gagawin ang mas mahabang pindot.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag tatlong beses pinindot ang Binubuksan Gamit ang sa loob ng press window.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag natapos ang press window pagkatapos ng isang pindot ng Binubuksan Gamit ang. Kinakansela ito ng pangalawang pindot sa loob ng window.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang Binubuksan Kapag ang nagpapasya kung paano nagbubukas at nagsasara ang menu sa pindot nito, at ang Ituro Gamit ang ay gumagalaw na lang ng highlight. Kapag walang laman, ang Ituro Gamit ang ang magbubukas sa menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Inililista ng overlay ang mga naka-map na device na hindi nakakonekta, ayon sa mga pangalang ipinapakita ng page ng Mga Device, at sinasabi nitong Nakakonekta lahat kapag walang kulang.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Naka-off. Walang program na makakaabot sa PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} at {1}</value></data>
@@ -6106,4 +6183,13 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagtulak sa {0} ay nagbubukas ng menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpindot sa {0} ay nagbubukas ng menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang pagdampi sa {0} ay nagbubukas ng menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ang pindot ng Binubuksan Gamit ang na nagbubukas o nagsasara sa menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu sa sandaling pinindot ang Binubuksan Gamit ang.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag binitawan ang Binubuksan Gamit ang.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Binubuksan ang menu habang hawak ang Binubuksan Gamit ang at isinasara ito kapag binitawan ang pindot na iyon.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag hawak ang Binubuksan Gamit ang sa tagal ng paghawak. Walang gagawin ang mas maikling pindot.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag binitawan ang Binubuksan Gamit ang bago ang tagal ng paghawak. Walang gagawin ang mas mahabang pindot.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag dalawang beses pinindot ang Binubuksan Gamit ang sa loob ng press window.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag tatlong beses pinindot ang Binubuksan Gamit ang sa loob ng press window.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag natapos ang press window pagkatapos ng isang pindot ng Binubuksan Gamit ang. Kinakansela ito ng pangalawang pindot sa loob ng window.</value></data>
 </root>

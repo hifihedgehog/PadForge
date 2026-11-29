@@ -5959,6 +5959,81 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Probleemi salvestamine</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Alusta või peata salvestamine</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Märgi salvestis</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Klaviatuur</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Kiirriba</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Näita või peida</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Näitab riba ja peidab selle järgmisel vajutusel. Nii peidetud riba avaneb järgmisel korral keskmisel lahtril.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Eelmine</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Valib vasakul oleva lahtri, jättes vahele lahtrid, millele pole midagi määratud.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Järgmine</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Valib paremal oleva lahtri, jättes vahele lahtrid, millele pole midagi määratud.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Käivita</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Käivitab valitud lahtri nii, nagu määrab Käivitusrežiim.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Näita või peida toob esile lahtrite rea, Eelmine ja Järgmine liiguvad mööda seda ning Käivita käivitab valitud lahtri. Tühi juhtelement kasutab suunda, mille määrab Avamise sisend: alla, vasakule, paremale või üles.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Ringi liikumine</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Viimasest lahtrist edasi astumine viib esimesse ja vastupidi. Väljalülitatuna peatub valik kummaski otsas.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Peida pärast käivitamist</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Käivita peidab riba. Väljalülitatuna jääb riba nähtavale ja sama lahtrit saab uuesti käivitada.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Tsentreeri iga kord</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Kuni riba on peidetud, naaseb valik keskmisele lahtrile. Väljalülitatuna avaneb riba, mille Käivita peitis, lahtril, mille see käivitas.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Lähtesta juhtelement</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Käivita vajutab valitud lahtrit ja hoiab seda, kuni Käivita on all. Kui Peida pärast käivitamist on sees, on vajutus lühike puudutus.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Valitud lahter käivitub üks kord lühikese puudutusena, kui Käivita vabastatakse. Kui Peida pärast käivitamist on sees, käivitub see niipea, kui Käivita riba peidab.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Lahter käivitub üks kord lühikese puudutusena, kui Käivita peidab riba ja Peida pärast käivitamist on sees. Kui Tsentreeri iga kord on sees, käivitub keskmine lahter.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Valitud lahtrit hoitakse kogu aja, kui riba on nähtaval. Liikumine laseb ühe lahtri lahti ja hoiab järgmist.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radiaalne ring, Puuteruudustik ja Kiirriba käivitavad oma lahtrite toiminguid. Klaviatuur trükib kasutusel oleva Windowsi paigutuse klahve.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Paigutus</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kuidas klaviatuur oma klahve paigutab ja kuidas kontroller neid valib.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Üks esiletõst, mida liigutatakse kangi või nelja sisendiga, paigutus, mida kasutavad Windows, Xbox ja Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Klaviatuuri kumbki pool saab oma juhtimissisendi ja oma trükkimissisendi.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Lähtesta paigutus</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Avamise sisend</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Sama sisend sulgeb klaviatuuri, kui seda ei kasuta ka mõni klaviatuuri juhtelement. Tühi tähendab, et ükski sisend seda ei ava.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Lähtesta avamise sisend</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ava, kui tekstikast on valitud</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windowsi rakendustes ja brauserites, ilma nuputa. Mängud joonistavad oma tekstikaste, seega avaneb see mängus ülaltoodud sisendiga või oma kihiga, kui Kiht hoiab menüü avatuna on sees.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Juhtristik</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Põhinupud</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Klaviatuuri juhtelemendid</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} paigutus, juhtelemente: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Loetakse sellele pesale määratud füüsilistest kontrolleritest. Iga juhtelement võtab nupu, telje suuna, ristiku, puuteplaadi või kaks koos hoitud sisendit, mis tahes neist. Telg vajutab klahvi oma Telje-nupu surnud tsooni juures. Žestid ja menüülahtrid peatuvad, kuni klaviatuur hoiab kontrollerit puhkeasendis, seega võtab neid vastu ainult Avamise sisend. Klõpsake salvestusnuppu ja vajutage sisendit või hoidke ühte sisendit ja vajutage teist kombinatsiooni jaoks. Vastenda kõik salvestab need järjest.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Vastenda kõik</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Salvestab paigutuse kõik juhtelemendid järjest. Olekurida nimetab juhtelemendi, mille sisendit vajutada.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Vajutage sisendit juhtelemendile {0} ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Kõik klaviatuuri juhtelemendid on salvestatud.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Lähtesta klaviatuuri juhtelemendid</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Lähtesta {0} väärtusele {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Vajutage sisendit mis tahes sellele pesale määratud seadmel</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Klaviatuur</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Trükkimise kanal</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windowsi sisend trükib iga klahvi Windowsi kaudu ja programmid näevad, et see pärines tarkvarast. Pesa Klaviatuur + hiir klaviatuur trükib selle nii, nagu selle pesa seade Klaviatuur. HIDMaestro virtuaalne klaviatuur trükib selle selle klaviatuurimudelina, mida programmid näevad riistvarana. Klaviatuurimenüü loob sellise ise, seega ei vaja see pesa Klaviatuur + hiir. Klahv, mida valitud klaviatuuril pole, ja märk, mida ükski klahv ei trüki, lähevad siiski läbi Windowsi sisendi.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Sama klaviatuur, mis pesal {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Pesa klaviatuur, mis pole enam tüüpi Klaviatuur + hiir</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (pole selles arvutis)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Lähtesta trükkimise kanal</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Funktsiooniklahvide rida</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 kuni F12 ja Delete. Seda vahetab ka klaviatuuri Fn klahv.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Sõnaettepanekud</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windowsi tekstiennustusest, Windowsi paigaldatud keelte jaoks.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Sümbolite leht</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Klaviatuuri sümbolilehe märgid. Need trükitakse Unicode'i märkidena.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Lähtesta sümbolite leht</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Avamise hetk</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>See Avamise sisendi vajutus, mis klaviatuuri avab või sulgeb. Steami Long Press ja Double Press sidumised imporditakse kui Pikal vajutusel ja Topeltvajutusel, nii et sama sisendi lühike vajutus säilitab oma sidumise.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Lähtesta avamise hetk</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisendit hoitakse all hoidmisaja jooksul. Lühem vajutus ei tee midagi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisendit vajutatakse kaks korda vajutusakna jooksul.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Kui kaugele juhtimiselementi tuleb lükata, enne kui esiletõst liigub. Nupp või muu sisse/välja sisend liigutab seda kohe.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} Telje-nupu surnud tsoon</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Liigutage telge mis tahes sellele pesale määratud seadmel</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (pole selles pesas)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri kohe, kui Avamise sisendit vajutatakse.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisend lahti lastakse.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Avab klaviatuuri, kuni Avamise sisendit hoitakse all, ja sulgeb selle, kui vajutus lahti lastakse.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisend lastakse lahti enne hoidmisaega. Pikem vajutus ei tee midagi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisendit vajutatakse kolm korda vajutusakna jooksul.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui vajutusaken lõpeb pärast Avamise sisendi ühte vajutust. Teine vajutus aknas tühistab selle.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Avamise hetk määrab, kuidas selle vajutus menüü avab ja sulgeb, ning Juhtimise sisend liigutab siis ainult esiletõstu. Tühi tähendab, et menüü avab Juhtimise sisend.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ülekate loetleb vastendatud seadmed, mis pole ühendatud, nimedega, mida näitab leht Seadmed, ning ütleb Kõik ühendatud, kui ükski ei puudu.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Väljas. Ükski programm ei pääse programmi PadForge juurde.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ja {1}</value></data>
@@ -6298,4 +6373,13 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menüü avamiseks lükka: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menüü avamiseks vajuta: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menüü avamiseks puuduta: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>See Avamise sisendi vajutus, mis menüü avab või sulgeb.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Avab või sulgeb menüü kohe, kui Avamise sisendit vajutatakse.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui Avamise sisend lahti lastakse.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Avab menüü, kuni Avamise sisendit hoitakse all, ja sulgeb selle, kui vajutus lahti lastakse.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui Avamise sisendit hoitakse all hoidmisaja jooksul. Lühem vajutus ei tee midagi.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui Avamise sisend lastakse lahti enne hoidmisaega. Pikem vajutus ei tee midagi.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui Avamise sisendit vajutatakse kaks korda vajutusakna jooksul.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui Avamise sisendit vajutatakse kolm korda vajutusakna jooksul.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui vajutusaken lõpeb pärast Avamise sisendi ühte vajutust. Teine vajutus aknas tühistab selle.</value></data>
 </root>

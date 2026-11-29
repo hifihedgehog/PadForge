@@ -810,6 +810,7 @@
   <data name="Menu_Half_Left" xml:space="preserve"><value>Hapa hema</value></data>
   <data name="Menu_Half_Right" xml:space="preserve"><value>Hapa ʻākau</value></data>
   <data name="Menu_Scale" xml:space="preserve"><value>Nui</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Hoʻohui i ke keʻena</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Waena</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>ʻAʻohe</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Pihi papa pihi</value></data>
@@ -1034,6 +1035,7 @@
   <data name="Menu_EditCell" xml:space="preserve"><value>Hoʻoponopono i ke keʻena</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Inoa</value></data>
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Hana</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Kiʻi</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Kēia hāmeʻa</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Controller holoʻokoʻa</value></data>
   <data name="Pad_RumbleAudio_CheckShakers" xml:space="preserve"><value>Hoʻāʻo i nā shaker</value></data>
@@ -1462,6 +1464,16 @@
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Pili a pau</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Hōʻike ka pale i ka papa inoa o nā hāmeʻa i hoʻonohonoho ʻia ʻaʻole i pili, ma nā inoa a ka ʻaoʻao “Nā hāmeʻa” e hōʻike ai, a kākau ia “Pili a pau” ke nalo ʻole kekahi.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Hōʻike ka pale uhi i ka papa inoa o nā hāmeʻa i hoʻonohonoho ʻia ʻaʻole i pili, ma nā inoa a ka ʻaoʻao “Nā hāmeʻa” e hōʻike ai, a kākau ia “Pili a pau” ke nalo ʻole kekahi.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Papa pihi</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Hōʻike a i ʻole hūnā</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ma mua</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Ma hope</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Kī</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Hūnā ma hope o ke kī ʻana</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Hoʻonohonoho</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Papa pihi</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ʻaʻole ma kēia kamepiula)</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>ʻAoʻao hōʻailona</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Pio. ʻAʻohe polokalamu hiki ke hōʻea iā PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} a me {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

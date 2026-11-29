@@ -483,6 +483,7 @@
   <data name="Pad_ExtendedForceFeedback" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Homaa</value></data>
   <data name="Pad_Kbm_Socd_Mode_Off_Name" xml:space="preserve"><value>Cufaa</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Steer With deebisi</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Miira deebisi</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Deedzoonii deebisi</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>Haala</value></data>
@@ -1774,6 +1775,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Sadarkaa</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (iddoo kana irratti hin tarreeffamne)</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Galtee baafata kana oofu, kontirolaawwan qaamaa iddoo kanaaf ramadaman irraa dubbifama. Yeroo Opens With duwwaa ta'etti, baafaticha ni banas: sitikiin yeroo Engage Deadzone darbee dhiibamu, taachpaadiin yeroo tuqamu.</value></data>
   <data name="RemoteLink_AssignDevices" xml:space="preserve">
     <value>Meeshaalee qoodaman ramadi</value>
   </data>
@@ -2046,6 +2048,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Menu_EditCell" xml:space="preserve"><value>Seelii gulaali</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Maqaa</value></data>
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Gocha</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Mallattoo</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Meeshaa kana</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Kontirolaa guutuu</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Sitikii lamaan</value></data>
@@ -2796,4 +2799,69 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Paadii jijjiiri</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Paadii itti aanu</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Paadii duraa</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Kiiboordii</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Agarsiisi ykn dhoksi</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Baaricha agarsiisa, tuqiinsa itti aanu irratti immoo dhoksa. Baarri akkanaan dhokfame yeroo itti aanu seelii isaa gidduu irratti banama.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Kan duraa</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Seelii bitaa jiru filata, seeliiwwan homtuu itti hin qindoofne irra darba.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Kan itti aanu</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Seelii mirgaa jiru filata, seeliiwwan homtuu itti hin qindoofne irra darba.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Dhukaasa</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Seelii filatame akkuma Fire Mode jedhutti dhukaasa.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Agarsiisi ykn dhoksi tarree seeliiwwanii fida, Kan duraa fi Kan itti aanu irra deemu, Dhukaasni immoo seelii filatame dhukaasa. To'annoon duwwaa hafe kallattii Opens With fudhata: gadi, bitaa, mirga ykn ol.</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Seelii dhumaa darbuun gara seelii jalqabaatti deema, faallaanis akkasuma. Yoo cufaa ta'e, filannoon dhuma lachuu irratti dhaabbata.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Erga dhukaasee booda dhoksi</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Dhukaasni baaricha dhoksa. Yoo cufaa ta'e, baarri ni tura, seeliin sun ammas dhukaasuu danda'a.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Yeroo hunda gidduutti deebisi</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Yeroo baarri dhokatee jirutti, filannoon gara seelii gidduutti deebi'a. Yoo cufaa ta'e, baarri Dhukaasni dhokse seelii inni dhukaase irratti banama.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>To'annoo deebisi</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Dhukaasni seelii filatame tuqa, hamma Dhukaasni qabametti immoo qabata. Erga dhukaasee booda dhoksi yoo banaa ta'e, tuqiinsi tuqaa gabaabaa dha.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Seeliin filatame yeroo Dhukaasni gadhiifamu, akka tuqaa gabaabaatti, al tokko dhukaasa. Erga dhukaasee booda dhoksi yoo banaa ta'e, akkuma Dhukaasni baaricha dhokseen dhukaasa.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Seeliin filatame hamma baarri mul'atutti yeroo hunda qabamee tura. Irra deemuun seelii tokko gadhiisee kan itti aanu qabata.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid fi Hotbar gochaalee seeliiwwan isaanii dhukaasu. Kiiboordiin furtuuwwan qindoomina Windows hojii irra jiruu barreessa.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Qindoomina</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kiiboordiin furtuuwwan isaa akkamitti akka qindeessuu fi kontirolaan akkamitti akka isaan filatu.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Walakkaan kiiboordii tokkoon tokkoon galtee oofuu mataa isaa fi galtee barreessuu mataa isaa qaba.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Qindoomina deebisi</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Galteen sun kiiboordii ni cufa, yoo to'annoon kiiboordii tokko isa fayyadamaa jiraate malee. Duwwaan jechuun galteen tokkollee hin banu jechuu dha.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With deebisi</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Yeroo saanduqni barruu filatamu bani</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Appiliikeeshinii Windows fi biraawuzaroota keessatti, qabduu malee. Taphoonni saanduqa barruu mataa isaanii kaasu, kanaaf tapha keessatti galtee armaan oliitiin, ykn yeroo Layer Holds the Menu Open banaa ta'e sadarkaa isaatiin banama.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>To'annoowwan kiiboordii</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Qindoomina {0}, to'annoo {1}</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>To'annoo qindoomina kanaa hunda tartiibaan galmeessa. Sararri haalaa to'annoo galteen itti tuqamu maqaa dhaha.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Galtee {0} tuqi ({2} keessaa {1})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>To'annoon kiiboordii hundi galmeeffameera.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>To'annoowwan kiiboordii deebisi</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} gara {1}tti deebisi</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Meeshaa iddoo kanaaf ramadame kamiyyuu irratti galtee tokko tuqi</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Kiiboordii</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Kiiboordii {0} wajjin walfakkaatu</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Kiiboordii iddoo amma Keyboard + Mouse hin taanee</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (PC kana irra hin jiru)</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 hanga F12 fi Delete. Furtuun Fn kiiboordii irratti ni jijjiiras.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Yaada jechootaa</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Raaga barruu Windows irraa, afaanota Windows keessatti fe'amaniif.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Fuula mallattoolee</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Qubeelee fuula mallattoolee kiiboordii irra jiran. Akka qubee Unicode tti barreeffamu.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Fuula mallattoolee deebisi</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Yeroo banamu</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Yeroo banamu deebisi</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Yeroo Opens With hamma yeroo qabachuu qabamu kiiboordii bana ykn cufa. Tuqiinsi gabaabaan homaa hin hojjetu.</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Meeshaa iddoo kanaaf ramadame kamiyyuu irratti aksisii tokko sochoosi</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (iddoo kana irra hin jiru)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Akkuma Opens With tuqameen kiiboordii bana ykn cufa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Yeroo Opens With gadhiifamu kiiboordii bana ykn cufa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Hamma Opens With qabametti kiiboordii bana, yeroo tuqiinsi sun gadhiifamu immoo cufa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Yeroo Opens With yeroo qabachuu dura gadhiifamu kiiboordii bana ykn cufa. Tuqiinsi dheeraan homaa hin hojjetu.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} dhiibuun baafata bana</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} tuquun baafata bana</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} harkaan tuquun baafata bana</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Tuqiinsa Opens With kan baafata banu ykn cufu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Akkuma Opens With tuqameen baafata bana ykn cufa.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Yeroo Opens With gadhiifamu baafata bana ykn cufa.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Hamma Opens With qabametti baafata bana, yeroo tuqiinsi sun gadhiifamu immoo cufa.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Yeroo Opens With hamma yeroo qabachuu qabamu baafata bana ykn cufa. Tuqiinsi gabaabaan homaa hin hojjetu.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Yeroo Opens With yeroo qabachuu dura gadhiifamu baafata bana ykn cufa. Tuqiinsi dheeraan homaa hin hojjetu.</value></data>
 </root>

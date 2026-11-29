@@ -5931,6 +5931,83 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>የችግር ቀረጻ</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>መቅዳት ጀምር ወይም አቁም</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ቀረጻውን ምልክት አድርግ</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>የቁልፍ ሰሌዳ</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ሆትባር</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>አሳይ ወይም ደብቅ</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>አሞሌውን ያሳያል፣ በሚቀጥለው መጫን ደግሞ ይደብቀዋል። በዚህ መንገድ የተደበቀ አሞሌ በሚቀጥለው ጊዜ በመካከለኛው ሕዋሱ ላይ ይከፈታል።</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>ቀዳሚ</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>ምንም ያልተዘጋጀባቸውን ሕዋሶች እየዘለለ በግራ ያለውን ሕዋስ ይመርጣል።</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>ቀጣይ</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>ምንም ያልተዘጋጀባቸውን ሕዋሶች እየዘለለ በቀኝ ያለውን ሕዋስ ይመርጣል።</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>ፈጽም</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>የተመረጠውን ሕዋስ «የመፈጸሚያ ሁነታ» በሚለው መሠረት ይፈጽማል።</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«አሳይ ወይም ደብቅ» የሕዋሶችን ረድፍ ያመጣል፣ «ቀዳሚ» እና «ቀጣይ» በረድፉ ላይ ይራመዳሉ፣ «ፈጽም» ደግሞ የተመረጠውን ሕዋስ ይፈጽማል። ባዶ የተተወ መቆጣጠሪያ የ«የሚከፈተው በ» አቅጣጫን ይወስዳል፦ ታች፣ ግራ፣ ቀኝ ወይም ላይ።</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>ዙሪያ መዞር</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>ከመጨረሻው ሕዋስ ማለፍ ወደ መጀመሪያው ይወስዳል፣ በተቃራኒውም እንዲሁ። ሲጠፋ ምርጫው በሁለቱም ጫፍ ላይ ይቆማል።</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>ከፈጸመ በኋላ ደብቅ</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«ፈጽም» አሞሌውን ይደብቃል። ሲጠፋ አሞሌው እንደታየ ይቆያል፣ ያው ሕዋስም እንደገና ሊፈጸም ይችላል።</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>በየጊዜው ወደ መሃል መልስ</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>አሞሌው ተደብቆ ሳለ ምርጫው ወደ መካከለኛው ሕዋስ ይመለሳል። ሲጠፋ «ፈጽም» የደበቀው አሞሌ በፈጸመው ሕዋስ ላይ ይከፈታል።</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>መቆጣጠሪያን ዳግም አስጀምር</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«ፈጽም» የተመረጠውን ሕዋስ ይጫናል፣ «ፈጽም» ተጭኖ እስካለ ድረስም ይይዘዋል። «ከፈጸመ በኋላ ደብቅ» ሲበራ መጫኑ አጭር መታ ማድረግ ነው።</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>የተመረጠው ሕዋስ «ፈጽም» ሲለቀቅ እንደ አጭር መታ ማድረግ አንድ ጊዜ ይፈጸማል። «ከፈጸመ በኋላ ደብቅ» ሲበራ «ፈጽም» አሞሌውን እንደደበቀ ወዲያውኑ ይፈጸማል።</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>«ከፈጸመ በኋላ ደብቅ» በርቶ «ፈጽም» አሞሌውን ሲደብቅ አንድ ሕዋስ እንደ አጭር መታ ማድረግ አንድ ጊዜ ይፈጸማል። «በየጊዜው ወደ መሃል መልስ» ሲበራ የሚፈጸመው መካከለኛው ሕዋስ ነው።</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>አሞሌው በሚታይበት ጊዜ ሁሉ የተመረጠው ሕዋስ ተይዞ ይቆያል። መራመድ አንዱን ሕዋስ ለቆ ቀጣዩን ይይዛል።</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«ክብ ቀለበት»፣ «የመንካት ፍርግርግ» እና «ሆትባር» የሕዋሶቻቸውን ድርጊቶች ይፈጽማሉ። «የቁልፍ ሰሌዳ» በሥራ ላይ ያለውን የWindows አቀማመጥ ቁልፎች ይተይባል።</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>አቀማመጥ</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>የቁልፍ ሰሌዳው ቁልፎቹን እንዴት እንደሚያስቀምጥ እና መቆጣጠሪያ እንዴት እንደሚመርጣቸው።</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>በስቲክ ወይም በአራት ግብዓቶች የሚንቀሳቀስ አንድ ማድመቂያ፣ Windows፣ Xbox እና Steam የሚጠቀሙበት አቀማመጥ።</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>እያንዳንዱ የቁልፍ ሰሌዳ ግማሽ የራሱ የመምሪያ ግብዓት እና የራሱ የመተየቢያ ግብዓት አለው።</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>የዴይዚ ጎማ፦ ከስምንት ቡድኖች አንዱን ይምረጡ፣ ከዚያ ከአራቱ ቁምፊዎቹ አንዱን።</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>አቀማመጥን ዳግም አስጀምር</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>የሚከፈተው በ</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። የቁልፍ ሰሌዳ መቆጣጠሪያ ካልተጠቀመበት በስተቀር ያው ግብዓት የቁልፍ ሰሌዳውን ይዘጋል። ባዶ ከሆነ ምንም ግብዓት አይከፍተውም።</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>የመክፈቻ ግብዓትን ዳግም አስጀምር</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>የጽሑፍ ሳጥን ሲመረጥ ክፈት</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>በWindows መተግበሪያዎችና በአሳሾች ውስጥ፣ ያለ አዝራር። ጨዋታዎች የራሳቸውን የጽሑፍ ሳጥኖች ይስላሉ፣ ስለዚህ በጨዋታ ውስጥ ከላይ ባለው ግብዓት ይከፈታል፣ ወይም «ንብርብሩ ምናሌውን ክፍት ያቆያል» ሲበራ በንብርብሩ ይከፈታል።</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>ዲ-ፓድ</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>የፊት አዝራሮች</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>የቁልፍ ሰሌዳ መቆጣጠሪያዎች</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} አቀማመጥ፣ መቆጣጠሪያዎች፦ {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>ለዚህ ቦታ ከተመደቡት አካላዊ መቆጣጠሪያዎች ይነበባል። እያንዳንዱ መቆጣጠሪያ ከማናቸውም ላይ አዝራር፣ የዘንግ አቅጣጫ፣ ሃት፣ የመዳሰሻ ሰሌዳ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶችን ይወስዳል። ዘንግ ቁልፍን የሚጫነው በ«የዘንግ-ወደ-አዝራር የሞተ ቀጠና» ላይ ነው። የቁልፍ ሰሌዳው መቆጣጠሪያውን በእረፍት ሲይዝ ምልክቶችና የምናሌ ሕዋሶች ይቆማሉ፣ ስለዚህ የሚወስዳቸው «የሚከፈተው በ» ብቻ ነው። የመቅጃ አዝራርን ጠቅ ያድርጉና ግብዓቱን ይጫኑ፣ ወይም ለጥምረት አንድ ግብዓት ይዘው ሁለተኛውን ይጫኑ። «ሁሉንም አዛምድ» በቅደም ተከተል ይቀዳቸዋል።</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>ሁሉንም አዛምድ</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>የአቀማመጡን እያንዳንዱን መቆጣጠሪያ በቅደም ተከተል ይቀዳል። የሁኔታ መስመሩ ግብዓት የሚጫንለትን መቆጣጠሪያ ይጠቅሳል።</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>ለ{0} ግብዓቱን ይጫኑ ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>እያንዳንዱ የቁልፍ ሰሌዳ መቆጣጠሪያ ተቀድቷል።</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>የቁልፍ ሰሌዳ መቆጣጠሪያዎችን ዳግም አስጀምር</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} ወደ {1} ዳግም አስጀምር</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ በማንኛውም መሣሪያ ላይ ግብዓት ይጫኑ</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>የቁልፍ ሰሌዳ</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>የሚተየበው በ</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«Windows ግብዓት» እያንዳንዱን ቁልፍ በWindows በኩል ይተይባል፣ ፕሮግራሞችም ከሶፍትዌር እንደመጣ ማወቅ ይችላሉ። የ«የቁልፍ ሰሌዳ + መዳፊት» ቦታ የቁልፍ ሰሌዳ የዚያ ቦታ የቁልፍ ሰሌዳ ቅንብር በሚያደርገው መንገድ ይተይበዋል። የHIDMaestro ምናባዊ የቁልፍ ሰሌዳ እንደዚያ የቁልፍ ሰሌዳ ሞዴል ይተይበዋል፣ ፕሮግራሞችም እንደ ሃርድዌር ያዩታል። የቁልፍ ሰሌዳ ምናሌው ያንን ራሱ ይፈጥራል፣ ስለዚህ የ«የቁልፍ ሰሌዳ + መዳፊት» ቦታ አያስፈልገውም። የተመረጠው የቁልፍ ሰሌዳ የሌለው ቁልፍ እና ምንም ቁልፍ የማይተይበው ቁምፊ አሁንም በ«Windows ግብዓት» በኩል ያልፋሉ።</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>ከ{0} ጋር ተመሳሳይ የቁልፍ ሰሌዳ</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>ከእንግዲህ «የቁልፍ ሰሌዳ + መዳፊት» ያልሆነ ቦታ የቁልፍ ሰሌዳ</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (በዚህ ኮምፒውተር ላይ የለም)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>የመተየቢያ መንገድን ዳግም አስጀምር</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>የተግባር ረድፍ</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc፣ ከF1 እስከ F12 እና Delete። በቁልፍ ሰሌዳው ላይ ያለው Fn ቁልፍም ይቀይረዋል።</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>የቃላት ጥቆማዎች</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>ከWindows የጽሑፍ ትንበያ፣ በWindows ውስጥ ለተጫኑት ቋንቋዎች።</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>የምልክቶች ገጽ</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>በቁልፍ ሰሌዳው የምልክቶች ገጽ ላይ ያሉት ቁምፊዎች። እንደ Unicode ቁምፊዎች ይተየባሉ።</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>የምልክቶች ገጽን ዳግም አስጀምር</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>ሁሉም ምናሌዎች አስቀድመው ያሏቸው ረድፎች። የቁልፍ ሰሌዳውን የላይኛው አሞሌ ወይም የማዕዘን መያዣ መጎተት፣ ወይም «የቁልፍ ሰሌዳውን አንቀሳቅስ»ን መያዝም ያዘጋጃቸዋል።</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>የሚከፈትበት መጫን</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>የቁልፍ ሰሌዳውን የሚከፍተው ወይም የሚዘጋው የ«የሚከፈተው በ» መጫን። የSteam የረጅም መጫን እና የድርብ መጫን ማሰሪያዎች ሲገቡ «በረጅም መጫን» እና «በድርብ መጫን» ይሆናሉ፣ ስለዚህ የዚያው ግብዓት አጭር መጫን የራሱን ማሰሪያ ይይዛል።</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>የሚከፈትበትን መጫን ዳግም አስጀምር</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ለመያዣ ጊዜው ከተያዘ በኋላ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። አጭር መጫን ምንም አያደርግም።</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>«የሚከፈተው በ» በመጫኛ ጊዜ ገደቡ ውስጥ ሁለት ጊዜ ሲጫን የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ማድመቂያው ከመንቀሳቀሱ በፊት የመምሪያ መቆጣጠሪያ ምን ያህል መገፋት እንዳለበት። አዝራር ወይም ሌላ የአብራ/አጥፋ ግብዓት ወዲያውኑ ያንቀሳቅሰዋል።</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} የዘንግ-ወደ-አዝራር የሞተ ቀጠና</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ በማንኛውም መሣሪያ ላይ ዘንግ ያንቀሳቅሱ</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (በዚህ ቦታ ላይ የለም)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>«የሚከፈተው በ» እንደተጫነ ወዲያውኑ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ሲለቀቅ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ተይዞ ሳለ የቁልፍ ሰሌዳውን ይከፍታል፣ ያ መጫን ሲለቀቅ ደግሞ ይዘጋዋል።</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ከመያዣ ጊዜው በፊት ሲለቀቅ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። ረዘም ያለ መጫን ምንም አያደርግም።</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>«የሚከፈተው በ» በመጫኛ ጊዜ ገደቡ ውስጥ ሦስት ጊዜ ሲጫን የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ከአንድ የ«የሚከፈተው በ» መጫን በኋላ የመጫኛ ጊዜ ገደቡ ሲያበቃ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። በጊዜ ገደቡ ውስጥ ሁለተኛ መጫን ይሰርዘዋል።</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። «የሚከፈትበት መጫን» መጫኑ ምናሌውን እንዴት እንደሚከፍትና እንደሚዘጋ ይወስናል፣ «መምሪያ ግብዓት» ደግሞ ከዚያ ማድመቂያውን ብቻ ያንቀሳቅሳል። ባዶ ከሆነ «መምሪያ ግብዓት» ምናሌውን ይከፍታል።</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ተደራቢው ያልተገናኙትን የተዛመዱ መሣሪያዎች «መሣሪያዎች» ገጹ በሚያሳያቸው ስሞች ይዘረዝራል፣ ምንም የጎደለ ከሌለ ደግሞ «ሁሉም ተገናኝተዋል» ይላል።</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ጠፍቷል። ምንም ፕሮግራም PadForge ላይ መድረስ አይችልም።</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} እና {1}</value></data>
@@ -6268,4 +6345,13 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ሲገፋ ምናሌው ይከፈታል</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ሲጫን ምናሌው ይከፈታል</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ሲነካ ምናሌው ይከፈታል</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ምናሌውን የሚከፍተው ወይም የሚዘጋው የ«የሚከፈተው በ» መጫን።</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>«የሚከፈተው በ» እንደተጫነ ወዲያውኑ ምናሌውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ሲለቀቅ ምናሌውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ተይዞ ሳለ ምናሌውን ይከፍታል፣ ያ መጫን ሲለቀቅ ደግሞ ይዘጋዋል።</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ለመያዣ ጊዜው ከተያዘ በኋላ ምናሌውን ይከፍታል ወይም ይዘጋል። አጭር መጫን ምንም አያደርግም።</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ከመያዣ ጊዜው በፊት ሲለቀቅ ምናሌውን ይከፍታል ወይም ይዘጋል። ረዘም ያለ መጫን ምንም አያደርግም።</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>«የሚከፈተው በ» በመጫኛ ጊዜ ገደቡ ውስጥ ሁለት ጊዜ ሲጫን ምናሌውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>«የሚከፈተው በ» በመጫኛ ጊዜ ገደቡ ውስጥ ሦስት ጊዜ ሲጫን ምናሌውን ይከፍታል ወይም ይዘጋል።</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>ከአንድ የ«የሚከፈተው በ» መጫን በኋላ የመጫኛ ጊዜ ገደቡ ሲያበቃ ምናሌውን ይከፍታል ወይም ይዘጋል። በጊዜ ገደቡ ውስጥ ሁለተኛ መጫን ይሰርዘዋል።</value></data>
 </root>

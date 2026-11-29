@@ -5890,6 +5890,83 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Reġistrazzjoni ta' problema</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Ibda jew waqqaf ir-reġistrazzjoni</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Immarka r-reġistrazzjoni</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tastiera</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Uri jew aħbi</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Juri l-bar, u jaħbiha fuq l-għafsa li jmiss. Bar moħbija hekk tinfetaħ fuq iċ-ċellola tan-nofs id-darba li jmiss.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Preċedenti</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Jagħżel iċ-ċellola tax-xellug, u jaqbeż iċ-ċelloli li m'għandhom xejn issettjat.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Li jmiss</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Jagħżel iċ-ċellola tal-lemin, u jaqbeż iċ-ċelloli li m'għandhom xejn issettjat.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Attiva</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Jattiva ċ-ċellola magħżula, kif tgħid il-Modalità tal-attivazzjoni.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Uri jew aħbi jġib ringiela ta' ċelloli, Preċedenti u Li jmiss jimxu tulha, u Attiva jattiva ċ-ċellola magħżula. Kontroll li jitħalla vojt jieħu d-direzzjoni ta' Jinfetaħ b': 'l isfel, xellug, lemin jew 'l fuq.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Dawwar</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Meta timxi lil hinn mill-aħħar ċellola tmur għall-ewwel, u bil-maqlub. Jekk mitfi, l-għażla tieqaf f'kull tarf.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Aħbi wara l-attivazzjoni</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Attiva jaħbi l-bar. Jekk mitfi, il-bar tibqa' fuq u ċ-ċellola stess tista' tattiva mill-ġdid.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ċentra mill-ġdid kull darba</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Waqt li l-bar tkun moħbija, l-għażla terġa' lejn iċ-ċellola tan-nofs. Jekk mitfi, bar li Attiva ħeba tinfetaħ fuq iċ-ċellola li attivat.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Irrisettja l-kontroll</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Attiva jagħfas iċ-ċellola magħżula u jżommha waqt li Attiva jkun miżmum. Meta Aħbi wara l-attivazzjoni jkun mixgħul, l-għafsa tkun tap qasir.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Iċ-ċellola magħżula tattiva darba, bħala tap qasir, meta Attiva jinħeles. Meta Aħbi wara l-attivazzjoni jkun mixgħul, tattiva malli Attiva jaħbi l-bar.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Ċellola tattiva darba, bħala tap qasir, meta Attiva jaħbi l-bar waqt li Aħbi wara l-attivazzjoni jkun mixgħul. Meta Ċentra mill-ġdid kull darba jkun mixgħul, iċ-ċellola tan-nofs hija dik li tattiva.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Iċ-ċellola magħżula tinżamm il-ħin kollu li l-bar tkun murija. Il-mixi jħalli ċ-ċellola u jżomm dik ta' wara.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Ċirku radjali, Grilja tal-mess u Hotbar jattivaw l-azzjonijiet taċ-ċelloli tagħhom. Tastiera tittajpja t-tasti tal-layout ta' Windows li jkun qed jintuża.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kif it-tastiera tqassam it-tasti tagħha u kif kontrollur jagħżilhom.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Enfasi waħda, miċċaqlqa b'stick jew b'erba' inputs, il-layout li jużaw Windows, Xbox u Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kull nofs tat-tastiera għandu l-input tiegħu tat-tmexxija u l-input tiegħu tat-tajpjar.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ir-rota tad-daisy: agħżel waħda minn tmien gruppi, imbagħad waħda mill-erba' karattri tagħha.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Irrisettja l-layout</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Jinfetaħ b'</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. L-istess input jagħlaq it-tastiera, sakemm kontroll tat-tastiera ma jużahx ukoll. Vojt ifisser li ebda input ma jiftaħha.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Irrisettja l-input tal-ftuħ</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Iftaħ meta kaxxa tat-test tkun magħżula</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Fl-applikazzjonijiet u fil-brawżers ta' Windows, mingħajr buttuna. Il-logħob jifasslu l-kaxxi tat-test tagħhom stess, għalhekk f'logħba tinfetaħ bl-input ta' hawn fuq, jew bis-saff tagħha meta Is-saff iżomm il-menu miftuħ ikun mixgħul.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Buttuni tal-wiċċ</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolli tat-tastiera</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout: {0}, kontrolli: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Jinqara mill-kontrolluri fiżiċi assenjati lil dan is-slot. Kull kontroll jieħu buttuna, direzzjoni ta' assi, hat, touchpad, jew tnejn miżmuma flimkien, fuq kwalunkwe wieħed minnhom. Assi jagħfas tast fiż-Żona mejta assi-għal-buttuna tiegħu. Il-ġesti u ċ-ċelloli tal-menu jieqfu waqt li t-tastiera żżomm il-kontrollur mistrieħ, għalhekk jieħdhom biss Jinfetaħ b'. Ikklikkja buttuna tar-reġistrazzjoni u agħfas l-input, jew żomm input wieħed u agħfas it-tieni wieħed għal kombinazzjoni. Immappja kollox jirreġistrahom bl-ordni.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Immappja kollox</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Jirreġistra kull kontroll tal-layout bl-ordni. Il-linja tal-istatus tgħid għal liema kontroll għandek tagħfas input.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Agħfas l-input għal {0} ({1} minn {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Kull kontroll tat-tastiera huwa rreġistrat.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Irrisettja l-kontrolli tat-tastiera</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Irrisettja {0} għal {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Agħfas input fuq kwalunkwe apparat assenjat lil dan is-slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tastiera</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Jittajpja permezz ta'</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Input ta' Windows jittajpja kull tast permezz ta' Windows, u l-programmi jistgħu jgħidu li ġie mis-software. It-tastiera ta' slot Tastiera + Maws tittajpjah kif jagħmel is-setting Tastiera ta' dak is-slot. Tastiera virtwali HIDMaestro tittajpjah bħala dak il-mudell ta' tastiera, li l-programmi jaraw bħala hardware. Il-menu tat-tastiera jagħmel waħda minnhom innifsu, għalhekk ma jeħtieġx slot Tastiera + Maws. Tast li t-tastiera magħżula ma għandhiex, u karattru li ebda tast ma jittajpja, xorta jmorru permezz ta' Input ta' Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>L-istess tastiera bħal {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Tastiera ta' slot li m'għadux Tastiera + Maws</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (mhux fuq dan il-PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Irrisettja Jittajpja permezz ta'</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Ringiela tal-funzjonijiet</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 sa F12 u Delete. It-tast Fn fuq it-tastiera jibdilha wkoll.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Suġġerimenti tal-kliem</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Mit-tbassir tat-test ta' Windows, għal-lingwi installati f'Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Paġna tas-simboli</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Il-karattri fuq il-paġna tas-simboli tat-tastiera. Jitajpjaw bħala karattri Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Irrisettja l-paġna tas-simboli</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ir-ringieli li kull menu diġà għandu. Jissettjawhom ukoll it-tkaxkir tal-bar ta' fuq jew tal-manku tal-kantuniera tat-tastiera, jew iż-żamma ta' Ċaqlaq it-tastiera.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Jinfetaħ fuq</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>L-għafsa ta' Jinfetaħ b' li tiftaħ jew tagħlaq it-tastiera. Ir-rabtiet Long Press u Double Press ta' Steam jiġu importati bħala Fuq għafsa twila u Fuq għafsa doppja, biex għafsa qasira tal-istess input iżżomm ir-rabta tagħha stess.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Irrisettja Jinfetaħ fuq</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera ladarba Jinfetaħ b' jinżamm għall-ħin taż-żamma. Għafsa iqsar ma tagħmel xejn.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta Jinfetaħ b' jiġi mgħafas darbtejn fi ħdan it-tieqa tal-għafsa.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Kemm kontroll tat-tmexxija jrid jiġi mbuttat qabel ma l-enfasi tiċċaqlaq. Buttuna jew input ieħor mixgħul/mitfi tiċċaqlaqha minnufih.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Żona mejta assi-għal-buttuna {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Ċaqlaq assi fuq kwalunkwe apparat assenjat lil dan is-slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (mhux fuq dan is-slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera malli Jinfetaħ b' jiġi mgħafas.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta Jinfetaħ b' jinħeles.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Jiftaħ it-tastiera waqt li Jinfetaħ b' jinżamm u jagħlaqha meta dik l-għafsa tinħeles.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta Jinfetaħ b' jinħeles qabel il-ħin taż-żamma. Għafsa itwal ma tagħmel xejn.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta Jinfetaħ b' jiġi mgħafas tliet darbiet fi ħdan it-tieqa tal-għafsa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta t-tieqa tal-għafsa tintemm wara għafsa waħda ta' Jinfetaħ b'. It-tieni għafsa ġewwa t-tieqa tikkanċellaha.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. Jinfetaħ fuq jiddeċiedi kif l-għafsa tiegħu tiftaħ u tagħlaq il-menu, u Mexxi bi mbagħad iċaqlaq l-enfasi biss. Vojt ifisser li Mexxi bi jiftaħ il-menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>L-overlay jelenka l-apparati mmappjati li mhumiex imqabbdin, bl-ismijiet li juri l-paġna Apparati, u jgħid Kollha mqabbdin meta ma jonqos ebda wieħed.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Mitfi. L-ebda programm ma jista' jilħaq PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} u {1}</value></data>
@@ -6229,4 +6306,13 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Meta timbotta {0}, jinfetaħ il-menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Meta tagħfas {0}, jinfetaħ il-menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Meta tmiss {0}, jinfetaħ il-menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>L-għafsa ta' Jinfetaħ b' li tiftaħ jew tagħlaq il-menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu malli Jinfetaħ b' jiġi mgħafas.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu meta Jinfetaħ b' jinħeles.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Jiftaħ il-menu waqt li Jinfetaħ b' jinżamm u jagħlqu meta dik l-għafsa tinħeles.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu ladarba Jinfetaħ b' jinżamm għall-ħin taż-żamma. Għafsa iqsar ma tagħmel xejn.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu meta Jinfetaħ b' jinħeles qabel il-ħin taż-żamma. Għafsa itwal ma tagħmel xejn.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu meta Jinfetaħ b' jiġi mgħafas darbtejn fi ħdan it-tieqa tal-għafsa.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu meta Jinfetaħ b' jiġi mgħafas tliet darbiet fi ħdan it-tieqa tal-għafsa.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu meta t-tieqa tal-għafsa tintemm wara għafsa waħda ta' Jinfetaħ b'. It-tieni għafsa ġewwa t-tieqa tikkanċellaha.</value></data>
 </root>

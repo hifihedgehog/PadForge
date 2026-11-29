@@ -5257,6 +5257,83 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Anrejistreman pwoblèm</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kòmanse oswa kanpe anrejistreman</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Make anrejistreman an</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Klavye</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Ba aksyon</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Montre oswa kache</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Montre ba a, epi kache l lè ou peze ankò. Yon ba ki kache konsa ap louvri sou kaz mitan li pwochen fwa a.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Presedan</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Chwazi kaz ki sou bò goch la, epi li sote kaz ki pa gen anyen ladan yo.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Pwochen</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Chwazi kaz ki sou bò dwat la, epi li sote kaz ki pa gen anyen ladan yo.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Deklanche</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Deklanche kaz ou chwazi a, jan « Fire Mode » di l.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>« Montre oswa kache » fè yon ranje kaz parèt, « Presedan » ak « Pwochen » fè w deplase sou li, epi « Deklanche » deklanche kaz ou chwazi a. Yon kontwòl ou kite vid pran direksyon « Louvri ak » la: anba, goch, dwat oswa anwo.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Fè wonn</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Lè ou depase dènye kaz la, ou tounen nan premye a, e vis vèsa. Lè l etenn, seleksyon an kanpe nan chak bout.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Kache apre deklanchman</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>« Deklanche » kache ba a. Lè l etenn, ba a rete parèt epi menm kaz la ka deklanche ankò.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Remete nan mitan chak fwa</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Pandan ba a kache, seleksyon an tounen sou kaz mitan an. Lè l etenn, yon ba « Deklanche » te kache ap louvri sou kaz li te deklanche a.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Reyinisyalize kontwòl</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>« Deklanche » peze kaz ou chwazi a epi kenbe l pandan w ap kenbe « Deklanche ». Lè « Kache apre deklanchman » aktive, se yon peze kout.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Kaz ou chwazi a deklanche yon fwa, kòm yon peze kout, lè ou lage « Deklanche ». Lè « Kache apre deklanchman » aktive, li deklanche depi « Deklanche » kache ba a.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Yon kaz deklanche yon fwa, kòm yon peze kout, lè « Deklanche » kache ba a pandan « Kache apre deklanchman » aktive. Lè « Remete nan mitan chak fwa » aktive, se kaz mitan an ki deklanche.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Kaz ou chwazi a rete kenbe pandan tout tan ba a parèt. Lè ou deplase, li lage yon kaz epi li kenbe pwochen an.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>« Radial Ring », « Touch Grid » ak « Ba aksyon » deklanche aksyon kaz yo. « Klavye » tape touch dispozisyon Windows ou ap itilize a.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Dispozisyon</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kijan klavye a ranje touch li yo ak kijan yon kontwolè chwazi yo.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Yon sèl seleksyon ou deplase ak yon stick oswa kat antre, dispozisyon Windows, Xbox ak Steam itilize a.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Chak mwatye klavye a gen pwòp antre pa l pou dirije ak pwòp antre pa l pou tape.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Wou daisy a: chwazi youn nan uit gwoup, epi youn nan kat karaktè li yo.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reyinisyalize dispozisyon</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Louvri ak</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. Menm antre a fèmen klavye a, sof si yon kontwòl klavye itilize l tou. Vid vle di okenn antre pa louvri l.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reyinisyalize Louvri ak</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Louvri lè yon bwat tèks chwazi</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Nan aplikasyon Windows ak navigatè yo, san bouton. Jwèt yo desine pwòp bwat tèks pa yo, kidonk nan yon jwèt li louvri ak antre ki anwo a, oswa ak kouch li lè « Kouch la kenbe meni an louvri » aktive.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Kwa direksyonèl</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Bouton prensipal yo</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontwòl klavye</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Dispozisyon {0}, {1} kontwòl</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Li soti nan kontwolè fizik ki atribiye ak plas sa a. Chak kontwòl pran yon bouton, yon direksyon aks, yon hat, yon touchpad, oswa de antre ou kenbe ansanm, sou nenpòt nan yo. Yon aks peze yon touch lè li rive nan « Zòn mò aks-a-bouton » li. Jès ak kaz meni yo kanpe pandan klavye a kenbe kontwolè a an repo, kidonk se sèlman « Louvri ak » ki pran yo. Klike sou yon bouton anrejistreman epi peze antre a, oswa kenbe yon antre epi peze yon dezyèm pou yon konbinezon. « Asiyen tout » anrejistre yo youn apre lòt.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Asiyen tout</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Anrejistre chak kontwòl dispozisyon an youn apre lòt. Liy estati a bay non kontwòl ou dwe peze yon antre pou li a.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Peze antre pou {0} ({1} sou {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Tout kontwòl klavye yo anrejistre.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Reyinisyalize kontwòl klavye</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Remete {0} sou {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Peze yon antre sou nenpòt aparèy ki atribiye ak plas sa a</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Klavye</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Tape atravè</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>« Antre Windows » tape chak touch atravè Windows, epi pwogram yo ka konnen se yon lojisyèl ki voye l. Klavye yon plas « Klavye + Sourit » tape l menm jan paramèt Klavye plas sa a fè l. Yon klavye vityèl HIDMaestro tape l kòm modèl klavye sa a, epi pwogram yo wè l kòm materyèl. Meni klavye a kreye klavye sa a li menm, kidonk li pa bezwen okenn plas « Klavye + Sourit ». Yon touch klavye ou chwazi a pa genyen, ak yon karaktè okenn touch pa tape, toujou pase pa « Antre Windows ».</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Menm klavye ak {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Klavye yon plas ki pa « Klavye + Sourit » ankò</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (pa sou PC sa a)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Reyinisyalize Tape atravè</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Ranje fonksyon</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 rive F12 ak Delete. Touch Fn sou klavye a chanje l tou.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Sijesyon mo</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Soti nan prediksyon tèks Windows, pou lang ki enstale nan Windows yo.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Paj senbòl</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Karaktè ki sou paj senbòl klavye a. Yo tape kòm karaktè Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Reyinisyalize paj senbòl</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ranje tout meni deja genyen yo. Lè ou trennen ba anwo klavye a oswa manch kwen an, oswa lè ou kenbe « Deplase klavye a », sa regle yo tou.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Louvri lè</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Fason ou peze « Louvri ak » ki louvri oswa fèmen klavye a. Asiyasyon Long Press ak Double Press Steam yo enpòte kòm « Lè ou peze lontan » ak « Lè ou peze de fwa », kidonk yon peze kout sou menm antre a kenbe pwòp asiyasyon pa l.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Reyinisyalize Louvri lè</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou kenbe « Louvri ak » pandan tan kenbe a. Yon peze pi kout pa fè anyen.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou peze « Louvri ak » de fwa nan delè peze a.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Konbyen ou dwe pouse yon kontwòl direksyon anvan seleksyon an deplase. Yon bouton oswa yon lòt antre limen oswa etenn deplase l touswit.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Zòn mò aks-a-bouton {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Deplase yon aks sou nenpòt aparèy ki atribiye ak plas sa a</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (pa sou plas sa a)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a depi ou peze « Louvri ak ».</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou lage « Louvri ak ».</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Louvri klavye a pandan w ap kenbe « Louvri ak » epi fèmen l lè ou lage l.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou lage « Louvri ak » anvan tan kenbe a fini. Yon peze pi long pa fè anyen.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou peze « Louvri ak » twa fwa nan delè peze a.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè delè peze a fini apre yon sèl peze « Louvri ak ». Yon dezyèm peze nan delè a anile l.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. « Louvri lè » deside kijan peze li louvri epi fèmen meni an, epi « Dirije ak » sèlman deplase seleksyon an. Vid vle di « Dirije ak » louvri meni an.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Sipèpozisyon an bay lis aparèy asiyen ki pa konekte yo, ak non paj Aparèy la montre yo, epi li di Tout konekte lè okenn pa manke.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Dezaktive. Okenn pwogram pa ka rive jwenn PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ak {1}</value></data>
@@ -5597,5 +5674,14 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Si ou pouse {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Si ou peze {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Si ou manyen {0}, meni an louvri</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Fason ou peze « Louvri ak » ki louvri oswa fèmen meni an.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an depi ou peze « Louvri ak ».</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè ou lage « Louvri ak ».</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Louvri meni an pandan w ap kenbe « Louvri ak » epi fèmen l lè ou lage l.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè ou kenbe « Louvri ak » pandan tan kenbe a. Yon peze pi kout pa fè anyen.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè ou lage « Louvri ak » anvan tan kenbe a fini. Yon peze pi long pa fè anyen.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè ou peze « Louvri ak » de fwa nan delè peze a.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè ou peze « Louvri ak » twa fwa nan delè peze a.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè delè peze a fini apre yon sèl peze « Louvri ak ». Yon dezyèm peze nan delè a anile l.</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Reyinisyalize Dirije ak</value></data>
 </root>

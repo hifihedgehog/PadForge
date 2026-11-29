@@ -5942,6 +5942,82 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>პრობლემის ჩაწერა</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>ჩაწერის დაწყება ან შეჩერება</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>ჩანაწერზე ნიშნულის დასმა</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>კლავიატურა</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>სწრაფი პანელი</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>ჩვენება ან დამალვა</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>აჩვენებს ზოლს და შემდეგ დაჭერაზე მალავს. ამგვარად დამალული ზოლი შემდეგ ჯერზე შუა უჯრაზე იხსნება.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>წინა</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>ირჩევს მარცხნივ მდებარე უჯრას და გამოტოვებს უჯრებს, რომლებზეც არაფერია დაყენებული.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>შემდეგი</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>ირჩევს მარჯვნივ მდებარე უჯრას და გამოტოვებს უჯრებს, რომლებზეც არაფერია დაყენებული.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>გაშვება</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>ამოქმედებს არჩეულ უჯრას, როგორც ამას „გაშვების რეჟიმი“ განსაზღვრავს.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>„ჩვენება ან დამალვა“ აჩენს უჯრების რიგს, „წინა“ და „შემდეგი“ მასზე გადაადგილდება, „გაშვება“ კი არჩეულ უჯრას ამოქმედებს. ცარიელი დარჩენილი მართვის ელემენტი იღებს „იხსნება“ მიმართულებას: ქვემოთ, მარცხნივ, მარჯვნივ ან ზემოთ.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>წრიული გადაადგილება</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>ბოლო უჯრის შემდეგ გადასვლა პირველზე ხდება და პირიქით. გამორთვისას არჩევანი ორივე ბოლოში ჩერდება.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>დამალვა გაშვების შემდეგ</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>გაშვება მალავს ზოლს. გამორთვისას ზოლი რჩება და იმავე უჯრის ხელახლა გაშვება შეიძლება.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>ყოველ ჯერზე ცენტრში დაბრუნება</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>სანამ ზოლი დამალულია, არჩევანი შუა უჯრაზე ბრუნდება. გამორთვისას ზოლი, რომელიც გაშვებამ დამალა, იმ უჯრაზე იხსნება, რომელიც გაუშვა.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>მართვის ელემენტის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>„გაშვება“ აჭერს არჩეულ უჯრას და ინახავს, სანამ „გაშვება“ დაჭერილია. როცა „დამალვა გაშვების შემდეგ“ ჩართულია, დაჭერა მოკლე შეხებაა.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>არჩეული უჯრა ერთხელ ირთვება, მოკლე შეხებით, როცა „გაშვება“ გაიშვება. როცა „დამალვა გაშვების შემდეგ“ ჩართულია, ის ირთვება მაშინვე, როგორც კი „გაშვება“ ზოლს მალავს.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>უჯრა ერთხელ ირთვება, მოკლე შეხებით, როცა „გაშვება“ ზოლს მალავს ჩართული „დამალვა გაშვების შემდეგ“ პარამეტრით. როცა „ყოველ ჯერზე ცენტრში დაბრუნება“ ჩართულია, ირთვება შუა უჯრა.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>არჩეული უჯრა დაჭერილი რჩება მთელი იმ დროის განმავლობაში, სანამ ზოლი ჩანს. გადაადგილებისას ერთ უჯრას უშვებს და შემდეგს იჭერს.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>რადიალური რგოლი, სენსორული ბადე და სწრაფი პანელი თავიანთი უჯრების მოქმედებებს ასრულებს. კლავიატურა ბეჭდავს გამოყენებული Windows განლაგების კლავიშებს.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>განლაგება</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>როგორ განალაგებს კლავიატურა თავის კლავიშებს და როგორ ირჩევს მათ კონტროლერი.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>ერთი გამოკვეთა, რომელიც სტიკით ან ოთხი შეყვანით გადაადგილდება, განლაგება, რომელსაც Windows, Xbox და Steam იყენებს.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>კლავიატურის თითოეულ ნახევარს თავისი სამართავი შეყვანა და თავისი აკრეფის შეყვანა აქვს.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ბორბლისებური განლაგება: აირჩიეთ რვა ჯგუფიდან ერთი, შემდეგ მისი ოთხი სიმბოლოდან ერთი.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>განლაგების საწყისზე დაბრუნება</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>იხსნება</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. იგივე შეყვანა კლავიატურას ხურავს, თუ მას კლავიატურის რომელიმე მართვის ელემენტიც არ იყენებს. ცარიელი ნიშნავს, რომ მას არცერთი შეყვანა არ ხსნის.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>გახსნის მეთოდის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>გახსნა ტექსტური ველის არჩევისას</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ის აპებსა და ბრაუზერებში, ღილაკის გარეშე. თამაშები საკუთარ ტექსტურ ველებს თავად ხატავენ, ამიტომ თამაშში ის იხსნება ზემოთ მითითებული შეყვანით ან თავისი შრით, როცა „შრე ტოვებს მენიუს ღიად“ ჩართულია.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>კლავიატურის მართვა</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} განლაგება, მართვის ელემენტები: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>იკითხება ამ სლოტზე მიბმული ფიზიკური კონტროლერებიდან. თითოეული მართვის ელემენტი იღებს ღილაკს, ღერძის მიმართულებას, D-Pad-ს, ტაჩპედს ან ორ ერთად დაჭერილ შეყვანას, ნებისმიერ მათგანზე. ღერძი კლავიშს აჭერს თავისი „ღერძ-ღილაკის მკვდარი ზონის“ მნიშვნელობაზე. ჟესტები და მენიუს უჯრები ჩერდება, სანამ კლავიატურა კონტროლერს უძრავ მდგომარეობაში აკავებს, ამიტომ მათ მხოლოდ „იხსნება“ იღებს. დააწკაპუნეთ ჩაწერის ღილაკზე და დააჭირეთ შეყვანას, ან დააჭირეთ ერთ შეყვანას და, სანამ ის დაჭერილია, მეორეს, კომბინაციისთვის. „ყველას მიბმა“ მათ თანმიმდევრობით წერს.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>ყველას მიბმა</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>თანმიმდევრობით წერს განლაგების ყველა მართვის ელემენტს. სტატუსის ხაზი ასახელებს ელემენტს, რომლისთვისაც შეყვანა უნდა დააჭიროთ.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>დააჭირეთ შეყვანას ელემენტისთვის {0} ({1} / {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>კლავიატურის ყველა მართვის ელემენტი ჩაწერილია.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>კლავიატურის მართვის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} დაბრუნდა მნიშვნელობაზე {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>დააჭირეთ შეყვანას ამ სლოტზე მიბმულ ნებისმიერ მოწყობილობაზე</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>კლავიატურა</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>ბეჭდვის გზა</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows-ის შეყვანა ყოველ კლავიშს Windows-ის გავლით ბეჭდავს და პროგრამებს შეუძლიათ ამოიცნონ, რომ ის პროგრამულად მოდის. სლოტის „კლავიატურა + მაუსი“ კლავიატურა ბეჭდავს ისე, როგორც ამ სლოტის კლავიატურის პარამეტრი. HIDMaestro-ს ვირტუალური კლავიატურა ბეჭდავს როგორც კლავიატურის ის მოდელი, რომელსაც პროგრამები აპარატურად ხედავს. კლავიატურის მენიუ მას თავად ქმნის, ამიტომ „კლავიატურა + მაუსი“ სლოტი არ სჭირდება. კლავიში, რომელიც არჩეულ კლავიატურას არ აქვს, და სიმბოლო, რომელსაც არცერთი კლავიში არ ბეჭდავს, მაინც Windows-ის შეყვანით გადის.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>იგივე კლავიატურა, რაც {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>სლოტის კლავიატურა, რომელიც აღარ არის „კლავიატურა + მაუსი“</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ამ კომპიუტერზე არ არის)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>ბეჭდვის გზის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ფუნქციური რიგი</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1-დან F12-მდე და Delete. კლავიატურაზე Fn კლავიშიც ცვლის მას.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>სიტყვების შემოთავაზებები</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows-ის ტექსტის პროგნოზირებიდან, Windows-ში დაყენებული ენებისთვის.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>სიმბოლოების გვერდი</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>სიმბოლოები კლავიატურის სიმბოლოების გვერდზე. ისინი Unicode სიმბოლოებად იბეჭდება.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>სიმბოლოების გვერდის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>რიგები, რომლებიც ყველა მენიუს უკვე აქვს. კლავიატურის ზედა ზოლის ან კუთხის სახელურის გადათრევაც და კლავიატურის გადასაადგილებელი შეყვანის დაჭერაც მათ ადგენს.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>გახსნის დაჭერა</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>„იხსნება“ შეყვანის დაჭერა, რომელიც კლავიატურას ხსნის ან ხურავს. Steam-ის ხანგრძლივი დაჭერისა და ორმაგი დაჭერის მიბმები შემოდის როგორც „ხანგრძლივი დაჭერისას“ და „ორმაგი დაჭერისას“, ამიტომ იმავე შეყვანის მოკლე დაჭერა თავის მიბმას ინარჩუნებს.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>გახსნის დაჭერის საწყისზე დაბრუნება</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის დროის განმავლობაში დაჭერილია. უფრო მოკლე დაჭერა არაფერს აკეთებს.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის ფანჯარაში ორჯერ იჭერება.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>რამდენად შორს უნდა გადაიწიოს მართვის ელემენტი, რომ გამოკვეთა გადაადგილდეს. ღილაკი ან სხვა ჩართვა/გამორთვის შეყვანა მას მაშინვე ამოძრავებს.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} ღერძ-ღილაკის მკვდარი ზონა</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>გადაწიეთ ღერძი ამ სლოტზე მიბმულ ნებისმიერ მოწყობილობაზე</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ამ სლოტზე არ არის)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როგორც კი „იხსნება“ შეყვანა იჭერება.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა გაიშვება.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>ხსნის კლავიატურას, სანამ „იხსნება“ შეყვანა დაჭერილია, და ხურავს, როცა ეს დაჭერა გაიშვება.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის დრომდე გაიშვება. უფრო გრძელი დაჭერა არაფერს აკეთებს.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის ფანჯარაში სამჯერ იჭერება.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა დაჭერის ფანჯარა „იხსნება“ შეყვანის ერთი დაჭერის შემდეგ მთავრდება. ფანჯარაში მეორე დაჭერა მას აუქმებს.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. „გახსნის დაჭერა“ განსაზღვრავს, როგორ ხსნის და ხურავს მენიუს ეს დაჭერა, „მართვა ამით“ კი მხოლოდ გამოკვეთას ამოძრავებს. ცარიელი ნიშნავს, რომ მენიუს „მართვა ამით“ ხსნის.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>გადაფარვა ჩამოთვლის მიბმულ მოწყობილობებს, რომლებიც დაკავშირებული არ არის, იმ სახელებით, რომლებსაც გვერდი „მოწყობილობები“ აჩვენებს, და წერს „ყველა დაკავშირებულია“, როცა არცერთი არ აკლია.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>გამორთულია. არცერთ პროგრამას არ შეუძლია PadForge-თან დაკავშირება.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} და {1}</value></data>
@@ -6281,4 +6357,13 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>მენიუს ხსნის გადაწევა: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>მენიუს ხსნის დაჭერა: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>მენიუს ხსნის შეხება: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>„იხსნება“ შეყვანის დაჭერა, რომელიც მენიუს ხსნის ან ხურავს.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როგორც კი „იხსნება“ შეყვანა იჭერება.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა „იხსნება“ შეყვანა გაიშვება.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>ხსნის მენიუს, სანამ „იხსნება“ შეყვანა დაჭერილია, და ხურავს, როცა ეს დაჭერა გაიშვება.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა „იხსნება“ შეყვანა დაჭერის დროის განმავლობაში დაჭერილია. უფრო მოკლე დაჭერა არაფერს აკეთებს.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა „იხსნება“ შეყვანა დაჭერის დრომდე გაიშვება. უფრო გრძელი დაჭერა არაფერს აკეთებს.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა „იხსნება“ შეყვანა დაჭერის ფანჯარაში ორჯერ იჭერება.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა „იხსნება“ შეყვანა დაჭერის ფანჯარაში სამჯერ იჭერება.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა დაჭერის ფანჯარა „იხსნება“ შეყვანის ერთი დაჭერის შემდეგ მთავრდება. ფანჯარაში მეორე დაჭერა მას აუქმებს.</value></data>
 </root>

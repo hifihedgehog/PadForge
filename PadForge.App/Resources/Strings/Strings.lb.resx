@@ -5917,6 +5917,83 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Problemopnam</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Opnam starten oder stoppen</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>D'Opnam markéieren</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tastatur</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Weisen oder verstoppen</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Weist d'Leescht a verstoppt se beim nächsten Drock. Eng Leescht, déi esou verstoppt gouf, geet déi nächst Kéier op hirer mëttlerer Zell op.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Zréck</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Wielt d'Zell lénks a spréngt Zellen ouni Belegung iwwer.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Weider</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Wielt d'Zell riets a spréngt Zellen ouni Belegung iwwer.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Ausléisen</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Léist déi gewielten Zell aus, sou wéi den Ausléismodus et festleet.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>„Weisen oder verstoppen“ weist eng Rei vun Zellen, „Zréck“ a „Weider“ ginn d'Rei Zell fir Zell duerch, an „Ausléisen“ léist déi gewielten Zell aus. En eidelt Steierelement kritt d'Richtung vu „Geet op mat“: erof, lénks, riets oder erop.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Endlos duerchgoen</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Wann ee mat der leschter Zell weidergeet, kënnt een op déi éischt, an ëmgekéiert. Ausgeschalt bleift d'Auswiel un engem vun den Enne stoen.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Nom Ausléise verstoppen</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>„Ausléisen“ verstoppt d'Leescht. Ausgeschalt bleift d'Leescht ze gesinn, an déiselwecht Zell kann nach eng Kéier ausléisen.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>All Kéier zentréieren</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Wärend d'Leescht verstoppt ass, geet d'Auswiel op déi mëttler Zell zréck. Ausgeschalt geet eng Leescht, déi „Ausléisen“ verstoppt huet, op der Zell op, déi se ausgeléist huet.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Steierelement zrécksetzen</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>„Ausléisen“ dréckt déi gewielten Zell an hält se, soulaang „Ausléisen“ gehale gëtt. Mat „Nom Ausléise verstoppen“ un ass den Drock e kuerzen Tipp.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Déi gewielten Zell léist eemol als kuerzen Tipp aus, wann „Ausléisen“ lassgelooss gëtt. Mat „Nom Ausléise verstoppen“ un léist se aus, soubal „Ausléisen“ d'Leescht verstoppt.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Eng Zell léist eemol als kuerzen Tipp aus, wann „Ausléisen“ d'Leescht verstoppt an „Nom Ausléise verstoppen“ un ass. Mat „All Kéier zentréieren“ un ass et déi mëttler Zell, déi ausléist.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Déi gewielten Zell gëtt déi ganz Zäit gehalen, wou d'Leescht ze gesinn ass. Beim Weidergoen gëtt eng Zell lassgelooss an déi nächst gehalen.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radialrank, Touch-Raster an Hotbar léisen d'Aktioune vun hiren Zellen aus. Tastatur tippt d'Taste vum Windows-Layout, deen am Gebrauch ass.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Wéi d'Tastatur hir Tasten uerdnet a wéi e Controller se wielt.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Eng Markéierung, beweegt mat engem Stick oder véier Agaben, de Layout, deen Windows, Xbox a Steam benotzen.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>All Halschent vun der Tastatur kritt hir eege Steieragab an hir eege Tipp-Agab.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>D'Daisy-Wheel: wielt eng vun aacht Gruppen, dann eent vun hire véier Zeechen.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout zrécksetzen</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Geet op mat</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. Déiselwecht Agab mécht d'Tastatur zou, ausser e Steierelement vun der Tastatur benotzt se och. Eidel heescht, datt keng Agab se opmécht.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>„Geet op mat“ zrécksetzen</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bei gewieltem Textfeld opmaachen</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A Windows-Apps a Browseren, ouni Knäppchen. Spiller molen hir eegen Textfelder, dofir geet se an engem Spill mat der Agab uewendriwwer op, oder mat hirer Schicht, wann „Schicht hält de Menü op“ un ass.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aktiounsknäppercher</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Tastatursteierung</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout {0}, Steierelementer: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Gëtt vun de physesche Controller gelies, déi dësem Slot zougewise sinn. All Steierelement hëlt e Knäppchen, eng Achsrichtung, en Hat, en Touchpad oder zwou Agaben, déi zesumme gehale ginn, op engem vun hinnen. Eng Achs dréckt eng Tast bei hirer Achs-op-Knäppchen-Doudzon. Gesten a Menüzelle stoppen, soulaang d'Tastatur de Controller a Rou hält, dofir hëlt nëmmen „Geet op mat“ se. Klickt op en Ophuelknäppchen an dréckt d'Agab, oder haalt eng Agab an dréckt eng zweet fir eng Kombinatioun. „All zouuerdnen“ hëlt se der Rei no op.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>All zouuerdnen</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Hëlt all Steierelement vum Layout der Rei no op. D'Statuszeil nennt d'Steierelement, fir dat Dir eng Agab dréckt.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Dréckt d'Agab fir {0} ({1} vun {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>All Steierelementer vun der Tastatur sinn opgeholl.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Tastatursteierung zrécksetzen</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} op {1} zrécksetzen</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Dréckt eng Agab op engem Apparat, deen dësem Slot zougewise ass</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tastatur</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Tippt iwwer</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows-Agab tippt all Tast iwwer Windows, a Programmer kënnen erkennen, datt se vun enger Software kënnt. D'Tastatur vun engem Slot „Tastatur + Maus“ tippt se esou, wéi d'Tastatur-Astellung vun deem Slot et mécht. Eng virtuell HIDMaestro-Tastatur tippt se als dee Tastaturmodell, deen Programmer als Hardware gesinn. Den Tastaturmenü mécht déi selwer, dofir brauch en keen Slot „Tastatur + Maus“. Eng Tast, déi déi gewielten Tastatur net huet, an en Zeechen, dat keng Tast tippt, ginn ëmmer nach iwwer Windows-Agab.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Déiselwecht Tastatur wéi {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Tastatur vun engem Slot, deen net méi „Tastatur + Maus“ ass</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (net op dësem PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>„Tippt iwwer“ zrécksetzen</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Funktiounsrei</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 bis F12 an Delete. D'Fn-Tast op der Tastatur schalt se och ëm.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Wuertvirschléi</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Vun de Textvirschléi vu Windows, fir d'Sproochen, déi a Windows installéiert sinn.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Symbolsäit</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>D'Zeechen op der Symbolsäit vun der Tastatur. Se ginn als Unicode-Zeeche getippt.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Symbolsäit zrécksetzen</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>D'Zeilen, déi all Menü schonn huet. Wann een d'iewescht Leescht oder de Grëff am Eck vun der Tastatur zitt, oder „Tastatur réckelen“ hält, setzt dat se och.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Geet op bei</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Den Drock vu „Geet op mat“, deen d'Tastatur op- oder zoumécht. D'Belegunge „Long Press“ an „Double Press“ vu Steam ginn als „Bei laangem Drock“ an „Bei duebelem Drock“ importéiert, sou datt e kuerzen Drock vun der selwechter Agab seng eege Belegung behält.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>„Geet op bei“ zrécksetzen</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, soubal „Geet op mat“ fir d'Haltzäit gehale gëtt. E méi kuerzen Drock mécht näischt.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann „Geet op mat“ bannent der Drockfënster zweemol gedréckt gëtt.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Wéi wäit e Steierelement gedréckt gëtt, ier d'Markéierung sech beweegt. E Knäppchen oder eng aner Un/Aus-Agab beweegt se direkt.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Achs-op-Knäppchen-Doudzon {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Beweegt eng Achs op engem Apparat, deen dësem Slot zougewise ass</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (net op dësem Slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, soubal „Geet op mat“ gedréckt gëtt.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann „Geet op mat“ lassgelooss gëtt.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Mécht d'Tastatur op, soulaang „Geet op mat“ gehale gëtt, a mécht se zou, wann deen Drock lassgelooss gëtt.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann „Geet op mat“ virun der Haltzäit lassgelooss gëtt. E méi laangen Drock mécht näischt.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann „Geet op mat“ bannent der Drockfënster dräimol gedréckt gëtt.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann d'Drockfënster no engem Drock vu „Geet op mat“ ofleeft. En zweeten Drock bannent der Fënster annuléiert dat.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. „Geet op bei“ entscheet, wéi hiren Drock de Menü op- an zoumécht, an „Steiere mat“ beweegt dann nëmmen d'Markéierung. Eidel heescht, datt „Steiere mat“ de Menü opmécht.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>D'Overlay weist déi zougeuerdent Apparater, déi net verbonne sinn, mat den Nimm, déi d'Säit Apparater weist, a seet „All verbonnen“, wann keen feelt.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Aus. Kee Programm kann PadForge erreechen.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} an {1}</value></data>
@@ -6256,4 +6333,13 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} drécken mécht de Menü op</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} drécken mécht de Menü op</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} beréieren mécht de Menü op</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Den Drock vu „Geet op mat“, deen de Menü op- oder zoumécht.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, soubal „Geet op mat“ gedréckt gëtt.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, wann „Geet op mat“ lassgelooss gëtt.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Mécht de Menü op, soulaang „Geet op mat“ gehale gëtt, a mécht en zou, wann deen Drock lassgelooss gëtt.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, soubal „Geet op mat“ fir d'Haltzäit gehale gëtt. E méi kuerzen Drock mécht näischt.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, wann „Geet op mat“ virun der Haltzäit lassgelooss gëtt. E méi laangen Drock mécht näischt.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, wann „Geet op mat“ bannent der Drockfënster zweemol gedréckt gëtt.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, wann „Geet op mat“ bannent der Drockfënster dräimol gedréckt gëtt.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, wann d'Drockfënster no engem Drock vu „Geet op mat“ ofleeft. En zweeten Drock bannent der Fënster annuléiert dat.</value></data>
 </root>

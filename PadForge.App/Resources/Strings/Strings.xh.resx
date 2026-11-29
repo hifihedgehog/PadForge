@@ -2232,6 +2232,19 @@
   <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Xa i-DPI isetiwe, uhambo lwemouse lukwabonisa umgama walo ngeesentimitha. 0 ithetha ukuba ayisetwanga.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Iscreen sidwelisa izixhobo ezinemephu ezingaqhagamshelwanga, ngamagama abonakala kwiphepha elithi Izixhobo, kwaye sithi Zonke ziqhagamshelwe xa kungekho siswelekayo.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>I-overlay idwelisa izixhobo ezinemephu ezingaqhagamshelwanga, ngamagama abonakala kwiphepha elithi Izixhobo, kwaye ithi Zonke ziqhagamshelwe xa kungekho siswelekayo.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Ikhibhodi</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Bonisa okanye fihla</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Okwangaphambili</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Okulandelayo</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Dubula</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>I-D-Pad</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Ikhibhodi</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ayikho kule khompyutha)</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Iingcebiso zamagama</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Ivula okanye ivala ikhibhodi ngoko nangoko xa i-Opens With icinezelwa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Ivula okanye ivala ikhibhodi xa i-Opens With ikhululwa.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ivula okanye ivala imenyu ngoko nangoko xa i-Opens With icinezelwa.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ivula okanye ivala imenyu xa i-Opens With ikhululwa.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Icinyiwe. Akukho nkqubo inokufikelela kwi-PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} no-{1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -725,6 +725,7 @@
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Tautuhi anō i te deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Tautuhi anō i te Tāpiri nekehanga</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Tautuhi anō i te kāhua</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Tautuhi anō i te Steer With</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Tautuhi anō i te pāwhiri</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Tautuhi anō i te pūtau</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Tautuhi anō i te tairongo</value></data>
@@ -1695,6 +1696,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Menu_EditCell" xml:space="preserve"><value>Whakatika pūtau</value></data>
   <data name="Menu_Cell_Name" xml:space="preserve"><value>Ingoa</value></data>
   <data name="Menu_Cell_Action" xml:space="preserve"><value>Mahi</value></data>
+  <data name="Menu_Cell_Icon" xml:space="preserve"><value>Ata</value></data>
   <data name="Menu_CellCenter" xml:space="preserve"><value>Waenga</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Kore</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Pātuhi papapātuhi</value></data>
@@ -2479,6 +2481,43 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>E rere ana, mā te ringa.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Tohua te hopukanga</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ka rārangi te paparua i ngā pūrere kua maheretia kāore i te hono, mā ngā ingoa e whakaaturia ana e te whārangi Ngā pūrere, ā, ka kī Kua hono katoa ina kāore he mea e ngaro ana.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Papapātuhi</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Whakaatu, huna rānei</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ka whakaatu i te pae, ā, ka huna i a ia i te pēhi e whai ake nei. Ka huaki te pae i hunaia pēnei ki tōna pūtau waenga ā tērā wā.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Tōmua</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ka tīpako i te pūtau ki te taha mauī, me te peke i ngā pūtau kāore he mea i tautuhia.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Panuku</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ka tīpako i te pūtau ki te taha matau, me te peke i ngā pūtau kāore he mea i tautuhia.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Huaki mā</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Huaki ina tīpakohia he pouaka kuputuhi</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pēhia te tāuru mō {0} ({1} o {2})</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Tautuhi anō i {0} ki {1}</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Papapātuhi</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Papapātuhi ōrite ki {0}</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (kāore i tēnei rorohiko)</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Tūtohu kupu</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Whārangi tohu</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Tautuhi anō i te whārangi tohu</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi ina puritia te Opens With mō te wā pupuri. Kāore he hua o te pēhi poto ake.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi ina pēhia rua te Opens With i roto i te wā pēhi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi i te wā tonu ka pēhia te Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi ina tukua te Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ka huaki i te papapātuhi i te wā e puritia ana te Opens With, ā, ka kati i a ia ina tukua taua pēhi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi ina tukua te Opens With i mua i te mutunga o te wā pupuri. Kāore he hua o te pēhi roa ake.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi ina pēhia toru te Opens With i roto i te wā pēhi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te papapātuhi ina mutu te wā pēhi i muri i te pēhi kotahi o te Opens With. Ka whakakorehia e te pēhi tuarua i roto i te wā pēhi.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Mā te pana i te {0} ka tuwhera te tahua</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Mā te pēhi i te {0} ka tuwhera te tahua</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Mā te pā ki {0} ka tuwhera te tahua</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Te pēhi o te Opens With e huaki ana, e kati ana rānei i te tahua.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua i te wā tonu ka pēhia te Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua ina tukua te Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ka huaki i te tahua i te wā e puritia ana te Opens With, ā, ka kati i a ia ina tukua taua pēhi.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua ina puritia te Opens With mō te wā pupuri. Kāore he hua o te pēhi poto ake.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua ina tukua te Opens With i mua i te mutunga o te wā pupuri. Kāore he hua o te pēhi roa ake.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua ina pēhia rua te Opens With i roto i te wā pēhi.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua ina pēhia toru te Opens With i roto i te wā pēhi.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ka huaki, ka kati rānei i te tahua ina mutu te wā pēhi i muri i te pēhi kotahi o te Opens With. Ka whakakorehia e te pēhi tuarua i roto i te wā pēhi.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Weto. Kāore he hōtaka e taea te tae ki PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} me {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

@@ -5913,6 +5913,82 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Խնդրի արձանագրում</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Սկսիլ կամ կեցնել արձանագրումը</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Նշել արձանագրումը</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Ստեղնաշար</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Արագ շարք</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Ցուցադրել կամ պահել</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Կը ցուցադրէ շարքը եւ կը պահէ զայն յաջորդ սեղմումով։ Այս կերպով պահուած շարքը յաջորդ անգամ կը բացուի իր միջին բջիջով։</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Նախորդ</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Կ'ընտրէ ձախի բջիջը՝ շրջանցելով այն բջիջները, որոնց վրայ ոչինչ սահմանուած է։</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Յաջորդ</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Կ'ընտրէ աջի բջիջը՝ շրջանցելով այն բջիջները, որոնց վրայ ոչինչ սահմանուած է։</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Գործարկել</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Կը գործարկէ ընտրուած բջիջը, ինչպէս կը սահմանէ «Գործարկման կերպ»-ը։</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«Ցուցադրել կամ պահել»-ը կը բերէ բջիջներու շարք մը, «Նախորդ»-ն ու «Յաջորդ»-ը կը քալեն անոր երկայնքին, իսկ «Գործարկել»-ը կը գործարկէ ընտրուած բջիջը։ Պարապ ձգուած կառավարում մը կը ստանայ «Կը բացուի» մուտքին ուղղութիւնը՝ վար, ձախ, աջ կամ վեր։</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Շրջանաձեւ անցում</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Վերջին բջիջէն անդին անցնելը կը տանի առաջինին, եւ հակառակը։ Անջատուած ըլլալու պարագային ընտրութիւնը կը կանգնի երկու ծայրերուն վրայ։</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Պահել գործարկելէ ետք</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«Գործարկել»-ը կը պահէ շարքը։ Անջատուած ըլլալու պարագային շարքը բաց կը մնայ, եւ նոյն բջիջը կրնայ կրկին գործարկուիլ։</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ամէն անգամ կեդրոնացնել</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Մինչ շարքը պահուած է, ընտրութիւնը կը վերադառնայ միջին բջիջին։ Անջատուած ըլլալու պարագային «Գործարկել»-ով պահուած շարքը կը բացուի այն բջիջով, որ գործարկեց։</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Վերակայել կառավարումը</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«Գործարկել»-ը կը սեղմէ ընտրուած բջիջը եւ սեղմած կը պահէ զայն, մինչ «Գործարկել»-ը սեղմած կը պահուի։ Երբ «Պահել գործարկելէ ետք»-ը միացած է, սեղմումը կարճ սեղմում մըն է։</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Ընտրուած բջիջը մէկ անգամ կը գործարկուի իբրեւ կարճ սեղմում, երբ «Գործարկել»-ը ազատուի։ Երբ «Պահել գործարկելէ ետք»-ը միացած է, ան կը գործարկուի այն պահուն, երբ «Գործարկել»-ը կը պահէ շարքը։</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Բջիջ մը մէկ անգամ կը գործարկուի իբրեւ կարճ սեղմում, երբ «Գործարկել»-ը կը պահէ շարքը, եւ «Պահել գործարկելէ ետք»-ը միացած է։ Երբ «Ամէն անգամ կեդրոնացնել»-ը միացած է, գործարկուողը միջին բջիջն է։</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Ընտրուած բջիջը սեղմած կը պահուի շարքին ցուցադրուած ըլլալու ամբողջ ընթացքին։ Քայլելը կ'ազատէ մէկ բջիջը եւ սեղմած կը պահէ յաջորդը։</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«Շրջանաձեւ օղակ»-ը, «Հպման ցանց»-ը եւ «Արագ շարք»-ը կը գործարկեն իրենց բջիջներուն գործողութիւնները։ «Ստեղնաշար»-ը կը մուտքագրէ Windows-ի գործածուող դասաւորութեան ստեղները։</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Դասաւորութիւն</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Ինչպէս ստեղնաշարը կը դասաւորէ իր ստեղները, եւ ինչպէս կառավարիչը կ'ընտրէ զանոնք։</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Մէկ ընդգծում, որ կը շարժի լծակով կամ չորս մուտքով, Windows-ի, Xbox-ի եւ Steam-ի գործածած դասաւորութիւնը։</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ստեղնաշարին իւրաքանչիւր կէսը ունի իր սեփական ուղղորդիչ մուտքը եւ իր սեփական մուտքագրման մուտքը։</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ծաղկաձեւ անիւը՝ ընտրեցէք ութ խումբերէն մէկը, ապա անոր չորս նշաններէն մէկը։</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Վերակայել դասաւորութիւնը</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Կը բացուի</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ Նոյն մուտքը կը փակէ ստեղնաշարը, եթէ ստեղնաշարի կառավարում մըն ալ զայն չի գործածեր։ Պարապ ըլլալը կը նշանակէ, որ ոչ մէկ մուտք կը բանայ զայն։</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Վերակայել բացող մուտքը</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Բանալ, երբ գրութեան դաշտ ընտրուի</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ի յաւելուածներուն եւ զննարկիչներուն մէջ՝ առանց կոճակի։ Խաղերը իրենց գրութեան դաշտերը իրենք կը գծեն, ուստի խաղի մը մէջ ան կը բացուի վերի մուտքով, կամ իր շերտով, երբ «Շերտը ցանկը բաց կը պահէ»-ն միացած է։</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Խաչաձեւ կոճակ</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Դիմային կոճակներ</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ստեղնաշարի կառավարումներ</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Դասաւորութիւն՝ {0}, կառավարումներ՝ {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Կը կարդացուի այս խցիկին յատկացուած ֆիզիքական կառավարիչներէն։ Իւրաքանչիւր կառավարում կը ստանայ կոճակ մը, առանցքի ուղղութիւն մը, POV կոճակ մը, հպման վահանակ մը, կամ միասին սեղմած պահուած երկու մուտք, անոնցմէ որեւէ մէկուն վրայ։ Առանցքը ստեղն մը կը սեղմէ իր «Առանցք-կոճակ մեռեալ գօտի»-ին հասնելով։ Շարժումները եւ ցանկի բջիջները կը դադրին, մինչ ստեղնաշարը կառավարիչը հանգիստ վիճակի մէջ կը պահէ, ուստի զանոնք միայն «Կը բացուի» մուտքը կը ստանայ։ Կտտացուցէք արձանագրման կոճակ մը եւ սեղմեցէք մուտքը, կամ սեղմած պահեցէք մէկ մուտք եւ սեղմեցէք երկրորդը՝ համադրութեան համար։ «Համապատասխանեցնել բոլորը» զանոնք կ'արձանագրէ հերթականութեամբ։</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Համապատասխանեցնել բոլորը</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Կ'արձանագրէ դասաւորութեան բոլոր կառավարումները հերթականութեամբ։ Վիճակի տողը կ'անուանէ այն կառավարումը, որուն համար պէտք է մուտք մը սեղմել։</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Սեղմեցէք մուտքը հետեւեալին համար՝ {0} ({1} / {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Ստեղնաշարի բոլոր կառավարումները արձանագրուած են։</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Վերակայել ստեղնաշարի կառավարումները</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Վերակայել {0}՝ {1} արժէքով</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Սեղմեցէք մուտք մը այս խցիկին յատկացուած որեւէ սարքի վրայ</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Ստեղնաշար</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Մուտքագրման ուղի</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«Windows-ի մուտքագրում»-ը իւրաքանչիւր ստեղն կը մուտքագրէ Windows-ի միջոցով, եւ ծրագիրները կրնան գիտնալ, որ ան ծրագրակազմէն եկած է։ «Ստեղնաշար + մուկ» խցիկի մը ստեղնաշարը զայն կը մուտքագրէ այնպէս, ինչպէս կը սահմանէ այդ խցիկին «Ստեղնաշար» կարգաւորումը։ HIDMaestro վիրթուալ ստեղնաշարը զայն կը մուտքագրէ իբրեւ այդ տեսակի ստեղնաշար, որ ծրագիրները կը տեսնեն իբրեւ սարքաւորում։ Ստեղնաշարի ցանկը զայն ինք կը ստեղծէ, ուստի «Ստեղնաշար + մուկ» խցիկի պէտք չունի։ Ընտրուած ստեղնաշարին պակսող ստեղն մը, եւ նշան մը, որ ոչ մէկ ստեղն կը մուտքագրէ, տակաւին կ'անցնին «Windows-ի մուտքագրում»-ով։</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Նոյն ստեղնաշարը, ինչպէս {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Խցիկի մը ստեղնաշարը, որ այլեւս «Ստեղնաշար + մուկ» չէ</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (այս համակարգիչին վրայ չկայ)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Վերակայել մուտքագրման ուղին</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1-էն մինչեւ F12 եւ Delete։ Ստեղնաշարին Fn ստեղնն ալ կը փոխէ զայն։</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Բառերու առաջարկներ</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows-ի գրութեան կանխատեսումէն՝ Windows-ի մէջ տեղադրուած լեզուներուն համար։</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Նշաններու էջ</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Ստեղնաշարին նշաններու էջի նշանները։ Անոնք կը մուտքագրուին իբրեւ Unicode նշաններ։</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Վերակայել նշաններու էջը</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Այն տողերը, որ ամէն ցանկ արդէն ունի։ Ստեղնաշարին վերի գօտին կամ անկիւնի բռնակը քաշելը, կամ «Շարժել ստեղնաշարը» սեղմած պահելը նոյնպէս կը սահմանեն զանոնք։</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Բացման կերպ</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>«Կը բացուի» մուտքին այն սեղմումը, որ կը բանայ կամ կը փակէ ստեղնաշարը։ Steam-ի Long Press եւ Double Press կապերը կը ներմուծուին իբրեւ «Երկար սեղմելով» եւ «Կրկնակի սեղմելով», ուստի նոյն մուտքին կարճ սեղմումը կը պահէ իր սեփական կապը։</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Վերակայել բացման կերպը</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը սեղմած պահուի պահման տեւողութեան չափ։ Աւելի կարճ սեղմում մը ոչինչ կ'ընէ։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը երկու անգամ սեղմուի սեղմման պատուհանին ընթացքին։</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Որքան պէտք է հրել ուղղորդիչ կառավարում մը, որպէսզի ընդգծումը շարժի։ Կոճակ մը կամ միացում-անջատում ունեցող այլ մուտք մը զայն անմիջապէս կը շարժէ։</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Առանցք-կոճակ մեռեալ գօտի՝ {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Շարժեցէք առանցք մը այս խցիկին յատկացուած որեւէ սարքի վրայ</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (այս խցիկին վրայ չէ)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը անմիջապէս, երբ «Կը բացուի» մուտքը սեղմուի։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը ազատուի։</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Կը բանայ ստեղնաշարը, մինչ «Կը բացուի» մուտքը սեղմած կը պահուի, եւ կը փակէ զայն, երբ այդ սեղմումը ազատուի։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը ազատուի պահման տեւողութենէն առաջ։ Աւելի երկար սեղմում մը ոչինչ կ'ընէ։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը երեք անգամ սեղմուի սեղմման պատուհանին ընթացքին։</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ սեղմման պատուհանը աւարտի «Կը բացուի» մուտքին մէկ սեղմումէն ետք։ Պատուհանին ներսը երկրորդ սեղմում մը կը չեղարկէ զայն։</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ «Բացման կերպ»-ը կ'որոշէ, թէ անոր սեղմումը ինչպէս կը բանայ ու կը փակէ ցանկը, եւ «Ուղղորդիչ մուտք»-ը այդ ատեն միայն կը շարժէ ընդգծումը։ Պարապ ըլլալը կը նշանակէ, որ «Ուղղորդիչ մուտք»-ը կը բանայ ցանկը։</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Վերադիրը կը ցուցակագրէ միացած չեղող համապատասխանեցուած սարքերը՝ «Սարքեր» էջին ցուցադրած անուններով, եւ կ՚ըսէ «Բոլորը միացած են», երբ ոչ մէկը կը պակսի։</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Անջատուած։ Ոչ մէկ ծրագիր կրնայ հասնիլ PadForge-ին։</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} եւ {1}</value></data>
@@ -6252,4 +6328,13 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} հրելով</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} սեղմելով</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} հպումով</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>«Կը բացուի» մուտքին այն սեղմումը, որ կը բանայ կամ կը փակէ ցանկը։</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը անմիջապէս, երբ «Կը բացուի» մուտքը սեղմուի։</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ «Կը բացուի» մուտքը ազատուի։</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Կը բանայ ցանկը, մինչ «Կը բացուի» մուտքը սեղմած կը պահուի, եւ կը փակէ զայն, երբ այդ սեղմումը ազատուի։</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ «Կը բացուի» մուտքը սեղմած պահուի պահման տեւողութեան չափ։ Աւելի կարճ սեղմում մը ոչինչ կ'ընէ։</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ «Կը բացուի» մուտքը ազատուի պահման տեւողութենէն առաջ։ Աւելի երկար սեղմում մը ոչինչ կ'ընէ։</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ «Կը բացուի» մուտքը երկու անգամ սեղմուի սեղմման պատուհանին ընթացքին։</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ «Կը բացուի» մուտքը երեք անգամ սեղմուի սեղմման պատուհանին ընթացքին։</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ սեղմման պատուհանը աւարտի «Կը բացուի» մուտքին մէկ սեղմումէն ետք։ Պատուհանին ներսը երկրորդ սեղմում մը կը չեղարկէ զայն։</value></data>
 </root>

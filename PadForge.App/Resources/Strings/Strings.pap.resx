@@ -2537,6 +2537,7 @@
     <value>Mouse</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Kapa</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>E input ku ta dirigí e menu aki, lesá for di e kontrolnan físiko asigná na e slot. Miéntras Ta habri ku ta bashí, e ta habri e menu tambe: un stick ora bo empuh'é mas leu ku Engage Deadzone, un touchpad ora bo mishi ku n'e.</value></data>
   <data name="RemoteLink_AssignmentTitle_Format" xml:space="preserve">
     <value>Aparatonan kompartí ku {0}</value>
   </data>
@@ -3274,6 +3275,80 @@
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Kuminsá òf para di graba</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Marka e grabashon</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teklado</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Mustra òf skonde</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Ta mustra e bara, i ta skonde esaki ora bo primi un otro biaha. Un bara skondí asina ta habri riba su selda di meimei e siguiente biaha.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ta skohe e selda na banda robes, i ta salta seldanan sin nada konfigurá.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ta skohe e selda na banda drechi, i ta salta seldanan sin nada konfigurá.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Dispará</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Ta dispará e selda skohí, manera Fire Mode ta indiká.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Mustra òf skonde ta trese un fila di selda, Anterior i Siguiente ta move riba dje, i Dispará ta dispará e selda skohí. Un kontrol ku ta keda bashí ta tuma e direkshon di Ta habri ku: abou, robes, drechi òf ariba.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Duna buelta</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Pasando e último selda bo ta bai na e promé, i al revés. Ora e ta desaktivá, e selekshon ta para na e dos puntanan.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Skonde despues di dispará</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Dispará ta skonde e bara. Ora e ta desaktivá, e bara ta keda mustrá i e mesun selda por dispará atrobe.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Bolbe na sentro kada biaha</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Miéntras e bara ta skondí, e selekshon ta bolbe na e selda di meimei. Ora e ta desaktivá, un bara ku Dispará a skonde ta habri riba e selda ku el a dispará.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Reset kontrol</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Dispará ta primi e selda skohí i ta tene esaki primí miéntras Dispará ta keda primí. Ku Skonde despues di dispará aktivá, e primi ta un primi kòrtiku.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>E selda skohí ta dispará un biaha, komo un primi kòrtiku, ora bo soltá Dispará. Ku Skonde despues di dispará aktivá, e ta dispará mesora ku Dispará ta skonde e bara.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Un selda ta dispará un biaha, komo un primi kòrtiku, ora Dispará ta skonde e bara ku Skonde despues di dispará aktivá. Ku Bolbe na sentro kada biaha aktivá, ta e selda di meimei ta esun ku ta dispará.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>E selda skohí ta keda primí henter e tempu ku e bara ta mustrá. Ora bo move, e ta soltá un selda i ta tene e siguiente.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid i Hotbar ta dispará e akshonnan di nan seldanan. Teklado ta skirbi e teklanan di e distribushon di Windows ku ta na uso.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Distribushon</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kon e teklado ta ordená su teklanan i kon un kontrol ta skohe nan.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Un marka, mové ku un stick òf kuater input, e distribushon ku Windows, Xbox i Steam ta usa.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kada mitar di e teklado tin su mes input pa dirigí i su mes input pa skirbi.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>E daisy wheel: skohe un di e ocho grupo, despues un di su kuater karakter.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reset distribushon</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ta habri ku</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. E mesun input ta sera e teklado, ku eksepshon si un kontrol di teklado ta us'é tambe. Bashí ta nifiká ku ningun input ta habri e teklado.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reset Ta habri ku</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Habri ora un kaha di teksto ta skohí</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Den aplikashonnan di Windows i den webbrowser, sin botòn. Wega ta pinta nan mes kaha di teksto, pesei den un wega e ta habri ku e input ariba, òf ku su kapa ora Layer Holds the Menu Open ta aktivá.</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolnan di teklado</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Distribushon {0}, kontrolnan: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Lesá for di e kontrolnan físiko asigná na e slot aki. Kada kontrol ta tuma un botòn, un direkshon di eje, un hat, un touchpad, òf dos tené huntu, riba kualke di nan. Un eje ta primi un tekla na su Zona morto di eje pa botòn. Gesto i selda di menu ta para miéntras e teklado ta tene e kontrol keto, pesei ta Ta habri ku so ta tuma nan. Klek riba un botòn di grabashon i primi e input, òf tene un input i primi un di dos pa un kombinashon. Asigná tur ta grabá nan na òrdu.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Asigná tur</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Ta grabá tur kontrol di e distribushon na òrdu. E liña di status ta nombra e kontrol pa kua bo mester primi un input.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Primi e input pa {0} ({1} di {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Tur kontrol di teklado ta grabá.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Reset kontrolnan di teklado</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Reset {0} na {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Primi un input riba kualke aparato asigná na e slot aki</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Teklado</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Skirbi via</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Input di Windows ta skirbi kada tekla via Windows, i programanan por sa ku e ta bini di software. E teklado di un slot Teklado + Mouse ta skirbi esaki manera e konfigurashon Teklado di e slot ei ta hasi. Un teklado virtual di HIDMaestro ta skirbi esaki komo e modelo di teklado ei, ku programanan ta mira komo hardware. E menu di teklado ta krea esaki mes, pesei e no mester un slot Teklado + Mouse. Un tekla ku e teklado skohí no tin, i un karakter ku ningun tekla ta skirbi, ta pasa semper via Input di Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Mesun teklado ku {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Teklado di un slot ku no ta Teklado + Mouse mas</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (no ta riba e PC aki)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Reset Skirbi via</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Fila di funshon</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 te F12 i Delete. E tekla Fn riba e teklado ta kambi esaki tambe.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Sugerensia di palabra</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>For di e predikshon di teksto di Windows, pa e idiomanan instalá den Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Página di símbolo</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>E karakternan riba e página di símbolo di e teklado. Nan ta skirbi komo karakter Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Reset página di símbolo</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>E filanan ku tur menu tin kaba. Hala e bara di ariba òf e eskina di e teklado, òf tene Move the Keyboard, ta konfigurá nan tambe.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Ta habri ora</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Kon bo primi Ta habri ku pa habri òf sera e teklado. E asignashonnan Long Press i Double Press di Steam ta importá komo Na primi largu i Na primi dos biaha, pesei un primi kòrtiku di e mesun input ta warda su mes asignashon.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Reset Ta habri ora</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta keda primí pa e tempu di tene. Un primi mas kòrtiku no ta hasi nada.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta primí dos biaha den e bentana di primi.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Kuantu un kontrol di dirigí mester ta empuhá promé ku e marka ta move. Un botòn òf otro input on/off ta mov'é mesora.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Zona morto di eje pa botòn di {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Move un eje riba kualke aparato asigná na e slot aki</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (no ta riba e slot aki)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado mesora ku Ta habri ku ta primí.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta soltá.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ta habri e teklado miéntras Ta habri ku ta keda primí i ta sera esaki ora e primi ei ta soltá.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta soltá promé ku e tempu di tene. Un primi mas largu no ta hasi nada.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta primí tres biaha den e bentana di primi.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora e bentana di primi ta terminá despues di un primi di Ta habri ku. Un di dos primi den e bentana ta kansela esaki.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. Ta habri ora ta disidí kon su primi ta habri i sera e menu, i Steer With e ora ei ta move e marka so. Bashí ta nifiká ku Steer With ta habri e menu.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Agregá pa {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Konfigurashon di {0}</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Ta kore.</value></data>
@@ -3605,4 +3680,13 @@
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ora bo empuha {0}, e menu ta habri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ora bo primi {0}, e menu ta habri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ora bo mishi {0}, e menu ta habri</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kon bo primi Ta habri ku pa habri òf sera e menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ta habri òf sera e menu mesora ku Ta habri ku ta primí.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta soltá.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Ta habri e menu miéntras Ta habri ku ta keda primí i ta sera esaki ora e primi ei ta soltá.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta keda primí pa e tempu di tene. Un primi mas kòrtiku no ta hasi nada.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta soltá promé ku e tempu di tene. Un primi mas largu no ta hasi nada.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta primí dos biaha den e bentana di primi.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta primí tres biaha den e bentana di primi.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora e bentana di primi ta terminá despues di un primi di Ta habri ku. Un di dos primi den e bentana ta kansela esaki.</value></data>
 </root>

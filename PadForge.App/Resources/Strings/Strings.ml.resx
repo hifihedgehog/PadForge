@@ -5926,6 +5926,83 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>പ്രശ്ന റെക്കോർഡിംഗ്</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>റെക്കോർഡിംഗ് ആരംഭിക്കുക അല്ലെങ്കിൽ നിർത്തുക</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>റെക്കോർഡിംഗിൽ അടയാളമിടുക</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>കീബോർഡ്</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>ഹോട്ട്ബാർ</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>ബാർ കാണിക്കുന്നു, അടുത്ത അമർത്തലിൽ മറയ്ക്കുന്നു. ഇങ്ങനെ മറച്ച ബാർ അടുത്ത തവണ അതിന്റെ മധ്യ സെല്ലിൽ തുറക്കും.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>മുമ്പത്തേത്</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>ഇടതുവശത്തെ സെൽ തിരഞ്ഞെടുക്കുന്നു, ഒന്നും സജ്ജമാക്കാത്ത സെല്ലുകൾ ഒഴിവാക്കുന്നു.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>അടുത്തത്</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>വലതുവശത്തെ സെൽ തിരഞ്ഞെടുക്കുന്നു, ഒന്നും സജ്ജമാക്കാത്ത സെല്ലുകൾ ഒഴിവാക്കുന്നു.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>ഫയർ</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>ഫയർ മോഡ് പറയുന്നതുപോലെ തിരഞ്ഞെടുത്ത സെൽ പ്രവർത്തിപ്പിക്കുന്നു.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക സെല്ലുകളുടെ ഒരു നിര കൊണ്ടുവരുന്നു, മുമ്പത്തേത്, അടുത്തത് എന്നിവ അതിലൂടെ നീങ്ങുന്നു, ഫയർ തിരഞ്ഞെടുത്ത സെൽ പ്രവർത്തിപ്പിക്കുന്നു. ശൂന്യമായി വിട്ട നിയന്ത്രണം തുറക്കുന്നത് എന്നതിന്റെ ദിശ എടുക്കുന്നു: താഴേക്ക്, ഇടത്, വലത് അല്ലെങ്കിൽ മുകളിലേക്ക്.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>ചുറ്റി വരിക</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>അവസാന സെൽ കടന്ന് നീങ്ങിയാൽ ആദ്യത്തേതിലേക്ക് പോകുന്നു, തിരിച്ചും. ഓഫ് ആണെങ്കിൽ തിരഞ്ഞെടുപ്പ് രണ്ട് അറ്റത്തും നിൽക്കും.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>പ്രവർത്തിപ്പിച്ച ശേഷം മറയ്ക്കുക</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>ഫയർ ബാർ മറയ്ക്കുന്നു. ഓഫ് ആണെങ്കിൽ ബാർ തുടരും, അതേ സെൽ വീണ്ടും പ്രവർത്തിപ്പിക്കാം.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>ഓരോ തവണയും മധ്യത്തിലേക്ക്</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>ബാർ മറഞ്ഞിരിക്കുമ്പോൾ തിരഞ്ഞെടുപ്പ് മധ്യ സെല്ലിലേക്ക് മടങ്ങുന്നു. ഓഫ് ആണെങ്കിൽ ഫയർ മറച്ച ബാർ അത് പ്രവർത്തിപ്പിച്ച സെല്ലിൽ തുറക്കും.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>നിയന്ത്രണം പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>ഫയർ തിരഞ്ഞെടുത്ത സെൽ അമർത്തുകയും ഫയർ പിടിച്ചിരിക്കുന്നിടത്തോളം അത് പിടിക്കുകയും ചെയ്യുന്നു. പ്രവർത്തിപ്പിച്ച ശേഷം മറയ്ക്കുക ഓണാണെങ്കിൽ അമർത്തൽ ഒരു ചെറിയ ടാപ്പാണ്.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>ഫയർ വിടുമ്പോൾ തിരഞ്ഞെടുത്ത സെൽ ഒരു ചെറിയ ടാപ്പായി ഒരു തവണ പ്രവർത്തിക്കുന്നു. പ്രവർത്തിപ്പിച്ച ശേഷം മറയ്ക്കുക ഓണാണെങ്കിൽ ഫയർ ബാർ മറയ്ക്കുന്ന നിമിഷം തന്നെ പ്രവർത്തിക്കുന്നു.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>പ്രവർത്തിപ്പിച്ച ശേഷം മറയ്ക്കുക ഓണായിരിക്കെ ഫയർ ബാർ മറയ്ക്കുമ്പോൾ ഒരു സെൽ ചെറിയ ടാപ്പായി ഒരു തവണ പ്രവർത്തിക്കുന്നു. ഓരോ തവണയും മധ്യത്തിലേക്ക് ഓണാണെങ്കിൽ പ്രവർത്തിക്കുന്നത് മധ്യ സെല്ലാണ്.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>ബാർ കാണിച്ചിരിക്കുന്ന മുഴുവൻ സമയവും തിരഞ്ഞെടുത്ത സെൽ പിടിച്ചിരിക്കും. നീങ്ങുമ്പോൾ ഒരു സെൽ വിടുകയും അടുത്തതിനെ പിടിക്കുകയും ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>റേഡിയൽ റിംഗ്, ടച്ച് ഗ്രിഡ്, ഹോട്ട്ബാർ എന്നിവ അവയുടെ സെല്ലുകളുടെ പ്രവർത്തനങ്ങൾ പ്രവർത്തിപ്പിക്കുന്നു. കീബോർഡ് ഉപയോഗത്തിലുള്ള Windows ലേഔട്ടിലെ കീകൾ ടൈപ്പ് ചെയ്യുന്നു.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>ലേഔട്ട്</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>കീബോർഡ് അതിന്റെ കീകൾ എങ്ങനെ വിന്യസിക്കുന്നു, ഒരു കൺട്രോളർ അവ എങ്ങനെ തിരഞ്ഞെടുക്കുന്നു എന്നത്.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>ഒരു ഹൈലൈറ്റ്, ഒരു സ്റ്റിക്കോ നാല് ഇൻപുട്ടുകളോ കൊണ്ട് നീക്കുന്നു, Windows, Xbox, Steam എന്നിവ ഉപയോഗിക്കുന്ന ലേഔട്ട്.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>കീബോർഡിന്റെ ഓരോ പകുതിക്കും അതിന്റേതായ നയിക്കുന്ന ഇൻപുട്ടും അതിന്റേതായ ടൈപ്പ് ഇൻപുട്ടും ഉണ്ട്.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ഡെയ്സി വീൽ: എട്ട് ഗ്രൂപ്പുകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക, തുടർന്ന് അതിലെ നാല് അക്ഷരങ്ങളിൽ ഒന്ന്.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>ലേഔട്ട് പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>തുറക്കുന്നത്</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. ഒരു കീബോർഡ് നിയന്ത്രണവും അത് ഉപയോഗിക്കുന്നില്ലെങ്കിൽ അതേ ഇൻപുട്ട് കീബോർഡ് അടയ്ക്കുന്നു. ശൂന്യമെങ്കിൽ ഒരു ഇൻപുട്ടും അത് തുറക്കില്ല.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>തുറക്കുന്നത് പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ടെക്സ്റ്റ് ബോക്സ് തിരഞ്ഞെടുക്കുമ്പോൾ തുറക്കുക</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ആപ്പുകളിലും ബ്രൗസറുകളിലും, ബട്ടൺ ഇല്ലാതെ. ഗെയിമുകൾ സ്വന്തം ടെക്സ്റ്റ് ബോക്സുകൾ വരയ്ക്കുന്നതിനാൽ ഗെയിമിൽ ഇത് മുകളിലെ ഇൻപുട്ട് കൊണ്ട് തുറക്കുന്നു, അല്ലെങ്കിൽ ലെയർ മെനു തുറന്നുവയ്ക്കുന്നു ഓണാണെങ്കിൽ അതിന്റെ ലെയർ കൊണ്ട്.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>ഡി-പാഡ്</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ഫേസ് ബട്ടണുകൾ</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>കീബോർഡ് നിയന്ത്രണങ്ങൾ</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} ലേഔട്ട്, നിയന്ത്രണങ്ങൾ: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. ഓരോ നിയന്ത്രണവും അവയിലേതെങ്കിലുമൊന്നിലെ ഒരു ബട്ടൺ, ആക്സിസ് ദിശ, ഹാറ്റ്, ടച്ച്പാഡ്, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം സ്വീകരിക്കുന്നു. ഒരു ആക്സിസ് അതിന്റെ ആക്സിസ്-ടു-ബട്ടൺ ഡെഡ് സോണിൽ ഒരു കീ അമർത്തുന്നു. കീബോർഡ് കൺട്രോളറെ വിശ്രമത്തിൽ നിർത്തുമ്പോൾ ജെസ്ചറുകളും മെനു സെല്ലുകളും നിലയ്ക്കുന്നതിനാൽ തുറക്കുന്നത് മാത്രമേ അവ സ്വീകരിക്കൂ. ഒരു റെക്കോർഡ് ബട്ടണിൽ ക്ലിക്ക് ചെയ്ത് ഇൻപുട്ട് അമർത്തുക, അല്ലെങ്കിൽ ഒരു ഇൻപുട്ട് പിടിച്ച് രണ്ടാമത്തേത് അമർത്തി കോമ്പിനേഷൻ ഉണ്ടാക്കുക. എല്ലാം മാപ്പ് ചെയ്യുക അവയെ ക്രമത്തിൽ റെക്കോർഡ് ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>എല്ലാം മാപ്പ് ചെയ്യുക</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>ലേഔട്ടിലെ ഓരോ നിയന്ത്രണവും ക്രമത്തിൽ റെക്കോർഡ് ചെയ്യുന്നു. ഏത് നിയന്ത്രണത്തിനായി ഇൻപുട്ട് അമർത്തണമെന്ന് സ്റ്റാറ്റസ് ലൈൻ പറയുന്നു.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>{0} എന്നതിനുള്ള ഇൻപുട്ട് അമർത്തുക ({1}, ആകെ {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>എല്ലാ കീബോർഡ് നിയന്ത്രണങ്ങളും റെക്കോർഡ് ചെയ്തു.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>കീബോർഡ് നിയന്ത്രണങ്ങൾ പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} {1} ആയി പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഏതെങ്കിലും ഉപകരണത്തിൽ ഒരു ഇൻപുട്ട് അമർത്തുക</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>കീബോർഡ്</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>ടൈപ്പ് ചെയ്യുന്ന വഴി</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows ഇൻപുട്ട് ഓരോ കീയും Windows വഴി ടൈപ്പ് ചെയ്യുന്നു, അത് സോഫ്റ്റ്വെയറിൽ നിന്നാണെന്ന് പ്രോഗ്രാമുകൾക്ക് തിരിച്ചറിയാം. കീബോർഡ് + മൗസ് സ്ലോട്ടിന്റെ കീബോർഡ് ആ സ്ലോട്ടിന്റെ കീബോർഡ് ക്രമീകരണം ചെയ്യുന്നതുപോലെ അത് ടൈപ്പ് ചെയ്യുന്നു. HIDMaestro വെർച്വൽ കീബോർഡ് ആ മോഡൽ കീബോർഡായി അത് ടൈപ്പ് ചെയ്യുന്നു, പ്രോഗ്രാമുകൾ അതിനെ ഹാർഡ്വെയറായി കാണുന്നു. കീബോർഡ് മെനു അത് സ്വയം ഉണ്ടാക്കുന്നതിനാൽ കീബോർഡ് + മൗസ് സ്ലോട്ട് ആവശ്യമില്ല. തിരഞ്ഞെടുത്ത കീബോർഡിൽ ഇല്ലാത്ത കീയും ഒരു കീയും ടൈപ്പ് ചെയ്യാത്ത അക്ഷരവും ഇപ്പോഴും Windows ഇൻപുട്ട് വഴി പോകുന്നു.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>{0} ഉപയോഗിക്കുന്ന അതേ കീബോർഡ്</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>ഇനി കീബോർഡ് + മൗസ് അല്ലാത്ത ഒരു സ്ലോട്ടിന്റെ കീബോർഡ്</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ഈ PC-യിൽ ഇല്ല)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>ടൈപ്പ് ചെയ്യുന്ന വഴി പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>ഫംഗ്ഷൻ നിര</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 മുതൽ F12 വരെയും Delete ഉം. കീബോർഡിലെ Fn കീയും ഇത് മാറ്റുന്നു.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>വാക്ക് നിർദ്ദേശങ്ങൾ</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows-ൽ ഇൻസ്റ്റാൾ ചെയ്ത ഭാഷകൾക്കായി Windows-ലെ ടെക്സ്റ്റ് പ്രവചനത്തിൽ നിന്ന്.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>ചിഹ്നങ്ങളുടെ പേജ്</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>കീബോർഡിന്റെ ചിഹ്ന പേജിലെ അക്ഷരങ്ങൾ. അവ യൂണികോഡ് അക്ഷരങ്ങളായി ടൈപ്പ് ചെയ്യപ്പെടുന്നു.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>ചിഹ്നങ്ങളുടെ പേജ് പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>എല്ലാ മെനുവിനും ഇതിനകം ഉള്ള വരികൾ. കീബോർഡിന്റെ മുകളിലെ ബാറോ മൂലയിലെ പിടിയോ വലിച്ചാലും, കീബോർഡ് നീക്കുക പിടിച്ചാലും ഇവ സജ്ജമാകും.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>തുറക്കുന്ന സന്ദർഭം</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്ന തുറക്കുന്നത് എന്നതിന്റെ അമർത്തൽ. Steam-ന്റെ ലോങ് പ്രസ്, ഡബിൾ പ്രസ് ബൈൻഡിംഗുകൾ ദീർഘമായി അമർത്തുമ്പോൾ, ഇരട്ട അമർത്തുമ്പോൾ എന്നിങ്ങനെ ഇറക്കുമതി ചെയ്യുന്നതിനാൽ അതേ ഇൻപുട്ടിന്റെ ചെറിയ അമർത്തലിന് സ്വന്തം ബൈൻഡിംഗ് നിലനിൽക്കും.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>തുറക്കുന്ന സന്ദർഭം പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>തുറക്കുന്നത് ഹോൾഡ് സമയം വരെ പിടിച്ചാൽ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. അതിലും ചെറിയ അമർത്തൽ ഒന്നും ചെയ്യില്ല.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>അമർത്തൽ വിൻഡോയ്ക്കുള്ളിൽ തുറക്കുന്നത് രണ്ടുതവണ അമർത്തുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>ഹൈലൈറ്റ് നീങ്ങുന്നതിന് മുമ്പ് ഒരു നയിക്കുന്ന നിയന്ത്രണം എത്ര ദൂരം തള്ളണം. ഒരു ബട്ടണോ മറ്റൊരു ഓൺ/ഓഫ് ഇൻപുട്ടോ അതിനെ ഉടൻ നീക്കുന്നു.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} ആക്സിസ്-ടു-ബട്ടൺ ഡെഡ് സോൺ</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഏതെങ്കിലും ഉപകരണത്തിൽ ഒരു ആക്സിസ് നീക്കുക</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ഈ സ്ലോട്ടിൽ ഇല്ല)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>തുറക്കുന്നത് അമർത്തിയാലുടൻ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>തുറക്കുന്നത് വിടുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>തുറക്കുന്നത് പിടിച്ചിരിക്കുമ്പോൾ കീബോർഡ് തുറക്കുകയും ആ അമർത്തൽ വിടുമ്പോൾ അടയ്ക്കുകയും ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ഹോൾഡ് സമയത്തിന് മുമ്പ് തുറക്കുന്നത് വിടുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. അതിലും നീണ്ട അമർത്തൽ ഒന്നും ചെയ്യില്ല.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>അമർത്തൽ വിൻഡോയ്ക്കുള്ളിൽ തുറക്കുന്നത് മൂന്നുതവണ അമർത്തുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>തുറക്കുന്നത് ഒരു തവണ അമർത്തിയ ശേഷം അമർത്തൽ വിൻഡോ അവസാനിക്കുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. വിൻഡോയ്ക്കുള്ളിലെ രണ്ടാമത്തെ അമർത്തൽ അതിനെ റദ്ദാക്കുന്നു.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. അതിന്റെ അമർത്തൽ മെനു എങ്ങനെ തുറക്കുകയും അടയ്ക്കുകയും ചെയ്യുമെന്ന് തുറക്കുന്ന സന്ദർഭം തീരുമാനിക്കുന്നു, ഇതുകൊണ്ട് നയിക്കുക ഹൈലൈറ്റ് മാത്രം നീക്കുന്നു. ശൂന്യമെങ്കിൽ ഇതുകൊണ്ട് നയിക്കുക മെനു തുറക്കുന്നു.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>കണക്റ്റ് ചെയ്യാത്ത മാപ്പ് ചെയ്ത ഉപകരണങ്ങളെ, ഉപകരണങ്ങൾ പേജ് കാണിക്കുന്ന പേരുകളിൽ ഓവർലേ പട്ടികപ്പെടുത്തുന്നു, ഒന്നും ഇല്ലാതെ വരുമ്പോൾ എല്ലാം കണക്റ്റഡ് എന്ന് പറയുന്നു.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>ഓഫ്. ഒരു പ്രോഗ്രാമിനും PadForge-നെ സമീപിക്കാനാകില്ല.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0}, {1} എന്നിവ</value></data>
@@ -6265,4 +6342,13 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} തള്ളുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} അമർത്തുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} സ്പർശിക്കുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്ന തുറക്കുന്നത് എന്നതിന്റെ അമർത്തൽ.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>തുറക്കുന്നത് അമർത്തിയാലുടൻ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>തുറക്കുന്നത് വിടുമ്പോൾ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>തുറക്കുന്നത് പിടിച്ചിരിക്കുമ്പോൾ മെനു തുറക്കുകയും ആ അമർത്തൽ വിടുമ്പോൾ അടയ്ക്കുകയും ചെയ്യുന്നു.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>തുറക്കുന്നത് ഹോൾഡ് സമയം വരെ പിടിച്ചാൽ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. അതിലും ചെറിയ അമർത്തൽ ഒന്നും ചെയ്യില്ല.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>ഹോൾഡ് സമയത്തിന് മുമ്പ് തുറക്കുന്നത് വിടുമ്പോൾ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. അതിലും നീണ്ട അമർത്തൽ ഒന്നും ചെയ്യില്ല.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>അമർത്തൽ വിൻഡോയ്ക്കുള്ളിൽ തുറക്കുന്നത് രണ്ടുതവണ അമർത്തുമ്പോൾ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>അമർത്തൽ വിൻഡോയ്ക്കുള്ളിൽ തുറക്കുന്നത് മൂന്നുതവണ അമർത്തുമ്പോൾ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>തുറക്കുന്നത് ഒരു തവണ അമർത്തിയ ശേഷം അമർത്തൽ വിൻഡോ അവസാനിക്കുമ്പോൾ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. വിൻഡോയ്ക്കുള്ളിലെ രണ്ടാമത്തെ അമർത്തൽ അതിനെ റദ്ദാക്കുന്നു.</value></data>
 </root>

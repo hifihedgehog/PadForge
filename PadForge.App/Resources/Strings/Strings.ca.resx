@@ -5968,6 +5968,83 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Gravació de problema</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Inicia o atura la gravació</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Marca la gravació</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teclat</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Barra d'accions</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Mostra o amaga</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Mostra la barra i l'amaga en la pulsació següent. Una barra amagada d'aquesta manera s'obre la propera vegada amb la cel·la del mig.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Selecciona la cel·la de l'esquerra i se salta les cel·les sense res definit.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Següent</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Selecciona la cel·la de la dreta i se salta les cel·les sense res definit.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Activa</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Activa la cel·la seleccionada, segons indica el Mode d'activació.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Mostra o amaga fa aparèixer una fila de cel·les, Anterior i Següent la recorren, i Activa activa la cel·la seleccionada. Un control que es deixa buit pren la direcció de S'obre amb: avall, esquerra, dreta o amunt.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Dóna la volta</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Si es passa de l'última cel·la, es va a la primera, i a l'inrevés. Desactivat, la selecció s'atura a cada extrem.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Amaga després d'activar</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Activa amaga la barra. Desactivat, la barra es queda visible i la mateixa cel·la es pot tornar a activar.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Recentra cada cop</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Mentre la barra està amagada, la selecció torna a la cel·la del mig. Desactivat, una barra que Activa ha amagat s'obre amb la cel·la que ha activat.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Restableix el control</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Activa prem la cel·la seleccionada i la manté mentre Activa està premut. Amb Amaga després d'activar, la pulsació és un toc breu.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>La cel·la seleccionada s'activa un cop, com un toc breu, quan es deixa anar Activa. Amb Amaga després d'activar, s'activa tan bon punt Activa amaga la barra.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Una cel·la s'activa un cop, com un toc breu, quan Activa amaga la barra amb Amaga després d'activar. Amb Recentra cada cop, la cel·la que s'activa és la del mig.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>La cel·la seleccionada es manté tota l'estona que es mostra la barra. En recórrer-la, se'n deixa anar una cel·la i es manté la següent.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Anell radial, Graella tàctil i Barra d'accions activen les accions de les seves cel·les. Teclat escriu les tecles de la disposició de Windows en ús.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Disposició</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Com el teclat distribueix les tecles i com les tria un comandament.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Un sol ressaltat, que es mou amb una palanca o quatre entrades, la disposició que fan servir Windows, Xbox i Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Cada meitat del teclat té la seva pròpia entrada de direcció i la seva pròpia entrada d'escriptura.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>La roda de margarida: tria un de vuit grups i després un dels seus quatre caràcters.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Restableix la disposició</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>S'obre amb</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. La mateixa entrada tanca el teclat, tret que un control del teclat també la faci servir. Buit vol dir que cap entrada l'obre.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Restableix S'obre amb</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Obre quan se selecciona un quadre de text</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A les aplicacions i als navegadors de Windows, sense cap botó. Els jocs dibuixen els seus propis quadres de text, així que en un joc s'obre amb l'entrada de dalt o amb la seva capa quan La capa manté el menú obert està activat.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Creueta</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botons frontals</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Controls del teclat</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Disposició {0}, {1} controls</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Es llegeix dels comandaments físics assignats a aquesta ranura. Cada control accepta un botó, una direcció d'eix, una creueta, un panell tàctil, o dues entrades mantingudes alhora, de qualsevol d'ells. Un eix prem una tecla a la seva Zona morta d'eix a botó. Els gestos i les cel·les de menú s'aturen mentre el teclat manté el comandament en repòs, així que només S'obre amb els accepta. Fes clic en un botó d'enregistrament i prem l'entrada, o mantén una entrada i prem-ne una segona per fer una combinació. Assigna-ho tot els enregistra per ordre.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Assigna-ho tot</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Enregistra tots els controls de la disposició per ordre. La línia d'estat indica el control per al qual cal prémer una entrada.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Prem l'entrada per a {0} ({1} de {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Tots els controls del teclat estan enregistrats.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Restableix els controls del teclat</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Restableix {0} a {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Prem una entrada en qualsevol dispositiu assignat a aquesta ranura</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Teclat</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Escriu mitjançant</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Entrada de Windows escriu cada tecla mitjançant Windows, i els programes poden saber que prové de programari. El teclat d'una ranura Teclat + ratolí l'escriu tal com ho fa l'opció Teclat d'aquesta ranura. Un teclat virtual de HIDMaestro l'escriu com aquest model de teclat, que els programes veuen com a maquinari. El menú del teclat el crea ell mateix, així que no necessita cap ranura Teclat + ratolí. Una tecla que el teclat triat no té, i un caràcter que cap tecla escriu, continuen passant per Entrada de Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>El mateix teclat que {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Teclat d'una ranura que ja no és Teclat + ratolí</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (no és en aquest PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Restableix Escriu mitjançant</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Fila de funcions</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 a F12 i Supr. La tecla Fn del teclat també la canvia.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Suggeriments de paraules</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Provenen de la predicció de text de Windows, per als idiomes instal·lats a Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Pàgina de símbols</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Els caràcters de la pàgina de símbols del teclat. S'escriuen com a caràcters Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Restableix la pàgina de símbols</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Les files que ja té tot menú. Arrossegar la barra superior o el control de la cantonada del teclat, o mantenir Mou el teclat, també les defineix.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>S'obre en</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>La pulsació de S'obre amb que obre o tanca el teclat. Les vinculacions de Steam de pulsació llarga i pulsació doble s'importen com a En fer una pulsació llarga i En fer una pulsació doble, així que una pulsació breu de la mateixa entrada conserva la seva pròpia vinculació.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Restableix S'obre en</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan S'obre amb es manté premut durant el temps de manteniment. Una pulsació més curta no fa res.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan S'obre amb es prem dues vegades dins de la finestra de pulsació.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Quant s'ha d'empènyer un control de direcció abans que el ressaltat es mogui. Un botó o una altra entrada d'activat i desactivat el mou a l'instant.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} Zona morta d'eix a botó</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Mou un eix en qualsevol dispositiu assignat a aquesta ranura</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (no és en aquesta ranura)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Obre o tanca el teclat tan bon punt es prem S'obre amb.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan es deixa anar S'obre amb.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Obre el teclat mentre S'obre amb es manté premut i el tanca quan es deixa anar aquesta pulsació.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan es deixa anar S'obre amb abans del temps de manteniment. Una pulsació més llarga no fa res.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan S'obre amb es prem tres vegades dins de la finestra de pulsació.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan la finestra de pulsació acaba després d'una sola pulsació de S'obre amb. Una segona pulsació dins de la finestra la cancel·la.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. S'obre en decideix com la seva pulsació obre i tanca el menú, i Dirigeix amb només mou el ressaltat. Buit vol dir que Dirigeix amb obre el menú.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>La superposició llista els dispositius assignats que no estan connectats, amb els noms que mostra la pàgina Dispositius, i diu Tots connectats quan no en falta cap.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Desactivat. Cap programa pot accedir a PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} i {1}</value></data>
@@ -6307,4 +6384,13 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Obre el menú en empènyer: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Obre el menú en prémer: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Obre el menú en tocar: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>La pulsació de S'obre amb que obre o tanca el menú.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Obre o tanca el menú tan bon punt es prem S'obre amb.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Obre o tanca el menú quan es deixa anar S'obre amb.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Obre el menú mentre S'obre amb es manté premut i el tanca quan es deixa anar aquesta pulsació.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Obre o tanca el menú quan S'obre amb es manté premut durant el temps de manteniment. Una pulsació més curta no fa res.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Obre o tanca el menú quan es deixa anar S'obre amb abans del temps de manteniment. Una pulsació més llarga no fa res.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Obre o tanca el menú quan S'obre amb es prem dues vegades dins de la finestra de pulsació.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Obre o tanca el menú quan S'obre amb es prem tres vegades dins de la finestra de pulsació.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Obre o tanca el menú quan la finestra de pulsació acaba després d'una sola pulsació de S'obre amb. Una segona pulsació dins de la finestra la cancel·la.</value></data>
 </root>

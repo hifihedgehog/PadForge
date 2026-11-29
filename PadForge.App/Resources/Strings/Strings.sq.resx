@@ -5905,6 +5905,83 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Regjistrimi i problemit</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Nis ose ndalo regjistrimin</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Shëno regjistrimin</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tastiera</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Shfaq ose fshih</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Shfaq shiritin dhe e fsheh në shtypjen tjetër. Një shirit i fshehur kështu hapet herën tjetër te qeliza e mesit.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Para</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Zgjedh qelizën në të majtë, duke kapërcyer qelizat pa asgjë të caktuar.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Pas</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Zgjedh qelizën në të djathtë, duke kapërcyer qelizat pa asgjë të caktuar.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Aktivizo</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Aktivizon qelizën e zgjedhur, sipas „Mënyra e aktivizimit“.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>„Shfaq ose fshih“ sjell një rresht qelizash, „Para“ dhe „Pas“ lëvizin përgjatë tij, dhe „Aktivizo“ aktivizon qelizën e zgjedhur. Një kontroll i lënë bosh merr drejtimin e „Hapet me“: poshtë, majtas, djathtas ose lart.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Kalo rreth e rrotull</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Kalimi përtej qelizës së fundit të con te e para, dhe anasjelltas. Kur është joaktiv, zgjedhja ndalon në secilin skaj.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Fshih pas aktivizimit</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Aktivizimi e fsheh shiritin. Kur është joaktiv, shiriti mbetet i hapur dhe e njëjta qelizë mund të aktivizohet përsëri.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Ktheje në qendër çdo herë</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Ndërsa shiriti është i fshehur, zgjedhja kthehet te qeliza e mesit. Kur është joaktiv, një shirit që e ka fshehur aktivizimi hapet te qeliza që aktivizoi.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Rivendos kontrollin</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>„Aktivizo“ shtyp qelizën e zgjedhur dhe e mban shtypur sa kohë mbahet „Aktivizo“. Me „Fshih pas aktivizimit“ aktiv, shtypja është një prekje e shkurtër.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Qeliza e zgjedhur aktivizohet një herë, si një prekje e shkurtër, kur lëshohet „Aktivizo“. Me „Fshih pas aktivizimit“ aktiv, aktivizohet sapo „Aktivizo“ e fsheh shiritin.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Një qelizë aktivizohet një herë, si një prekje e shkurtër, kur „Aktivizo“ e fsheh shiritin me „Fshih pas aktivizimit“ aktiv. Me „Ktheje në qendër çdo herë“ aktiv, aktivizohet qeliza e mesit.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Qeliza e zgjedhur mbahet gjatë gjithë kohës që shfaqet shiriti. Lëvizja e lëshon një qelizë dhe mban tjetrën.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>„Unazë radiale“, „Rrjetë prekjeje“ dhe Hotbar aktivizojnë veprimet e qelizave të tyre. Tastiera shkruan tastet e paraqitjes së Windows që është në përdorim.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Paraqitja</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Si i rregullon tastiera tastet e saj dhe si i zgjedh ato një kontrollues.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Një theksim i vetëm, i lëvizur me një levë ose katër hyrje, paraqitja që përdorin Windows, Xbox dhe Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Secila gjysmë e tastierës ka hyrjen e vet të drejtimit dhe hyrjen e vet të shkrimit.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Rrota daisy: zgjidh një nga tetë grupet, pastaj një nga katër karakteret e tij.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Rivendos paraqitjen</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Hapet me</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. E njëjta hyrje e mbyll tastierën, përveç nëse një kontroll i tastierës e përdor edhe atë. Bosh do të thotë se asnjë hyrje nuk e hap.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rivendos hapjen me</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Hape kur zgjidhet një kuti teksti</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Në aplikacionet dhe shfletuesit e Windows, pa buton. Lojërat vizatojnë kutitë e tyre të tekstit, ndaj në lojë hapet me hyrjen e mësipërme, ose me shtresën e saj kur „Shtresa e mban menynë të hapur“ është aktive.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Butonat kryesorë</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrollet e tastierës</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Paraqitja: {0}, kontrollet: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Lexohen nga kontrolluesit fizikë të caktuar për këtë slot. Secili kontroll merr një buton, një drejtim boshti, një hat, një touchpad, ose dy të mbajtura së bashku, në cilindo prej tyre. Një bosht shtyp një tast te „Zona e vdekur nga boshti në buton“ e tij. Gjestet dhe qelizat e menysë ndalojnë ndërsa tastiera e mban kontrolluesin në prehje, ndaj vetëm „Hapet me“ i merr. Kliko një buton regjistrimi dhe shtyp hyrjen, ose mbaj një hyrje dhe shtyp një të dytë për një kombinim. „Hartëzo të gjitha“ i regjistron sipas radhës.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Hartëzo të gjitha</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Regjistron çdo kontroll të paraqitjes sipas radhës. Rreshti i gjendjes tregon kontrollin për të cilin duhet shtypur një hyrje.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Shtyp hyrjen për {0} ({1} nga {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Çdo kontroll i tastierës është regjistruar.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Rivendos kontrollet e tastierës</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Rivendos {0} në {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Shtyp një hyrje në çdo pajisje të caktuar për këtë slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tastiera</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Shkruan përmes</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>„Hyrja nga Windows“ e shkruan çdo tast përmes Windows, dhe programet mund ta dallojnë se erdhi nga softueri. Tastiera e një slot-i „Tastierë + maus“ e shkruan ashtu siç e bën cilësimi Tastiera i atij slot-i. Një tastierë virtuale HIDMaestro e shkruan si atë model tastiere, të cilin programet e shohin si harduer. Menyja e tastierës e krijon vetë një të tillë, ndaj nuk i duhet një slot „Tastierë + maus“. Një tast që tastiera e zgjedhur nuk e ka, dhe një karakter që asnjë tast nuk e shkruan, kalojnë prapë përmes „Hyrja nga Windows“.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>E njëjta tastierë me {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Tastiera e një slot-i që nuk është më „Tastierë + maus“</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (nuk është në këtë kompjuter)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Rivendos shkrimin përmes</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Rreshti i funksioneve</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 deri F12 dhe Delete. Edhe tasti Fn në tastierë e ndërron.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Sugjerime fjalësh</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Nga parashikimi i tekstit në Windows, për gjuhët e instaluara në Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Faqja e simboleve</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Karakteret në faqen e simboleve të tastierës. Ato shkruhen si karaktere Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Rivendos faqen e simboleve</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Rreshtat që i ka tashmë çdo meny. Edhe zhvendosja e shiritit të sipërm ose e kapëses së këndit të tastierës, ose mbajtja e „Zhvendose tastierën“, i caktojnë ato.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Hapet në</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Shtypja e „Hapet me“ që e hap ose e mbyll tastierën. Lidhjet e Steam „Long Press“ dhe „Double Press“ importohen si „Në shtypje të gjatë“ dhe „Në shtypje të dyfishtë“, ndaj një shtypje e shkurtër e së njëjtës hyrje mban lidhjen e vet.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Rivendos hapjen në</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën sapo „Hapet me“ mbahet për kohën e mbajtjes. Një shtypje më e shkurtër nuk bën asgjë.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur „Hapet me“ shtypet dy herë brenda dritares së shtypjes.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Sa duhet shtyrë një kontroll drejtimi para se të lëvizë theksimi. Një buton ose një hyrje tjetër ndezur/fikur e lëviz menjëherë.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>Zona e vdekur nga boshti në buton: {0}</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Lëviz një bosht në çdo pajisje të caktuar për këtë slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (nuk është në këtë slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën sapo shtypet „Hapet me“.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur lëshohet „Hapet me“.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>E hap tastierën ndërsa mbahet „Hapet me“ dhe e mbyll kur ajo shtypje lëshohet.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur „Hapet me“ lëshohet para kohës së mbajtjes. Një shtypje më e gjatë nuk bën asgjë.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur „Hapet me“ shtypet tri herë brenda dritares së shtypjes.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur dritarja e shtypjes mbaron pas një shtypjeje të „Hapet me“. Një shtypje e dytë brenda dritares e anulon.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. „Hapet në“ vendos si e hap dhe e mbyll menynë shtypja e saj, dhe „Drejto me“ pastaj vetëm e lëviz theksimin. Bosh do të thotë se „Drejto me“ e hap menynë.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Mbivendosja liston pajisjet e hartëzuara që nuk janë të lidhura, me emrat që shfaq faqja Pajisjet, dhe thotë Të gjitha të lidhura kur nuk mungon asnjë.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Joaktiv. Asnjë program nuk mund të arrijë PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} dhe {1}</value></data>
@@ -6244,4 +6321,13 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menyja hapet kur shtyhet: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menyja hapet kur shtypet: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyja hapet kur preket: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Shtypja e „Hapet me“ që e hap ose e mbyll menynë.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë sapo shtypet „Hapet me“.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë kur lëshohet „Hapet me“.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>E hap menynë ndërsa mbahet „Hapet me“ dhe e mbyll kur ajo shtypje lëshohet.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë sapo „Hapet me“ mbahet për kohën e mbajtjes. Një shtypje më e shkurtër nuk bën asgjë.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë kur „Hapet me“ lëshohet para kohës së mbajtjes. Një shtypje më e gjatë nuk bën asgjë.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë kur „Hapet me“ shtypet dy herë brenda dritares së shtypjes.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë kur „Hapet me“ shtypet tri herë brenda dritares së shtypjes.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë kur dritarja e shtypjes mbaron pas një shtypjeje të „Hapet me“. Një shtypje e dytë brenda dritares e anulon.</value></data>
 </root>

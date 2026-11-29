@@ -5942,6 +5942,83 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Асуудлын бичлэг</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Бичлэг эхлүүлэх эсвэл зогсоох</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Бичлэгт тэмдэг тавих</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Гар</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Хотбар</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Харуулах эсвэл нуух</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Мөрийг харуулж, дараагийн удаа дарахад нууна. Ингэж нуусан мөр дахин нээгдэхдээ дунд нүднээсээ эхэлнэ.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Өмнөх</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Зүүн талын нүдийг сонгоно. Юу ч тохируулаагүй нүдийг алгасна.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Дараах</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Баруун талын нүдийг сонгоно. Юу ч тохируулаагүй нүдийг алгасна.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Ажиллуулах</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Сонгосон нүдийг «Ажиллах горим»-ын дагуу ажиллуулна.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>«Харуулах эсвэл нуух» нь нүднүүдийн мөрийг гаргаж, «Өмнөх» ба «Дараах» нь мөрийн дагуу алхаж, «Ажиллуулах» нь сонгосон нүдийг ажиллуулна. Хоосон үлдсэн удирдлага «Нээх оролт»-ын чиглэлийг авна: доош, зүүн, баруун эсвэл дээш.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Тойрох</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Сүүлийн нүднээс цааш алхахад эхний нүд рүү очно, эсрэгээр ч мөн адил. Унтраалттай үед сонголт аль ч төгсгөлд зогсоно.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Ажиллуулсны дараа нуух</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>«Ажиллуулах» нь мөрийг нууна. Унтраалттай үед мөр харагдсаар байх ба тэр нүд дахин ажиллаж болно.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Үргэлж голд буцаах</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Мөр нуугдсан үед сонголт дунд нүд рүү буцна. Унтраалттай үед «Ажиллуулах»-аар нуугдсан мөр ажиллуулсан нүдэн дээрээ нээгдэнэ.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Удирдлагыг дахин тохируулах</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>«Ажиллуулах» нь сонгосон нүдийг дарж, «Ажиллуулах» дарагдсан хугацаанд барина. «Ажиллуулсны дараа нуух» асаалттай үед даралт нь богино товшилт болно.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Сонгосон нүд «Ажиллуулах» суллагдахад богино товшилтоор нэг удаа ажиллана. «Ажиллуулсны дараа нуух» асаалттай үед «Ажиллуулах» мөрийг нуумагц ажиллана.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>«Ажиллуулсны дараа нуух» асаалттай үед «Ажиллуулах» мөрийг нуухад нүд богино товшилтоор нэг удаа ажиллана. «Үргэлж голд буцаах» асаалттай үед дунд нүд ажиллана.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Мөр харагдаж байх бүх хугацаанд сонгосон нүд дарагдсан байна. Алхахад нэг нүдийг суллаж, дараагийнхыг барина.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>«Радиал цагираг», «Мэдрэгч тор» болон «Хотбар» нь нүднүүдийнхээ үйлдлийг ажиллуулна. «Гар» нь Windows дээр ашиглаж буй гарын байрлалын товчлууруудыг бичнэ.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Байрлал</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Гар товчлууруудаа хэрхэн байрлуулах, контроллер тэдгээрийг хэрхэн сонгохыг заана.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Стик эсвэл дөрвөн оролтоор хөдөлгөдөг нэг тодруулга. Windows, Xbox болон Steam ашигладаг байрлал.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Гарын хагас бүр өөрийн удирдах оролт, өөрийн бичих оролттой.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Дугуй гар: найман бүлгээс нэгийг, дараа нь түүний дөрвөн тэмдэгтээс нэгийг сонгоно.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Байрлалыг дахин тохируулах</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Нээх оролт</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. Гарын аль нэг удирдлага мөн үүнийг ашигладаггүй л бол ижил оролт гарыг хаана. Хоосон бол ямар ч оролт гарыг нээхгүй.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Нээх оролтыг дахин тохируулах</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Текст талбар сонгогдоход нээх</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows програмууд болон хөтчүүдэд товч дарахгүйгээр нээгдэнэ. Тоглоомууд текст талбараа өөрсдөө зурдаг тул тоглоомд дээрх оролтоор, эсвэл «Давхарга цэсийг нээлттэй барина» асаалттай үед давхаргаараа нээгдэнэ.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Чиглэлийн товч</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Үндсэн товчнууд</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Гарын удирдлага</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} байрлал, удирдлага: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Энэ слотод оноосон физик контроллеруудаас уншина. Удирдлага бүр тэдгээрийн аль нэг дээрх товч, тэнхлэгийн чиглэл, hat товч, мэдрэгч самбар эсвэл зэрэг барьсан хоёр оролтыг авна. Тэнхлэг нь «Тэнхлэг-товчны үхсэн бүс» дээрээ товчлуур дарна. Гар контроллерыг тайван байдалд барьж байх үед дохио зангаа болон цэсний нүднүүд зогсдог тул зөвхөн «Нээх оролт» тэдгээрийг авна. Бичих товчийг дараад оролтыг дарна уу, эсвэл хослол хийхийн тулд нэг оролтыг барьж байгаад хоёр дахийг дарна уу. «Бүгдийг оноох» тэдгээрийг дарааллаар нь бичиж авна.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Бүгдийг оноох</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Байрлалын бүх удирдлагыг дарааллаар нь бичиж авна. Төлөвийн мөр аль удирдлагад оролт дарахыг нэрлэнэ.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Оролт дарна уу: {0} ({1}/{2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Гарын бүх удирдлагыг бичиж авлаа.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Гарын удирдлагыг дахин тохируулах</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0}: {1} болгож дахин тохируулах</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Энэ слотод оноосон дурын төхөөрөмж дээр оролт дарна уу</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Гар</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Бичих арга</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>«Windows оролт» нь товчлуур бүрийг Windows системээр дамжуулан бичих ба програмууд үүнийг програм хангамжаас ирснийг ялгаж чадна. «Гар + хулгана» слотын гар нь тухайн слотын «Гар» тохиргоотой адилаар бичнэ. HIDMaestro виртуал гар нь тухайн загварын гар шиг бичих ба програмууд үүнийг тоног төхөөрөмж гэж хардаг. Гарын цэс үүнийг өөрөө үүсгэдэг тул «Гар + хулгана» слот шаардлагагүй. Сонгосон гарт байхгүй товчлуур болон ямар ч товчлуураар бичигдэхгүй тэмдэгт «Windows оролт»-оор дамжсаар байна.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Ижил гар: {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Одоо «Гар + хулгана» биш болсон слотын гар</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (энэ компьютерт байхгүй)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Бичих аргыг дахин тохируулах</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Функцийн мөр</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1-ээс F12 хүртэл болон Delete. Гар дээрх Fn товчлуур ч мөн үүнийг сэлгэнэ.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Үгийн санал</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows дээр суулгасан хэлүүдэд зориулан Windows системийн текст таамаглалаас авна.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Тэмдгийн хуудас</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Гарын тэмдгийн хуудсан дээрх тэмдэгтүүд. Тэдгээр нь Unicode тэмдэгт болж бичигдэнэ.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Тэмдгийн хуудсыг дахин тохируулах</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Цэс бүрт аль хэдийн байдаг мөрүүд. Гарын дээд талын зурвас эсвэл булангийн бариулыг чирэх, эсвэл гарыг зөөх товчийг барих нь ч мөн тэдгээрийг тохируулна.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Нээх даралт</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Гарыг нээх эсвэл хаах «Нээх оролт»-ын даралт. Steam-ийн «Long Press» ба «Double Press» холбоосууд «Удаан дарахад» ба «Давхар дарахад» болж импортлогддог тул ижил оролтын богино даралт өөрийн холбоосоо хадгална.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Нээх даралтыг дахин тохируулах</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барих хугацаанд барьсны дараа гарыг нээж эсвэл хаана. Илүү богино даралт юу ч хийхгүй.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг даралтын хугацаа дотор хоёр удаа дарахад гарыг нээж эсвэл хаана.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Тодруулга хөдлөхөөс өмнө удирдах удирдлагыг хэр хол түлхэхийг заана. Товч эсвэл асах, унтрах хоёр төлөвтэй бусад оролт түүнийг шууд хөдөлгөнө.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: Тэнхлэг-товчны үхсэн бүс</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Энэ слотод оноосон дурын төхөөрөмж дээр тэнхлэг хөдөлгөнө үү</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (энэ слотод байхгүй)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг дармагц гарыг нээж эсвэл хаана.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг суллахад гарыг нээж эсвэл хаана.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барьж байх үед гарыг нээж, тэр даралтыг суллахад хаана.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барих хугацаанаас өмнө суллахад гарыг нээж эсвэл хаана. Илүү урт даралт юу ч хийхгүй.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг даралтын хугацаа дотор гурван удаа дарахад гарыг нээж эсвэл хаана.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг нэг удаа дарсны дараа даралтын хугацаа дуусахад гарыг нээж эсвэл хаана. Хугацаа дотор хоёр дахь удаа дарвал цуцлагдана.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. «Нээх даралт» нь түүний даралт цэсийг хэрхэн нээж хаахыг шийдэх ба «Удирдах оролт» дараа нь зөвхөн тодруулгыг хөдөлгөнө. Хоосон бол «Удирдах оролт» цэсийг нээнэ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей холбогдоогүй оноосон төхөөрөмжүүдийг Төхөөрөмжүүд хуудсанд харагдах нэрээр нь жагсааж, дутуу төхөөрөмж байхгүй бол Бүгд холбогдсон гэж харуулна.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Унтраалттай. Ямар ч програм PadForge-д хандаж чадахгүй.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} ба {1}</value></data>
@@ -6281,4 +6358,13 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} түлхэхэд цэс нээгдэнэ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} дарахад цэс нээгдэнэ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}-д хүрэхэд цэс нээгдэнэ</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Цэсийг нээх эсвэл хаах «Нээх оролт»-ын даралт.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг дармагц цэсийг нээж эсвэл хаана.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг суллахад цэсийг нээж эсвэл хаана.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барьж байх үед цэсийг нээж, тэр даралтыг суллахад хаана.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барих хугацаанд барьсны дараа цэсийг нээж эсвэл хаана. Илүү богино даралт юу ч хийхгүй.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барих хугацаанаас өмнө суллахад цэсийг нээж эсвэл хаана. Илүү урт даралт юу ч хийхгүй.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг даралтын хугацаа дотор хоёр удаа дарахад цэсийг нээж эсвэл хаана.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг даралтын хугацаа дотор гурван удаа дарахад цэсийг нээж эсвэл хаана.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг нэг удаа дарсны дараа даралтын хугацаа дуусахад цэсийг нээж эсвэл хаана. Хугацаа дотор хоёр дахь удаа дарвал цуцлагдана.</value></data>
 </root>

@@ -5961,6 +5961,83 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Gravação de problema</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Iniciar ou parar gravação</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Marcar a gravação</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Teclado</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Barra de ações</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Mostrar ou ocultar</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Mostra a barra e oculta-a na pressão seguinte. Uma barra ocultada assim abre na sua célula do meio da próxima vez.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Seleciona a célula à esquerda, ignorando as células sem nada definido.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Seguinte</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Seleciona a célula à direita, ignorando as células sem nada definido.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Disparar</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Dispara a célula selecionada, conforme o Modo de disparo.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Mostrar ou ocultar apresenta uma fila de células, Anterior e Seguinte avançam ao longo dela e Disparar dispara a célula selecionada. Um controlo deixado vazio assume a direção de Abre com: baixo, esquerda, direita ou cima.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Voltar ao início</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Avançar para lá da última célula vai para a primeira, e vice-versa. Desativado, a seleção pára em qualquer uma das extremidades.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Ocultar após disparar</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Disparar oculta a barra. Desativado, a barra continua visível e a mesma célula pode disparar de novo.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Recentrar de cada vez</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Enquanto a barra está oculta, a seleção volta à célula do meio. Desativado, uma barra que Disparar ocultou abre na célula que disparou.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Repor controlo</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Disparar prime a célula selecionada e mantém-na premida enquanto Disparar estiver premido. Com Ocultar após disparar ativado, a pressão é um toque curto.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>A célula selecionada dispara uma vez, como um toque curto, quando Disparar é solto. Com Ocultar após disparar ativado, dispara assim que Disparar oculta a barra.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Uma célula dispara uma vez, como um toque curto, quando Disparar oculta a barra com Ocultar após disparar ativado. Com Recentrar de cada vez ativado, a célula do meio é a que dispara.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>A célula selecionada fica premida durante todo o tempo em que a barra é mostrada. Avançar larga uma célula e prime a seguinte.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Anel radial, Grelha tátil e Barra de ações disparam as ações das suas células. Teclado escreve as teclas da disposição do Windows em uso.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Disposição</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Como o teclado dispõe as suas teclas e como um comando as escolhe.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Um só destaque, movido com um manípulo ou quatro entradas, a disposição que o Windows, a Xbox e o Steam usam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Cada metade do teclado tem a sua própria entrada de direção e a sua própria entrada de escrita.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>A roda de margarida: escolha um de oito grupos e depois um dos seus quatro carateres.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Repor disposição</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Abre com</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto do painel tátil ou uma célula de menu, ou duas premidas em conjunto. A mesma entrada fecha o teclado, a menos que um controlo do teclado também a use. Vazio significa que nenhuma entrada o abre.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Repor Abre com</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir quando uma caixa de texto é selecionada</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Em aplicações e navegadores do Windows, sem botão. Os jogos desenham as suas próprias caixas de texto, por isso, num jogo abre com a entrada acima ou com a respetiva camada, quando A camada mantém o menu aberto está ativado.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Botões direcionais</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botões frontais</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Controlos do teclado</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Disposição {0}, controlos: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Lida a partir dos comandos físicos atribuídos a este slot. Cada controlo aceita um botão, uma direção de eixo, um hat, um painel tátil ou duas entradas premidas em conjunto, em qualquer um deles. Um eixo prime uma tecla na sua Zona morta de eixo para botão. Os gestos e as células de menu param enquanto o teclado mantém o comando em repouso, por isso só Abre com os aceita. Clique num botão de gravação e prima a entrada, ou mantenha uma entrada premida e prima uma segunda para uma combinação. Mapear tudo grava-as por ordem.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Mapear tudo</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Grava todos os controlos da disposição por ordem. A linha de estado indica o controlo para o qual deve premir uma entrada.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Prima a entrada para {0} ({1} de {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Todos os controlos do teclado estão gravados.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Repor controlos do teclado</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Repor {0} para {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Prima uma entrada em qualquer dispositivo atribuído a este slot</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Teclado</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Escreve através de</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>A Entrada do Windows escreve cada tecla através do Windows e os programas conseguem perceber que veio de software. O teclado de um slot Teclado + Rato escreve-a como a definição Teclado desse slot. Um teclado virtual HIDMaestro escreve-a como esse modelo de teclado, que os programas veem como hardware. O menu de teclado cria esse teclado por si, por isso não precisa de um slot Teclado + Rato. Uma tecla que o teclado escolhido não tem, e um caráter que nenhuma tecla escreve, continuam a passar pela Entrada do Windows.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Mesmo teclado que {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Teclado de um slot que já não é Teclado + Rato</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (não existe neste PC)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Repor Escreve através de</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Fila de funções</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 a F12 e Delete. A tecla Fn do teclado também a alterna.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Sugestões de palavras</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Da previsão de texto do Windows, para os idiomas instalados no Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Página de símbolos</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Os carateres da página de símbolos do teclado. São escritos como carateres Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Repor página de símbolos</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>As linhas que todos os menus já têm. Arrastar a barra superior ou o canto de pega do teclado, ou manter premido Mover o teclado, também as define.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Abre em</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>A pressão de Abre com que abre ou fecha o teclado. As associações de Pressão longa e Pressão dupla do Steam são importadas como Em pressão longa e Em pressão dupla, para que uma pressão curta da mesma entrada mantenha a sua própria associação.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Repor Abre em</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é mantido premido durante o tempo de retenção. Uma pressão mais curta não faz nada.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é premido duas vezes dentro da janela de pressão.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Quanto é preciso empurrar um controlo de direção antes de o destaque se mover. Um botão ou outra entrada de ligado e desligado move-o de imediato.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: zona morta de eixo para botão</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Mova um eixo em qualquer dispositivo atribuído a este slot</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (não consta deste slot)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Abre ou fecha o teclado assim que Abre com é premido.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é solto.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Abre o teclado enquanto Abre com é mantido premido e fecha-o quando essa pressão é solta.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é solto antes do tempo de retenção. Uma pressão mais longa não faz nada.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é premido três vezes dentro da janela de pressão.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando a janela de pressão termina após uma pressão de Abre com. Uma segunda pressão dentro da janela cancela-o.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto do painel tátil ou uma célula de menu, ou duas premidas em conjunto. Abre em decide como a sua pressão abre e fecha o menu, e Conduzir com apenas move o destaque. Vazio significa que Conduzir com abre o menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>A sobreposição lista os dispositivos mapeados que não estão ligados, pelos nomes que a página Dispositivos mostra, e diz Todos ligados quando nenhum falta.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Desligada. Nenhum programa pode alcançar o PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} e {1}</value></data>
@@ -6300,4 +6377,13 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Empurrar {0} abre o menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Premir {0} abre o menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tocar em {0} abre o menu</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>A pressão de Abre com que abre ou fecha o menu.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Abre ou fecha o menu assim que Abre com é premido.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é solto.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Abre o menu enquanto Abre com é mantido premido e fecha-o quando essa pressão é solta.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é mantido premido durante o tempo de retenção. Uma pressão mais curta não faz nada.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é solto antes do tempo de retenção. Uma pressão mais longa não faz nada.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é premido duas vezes dentro da janela de pressão.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é premido três vezes dentro da janela de pressão.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando a janela de pressão termina após uma pressão de Abre com. Uma segunda pressão dentro da janela cancela-o.</value></data>
 </root>

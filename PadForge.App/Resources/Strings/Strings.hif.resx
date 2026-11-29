@@ -248,6 +248,7 @@
   <data name="Pad_ExtendedPid" xml:space="preserve"><value>PID</value></data>
   <data name="Pad_MidiOutputPortNone" xml:space="preserve"><value>Kuch nahi</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Deflection reset karo</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Steer With reset karo</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Sensitivity reset karo</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Deadzone reset karo</value></data>
   <data name="Pad_Socd_ResetMode_Tooltip" xml:space="preserve"><value>Mode reset karo</value></data>
@@ -703,6 +704,7 @@
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Koi bhi device)</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Menu ke naam</value></data>
+  <data name="Menu_AddCell" xml:space="preserve"><value>Cell add karo</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Kuch nahi</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceHigh" xml:space="preserve"><value>High motor reset karo</value></data>
   <data name="Pad_RumbleAudio_ResetVoiceTriggerLeft" xml:space="preserve"><value>Left trigger reset karo</value></data>
@@ -787,6 +789,7 @@
     <value>Mouse</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Layer</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Uu input jon ii menu ke chalaawe hai, slot pe assign karaa physical controller se padha jaae hai. Jab tak Opens With khaali hai, ii menu ke bhi khole hai: stick jab Engage Deadzone ke paar dhakelaa jaae, touchpad chhue pe.</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Chalu profile: {0}</value>
   </data>
@@ -1454,6 +1457,88 @@
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Screen uu mapping wala device dikhaawe hai jon connect nai hai, Device page wala naam se, aur jab koi nai gayab hai to Sab connect hai likhe hai.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay uu mapping wala device dikhaawe hai jon connect nai hai, Device page wala naam se, aur jab koi nai gayab hai to Sab connect hai likhe hai.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Dikhao ya chhupao</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Bar ke dikhaawe hai, aur agla dabaae pe usko chhupaawe hai. Aisan chhupaa bar agla dafe apan beech wala cell pe khule hai.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Pichhla</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Left wala cell chune hai, aur uu cell chhod dewe hai jon me kuch set nai hai.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Agla</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Right wala cell chune hai, aur uu cell chhod dewe hai jon me kuch set nai hai.</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Chuna cell ke chalaawe hai, jaise Fire Mode bole hai.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Dikhao ya chhupao cell ke ek line laawe hai, Pichhla aur Agla usme aage peechhe jaawe hai, aur Fire chuna cell ke chalaawe hai. Jon control khaali chhoda gais, uu Opens With ke direction lewe hai: neeche, left, right ya upar.</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Aakhri cell ke aage jaae pe pahila cell pe pahunche hai, aur ulta bhi. Off me, selection dono taraf ke aakhri pe ruk jaawe hai.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Fire ke baad chhupao</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Fire bar ke chhupaawe hai. Off me, bar dikhte rahe hai aur wahi cell phir se chal sake hai.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Har dafe beech pe lao</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Jab tak bar chhupa hai, selection beech wala cell pe wapas jaawe hai. Off me, jon bar ke Fire chhupais, uu uu cell pe khule hai jon uu chalaais.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Control reset karo</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Fire chuna cell ke dabaawe hai aur jab tak Fire dabaa ke rakha hai, usko dabaae rakhe hai. Fire ke baad chhupao on hoe pe, ii dabaana ek chhota tap hai.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Chuna cell ek dafe, ek chhota tap jaisan, chale hai jab Fire chhoda jaae hai. Fire ke baad chhupao on hoe pe, uu turant chale hai jab Fire bar ke chhupaawe hai.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Ek cell ek dafe, ek chhota tap jaisan, chale hai jab Fire ke baad chhupao on hai aur Fire bar ke chhupaawe hai. Har dafe beech pe lao on hoe pe, beech wala cell chale hai.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Jab tak bar dikhe hai, chuna cell dabaa ke rakha jaae hai. Aage jaae pe ek cell chhoot jaawe hai aur agla dabaa ke rakha jaae hai.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid aur Hotbar apan cell ke action chalaawe hai. Keyboard Windows ke uu layout ke key type kare hai jon abhi use me hai.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Keyboard apan key kaise rakhe hai aur controller unke kaise chune hai.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Ek highlight, stick ya chaar input se hilaawa jaae hai, uu layout jon Windows, Xbox aur Steam use kare hai.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Keyboard ke har aadha hissa ke apan steering input aur apan type input mile hai.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: aath group me se ek chuno, phir uske chaar character me se ek.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout reset karo</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Wahi input keyboard ke band kare hai, jab tak koi keyboard control bhi usko use nai kare. Khaali ke matlab koi input isse nai khole hai.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With reset karo</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Text box chune pe kholo</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ke app aur browser me, bina button ke. Game apan text box khud banaawe hai, to game me ii upar wala input se khule hai, ya apan layer se jab Layer Holds the Menu Open on hai.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Face button</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Keyboard control</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} layout, {1} control</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Ii slot pe assign karaa physical controller se padha jaae hai. Har control ek button, ek axis direction, ek hat, ek touchpad, ya do input ek saath dabaa ke lewe hai, koi bhi controller pe. Axis apan Axis-to-Button Deadzone pe ek key dabaawe hai. Jab tak keyboard controller ke rok ke rakhe hai, gesture aur menu cell ruk jaawe hai, to khali Opens With unke lewe hai. Ek record button pe click karo aur input dabao, ya combination ke liye ek input dabaae rakho aur dusra dabao. Map All unke kram se record kare hai.</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Layout ke har control ke kram se record kare hai. Status line uu control ke naam bataawe hai jiske liye input dabaana hai.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>{0} ke input dabao ({2} me se {1})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Har keyboard control record hoe gais.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Keyboard control reset karo</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>{0} ke {1} pe reset karo</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Ii slot pe assign karaa koi bhi device pe ek input dabao</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows Input har key Windows ke through type kare hai, aur program pata kar sake hai ki ii software se aais. Keyboard + Mouse slot ke keyboard isse waise type kare hai jaise uu slot ke Keyboard setting kare hai. HIDMaestro virtual keyboard isse uu model ke keyboard jaisan type kare hai, jiske program hardware jaisan dekhe hai. Keyboard menu uske khud banaawe hai, to isse Keyboard + Mouse slot ke jarurat nai hai. Jon key chuna keyboard me nai hai, aur jon character koi key type nai kare, uu abhi bhi Windows Input se jaawe hai.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>{0} wala keyboard</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Uu slot ke keyboard jon ab Keyboard + Mouse nai hai</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ii PC pe nai hai)</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Function row</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 se F12 tak aur Delete. Keyboard pe Fn key bhi isse badle hai.</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Windows ke text prediction se, Windows me install karaa language ke liye.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Symbol page</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Keyboard ke symbol page pe character. Ii Unicode character jaisan type hoe hai.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Symbol page reset karo</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Uu row jon har menu me pahile se hai. Keyboard ke upar wala bar ya kona wala grip ke kheech ke, ya Move the Keyboard dabaae rakh ke, bhi ii set hoe hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Kab khule</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Opens With ke uu dabaana jon keyboard ke khole ya band kare hai. Steam ke Long Press aur Double Press binding On Long Press aur On Double Press jaisan import hoe hai, to wahi input ke chhota dabaana apan binding rakhe hai.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Kab khule reset karo</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Opens With hold time tak dabaa ke rakha jaae hai. Isse chhota dabaana kuch nai kare hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Opens With press window ke bhitar do dafe dabaawa jaae hai.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Highlight hile se pahile steering control ke ketna dhakelna hai. Button ya dusra on/off input isse turant hilaawe hai.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0} Axis-to-Button Deadzone</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Ii slot pe assign karaa koi bhi device pe ek axis hilao</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ii slot pe nai hai)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Opens With dabaate hi keyboard ke khole ya band kare hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Opens With chhoda jaae hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Jab tak Opens With dabaa ke rakha hai keyboard ke khole hai, aur uu dabaana chhode pe band kare hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Opens With hold time se pahile chhoda jaae hai. Isse lamba dabaana kuch nai kare hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Opens With press window ke bhitar teen dafe dabaawa jaae hai.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Opens With ke ek dabaana ke baad press window khatam hoe hai. Window ke bhitar dusra dabaana isse cancel kare hai.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Kab khule decide kare hai ki iske dabaana menu ke kaise khole aur band kare hai, aur Steer With phir khali highlight hilaawe hai. Khaali ke matlab Steer With menu ke khole hai.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ke dhakele se menu khule hai</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ke dabaae se menu khule hai</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ke chhue se menu khule hai</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Opens With ke uu dabaana jon menu ke khole ya band kare hai.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Opens With dabaate hi menu ke khole ya band kare hai.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Opens With chhoda jaae hai.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Jab tak Opens With dabaa ke rakha hai menu ke khole hai, aur uu dabaana chhode pe band kare hai.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Opens With hold time tak dabaa ke rakha jaae hai. Isse chhota dabaana kuch nai kare hai.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Opens With hold time se pahile chhoda jaae hai. Isse lamba dabaana kuch nai kare hai.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Opens With press window ke bhitar do dafe dabaawa jaae hai.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Opens With press window ke bhitar teen dafe dabaawa jaae hai.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Opens With ke ek dabaana ke baad press window khatam hoe hai. Window ke bhitar dusra dabaana isse cancel kare hai.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Off. Koi program PadForge tak nai pahunch sake hai.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} aur {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

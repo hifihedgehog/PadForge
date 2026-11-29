@@ -543,6 +543,7 @@
   <data name="Pad_MidiOutput_Title" xml:space="preserve"><value>Mwepụta MIDI</value></data>
   <data name="Pad_MidiChannelTooltip" xml:space="preserve"><value>Ọwa MIDI (1-16)</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Tọgharịa deflection</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Tọgharịa Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Tọgharịa sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Tọgharịa deadzone</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>Ọnọdụ</value></data>
@@ -1168,6 +1169,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Menus" xml:space="preserve"><value>Menu</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
   <data name="Menu_Name" xml:space="preserve"><value>Aha menu</value></data>
+  <data name="Menu_Opens_Header" xml:space="preserve"><value>Mmeghe</value></data>
   <data name="Menu_Host_LeftStick" xml:space="preserve"><value>Stick aka ekpe</value></data>
   <data name="Menu_Host_RightStick" xml:space="preserve"><value>Stick aka nri</value></data>
   <data name="Menu_Host_Touchpad_Format" xml:space="preserve"><value>Touchpad {0}</value></data>
@@ -1284,6 +1286,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Mapping_Scope_All" xml:space="preserve">
     <value>Niile</value>
   </data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ntinye na-eduzi menu a, nke a na-agụ site na controller ndị dị adị e kenyere slot a. Mgbe Opens With tọgbọrọ chakoo, ọ na-emepekwa menu ahụ: stick mgbe a kwapụrụ ya gafee Engage Deadzone, touchpad mgbe a metụrụ ya aka.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Nha akara ngosi</value></data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>Na-echere PC nke ọzọ…</value>
@@ -1807,6 +1810,92 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Dashboard_ControllersNote" xml:space="preserve"><value>Controller gbanyere ma ọ bụ gbanyụrụ</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ihuenyo ahụ na-edepụta ngwaọrụ e kenyere na-ejikọghị, site n'aha ibe Ngwaọrụ na-egosi, ma na-ekwu Ejikọla niile mgbe ọ dịghị nke na-efu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay ahụ na-edepụta ngwaọrụ e kenyere na-ejikọghị, site n'aha ibe Ngwaọrụ na-egosi, ma na-ekwu Ejikọla niile mgbe ọ dịghị nke na-efu.</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Hotbar</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Gosi ma ọ bụ zoo</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Na-egosi ogwe ahụ, ọ na-ezokwa ya mgbe a pịara ọzọ. Ogwe e zoro otu a na-emeghe na cell dị n'etiti ya oge ọzọ.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Nke gara aga</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Na-ahọrọ cell dị n'aka ekpe, na-agafe cell ndị enweghị ihe e debere.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Na-esote</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Na-ahọrọ cell dị n'aka nri, na-agafe cell ndị enweghị ihe e debere.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Gbaa</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Na-agba cell a họrọ, dịka Fire Mode si kwuo.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Gosi ma ọ bụ zoo na-eweta ahịrị cell, Nke gara aga na Na-esote na-aga n'ime ya, Gbaa na-agbakwa cell a họrọ. Njikwa a hapụrụ efu na-ewe ntụziaka Opens With: ala, aka ekpe, aka nri ma ọ bụ elu.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Laghachi na mbido</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Ịgafe cell ikpeazụ na-aga na nke mbụ, na azụ kwa. Mgbe ọ gbanyụrụ, nhọrọ ahụ na-akwụsị na nsọtụ ọ bụla.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Zoo mgbe a gbachara</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Gbaa na-ezo ogwe ahụ. Mgbe ọ gbanyụrụ, ogwe ahụ na-anọgide, otu cell ahụ nwekwara ike ịgba ọzọ.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Laghachi n'etiti oge ọ bụla</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Mgbe ogwe ahụ zoro ezo, nhọrọ ahụ na-alaghachi na cell dị n'etiti. Mgbe ọ gbanyụrụ, ogwe nke Gbaa zoro na-emeghe na cell ọ gbara.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Tọgharịa njikwa</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Gbaa na-apị cell a họrọ ma jide ya ka a na-ejide Gbaa. Mgbe Zoo mgbe a gbachara gbanyere, ịpị ahụ bụ ịpị ngwa ngwa.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Cell a họrọ na-agba otu ugboro, dịka ịpị ngwa ngwa, mgbe a hapụrụ Gbaa. Mgbe Zoo mgbe a gbachara gbanyere, ọ na-agba ozugbo Gbaa zoro ogwe ahụ.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Otu cell na-agba otu ugboro, dịka ịpị ngwa ngwa, mgbe Gbaa zoro ogwe ahụ ma Zoo mgbe a gbachara gbanyere. Mgbe Laghachi n'etiti oge ọ bụla gbanyere, cell dị n'etiti bụ nke na-agba.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>A na-ejide cell a họrọ oge niile ogwe ahụ na-egosi. Ịga n'ihu na-ahapụ otu cell ma jide nke na-esote.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radial Ring, Touch Grid na Hotbar na-eme omume nke cell ha. Keyboard na-ede key nke layout Windows a na-eji.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Nhazi</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Otú keyboard ahụ si hazie key ya na otú controller si ahọrọ ha.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Otu akara nhọrọ, nke a na-akwagharị site na stick ma ọ bụ ntinye anọ, nhazi Windows, Xbox na Steam na-eji.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ọkara ọ bụla nke keyboard nwere ntinye nke ya maka iduzi na ntinye nke ya maka ide.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: họrọ otu n'ime ìgwè asatọ, wee họrọ otu n'ime mkpụrụedemede anọ ya.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Tọgharịa nhazi</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ntinye ọ bụla na ngwaọrụ e kenyere slot a, gụnyere mmegharị touchpad ma ọ bụ cell menu, ma ọ bụ abụọ e jidere ọnụ. Otu ntinye ahụ na-emechi keyboard ahụ, ma ọ bụrụ na njikwa keyboard ejighị ya. Efu pụtara na ọ dịghị ntinye na-emepe ya.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Tọgharịa Opens With</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mepee mgbe a họrọ igbe ederede</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>N'ime app Windows na browser, na-enweghị bọtịn. Egwuregwu na-ese igbe ederede nke ha, ya mere n'egwuregwu ọ na-emeghe site na ntinye dị n'elu, ma ọ bụ site na layer ya mgbe Layer Holds the Menu Open gbanyere.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Bọtịn ihu</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Njikwa keyboard</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Nhazi {0}, njikwa: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>A na-agụ ha site na controller ndị dị adị e kenyere slot a. Njikwa ọ bụla na-ewe bọtịn, ntụziaka axis, hat, touchpad, ma ọ bụ abụọ e jidere ọnụ, na nke ọ bụla n'ime ha. Axis na-apị key na Axis-to-Button Deadzone ya. Mmegharị na cell menu na-akwụsị mgbe keyboard na-ejide controller ahụ n'izu ike, ya mere naanị Opens With na-ewe ha. Pịa bọtịn ndekọ ma pịa ntinye ahụ, ma ọ bụ jide otu ntinye ma pịa nke abụọ maka njikọ. Map All na-edekọ ha n'usoro.</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Na-edekọ njikwa ọ bụla nke nhazi ahụ n'usoro. Ahịrị ọnọdụ na-akpọ aha njikwa a ga-apịrị ntinye maka ya.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pịa ntinye maka {0} ({1} n'ime {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Edekọla njikwa keyboard niile.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Tọgharịa njikwa keyboard</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Tọgharịa {0} gaa na {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pịa ntinye na ngwaọrụ ọ bụla e kenyere slot a</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Keyboard</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Na-ede site na</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows Input na-ede key ọ bụla site na Windows, mmemme nwekwara ike ịmata na o si na software. Keyboard nke slot Keyboard + Mouse na-ede ya otú ntọala Keyboard nke slot ahụ si eme. Keyboard virtual HIDMaestro na-ede ya dịka ụdị keyboard ahụ, nke mmemme na-ahụ dịka hardware. Menu keyboard na-emepụta nke ahụ n'onwe ya, ya mere ọ chọghị slot Keyboard + Mouse. Key keyboard a họrọ na-enweghị, na mkpụrụedemede ọ dịghị key na-ede, ka na-agafe Windows Input.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Otu keyboard ahụ dị ka {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Keyboard nke slot na-abụghị Keyboard + Mouse ọzọ</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ọ dịghị na PC a)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Tọgharịa Na-ede site na</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Ahịrị function</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 ruo F12 na Delete. Key Fn dị na keyboard na-agbanwekwa ya.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Atụmatụ okwu</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Site na amụma ederede nke Windows, maka asụsụ ndị e wụnyere na Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Peeji akara</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Mkpụrụedemede dị na peeji akara nke keyboard. Ha na-ede dịka mkpụrụedemede Unicode.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Tọgharịa peeji akara</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Ahịrị ndị menu ọ bụla nweburu. Ịdọkpụ ogwe elu nke keyboard ma ọ bụ njide nkuku ya, ma ọ bụ ijide Move the Keyboard, na-edozikwa ha.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Mepee mgbe</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Ịpị Opens With nke na-emepe ma ọ bụ mechie keyboard ahụ. Binding Long Press na Double Press nke Steam na-abata dịka On Long Press na On Double Press, ya mere ịpị ngwa ngwa nke otu ntinye ahụ na-edobe binding nke ya.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Tọgharịa Mepee mgbe</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ ozugbo e jidere Opens With ruo oge ijide. Ịpị dị mkpụmkpụ karịa anaghị eme ihe ọ bụla.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ mgbe a pịrị Opens With ugboro abụọ n'ime oge ịpị.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Ebe a ga-akwapụ njikwa iduzi tupu akara nhọrọ akwaga. Bọtịn ma ọ bụ ntinye ọzọ na-agbanye ma gbanyụọ na-akwaga ya ozugbo.</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Kwaga axis na ngwaọrụ ọ bụla e kenyere slot a</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (ọ dịghị na slot a)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ ozugbo a pịrị Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ mgbe a hapụrụ Opens With.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Na-emepe keyboard ahụ ka a na-ejide Opens With ma mechie ya mgbe a hapụrụ ịpị ahụ.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ mgbe a hapụrụ Opens With tupu oge ijide agwụ. Ịpị dị ogologo karịa anaghị eme ihe ọ bụla.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ mgbe a pịrị Opens With ugboro atọ n'ime oge ịpị.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie keyboard ahụ mgbe oge ịpị gwụrụ mgbe otu ịpị nke Opens With gasịrị. Ịpị nke abụọ n'ime oge ahụ na-akagbu ya.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ntinye ọ bụla na ngwaọrụ e kenyere slot a, gụnyere mmegharị touchpad ma ọ bụ cell menu, ma ọ bụ abụọ e jidere ọnụ. Mepee mgbe na-ekpebi otú ịpị ya si emepe ma mechie menu ahụ, Steer With wee na-akwaga naanị akara nhọrọ. Efu pụtara na Steer With na-emepe menu ahụ.</value></data>
+  <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ịkwapụ {0} na-emepe menu ahụ</value></data>
+  <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ịpị {0} na-emepe menu ahụ</value></data>
+  <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Imetụ {0} aka na-emepe menu ahụ</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ịpị Opens With nke na-emepe ma ọ bụ mechie menu ahụ.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ ozugbo a pịrị Opens With.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ mgbe a hapụrụ Opens With.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Na-emepe menu ahụ ka a na-ejide Opens With ma mechie ya mgbe a hapụrụ ịpị ahụ.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ ozugbo e jidere Opens With ruo oge ijide. Ịpị dị mkpụmkpụ karịa anaghị eme ihe ọ bụla.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ mgbe a hapụrụ Opens With tupu oge ijide agwụ. Ịpị dị ogologo karịa anaghị eme ihe ọ bụla.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ mgbe a pịrị Opens With ugboro abụọ n'ime oge ịpị.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ mgbe a pịrị Opens With ugboro atọ n'ime oge ịpị.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Na-emepe ma ọ bụ mechie menu ahụ mgbe oge ịpị gwụrụ mgbe otu ịpị nke Opens With gasịrị. Ịpị nke abụọ n'ime oge ahụ na-akagbu ya.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Gbanyụrụ. Ọ dịghị mmemme nwere ike iru PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} na {1}</value></data>
   <data name="Automation_Names_List_Format" xml:space="preserve"><value>{0}, {1}</value></data>

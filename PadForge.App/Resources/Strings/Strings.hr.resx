@@ -5960,6 +5960,83 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Snimanje problema</value></data>
   <data name="MacroAction_ProblemRecording_Toggle" xml:space="preserve"><value>Pokreni ili zaustavi snimanje</value></data>
   <data name="MacroAction_ProblemRecording_Mark" xml:space="preserve"><value>Označi snimku</value></data>
+  <data name="Menu_Style_Keyboard" xml:space="preserve"><value>Tipkovnica</value></data>
+  <data name="Menu_Style_Hotbar" xml:space="preserve"><value>Traka prečaca</value></data>
+  <data name="Menu_Hotbar_Show" xml:space="preserve"><value>Prikaži ili sakrij</value></data>
+  <data name="Menu_Hotbar_Show_Tip" xml:space="preserve"><value>Prikazuje traku, a pri sljedećem pritisku je skriva. Ovako skrivena traka sljedeći put se otvara na svojoj središnjoj ćeliji.</value></data>
+  <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Prethodna</value></data>
+  <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Odabire ćeliju s lijeve strane i preskače ćelije bez postavki.</value></data>
+  <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sljedeća</value></data>
+  <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Odabire ćeliju s desne strane i preskače ćelije bez postavki.</value></data>
+  <data name="Menu_Hotbar_Fire" xml:space="preserve"><value>Aktiviraj</value></data>
+  <data name="Menu_Hotbar_Fire_Tip" xml:space="preserve"><value>Aktivira odabranu ćeliju prema postavci Način aktiviranja.</value></data>
+  <data name="Menu_Hotbar_Caption" xml:space="preserve"><value>Prikaži ili sakrij otvara red ćelija, Prethodna i Sljedeća kreću se po njemu, a Aktiviraj aktivira odabranu ćeliju. Prazna kontrola preuzima smjer iz postavke Otvara se s: dolje, lijevo, desno ili gore.</value></data>
+  <data name="Menu_Hotbar_Wrap" xml:space="preserve"><value>Kruži u krug</value></data>
+  <data name="Menu_Hotbar_Wrap_Tip" xml:space="preserve"><value>Pomak preko posljednje ćelije vodi na prvu, i obrnuto. Kada je isključeno, odabir staje na oba kraja.</value></data>
+  <data name="Menu_Hotbar_DismissOnFire" xml:space="preserve"><value>Sakrij nakon aktiviranja</value></data>
+  <data name="Menu_Hotbar_DismissOnFire_Tip" xml:space="preserve"><value>Aktiviranje skriva traku. Kada je isključeno, traka ostaje prikazana i ista se ćelija može ponovno aktivirati.</value></data>
+  <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Vrati na sredinu svaki put</value></data>
+  <data name="Menu_Hotbar_Recenter_Tip" xml:space="preserve"><value>Dok je traka skrivena, odabir se vraća na središnju ćeliju. Kada je isključeno, traka koju je Aktiviraj sakrio otvara se na ćeliji koju je aktivirao.</value></data>
+  <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>Vrati kontrolu na zadano</value></data>
+  <data name="Menu_Fire_Click_Hotbar_Desc" xml:space="preserve"><value>Aktiviraj pritišće odabranu ćeliju i drži je dok se Aktiviraj drži. Kada je uključeno Sakrij nakon aktiviranja, pritisak je kratak dodir.</value></data>
+  <data name="Menu_Fire_ClickRelease_Hotbar_Desc" xml:space="preserve"><value>Odabrana se ćelija aktivira jednom, kao kratak dodir, kada se Aktiviraj otpusti. Kada je uključeno Sakrij nakon aktiviranja, aktivira se čim Aktiviraj sakrije traku.</value></data>
+  <data name="Menu_Fire_TouchRelease_Hotbar_Desc" xml:space="preserve"><value>Ćelija se aktivira jednom, kao kratak dodir, kada Aktiviraj sakrije traku uz uključeno Sakrij nakon aktiviranja. Kada je uključeno Vrati na sredinu svaki put, aktivira se središnja ćelija.</value></data>
+  <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Odabrana se ćelija drži cijelo vrijeme dok je traka prikazana. Pomicanje pušta jednu ćeliju i drži sljedeću.</value></data>
+  <data name="Menu_Style_Caption" xml:space="preserve"><value>Radijalni prsten, Mreža na dodir i Traka prečaca aktiviraju radnje svojih ćelija. Tipkovnica upisuje tipke rasporeda Windowsa koji je u upotrebi.</value></data>
+  <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Raspored</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kako tipkovnica raspoređuje svoje tipke i kako ih kontroler odabire.</value></data>
+  <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Jedno isticanje koje se pomiče palicom ili četirima ulazima, raspored koji koriste Windows, Xbox i Steam.</value></data>
+  <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Svaka polovica tipkovnice ima svoj ulaz za upravljanje i svoj ulaz za tipkanje.</value></data>
+  <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Kotač s laticama: odaberite jednu od osam skupina, a zatim jedan od njezina četiri znaka.</value></data>
+  <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Vrati raspored na zadano</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Otvara se s</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Isti ulaz zatvara tipkovnicu, osim ako ga koristi i neka kontrola tipkovnice. Prazno znači da je ne otvara nijedan ulaz.</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Vrati na zadano: Otvara se s</value></data>
+  <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otvori kada je odabrano tekstno polje</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>U aplikacijama za Windows i preglednicima, bez gumba. Igre crtaju vlastita tekstna polja pa se u igri otvara ulazom iznad ili svojim slojem kada je uključeno Sloj drži izbornik otvorenim.</value></data>
+  <data name="Menu_Host_DPad" xml:space="preserve"><value>Smjerni gumbi</value></data>
+  <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Glavni gumbi</value></data>
+  <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrole tipkovnice</value></data>
+  <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Raspored {0}, kontrola: {1}</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Čita se s fizičkih kontrolera dodijeljenih ovom utoru. Svaka kontrola prima gumb, smjer osi, hat, dodirnu pločicu ili dva ulaza držana zajedno, na bilo kojem od njih. Os pritišće tipku na granici postavke Mrtva zona osi u gumb. Geste i ćelije izbornika prestaju dok tipkovnica drži kontroler u mirovanju pa ih prima samo Otvara se s. Kliknite gumb za snimanje i pritisnite ulaz ili držite jedan ulaz i pritisnite drugi za kombinaciju. Mapiraj sve snima ih redom.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Mapiraj sve</value></data>
+  <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Snima svaku kontrolu rasporeda redom. Statusni redak navodi kontrolu za koju treba pritisnuti ulaz.</value></data>
+  <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pritisnite ulaz za {0} ({1} od {2})</value></data>
+  <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Sve su kontrole tipkovnice snimljene.</value></data>
+  <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>Vrati kontrole tipkovnice na zadano</value></data>
+  <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Vrati {0} na {1}</value></data>
+  <data name="Menu_Keyboard_RecordingPrompt" xml:space="preserve"><value>Pritisnite ulaz na bilo kojem uređaju dodijeljenom ovom utoru</value></data>
+  <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Tipkovnica</value></data>
+  <data name="Menu_TypesThrough" xml:space="preserve"><value>Upisuje putem</value></data>
+  <data name="Menu_TypesThrough_Caption" xml:space="preserve"><value>Windows unos upisuje svaku tipku putem sustava Windows, a programi mogu prepoznati da dolazi iz softvera. Tipkovnica utora Tipkovnica + miš upisuje je onako kako to određuje postavka Tipkovnica tog utora. Virtualna tipkovnica HIDMaestro upisuje je kao taj model tipkovnice, koji programi vide kao hardver. Izbornik tipkovnice sam je stvara pa mu ne treba utor Tipkovnica + miš. Tipka koju odabrana tipkovnica nema i znak koji nijedna tipka ne upisuje i dalje idu putem Windows unosa.</value></data>
+  <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Ista tipkovnica kao {0}</value></data>
+  <data name="Menu_TypesThrough_MissingSlot" xml:space="preserve"><value>Tipkovnica utora koji više nije Tipkovnica + miš</value></data>
+  <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (nije na ovom računalu)</value></data>
+  <data name="Menu_Reset_TypesThrough" xml:space="preserve"><value>Vrati Upisuje putem na zadano</value></data>
+  <data name="Menu_FunctionRow" xml:space="preserve"><value>Redak funkcijskih tipki</value></data>
+  <data name="Menu_FunctionRow_Caption" xml:space="preserve"><value>Esc, F1 do F12 i Delete. Prebacuje ga i tipka Fn na tipkovnici.</value></data>
+  <data name="Menu_WordSuggestions" xml:space="preserve"><value>Prijedlozi riječi</value></data>
+  <data name="Menu_WordSuggestions_Caption" xml:space="preserve"><value>Iz predviđanja teksta u sustavu Windows, za jezike instalirane u sustavu Windows.</value></data>
+  <data name="Menu_SymbolsPage" xml:space="preserve"><value>Stranica simbola</value></data>
+  <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Znakovi na stranici simbola tipkovnice. Upisuju se kao Unicode znakovi.</value></data>
+  <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Vrati stranicu simbola na zadano</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Retci koje već ima svaki izbornik. Postavlja ih i povlačenje gornje trake ili kutnog hvatišta tipkovnice, kao i držanje Pomakni tipkovnicu.</value></data>
+  <data name="Menu_Keyboard_OpenPress" xml:space="preserve"><value>Otvara se pri</value></data>
+  <data name="Menu_Keyboard_OpenPress_Tip" xml:space="preserve"><value>Pritisak ulaza Otvara se s koji otvara ili zatvara tipkovnicu. Steamova povezivanja Long Press i Double Press uvoze se kao Pri dugom pritisku i Pri dvostrukom pritisku pa kratki pritisak istog ulaza zadržava vlastito povezivanje.</value></data>
+  <data name="Menu_Reset_OpenPress" xml:space="preserve"><value>Vrati na zadano: Otvara se pri</value></data>
+  <data name="Menu_Keyboard_OpenPress_Hold_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s drži koliko traje vrijeme držanja. Kraći pritisak ne radi ništa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Double_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s pritisne dvaput unutar vremenskog okvira pritiska.</value></data>
+  <data name="Menu_Keyboard_Deadzone_Tip" xml:space="preserve"><value>Koliko se kontrola upravljanja mora pomaknuti prije nego što se isticanje pomakne. Gumb ili drugi ulaz uključeno ili isključeno pomiče ga odmah.</value></data>
+  <data name="Menu_Keyboard_Threshold_Name_Format" xml:space="preserve"><value>{0}: mrtva zona osi u gumb</value></data>
+  <data name="Menu_Keyboard_RecordingAxisPrompt" xml:space="preserve"><value>Pomaknite os na bilo kojem uređaju dodijeljenom ovom utoru</value></data>
+  <data name="Menu_Keyboard_DeviceNotOnSlot_Format" xml:space="preserve"><value>{0} (nije na ovom utoru)</value></data>
+  <data name="Menu_Keyboard_OpenPress_Press_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu čim se Otvara se s pritisne.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Release_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s otpusti.</value></data>
+  <data name="Menu_Keyboard_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Otvara tipkovnicu dok se Otvara se s drži i zatvara je kada se taj pritisak otpusti.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s otpusti prije isteka vremena držanja. Dulji pritisak ne radi ništa.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s pritisne triput unutar vremenskog okvira pritiska.</value></data>
+  <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada vremenski okvir pritiska istekne nakon jednog pritiska ulaza Otvara se s. Drugi pritisak unutar okvira to poništava.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Otvara se pri određuje kako njegov pritisak otvara i zatvara izbornik, a Upravljaj pomoću tada samo pomiče isticanje. Prazno znači da izbornik otvara Upravljaj pomoću.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Prekrivni prikaz navodi mapirane uređaje koji nisu povezani, pod nazivima koje prikazuje stranica Uređaji, a kad nijedan ne nedostaje, piše Svi povezani.</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Isključeno. Nijedan program ne može doći do programa PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} i {1}</value></data>
@@ -6299,4 +6376,13 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Otvara se pomicanjem: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Otvara se pritiskom: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Otvara se dodirom: {0}</value></data>
+  <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pritisak ulaza Otvara se s koji otvara ili zatvara izbornik.</value></data>
+  <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik čim se Otvara se s pritisne.</value></data>
+  <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada se Otvara se s otpusti.</value></data>
+  <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Otvara izbornik dok se Otvara se s drži i zatvara ga kada se taj pritisak otpusti.</value></data>
+  <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada se Otvara se s drži koliko traje vrijeme držanja. Kraći pritisak ne radi ništa.</value></data>
+  <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada se Otvara se s otpusti prije isteka vremena držanja. Dulji pritisak ne radi ništa.</value></data>
+  <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada se Otvara se s pritisne dvaput unutar vremenskog okvira pritiska.</value></data>
+  <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada se Otvara se s pritisne triput unutar vremenskog okvira pritiska.</value></data>
+  <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada vremenski okvir pritiska istekne nakon jednog pritiska ulaza Otvara se s. Drugi pritisak unutar okvira to poništava.</value></data>
 </root>

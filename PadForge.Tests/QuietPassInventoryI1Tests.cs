@@ -155,6 +155,7 @@ namespace PadForge.Tests
             "ReconcileAssignedMotion", "ReadMotionChannel", "AppendMotionValues", "CombineMotionValues",
             "CaptureMotionSnapshot", "BuildMotionRowCandidates", "FindLayerRowForTarget",
             "ReconcileMappedMotion", "ReconcileMotionRow", "MotionRowInversionHeld", "BroadcastDsuMotion",
+            "ReleaseSuspendedRead",
         };
 
         /// <summary>The table: every clock read in the inventory's files and

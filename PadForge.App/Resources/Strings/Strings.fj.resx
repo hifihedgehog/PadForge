@@ -3236,6 +3236,6 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Devices_ShowInList" xml:space="preserve"><value>Vakaraitaka ena lisi</value></data>
   <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>E toso ki na tikina Vunitaki ena ivakaotioti ni lisi. E cakacaka tiko ga e dua na iyaya vunitaki vei ira na kena controller, macro, script kei na recording.</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Vunitaki</value></data>
-  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kauta tani na iyaya kece</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kauta tani na iyaya sa digitaki</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E {0} na iyaya ena kau tani mai na lisi ni iyaya, ka na guilecavi na nodra setting e maroroi.</value></data>
 </root>

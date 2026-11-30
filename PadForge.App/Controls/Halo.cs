@@ -165,6 +165,9 @@ namespace PadForge.Controls
                 PadForge.Common.AmbientMotionProbe.Instance.PropertyChanged -= OnAmbientMotionChanged;
                 Hold(IsLit ? 1.0 : 0.0);
             };
+            // The main window keeps its pages loaded and collapses the ones
+            // it does not show, so a breath also needs the halo visible.
+            IsVisibleChanged += (_, _) => Retarget();
         }
 
         // The light is drawn first, so it lies under the child.
@@ -202,7 +205,7 @@ namespace PadForge.Controls
         private void Retarget()
         {
             double target = IsLit ? 1.0 : 0.0;
-            if (!IsLoaded || !MotionEnabled())
+            if (!IsLoaded || !IsVisible || !MotionEnabled())
             {
                 Hold(target);
                 return;
@@ -223,7 +226,7 @@ namespace PadForge.Controls
             {
                 if (run != _run) return;
                 Hold(target);
-                if (IsLit && Breathes && IsLoaded && MotionEnabled() && AppInFront()) Breathe();
+                if (IsLit && Breathes && IsLoaded && IsVisible && MotionEnabled() && AppInFront()) Breathe();
             };
             _light.BeginAnimation(OpacityProperty, fade);
         }
@@ -264,7 +267,7 @@ namespace PadForge.Controls
                 if (IsBreathing) Hold(1.0);
                 return;
             }
-            if (IsLit && Breathes && IsLoaded && MotionEnabled() && !_light.HasAnimatedProperties) Breathe();
+            if (IsLit && Breathes && IsLoaded && IsVisible && MotionEnabled() && !_light.HasAnimatedProperties) Breathe();
         }
 
         /// <summary>How bright the light is at a point between the child's

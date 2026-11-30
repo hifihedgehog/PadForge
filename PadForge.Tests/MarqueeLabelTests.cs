@@ -78,6 +78,49 @@ namespace PadForge.Tests
                 d.DynamicInvoke(AmbientMotionProbe.Instance, new PropertyChangedEventArgs(nameof(AmbientMotionProbe.IsAppActive)));
         }
 
+        /// <summary>The main window keeps its pages loaded and collapses the
+        /// ones it does not show, and a pointer left on a card while the page
+        /// changes by keyboard leaves Active true. The slide stops while its
+        /// page is collapsed and comes back when the page shows.</summary>
+        [Fact]
+        public void TheSlideRests_WhileItsPageIsCollapsed() => RunSta(() =>
+        {
+            var motion = MarqueeLabel.MotionEnabled;
+            var front = MarqueeLabel.AppInFront;
+            MarqueeLabel.MotionEnabled = () => true;
+            MarqueeLabel.AppInFront = () => true;
+            var label = new MarqueeLabel { Text = LongName, Width = 120, Height = 20 };
+            var page = new Grid { Children = { label } };
+            var window = Host(page);
+            try
+            {
+                window.Show();
+                var dispatcher = window.Dispatcher;
+                Pump(dispatcher, () => label.IsLoaded && label.ActualWidth > 0, "the load");
+                var track = (Canvas)VisualTreeHelper.GetChild(label, 1);
+                var shift = (TranslateTransform)((TextBlock)track.Children[0]).RenderTransform;
+
+                // Positive control: shown and hovered, the slide runs.
+                label.Active = true;
+                Assert.True(shift.HasAnimatedProperties, "the slide did not start: the checks below prove nothing");
+
+                page.Visibility = Visibility.Collapsed;
+                window.UpdateLayout();
+                Assert.True(label.IsLoaded);
+                Assert.False(shift.HasAnimatedProperties, "the slide runs on while its page is collapsed");
+
+                page.Visibility = Visibility.Visible;
+                window.UpdateLayout();
+                Assert.True(shift.HasAnimatedProperties, "the slide did not come back with its page");
+            }
+            finally
+            {
+                MarqueeLabel.MotionEnabled = motion;
+                MarqueeLabel.AppInFront = front;
+                window.Close();
+            }
+        });
+
         [Fact]
         public void TheSlideRests_WhileTheAppIsNotInFront() => RunSta(() =>
         {

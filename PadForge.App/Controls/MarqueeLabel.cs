@@ -90,6 +90,12 @@ namespace PadForge.Controls
                 Common.AmbientMotionProbe.Instance.PropertyChanged -= OnAmbientMotionChanged;
                 Stop();
             };
+            // The main window keeps its pages loaded and collapses the ones
+            // it does not show, and a page changed by keyboard leaves the
+            // card's hover, so Active, as it was: the slide also needs the
+            // label visible. Shown again, a label laid out at no width waits
+            // for SizeChanged to start.
+            IsVisibleChanged += (_, _) => FollowApp();
         }
 
         /// <summary>The line shown, trimmed at rest.</summary>
@@ -153,7 +159,7 @@ namespace PadForge.Controls
         private void Restart()
         {
             Stop();
-            if (!MotionEnabled() || !AppInFront() || !IsLoaded || ActualWidth <= 0) return;
+            if (!MotionEnabled() || !AppInFront() || !IsLoaded || !IsVisible || ActualWidth <= 0) return;
 
             _run.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             double overflow = _run.DesiredSize.Width - ActualWidth;

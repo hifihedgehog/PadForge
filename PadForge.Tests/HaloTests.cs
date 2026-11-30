@@ -346,6 +346,47 @@ namespace PadForge.Tests
             }
         });
 
+        /// <summary>The main window keeps its pages loaded and collapses the
+        /// ones it does not show, so a breath on a collapsed page would cost
+        /// its frames with no one to see it. It holds at full while the page
+        /// is collapsed and breathes again when the page shows.</summary>
+        [Fact]
+        public void TheBreathRests_WhileItsPageIsCollapsed() => RunSta(() =>
+        {
+            var motion = Halo.MotionEnabled;
+            var front = Halo.AppInFront;
+            Halo.MotionEnabled = () => true;
+            Halo.AppInFront = () => true;
+            var ring = new Halo { Width = 40, Height = 20, Breathes = true };
+            var page = new Grid { Children = { ring } };
+            var window = Host(page);
+            try
+            {
+                window.Show();
+                var dispatcher = window.Dispatcher;
+                Pump(dispatcher, () => ring.IsLoaded, "the load");
+                ring.IsLit = true;
+                Pump(dispatcher, () => ring.IsBreathing, "the breath");
+
+                page.Visibility = Visibility.Collapsed;
+                window.UpdateLayout();
+                Assert.True(ring.IsLoaded);
+                Assert.False(ring.IsBreathing, "the breath runs on while its page is collapsed");
+                Assert.False(ring.IsMoving);
+                Assert.Equal(1.0, ring.Level);
+
+                page.Visibility = Visibility.Visible;
+                window.UpdateLayout();
+                Assert.True(ring.IsBreathing, "the breath did not come back with its page");
+            }
+            finally
+            {
+                Halo.MotionEnabled = motion;
+                Halo.AppInFront = front;
+                window.Close();
+            }
+        });
+
         /// <summary>The breath asks for 30 frames a second, and a halo hears
         /// the app's coming and going from its load to its unload.</summary>
         [Fact]

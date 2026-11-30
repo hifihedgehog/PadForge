@@ -7095,6 +7095,19 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>프로세서</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>엔진이 시작될 때 이 PC를 측정합니다.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>가장 느린 수준도 이 PC에서는 더 많이 사용하므로 가장 느린 수준을 선택합니다.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>이 컨트롤러에서 할당 해제</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>장치 할당 해제</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0}이(가) 더 이상 {1}을(를) 구동하지 않으며, 해당 입력이 이 컨트롤러의 매핑에서 제거됩니다.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>다른 컨트롤러를 구동하지 않으므로 게임에서 숨기기 (HidHide)와 매핑된 입력 소비 (후킹) 설정이 꺼집니다.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>할당 해제</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>장치 {0}개 선택됨</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>외 {0}개</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>목록에서 숨기기</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>목록에 표시</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>목록 끝의 숨김 폴드로 이동합니다. 숨긴 장치도 컨트롤러, 매크로, 스크립트, 녹화에서 계속 작동합니다.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>숨김</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>장치 제거</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>장치 {0}개가 장치 목록에서 제거되고 저장된 설정도 삭제됩니다.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>색상이 {0}에 직접 전달됩니다. 색상 순환이나 소리를 따라가는 색상처럼 변하는 색상은 전달되지 않습니다. 변하지 않는 색상은 전달됩니다.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>모든 파일 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 프로필 (*{0})|*{0}</value></data>

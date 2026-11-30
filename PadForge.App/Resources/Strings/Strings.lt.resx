@@ -6994,6 +6994,19 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesorius</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Šis kompiuteris bus išmatuotas, kai variklis pasileis.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Net lėčiausias lygis šiame kompiuteryje reikalauja daugiau, todėl parenkamas lėčiausias.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Panaikinti priskyrimą šiam valdikliui</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Panaikinti įrenginio priskyrimą</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nebevaldys {1}, o jo įvestys bus pašalintos iš šio valdiklio susiejimų.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Jis nevaldo jokio kito valdiklio, todėl jam išjungiami Slėpti nuo žaidimų (HidHide) ir Sulaikyti priskirtas įvestis (perėmimas).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Panaikinti priskyrimą</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Pasirinkta įrenginių: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Dar: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Slėpti iš sąrašo</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Rodyti sąraše</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Perkeliama į skiltį Paslėpti sąrašo pabaigoje. Paslėptas įrenginys toliau veikia su savo valdikliais, makrokomandomis, scenarijais ir įrašais.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Paslėpti</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Pašalinti įrenginius</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Bus pašalinta įrenginių: {0}. Jie dings iš įrenginių sąrašo, o jų išsaugoti nustatymai bus pamiršti.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Žaidimas išskirtiniu viso ekrano režimu slepia „{0}“ (ekranas: {1}). Paleiskite žaidimą lango arba be rėmelių režimu.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nepasirinktas joks pultelis. Pasirinkite jį kortelėje „Pads“ arba sukurkite naują per „Naujas pultelis“.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pasirinktas valdiklis dingo. Pasirinkite kitą skiltyje „Valdikliai“.</value></data>

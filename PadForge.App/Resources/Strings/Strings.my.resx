@@ -6993,6 +6993,19 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ပရိုဆက်ဆာ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>အင်ဂျင် စတင်သည့်အခါ ဤ PC ကို အချိန်တိုင်းသည်။</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>အနှေးဆုံး အဆင့်ပင်လျှင် ဤ PC ပေါ်တွင် ထိုပမာဏထက် ပို၍ ယူသဖြင့် အနှေးဆုံး အဆင့်ကို ရွေးသည်။</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ဤကွန်ထရိုလာမှ သတ်မှတ်ချက် ဖြုတ်ရန်</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>စက်ပစ္စည်း သတ်မှတ်ချက် ဖြုတ်ရန်</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} သည် {1} ၏ အဝင်ရင်းမြစ် ဖြစ်တော့မည် မဟုတ်ဘဲ၊ ၎င်း၏ အဝင်များကို ဤကွန်ထရိုလာ၏ မက်ပင်းများမှ ထုတ်ပစ်မည်။</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>၎င်းသည် အခြားမည်သည့် ကွန်ထရိုလာ၏ အဝင်ရင်းမြစ်မျှ မဟုတ်သောကြောင့် ၎င်းအတွက် ဂိမ်းများမှ ဝှက်ရန် (HidHide) နှင့် မက်ပင်းလုပ်ထားသော ထည့်သွင်းမှုများကို ပိတ်ဆို့ရန် (Hooks) တို့ကို ပိတ်မည်။</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>သတ်မှတ်ချက်ဖြုတ်</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>ရွေးထားသော စက်ပစ္စည်း {0} ခု</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>နောက်ထပ် {0} ခု</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>စာရင်းမှ ဝှက်ရန်</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>စာရင်းတွင် ပြရန်</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>စာရင်း၏ အဆုံးရှိ ဝှက်ထားသည် အုပ်စုသို့ ရွှေ့သည်။ ဝှက်ထားသော စက်ပစ္စည်းသည် ၎င်း၏ ကွန်ထရိုလာများ၊ မက်ခရိုများ၊ စခရစ်များနှင့် မှတ်တမ်းတင်မှုများအတွက် ဆက်လက် အလုပ်လုပ်သည်။</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>ဝှက်ထားသည်</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>စက်ပစ္စည်းများ ဖယ်ရှားရန်</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>စက်ပစ္စည်း {0} ခုကို စက်ပစ္စည်းစာရင်းမှ ဖယ်ရှားပြီး ၎င်းတို့၏ သိမ်းထားသော ဆက်တင်များကို မေ့ပစ်မည်။</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>သီးသန့် ဖန်သားပြင်အပြည့်မုဒ်ရှိ ဂိမ်းက {1} ပေါ်ရှိ “{0}” ကို ဖုံးကွယ်ထားသည်။ ဂိမ်းကို ဝင်းဒိုးမုဒ် သို့မဟုတ် နယ်စပ်မဲ့မုဒ်ဖြင့် ဖွင့်ပါ။</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ပက်ဒ် ရွေးထားခြင်း မရှိပါ။ ပက်ဒ်များ အောက်တွင် တစ်ခု ရွေးပါ သို့မဟုတ် ပက်ဒ်အသစ်ဖြင့် တစ်ခု ပြုလုပ်ပါ။</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ရွေးထားသော ပက် မရှိတော့ပါ။ “ပက်များ” အောက်တွင် နောက်တစ်ခုကို ရွေးပါ။</value></data>

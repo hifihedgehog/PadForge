@@ -5130,6 +5130,19 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Khethela le PC</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Le PC ilinganiswa ixesha xa injini iqala.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Kwanelona nqanaba licothayo lithatha ngaphezulu kule PC, ngoko ikhetha elona licothayo.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Khulula kwesi silawuli</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Khulula isixhobo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} iza kuyeka ukuqhuba {1}, kwaye amagalelo ayo aza kukhutshwa kwiimephu zesi silawuli.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ayiqhubi nasiphi na esinye isilawuli, ngoko “Fihla kwimidlalo (HidHide)” kunye ne-“Consume Mapped Inputs (Hooks)” ziyacinywa kuyo.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Khulula</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Izixhobo ezikhethiweyo: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>nezinye: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fihla kuluhlu</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Bonisa kuluhlu</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ihambisa esi sixhobo kwisahlulo esithi “Ezifihliweyo” ekupheleni koluhlu. Isixhobo esifihliweyo sisaqhubeka sisebenzela izilawuli zaso, ii-macro, izikripthi neerekhodi.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ezifihliweyo</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Susa izixhobo</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Izixhobo ezingu-{0} ziza kususwa kuluhlu lwezixhobo kwaye iisetingi zazo ezigciniweyo zilibalwe.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>I-PadForge ayikwazanga ukugcina ikhithi ye-plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Imisebenzi {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Izandi{0}</value></data>

@@ -7140,6 +7140,19 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>প্রসেসর</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ইঞ্জিন চালু হওয়ার সময় এই পিসির গতি মাপা হবে।</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>সবচেয়ে ধীর লেভেলও এই পিসিতে বেশি প্রসেসর নেয়, তাই PadForge সবচেয়ে ধীরটিই বাছে।</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>এই কন্ট্রোলার থেকে বরাদ্দ সরান</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ডিভাইসের বরাদ্দ সরান</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} আর {1} চালাবে না, এবং এর ইনপুট এই কন্ট্রোলারের ম্যাপিং থেকে সরানো হবে।</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>এটি অন্য কোনো কন্ট্রোলার চালায় না, তাই এর জন্য গেম থেকে লুকান (HidHide) ও ম্যাপ করা ইনপুট আটকে দিন (হুক) বন্ধ হয়ে যাবে।</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>বরাদ্দ সরান</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0}টি ডিভাইস নির্বাচিত</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>আরও {0}টি</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>তালিকা থেকে লুকান</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>তালিকায় দেখান</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>তালিকার শেষে লুকানো অংশে সরিয়ে নেয়। লুকানো ডিভাইস তার কন্ট্রোলার, ম্যাক্রো, স্ক্রিপ্ট ও রেকর্ডিংয়ের জন্য আগের মতোই কাজ করে।</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>লুকানো</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>ডিভাইসগুলি সরান</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0}টি ডিভাইস ডিভাইসের তালিকা থেকে সরানো হবে এবং সেগুলির সংরক্ষিত সেটিংস মুছে যাবে।</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>রং সরাসরি {0}-এ যায়। বদলাতে থাকা রং, যেমন রঙের চক্র বা শব্দ অনুসরণ করা রং, সেখানে পৌঁছায় না। যে রং একই থাকে তা পৌঁছায়।</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>সব ফাইল (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge প্রোফাইল (*{0})|*{0}</value></data>

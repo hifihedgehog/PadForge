@@ -7140,6 +7140,19 @@
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Επεξεργαστής</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ο χρόνος αυτού του υπολογιστή μετριέται όταν ξεκινά η μηχανή.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ακόμη και το πιο αργό επίπεδο απαιτεί περισσότερα σε αυτόν τον υπολογιστή, για αυτό το PadForge επιλέγει το πιο αργό.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Αναίρεση ανάθεσης από αυτό το χειριστήριο</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Αναίρεση ανάθεσης συσκευής</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Η συσκευή {0} δεν θα οδηγεί πλέον το χειριστήριο {1} και οι είσοδοί της θα αφαιρεθούν από τις αντιστοιχίσεις αυτού του χειριστηρίου.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Δεν οδηγεί κανένα άλλο χειριστήριο, επομένως η Απόκρυψη από τα παιχνίδια (HidHide) και η Κατακράτηση αντιστοιχισμένων εισόδων (hooks) απενεργοποιούνται για αυτήν.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Αναίρεση ανάθεσης</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Επιλεγμένες συσκευές: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>και {0} ακόμη</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Απόκρυψη από τη λίστα</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Εμφάνιση στη λίστα</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Μεταφέρει τη συσκευή στην ομάδα Κρυφές στο τέλος της λίστας. Μια κρυφή συσκευή συνεχίζει να λειτουργεί για τα χειριστήριά της, τις μακροεντολές, τα σενάρια και τις εγγραφές.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Κρυφές</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Αφαίρεση συσκευών</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Οι συσκευές ({0}) θα αφαιρεθούν από τη λίστα συσκευών και οι αποθηκευμένες ρυθμίσεις τους θα διαγραφούν.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Τα χρώματα στέλνονται απευθείας στη συσκευή {0}. Τα χρώματα που αλλάζουν, όπως η κυκλική εναλλαγή χρωμάτων ή τα χρώματα που ακολουθούν τον ήχο, δεν φτάνουν σε αυτήν. Ένα χρώμα που μένει σταθερό φτάνει.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Όλα τα αρχεία (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Προφίλ PadForge (*{0})|*{0}</value></data>

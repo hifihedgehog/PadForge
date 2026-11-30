@@ -7140,6 +7140,19 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesors</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Šī datora laiks tiks mērīts, kad dzinējs startēs.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Pat lēnākais līmenis šajā datorā prasa vairāk, tāpēc PadForge izvēlas lēnāko.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Atcelt piešķiršanu šim kontrollerim</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Atcelt ierīces piešķiršanu</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Ierīce {0} vairs nevadīs kontrolleri {1}, un tās ievades tiks izņemtas no šī kontrollera piesaistēm.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Tā nevada nevienu citu kontrolleri, tāpēc iestatījumi Paslēpt no spēlēm (HidHide) un Pārtvert piesaistīto ievadi (āķi) tai tiks izslēgti.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Atcelt piešķiršanu</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Atlasītās ierīces: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Vēl: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Paslēpt no saraksta</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Rādīt sarakstā</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Pārvieto uz sarakstā beigās esošo sadaļu Paslēptās. Paslēpta ierīce turpina darboties savos kontrolleros, makro, skriptos un ierakstos.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Paslēptās</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Noņemt ierīces</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ierīču skaits: {0}. Tās tiks noņemtas no ierīču saraksta, un to saglabātie iestatījumi tiks aizmirsti.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Krāsas tiek sūtītas tieši uz {0}. Mainīgas krāsas, piemēram, krāsu cikls vai skaņai sekojošas krāsas, tai nenonāk. Nemainīga krāsa nonāk.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Visi faili (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profils (*{0})|*{0}</value></data>

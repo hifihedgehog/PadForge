@@ -7140,6 +7140,19 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Denne PC-en måles når motoren starter.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selv det tregeste nivået tar mer på denne PC-en, så den velger det tregeste.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Fjern tilordningen til denne kontrolleren</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Fjern tilordning for enhet</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} slutter å styre {1}, og inndataene blir tatt ut av tilordningene i denne kontrolleren.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Den styrer ingen annen kontroller, så Skjul for spill (HidHide) og Blokker tilordnede inndata (kroker) slås av for den.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Fjern tilordning</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} enheter valgt</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>og {0} til</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Skjul fra listen</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Vis i listen</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Flyttes til Skjulte-mappen nederst i listen. En skjult enhet fungerer fortsatt for kontrollerne, makroene, skriptene og opptakene sine.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skjulte</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Fjern enheter</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} enheter fjernes fra enhetslisten, og de lagrede innstillingene for dem glemmes.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Fargene sendes direkte til {0}. Skiftende farger, for eksempel fargesyklus eller farger som følger lyd, når den ikke. En farge som ikke endres, gjør det.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle filer (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

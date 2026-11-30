@@ -7140,6 +7140,19 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ini diukur waktunya saat mesin dimulai.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Bahkan level paling lambat memakai lebih banyak di PC ini, jadi PadForge memilih yang paling lambat.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Lepaskan dari kontroler ini</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Lepaskan perangkat</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} tidak akan lagi memberi input ke {1}, dan inputnya akan dikeluarkan dari pemetaan kontroler ini.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Perangkat ini tidak memberi input ke kontroler lain, jadi Sembunyikan dari game (HidHide) dan Serap input yang dipetakan (hook) dimatikan untuknya.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Lepaskan</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} perangkat dipilih</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>dan {0} lagi</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Sembunyikan dari daftar</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Tampilkan di daftar</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Dipindahkan ke bagian Tersembunyi di akhir daftar. Perangkat yang disembunyikan tetap berfungsi untuk kontroler, makro, skrip, dan rekamannya.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Tersembunyi</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Hapus perangkat</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} perangkat akan dihapus dari daftar perangkat dan pengaturan tersimpannya dilupakan.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Warna dikirim langsung ke {0}. Warna yang berubah, seperti siklus warna atau warna yang mengikuti suara, tidak sampai ke sana. Warna yang tetap sama sampai.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Semua file (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

@@ -6972,6 +6972,19 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Պրոցեսոր</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Այս համակարգչի արագությունը կչափվի մեխանիզմի գործարկման ժամանակ։</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Նույնիսկ ամենադանդաղ մակարդակն այս համակարգչում ավելի շատ է պահանջում, ուստի PadForge-ն ընտրում է ամենադանդաղը։</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Հանել այս կառավարչից</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Հանել սարքը</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0}-ը այլևս ազդանշան չի տա {1}-ին, և դրա մուտքերը կհանվեն այս կառավարչի կապակցումներից։</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Այն այլ կառավարչի ազդանշան չի տալիս, ուստի դրա համար անջատվում են Թաքցնել խաղերից (HidHide) և Սպառել կապակցված մուտքերը (կեռեր) կարգավորումները։</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Հանել</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ընտրված է {0} սարք</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>և ևս {0} սարք</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Թաքցնել ցանկից</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ցուցադրել ցանկում</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Տեղափոխվում է ցանկի վերջի Թաքցված խումբ։ Թաքցված սարքը շարունակում է աշխատել իր կառավարիչների, մակրոների, սկրիպտների և ձայնագրությունների համար։</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Թաքցված</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Հեռացնել սարքերը</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} սարք կհեռացվի սարքերի ցանկից, և դրանց պահված կարգավորումները կմոռացվեն։</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Բացառիկ լիաէկրան խաղը թաքցնում է «{0}» վահանակը։ Էկրան՝ {1}։ Գործարկեք խաղը պատուհանային կամ առանց շրջանակի ռեժիմով։</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Վահանակ ընտրված չէ։ Ընտրեք այն Պադեր բաժնում կամ ստեղծեք Նոր վահանակ կոճակով։</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Ընտրված վահանակն այլևս չկա։ Ընտրեք մեկ այլ վահանակ «Վահանակներ» բաժնում։</value></data>

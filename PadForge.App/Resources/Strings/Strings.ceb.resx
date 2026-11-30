@@ -6672,6 +6672,19 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Gisukod sa PadForge ang {1} ka kaugalingong pass niini nga PC: {2} ka microsecond matag usa, lakip ang wake, sa {0} ka logical processor. Pilion niini ang pinakapaspas nga lebel hangtod sa {3} diin kini nga mga pass mogamit og dili molapas sa {4} sa tibuok processor.</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Gisukod ang timing niini nga PC inig sugod sa engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Bisan ang pinakahinay nga lebel mogamit og labaw pa niini nga PC, busa ang pinakahinay ang pilion niini.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Kuhaa gikan niini nga controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Kuhaa ang device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Dili na padaganon sa {0} ang {1}, ug kuhaon ang mga input niini gikan sa mga mapping niini nga controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Wala na kini laing controller nga gipadagan, mao nga mapalong alang niini ang Itago gikan sa mga dula (HidHide) ug Babagi ang na-map nga mga input (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Kuhaa</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} ka device ang napili</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ug {0} pa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Itago gikan sa listahan</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ipakita sa listahan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ibalhin ngadto sa pundok nga Gitago sa katapusan sa listahan. Ang gitago nga device padayon nga molihok alang sa mga controller, macro, script ug recording niini.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Gitago</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tangtanga ang mga device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Tangtangon ang {0} ka device gikan sa listahan sa device ug kalimtan ang ilang natipig nga mga setting.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Wala ma-save sa PadForge ang plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Kalihokan {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Tingog{0}</value></data>

@@ -7115,6 +7115,19 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Deze pc wordt getimed zodra de engine start.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Zelfs het langzaamste niveau kost op deze pc meer, dus kiest het het langzaamste.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Toewijzing aan deze controller opheffen</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Toewijzing van apparaat opheffen</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} stuurt {1} niet meer aan en de invoer ervan wordt uit de toewijzingen van deze controller gehaald.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Dit apparaat stuurt geen andere controller aan, dus Verbergen voor games (HidHide) en Toegewezen invoer verbruiken (hooks) worden ervoor uitgeschakeld.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Toewijzing opheffen</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} apparaten geselecteerd</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>en {0} meer</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Verbergen in lijst</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Tonen in lijst</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Wordt verplaatst naar de groep Verborgen onderaan de lijst. Een verborgen apparaat blijft werken voor zijn controllers, macro's, scripts en opnamen.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Verborgen</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Apparaten verwijderen</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} apparaten worden uit de apparatenlijst verwijderd en hun opgeslagen instellingen worden gewist.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>De kleuren gaan rechtstreeks naar {0}. Wisselende kleuren, zoals een kleurencyclus of kleuren die het geluid volgen, komen er niet aan. Een kleur die gelijk blijft wel.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle bestanden (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profiel (*{0})|*{0}</value></data>

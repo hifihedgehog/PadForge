@@ -7012,6 +7012,19 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ಪ್ರೊಸೆಸರ್</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ಎಂಜಿನ್ ಪ್ರಾರಂಭವಾದಾಗ ಈ PC ಯ ಸಮಯ ಅಳೆಯಲಾಗುತ್ತದೆ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ಅತ್ಯಂತ ನಿಧಾನವಾದ ಮಟ್ಟವೂ ಈ PC ಯಲ್ಲಿ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ PadForge ಅತ್ಯಂತ ನಿಧಾನವಾದದ್ದನ್ನೇ ಆಯ್ಕೆಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ಈ ಕಂಟ್ರೋಲರ್‌ನಿಂದ ನಿಯೋಜನೆ ತೆಗೆಯಿರಿ</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ಸಾಧನದ ನಿಯೋಜನೆ ತೆಗೆಯಿರಿ</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ಇನ್ನು {1} ಅನ್ನು ಚಾಲನೆ ಮಾಡುವುದಿಲ್ಲ, ಮತ್ತು ಅದರ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಈ ಕಂಟ್ರೋಲರ್‌ನ ಮ್ಯಾಪಿಂಗ್‌ಗಳಿಂದ ತೆಗೆಯಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ಇದು ಬೇರೆ ಯಾವ ಕಂಟ್ರೋಲರ್ ಅನ್ನೂ ಚಾಲನೆ ಮಾಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದಕ್ಕೆ ಆಟಗಳಿಂದ ಮರೆಮಾಡಿ (HidHide) ಮತ್ತು ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ತಡೆಯಿರಿ (ಹುಕ್ಸ್) ಆಫ್ ಆಗುತ್ತವೆ.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ನಿಯೋಜನೆ ತೆಗೆಯಿರಿ</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} ಸಾಧನಗಳನ್ನು ಆರಿಸಲಾಗಿದೆ</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ಮತ್ತು ಇನ್ನಷ್ಟು: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>ಪಟ್ಟಿಯಿಂದ ಮರೆಮಾಡಿ</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>ಪಟ್ಟಿಯಲ್ಲಿ ತೋರಿಸಿ</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>ಪಟ್ಟಿಯ ಕೊನೆಯಲ್ಲಿರುವ ಮರೆಮಾಡಲಾಗಿದೆ ವಿಭಾಗಕ್ಕೆ ಸರಿಸುತ್ತದೆ. ಮರೆಮಾಡಿದ ಸಾಧನ ತನ್ನ ಕಂಟ್ರೋಲರ್‌ಗಳು, ಮ್ಯಾಕ್ರೋಗಳು, ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತದೆ.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>ಮರೆಮಾಡಲಾಗಿದೆ</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>ಸಾಧನಗಳನ್ನು ತೆಗೆದುಹಾಕಿ</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>ಸಾಧನ ಪಟ್ಟಿಯಿಂದ {0} ಸಾಧನಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ ಮತ್ತು ಅವುಗಳ ಉಳಿಸಿದ ಸೆಟ್ಟಿಂಗ್ಸ್ ಮರೆತುಹೋಗುತ್ತವೆ.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ಎಕ್ಸ್‌ಕ್ಲೂಸಿವ್ ಪೂರ್ಣ ಪರದೆಯಲ್ಲಿರುವ ಆಟ {1} ಮೇಲಿನ “{0}” ಅನ್ನು ಮರೆಮಾಡುತ್ತದೆ. ಆಟವನ್ನು ವಿಂಡೋ ಅಥವಾ ಬಾರ್ಡರ್‌ಲೆಸ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಾಯಿಸಿ.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ಯಾವುದೇ ಪ್ಯಾಡ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ. ಪ್ಯಾಡ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸ ಪ್ಯಾಡ್ ಮೂಲಕ ಒಂದನ್ನು ರಚಿಸಿ.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ಆಯ್ದ ಪ್ಯಾಡ್ ಇಲ್ಲವಾಗಿದೆ. ಪ್ಯಾಡ್‌ಗಳು ಅಡಿಯಲ್ಲಿ ಇನ್ನೊಂದನ್ನು ಆರಿಸಿ.</value></data>

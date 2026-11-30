@@ -2855,6 +2855,19 @@
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Londa ku PC eno</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC eno epimibwa ng'engine etandika.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Wadde eddaala erisinga okugenda mpola litwala okusingawo ku PC eno, n'olwekyo kirondawo erisinga okugenda mpola.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Ggyako ku controller eno</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Ggyako ekyuma</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} kijja kulekera awo okufuga {1}, era ebiyingizibwa byakyo bijja kuggibwa mu ntegeka za controller eno.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Tekifuga controller ndala yonna, n'olwekyo Kweka eri emizannyo (HidHide) ne Consume Mapped Inputs (Hooks) bijja kuzikizibwa ku kyuma kino.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Ggyako</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ebyuma ebirondeddwa: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>n'ebirala: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Kweka ku lukalala</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Laga ku lukalala</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Kiteekebwa mu kitundu Ebikwekeddwa ku nkomerero y'olukalala. Ekyuma ekikwekeddwa kikyakolera controller zaakyo, macros, scripts n'ebyakwatibwa.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ebikwekeddwa</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ggyawo ebyuma</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ebyuma {0} bijja kuggibwa ku lukalala lw'ebyuma, era ensengeka zaabyo ezaaterekebwa zijja kwerabirwa.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge teyasobodde kutereka Ekisanduuko kya Plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ebikoleddwa {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Amaloboozi{0}</value></data>

@@ -6115,6 +6115,19 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesa</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PadForge i taemem PC ia taem enjin i stat.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Nating level we i slo olgeta i tekem moa long PC ia, ale i jusum hemia we i slo olgeta.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Katem asaen long kontrola ia</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Katem asaen blong divaes</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Bambae {0} i no moa givim input long {1}, mo ol input blong hem bambae i aot long ol map blong kontrola ia.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Hem i no givim input long eni narafala kontrola, ale Haedem long ol gem (HidHide) mo Blokem ol input we oli map (Hooks) bambae oli of blong hem.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Katem asaen</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Divaes we yu jusum: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>mo {0} moa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Haedem long lis</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Soem long lis</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>I go long seksen I Haed long en blong lis. Wan divaes we i haed i stap wok yet long ol kontrola, makro, skript mo rekoding blong hem.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>I Haed</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tekemaot ol divaes</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Bambae {0} divaes i aot long lis blong divaes, mo ol seting blong olgeta we i sevem bambae i lus.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge i no save seivem kit blong plagin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Wok {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Saon{0}</value></data>

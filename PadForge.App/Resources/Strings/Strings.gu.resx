@@ -7031,6 +7031,19 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>પ્રોસેસર</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>એન્જિન શરૂ થાય ત્યારે આ PC નો સમય માપવામાં આવે છે.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>સૌથી ધીમું સ્તર પણ આ PC પર વધુ લે છે, તેથી તે સૌથી ધીમું સ્તર પસંદ કરે છે.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>આ કંટ્રોલરથી અનઅસાઇન કરો</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ઉપકરણ અનઅસાઇન કરો</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} હવે {1} ને ચલાવશે નહીં, અને તેના ઇનપુટ આ કંટ્રોલરના મેપિંગમાંથી દૂર કરવામાં આવશે.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>તે બીજા કોઈ કંટ્રોલરને ચલાવતું નથી, તેથી તેના માટે રમતોથી છુપાવો (HidHide) અને મેપ કરેલા ઇનપુટ અવરોધો (હૂક્સ) બંધ થઈ જશે.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>અનઅસાઇન કરો</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} ઉપકરણો પસંદ કર્યા</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>વધુ {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>યાદીમાંથી છુપાવો</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>યાદીમાં બતાવો</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>યાદીના અંતે છુપાવેલા વિભાગમાં ખસેડે છે. છુપાવેલું ઉપકરણ તેના કંટ્રોલર, મેક્રો, સ્ક્રિપ્ટ અને રેકોર્ડિંગ માટે કામ કરતું રહે છે.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>છુપાવેલા</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>ઉપકરણો દૂર કરો</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} ઉપકરણોને ઉપકરણ યાદીમાંથી દૂર કરવામાં આવશે અને તેમના સાચવેલા સેટિંગ્સ ભૂલી જવામાં આવશે.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>એક્સક્લૂઝિવ ફુલ સ્ક્રીનમાં ગેમ {1} પર “{0}” છુપાવી દે છે. ગેમને વિન્ડો અથવા બૉર્ડરલેસ મોડમાં ચલાવો.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>કોઈ પૅડ પસંદ કર્યું નથી. Pads હેઠળ એક પસંદ કરો અથવા નવું પૅડમાંથી બનાવો.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>પસંદ કરેલું પેડ હવે નથી. પેડ્સ હેઠળ બીજું પસંદ કરો.</value></data>

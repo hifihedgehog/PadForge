@@ -7095,6 +7095,19 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>プロセッサ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>この PC はエンジンの開始時に計測されます。</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>最も遅いレベルでも、この PC では処理時間がそれを上回るため、最も遅いレベルを選びます。</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>このコントローラーから割り当てを外す</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>デバイスの割り当てを解除</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} は {1} の入力元ではなくなり、その入力はこのコントローラーのマッピングから外されます。</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>このデバイスは他のコントローラーの入力元ではないため、ゲームから隠す (HidHide) とマッピング済み入力を消費する (フック) はオフになります。</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>割り当て解除</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} 台のデバイスを選択中</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ほか {0} 台</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>一覧から隠す</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>一覧に表示</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>リスト末尾の「非表示」にまとめます。非表示のデバイスも、コントローラー、マクロ、スクリプト、録画では引き続き使われます。</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>非表示</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>デバイスを削除</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} 台のデバイスはデバイス一覧から削除され、保存された設定も破棄されます。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>色は {0} に直接送られます。カラーサイクルや音に追従する色のような変化する色は届きません。変化しない色は届きます。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>すべてのファイル (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge プロファイル (*{0})|*{0}</value></data>

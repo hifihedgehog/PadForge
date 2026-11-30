@@ -7216,4 +7216,17 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Ind</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PadForge genedia PC hen ir i noriod iesta.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ilphen bâd naba am vi PC hen, i bâd rochaug eithro, a cîl i bâd rochaug.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Dannodo o maethas hen</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Dannodo carf</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} postatha maethad {1}, a i minnad în dannodatha o theinais i vaethas hen.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ú-maetha maethas egel, an sen Tobla o telias (HidHide) a Posto minnad sestannen (gamp) lorn an hon.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Dannodo</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Cerf cilin: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>a {0} am</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Tobla o narth</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Tana vi narth</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Northa na Toblannen vi methed i narth. Carf toblannen maetha eno i vaethais în, a i garthais, i theithais a i teithad henna hon.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Toblannen</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Haedo cerf</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} cerf haedathar o narth i cherf, a i gilith haudhannen în líthathar.</value></data>
 </root>

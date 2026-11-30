@@ -7140,6 +7140,19 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Den här datorn tidmäts när motorn startar.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Även den långsammaste nivån tar mer på den här datorn, så PadForge väljer den långsammaste.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Ta bort tilldelningen från den här handkontrollen</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Ta bort tilldelning</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} slutar styra {1}, och dess inmatningar tas bort från den här handkontrollens mappningar.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Den styr ingen annan handkontroll, så Dölj för spel (HidHide) och Fånga upp mappade inmatningar (hookar) stängs av för den.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Ta bort tilldelning</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Valda enheter: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>och {0} till</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Dölj från lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Visa i lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Flyttas till den dolda gruppen i slutet av listan. En dold enhet fortsätter fungera för sina handkontroller, makron, skript och inspelningar.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Dolda</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ta bort enheter</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Antal enheter som tas bort från enhetslistan och vars sparade inställningar glöms: {0}.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Färgerna skickas direkt till {0}. Färger som ändras, till exempel en färgcykel eller färger som följer ljud, når inte fram. En färg som förblir densamma gör det.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alla filer (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

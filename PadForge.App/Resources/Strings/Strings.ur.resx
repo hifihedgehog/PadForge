@@ -7140,6 +7140,19 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پروسیسر</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>انجن شروع ہونے پر اس PC کی پیمائش کی جائے گی۔</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>سب سے سست سطح بھی اس PC پر زیادہ لیتی ہے، اس لیے یہ سب سے سست سطح چنتا ہے۔</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>اس کنٹرولر سے تفویض ختم کریں</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>آلے کی تفویض ختم کریں</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} اب {1} کو ان پٹ نہیں دے گا، اور اس کے ان پٹس اس کنٹرولر کی میپنگز سے ہٹا دیے جائیں گے۔</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>یہ کسی اور کنٹرولر کو ان پٹ نہیں دیتا، اس لیے اس کے لیے گیمز سے چھپائیں (HidHide) اور میپ شدہ ان پٹ روک لیں (ہکس) بند ہو جائیں گے۔</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>تفویض ختم کریں</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>منتخب آلات: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>اور مزید: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>فہرست سے چھپائیں</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>فہرست میں دکھائیں</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>فہرست کے آخر میں چھپے ہوئے حصے میں منتقل کرتا ہے۔ چھپا ہوا آلہ اپنے کنٹرولرز، میکروز، اسکرپٹس اور ریکارڈنگز کے لیے کام کرتا رہتا ہے۔</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>چھپے ہوئے</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>آلات ہٹائیں</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>آلات کی تعداد {0}: انہیں آلات کی فہرست سے ہٹا دیا جائے گا اور ان کی محفوظ ترتیبات مٹا دی جائیں گی۔</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>رنگ سیدھے {0} کو جاتے ہیں۔ بدلتے رنگ، جیسے رنگوں کا چکر یا آواز کے ساتھ چلنے والے رنگ، اس تک نہیں پہنچتے۔ جو رنگ ایک جیسا رہے وہ پہنچتا ہے۔</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>تمام فائلیں (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge پروفائل (*{0})|*{0}</value></data>

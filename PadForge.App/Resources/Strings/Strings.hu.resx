@@ -7140,6 +7140,19 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processzor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ez a számítógép a bemeneti motor indulásakor lesz lemérve.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Még a leglassabb szint is többet vesz igénybe ezen a számítógépen, ezért a leglassabbat választja.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Hozzárendelés megszüntetése ettől a kontrollertől</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Eszköz hozzárendelésének megszüntetése</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nem ad többé bemenetet ide: {1}, és a bemenetei kikerülnek a kontroller leképezéseiből.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Más kontrollernek nem ad bemenetet, ezért az Elrejtés a játékok elől (HidHide) és a Hozzárendelt bemenetek elnyelése (hookok) kikapcsol ennél az eszköznél.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Hozzárendelés megszüntetése</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} eszköz kiválasztva</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>és még {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Elrejtés a listából</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Megjelenítés a listában</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Áthelyezi a lista végén lévő Rejtett csoportba. Az elrejtett eszköz továbbra is működik a kontrollereihez, makrókhoz, szkriptekhez és felvételekhez.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Rejtett</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Eszközök eltávolítása</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} eszköz törlődik az eszközlistáról, és a mentett beállításaik elvesznek.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>A színek közvetlenül ide jutnak: {0}. A változó színek, például a színváltás vagy a hangot követő színek nem jutnak el hozzá. Az állandó szín igen.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Minden fájl (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

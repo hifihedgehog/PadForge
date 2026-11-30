@@ -4320,4 +4320,17 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Hapana mudziyo</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Marongero</value></data>
   <data name="Settings_Group_Drivers" xml:space="preserve"><value>Madhiraivha</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Sunungura pakontiroura iyi</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Sunungura mudziyo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ichamira kudzora {1}, uye zvinopinda zvayo zvichabviswa pamepu dzekontiroura iyi.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Haidzori imwe kontiroura, saka Viga pamitambo (HidHide) uye Consume Mapped Inputs (Hooks) zvichadzimwa pairi.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Sunungura</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Midziyo yasarudzwa: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>nemimwe: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Viga parondedzero</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ratidza parondedzero</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Inoenda kuboka rinonzi Zvakavigwa pamagumo erondedzero. Mudziyo wakavigwa unoramba uchishanda nekontiroura dzawo, macro, masikiripiti nezvakarekodwa.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zvakavigwa</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Bvisa midziyo</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Midziyo {0} ichabviswa parondedzero yemidziyo uye masetingi ayo akachengetwa achakanganwika.</value></data>
 </root>

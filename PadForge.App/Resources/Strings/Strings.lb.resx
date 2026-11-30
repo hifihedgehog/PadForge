@@ -6991,6 +6991,19 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dëse PC gëtt gemooss, wann d'Engine gestart gëtt.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Souguer de luessten Niveau brauch op dësem PC méi, dofir wielt et de luessten.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Zouweisung zu dësem Controller ophiewen</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Zouweisung vum Apparat ophiewen</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} steiert {1} net méi, a seng Agaben ginn aus den Zouuerdnunge vun dësem Controller erausgeholl.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Hie steiert keen anere Controller, dofir ginn Virun Spiller verstoppen (HidHide) an Zougeuerdnet Agabe blockéieren (Hooks) fir hien ausgeschalt.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Zouweisung ophiewen</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} Apparater ausgewielt</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>an nach {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Aus der Lëscht verstoppen</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>An der Lëscht weisen</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Kënnt an de Beräich Verstoppt um Enn vun der Lëscht. E verstoppten Apparat schafft weider fir seng Controller, Makroen, Skripter an Opnamen.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Verstoppt</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Apparater ewechhuelen</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} Apparater ginn aus der Apparatlëscht ewechgeholl an hir gespäichert Astellunge ginn vergiess.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>E Spill am exklusive Vollbild verstoppt „{0}“ op {1}. Loosst d'Spill an enger Fënster oder randlos lafen.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kee Pad ass ausgewielt. Wielt eent ënner „Pads“ aus, oder maacht eent mat „Neit Pad“.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>De gewielte Pad ass net méi do. Wielt en aneren ënner Pads.</value></data>

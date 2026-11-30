@@ -7140,6 +7140,19 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процесор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Овој компјутер се мери кога моторот ќе стартува.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Дури и најбавното ниво зема повеќе на овој компјутер, па го избира најбавното.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Одземи од овој контролер</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Одземи уред</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} повеќе нема да управува со {1}, а неговите влезови ќе бидат отстранети од мапирањата на овој контролер.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Не управува со ниеден друг контролер, па Скриј од игрите (HidHide) и Блокирај мапирани влезови (куки) се исклучуваат за него.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Одземи</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} избрани уреди</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>и уште {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Скриј од списокот</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Прикажи во списокот</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Се преместува во групата Скриени на крајот од списокот. Скриен уред продолжува да работи за своите контролери, макра, скрипти и снимања.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Скриени</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Отстрани уреди</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} уреди ќе бидат отстранети од списокот со уреди, а нивните зачувани поставки ќе бидат заборавени.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Боите одат директно до {0}. Променливите бои, како циклус на бои или бои што го следат звукот, не стигнуваат до него. Боја што останува иста стигнува.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Сите датотеки (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профил на PadForge (*{0})|*{0}</value></data>

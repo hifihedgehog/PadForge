@@ -5074,6 +5074,19 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Ìwọ̀n</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>A máa ń wọn àkókò PC yìí nígbà tí ẹ́ńjìnnì bá bẹ̀rẹ̀.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Kódà ìpele tí ó lọ́ra jù ń gba jù bẹ́ẹ̀ lọ lórí PC yìí, nítorí náà ó ń yan èyí tí ó lọ́ra jù.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Tú u sílẹ̀ lára ẹ̀rọ ìdarí yìí</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Tú ẹ̀rọ sílẹ̀</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} kò ní darí {1} mọ́, a ó sì yọ àwọn ìtẹ̀wọlé rẹ̀ kúrò nínú àwọn ìsopọ̀ ẹ̀rọ ìdarí yìí.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Kò darí ẹ̀rọ ìdarí míràn, nítorí náà a ó pa Fi pamọ́ fún àwọn eré (HidHide) àti Consume Mapped Inputs (Hooks) fún un.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Tú sílẹ̀</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ẹ̀rọ tí a yàn: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>àti {0} míràn</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fi pamọ́ kúrò nínú àkójọ</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Fi hàn nínú àkójọ</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ó ń lọ sí abala A fi pamọ́ ní ìparí àkójọ. Ẹ̀rọ tí a fi pamọ́ ń bá a lọ láti ṣiṣẹ́ fún àwọn ẹ̀rọ ìdarí rẹ̀, àwọn macro, àwọn script àti àwọn ìgbàsílẹ̀.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>A fi pamọ́</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yọ àwọn ẹ̀rọ kúrò</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>A máa yọ àwọn ẹ̀rọ {0} kúrò nínú àkójọ ẹ̀rọ, a sì máa gbàgbé ètò wọn tí a fi pamọ́.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge kò lè fi àpò irinṣẹ́ ohun ìfikún pamọ́.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Àwọn ìṣe {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Àwọn ohùn{0}</value></data>

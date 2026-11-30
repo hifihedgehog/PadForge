@@ -7011,6 +7011,19 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ប្រូសេស្ស័រ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>កុំព្យូទ័រនេះត្រូវបានវាស់ពេល នៅពេលម៉ាស៊ីនចាប់ផ្ដើម។</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>សូម្បីតែកម្រិតយឺតបំផុត ក៏ប្រើច្រើនជាងនេះនៅលើកុំព្យូទ័រនេះដែរ ដូច្នេះវាជ្រើសកម្រិតយឺតបំផុត។</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ដកការចាត់តាំងចេញពីឧបករណ៍បញ្ជានេះ</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ដកការចាត់តាំងឧបករណ៍</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} នឹងឈប់បញ្ចូលទៅ {1} ហើយការបញ្ចូលរបស់វានឹងត្រូវដកចេញពីការម៉ាបរបស់ឧបករណ៍បញ្ជានេះ។</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>វាមិនបញ្ចូលទៅឧបករណ៍បញ្ជាផ្សេងទៀតទេ ដូច្នេះ លាក់ពីហ្គេម (HidHide) និង ទប់ការបញ្ចូលដែលបានម៉ាប (Hooks) នឹងបិទសម្រាប់វា។</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ដកការចាត់តាំង</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>បានជ្រើសឧបករណ៍ចំនួន {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>និង {0} ទៀត</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>លាក់ពីបញ្ជី</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>បង្ហាញក្នុងបញ្ជី</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>ផ្លាស់ទីទៅផ្នែក បានលាក់ នៅចុងបញ្ជី។ ឧបករណ៍ដែលបានលាក់នៅតែដំណើរការសម្រាប់ឧបករណ៍បញ្ជា ម៉ាក្រូ ស្គ្រីប និងការថតរបស់វា។</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>បានលាក់</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>លុបឧបករណ៍ទាំងនេះ</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>ឧបករណ៍ចំនួន {0} នឹងត្រូវលុបចេញពីបញ្ជីឧបករណ៍ ហើយការកំណត់ដែលបានរក្សាទុករបស់វានឹងត្រូវបំភ្លេចចោល។</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ហ្គេមក្នុងរបៀបពេញអេក្រង់ផ្ដាច់មុខលាក់ «{0}» នៅលើ {1}។ សូមដំណើរការហ្គេមក្នុងបង្អួច ឬគ្មានស៊ុម។</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>មិនទាន់បានជ្រើសផ្ទាំងបញ្ជាទេ។ ជ្រើសមួយនៅក្រោម «ហ្គេមផេត» ឬបង្កើតមួយដោយ «ផ្ទាំងបញ្ជាថ្មី»។</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ផេតដែលបានជ្រើសរើសលែងមានហើយ។ ជ្រើសរើសផេតផ្សេងទៀតនៅក្រោម «ផេត»។</value></data>

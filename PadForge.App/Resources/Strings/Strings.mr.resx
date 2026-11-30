@@ -7022,6 +7022,19 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>प्रोसेसर</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>इंजिन सुरू होताना या PC ची वेळ मोजली जाईल.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>या PC वर सर्वात संथ स्तरालाही जास्त लागते, म्हणून PadForge सर्वात संथ स्तर निवडते.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>या कंट्रोलरवरून नेमणूक काढा</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>डिव्हाइसची नेमणूक काढा</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} आता {1} साठी इनपुट देणार नाही आणि त्याचे इनपुट या कंट्रोलरच्या मॅपिंगमधून काढले जातील.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>हे डिव्हाइस इतर कोणताही कंट्रोलर चालवत नाही, म्हणून त्यासाठी गेम्सपासून लपवा (HidHide) आणि मॅप केलेले इनपुट वापरून टाका (हूक्स) बंद होतील.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>नेमणूक काढा</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} डिव्हाइस निवडली</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>आणि आणखी {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>यादीतून लपवा</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>यादीत दाखवा</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>यादीच्या शेवटी लपवलेली या विभागात हलवते. लपवलेले डिव्हाइस त्याचे कंट्रोलर, मॅक्रो, स्क्रिप्ट आणि रेकॉर्डिंगसाठी काम करत राहते.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>लपवलेली</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>डिव्हाइसेस काढा</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} डिव्हाइस यादीतून काढली जातील आणि त्यांची जतन केलेली सेटिंग्ज विसरली जातील.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>एक्सक्लूसिव्ह फुल स्क्रीनमधील गेम {1} वरील “{0}” लपवतो. गेम विंडो किंवा बॉर्डरलेस मोडमध्ये चालवा.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>कोणताही पॅड निवडलेला नाही. Pads मधून एक निवडा किंवा नवीन पॅड वापरून एक बनवा.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>निवडलेला पॅड आता नाही. पॅड अंतर्गत दुसरा निवडा.</value></data>

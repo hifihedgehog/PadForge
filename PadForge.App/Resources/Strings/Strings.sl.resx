@@ -7140,6 +7140,19 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ta računalnik se izmeri ob zagonu mehanizma.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Že najpočasnejša raven na tem računalniku zahteva več, zato izbere najpočasnejšo.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Razveljavi dodelitev temu krmilniku</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Razveljavi dodelitev naprave</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Naprava {0} ne bo več dajala vhoda za {1}, njeni vnosi pa bodo odstranjeni iz preslikav tega krmilnika.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ne daje vhoda nobenemu drugemu krmilniku, zato se zanjo izklopita Skrij pred igrami (HidHide) in Zadrži preslikane vnose (kljuke).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Razveljavi dodelitev</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Izbrane naprave: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>in še naprav: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Skrij s seznama</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Pokaži na seznamu</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Premakne v razdelek Skrito na koncu seznama. Skrita naprava še naprej deluje za svoje krmilnike, makre, skripte in posnetke.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skrito</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Odstrani naprave</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Odstranjenih bo naprav: {0}, njihove shranjene nastavitve pa bodo pozabljene.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Barve gredo neposredno na {0}. Spreminjajoče se barve, na primer kroženje barv ali barve, ki sledijo zvoku, ne dosežejo naprave. Barva, ki ostane enaka, jo doseže.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Vse datoteke (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

@@ -2483,4 +2483,17 @@
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Kenkan</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Sesa nhyehyɛe</value></data>
   <data name="Extras_Automation_SaveLibrary" xml:space="preserve"><value>Kora library bi…</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Tete fi controller yi ho</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Tete device fi ho</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} renka {1} bio, na wɔbɛyi ne inputs afi controller yi mappings no mu.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ɛnka controller foforo biara, enti Sie fi games ho (HidHide) ne Consume Mapped Inputs (Hooks) bɛdum ama no.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Tete fi ho</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Devices a wɔapaw: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ne {0} bio</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Sie fi list no mu</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Da adi wɔ list no mu</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ɛkɔ Wɔasie kuw no mu wɔ list no awiei. Device a wɔasie no kɔ so yɛ adwuma ma ne controllers, macros, scripts ne recordings.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Wɔasie</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yi devices</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Wɔbɛyi devices {0} ne wɔn nhyehyɛe a wɔakora afi device list no mu.</value></data>
 </root>

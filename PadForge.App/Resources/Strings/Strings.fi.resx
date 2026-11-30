@@ -7140,6 +7140,19 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Suoritin</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Tämä tietokone ajoitetaan, kun moottori käynnistyy.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Hitainkin taso vie tällä tietokoneella enemmän, joten PadForge valitsee hitaimman tason.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Irrota tästä ohjaimesta</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Irrota laite</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} lakkaa syöttämästä ohjainta {1}, ja sen syötteet poistetaan tämän ohjaimen määrityksistä.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Se ei syötä muita ohjaimia, joten Piilota peleiltä (HidHide) ja Estä määritetyt syötteet (koukut) kytkeytyvät sen osalta pois päältä.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Irrota</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} laitetta valittuna</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ja {0} muuta</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Piilota luettelosta</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Näytä luettelossa</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Siirtää laitteen luettelon lopussa olevaan ryhmään Piilotettu. Piilotettu laite toimii edelleen ohjaimilleen, makroilleen, skripteilleen ja tallenteilleen.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Piilotettu</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Poista laitteet</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} laitetta poistetaan laiteluettelosta, ja niiden tallennetut asetukset unohdetaan.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Värit lähetetään suoraan laitteeseen {0}. Muuttuvat värit, kuten värikierto tai ääntä seuraavat värit, eivät pääse perille. Muuttumaton väri pääsee.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Kaikki tiedostot (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profiili (*{0})|*{0}</value></data>

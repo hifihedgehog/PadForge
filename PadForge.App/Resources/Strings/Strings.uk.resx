@@ -7011,6 +7011,19 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процесор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Цей ПК буде виміряно, коли рушій запуститься.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Навіть найповільніший рівень на цьому ПК займає більше, тому вибирається найповільніший.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Зняти призначення з цього контролера</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Зняти призначення пристрою</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} більше не передаватиме вхід на {1}, а його входи буде вилучено з прив'язок цього контролера.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Він не передає вхід на інші контролери, тому для нього буде вимкнено Приховати від ігор (HidHide) і Поглинати прив'язані входи (перехоплення).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Зняти призначення</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Вибрано пристроїв: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>і ще: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Приховати зі списку</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Показати у списку</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Переміщує до розділу «Приховані» в кінці списку. Прихований пристрій і далі працює для своїх контролерів, макросів, скриптів і записів.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Приховані</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Вилучити пристрої</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Пристроїв буде вилучено зі списку пристроїв: {0}, а їхні збережені налаштування буде забуто.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Гра в ексклюзивному повноекранному режимі ховає «{0}», дисплей: {1}. Запустіть гру у віконному або безрамковому режимі.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад не вибрано. Виберіть його в розділі «Геймпади» або створіть кнопкою Новий пад.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Вибраного пада більше немає. Виберіть інший у розділі «Пади».</value></data>

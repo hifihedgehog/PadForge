@@ -7140,6 +7140,19 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پردازنده</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>این رایانه هنگام شروع به کار موتور زمان‌سنجی می‌شود.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>حتی کندترین سطح در این رایانه بیشتر از آن می‌گیرد، برای همین PadForge کندترین سطح را انتخاب می‌کند.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>لغو اختصاص از این کنترلر</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>لغو اختصاص دستگاه</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} دیگر {1} را هدایت نمی‌کند و ورودی‌هایش از نگاشت‌های این کنترلر برداشته می‌شود.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>این دستگاه کنترلر دیگری را هدایت نمی‌کند، پس پنهان کردن از بازی‌ها (HidHide) و مصرف ورودی‌های نگاشت‌شده (هوک‌ها) برای آن خاموش می‌شود.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>لغو اختصاص</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} دستگاه انتخاب شد</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>و {0} دستگاه دیگر</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>پنهان کردن از فهرست</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>نمایش در فهرست</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>به بخش پنهان در انتهای فهرست منتقل می‌شود. دستگاه پنهان‌شده برای کنترلرها، ماکروها، اسکریپت‌ها و ضبط‌های خود همچنان کار می‌کند.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>پنهان</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>برداشتن دستگاه‌ها</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} دستگاه از فهرست دستگاه‌ها برداشته و تنظیمات ذخیره‌شده آن‌ها فراموش می‌شود.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>رنگ‌ها مستقیماً به {0} می‌روند. رنگ‌های متغیر، مانند چرخش رنگ یا رنگ‌هایی که صدا را دنبال می‌کنند، به آن نمی‌رسند. رنگ ثابت می‌رسد.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>همه فایل‌ها (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>پروفایل PadForge (*{0})|*{0}</value></data>

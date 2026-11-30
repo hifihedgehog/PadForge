@@ -7089,6 +7089,19 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Este PC é medido quando o mecanismo inicia.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Mesmo o nível mais lento exige mais neste PC, então ele escolhe o mais lento.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Desatribuir deste controle</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Desatribuir Dispositivo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} deixará de controlar {1}, e suas entradas serão retiradas dos mapeamentos deste controle.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ele não controla nenhum outro controle, então Ocultar dos Jogos (HidHide) e Consumir Entradas Mapeadas (Hooks) serão desativados para ele.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Desatribuir</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Dispositivos selecionados: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>mais: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ocultar da Lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Mostrar na Lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Move para a seção Ocultos no fim da lista. Um dispositivo oculto continua funcionando para seus controles, macros, scripts e gravações.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ocultos</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Remover Dispositivos</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Dispositivos a remover: {0}. Eles serão removidos da lista de dispositivos e suas configurações salvas serão descartadas.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>As cores vão direto para {0}. Cores que mudam, como um ciclo de cores ou cores que seguem o som, não chegam a ele. Uma cor que fica igual chega.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Todos os Arquivos (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Perfil do PadForge (*{0})|*{0}</value></data>

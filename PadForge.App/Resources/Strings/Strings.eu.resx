@@ -7005,6 +7005,19 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozesadorea</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC hau motorra abiatzean neurtzen da.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Maila motelenak ere gehiago hartzen du PC honetan, beraz motelena hautatzen du.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Kendu esleipena kontrolagailu honetatik</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Kendu gailuaren esleipena</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ez da gehiago sarrera-iturri izango hemen: {1}, eta haren sarrerak kontrolagailu honen mapaketetatik kenduko dira.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ez du beste kontrolagailurik gidatzen, beraz Ezkutatu jokoetatik (HidHide) eta Kontsumitu esleitutako sarrerak (kakoak) desaktibatu egingo dira haren kasuan.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Kendu esleipena</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} gailu hautatuta</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>eta beste {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ezkutatu zerrendatik</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Erakutsi zerrendan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Zerrendaren amaierako Ezkutuan atalera eramaten du. Ezkutatutako gailuak funtzionatzen jarraitzen du bere kontrolagailuentzat, makroentzat, scriptentzat eta grabaketentzat.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ezkutuan</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kendu gailuak</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} gailu gailu-zerrendatik kenduko dira, eta gordetako ezarpenak ahaztu egingo dira.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Pantaila oso esklusiboko jokoek “{0}” ezkutatzen dute ({1}). Exekutatu jokoa leiho moduan edo ertzik gabe.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ez dago padik hautatuta. Hautatu bat Pads atalean, edo sortu bat Pad berria botoiarekin.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Aukeratutako panela ez dago jada. Aukeratu beste bat Panelak atalean.</value></data>

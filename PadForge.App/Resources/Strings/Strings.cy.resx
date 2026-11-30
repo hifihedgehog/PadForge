@@ -7024,6 +7024,19 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesydd</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Amserir y PC hwn pan fydd yr injan yn cychwyn.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Mae hyd yn oed y lefel arafaf yn cymryd mwy ar y PC hwn, felly mae'n dewis yr arafaf.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Dadneilltuo o'r rheolydd hwn</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Dadneilltuo Dyfais</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Ni fydd {0} yn rhoi mewnbwn i {1} mwyach, a thynnir mewnbynnau'r ddyfais o fapiadau'r rheolydd hwn.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Nid yw'n rhoi mewnbwn i unrhyw reolydd arall, felly caiff Cuddio rhag Gemau (HidHide) ac Atal Mewnbynnau wedi'u Mapio (Bachau) eu diffodd ar ei gyfer.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Dadneilltuo</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Dyfeisiau wedi'u dewis: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ac eraill: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Cuddio o'r Rhestr</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Dangos yn y Rhestr</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Yn symud i'r grŵp Wedi'u Cuddio ar ddiwedd y rhestr. Mae dyfais guddiedig yn dal i weithio i'w rheolyddion, macros, sgriptiau a recordiadau.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Wedi'u Cuddio</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tynnu Dyfeisiau</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Caiff y dyfeisiau eu tynnu o'r rhestr dyfeisiau ac anghofir eu gosodiadau cadw. Nifer: {0}.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mae gêm sgrin lawn neilltuedig yn cuddio “{0}” ar {1}. Rhedwch y gêm mewn ffenestr neu heb ymyl.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nid oes pad wedi'i ddewis. Dewiswch un o dan Pads, neu gwnewch un gyda Pad Newydd.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Mae'r pad a ddewiswyd wedi mynd. Dewiswch un arall o dan Pads.</value></data>

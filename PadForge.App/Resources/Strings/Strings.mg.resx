@@ -5946,6 +5946,19 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processeur</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Refesina ity PC ity rehefa manomboka ny motera.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Na ny ambaratonga miadana indrindra aza mandany bebe kokoa eto amin'ity PC ity, ka ny miadana indrindra no fidiany.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Alao amin'ity contrôleur ity</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Alao ny fitaovana</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Tsy hitondra ny {1} intsony ny {0}, ary halana amin'ny mapping an'ity contrôleur ity ny fampidirany.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Tsy mitondra contrôleur hafa izy, ka hovonoina ho azy ny Afeno amin'ny lalao (HidHide) sy ny Sakano ny fampidirana voa-mapping (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Alao</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Fitaovana voafidy: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>sy {0} hafa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Afeno amin'ny lisitra</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Asehoy ao amin'ny lisitra</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Afindra any amin'ny vondrona Miafina eo amin'ny faran'ny lisitra. Mbola mandeha ho an'ny contrôleur, macro, script ary fandraketana azy ny fitaovana miafina.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Miafina</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Esory ireo fitaovana</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Hesorina ao amin'ny lisitry ny fitaovana ireo fitaovana {0} ary hadino ny fikirakirana voatahiriny.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Tsy afaka nitahiry ny kitapo plugin ny PadForge.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Hetsika {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Feo{0}</value></data>

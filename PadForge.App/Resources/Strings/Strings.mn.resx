@@ -7009,6 +7009,19 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Хөдөлгүүр эхлэхэд энэ компьютерийг хэмжинэ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Энэ компьютер дээр хамгийн удаан түвшин ч үүнээс илүүг эзэлдэг тул PadForge хамгийн удааныг нь сонгодог.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Энэ контроллероос салгах</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Төхөөрөмж салгах</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} цаашид {1} контроллерт оролт өгөхгүй бөгөөд түүний оролтууд энэ контроллерын оноолтоос хасагдана.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Энэ төхөөрөмж өөр ямар ч контроллерт оролт өгөхгүй тул түүний хувьд “Тоглоомоос нуух (HidHide)” болон “Оноосон оролтыг шингээх (дэгээ)” унтарна.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Салгах</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} төхөөрөмж сонгосон</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>болон өөр {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Жагсаалтаас нуух</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Жагсаалтад харуулах</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Жагсаалтын төгсгөл дэх “Нуугдсан” хэсэг рүү шилжинэ. Нуугдсан төхөөрөмж өөрийн контроллер, макро, скрипт, бичлэгүүдэд үргэлжлүүлэн ажиллана.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Нуугдсан</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Төхөөрөмжүүдийг хасах</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} төхөөрөмж төхөөрөмжийн жагсаалтаас хасагдаж, тэдгээрийн хадгалсан тохиргоо устгагдана.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Онцгой бүтэн дэлгэцийн горимтой тоглоом {1} дээрх “{0}” падыг нуудаг. Тоглоомоо цонхон эсвэл хүрээгүй горимоор ажиллуулна уу.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад сонгоогүй байна. Геймпадууд хэсгээс нэгийг сонгох эсвэл Шинэ пад товчоор шинээр үүсгэнэ үү.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Сонгосон самбар алга болсон. Самбарууд хэсгээс өөр нэгийг сонгоно уу.</value></data>

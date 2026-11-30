@@ -7140,6 +7140,19 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Acest PC este măsurat când pornește motorul.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Chiar și cel mai lent nivel cere mai mult pe acest PC, așa că se alege cel mai lent nivel.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Anulează atribuirea de la acest controler</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Anulare atribuire dispozitiv</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nu va mai controla {1}, iar intrările sale vor fi scoase din mapările acestui controler.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Nu controlează niciun alt controler, deci Ascundere față de jocuri (HidHide) și Blocare intrări mapate (interceptări) se dezactivează pentru el.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Anulare atribuire</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Dispozitive selectate: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>și încă {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ascundere din listă</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Afișare în listă</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Se mută în secțiunea Ascunse de la sfârșitul listei. Un dispozitiv ascuns continuă să funcționeze pentru controlerele, macrocomenzile, scripturile și înregistrările sale.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ascunse</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Eliminare dispozitive</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Din lista de dispozitive vor fi eliminate dispozitivele selectate ({0}), iar setările lor salvate vor fi șterse.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Culorile ajung direct la {0}. Culorile care se schimbă, cum ar fi un ciclu de culori sau culorile care urmează sunetul, nu ajung la el. O culoare fixă ajunge.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Toate fișierele (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

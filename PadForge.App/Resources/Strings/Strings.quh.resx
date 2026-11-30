@@ -5047,4 +5047,17 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Padta t'ikray</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Mana dispositivo kanchu</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Allinchaykuna</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Kay controlpi asignayninta qichuy</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Dispositivopa asignayninta qichuy</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nisqaqa manaña {1} nisqata kamachinqachu, inputninkunataq kay controlpa mapeoninkunamanta qichusqa kanqa.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Manaña huk controlta kamachinchu, chayrayku Pukllaykunamanta pakay (HidHide), Consume Mapped Inputs (Hooks) ima paypaq wañuchisqa kanqa.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Asignayta qichuy</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} dispositivo akllasqa</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>{0} astawantaq</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Listamanta pakay</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Listapi rikuchiy</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Listapa tukukuyninpi kaq Pakasqa t'aqaman rin. Pakasqa dispositivoqa controlninkunapaq, macrokunapaq, scriptkunapaq, grabacionkunapaqpas llamk'ashallanpuni.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Pakasqa</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Dispositivokunata urquy</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositivo dispositivokunapa listanmanta urqusqa kanqa, waqaychasqa allinchayninkunataq qunqasqa kanqa.</value></data>
 </root>

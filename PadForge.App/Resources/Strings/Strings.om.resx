@@ -4481,4 +4481,17 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Hamma Opens With qabametti baafata bana, yeroo tuqiinsi sun gadhiifamu immoo cufa.</value></data>
   <data name="Menu_OpenPress_Hold_Desc" xml:space="preserve"><value>Yeroo Opens With hamma yeroo qabachuu qabamu baafata bana ykn cufa. Tuqiinsi gabaabaan homaa hin hojjetu.</value></data>
   <data name="Menu_OpenPress_Short_Desc" xml:space="preserve"><value>Yeroo Opens With yeroo qabachuu dura gadhiifamu baafata bana ykn cufa. Tuqiinsi dheeraan homaa hin hojjetu.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Kontirolaa kana irraa ramaddii kaasi</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Ramaddii meeshaa kaasi</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} madda galtee {1} ta'uu ni dhiisa, galteewwan isaas walqabsiisota kontirolaa kanaa keessaa ni baafamu.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Kontirolaa biraa kamiifuu madda galtee miti, kanaafuu Taphoota irraa dhoksi (HidHide) fi Consume Mapped Inputs (Hooks) isaaf ni cufamu.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Ramaddii kaasi</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>meeshaalee filataman: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>fi kan biraa: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Tarree irraa dhoksi</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Tarree keessatti agarsiisi</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Gara kutaa Dhokataa dhuma tarreetti ce'a. Meeshaan dhokate kontirolaawwan isaa, maakiroowwan, iskiriptiiwwanii fi waraabbiiwwan isaatiif hojjechuu itti fufa.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Dhokataa</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Meeshaalee haqi</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Meeshaaleen {0} tarree meeshaalee irraa ni haqamu, qindaa'inni isaanii olkaa'ames ni dagatama.</value></data>
 </root>

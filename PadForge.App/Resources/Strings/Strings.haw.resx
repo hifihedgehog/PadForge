@@ -3278,4 +3278,17 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Hūnā</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Hoʻololi i ka pad</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>ʻAʻohe hāmeʻa</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Hoʻokaʻawale mai kēia controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Hoʻokaʻawale i ka hāmeʻa</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>E hoʻōki ʻo {0} i ka hoʻokele ʻana iā {1}, a e lawe ʻia kona mau input mai nā mapping o kēia controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ʻAʻole ia e hoʻokele i kekahi controller ʻē aʻe, no laila e hoʻopio ʻia ʻo Hūnā mai nā pāʻani (HidHide) a me Consume Mapped Inputs (Hooks) nona.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Hoʻokaʻawale</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} hāmeʻa i koho ʻia</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>a me {0} hou aku</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Hūnā mai ka papa inoa</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Hōʻike ma ka papa inoa</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Hoʻoneʻe ʻia i ka pūʻulu “Ua hūnā ʻia” ma ka hopena o ka papa inoa. Hoʻomau ka hāmeʻa i hūnā ʻia i ka hana no kona mau controller, macro, script a me nā hoʻopaʻa ʻana.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ua hūnā ʻia</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Holoi i nā hāmeʻa</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E holoi ʻia he {0} hāmeʻa mai ka papa inoa hāmeʻa a e poina ʻia ko lākou mau hoʻonohonoho i mālama ʻia.</value></data>
 </root>

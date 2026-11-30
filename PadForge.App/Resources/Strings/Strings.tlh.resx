@@ -7216,4 +7216,17 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>De'wI'</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>taghDI' jonta', De'wI'vam poHlu'.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>vabDot De'wI'vamDaq poH law'qu' poQ Do jot, Do 'eSqu', vaj 'oH wIv PadForge.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>SeHjanvamvo' yInobHa'</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>jan yInobHa'</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{1} SeHbe'choH {0}, 'ej 'elmoHghachmeyDaj lo'be'choH SeHjanvam neltaHghachmey.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>latlh SeHjan SeHbe' jan, vaj janvamvaD Qujmeyvo' yISo' (HidHide) nellu'bogh 'elmoHghachmey yISop (nIqHom 'uchwI'mey) je chu'Ha'lu'.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>yInobHa'</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} jan wIvlu'</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>{0} latlh jan je</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>tetlhvo' yISo'</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>tetlhDaq yI'ang</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>tetlhDaq Qavbogh “So'lu'” ghomDaq vIH. SeHjanmeyDajvaD, mIwmeyvaD, SeHmeH ghItlhmeyvaD, qonlu'pu'bogh 'elmoHghachmeyvaD je QaptaH jan So'lu'bogh.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>So'lu'</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>janmey tIteq</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>janmey tetlhvo' {0} jan teqlu', 'ej pollu'pu'bogh DuHmeychaj lIjlu'.</value></data>
 </root>

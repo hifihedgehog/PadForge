@@ -5760,6 +5760,19 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ginsusukol an oras hini nga PC kun nasugod an engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Bisan an pinakahinay nga lebel nagkukuha hin sobra hini nga PC, salit an pinakahinay an ginpipili.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>I-unassign tikang hini nga controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>I-unassign an device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Diri na kokontrolon han {0} an {1}, ngan igagawas an mga input hini tikang ha mga mapping hini nga controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Waray na iba nga controller nga ginkokontrol hini, salit mapapatay para hini an Itago tikang ha mga dula (HidHide) ngan an Pugngi an mga na-map nga input (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>I-unassign</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} nga device an napili</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ngan {0} pa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Itago tikang ha listahan</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ipakita ha listahan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ibabalhin ngadto ha Nakatago nga grupo ha katapusan han listahan. An nakatago nga device padayon nga nagana para han mga controller, macro, script ngan recording hini.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nakatago</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kuhaa an mga device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Kukuhaon an {0} nga device tikang ha listahan han mga device ngan kalilimtan an mga gintipig nga setting hira.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Diri natipig han PadForge an plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Samtang nakakonek an programa ha Basaha o mas hitaas, nakikita hini an ginpipindot ha kada device, upod an mga keyboard.</value></data>

@@ -7095,6 +7095,19 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>处理器</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>引擎启动时会测算这台电脑。</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>即使是最慢的级别，在这台电脑上占用的也更多，因此 PadForge 选取最慢的级别。</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>从此控制器取消分配</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>取消分配设备</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} 将不再驱动 {1}，其输入也将从此控制器的映射中移除。</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>它没有驱动其他控制器，因此对游戏隐藏（HidHide）和拦截已映射的输入（钩子）将对其关闭。</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>取消分配</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>已选择 {0} 台设备</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>另外还有 {0} 台</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>从列表中隐藏</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>在列表中显示</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>移至列表末尾的“已隐藏”折叠组。已隐藏的设备仍可供其控制器、宏、脚本和录制使用。</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>已隐藏</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>移除设备</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} 台设备将从设备列表中移除，其保存的设置也将被清除。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>颜色直接发送到 {0}。颜色循环、随声音变化的颜色等动态颜色无法送达。固定不变的颜色可以。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>所有文件 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 配置文件 (*{0})|*{0}</value></data>

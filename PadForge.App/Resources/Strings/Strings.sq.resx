@@ -6996,6 +6996,19 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesori</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ky kompjuter matet kur nis motori.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Edhe niveli më i ngadaltë merr më shumë në këtë kompjuter, ndaj zgjedh më të ngadaltin.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Hiq caktimin nga ky kontrollues</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Hiq caktimin e pajisjes</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nuk do ta drejtojë më {1}, dhe hyrjet e pajisjes do të hiqen nga hartëzimet e këtij kontrolluesi.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Pajisja nuk drejton asnjë kontrollues tjetër, ndaj Fshih nga lojërat (HidHide) dhe Konsumo hyrjet e hartëzuara (grepa) çaktivizohen për të.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Hiq caktimin</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Pajisje të zgjedhura: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Të tjera: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fshih nga lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Shfaq në listë</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Zhvendoset te palosja Të fshehura në fund të listës. Një pajisje e fshehur vazhdon të punojë për kontrolluesit, makrot, skriptet dhe regjistrimet e saj.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Të fshehura</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Hiq pajisjet</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} pajisje do të hiqen nga lista e pajisjeve dhe cilësimet e ruajtura të tyre do të harrohen.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Një lojë në ekran të plotë ekskluziv fsheh “{0}”, ekrani: {1}. Ekzekutoje lojën në dritare ose pa kornizë.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nuk është zgjedhur asnjë pad. Zgjidh një te Pads ose krijo një me Pad i ri.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi i zgjedhur nuk ekziston më. Zgjidhni një tjetër te Padët.</value></data>

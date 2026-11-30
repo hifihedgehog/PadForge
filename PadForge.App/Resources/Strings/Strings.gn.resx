@@ -3412,4 +3412,17 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Mba'épa ikatu ojapo programa kuéra</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Nivel</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Emoambue ñemboheko</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Mosẽ ko mandógui</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Mosẽ mba'e'oka</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ndomboguatavéima {1}, ha ijeike kuéra oñemosẽta ko mando mapeo kuéragui.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ndomboguatái ambue mando, upévare Hide from Games (HidHide) ha Consume Mapped Inputs (Hooks) oñembogue chupe g̃uarã.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Mosẽ</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Mba'e'oka poravopyre: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ha {0} ambue</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Mokañy listagui</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Hechauka listápe</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Oho Oñemokañýva atýpe, lista pahápe. Mba'e'oka oñemokañýva omba'apo gueteri imando, macro, script ha grabación kuéra peg̃uarã.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Oñemokañýva</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Mboguete mba'e'oka kuéra</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} mba'e'oka oñembogueteta mba'e'oka listagui ha iñemboheko ñongatupyre oñehesaráita.</value></data>
 </root>

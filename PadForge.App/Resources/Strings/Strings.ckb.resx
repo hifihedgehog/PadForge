@@ -6995,6 +6995,19 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>پرۆسێسەر</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>کاتپێوانی ئەم کۆمپیوتەرە کاتێک بزوێنەر دەست پێدەکات ئەنجام دەدرێت.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>تەنانەت هێواشترین ئاستیش لەسەر ئەم کۆمپیوتەرە زیاتر دەبات، بۆیە هێواشترین ئاست هەڵدەبژێرێت.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>جیاکردنەوە لەم کۆنترۆڵەرە</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>جیاکردنەوەی ئامێر</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} چیتر سەرچاوەی تێخستنی {1} نابێت، و تێخستنەکانی لە بەستنەکانی ئەم کۆنترۆڵەرە دەردەهێنرێن.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ئەم ئامێرە سەرچاوەی تێخستنی هیچ کۆنترۆڵەرێکی تر نییە، بۆیە شاردنەوە لە یارییەکان (HidHide) و ڕێگرتن لە تێخستنە بەستراوەکان (Hooks) بۆی دەکوژێنرێنەوە.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>جیاکردنەوە</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} ئامێر هەڵبژێردراوە</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>و {0} دانەی تر</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>شاردنەوە لە لیست</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>پیشاندانەوە لە لیست</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>دەگوازرێتەوە بۆ بەشی شاراوە لە کۆتایی لیستەکە. ئامێری شاراوە هێشتا بۆ کۆنترۆڵەرەکانی، ماکرۆکان، سکریپتەکان و تۆمارکردنەکان کار دەکات.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>شاراوە</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>لابردنی ئامێرەکان</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} ئامێر لە لیستی ئامێرەکان لادەبرێن و ڕێکخستنە پاشەکەوتکراوەکانیان لەبیر دەکرێن.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>یارییەک لە دۆخی شاشەی تەواوی تایبەتدا “{0}” لەسەر {1} دەشارێتەوە. یارییەکە بە پەنجەرەیی یان بێ چوارچێوە کاری پێبکە.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>هیچ پادێک هەڵنەبژێردراوە. یەکێک لە پادەکان هەڵبژێرە، یان بە پادی نوێ یەکێک دروست بکە.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>پادە هەڵبژێردراوەکە نەماوە. یەکێکی تر لە «پادەکان» هەڵبژێرە.</value></data>

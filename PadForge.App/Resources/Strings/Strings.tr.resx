@@ -7140,6 +7140,19 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>İşlemci</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Bu bilgisayar, motor başlarken zamanlanır.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>En yavaş düzey bile bu bilgisayarda daha fazlasını alır, bu yüzden PadForge en yavaşı seçer.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Bu kontrolcüden atamayı kaldır</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Cihazın atamasını kaldır</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0}, {1} kontrolcüsüne giriş sağlamayı bırakacak ve girişleri bu kontrolcünün eşlemelerinden çıkarılacak.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Başka hiçbir kontrolcüye giriş sağlamadığı için bu cihazda Oyunlardan gizle (HidHide) ve Eşlenmiş girişleri tüket (kancalar) kapatılacak.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Atamayı kaldır</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} cihaz seçildi</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ve {0} tane daha</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Listeden gizle</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Listede göster</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Listenin sonundaki Gizli bölümüne taşır. Gizlenen cihaz, kontrolcüleri, makroları, betikleri ve kayıtları için çalışmaya devam eder.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Gizli</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Cihazları kaldır</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} cihaz cihaz listesinden kaldırılacak ve kayıtlı ayarları unutulacak.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Renkler doğrudan {0} cihazına gider. Renk döngüsü veya sese uyan renkler gibi değişen renkler ona ulaşmaz. Sabit kalan bir renk ulaşır.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tüm dosyalar (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profili (*{0})|*{0}</value></data>

@@ -3933,4 +3933,17 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Ditaelo</value></data>
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Bala</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Fetoša dipeakanyo</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Fediša kabelo go khontroulara ye</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Fediša kabelo ya sedirišwa</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} e tla emiša go laola {1}, gomme ditsenyo tša yona di tla ntšhwa dimmapong tša khontroulara ye.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ga e laole khontroulara ye nngwe, ka fao Uta dipapading (HidHide) le Consume Mapped Inputs (Hooks) di a tingwa go yona.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Fediša kabelo</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Didirišwa tše {0} di kgethilwe</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>le tše dingwe: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Uta lenaneong</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Bontšha lenaneong</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>E iša sehlopheng sa Di utilwe mafelelong a lenaneo. Sedirišwa se se utilwego se tšwela pele go šomela dikhontroulara tša sona, dimakro, diskripte le direkhoto.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Di utilwe</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tloša didirišwa</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Didirišwa tše {0} di tla tlošwa lenaneong la didirišwa gomme dipeakanyo tša tšona tše di bolokilwego di lebalwe.</value></data>
 </root>

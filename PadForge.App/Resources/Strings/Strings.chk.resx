@@ -1800,4 +1800,17 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge ese kúna Python: esor eú a register, a install seni Microsoft Store, eú py launcher a aiti, ika a nóm won om PATH.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Esor Python PadForge a kúna a pélúweni lón {0} sekon.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ewe angang ese apasa eú popun PadForge a silei.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Aúkú an emmwen ei controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Aúkú emmwen ewe device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} esap chúen emmwen {1}, me ekkewe input an repwe atouló seni ekkewe mapping an ei controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ese emmwen pwal eú controller, ina minne Hide from Games (HidHide) me Consume Mapped Inputs (Hooks) repwe úkútiw fán iten.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Aúkú emmwen</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} device mi fil</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>me pwal {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Isóni seni ewe list</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Pwáraatá lón ewe list</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>A feiló ngeni Mi isóló le sópwólóón ewe list. Eú device mi isóló a chúen angang fán iten ekkewe controller, macro, script me recording an.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Mi isóló</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Amóeló ekkewe device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} device repwe amóeló seni ewe list an device, me ekkewe settings mi isoni an ir repwe pwal amóeló.</value></data>
 </root>

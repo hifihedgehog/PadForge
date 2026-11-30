@@ -6307,4 +6307,17 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Commands ke sab kuch, aur program device, virtual controller, mapping, profile aur settings dekhe sake hai, har device ke input jaise hoe hai waise follow kare sake hai, aur aap ke PadForge me ek jagah dikhaawe sake hai. Read pe ek program har device pe dabaawa har key dekhe hai, administrator ke rakam chale wala window me type karaa key bhi.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Padho ke sab kuch, aur program apan device add kare aur chalaawe sake hai, koi bhi device ke ek control pakde sake hai aur macro trigger ke naam wala value de sake hai.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Input bhejo ke sab kuch, aur program uu badle sake hai jon aap page pe badle sake hai. Kuch badlaw hamesha pahile PadForge ke question card pe aap se puchhe hai.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Ii controller se unassign karo</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Device unassign karo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ab {1} ke nahi chalai, aur iske input ii controller ke mapping se nikaal dewa jaai.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ii aur koi controller ke nahi chalawe hai, isse iske liye Game se chhupao (HidHide) aur Map karaa input consume karo (hook) off hoi jaai.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Unassign karo</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} device select hai</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>aur {0} baaki</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>List se chhupao</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>List me dekhao</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>List ke aakhir me Chhupa hai wala fold me jaawe hai. Chhupa device apan controller, macro, script aur recording ke liye kaam karte rahi.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Chhupa hai</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Sab device hatao</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} device, device list se hataawa jaai aur unke save karaa settings bhula dewa jaai.</value></data>
 </root>

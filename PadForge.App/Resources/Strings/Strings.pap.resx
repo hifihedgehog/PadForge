@@ -6124,6 +6124,19 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesadó</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>E tempu di e PC aki ta wòrdu midí ora e motor kuminsá.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Asta e nivel di mas lento ta tuma mas riba e PC aki, p'esei e ta skohe esun di mas lento.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Desasigná for di e kontrol aki</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Desasigná aparato</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} lo stop di duna input na {1}, i su inputnan lo ser kitá for di e mapeonan di e kontrol aki.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>E no ta duna input na ningun otro kontrol, pesei Skonde for di wega (HidHide) i Consume Mapped Inputs (Hooks) ta pagá pa e.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Desasigná</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} aparato skohé</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>i {0} mas</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Skonde for di lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Mustra den lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ta move pa e grupo Skondí na final di e lista. Un aparato skondí ta sigui traha pa su kontrolnan, makronan, scriptnan i grabashonnan.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skondí</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kita aparatonan</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} aparato lo ser kitá for di e lista di aparato i nan konfigurashon wardá lo ser lubidá.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge no por a warda e kit di plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktividat {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Zonidonan{0}</value></data>

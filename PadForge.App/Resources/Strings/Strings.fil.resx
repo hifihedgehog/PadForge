@@ -6842,6 +6842,19 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Susukatin ang PC na ito kapag nagsimula ang engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Kahit ang pinakamabagal na level ay mas marami ang kinukuha sa PC na ito, kaya pinipili nito ang pinakamabagal.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Bawiin ang pagtatalaga sa controller na ito</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Bawiin ang Pagtatalaga ng Device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Hindi na papaganahin ng {0} ang {1}, at aalisin ang mga input nito sa mga mapping ng controller na ito.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Wala na itong ibang pinapaganang controller, kaya papatayin para rito ang Itago sa mga Laro (HidHide) at Harangin ang mga Naka-map na Input (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Bawiin ang Pagtatalaga</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} device ang napili</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>at {0} pa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Itago sa Listahan</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ipakita sa Listahan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Inililipat sa pangkat na Nakatago sa dulo ng listahan. Patuloy na gumagana ang nakatagong device para sa mga controller, macro, script at recording nito.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nakatago</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Alisin ang mga Device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Aalisin ang {0} device sa listahan ng device at malilimutan ang mga na-save nilang setting.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Itinatago ng larong nasa exclusive full screen ang “{0}” sa {1}. Patakbuhin ang laro nang windowed o borderless.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Walang napiling pad. Pumili ng isa sa Mga Pad, o gumawa gamit ang Bagong Pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Wala na ang napiling pad. Pumili ng iba sa ilalim ng Mga Pad.</value></data>

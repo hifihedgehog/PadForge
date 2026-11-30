@@ -5039,4 +5039,17 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Pā</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Huna</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Huri pad</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Wewetea i tēnei controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Wewete pūrere</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Ka mutu te tāuru mai i {0} ki {1}, ā, ka wetekina ōna tāuru i ngā mahere o tēnei controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Kāore ia e tāuru ana ki tētahi atu controller, nō reira ka weto a Huna i ngā kēmu (HidHide) me Consume Mapped Inputs (Hooks) mōna.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Wewete</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Pūrere kua kōwhiria: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>me ētahi atu: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Huna i te rārangi</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Whakaatu i te rārangi</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ka nekehia ki te wāhanga Kua hunaia i te mutunga o te rārangi. Ka mahi tonu tētahi pūrere kua hunaia mō ōna controller, ōna mākoro, ōna tuhinga whakahau me ōna hopukanga.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kua hunaia</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tango ngā pūrere</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ka tangohia ngā pūrere e {0} i te rārangi pūrere, ā, ka warewaretia ō rātou tautuhinga kua tiakina.</value></data>
 </root>

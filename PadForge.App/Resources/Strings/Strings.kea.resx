@@ -6127,6 +6127,19 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PadForge ta midi es PC kantu motor ta kumesa.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Mésmu nível más lentu ta toma más na es PC, pur isu e ta skodje más lentu.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Dizatribui di es komandu</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Dizatribui dispozitivu</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ta para di kontrola {1}, i se entradas ta sai di mapiamentus di es komandu.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>E ka ta kontrola nenhun otu komandu, enton Skondi di jogus (HidHide) i Konsumi entradas mapiadu (hooks) ta disliga pa el.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Dizatribui</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} dispozitivu skodjidu</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>i mas {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Skondi di lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Mostra na lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ta pasa pa grupu Skondidu na fin di lista. Un dispozitivu skondidu ta kontinua ta funsiona pa se komandus, makrus, scripts i gravasons.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skondidu</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tira dispozitivus</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispozitivu ta rimovidu di lista di dispozitivus i se konfigurason guardadu ta skesidu.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ka konsigi guarda kit di plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>Atividadi di PadForge {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Sons{0}</value></data>

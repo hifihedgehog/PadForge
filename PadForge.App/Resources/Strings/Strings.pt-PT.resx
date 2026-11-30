@@ -7006,6 +7006,19 @@ Pretende que o PadForge os desinstale agora? Esta operação requer elevação e
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Este PC é medido quando o motor arranca.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Até o nível mais lento exige mais neste PC, por isso o PadForge escolhe o mais lento.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Desatribuir deste comando</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Desatribuir dispositivo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} deixará de controlar {1} e as suas entradas serão retiradas dos mapeamentos deste comando.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Não controla nenhum outro comando, pelo que Ocultar dos jogos (HidHide) e Consumir entradas mapeadas (hooks) são desativados para ele.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Desatribuir</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} dispositivos selecionados</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>e mais {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ocultar da lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Mostrar na lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Passa para a secção Ocultos no fim da lista. Um dispositivo oculto continua a funcionar para os seus comandos, macros, scripts e gravações.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ocultos</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Remover dispositivos</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositivos serão removidos da lista de dispositivos e as respetivas definições guardadas serão esquecidas.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Um jogo em ecrã inteiro exclusivo oculta “{0}” em {1}. Execute o jogo em janela ou sem margens.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nenhum pad escolhido. Escolha um em Comandos ou crie um com Novo pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>O painel escolhido já não existe. Escolha outro na lista de painéis.</value></data>

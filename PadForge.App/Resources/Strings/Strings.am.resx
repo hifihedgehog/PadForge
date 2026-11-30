@@ -6973,6 +6973,19 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ፕሮሰሰር</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ሞተሩ ሲጀምር ይህ ኮምፒውተር ይለካል።</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>በዚህ ኮምፒውተር ላይ በጣም ቀርፋፋው ደረጃ እንኳ ከዚያ በላይ ይወስዳል፣ ስለዚህ በጣም ቀርፋፋውን ይመርጣል።</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ምደባውን ከዚህ መቆጣጠሪያ ሰርዝ</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>የመሣሪያ ምደባ ሰርዝ</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ከእንግዲህ {1} አያንቀሳቅስም፣ ግብዓቶቹም ከዚህ መቆጣጠሪያ ማዛመጃዎች ይወጣሉ።</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ሌላ መቆጣጠሪያ ስለማያንቀሳቅስ፣ ከጨዋታዎች ደብቅ (HidHide) እና የተዛመዱ ግብዓቶችን ዋጥ (መንጠቆዎች) ለእሱ ይጠፋሉ።</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ምደባ ሰርዝ</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>የተመረጡ መሣሪያዎች: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>እና ተጨማሪ {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>ከዝርዝር ደብቅ</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>በዝርዝር አሳይ</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>በዝርዝሩ መጨረሻ ወዳለው የተደበቁ ክፍል ይዛወራል። የተደበቀ መሣሪያ ለመቆጣጠሪያዎቹ፣ ለማክሮዎች፣ ለስክሪፕቶች እና ለቀረጻዎች መሥራቱን ይቀጥላል።</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>የተደበቁ</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>መሣሪያዎችን አስወግድ</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} መሣሪያዎች ከመሣሪያ ዝርዝሩ ይወገዳሉ፣ የተቀመጡ ቅንብሮቻቸውም ይረሳሉ።</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ በ{1} ላይ “{0}” የተባለውን ፓድ ይደብቃል። ጨዋታውን በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ምንም ፓድ አልተመረጠም። በ«ፓዶች» ስር አንዱን ይምረጡ፣ ወይም በ«አዲስ ፓድ» አንዱን ይሥሩ።</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>የተመረጠው ፓድ የለም። በ«ፓዶች» ስር ሌላ ይምረጡ።</value></data>

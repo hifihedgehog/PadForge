@@ -7140,6 +7140,19 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Örgjörvi</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Þessi tölva er tímamæld þegar vélin ræsist.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Jafnvel hægasta stigið tekur meira á þessari tölvu, svo það velur hægasta stigið.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Taka af þessari leikjastýringu</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Taka tæki af</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} hættir að veita inntak til {1} og inntak þess hverfur úr vörpunum þessarar leikjastýringar.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Það veitir engri annarri leikjastýringu inntak, þannig að slökknar á Fela fyrir leikjum (HidHide) og Gleypa varpað inntak (krókar) fyrir það.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Taka af</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Valin tæki: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Fleiri: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fela á lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Sýna á lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Færist í hópinn Falin aftast á listanum. Falið tæki virkar áfram fyrir leikjastýringar sínar, fjölva, skriftur og upptökur.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Falin</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Fjarlægja tæki</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Tæki sem verða fjarlægð af tækjalistanum: {0}. Vistaðar stillingar þeirra hverfa.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Litir fara beint til {0}. Breytilegir litir, eins og litahringrás eða litir sem fylgja hljóði, berast ekki til þess. Litur sem helst óbreyttur gerir það.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Allar skrár (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-snið (*{0})|*{0}</value></data>

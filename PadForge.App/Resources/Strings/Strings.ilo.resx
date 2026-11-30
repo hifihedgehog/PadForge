@@ -5561,6 +5561,19 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Matiempo daytoy a PC no mangrugi ti engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Uray ti kabuntogan a level ket ad-adu ti alaenna iti daytoy a PC, isu a pilienna ti kabuntogan.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Ibabawi ti pannakaitudingna iti daytoy a controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Ibabawi ti pannakaituding ti device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Saanton a paandaren ti {0} ti {1}, ket maikkat dagiti input-na kadagiti mapping daytoy a controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Awan ti sabali a controller a paandarenna, isu a maiddep para kenkuana ti Ilemmeng kadagiti ay-ayam (HidHide) ken Lapdan dagiti na-map nga input (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Ibabawi ti pannakaituding</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Napili a device: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ken {0} pay</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ilemmeng iti listaan</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ipakita iti listaan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Maiyakar iti grupo a Nailemmeng iti ungto ti listaan. Agtultuloy nga agandar ti nailemmeng a device para kadagiti controller, macro, script ken recording-na.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nailemmeng</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ikkaten dagiti device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Maikkat ti {0} a device iti listaan dagiti device ket malipatan dagiti naidulin a settings-da.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Saan a naidulin ti PadForge ti plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Uni{0}</value></data>

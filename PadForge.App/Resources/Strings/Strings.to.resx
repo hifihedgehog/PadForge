@@ -3043,6 +3043,19 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Fili ki he komipiuta ko ʻeni</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ʻOku fuaʻi taimi ʻa e komipiuta ko ʻeni ʻi he kamata ʻa e engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Naʻa mo e tuʻunga māmālie taha ʻoku ne toʻo lahi ange ʻi he komipiuta ko ʻeni, ko ia ʻoku ne fili ʻa e māmālie taha.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Tukuange mei he controller ni</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Tukuange ʻa e naunau</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>ʻE ʻikai toe fakalele ʻe {0} ʻa {1}, pea ʻe ʻave hono ngaahi input mei he ngaahi mapping ʻo e controller ni.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ʻOku ʻikai ke ne fakalele ha controller kehe, ko ia ʻe tāmateʻi maʻana ʻa e Fufū mei he ngaahi vaʻinga (HidHide) mo e Consume Mapped Inputs (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Tukuange</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Naunau ʻe {0} kuo fili</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>mo e {0} kehe</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fufū mei he lisi</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Fakahā ʻi he lisi</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>ʻOku hiki ia ki he konga Kuo fufū ʻi he ngataʻanga ʻo e lisi. ʻOku kei ngāue ha naunau kuo fufū maʻa hono ngaahi controller, macro, script mo e ngaahi lekooti.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kuo fufū</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Toʻo ʻa e ngaahi naunau</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>ʻE toʻo ʻa e naunau ʻe {0} mei he lisi ʻo e naunau pea ngalo honau ngaahi fokotuʻutuʻu kuo tauhi.</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Fakahā ʻi he Fōlota</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>Naʻe kamata ʻa e {0} ka naʻe ʻikai teitei fakafehokotaki ia ki he PadForge.</value></data>
   <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Kuo liliu</value></data>

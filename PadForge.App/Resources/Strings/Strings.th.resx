@@ -7140,6 +7140,19 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>โปรเซสเซอร์</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>พีซีเครื่องนี้จะถูกจับเวลาเมื่อเอนจินเริ่มทำงาน</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>แม้แต่ระดับที่ช้าที่สุดก็ใช้มากกว่านั้นบนพีซีเครื่องนี้ PadForge จึงเลือกระดับที่ช้าที่สุด</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ยกเลิกการกำหนดจากคอนโทรลเลอร์นี้</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ยกเลิกการกำหนดอุปกรณ์</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} จะเลิกควบคุม {1} และอินพุตของอุปกรณ์จะถูกนำออกจากการแมปของคอนโทรลเลอร์นี้</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>อุปกรณ์นี้ไม่ได้ควบคุมคอนโทรลเลอร์อื่น จึงจะปิด ซ่อนจากเกม (HidHide) และ ดักอินพุตที่แมปไว้ (ฮุก) สำหรับอุปกรณ์นี้</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ยกเลิกการกำหนด</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>เลือกอุปกรณ์ไว้ {0} รายการ</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>และอีก {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>ซ่อนจากรายการ</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>แสดงในรายการ</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>ย้ายไปไว้ในกลุ่มซ่อนอยู่ท้ายรายการ อุปกรณ์ที่ซ่อนยังทำงานกับคอนโทรลเลอร์ มาโคร สคริปต์ และการบันทึกของอุปกรณ์ตามเดิม</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>ซ่อนอยู่</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>นำอุปกรณ์ออก</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>อุปกรณ์ {0} รายการจะถูกนำออกจากรายการอุปกรณ์ และการตั้งค่าที่บันทึกไว้จะถูกลืม</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>สีจะส่งตรงไปยัง {0} สีที่เปลี่ยนไปเรื่อย ๆ เช่น สีวนรอบหรือสีที่ตามเสียงจะไม่ไปถึงอุปกรณ์ สีที่คงที่จะไปถึง</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>ไฟล์ทั้งหมด (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>โปรไฟล์ PadForge (*{0})|*{0}</value></data>

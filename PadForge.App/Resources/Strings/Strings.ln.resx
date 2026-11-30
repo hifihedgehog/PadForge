@@ -6124,6 +6124,19 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processeur</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ntango ya PC oyo emekamaka ntango moteur ebandi.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ata niveau ya malembe koleka ezwaka mingi koleka na PC oyo, yango wana eponaka oyo ya malembe koleka.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Longola assignation na manette oyo</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Longola assignation ya appareil</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ekotambwisa {1} lisusu te, mpe ba input na yango ekolongolama na ba mapping ya manette oyo.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Etambwisaka manette mosusu te, yango wana Bomba na masano (HidHide) mpe Kopekisa ba input oyo eassignami (hooks) ekozimama mpo na yango.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Kolongola assignation</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ba appareil oyo eponami: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>mpe oyo etikali: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Bomba na liste</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Monisa na liste</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ekendaka na eteni Ebombami na nsuka ya liste. Appareil oyo ebombami ekobi kosala mpo na ba manette na yango, ba macro, ba script mpe ba enregistrement.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ebombami</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Longola ba appareil</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ba appareil {0} ekolongolama na liste ya ba appareil mpe ba paramètre na yango oyo ebombami ekobungisama.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ekokaki kobomba kit ya ba plugin te.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Misala {0}.txt</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Ntango programme moko na Kotanga to likolo ekangani, emonaka oyo efinami na appareil nyonso, ata ba clavier.</value></data>

@@ -7007,6 +7007,19 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>პროცესორი</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ამ კომპიუტერის გაზომვა ძრავის გაშვებისას მოხდება.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ყველაზე ნელი დონეც ამ კომპიუტერზე მეტს იკავებს, ამიტომ PadForge ირჩევს ყველაზე ნელს.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ამ კონტროლერიდან მოხსნა</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>მოწყობილობის მოხსნა</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} აღარ მართავს კონტროლერს: {1}. მისი შეყვანები ამ კონტროლერის მიბმებიდან ამოიღება.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>სხვა კონტროლერს არ მართავს, ამიტომ მისთვის გამოირთვება თამაშებისგან დამალვა (HidHide) და მიბმული შეყვანების ჩახშობა (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>მოხსნა</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>არჩეულია {0} მოწყობილობა</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>და კიდევ {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>სიიდან დამალვა</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>სიაში ჩვენება</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>გადადის სიის ბოლოს მდებარე დამალულების განყოფილებაში. დამალული მოწყობილობა კვლავ მუშაობს თავის კონტროლერებში, მაკროებში, სკრიპტებში და ჩანაწერებში.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>დამალული</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>მოწყობილობების წაშლა</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} მოწყობილობა მოწყობილობების სიიდან წაიშლება და მათი შენახული პარამეტრები დაიკარგება.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>განსაკუთრებულ სრულეკრანიან რეჟიმში მყოფი თამაში მალავს პადს „{0}“. ეკრანი: {1}. გაუშვით თამაში ფანჯრულ ან უჩარჩოო რეჟიმში.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>პადი არჩეული არ არის. აირჩიეთ ბარათში გეიმპადები ან შექმენით ღილაკით ახალი პადი.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>არჩეული პედი აღარ არსებობს. აირჩიეთ სხვა განყოფილებაში „პედები“.</value></data>

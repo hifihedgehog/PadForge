@@ -6037,6 +6037,19 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Iphrosesa</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Isikhathi kule PC sikalwa lapho injini iqala.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ngisho nezinga elihamba kancane kakhulu lithatha okwengeziwe kule PC, ngakho ikhetha elihamba kancane kakhulu.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Khipha kulesi silawuli</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Khipha idivayisi</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} izoyeka ukulawula {1}, futhi okokufaka kwayo kuzokhishwa ekumapheni kwalesi silawuli.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ayilawuli esinye isilawuli, ngakho okuthi Fihla emidlalweni (HidHide) nokuthi Vimba okokufaka okumaphiwe (ama-hook) kuzovalwa kuyo.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Khipha</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Amadivayisi akhethiwe: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>namanye: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fihla ohlwini</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Bonisa ohlwini</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Iya esigabeni esithi Kufihliwe ekugcineni kohlu. Idivayisi efihliwe iqhubeka isebenzela izilawuli zayo, ama-macro, imibhalo nokuqoshiwe.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kufihliwe</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Susa amadivayisi</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Amadivayisi angu-{0} azosuswa ohlwini lwamadivayisi, futhi izilungiselelo zawo ezilondoloziwe zizokhohlwa.</value></data>
   <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (ayixhunyiwe)</value></data>
   <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Idivayisi engekho ekhasini elithi Amadivayisi</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>I-PadForge ayikwazanga ukulondoloza ikhithi ye-plugin.</value></data>

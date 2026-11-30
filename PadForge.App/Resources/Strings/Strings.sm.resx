@@ -4097,6 +4097,19 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Na fua e PadForge le taimi o ana lava taʻamilosaga e {1} i lenei PC: e {2} microseconds taʻitasi, faʻatasi ma le fafagu, i processor logical e {0}. E filifili le tulaga aupito vave e oʻo i le {3} e le sili atu ai nei taʻamilosaga i le {4} o le processor atoa.</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>E fua le taimi o lenei PC pe a amata le enisini.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>E oʻo lava i le tulaga aupito gesegese e tele atu lona faʻaaogā i lenei PC, o lea e filifilia ai le aupito gesegese.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Faʻamuta le tofiga i lenei controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Faʻamuta le tofiga o le masini</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>O le a lē toe faʻagaoioia e {0} le {1}, ma o le a toʻese ona faʻaulufalega mai faʻafanua a lenei controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>E lē faʻagaoioia e lenei masini se isi controller, o lea o le a tape ai Hide from Games (HidHide) ma Consume Mapped Inputs (Hooks) mo ia.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Faʻamuta le tofiga</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Masini ua filifilia: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ma isi e {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Nana mai le lisi</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Faʻaali i le lisi</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Siʻi atu i le vaega Natia i le iʻuga o le lisi. E faʻaauau pea ona galue se masini ua natia mo ona controller, macro, script ma puʻega.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Natia</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Aveʻese masini</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>O le a aveʻese masini e {0} mai le lisi o masini, ma tapeʻese o latou faʻatulagaga na faʻasaoina.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Na le mafai e PadForge ona faʻasao le Pusa Plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Gaioiga {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Leo{0}</value></data>

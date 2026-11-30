@@ -7095,6 +7095,19 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dieser PC wird gemessen, wenn die Engine startet.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selbst die langsamste Stufe beansprucht auf diesem PC mehr, daher wählt PadForge die langsamste.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Von diesem Controller trennen</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Gerät trennen</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} steuert {1} nicht mehr, und seine Eingaben werden aus den Zuordnungen dieses Controllers entfernt.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Es steuert keinen weiteren Controller, daher werden Vor Spielen verbergen (HidHide) und Zugeordnete Eingaben verbrauchen (Hooks) dafür ausgeschaltet.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Trennen</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ausgewählte Geräte: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Weitere Geräte: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Aus Liste ausblenden</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>In Liste einblenden</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Verschiebt das Gerät in die Gruppe Ausgeblendet am Ende der Liste. Ein ausgeblendetes Gerät funktioniert weiterhin für seine Controller, Makros, Skripte und Aufzeichnungen.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ausgeblendet</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Geräte entfernen</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} Geräte werden aus der Geräteliste entfernt und ihre gespeicherten Einstellungen verworfen.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Die Farben gehen direkt an {0}. Wechselnde Farben, etwa ein Farbwechsel oder Farben, die dem Ton folgen, kommen dort nicht an. Eine gleichbleibende Farbe schon.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle Dateien (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-Profil (*{0})|*{0}</value></data>

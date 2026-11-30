@@ -7000,6 +7000,19 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Kichakataji</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Kompyuta hii itapimwa injini itakapoanza.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Hata kiwango cha polepole zaidi huchukua zaidi kwenye kompyuta hii, kwa hiyo PadForge huchagua cha polepole zaidi.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Tenganisha na kidhibiti hiki</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Tenganisha Kifaa</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} kitaacha kuendesha {1}, na ingizo zake zitaondolewa kwenye ramani za kidhibiti hiki.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Hakiendeshi kidhibiti kingine, kwa hivyo Ficha Isionekane kwa Michezo (HidHide) na Tumia Ingizo Zilizo na Ramani (Hooks) zitazimwa kwa ajili yake.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Tenganisha</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Vifaa vilivyochaguliwa: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Vifaa vingine: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ficha Isionekane kwenye Orodha</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Onyesha kwenye Orodha</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Huhamishwa hadi kwenye sehemu ya Vilivyofichwa mwishoni mwa orodha. Kifaa kilichofichwa kinaendelea kufanya kazi kwa vidhibiti, makro, hati na rekodi zake.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Vilivyofichwa</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ondoa Vifaa</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Vifaa {0} vitaondolewa kwenye orodha ya vifaa na mipangilio yake iliyohifadhiwa itasahaulika.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mchezo wa skrini nzima ya kipekee huficha “{0}” kwenye {1}. Endesha mchezo kwa dirisha au bila mipaka.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Hakuna padi iliyochaguliwa. Chagua moja chini ya Pedi, au tengeneza moja kwa Padi Mpya.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi iliyochaguliwa haipo tena. Chagua nyingine chini ya Padi.</value></data>

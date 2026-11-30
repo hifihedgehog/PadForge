@@ -7028,6 +7028,19 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Protsessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Selle arvuti ajastatakse mootori käivitamisel.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Isegi aeglaseim tase võtab selles arvutis rohkem, nii et ta valib aeglaseima.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Tühista määramine sellelt kontrollerilt</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Tühista seadme määramine</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ei anna enam sisendit kontrollerile {1} ja selle sisendid eemaldatakse selle kontrolleri vastendustest.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>See ei anna sisendit ühelegi teisele kontrollerile, seega lülituvad selle jaoks välja Peida mängude eest (HidHide) ja Neela vastendatud sisendid (konksud).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Tühista määramine</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Valitud on {0} seadet</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ja veel {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Peida loendist</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Kuva loendis</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Teisaldab loendi lõpus olevasse rühma Peidetud. Peidetud seade töötab edasi oma kontrollerite, makrode, skriptide ja salvestiste jaoks.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Peidetud</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Eemalda seadmed</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} seadet eemaldatakse seadmeloendist ja nende salvestatud sätted unustatakse.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ainult täisekraanil töötav mäng peidab puldi „{0}” kuval {1}. Käivitage mäng aknas või ääristeta režiimis.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pulti pole valitud. Valige üks jaotises Pads või looge pult nupuga Uus pult.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Valitud pulti enam pole. Valige jaotises Pultid mõni teine.</value></data>

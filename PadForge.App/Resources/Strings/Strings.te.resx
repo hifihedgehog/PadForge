@@ -7140,6 +7140,19 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ప్రాసెసర్</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ఇంజిన్ ప్రారంభమైనప్పుడు ఈ PC సమయాన్ని కొలుస్తారు.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>నెమ్మదైన స్థాయి కూడా ఈ PCలో ఎక్కువ తీసుకుంటుంది, కాబట్టి PadForge నెమ్మదైన స్థాయినే ఎంచుకుంటుంది.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ఈ కంట్రోలర్ నుండి కేటాయింపు తీసివేయి</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>పరికర కేటాయింపు తీసివేయి</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ఇకపై {1} ను నడపదు, మరియు దాని ఇన్పుట్‌లు ఈ కంట్రోలర్ మ్యాపింగ్‌ల నుండి తీసివేయబడతాయి.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ఇది మరే కంట్రోలర్‌ను నడపదు, కాబట్టి దీనికి గేమ్ల నుండి దాచు (HidHide) మరియు మ్యాప్ చేసిన ఇన్పుట్లను వినియోగించు (హుక్స్) ఆఫ్ అవుతాయి.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>కేటాయింపు తీసివేయి</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} పరికరాలు ఎంచుకోబడ్డాయి</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ఇంకా {0} మరిన్ని</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>జాబితా నుండి దాచు</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>జాబితాలో చూపు</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>జాబితా చివరన ఉన్న దాచినవి విభాగానికి తరలిస్తుంది. దాచిన పరికరం దాని కంట్రోలర్లు, మాక్రోలు, స్క్రిప్ట్‌లు మరియు రికార్డింగ్‌లకు ఇప్పటికీ పనిచేస్తుంది.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>దాచినవి</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>పరికరాలను తీసివేయి</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} పరికరాలు పరికర జాబితా నుండి తీసివేయబడతాయి మరియు వాటి సేవ్ చేసిన సెట్టింగులు మరచిపోబడతాయి.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>రంగులు నేరుగా {0}కు వెళ్తాయి. రంగుల చక్రం లేదా ధ్వనిని అనుసరించే రంగుల వంటి మారే రంగులు దానికి చేరవు. మారని రంగు చేరుతుంది.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>అన్ని ఫైళ్లు (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge ప్రొఫైల్ (*{0})|*{0}</value></data>

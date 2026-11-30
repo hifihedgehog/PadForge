@@ -7140,6 +7140,19 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процесор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Този компютър се измерва при стартиране на двигателя.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Дори най-бавното ниво изисква повече на този компютър, затова PadForge избира най-бавното.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Отмени назначението към този контролер</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Отмяна на назначението на устройство</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} вече няма да управлява {1}, а входовете му ще бъдат премахнати от съпоставянията на този контролер.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Не управлява друг контролер, затова Скриване от игрите (HidHide) и Поглъщане на съпоставените входове (прихващане) се изключват за него.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Отмени назначението</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Избрани устройства: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>и още {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Скриване от списъка</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Показване в списъка</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Премества в сгъвката Скрити в края на списъка. Скритото устройство продължава да работи за контролерите, макросите, скриптовете и записите си.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Скрити</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Премахване на устройства</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} устройства ще бъдат премахнати от списъка с устройства, а записаните им настройки ще бъдат забравени.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Цветовете се изпращат директно към {0}. Променящите се цветове, като цикъл на цветовете или цветове, които следват звука, не стигат до него. Цвят, който не се променя, стига.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Всички файлове (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профил на PadForge (*{0})|*{0}</value></data>

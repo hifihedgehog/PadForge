@@ -5697,6 +5697,19 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Inorasan kan PadForge an {1} sa sadiring mga pass kaini sa PC na ini: {2} microsecond an kada saro, kaiba an pagmata, sa {0} logical processor. Pinipili kaini an pinakamadaling lebel sagkod {3} na an mga pass na ini nagagamit nin {4} sa pinakadakul kan bilog na processor.</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Inoorasan an PC na ini kun nagpupuon an engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Maski an pinakahinay na lebel mas dakul an kinukua sa PC na ini, kaya an pinakahinay an pinipili kaini.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>I-unassign sa controller na ini</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>I-unassign an device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Dai na papaandaron kan {0} an {1}, asin dai na babasahon kan mga mapping kan controller na ini an mga input kaini.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Dai ini nagpapaandar nin ibang controller, kaya mapapatay para kaini an Itago sa mga game (HidHide) asin Pugulon an mga na-map na input (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>I-unassign</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} na device an napili</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>asin {0} pa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Itago sa listahan</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ipahiling sa listahan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ibinabalyo sa grupong Nakatago sa ultimo kan listahan. An nakatagong device padagos na naggagana para sa mga controller, macro, script asin recording kaini.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nakatago</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Halion an mga device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Mahahale an {0} na device sa listahan nin device asin malilingawan an mga na-save na setting kainda.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Dai na-save kan PadForge an kit nin plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Mga-tunog{0}</value></data>

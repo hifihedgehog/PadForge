@@ -4490,4 +4490,17 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Extras_Automation_Level_Commands" xml:space="preserve"><value>Ditaelo</value></data>
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Bala</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Fetola dithulaganyo</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Kgaoganya le controller e</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Kgaoganya sedirisiwa</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} e tla emisa go laola {1}, mme ditseno tsa yone di tla ntshiwa mo mappings tsa controller e.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ga e laole controller epe e nngwe, ka jalo Fitlha mo metshamekong (HidHide) le Consume Mapped Inputs (Hooks) di a tingwa mo go yone.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Kgaoganya</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Didirisiwa di le {0} di tlhophilwe</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>le tse dingwe: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Fitlha mo lenaneng</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Bontsha mo lenaneng</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Se isiwa kwa karolong ya Tse di fitlhilweng kwa bofelong jwa lenane. Sedirisiwa se se fitlhilweng se tswelela se dira mo di-controller tsa sone, di-macro, di-script le dikgatiso.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Tse di fitlhilweng</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tlosa didirisiwa</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Didirisiwa di le {0} di tla tlosiwa mo lenaneng la didirisiwa mme dithulaganyo tsa tsone tse di bolokilweng di tla lebalwa.</value></data>
 </root>

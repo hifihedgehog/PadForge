@@ -5596,6 +5596,19 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Reit</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prosesa</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Maski lewel i isi tru i kisim moa long dispela PC, olsem na em i makim lewel i isi tru.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Tekewe long dispela kontrola</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Tekewe masin</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} bai i no moa givim input long {1}, na ol input bilong en bai i lusim ol mapin bilong dispela kontrola.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Em i no givim input long narapela kontrola, olsem na Haitim long ol gem (HidHide) na Pasim ol input i gat mapin (Hooks) bai i of long en.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Tekewe</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Yu makim {0} masin</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>na {0} moa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Haitim long lis</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Soim long lis</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Em i go long hap I hait long las bilong lis. Masin i hait i wok yet long ol kontrola, ol makro, ol skrip na ol rekoding bilong en.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>I hait</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Rausim ol masin</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} masin bai i lusim lis bilong ol masin na ol seting bilong ol bai lus.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge i no inap seivim kit bilong plagin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ol wok {0}.txt</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Ol plagin</value></data>

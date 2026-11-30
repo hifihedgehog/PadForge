@@ -7019,6 +7019,19 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>പ്രോസസ്സർ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>എഞ്ചിൻ ആരംഭിക്കുമ്പോൾ ഈ PC-യുടെ സമയം അളക്കും.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ഏറ്റവും വേഗം കുറഞ്ഞ ലെവൽ പോലും ഈ PC-യിൽ കൂടുതൽ എടുക്കുന്നതിനാൽ ഏറ്റവും വേഗം കുറഞ്ഞതിനെ അത് തിരഞ്ഞെടുക്കുന്നു.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ഈ കൺട്രോളറിൽ നിന്ന് ഒഴിവാക്കുക</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ഉപകരണം ഒഴിവാക്കുക</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ഇനി {1} നിയന്ത്രിക്കില്ല, അതിന്റെ ഇൻപുട്ടുകൾ ഈ കൺട്രോളറിന്റെ മാപ്പിങ്ങുകളിൽ നിന്ന് നീക്കം ചെയ്യും.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ഇത് മറ്റൊരു കൺട്രോളറിനെയും നിയന്ത്രിക്കാത്തതിനാൽ ഇതിന് ഗെയിമുകളിൽ നിന്ന് മറയ്ക്കുക (HidHide), മാപ്പ് ചെയ്ത ഇൻപുട്ടുകൾ തടയുക (ഹുക്കുകൾ) എന്നിവ ഓഫാകും.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ഒഴിവാക്കുക</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} ഉപകരണങ്ങൾ തിരഞ്ഞെടുത്തു</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>{0} എണ്ണം കൂടി</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>പട്ടികയിൽ നിന്ന് മറയ്ക്കുക</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>പട്ടികയിൽ കാണിക്കുക</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>പട്ടികയുടെ അവസാനത്തെ മറച്ചത് വിഭാഗത്തിലേക്ക് മാറ്റുന്നു. മറച്ച ഉപകരണം അതിന്റെ കൺട്രോളറുകൾക്കും മാക്രോകൾക്കും സ്ക്രിപ്റ്റുകൾക്കും റെക്കോർഡിങ്ങുകൾക്കും വേണ്ടി പ്രവർത്തിക്കുന്നത് തുടരും.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>മറച്ചത്</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>ഉപകരണങ്ങൾ നീക്കം ചെയ്യുക</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} ഉപകരണങ്ങൾ ഉപകരണ പട്ടികയിൽ നിന്ന് നീക്കം ചെയ്യുകയും അവയുടെ സേവ് ചെയ്ത ക്രമീകരണങ്ങൾ മറക്കുകയും ചെയ്യും.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>എക്സ്ക്ലൂസീവ് ഫുൾ സ്ക്രീനിലുള്ള ഗെയിം {1}-ലെ “{0}” മറയ്ക്കും. ഗെയിം വിൻഡോഡ് അല്ലെങ്കിൽ ബോർഡർലെസ് മോഡിൽ പ്രവർത്തിപ്പിക്കുക.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ഒരു പാഡും തിരഞ്ഞെടുത്തിട്ടില്ല. Pads-ൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ പുതിയ പാഡ് ഉപയോഗിച്ച് ഒന്ന് ഉണ്ടാക്കുക.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>തിരഞ്ഞെടുത്ത പാഡ് ഇപ്പോഴില്ല. പാഡുകൾക്ക് കീഴിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</value></data>

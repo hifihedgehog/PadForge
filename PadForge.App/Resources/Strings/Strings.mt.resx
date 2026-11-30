@@ -6968,6 +6968,19 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Proċessur</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dan il-PC jitkejjel meta jibda l-engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Anki l-iktar livell bil-mod jieħu aktar fuq dan il-PC, għalhekk jagħżel l-iktar bil-mod.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Neħħi minn dan il-kontrollur</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Neħħi l-assenjazzjoni tal-apparat</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ma jibqax jagħti input lil {1}, u l-inputs tiegħu jitneħħew mill-mappings ta’ dan il-kontrollur.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ma jagħti input lil ebda kontrollur ieħor, għalhekk Aħbi mil-logħob (HidHide) u Imblokka l-inputs immappjati (hooks) jintefgħu għalih.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Neħħi l-assenjazzjoni</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Apparati magħżula: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>u aktar: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Aħbi mil-lista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Uri fil-lista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Jitmexxa fil-fold Moħbijin fl-aħħar tal-lista. Apparat moħbi jibqa’ jaħdem għall-kontrolluri, il-makros, l-iskripts u r-reġistrazzjonijiet tiegħu.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Moħbijin</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Neħħi l-apparati</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Apparati li se jitneħħew mil-lista tal-apparati u s-settings salvati tagħhom jintesew: {0}.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Logħba fi skrin sħiħ esklussiv taħbi “{0}” fuq {1}. Ħaddem il-logħba b'tieqa jew bla fruntiera.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ebda pad ma ntgħażel. Agħżel wieħed taħt Pads, jew ibni wieħed b'Pad ġdid.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Il-pad magħżul m'għadux hemm. Agħżel ieħor taħt Pads.</value></data>

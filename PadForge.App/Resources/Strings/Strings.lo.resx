@@ -6976,6 +6976,19 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ໂປຣເຊັສເຊີ</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC ນີ້ຈະຖືກຈັບເວລາເມື່ອເອັນຈິນເລີ່ມເຮັດວຽກ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>ແມ່ນແຕ່ລະດັບທີ່ຊ້າທີ່ສຸດກໍຍັງໃຊ້ຫຼາຍກວ່ານັ້ນໃນ PC ນີ້, ສະນັ້ນມັນຈຶ່ງເລືອກລະດັບທີ່ຊ້າທີ່ສຸດ.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ຍົກເລີກການກຳນົດຈາກຕົວຄວບຄຸມນີ້</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>ຍົກເລີກການກຳນົດອຸປະກອນ</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ຈະຢຸດຂັບເຄື່ອນ {1} ແລະ ອິນພຸດຂອງມັນຈະຖືກເອົາອອກຈາກການແມັບຂອງຕົວຄວບຄຸມນີ້.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>ມັນບໍ່ໄດ້ຂັບເຄື່ອນຕົວຄວບຄຸມອື່ນ ດັ່ງນັ້ນ ເຊື່ອງຈາກເກມ (HidHide) ແລະ ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້ (Hooks) ຈະຖືກປິດສຳລັບມັນ.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ຍົກເລີກການກຳນົດ</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>ເລືອກອຸປະກອນແລ້ວ {0} ລາຍການ</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ແລະ ອີກ {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>ເຊື່ອງຈາກລາຍການ</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>ສະແດງໃນລາຍການ</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>ຍ້າຍໄປທີ່ກຸ່ມ ເຊື່ອງໄວ້ ຢູ່ທ້າຍລາຍການ. ອຸປະກອນທີ່ເຊື່ອງໄວ້ຍັງເຮັດວຽກໃຫ້ຕົວຄວບຄຸມ, ມາໂຄຣ, ສະຄຣິບ ແລະ ການບັນທຶກຂອງມັນ.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>ເຊື່ອງໄວ້</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>ລຶບອຸປະກອນທີ່ເລືອກ</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>ອຸປະກອນ {0} ລາຍການ ຈະຖືກລຶບອອກຈາກລາຍການອຸປະກອນ ແລະ ການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ຂອງພວກມັນຈະຖືກລຶບ.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ເກມທີ່ເປັນເຕັມໜ້າຈໍແບບສະເພາະຈະບັງ “{0}” ໃນ {1}. ໃຫ້ແລ່ນເກມແບບໜ້າຕ່າງ ຫຼື ແບບບໍ່ມີຂອບ.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ຍັງບໍ່ໄດ້ເລືອກແພດ. ເລືອກແພດໜຶ່ງໃນ Pads, ຫຼື ສ້າງແພດດ້ວຍ ແພດໃໝ່.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ແພດທີ່ເລືອກໄວ້ບໍ່ມີແລ້ວ. ເລືອກແພດອື່ນໃນສ່ວນແພດ.</value></data>

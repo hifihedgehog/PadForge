@@ -6996,6 +6996,19 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ප්‍රොසෙසරය</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>එන්ජිම ආරම්භ වන විට මෙම පරිගණකයේ කාලය මනිනු ලැබේ.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>මන්දගාමීම මට්ටම පවා මෙම පරිගණකයේ ඊට වඩා වැඩි කොටසක් ගන්නා බැවින්, එය මන්දගාමීම මට්ටම තෝරා ගනී.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>මෙම පාලකයෙන් පැවරීම ඉවත් කරන්න</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>උපාංගයේ පැවරීම ඉවත් කරන්න</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} තවදුරටත් {1} හි ආදාන මූලාශ්‍රය නොවන අතර, එහි ආදාන මෙම පාලකයේ සිතියම්ගත කිරීම්වලින් ඉවත් කරනු ලැබේ.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>එය වෙනත් කිසිදු පාලකයක ආදාන මූලාශ්‍රය නොවන බැවින්, එය සඳහා ක්‍රීඩාවලින් සඟවන්න (HidHide) සහ සිතියම්ගත ආදාන අවශෝෂණය කරන්න (හුක්ස්) අක්‍රිය වේ.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>පැවරීම ඉවත් කරන්න</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>තෝරාගත් උපාංග: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>සහ තවත් {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>ලැයිස්තුවෙන් සඟවන්න</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>ලැයිස්තුවේ පෙන්වන්න</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>ලැයිස්තුවේ අගට ඇති සැඟවූ කොටසට ගෙන යයි. සැඟවූ උපාංගයක් එහි පාලක, මැක්‍රෝ, ස්ක්‍රිප්ට් සහ පටිගත කිරීම් සඳහා දිගටම ක්‍රියා කරයි.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>සැඟවූ</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>උපාංග ඉවත් කරන්න</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>උපාංග ලැයිස්තුවෙන් උපාංග {0} ඉවත් කරනු ලබන අතර ඒවායේ සුරැකි සැකසීම් අමතක කරනු ලැබේ.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>සුවිශේෂී සම්පූර්ණ තිරයේ ධාවනය වන ක්‍රීඩාවක් {1} මත “{0}” සඟවයි. ක්‍රීඩාව කවුළුගත හෝ මායිම් රහිත ලෙස ධාවනය කරන්න.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>කිසිදු පෑඩ් එකක් තෝරා නැත. Pads යටතේ එකක් තෝරන්න, නැතහොත් නව පෑඩ් මගින් එකක් සාදන්න.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>තෝරාගත් පෑඩ් එක නැත. “පෑඩ්” යටතේ වෙනත් එකක් තෝරන්න.</value></data>

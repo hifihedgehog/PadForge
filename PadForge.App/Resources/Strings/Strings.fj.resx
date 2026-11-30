@@ -3225,4 +3225,17 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Plugins_Replay_Open" xml:space="preserve"><value>Dolava e dua na rekodi…</value></data>
   <data name="Plugins_Replay_None" xml:space="preserve"><value>E sega ni dolavi e dua na rekodi.</value></data>
   <data name="Plugins_Replay_File_Format" xml:space="preserve"><value>{0}, balavu {1}</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Sereka mai na controller qo</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Sereka na iyaya</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Na {0} ena sega ni vakalakova tale na {1}, ka na vakasegai na kena input mai na mapping ni controller qo.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>E sega ni vakalakova e dua tale na controller, o koya e na vakabokoi kina vua na Vunia mai na qito (HidHide) kei na Consume Mapped Inputs (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Sereka</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>E {0} na iyaya sa digitaki</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>kei na {0} tale</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Vunia mai na lisi</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Vakaraitaka ena lisi</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>E toso ki na tikina Vunitaki ena ivakaotioti ni lisi. E cakacaka tiko ga e dua na iyaya vunitaki vei ira na kena controller, macro, script kei na recording.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Vunitaki</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kauta tani na iyaya kece</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E {0} na iyaya ena kau tani mai na lisi ni iyaya, ka na guilecavi na nodra setting e maroroi.</value></data>
 </root>

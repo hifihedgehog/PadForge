@@ -7117,6 +7117,19 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processore</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Questo PC viene misurato all'avvio del motore.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Anche il livello più lento richiede di più su questo PC, quindi PadForge sceglie il più lento.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Annulla l'assegnazione a questo controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Annulla assegnazione dispositivo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} non piloterà più {1} e i suoi input verranno tolti dalle mappature di questo controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Non pilota nessun altro controller, quindi Nascondi ai giochi (HidHide) e Consuma input mappati (hook) vengono disattivati per questo dispositivo.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Annulla assegnazione</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Dispositivi selezionati: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>Altri: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Nascondi dall'elenco</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Mostra nell'elenco</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Sposta nella sezione Nascosti in fondo all'elenco. Un dispositivo nascosto continua a funzionare per i suoi controller, macro, script e registrazioni.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nascosti</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Rimuovi dispositivi</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositivi verranno rimossi dall'elenco dei dispositivi e le loro impostazioni salvate andranno perse.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>I colori arrivano direttamente a {0}. I colori che cambiano, come un ciclo di colori o colori che seguono il suono, non lo raggiungono. Un colore fisso sì.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tutti i file (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profilo PadForge (*{0})|*{0}</value></data>

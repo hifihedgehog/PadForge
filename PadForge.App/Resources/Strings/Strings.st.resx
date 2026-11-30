@@ -5112,6 +5112,19 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Kgethela PC ena</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Nako ya PC ena e lekanngwa ha enjene e qala.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Le boemo bo liehang ka ho fetisisa bo nka ho feta PC ena, kahoo e kgetha bo liehang ka ho fetisisa.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Lokolla ho controller ena</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Lokolla sesebediswa</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} e tla emisa ho kganna {1}, mme di-input tsa yona di tla ntshwa di-mapping tsa controller ena.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ha e kganne controller e nngwe, ka hona Pata dipapading (HidHide) le Thibela di-input tse hokahantsweng (Hooks) di a tima bakeng sa yona.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Lokolla</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Disebediswa tse kgethilweng: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>le tse ding: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Pata lenaneng</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Bontsha lenaneng</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>E isa sehlopheng sa Tse patilweng qetellong ya lenane. Sesebediswa se patilweng se tswela pele ho sebeletsa di-controller tsa sona, di-macro, di-script le direkoto.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Tse patilweng</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tlosa disebediswa</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Disebediswa tse {0} di tla tloswa lenaneng la disebediswa, mme disetting tsa tsona tse bolokilweng di tla lebalwa.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ha e a kgona ho boloka sephutheloana sa diplagini.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>Mesebetsi ya PadForge {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Medumo{0}</value></data>

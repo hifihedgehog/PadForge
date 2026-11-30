@@ -7038,6 +7038,19 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processador</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Aquest PC es cronometra quan s'inicia el motor.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Fins i tot el nivell més lent consumeix més en aquest PC, així que tria el més lent.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Desassigna d'aquest comandament</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Desassigna el dispositiu</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} deixarà d'entrar a {1}, i les seves entrades se suprimiran de les assignacions d'aquest comandament.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>No gestiona cap altre comandament, de manera que Amaga als jocs (HidHide) i Consumeix les entrades assignades (ganxos) es desactiven per a aquest dispositiu.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Desassigna</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} dispositius seleccionats</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>i {0} més</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Amaga de la llista</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Mostra a la llista</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Passa a la carpeta Amagats, al final de la llista. Un dispositiu amagat continua funcionant per als seus comandaments, macros, scripts i enregistraments.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Amagats</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Elimina els dispositius</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositius s'eliminaran de la llista de dispositius i se n'oblidarà la configuració desada.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Un joc en pantalla completa exclusiva amaga «{0}» a {1}. Executa el joc en mode finestra o sense vores.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>No hi ha cap pad triat. Tria'n un a Comandaments o crea'n un amb Nou pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>El comandament triat ja no hi és. Tria'n un altre a Comandaments.</value></data>

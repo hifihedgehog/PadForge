@@ -7140,6 +7140,19 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Bộ xử lý</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC này sẽ được đo khi bộ máy khởi động.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ngay cả mức chậm nhất cũng tốn nhiều hơn trên PC này, nên PadForge chọn mức chậm nhất.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Bỏ gán khỏi tay cầm này</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Bỏ gán thiết bị</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} sẽ không còn điều khiển {1} nữa, và các đầu vào của nó sẽ bị gỡ khỏi các ánh xạ của tay cầm này.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Thiết bị này không điều khiển tay cầm nào khác, nên Ẩn khỏi trò chơi (HidHide) và Chặn các đầu vào đã ánh xạ (hook) sẽ được tắt cho nó.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Bỏ gán</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Đã chọn {0} thiết bị</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>và {0} thiết bị nữa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Ẩn khỏi danh sách</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Hiện trong danh sách</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Chuyển vào mục Đã ẩn ở cuối danh sách. Thiết bị đã ẩn vẫn hoạt động cho các tay cầm, macro, tập lệnh và bản ghi của nó.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Đã ẩn</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Gỡ bỏ các thiết bị</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} thiết bị sẽ bị gỡ khỏi danh sách thiết bị và các thiết lập đã lưu của chúng sẽ bị xóa.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Màu được gửi thẳng đến {0}. Các màu thay đổi, như màu chuyển vòng hoặc màu theo âm thanh, sẽ không đến được thiết bị. Màu giữ nguyên thì vẫn đến.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tất cả tệp (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Hồ sơ PadForge (*{0})|*{0}</value></data>

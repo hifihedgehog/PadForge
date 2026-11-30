@@ -7140,6 +7140,19 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Procesor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Tento počítač sa zmeria pri spustení jadra.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Aj najpomalšia úroveň si na tomto počítači vyžaduje viac, preto PadForge vyberie najpomalšiu.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Zrušiť priradenie k tomuto ovládaču</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Zrušiť priradenie zariadenia</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Zariadenie {0} prestane ovládať {1} a jeho vstupy sa odstránia z mapovaní tohto ovládača.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Neovláda žiadny iný ovládač, preto sa pre neho vypnú Skryť pred hrami (HidHide) a Pohltiť namapované vstupy (háčiky).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Zrušiť priradenie</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Vybrané zariadenia: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>a ďalšie: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Skryť zo zoznamu</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Zobraziť v zozname</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Presunie do zložky Skryté na konci zoznamu. Skryté zariadenie naďalej funguje pre svoje ovládače, makrá, skripty a nahrávky.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skryté</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Odobrať zariadenia</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Počet zariadení, ktoré sa odstránia zo zoznamu zariadení: {0}. Ich uložené nastavenia sa zabudnú.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Farby sa posielajú priamo do zariadenia {0}. Meniace sa farby, napríklad cyklus farieb alebo farby reagujúce na zvuk, sa k nemu nedostanú. Farba, ktorá sa nemení, áno.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Všetky súbory (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

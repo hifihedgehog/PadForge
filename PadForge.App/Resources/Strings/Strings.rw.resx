@@ -4409,4 +4409,17 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, dosiye ya {1}.</value></data>
   <data name="Import_ProfileName_Format" xml:space="preserve"><value>Ihinduka umwirondoro {0}.</value></data>
   <data name="Import_Confirm" xml:space="preserve"><value>Injiza</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Vana kuri iyi kontorola</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Vanaho igikoresho</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} izareka kuyobora {1}, kandi ibyinjizwa byayo bizavanwa mu mahuza y'iyi kontorola.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Nta yindi kontorola kiyobora, bityo Hide from Games (HidHide) na Consume Mapped Inputs (Hooks) bizimywa kuri cyo.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Vanaho</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ibikoresho byahiswemo: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>n'ibindi: {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Hisha ku rutonde</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Garagaza ku rutonde</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Gishyirwa mu gice “Byahishwe” kiri ku iherezo ry'urutonde. Igikoresho cyahishwe gikomeza gukorera kontorola zacyo, macro, skripiti n'ibyafashwe.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Byahishwe</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kuraho ibikoresho</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ibikoresho {0} bizakurwa ku rutonde rw'ibikoresho kandi igenamiterere ryabyo ryabitswe ryibagirwe.</value></data>
 </root>

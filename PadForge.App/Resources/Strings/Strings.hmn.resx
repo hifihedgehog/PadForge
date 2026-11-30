@@ -5441,4 +5441,17 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Kov</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Zais</value></data>
   <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Hloov pad</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Rho tawm ntawm lub controller no</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Rho khoom siv tawm</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} yuav tsis tswj {1} lawm, thiab nws cov input yuav raug rho tawm ntawm lub controller no cov kev map.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Nws tsis tswj lwm lub controller, yog li Zais ntawm cov game (HidHide) thiab Thaiv cov input uas map lawm (Hooks) yuav raug kaw rau nws.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Rho tawm</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} lub khoom siv xaiv lawm</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>thiab {0} lub ntxiv</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Zais ntawm daim ntawv teev</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Qhia rov qab hauv daim ntawv teev</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Txav mus rau pawg Zais lawm nyob kawg ntawm daim ntawv teev. Lub khoom siv uas zais lawm tseem ua haujlwm rau nws cov controller, macro, script thiab cov kev kaw input.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zais lawm</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tshem cov khoom siv</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} lub khoom siv yuav raug tshem tawm ntawm daim ntawv teev khoom siv thiab lawv cov kev teeb tsa uas khaws cia yuav raug hnov qab.</value></data>
 </root>

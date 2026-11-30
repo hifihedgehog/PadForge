@@ -6275,6 +6275,19 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>Gintiming sang PadForge ang {1} sang iya kaugalingon nga mga pass sa sini nga PC: {2} ka microsecond kada isa, upod ang wake, sa {0} ka logical processor. Ginapili sini ang pinakamadasig nga level tubtob {3} diin ining mga pass nagakuha sang indi magsobra sa {4} sang bug-os nga processor.</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Ginatiming ini nga PC kon magsugod ang engine.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Bisan ang pinakamahinay nga level nagakuha sang sobra sa sini nga PC, gani ginapili sini ang pinakamahinay.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>I-unassign sa sini nga controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>I-unassign ang device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>Indi na pagapadalagan sang {0} ang {1}, kag pagakuhaon ang iya mga input sa mga mapping sang sini nga controller.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Wala na sing iban nga controller nga ginapadalagan sini, gani mapalong para sa sini ang Itago sa mga game (HidHide) kag ang Consume Mapped Inputs (Hooks).</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>I-unassign</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>napili: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>kag {0} pa</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Itago sa listahan</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Ipakita sa listahan</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ginabalhin sa fold nga Nakatago sa katapusan sang listahan. Ang nakatago nga device padayon nga nagaandar para sa iya mga controller, macro, script kag recording.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nakatago</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kuhaa ang mga device</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Pagakuhaon ang {0} ka device sa listahan sang device kag pagakalimtan ang ila natipig nga mga setting.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Indi matipig sang PadForge ang plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Tingog{0}</value></data>

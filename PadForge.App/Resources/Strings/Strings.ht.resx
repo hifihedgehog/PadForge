@@ -6935,6 +6935,19 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Pwosesè</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Y ap mezire PC sa a lè motè a demare.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Menm nivo ki pi dousman an pran plis pase sa sou PC sa a, kidonk li chwazi nivo ki pi dousman an.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Dezasiyen nan kontwolè sa a</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Dezasiyen aparèy</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ap sispann kondui {1}, epi antre li yo ap soti nan asiyasyon kontwolè sa a.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Li pa kondui okenn lòt kontwolè, kidonk Kache pou jwèt yo (HidHide) ak Bloke antre ki asiyen yo (hooks) ap etenn pou li.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Dezasiyen</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} aparèy chwazi</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ak {0} lòt</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Kache nan lis la</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Montre nan lis la</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Ale nan seksyon Kache a nan fen lis la. Yon aparèy ki kache kontinye mache pou kontwolè li yo, makro yo, eskript yo ak anrejistreman yo.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kache</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Retire aparèy yo</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} aparèy ap soti nan lis aparèy yo, epi paramèt yo te anrejistre yo ap efase.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Yon jwèt an plen ekran eksklizif kache “{0}” sou {1}. Mete jwèt la an mòd fenèt oswa san bòdi.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pa gen okenn pad ki chwazi. Chwazi youn anba Pads, oswa fè youn ak Nouvo pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad ou te chwazi a pa la ankò. Chwazi yon lòt anba Pad yo.</value></data>

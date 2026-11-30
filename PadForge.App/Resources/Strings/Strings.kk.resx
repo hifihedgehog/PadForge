@@ -7013,6 +7013,19 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Процессор</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Осы компьютер қозғалтқыш іске қосылғанда өлшенеді.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ең баяу деңгейдің өзі осы компьютерде көбірек алады, сондықтан PadForge ең баяуын таңдайды.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Осы контроллерден тағайындауды алу</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Құрылғыны тағайындаудан шығару</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} енді {1} контроллерін басқармайды, ал оның кірістері осы контроллердің тағайындауларынан алынып тасталады.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ол басқа контроллерді басқармайды, сондықтан оған арналған Ойындардан жасыру (HidHide) және Тағайындалған кірістерді бөгеу (ілмектер) өшіріледі.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Тағайындаудан шығару</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} құрылғы таңдалды</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>және тағы {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Тізімнен жасыру</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Тізімде көрсету</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Тізімнің соңындағы «Жасырылған» бөліміне жылжытады. Жасырылған құрылғы өз контроллерлері, макростары, скрипттері және жазбалары үшін жұмысын жалғастырады.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Жасырылған</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Құрылғыларды алып тастау</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} құрылғы құрылғылар тізімінен алынып тасталады, ал олардың сақталған параметрлері жойылады.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Эксклюзивті толық экрандағы ойын {1} дисплейіндегі “{0}” пэдін жасырады. Ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пэд таңдалмаған. Геймпадтар бөлімінен таңдаңыз немесе Жаңа пэд арқылы жасаңыз.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Таңдалған пад жоқ. Падтар астынан басқасын таңдаңыз.</value></data>

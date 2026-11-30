@@ -5171,6 +5171,19 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Purosesa</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC iyi imayezedwa nthawi pamene injini ikuyamba.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Ngakhale mlingo wochedwa kwambiri umatenga zambiri pa PC iyi, choncho imasankha wochedwa kwambiri.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Lekani kupereka ku kontrola iyi</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Lekani kupereka chipangizo</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} idzasiya kuyendetsa {1}, ndipo zolowetsa zake zidzachotsedwa pa ma mapping a kontrola iyi.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Chipangizochi sichiyendetsa kontrola ina iliyonse, choncho Bisani ku masewera (HidHide) ndi Consume Mapped Inputs (Hooks) zidzazimitsidwa pa chipangizochi.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Lekani kupereka</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Zipangizo zosankhidwa: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>ndi zina {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Bisani ku mndandanda</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Onetsani pamndandanda</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Chimasamukira ku gawo la Zobisika kumapeto kwa mndandanda. Chipangizo chobisika chimagwirabe ntchito ku makontrola ake, ma macro, ma script ndi zojambulidwa.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zobisika</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Chotsani zipangizo</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Zipangizo {0} zidzachotsedwa pamndandanda wa zipangizo, ndipo zokonda zawo zosungidwa zidzaiwalika.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge sinathe kusunga zida za pulagini.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Zochitika {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Mawu{0}</value></data>

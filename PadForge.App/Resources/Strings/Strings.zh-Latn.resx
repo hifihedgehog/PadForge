@@ -6994,6 +6994,19 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Chǔlǐqì</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Yǐnqíng qǐdòng shí huì duì cǐ diànnǎo jìshí.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Jíshǐ shì zuì màn de dàngwèi, zài cǐ diànnǎo shàng de zhànyòng yě chāoguò cǐ bǐlì, yīncǐ tā xuǎnzé zuì màn de dàngwèi.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Cóng cǐ kòngzhìqì qǔxiāo fēnpèi</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Qǔxiāo fēnpèi shèbèi</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} jiāng bù zài zuòwéi {1} de shūrù láiyuán, qí shūrù yě jiāng cóng cǐ kòngzhìqì de yìngshè zhōng yíchú.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Tā bù zài wéi qítā kòngzhìqì tígōng shūrù, yīncǐ jiāng wèi tā guānbì “Duì yóuxì yǐncáng (HidHide)” hé “Lánjié yǐ yìngshè de shūrù (gōuzi)”.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Qǔxiāo fēnpèi</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Yǐ xuǎnzé shèbèi: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>hái yǒu {0} gè</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Cóng lièbiǎo zhōng yǐncáng</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Zài lièbiǎo zhōng xiǎnshì</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Yí dào lièbiǎo mòwěi de “Yǐ yǐncáng” zhédié qū. Yǐncáng de shèbèi réng kě bèi qí kòngzhìqì, hóng, jiǎoběn hé lùzhì zhèngcháng shǐyòng.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Yǐ yǐncáng</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yíchú suǒ xuǎn shèbèi</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} gè shèbèi jiāng cóng shèbèi lièbiǎo zhōng yíchú, qí bǎocún de shèzhì yě jiāng bèi qīngchú.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Dúzhàn quánpíng de yóuxì huì zài {1} shàng zhēdǎng “{0}”. Qǐng yǐ chuāngkǒu huà huò wúbiānkuàng móshì yùnxíng yóuxì.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Wèi xuǎnzé shǒubǐng. Qǐng zài “Pads” zhōng xuǎnzé yí gè, huò yòng “Xīnjiàn shǒubǐng” chuàngjiàn yí gè.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Suǒ xuǎn de shǒubǐng yǐ bù cúnzài. Qǐng zài “Shǒubǐng” xià xuǎnzé lìng yí gè.</value></data>

@@ -7140,6 +7140,19 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>प्रोसेसर</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>इन्जिन सुरु हुँदा यो PC मा समय मापन गरिन्छ।</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>यो PC मा सबैभन्दा ढिलो स्तरले पनि त्योभन्दा बढी लिन्छ, त्यसैले यसले सबैभन्दा ढिलो स्तर छान्छ।</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>यो कन्ट्रोलरबाट असाइन रद्द गर्नुहोस्</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>यन्त्रको असाइन रद्द गर्नुहोस्</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ले अब {1} चलाउने छैन, र यसका इनपुटहरू यो कन्ट्रोलरका म्यापिङहरूबाट हटाइनेछन्।</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>यसले अरू कुनै कन्ट्रोलर चलाउँदैन, त्यसैले यसका लागि गेमहरूबाट लुकाउनुहोस् (HidHide) र म्याप गरिएका इनपुटहरू रोक्नुहोस् (हुक) बन्द हुनेछन्।</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>असाइन रद्द गर्नुहोस्</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>चयन गरिएका यन्त्रहरू: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>र थप {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>सूचीबाट लुकाउनुहोस्</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>सूचीमा देखाउनुहोस्</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>सूचीको अन्त्यमा रहेको लुकाइएका समूहमा सार्छ। लुकाइएको यन्त्रले आफ्ना कन्ट्रोलरहरू, म्याक्रोहरू, स्क्रिप्टहरू र रेकर्डिङहरूका लागि काम गरिरहन्छ।</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>लुकाइएका</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>यन्त्रहरू हटाउनुहोस्</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} यन्त्रहरू यन्त्र सूचीबाट हटाइनेछन् र तिनका सेभ गरिएका सेटिङहरू बिर्सिइनेछन्।</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>रङहरू सिधै {0} मा जान्छन्। रङ चक्र वा आवाजअनुसार चल्ने रङ जस्ता बदलिने रङहरू त्यहाँ पुग्दैनन्। एउटै रहने रङ पुग्छ।</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>सबै फाइलहरू (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge प्रोफाइल (*{0})|*{0}</value></data>

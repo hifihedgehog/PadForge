@@ -6873,6 +6873,19 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Verwerker</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Hierdie rekenaar word getyd wanneer die enjin begin.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Selfs die stadigste vlak neem meer op hierdie rekenaar, so dit kies die stadigste.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Hef toewysing van hierdie controller op</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Hef toestel se toewysing op</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} sal nie meer {1} aandryf nie, en sy invoere sal uit hierdie controller se toewysings verwyder word.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Dit dryf geen ander controller aan nie, so Versteek vir speletjies (HidHide) en Verbruik toegewysde inset (hake) word daarvoor afgeskakel.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Hef toewysing op</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} toestelle gekies</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>en nog {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Versteek uit lys</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Wys in lys</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Skuif na die Versteek-groep aan die einde van die lys. 'n Versteekte toestel bly werk vir sy controllers, makro's, skrips en opnames.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Versteek</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Verwyder toestelle</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} toestelle sal uit die toestellys verwyder word en hul gestoorde instellings vergeet.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>'n Speletjie in eksklusiewe volskerm versteek “{0}” op {1}. Laat die speletjie in 'n venster of randloos loop.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Geen pad is gekies nie. Kies een onder Controllers, of maak een met Nuwe pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Die gekose skermbeheerder bestaan nie meer nie. Kies ’n ander onder Controllers.</value></data>

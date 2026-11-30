@@ -5163,4 +5163,17 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ahụ bụ ahịrị Controller mmetụ na [Ngwaọrụ], a na-ahazi ya dị ka controller ọ bụla.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad na Touch Controller (While Held) bụ nzọụkwụ na [Macro na Menu] nke controller.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad ahụ na-egosi n'elu egwuregwu windowed na borderless. Egwuregwu nọ na exclusive full screen na-ezo ya, ya mere gbaa ya na windowed ma ọ bụ borderless.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Kwụsị nkenye ya na controller a</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Kwụsị nkenye ngwaọrụ</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} agaghịzi enye {1} ntinye, a ga-ewepụkwa input ya na nhazi controller a.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Ọ naghị enye controller ọ bụla ọzọ ntinye, ya mere Zoo ya n'egwuregwu (HidHide) na Consume Mapped Inputs (Hooks) ga-agbanyụ maka ya.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Kwụsị nkenye</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Ngwaọrụ ahọrọ: {0}</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>na {0} ọzọ</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Zoo ya na ndepụta</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Gosi ya na ndepụta</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Na-ebuga ya na ngalaba Ezoro ezo dị na njedebe ndepụta. Ngwaọrụ ezoro ezo na-arụkwa ọrụ maka controller ya, macro ya, script ya na ndekọ ya.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ezoro ezo</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Wepụ ngwaọrụ ndị a</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>A ga-ewepụ ngwaọrụ {0} na ndepụta ngwaọrụ, a ga-echefukwa ntọala ha e chekwara.</value></data>
 </root>

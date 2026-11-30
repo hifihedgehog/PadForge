@@ -7140,6 +7140,19 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>செயலி</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>இன்ஜின் தொடங்கும்போது இந்த PC-யின் நேரம் அளக்கப்படும்.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>மிக மெதுவான நிலைக்கும் இந்த PC-யில் அதிகம் தேவைப்படுகிறது, அதனால் அது மிக மெதுவான நிலையைத் தேர்ந்தெடுக்கிறது.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>இந்தக் கட்டுப்படுத்தியிலிருந்து ஒதுக்கீட்டை நீக்கு</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>சாதன ஒதுக்கீட்டை நீக்கு</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} இனி {1} என்பதை இயக்காது, அதன் உள்ளீடுகள் இந்தக் கட்டுப்படுத்தியின் மேப்பிங்குகளிலிருந்து நீக்கப்படும்.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>இது வேறு எந்தக் கட்டுப்படுத்தியையும் இயக்காததால், இதற்கு கேம்களிடமிருந்து மறை (HidHide) மற்றும் மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடு (ஹூக்குகள்) அணைக்கப்படும்.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>ஒதுக்கீட்டை நீக்கு</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} சாதனங்கள் தேர்ந்தெடுக்கப்பட்டன</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>மேலும் {0}</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>பட்டியலிலிருந்து மறை</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>பட்டியலில் காட்டு</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>பட்டியலின் இறுதியில் உள்ள மறைக்கப்பட்டவை பிரிவுக்கு நகர்த்தும். மறைக்கப்பட்ட சாதனம் அதன் கட்டுப்படுத்திகள், மேக்ரோக்கள், ஸ்கிரிப்ட்கள், பதிவுகளுக்குத் தொடர்ந்து செயல்படும்.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>மறைக்கப்பட்டவை</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>சாதனங்களை அகற்று</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} சாதனங்கள் சாதனப் பட்டியலிலிருந்து அகற்றப்படும், அவற்றின் சேமித்த அமைப்புகளும் நீக்கப்படும்.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>நிறங்கள் நேரடியாக {0}-க்குச் செல்லும். நிறச் சுழற்சி அல்லது ஒலியைப் பின்தொடரும் நிறங்கள் போன்ற மாறும் நிறங்கள் அதைச் சென்றடையாது. மாறாத நிறம் சென்றடையும்.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>அனைத்துக் கோப்புகள் (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge சுயவிவரம் (*{0})|*{0}</value></data>

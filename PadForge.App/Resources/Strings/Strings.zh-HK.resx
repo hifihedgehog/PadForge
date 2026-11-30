@@ -7140,6 +7140,19 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>處理器</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>引擎啟動時會為這部電腦計時。</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>即使是最慢的一級，在這部電腦上佔用的資源仍然更多，所以 PadForge 選了最慢的一級。</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>從此控制器取消指派</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>取消指派裝置</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} 將不再驅動 {1}，其輸入亦會從此控制器的對應中移除。</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>它並無驅動其他控制器，因此其「對遊戲隱藏（HidHide）」及「攔截已對應的輸入（掛鉤）」會關閉。</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>取消指派</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>已選擇 {0} 個裝置</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>還有 {0} 個</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>從清單隱藏</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>在清單顯示</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>移到清單底部的「已隱藏」摺疊區。已隱藏的裝置仍會繼續供其控制器、巨集、指令碼及錄製使用。</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>已隱藏</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>移除裝置</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} 個裝置將從裝置清單中移除，其已儲存的設定亦會一併清除。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>顏色會直接傳送到 {0}。會變化的顏色，例如顏色循環或隨聲音變化的顏色，不會傳到它。固定不變的顏色則可以。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>所有檔案 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 設定檔 (*{0})|*{0}</value></data>

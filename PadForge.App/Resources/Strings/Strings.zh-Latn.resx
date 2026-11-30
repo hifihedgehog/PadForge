@@ -1495,7 +1495,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="DreamcastScreen_Hint_Picture" xml:space="preserve"><value>VMU xiǎnshì nǐ xuǎnzé de túpiàn: BMP huò PNG, VMU Animator de .lcd wénjiàn huò Dreamcast de .vms túbiāo. Túpiàn huì bèi cái wéi 48 × 32 de hēibái xiàngsù.</value></data>
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>Xuǎnzé túpiàn…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>Wèi {0} xuǎnzé túpiàn…</value></data>
-  <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Yǐchú pèizhì wénjiàn túpiàn</value></data>
+  <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>Yíchú pèizhì wénjiàn túpiàn</value></data>
   <data name="DreamcastScreen_PictureFilter" xml:space="preserve"><value>Túpiàn (*.png, *.bmp, *.lcd, *.vms)|*.png;*.bmp;*.lcd;*.vms|Suǒyǒu wénjiàn (*.*)|*.*</value></data>
   <data name="DreamcastScreen_ImportFailed" xml:space="preserve"><value>Gāi wénjiàn zhōng méiyǒu PadForge néng dúqǔ de túpiàn.</value></data>
   <data name="FlydigiScreen_Title" xml:space="preserve"><value>Kòngzhìqì píngmù</value></data>
@@ -1696,9 +1696,9 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>Qǐng ānzhuāng HidHide, yǐbiàn zhǐ zài PadForge zhōng shǐyòng chùkòngbǎn.</value></data>
   <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>Qǐng zài shèzhì zhōng kāiqǐ “Duì yóuxì yǐncáng shèbèi”, yǐbiàn zhǐ zài PadForge zhōng shǐyòng chùkòngbǎn.</value></data>
   <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>Qǐdòng yǐnqíng hòu cái néng zhǐ zài PadForge zhōng shǐyòng chùkòngbǎn.</value></data>
-  <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Yǐchú cǐ shèbèi jí qí shèzhì</value></data>
-  <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Yǐchú shèbèi</value></data>
-  <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} jiāng cóng shèbèi lièbiǎo zhōng yǐchú, qí bǎocún de shèzhì yě jiāng bèi qīngchú.</value></data>
+  <data name="Devices_RemoveTooltip" xml:space="preserve"><value>Yíchú cǐ shèbèi jí qí shèzhì</value></data>
+  <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>Yíchú shèbèi</value></data>
+  <data name="Devices_RemoveConfirm_Format" xml:space="preserve"><value>{0} jiāng cóng shèbèi lièbiǎo zhōng yíchú, qí bǎocún de shèzhì yě jiāng bèi qīngchú.</value></data>
   <data name="Devices_DragAssignHint" xml:space="preserve"><value>Bǎ shèbèi tuō dào cèlán zhōng de kòngzhìqì shàng jí kě fēnpèi.</value></data>
   <data name="Devices_SubmitMapping" xml:space="preserve"><value>Tíjiāo shèbèi yìngshè</value></data>
   <data name="Devices_ToggleAssignment" xml:space="preserve"><value>Jiāng cǐ shèbèi fēnpèi gěi cǐ kòngzhìqì, huò jiāng qí yíchú.</value></data>
@@ -1920,7 +1920,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Yóuxì xiě dēngguāng shí yóu yóuxì jiēguǎn.</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Shūrù liù wèi shíliùjìnzhì yánsè (RRGGBB huò #RRGGBB), àn Enter huò diǎnjī biéchù yǐ yìngyòng.</value></data>
-  <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Cóng tiáosèbǎn zhōng yǐchú cǐ yánsè</value></data>
+  <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Cóng tiáosèbǎn zhōng yíchú cǐ yánsè</value></data>
   <data name="Pad_Lighting_MicLed_Off" xml:space="preserve"><value>Guānbì</value></data>
   <data name="Pad_Lighting_MicLed_Solid" xml:space="preserve"><value>Chángliàng</value></data>
   <data name="Pad_Lighting_MicLed_Pulse" xml:space="preserve"><value>Màichōng</value></data>

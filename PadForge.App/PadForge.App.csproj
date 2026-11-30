@@ -389,9 +389,16 @@
          unstable in-progress work from the HIDMaestro repo. Update by
          copying the Release build of HIDMaestro.Core.dll from the
          HIDMaestro repo into Resources\HIDMaestro\ after tagging a
-         release there. Current: v2.4.1, whose UMDF2 driver is 2.4.1, the
+         release there. Current: v2.4.2, whose UMDF2 driver is 2.4.2, the
          2.4.0 code under the SDK's version, so the first HIDMaestro
-         controller created after the upgrade installs it. dualshock-3
+         controller created after the upgrade installs it. The three
+         DualSense Bluetooth profiles decode report 0x31 in both of its
+         framings and the state packet that reports 0x32 to 0x39 carry, and
+         HMOutputDecodedEventArgs.CrcChecked says whether a decoded report's
+         checksum arrived to be compared (HIDMaestro#80, #619). On UMDF2 a
+         Bluetooth profile's device path carries its transport's marker,
+         so each such controller gets a new device record once.
+         v2.4.1 before it: dualshock-3
          sends its native report 0x01 whole (HIDMaestro#78): each button on
          its own DS3 button, the hat as the D-pad, L2 and R2 analog from
          the trigger axes its axisMap names, with the accelerometer, the

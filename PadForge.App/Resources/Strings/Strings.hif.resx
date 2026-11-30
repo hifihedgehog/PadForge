@@ -2423,7 +2423,7 @@
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angle se axis (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angle se axis (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Ghumaao range</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Ghumaao power</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Ghumaao curve</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Wapas ghume ke rate</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Angle andar wala deadzone</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Angle bahar wala deadzone</value></data>
@@ -2436,7 +2436,7 @@
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Pichhe</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Steering mode reset karo</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Ghumaao range reset karo</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Ghumaao power reset karo</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Ghumaao curve reset karo</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Wapas ghume ke rate reset karo</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Angle andar wala deadzone reset karo</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Angle bahar wala deadzone reset karo</value></data>

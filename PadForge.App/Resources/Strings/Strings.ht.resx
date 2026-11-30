@@ -3635,12 +3635,12 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Etenn kite stick sa a nòmal. Lòt mòd yo fè l aji tankou yon volan.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Mòd direksyon</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Etenn</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Woulman</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Vire volan</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Ang sou aks (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Ang sou aks (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Plaj woulman</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Fòs woulman</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Vitès dewoulman</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Plaj vire</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Ekspozan koub</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Vitès retou</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zòn mò anndan ang</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zòn mò deyò ang</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zòn mò anndan pou panche</value></data>
@@ -3651,9 +3651,9 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Dwat</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Dèyè</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Reyinisyalize mòd direksyon</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Reyinisyalize plaj woulman</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Reyinisyalize fòs woulman</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Reyinisyalize vitès dewoulman</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Reyinisyalize plaj vire</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Reyinisyalize ekspozan koub</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Reyinisyalize vitès retou</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Reyinisyalize zòn mò anndan ang</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Reyinisyalize zòn mò deyò ang</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zòn mò stick</value></data>
@@ -4069,7 +4069,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Rechèch sou LED bouton Guide Xbox: dispozisyon pake XboxGIP ak sekans dekouvèt, pa Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematik direksyon pa ang woulman ak panche, pa JibbSmart ak Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematik direksyon pa ang vire ak panche, pa JibbSmart ak Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Konvèsyon jiwoskòp nan espas jwè ak espas mond, pa JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

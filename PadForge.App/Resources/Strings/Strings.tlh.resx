@@ -4094,12 +4094,12 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>chu'Ha' wIvlu'DI', naQ motlh ratlh naQ. lo'mey latlh lo'lu'DI', rutlh rur naQ.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>lurgh SeH lo'</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>chu'Ha'</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>vatlh</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>jIr</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>roberDaq tajvaj (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>roberDaq tajvaj (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>vatlh yutlhegh</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>vatlh HoS</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>vatlhHa' Do</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>jIrmeH chuq</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>jIrmeH qovDa'</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>cheghmeH Do</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>tajvaj neHmaH qoD</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>tajvaj neHmaH Hur</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>lavtaHghach neHmaH qoD</value></data>
@@ -4110,9 +4110,9 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>nIH</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>'em</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>lurgh SeH lo' yImotlhmoH</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>vatlh yutlhegh yImotlhmoH</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>vatlh HoS yImotlhmoH</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>vatlhHa' Do yImotlhmoH</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>jIrmeH chuq yImotlhmoH</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>jIrmeH qovDa' yImotlhmoH</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>cheghmeH Do yImotlhmoH</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>tajvaj neHmaH qoD yImotlhmoH</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>tajvaj neHmaH Hur yImotlhmoH</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>naQ neHmaH</value></data>

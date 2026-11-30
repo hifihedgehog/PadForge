@@ -4084,7 +4084,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Góc thành trục (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Góc thành trục (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Phạm vi vặn lái</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Lực vặn lái</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Số mũ vặn lái</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Tốc độ trả lái</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Vùng chết trong của góc</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Vùng chết ngoài của góc</value></data>
@@ -4097,7 +4097,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Phía sau</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Đặt lại chế độ đánh lái</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Đặt lại phạm vi vặn lái</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Đặt lại lực vặn lái</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Đặt lại số mũ vặn lái</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Đặt lại tốc độ trả lái</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Đặt lại vùng chết trong của góc</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Đặt lại vùng chết ngoài của góc</value></data>

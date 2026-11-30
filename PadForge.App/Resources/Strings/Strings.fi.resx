@@ -4080,11 +4080,11 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Pois-asetus jättää tämän tavalliseksi sauvaksi. Muut tilat saavat sen toimimaan kuin ratti.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Ohjaustila</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Pois</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Kiertävä</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Ratin pyöritys</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Kulma akseliksi (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Kulma akseliksi (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Kiertoalue</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kierron potenssi</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Ratin kääntöalue</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Käyrän eksponentti</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Palautumisnopeus</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Kulman sisempi kuollut alue</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Kulman ulompi kuollut alue</value></data>
@@ -4096,8 +4096,8 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Oikealle</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Taaksepäin</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Palauta ohjaustila</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Palauta kiertoalue</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Palauta kierron potenssi</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Palauta ratin kääntöalue</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Palauta käyrän eksponentti</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Palauta palautumisnopeus</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Palauta kulman sisempi kuollut alue</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Palauta kulman ulompi kuollut alue</value></data>

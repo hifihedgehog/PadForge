@@ -4080,12 +4080,12 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Fra lader dette være en normal stick. De andre tilstande får den til at fungere som et rat.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Styringstilstand</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Fra</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Opvikling</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Drejning</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Vinkel til akse (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Vinkel til akse (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Opviklingsområde</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Opviklingskraft</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Afviklingshastighed</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Drejeområde</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kurveeksponent</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Centreringshastighed</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Indre dødzone for vinkel</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Ydre dødzone for vinkel</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Indre dødzone for hældning</value></data>
@@ -4096,9 +4096,9 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Højre</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Bagud</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Nulstil styringstilstand</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Nulstil opviklingsområde</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Nulstil opviklingskraft</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Nulstil afviklingshastighed</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Nulstil drejeområde</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Nulstil kurveeksponent</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Nulstil centreringshastighed</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Nulstil indre dødzone for vinkel</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Nulstil ydre dødzone for vinkel</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Stickdødzone</value></data>
@@ -4517,7 +4517,7 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Undersøgelse af LED'en i Xbox Guide-knappen: pakkelayoutet og registreringssekvensen for XboxGIP, af Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematik til styring med opviklingsvinkel og hældning, af JibbSmart og Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematik til styring med drejevinkel og hældning, af JibbSmart og Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Konvertering af gyro til spillerrum og verdensrum, af JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

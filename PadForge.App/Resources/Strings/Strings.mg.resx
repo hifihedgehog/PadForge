@@ -2679,7 +2679,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Zoro ho axe (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Zoro ho axe (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Elanelan'ny fanodinana</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Herin'ny fanodinana</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Endriky ny fiolahana</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Hafainganan'ny fiverenana</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Deadzone anatiny an'ny zoro</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Deadzone ivelany an'ny zoro</value></data>
@@ -2692,7 +2692,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Aoriana</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Avereno ny fomban'ny familiana</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Avereno ny elanelan'ny fanodinana</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Avereno ny herin'ny fanodinana</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Avereno ny endriky ny fiolahana</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Avereno ny hafainganan'ny fiverenana</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Avereno ny deadzone anatiny an'ny zoro</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Avereno ny deadzone ivelany an'ny zoro</value></data>

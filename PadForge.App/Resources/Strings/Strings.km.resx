@@ -3961,12 +3961,12 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>បិទ ទុកវាជាដងបញ្ជាធម្មតា។ របៀបផ្សេងទៀតធ្វើឱ្យវាដំណើរការដូចចង្កូត។</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>របៀបបត់ចង្កូត</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>បិទ</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>បង្វិលរុំ</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>បង្វិលជុំ</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>មុំទៅអ័ក្ស (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>មុំទៅអ័ក្ស (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ជួររុំ</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>កម្លាំងរុំ</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ល្បឿនស្រាយ</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ជួរបង្វិល</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>និទស្សន្តខ្សែកោង</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ល្បឿនត្រឡប់កណ្ដាល</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>តំបន់ងាប់ខាងក្នុងនៃមុំ</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>តំបន់ងាប់ខាងក្រៅនៃមុំ</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>តំបន់ងាប់ខាងក្នុងនៃការផ្អៀង</value></data>
@@ -3977,9 +3977,9 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>ស្ដាំ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>ថយក្រោយ</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>កំណត់របៀបបត់ចង្កូតឡើងវិញ</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>កំណត់ជួររុំឡើងវិញ</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>កំណត់កម្លាំងរុំឡើងវិញ</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>កំណត់ល្បឿនស្រាយឡើងវិញ</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>កំណត់ជួរបង្វិលឡើងវិញ</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>កំណត់និទស្សន្តខ្សែកោងឡើងវិញ</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>កំណត់ល្បឿនត្រឡប់កណ្ដាលឡើងវិញ</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>កំណត់តំបន់ងាប់ខាងក្នុងនៃមុំឡើងវិញ</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>កំណត់តំបន់ងាប់ខាងក្រៅនៃមុំឡើងវិញ</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>តំបន់ងាប់ដងបញ្ជា</value></data>
@@ -4395,7 +4395,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>ការស្រាវជ្រាវ LED ប៊ូតុង Guide របស់ Xbox៖ ប្លង់កញ្ចប់ XboxGIP និងលំដាប់ស្វែងរក ដោយ Leclowndu93150។</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>គណិតវិទ្យាបត់ចង្កូតតាមមុំរុំ និងការផ្អៀង ដោយ JibbSmart និង Electronicks។</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>គណិតវិទ្យាបត់ចង្កូតតាមមុំបង្វិល និងការផ្អៀង ដោយ JibbSmart និង Electronicks។</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>ការបំប្លែងហ្ស៊ីរ៉ូក្នុងលំហអ្នកលេង និងលំហពិភពលោក ដោយ JibbSmart។</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

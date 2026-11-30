@@ -3959,12 +3959,12 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Desaktibatuta aukerak palanka arrunt gisa uzten du. Beste moduek bolante baten moduan jokarazten dute.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Gidatze-modua</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Desaktibatuta</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Bilbatzea</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Biraketa</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angelua ardatzera (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angelua ardatzera (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Bilbatze-heina</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Bilbatze-potentzia</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Desbilbatze-abiadura</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Biraketa barrutia</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Biraketa berretzailea</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Zentratze abiadura</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Angeluaren barneko gune hila</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Angeluaren kanpoko gune hila</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Inklinazioaren barneko gune hila</value></data>
@@ -3975,9 +3975,9 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Eskuinera</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Atzera</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Berrezarri gidatze-modua</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Berrezarri bilbatze-heina</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Berrezarri bilbatze-potentzia</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Berrezarri desbilbatze-abiadura</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Berrezarri biraketa barrutia</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Berrezarri biraketa berretzailea</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Berrezarri zentratze abiadura</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Berrezarri angeluaren barneko gune hila</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Berrezarri angeluaren kanpoko gune hila</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Palankaren gune hila</value></data>
@@ -4393,7 +4393,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Gida botoiaren LED-ari buruzko ikerketa: XboxGIP paketeen egitura eta aurkikuntza-sekuentzia. Egilea: Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Bilbatze-angeluko gidatzearen eta inklinazioaren matematika. Egileak: JibbSmart eta Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Biraketa angeluko gidaritzaren eta inklinazioaren matematika. Egileak: JibbSmart eta Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Giroskopioaren bihurketa jokalari-espaziora eta mundu-espaziora. Egilea: JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

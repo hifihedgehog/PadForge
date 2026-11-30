@@ -3171,12 +3171,12 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Desactivado deja la palanca normal. Los demás modos la hacen actuar como un volante.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Modo de dirección</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Desactivado</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Enrollado</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Giro</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Ángulo a eje (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Ángulo a eje (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rango de enrollado</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Potencia de enrollado</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Tasa de desenrollado</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rango de giro</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Exponente de giro</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Velocidad de retorno</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zona muerta interior de ángulo</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zona muerta exterior de ángulo</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zona muerta interior de inclinación</value></data>
@@ -3187,9 +3187,9 @@ PadForge no pudo escribir los detalles en crash.log junto a PadForge.exe. Para i
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Derecha</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Atrás</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Restablecer modo de dirección</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Restablecer rango de enrollado</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Restablecer potencia de enrollado</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Restablecer tasa de desenrollado</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Restablecer rango de giro</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Restablecer exponente de giro</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Restablecer velocidad de retorno</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Restablecer zona muerta interior de ángulo</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Restablecer zona muerta exterior de ángulo</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zona muerta del stick</value></data>

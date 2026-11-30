@@ -2607,7 +2607,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Engel i go long eksis (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Engel i go long eksis (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Renj bilong tanim raun</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Pawa bilong tanim</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Ben bilong tanim</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Spit bilong tanim bek</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Deadzone insait bilong engel</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Deadzone ausait bilong engel</value></data>
@@ -2619,8 +2619,8 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Raithan</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>I go bek</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Reset pasin bilong stiaring</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Reset renj bilong tanim</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Reset pawa bilong tanim</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Reset renj bilong tanim raun</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Reset ben bilong tanim</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Reset spit bilong tanim bek</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Reset deadzone insait bilong engel</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Reset deadzone ausait bilong engel</value></data>

@@ -3299,12 +3299,12 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Uma kuvaliwe lokhu kuhlala kuyinduku evamile. Amanye amamodi ayenza isebenze njengesondo lokushayela.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Imodi yokushayela</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Valiwe</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Ukusonta</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Ukuzungeza</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>I-engeli ku-eksisi (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>I-engeli ku-eksisi (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Ibanga lokusonta</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Amandla okusonta</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Isilinganiso sokuqaqa</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Ibanga lokuzungeza</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Isikhombi sejika</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Isivinini sokubuyela emaphakathi</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Indawo efile yangaphakathi ye-engeli</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Indawo efile yangaphandle ye-engeli</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Indawo efile yangaphakathi yokuncika</value></data>
@@ -3315,9 +3315,9 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Kwesokudla</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Emuva</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Setha kabusha imodi yokushayela</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Setha kabusha ibanga lokusonta</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Setha kabusha amandla okusonta</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Setha kabusha isilinganiso sokuqaqa</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Setha kabusha ibanga lokuzungeza</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Setha kabusha isikhombi sejika</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Setha kabusha isivinini sokubuyela emaphakathi</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Setha kabusha indawo efile yangaphakathi ye-engeli</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Setha kabusha indawo efile yangaphandle ye-engeli</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>I-deadzone yenduku</value></data>

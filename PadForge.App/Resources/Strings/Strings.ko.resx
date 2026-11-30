@@ -3171,12 +3171,12 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>끄기로 두면 스틱이 일반 스틱으로 동작합니다. 다른 모드는 스티어링 휠처럼 동작합니다.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>조향 모드</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>끄기</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>감기</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>핸들 돌리기</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>각도→축 (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>각도→축 (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>감기 범위</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>감기 강도</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>풀림 속도</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>회전 범위</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>회전 지수</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>중앙 복귀 속도</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>각도 내부 데드존</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>각도 외부 데드존</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>기울이기 내부 데드존</value></data>
@@ -3187,9 +3187,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>오른쪽</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>후방</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>조향 모드 재설정</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>감기 범위 재설정</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>감기 강도 재설정</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>풀림 속도 재설정</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>회전 범위 재설정</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>회전 지수 재설정</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>중앙 복귀 속도 재설정</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>각도 내부 데드존 재설정</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>각도 외부 데드존 재설정</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>스틱 데드존</value></data>
@@ -4020,7 +4020,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox 가이드 버튼 LED 연구: XboxGIP 패킷 레이아웃 및 검색 시퀀스, Leclowndu93150 제작.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>감김 각도 조향 및 기울기 계산, JibbSmart 및 Electronicks 제작.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>회전각 기반 조향 및 기울기 계산, JibbSmart 및 Electronicks 제작.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>플레이어 공간 및 월드 공간 자이로 변환, JibbSmart 제작.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

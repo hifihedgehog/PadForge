@@ -4084,7 +4084,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>கோணத்திலிருந்து அச்சு (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>கோணத்திலிருந்து அச்சு (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>சுற்றல் வீச்சு</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>சுற்றல் ஆற்றல்</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>சுற்றல் அடுக்கு</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>திரும்பும் வீதம்</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>கோண உள் டெட்ஜோன்</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>கோண வெளி டெட்ஜோன்</value></data>
@@ -4097,7 +4097,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>பின்னோக்கி</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>ஸ்டீயரிங் பயன்முறையை மீட்டமை</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>சுற்றல் வீச்சை மீட்டமை</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>சுற்றல் ஆற்றலை மீட்டமை</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>சுற்றல் அடுக்கை மீட்டமை</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>திரும்பும் வீதத்தை மீட்டமை</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>கோண உள் டெட்ஜோனை மீட்டமை</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>கோண வெளி டெட்ஜோனை மீட்டமை</value></data>

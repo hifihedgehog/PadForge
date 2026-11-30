@@ -4084,7 +4084,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Vinkel till axel (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Vinkel till axel (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Vridningsomfång</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Vridningskraft</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Vridningsexponent</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Återvridningshastighet</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Inre dödzon för vinkel</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Yttre dödzon för vinkel</value></data>
@@ -4097,7 +4097,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Bakåt</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Återställ styrningsläge</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Återställ vridningsomfång</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Återställ vridningskraft</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Återställ vridningsexponent</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Återställ återvridningshastighet</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Återställ inre dödzon för vinkel</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Återställ yttre dödzon för vinkel</value></data>

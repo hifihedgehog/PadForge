@@ -3964,12 +3964,12 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Унтраалттай үед энгийн стик хэвээр үлдэнэ. Бусад горим нь үүнийг жолоо шиг ажиллуулна.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Жолоодлогын горим</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Унтраалттай</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Ороох</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Эргүүлэх</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Өнцгийг тэнхлэг рүү (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Өнцгийг тэнхлэг рүү (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Ороох муж</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Ороох хүч</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Задрах хурд</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Эргэлтийн хүрээ</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Муруйн зэрэг</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Буцах хурд</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Өнцгийн дотоод үхсэн бүс</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Өнцгийн гадаад үхсэн бүс</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Налалтын дотоод үхсэн бүс</value></data>
@@ -3980,9 +3980,9 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Баруун</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Хойш</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Жолоодлогын горимыг дахин тохируулах</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Ороох мужийг дахин тохируулах</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Ороох хүчийг дахин тохируулах</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Задрах хурдыг дахин тохируулах</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Эргэлтийн хүрээг дахин тохируулах</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Муруйн зэргийг дахин тохируулах</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Буцах хурдыг дахин тохируулах</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Өнцгийн дотоод үхсэн бүсийг дахин тохируулах</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Өнцгийн гадаад үхсэн бүсийг дахин тохируулах</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Стикийн үхсэн бүс</value></data>
@@ -4398,7 +4398,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide товчны LED судалгаа: XboxGIP пакетын бүтэц ба илрүүлэх дараалал. Зохиогч Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Ороох өнцгийн жолоодлого ба налалтын тооцоо. Зохиогч JibbSmart ба Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Эргэлтийн өнцгөөр жолоодох ба налалтын тооцоо. Зохиогч JibbSmart ба Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Тоглогчийн орон зай ба дэлхийн орон зайн гироскопын хувиргалт. Зохиогч JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

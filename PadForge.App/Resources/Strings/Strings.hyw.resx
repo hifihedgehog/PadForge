@@ -3935,12 +3935,12 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Անջատ կերպին մէջ լծակը սովորական կը մնայ։ Միւս կերպերը զայն ղեկի պէս կ'աշխատցնեն։</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Ղեկի կերպ</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Անջատ</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Փաթաթում</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Պտտում</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Անկիւնէն առանցք (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Անկիւնէն առանցք (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Փաթաթման միջակայք</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Փաթաթման ուժ</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Արձակման արագութիւն</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Պտտման միջակայք</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Կորի ցուցիչ</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Վերադարձի արագութիւն</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Անկիւնի ներքին մեռեալ գօտի</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Անկիւնի արտաքին մեռեալ գօտի</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Թեքումի ներքին մեռեալ գօտի</value></data>
@@ -3951,9 +3951,9 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Աջ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Ետ</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Վերակայել ղեկի կերպը</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Վերակայել փաթաթման միջակայքը</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Վերակայել փաթաթման ուժը</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Վերակայել արձակման արագութիւնը</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Վերակայել պտտման միջակայքը</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Վերակայել կորի ցուցիչը</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Վերակայել վերադարձի արագութիւնը</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Վերակայել անկիւնի ներքին մեռեալ գօտին</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Վերակայել անկիւնի արտաքին մեռեալ գօտին</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Լծակի մեռեալ գօտի</value></data>
@@ -4369,7 +4369,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide կոճակի LED-ի հետազօտութիւն. XboxGIP փաթեթի կառուցուածքը եւ յայտնաբերման յաջորդականութիւնը, հեղինակ՝ Leclowndu93150։</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Փաթաթման անկիւնով ղեկի եւ թեքումի հաշուարկներ, հեղինակներ՝ JibbSmart եւ Electronicks։</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Պտտման անկիւնով ղեկի եւ թեքումի հաշուարկներ, հեղինակներ՝ JibbSmart եւ Electronicks։</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Խաղացողի տարածութեան եւ աշխարհի տարածութեան ժիրոսքոփի փոխակերպում, հեղինակ՝ JibbSmart։</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

@@ -3957,12 +3957,12 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Guānbì shí yáogǎn bǎochí zhèngcháng. Qítā móshì ràng tā xiàng fāngxiàngpán yíyàng gōngzuò.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Zhuǎnxiàng móshì</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Guānbì</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Juǎnrào</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Xuánzhuǎn</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Jiǎodù yìngshè dào zhóu (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Jiǎodù yìngshè dào zhóu (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Juǎnrào fànwéi</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Juǎnrào qiángdù</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Huíráo sùlǜ</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Xuánzhuǎn fànwéi</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Qūxiàn zhǐshù</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Huízhèng sùdù</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Jiǎodù nèi sǐqū</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Jiǎodù wài sǐqū</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Qīngxié nèi sǐqū</value></data>
@@ -3973,9 +3973,9 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Xiàng yòu</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Xiàng hòu</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Chóngzhì zhuǎnxiàng móshì</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Chóngzhì juǎnrào fànwéi</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Chóngzhì juǎnrào qiángdù</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Chóngzhì huíráo sùlǜ</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Chóngzhì xuánzhuǎn fànwéi</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Chóngzhì qūxiàn zhǐshù</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Chóngzhì huízhèng sùdù</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Chóngzhì jiǎodù nèi sǐqū</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Chóngzhì jiǎodù wài sǐqū</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Yáogǎn sǐqū</value></data>
@@ -4391,7 +4391,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide ànniǔ LED yánjiū: XboxGIP shùjùbāo bùjú yǔ fāxiàn xùliè, yóu Leclowndu93150 tígōng.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Juǎnrào jiǎo zhuǎnxiàng yǔ qīngxié jìsuàn, yóu JibbSmart hé Electronicks tígōng.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Xuánzhuǎn jiǎodù zhuǎnxiàng yǔ qīngxié jìsuàn, yóu JibbSmart hé Electronicks tígōng.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Wánjiā kōngjiān yǔ shìjiè kōngjiān tuóluóyí zhuǎnhuàn, yóu JibbSmart tígōng.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

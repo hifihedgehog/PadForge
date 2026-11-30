@@ -4094,11 +4094,11 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Lorn heb i vang sen sui bang senu. I rhaed egel caetha ha sui rind drinnad.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Rhaed Drinnad</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Lorn</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Loethad</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Drinnad Rind</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Naith na Tholos (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Naith na Tholos (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Raeth Loethad</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Polodh Loethad</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Raeth Pernad</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Cant Lûg</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Lagor Dannodad</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Sad Lost Enaidh Naith</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Sad Lost Edren Naith</value></data>
@@ -4110,8 +4110,8 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Forvo</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Dan Nevrad</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Redhio Rhaed Drinnad</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Redhio Raeth Loethad</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Redhio Polodh Loethad</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Redhio Raeth Pernad</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Redhio Cant Lûg</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Redhio Lagor Dannodad</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Redhio Sad Lost Enaidh Naith</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Redhio Sad Lost Edren Naith</value></data>

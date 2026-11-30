@@ -3954,12 +3954,12 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>ಆಫ್ ಇದ್ದರೆ ಇದು ಸಾಮಾನ್ಯ ಸ್ಟಿಕ್ ಆಗಿಯೇ ಇರುತ್ತದೆ. ಇತರ ಮೋಡ್‌ಗಳು ಇದನ್ನು ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ನಂತೆ ವರ್ತಿಸುವಂತೆ ಮಾಡುತ್ತವೆ.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>ಸ್ಟೀರಿಂಗ್ ಮೋಡ್</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>ಆಫ್</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>ಸುತ್ತುವಿಕೆ</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>ತಿರುಗಿಸುವಿಕೆ</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>ಕೋನದಿಂದ ಅಕ್ಷಕ್ಕೆ (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>ಕೋನದಿಂದ ಅಕ್ಷಕ್ಕೆ (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ಸುತ್ತುವಿಕೆ ವ್ಯಾಪ್ತಿ</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ಸುತ್ತುವಿಕೆ ಶಕ್ತಿ</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ಬಿಚ್ಚುವ ದರ</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ತಿರುಗಿಸುವ ವ್ಯಾಪ್ತಿ</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ತಿರುಗಿಸುವ ಘಾತ</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ಮಧ್ಯಕ್ಕೆ ಮರಳುವ ದರ</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>ಕೋನದ ಒಳ ಡೆಡ್ ಜೋನ್</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>ಕೋನದ ಹೊರ ಡೆಡ್ ಜೋನ್</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>ಓರೆಯ ಒಳ ಡೆಡ್ ಜೋನ್</value></data>
@@ -3970,9 +3970,9 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>ಬಲ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>ಹಿಂದೆ</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>ಸ್ಟೀರಿಂಗ್ ಮೋಡ್ ಮರುಹೊಂದಿಸು</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>ಸುತ್ತುವಿಕೆ ವ್ಯಾಪ್ತಿ ಮರುಹೊಂದಿಸು</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ಸುತ್ತುವಿಕೆ ಶಕ್ತಿ ಮರುಹೊಂದಿಸು</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ಬಿಚ್ಚುವ ದರ ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>ತಿರುಗಿಸುವ ವ್ಯಾಪ್ತಿ ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ತಿರುಗಿಸುವ ಘಾತ ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ಮಧ್ಯಕ್ಕೆ ಮರಳುವ ದರ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>ಕೋನದ ಒಳ ಡೆಡ್ ಜೋನ್ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>ಕೋನದ ಹೊರ ಡೆಡ್ ಜೋನ್ ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಡೆಡ್ ಜೋನ್</value></data>
@@ -4388,7 +4388,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox ಗೈಡ್ ಬಟನ್ LED ಸಂಶೋಧನೆ: XboxGIP ಪ್ಯಾಕೆಟ್ ವಿನ್ಯಾಸ ಮತ್ತು ಪತ್ತೆ ಅನುಕ್ರಮ, Leclowndu93150 ಅವರಿಂದ.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>JibbSmart ಮತ್ತು Electronicks ಅವರಿಂದ ಸುತ್ತುವ-ಕೋನ ಸ್ಟೀರಿಂಗ್ ಮತ್ತು ಓರೆ ಗಣಿತ.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>JibbSmart ಮತ್ತು Electronicks ಅವರಿಂದ ತಿರುಗುವ ಕೋನದ ಸ್ಟೀರಿಂಗ್ ಮತ್ತು ಓರೆ ಗಣಿತ.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>JibbSmart ಅವರಿಂದ ಪ್ಲೇಯರ್-ಸ್ಪೇಸ್ ಮತ್ತು ವರ್ಲ್ಡ್-ಸ್ಪೇಸ್ ಜೈರೋ ಪರಿವರ್ತನೆ.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

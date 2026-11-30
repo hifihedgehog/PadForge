@@ -3195,7 +3195,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Hoek naar as (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Hoek naar as (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Draaibereik</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Draaikracht</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Draaiexponent</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Terugdraaisnelheid</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Binnenste hoekdeadzone</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Buitenste hoekdeadzone</value></data>
@@ -3208,7 +3208,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Achteruit</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Stuurmodus resetten</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Draaibereik resetten</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Draaikracht resetten</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Draaiexponent resetten</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Terugdraaisnelheid resetten</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Binnenste hoekdeadzone resetten</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Buitenste hoekdeadzone resetten</value></data>
@@ -4040,7 +4040,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Исследование LED-индикатора кнопки Guide на Xbox: структура пакетов XboxGIP и последовательность обнаружения, от Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Математика руления по углу накручивания и наклона, от JibbSmart и Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Stuurwiskunde op basis van draaihoek en kanteling, door JibbSmart en Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Преобразование гироскопа в пространство игрока и мировое пространство, от JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

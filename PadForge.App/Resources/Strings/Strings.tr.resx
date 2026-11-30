@@ -4080,12 +4080,12 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Kapalı, bunu normal bir çubuk olarak bırakır. Diğer modlar çubuğun direksiyon gibi davranmasını sağlar.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Yönlendirme modu</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Kapalı</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Sarma</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Çevirme</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Açıdan eksene (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Açıdan eksene (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Sarma aralığı</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Sarma gücü</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Çözülme hızı</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Dönüş aralığı</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Eğri üssü</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Merkeze dönüş hızı</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Açı iç ölü bölgesi</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Açı dış ölü bölgesi</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Yatırma iç ölü bölgesi</value></data>
@@ -4096,9 +4096,9 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Sağ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Geri</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Yönlendirme modunu sıfırla</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Sarma aralığını sıfırla</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Sarma gücünü sıfırla</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Çözülme hızını sıfırla</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Dönüş aralığını sıfırla</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Eğri üssünü sıfırla</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Merkeze dönüş hızını sıfırla</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Açı iç ölü bölgesini sıfırla</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Açı dış ölü bölgesini sıfırla</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Çubuk ölü bölgesi</value></data>
@@ -4517,7 +4517,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide düğmesi LED araştırması: XboxGIP paket düzeni ve keşif sırası. Geliştiren: Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Sarma açılı yönlendirme ve yatırma matematiği. Geliştirenler: JibbSmart ve Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Dönüş açılı direksiyon ve yatırma matematiği. Geliştirenler: JibbSmart ve Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Oyuncu uzayı ve dünya uzayı jiroskop dönüşümü. Geliştiren: JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

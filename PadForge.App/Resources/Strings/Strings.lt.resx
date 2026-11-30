@@ -3950,12 +3950,12 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>„Išjungta“ palieka įprastą svirtelę. Kiti režimai priverčia ją veikti kaip vairą.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Vairavimo režimas</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Išjungta</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Sukimas ratu</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Vairo sukimas</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Kampas į ašį (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Kampas į ašį (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Apsukų diapazonas</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Sukimo laipsnis</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Atsukimo greitis</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Vairo sukimo diapazonas</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kreivės laipsnis</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Grįžimo į vidurį greitis</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Kampo vidinė nejautros zona</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Kampo išorinė nejautros zona</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Pakrypimo vidinė nejautros zona</value></data>
@@ -3966,9 +3966,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Į dešinę</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Atgal</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Nustatyti vairavimo režimą iš naujo</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Nustatyti apsukų diapazoną iš naujo</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Nustatyti sukimo laipsnį iš naujo</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Nustatyti atsukimo greitį iš naujo</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Nustatyti vairo sukimo diapazoną iš naujo</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Nustatyti kreivės laipsnį iš naujo</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Nustatyti grįžimo į vidurį greitį iš naujo</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Nustatyti kampo vidinę nejautros zoną iš naujo</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Nustatyti kampo išorinę nejautros zoną iš naujo</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Svirtelės nejautros zona</value></data>
@@ -4384,7 +4384,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>„Xbox“ mygtuko „Guide“ LED tyrimas: XboxGIP paketų struktūra ir aptikimo seka, autorius Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Vairavimo sukimo kampu ir pakrypimo matematika, autoriai JibbSmart ir Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Vairavimas pagal sukimo kampą ir pakrypimo matematika, autoriai JibbSmart ir Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Giroskopo konvertavimas į žaidėjo ir pasaulio erdvę, autorius JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

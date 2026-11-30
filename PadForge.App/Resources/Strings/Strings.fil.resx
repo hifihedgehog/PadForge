@@ -3785,12 +3785,12 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Ang Off ay nag-iiwan nito bilang normal na stick. Ginagawa ng ibang mode na umasta itong steering wheel.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Steering Mode</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Off</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Winding</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Pag-ikot</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Anggulo sa Axis (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Anggulo sa Axis (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Saklaw ng Wind</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Lakas ng Wind</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Bilis ng Unwind</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Saklaw ng Ikot</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Eksponente ng Ikot</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Bilis ng Pagbalik</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Inner Deadzone ng Anggulo</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Outer Deadzone ng Anggulo</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Inner Deadzone ng Lean</value></data>
@@ -3801,9 +3801,9 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Kanan</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Paatras</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>I-reset ang Steering Mode</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>I-reset ang Saklaw ng Wind</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>I-reset ang Lakas ng Wind</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>I-reset ang Bilis ng Unwind</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>I-reset ang Saklaw ng Ikot</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>I-reset ang Eksponente ng Ikot</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>I-reset ang Bilis ng Pagbalik</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>I-reset ang Inner Deadzone ng Anggulo</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>I-reset ang Outer Deadzone ng Anggulo</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Deadzone ng Stick</value></data>
@@ -4219,7 +4219,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Pananaliksik sa LED ng Xbox Guide button: ang packet layout ng XboxGIP at discovery sequence, ni Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Winding-angle steering at lean math, ni JibbSmart at Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Pagmamaneho ayon sa anggulo ng ikot at lean math, ni JibbSmart at Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Pag-convert ng gyro sa player-space at world-space, ni JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

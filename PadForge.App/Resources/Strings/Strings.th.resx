@@ -4084,8 +4084,8 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>มุมเป็นแกน (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>มุมเป็นแกน (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ช่วงการหมุนสะสม</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>กำลังการหมุนสะสม</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>อัตราการคลายกลับ</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>เลขชี้กำลังการหมุนสะสม</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>อัตราคืนศูนย์</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>เดดโซนด้านในของมุม</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>เดดโซนด้านนอกของมุม</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>เดดโซนด้านในของการเอน</value></data>
@@ -4097,8 +4097,8 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>ด้านหลัง</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>รีเซ็ตโหมดการบังคับเลี้ยว</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>รีเซ็ตช่วงการหมุนสะสม</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>รีเซ็ตกำลังการหมุนสะสม</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>รีเซ็ตอัตราการคลายกลับ</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>รีเซ็ตเลขชี้กำลังการหมุนสะสม</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>รีเซ็ตอัตราคืนศูนย์</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>รีเซ็ตเดดโซนด้านในของมุม</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>รีเซ็ตเดดโซนด้านนอกของมุม</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>เดดโซนของสติ๊ก</value></data>

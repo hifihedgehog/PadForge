@@ -4080,12 +4080,12 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>„Изключено“ го оставя обикновен стик. Другите режими го карат да действа като волан.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Режим на управление</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Изключено</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Навиване</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Въртене</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Ъгъл към ос (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Ъгъл към ос (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Обхват на навиване</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Сила на навиване</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Скорост на развиване</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Обхват на въртене</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Степен на въртене</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Скорост на връщане</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Вътрешна мъртва зона на ъгъла</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Външна мъртва зона на ъгъла</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Вътрешна мъртва зона на навеждането</value></data>
@@ -4096,9 +4096,9 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Надясно</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Назад</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Нулиране на режима на управление</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Нулиране на обхвата на навиване</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Нулиране на силата на навиване</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Нулиране на скоростта на развиване</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Нулиране на обхвата на въртене</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Нулиране на степента на въртене</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Нулиране на скоростта на връщане</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Нулиране на вътрешната мъртва зона на ъгъла</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Нулиране на външната мъртва зона на ъгъла</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Мъртва зона на стика</value></data>
@@ -4517,7 +4517,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Изследване на LED на бутона Xbox Guide: структурата на пакетите XboxGIP и последователността за откриване, от Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Математика за управлението с ъгъл на навиване и за навеждането, от JibbSmart и Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Математика за управление по ъгъл на завъртане и за навеждането, от JibbSmart и Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Преобразуване на жироскопа в пространството на играча и на света, от JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

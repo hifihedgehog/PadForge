@@ -3953,8 +3953,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>ມຸມເປັນແກນ (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>ມຸມເປັນແກນ (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ຂອບເຂດການໝຸນສະສົມ</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ກຳລັງການໝຸນສະສົມ</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ອັດຕາການຄາຍການໝຸນ</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ເລກກຳລັງເສັ້ນໂຄ້ງ</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ອັດຕາການກັບຄືນສູ່ກາງ</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>ເດດໂຊນດ້ານໃນຂອງມຸມ</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>ເດດໂຊນດ້ານນອກຂອງມຸມ</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>ເດດໂຊນດ້ານໃນຂອງການອຽງ</value></data>
@@ -3966,8 +3966,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>ຖອຍຫຼັງ</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>ຄືນຄ່າໂໝດການບັງຄັບລ້ຽວ</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>ຄືນຄ່າຂອບເຂດການໝຸນສະສົມ</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ຄືນຄ່າກຳລັງການໝຸນສະສົມ</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ຄືນຄ່າອັດຕາການຄາຍການໝຸນ</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ຄືນຄ່າເລກກຳລັງເສັ້ນໂຄ້ງ</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ຄືນຄ່າອັດຕາການກັບຄືນສູ່ກາງ</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>ຄືນຄ່າເດດໂຊນດ້ານໃນຂອງມຸມ</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>ຄືນຄ່າເດດໂຊນດ້ານນອກຂອງມຸມ</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>ເດດໂຊນສະຕິກ</value></data>

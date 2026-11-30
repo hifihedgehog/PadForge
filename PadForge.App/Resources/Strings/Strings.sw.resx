@@ -3958,12 +3958,12 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Ikizimwa, hiki hubaki kijiti cha kawaida. Hali nyingine hukifanya kitende kama usukani.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Hali ya Usukani</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Imezimwa</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Kujipinda</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Mzunguko</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Pembe hadi Mhimili (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Pembe hadi Mhimili (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Masafa ya Kujipinda</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Nguvu ya Kujipinda</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Kasi ya Kujinyoosha</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Masafa ya Mzunguko</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kipeo cha Mzunguko</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Kasi ya Kurudi Katikati</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Deadzone ya Ndani ya Pembe</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Deadzone ya Nje ya Pembe</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Deadzone ya Ndani ya Kuegemea</value></data>
@@ -3974,9 +3974,9 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Kulia</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Nyuma</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Weka Upya Hali ya Usukani</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Weka Upya Masafa ya Kujipinda</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Weka Upya Nguvu ya Kujipinda</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Weka Upya Kasi ya Kujinyoosha</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Weka Upya Masafa ya Mzunguko</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Weka Upya Kipeo cha Mzunguko</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Weka Upya Kasi ya Kurudi Katikati</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Weka Upya Deadzone ya Ndani ya Pembe</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Weka Upya Deadzone ya Nje ya Pembe</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Deadzone ya Kijiti</value></data>
@@ -4392,7 +4392,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Utafiti wa LED ya kitufe cha Xbox Guide: mpangilio wa pakiti na mfuatano wa ugunduzi wa XboxGIP, na Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Hisabati ya usukani wa pembe-kujipinda na kuegemea, na JibbSmart na Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Hisabati ya usukani wa pembe ya mzunguko na kuegemea, na JibbSmart na Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Ugeuzaji wa gyro wa nafasi-ya-mchezaji na nafasi-ya-dunia, na JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

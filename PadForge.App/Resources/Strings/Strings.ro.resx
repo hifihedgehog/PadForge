@@ -4080,12 +4080,12 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Dezactivat lasă acest stick normal. Celelalte moduri îl fac să se comporte ca un volan.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Mod de direcție</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Dezactivat</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Înfășurare</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Rotire</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Unghi pe axă (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Unghi pe axă (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Interval de înfășurare</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Putere de înfășurare</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rată de desfășurare</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Interval de rotire</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Exponent curbă</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Viteză de revenire</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zonă moartă interioară a unghiului</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zonă moartă exterioară a unghiului</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zonă moartă interioară a înclinării</value></data>
@@ -4096,9 +4096,9 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Dreapta</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Înapoi</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Resetare mod de direcție</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetare interval de înfășurare</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetare putere de înfășurare</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetare rată de desfășurare</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetare interval de rotire</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetare exponent curbă</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetare viteză de revenire</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Resetare zonă moartă interioară a unghiului</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Resetare zonă moartă exterioară a unghiului</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zonă moartă a stickului</value></data>
@@ -4517,7 +4517,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Cercetare privind LED-ul butonului Guide de pe Xbox: structura pachetelor XboxGIP și secvența de descoperire, de Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Calculele pentru direcția prin unghi de înfășurare și pentru înclinare, de JibbSmart și Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Calculele pentru direcția prin unghi de rotire și pentru înclinare, de JibbSmart și Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Conversia giroscopului în spațiul jucătorului și în spațiul lumii, de JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

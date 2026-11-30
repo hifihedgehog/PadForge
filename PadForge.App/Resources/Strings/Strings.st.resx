@@ -2283,9 +2283,9 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Ka ho le letona</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Morao</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Kgutlisa mokgwa wa ho kganna</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Kgutlisa sebaka sa ho sotha</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Kgutlisa matla a ho sotha</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Kgutlisa lebelo la ho sothoholla</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Kgutlisa sebaka sa potoloho</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Kgutlisa sebopeho sa kobeho</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Kgutlisa lebelo la ho kgutlela bohareng</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Kgutlisa deadzone e ka hare ya sekgutlo</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Kgutlisa deadzone e ka ntle ya sekgutlo</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Deadzone ya stick</value></data>
@@ -4057,12 +4057,12 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>“E timile” e tlohela ena e le stick e tlwaelehileng. Mekgwa e meng e e etsa hore e sebetse jwalo ka lebidi la ho kganna.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Mokgwa wa ho kganna</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>E timile</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Ho sotha</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Potoloho</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Sekgutlo ho axis (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Sekgutlo ho axis (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Sebaka sa ho sotha</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Matla a ho sotha</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Lebelo la ho sothoholla</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Sebaka sa potoloho</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Sebopeho sa kobeho</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Lebelo la ho kgutlela bohareng</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Deadzone e ka hare ya sekgutlo</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Deadzone e ka ntle ya sekgutlo</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Deadzone e ka hare ya ho sekama</value></data>

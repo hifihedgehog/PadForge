@@ -4080,12 +4080,12 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>„Slökkt“ lætur þetta vera venjulegan pinna. Hinir hamirnir láta hann haga sér eins og stýri.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Stýrishamur</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Slökkt</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Vinding</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Snúningur</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Horn í ás (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Horn í ás (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Vindingarsvið</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Vindingarstyrkur</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Afvindingarhraði</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Snúningssvið</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Veldisvísir</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Afsnúningshraði</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Innra dautt svæði horns</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Ytra dautt svæði horns</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Innra dautt svæði hneigingar</value></data>
@@ -4096,9 +4096,9 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Hægri</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Aftur</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Endurstilla stýrisham</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Endurstilla vindingarsvið</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Endurstilla vindingarstyrk</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Endurstilla afvindingarhraða</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Endurstilla snúningssvið</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Endurstilla veldisvísi</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Endurstilla afsnúningshraða</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Endurstilla innra dautt svæði horns</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Endurstilla ytra dautt svæði horns</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Dautt svæði pinna</value></data>
@@ -4517,7 +4517,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Rannsóknir á LED-ljósi Guide-hnapps Xbox: pakkauppsetning XboxGIP og uppgötvunarröð, eftir Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Stærðfræði fyrir stýringu með vindingarhorni og hneigingu, eftir JibbSmart og Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Stærðfræði fyrir stýringu með snúningshorni og hneigingu, eftir JibbSmart og Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Umbreyting snúningsskynjara í hnitakerfi spilara og heims, eftir JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

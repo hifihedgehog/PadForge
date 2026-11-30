@@ -4080,12 +4080,12 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Vypnuto ponechá běžnou páčku. V ostatních režimech se chová jako volant.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Režim řízení</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Vypnuto</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Navíjení</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Otáčení</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Úhel na osu (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Úhel na osu (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rozsah navíjení</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Síla navíjení</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rychlost odvíjení</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rozsah otáčení</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Exponent otáčení</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rychlost návratu</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Vnitřní mrtvá zóna úhlu</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Vnější mrtvá zóna úhlu</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Vnitřní mrtvá zóna náklonu</value></data>
@@ -4096,9 +4096,9 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Doprava</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Dozadu</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Resetovat režim řízení</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetovat rozsah navíjení</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetovat sílu navíjení</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetovat rychlost odvíjení</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetovat rozsah otáčení</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetovat exponent otáčení</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetovat rychlost návratu</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Resetovat vnitřní mrtvou zónu úhlu</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Resetovat vnější mrtvou zónu úhlu</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Mrtvá zóna páčky</value></data>
@@ -4517,7 +4517,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Výzkum diody LED tlačítka Xbox Guide: rozložení paketů XboxGIP a sekvence zjišťování, autor Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematika řízení s navíjením úhlu a náklonu, autoři JibbSmart a Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematika řízení podle úhlu otočení a náklonu, autoři JibbSmart a Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Převod gyroskopu do prostoru hráče a prostoru světa, autor JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

@@ -4080,12 +4080,12 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>“বন্ধ” দিলে এটি সাধারণ স্টিকই থাকে। অন্য মোডগুলোতে এটি স্টিয়ারিং হুইলের মতো কাজ করে।</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>স্টিয়ারিং মোড</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>বন্ধ</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>পাক দেওয়া</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>ঘোরানো</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>কোণ থেকে অক্ষ (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>কোণ থেকে অক্ষ (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>পাকের পরিসর</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>পাকের শক্তি</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>পাক খোলার হার</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ঘূর্ণনের সীমা</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ঘূর্ণনের ঘাত</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>কেন্দ্রে ফেরার হার</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>কোণের ভেতরের ডেডজোন</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>কোণের বাইরের ডেডজোন</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>হেলানোর ভেতরের ডেডজোন</value></data>
@@ -4096,9 +4096,9 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>ডানে</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>পিছনে</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>স্টিয়ারিং মোড রিসেট করুন</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>পাকের পরিসর রিসেট করুন</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>পাকের শক্তি রিসেট করুন</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>পাক খোলার হার রিসেট করুন</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>ঘূর্ণনের সীমা রিসেট করুন</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ঘূর্ণনের ঘাত রিসেট করুন</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>কেন্দ্রে ফেরার হার রিসেট করুন</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>কোণের ভেতরের ডেডজোন রিসেট করুন</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>কোণের বাইরের ডেডজোন রিসেট করুন</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>স্টিকের ডেডজোন</value></data>
@@ -4517,7 +4517,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox গাইড বোতামের LED গবেষণা: XboxGIP প্যাকেট লেআউট ও ডিসকভারি ক্রম, নির্মাতা Leclowndu93150।</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>পাক-কোণভিত্তিক স্টিয়ারিং ও হেলানোর গাণিতিক হিসাব, নির্মাতা JibbSmart ও Electronicks।</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>ঘূর্ণনকোণভিত্তিক স্টিয়ারিং ও হেলানোর গাণিতিক হিসাব, নির্মাতা JibbSmart ও Electronicks।</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>প্লেয়ার-স্পেস ও ওয়ার্ল্ড-স্পেস জাইরো রূপান্তর, নির্মাতা JibbSmart।</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

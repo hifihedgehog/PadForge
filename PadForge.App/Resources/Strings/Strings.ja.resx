@@ -3171,12 +3171,12 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>オフではスティックは通常どおりです。その他のモードではハンドルのように動作します。</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>ステアリングモード</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>オフ</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>巻き取り</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>ハンドル回転</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>角度→軸 (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>角度→軸 (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>巻き取り範囲</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>巻き取り強度</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>巻き戻しレート</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>回転範囲</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>回転カーブ指数</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>復帰速度</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>角度内側デッドゾーン</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>角度外側デッドゾーン</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>リーン内側デッドゾーン</value></data>
@@ -3187,9 +3187,9 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>右</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>後ろ</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>ステアリングモードをリセット</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>巻き取り範囲をリセット</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>巻き取り強度をリセット</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>巻き戻しレートをリセット</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>回転範囲をリセット</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>回転カーブ指数をリセット</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>復帰速度をリセット</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>角度内側デッドゾーンをリセット</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>角度外側デッドゾーンをリセット</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>スティックデッドゾーン</value></data>
@@ -4020,7 +4020,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox ガイドボタン LED の調査: XboxGIP パケットレイアウトと検出シーケンス。Leclowndu93150 製。</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>巻き角ステアリングとリーンの計算。JibbSmart および Electronicks 製。</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>回転角ステアリングとリーンの計算。JibbSmart および Electronicks 製。</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>プレイヤー空間およびワールド空間へのジャイロ変換。JibbSmart 製。</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

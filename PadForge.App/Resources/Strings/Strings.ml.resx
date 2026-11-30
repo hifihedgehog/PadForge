@@ -3953,12 +3953,12 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>ഓഫ് ആക്കിയാൽ ഇത് സാധാരണ സ്റ്റിക്ക് ആയി തുടരും. മറ്റ് മോഡുകൾ ഇതിനെ സ്റ്റിയറിംഗ് വീൽ പോലെ പ്രവർത്തിപ്പിക്കും.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>സ്റ്റിയറിംഗ് മോഡ്</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>ഓഫ്</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>വൈൻഡിംഗ്</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>തിരിക്കൽ</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>ആക്സിസിലേക്ക് ആംഗിൾ (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>ആക്സിസിലേക്ക് ആംഗിൾ (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>വൈൻഡ് പരിധി</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>വൈൻഡ് ശക്തി</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>അൺവൈൻഡ് നിരക്ക്</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ഭ്രമണ പരിധി</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ഭ്രമണ ഘാതം</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>മടക്ക നിരക്ക്</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>ആംഗിൾ ഇന്നർ ഡെഡ് സോൺ</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>ആംഗിൾ ഔട്ടർ ഡെഡ് സോൺ</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>ചരിവ് ഇന്നർ ഡെഡ് സോൺ</value></data>
@@ -3969,9 +3969,9 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>വലത്</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>പിന്നോട്ട്</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>സ്റ്റിയറിംഗ് മോഡ് പുനഃസജ്ജമാക്കുക</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>വൈൻഡ് പരിധി പുനഃസജ്ജമാക്കുക</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>വൈൻഡ് ശക്തി പുനഃസജ്ജമാക്കുക</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>അൺവൈൻഡ് നിരക്ക് പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>ഭ്രമണ പരിധി പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ഭ്രമണ ഘാതം പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>മടക്ക നിരക്ക് പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>ആംഗിൾ ഇന്നർ ഡെഡ് സോൺ പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>ആംഗിൾ ഔട്ടർ ഡെഡ് സോൺ പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>സ്റ്റിക്ക് ഡെഡ് സോൺ</value></data>
@@ -4387,7 +4387,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox ഗൈഡ് ബട്ടൺ LED ഗവേഷണം: XboxGIP പാക്കറ്റ് ലേഔട്ടും കണ്ടെത്തൽ ക്രമവും, Leclowndu93150 നിർമ്മിച്ചത്.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>വൈൻഡിംഗ്-ആംഗിൾ സ്റ്റിയറിംഗും ലീൻ ഗണിതവും, JibbSmart, Electronicks എന്നിവർ നിർമ്മിച്ചത്.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>സ്റ്റിക്ക് തിരിച്ച കോണം അനുസരിച്ചുള്ള സ്റ്റിയറിങ്ങും ലീൻ ഗണിതവും, JibbSmart, Electronicks എന്നിവർ നിർമ്മിച്ചത്.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>പ്ലെയർ-സ്പേസ്, വേൾഡ്-സ്പേസ് ഗൈറോ പരിവർത്തനം, JibbSmart നിർമ്മിച്ചത്.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

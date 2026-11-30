@@ -4080,12 +4080,12 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Wyłączone pozostawia zwykły drążek. Pozostałe tryby sprawiają, że działa jak kierownica.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Tryb kierowania</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Wyłączone</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Nawijanie</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Obracanie</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Kąt na oś (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Kąt na oś (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Zakres nawijania</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Siła nawijania</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Tempo odwijania</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Zakres obrotu</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Wykładnik krzywej</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Tempo powrotu</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Wewnętrzna martwa strefa kąta</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zewnętrzna martwa strefa kąta</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Wewnętrzna martwa strefa nachylenia</value></data>
@@ -4096,9 +4096,9 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>W prawo</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Do tyłu</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Resetuj tryb kierowania</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetuj zakres nawijania</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetuj siłę nawijania</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetuj tempo odwijania</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetuj zakres obrotu</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetuj wykładnik krzywej</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetuj tempo powrotu</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Resetuj wewnętrzną martwą strefę kąta</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Resetuj zewnętrzną martwą strefę kąta</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Martwa strefa drążka</value></data>
@@ -4517,7 +4517,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Badania nad diodą LED przycisku Guide kontrolera Xbox: układ pakietów XboxGIP i sekwencja wykrywania. Autor: Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Obliczenia kierowania kątem nawijania i nachylenia. Autorzy: JibbSmart i Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Kierowanie kątem obrotu i obliczenia nachylenia. Autorzy: JibbSmart i Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Konwersja żyroskopu do przestrzeni gracza i przestrzeni świata. Autor: JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

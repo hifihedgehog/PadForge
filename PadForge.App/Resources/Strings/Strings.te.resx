@@ -4080,12 +4080,12 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>ఆఫ్ అంటే ఇది సాధారణ స్టిక్గా ఉంటుంది. ఇతర మోడ్లు దీనిని స్టీరింగ్ వీల్లా పనిచేయిస్తాయి.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>స్టీరింగ్ మోడ్</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>ఆఫ్</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>వైండింగ్</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>తిప్పడం</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>అక్షానికి కోణం (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>అక్షానికి కోణం (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>వైండ్ పరిధి</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>వైండ్ శక్తి</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>అన్వైండ్ రేటు</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>తిప్పే పరిధి</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>వక్ర ఘాతం</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>మధ్యకు తిరిగే వేగం</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>కోణం అంతర డెడ్ జోన్</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>కోణం బాహ్య డెడ్ జోన్</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>లీన్ అంతర డెడ్ జోన్</value></data>
@@ -4096,9 +4096,9 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>కుడి</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>వెనుకకు</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>స్టీరింగ్ మోడ్ రీసెట్ చేయి</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>వైండ్ పరిధి రీసెట్ చేయి</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>వైండ్ శక్తి రీసెట్ చేయి</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>అన్వైండ్ రేటు రీసెట్ చేయి</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>తిప్పే పరిధి రీసెట్ చేయి</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>వక్ర ఘాతం రీసెట్ చేయి</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>మధ్యకు తిరిగే వేగం రీసెట్ చేయి</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>కోణం అంతర డెడ్ జోన్ రీసెట్ చేయి</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>కోణం బాహ్య డెడ్ జోన్ రీసెట్ చేయి</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>స్టిక్ డెడ్ జోన్</value></data>
@@ -4517,7 +4517,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox గైడ్ బటన్ LED పరిశోధన: XboxGIP ప్యాకెట్ లేఅవుట్, డిస్కవరీ క్రమం, Leclowndu93150 రచన.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>వైండింగ్-యాంగిల్ స్టీరింగ్, లీన్ గణితం, JibbSmart, Electronicks రచన.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>స్టిక్ తిప్పిన కోణంతో స్టీరింగ్, లీన్ గణితం, JibbSmart, Electronicks రచన.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>ప్లేయర్-స్పేస్, వరల్డ్-స్పేస్ గైరో మార్పిడి, JibbSmart రచన.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

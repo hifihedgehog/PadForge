@@ -3960,12 +3960,12 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Desactivat deixa aquesta palanca com una palanca normal. Els altres modes la fan funcionar com un volant.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Mode de direcció</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Desactivat</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Enrotllament</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Gir en cercle</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angle a eix (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angle a eix (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rang d'enrotllament</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Potència d'enrotllament</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Velocitat de desenrotllament</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rang de gir</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Exponent de gir</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Velocitat de retorn</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zona morta interior de l'angle</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zona morta exterior de l'angle</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zona morta interior de la inclinació</value></data>
@@ -3976,9 +3976,9 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Dreta</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Enrere</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Restableix el mode de direcció</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Restableix el rang d'enrotllament</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Restableix la potència d'enrotllament</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Restableix la velocitat de desenrotllament</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Restableix el rang de gir</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Restableix l'exponent de gir</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Restableix la velocitat de retorn</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Restableix la zona morta interior de l'angle</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Restableix la zona morta exterior de l'angle</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zona morta de la palanca</value></data>
@@ -4394,7 +4394,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Recerca sobre el LED del botó Guia de Xbox: la disposició dels paquets XboxGIP i la seqüència de descobriment, de Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Càlculs de la direcció per angle d'enrotllament i de la inclinació, de JibbSmart i Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Càlculs de la direcció per angle de gir i de la inclinació, de JibbSmart i Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Conversió del giroscopi a l'espai del jugador i a l'espai del món, de JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

@@ -3939,12 +3939,12 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>«ጠፍቷል» ይህን መደበኛ ስቲክ አድርጎ ይተወዋል። ሌሎቹ ሁነታዎች እንደ መሪ እንዲሠራ ያደርጉታል።</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>የመሪ ማዞር ሁነታ</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>ጠፍቷል</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>መጠምዘዝ</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>ማሽከርከር</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>ማዕዘን ወደ ዘንግ (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>ማዕዘን ወደ ዘንግ (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>የመጠምዘዝ ክልል</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>የመጠምዘዝ ኃይል</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>የመፍታት ፍጥነት</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>የማሽከርከር ክልል</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>የኩርባ ቅርጽ</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>የመመለሻ ፍጥነት</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>የማዕዘን ውስጣዊ የሞተ ቀጠና</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>የማዕዘን ውጫዊ የሞተ ቀጠና</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>የማዘንበል ውስጣዊ የሞተ ቀጠና</value></data>
@@ -3955,9 +3955,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>ቀኝ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>ወደኋላ</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>የመሪ ማዞር ሁነታን ዳግም አስጀምር</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>የመጠምዘዝ ክልልን ዳግም አስጀምር</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>የመጠምዘዝ ኃይልን ዳግም አስጀምር</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>የመፍታት ፍጥነትን ዳግም አስጀምር</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>የማሽከርከር ክልልን ዳግም አስጀምር</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>የኩርባ ቅርጽን ዳግም አስጀምር</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>የመመለሻ ፍጥነትን ዳግም አስጀምር</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>የማዕዘን ውስጣዊ የሞተ ቀጠናን ዳግም አስጀምር</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>የማዕዘን ውጫዊ የሞተ ቀጠናን ዳግም አስጀምር</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>የስቲክ የሞተ ቀጠና</value></data>
@@ -4373,7 +4373,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>የXbox Guide አዝራር LED ምርምር፦ የXboxGIP ፓኬት አቀማመጥ እና የማግኛ ቅደም ተከተል፣ በLeclowndu93150።</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>የመጠምዘዝ ማዕዘን መሪ ማዞር እና የማዘንበል ሂሳብ፣ በJibbSmart እና Electronicks።</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>በማሽከርከር ማዕዘን መሪ ማዞር እና የማዘንበል ሂሳብ፣ በJibbSmart እና Electronicks።</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>የተጫዋች ማዕቀፍ እና የዓለም ማዕቀፍ የጋይሮ ልወጣ፣ በJibbSmart።</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

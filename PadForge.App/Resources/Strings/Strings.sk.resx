@@ -4084,7 +4084,7 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Uhol na os (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Uhol na os (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rozsah krútenia</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Sila krútenia</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Exponent krútenia</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rýchlosť odkrútenia</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Vnútorná mŕtva zóna uhla</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Vonkajšia mŕtva zóna uhla</value></data>
@@ -4097,7 +4097,7 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Dozadu</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Resetovať režim riadenia</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Resetovať rozsah krútenia</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetovať silu krútenia</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Resetovať exponent krútenia</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Resetovať rýchlosť odkrútenia</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Resetovať vnútornú mŕtvu zónu uhla</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Resetovať vonkajšiu mŕtvu zónu uhla</value></data>

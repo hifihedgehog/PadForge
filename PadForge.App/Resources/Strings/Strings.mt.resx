@@ -3934,12 +3934,12 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Mitfi jħalli dan bħala stick normali. Il-modalitajiet l-oħra jġegħluh jaġixxi bħal rota tas-sewqan.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Modalità tas-sewqan</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Mitfi</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Tkebbib</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Dawran</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angolu għal assi (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angolu għal assi (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Firxa tat-tkebbib</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Qawwa tat-tkebbib</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rata tar-ritorn tat-tkebbib</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Firxa tad-dawran</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kurva tad-dawran</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rata tar-ritorn</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Żona mejta interna tal-angolu</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Żona mejta esterna tal-angolu</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Żona mejta interna tal-inklinazzjoni</value></data>
@@ -3950,9 +3950,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Lemin</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Lura</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Irrisettja l-modalità tas-sewqan</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Irrisettja l-firxa tat-tkebbib</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Irrisettja l-qawwa tat-tkebbib</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Irrisettja r-rata tar-ritorn tat-tkebbib</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Irrisettja l-firxa tad-dawran</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Irrisettja l-kurva tad-dawran</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Irrisettja r-rata tar-ritorn</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Irrisettja ż-żona mejta interna tal-angolu</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Irrisettja ż-żona mejta esterna tal-angolu</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Żona mejta tal-istick</value></data>
@@ -4368,7 +4368,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Riċerka dwar il-LED tal-buttuna Guide tal-Xbox: it-tqassim tal-pakketti XboxGIP u s-sekwenza tal-iskoperta, minn Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematika tas-sewqan bl-angolu tat-tkebbib u tal-inklinazzjoni, minn JibbSmart u Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematika tas-sewqan bl-angolu tad-dawran u tal-inklinazzjoni, minn JibbSmart u Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Konverżjoni tal-ġiroskopju fl-ispazju tal-plejer u fl-ispazju tad-dinja, minn JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

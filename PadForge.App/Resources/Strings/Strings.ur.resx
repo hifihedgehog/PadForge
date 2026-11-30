@@ -4080,12 +4080,12 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>"آف" پر یہ عام اسٹک رہتی ہے۔ باقی موڈز اسے اسٹیئرنگ وہیل کی طرح چلاتے ہیں۔</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>اسٹیئرنگ موڈ</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>آف</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>وائنڈنگ</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>گھماؤ</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>زاویہ سے محور (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>زاویہ سے محور (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>وائنڈ رینج</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>وائنڈ پاور</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ان وائنڈ کی شرح</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>گھماؤ کی حد</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>گھماؤ کا قوت نما</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>مرکز پر واپسی کی شرح</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>زاویے کا اندرونی ڈیڈ زون</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>زاویے کا بیرونی ڈیڈ زون</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>جھکاؤ کا اندرونی ڈیڈ زون</value></data>
@@ -4096,9 +4096,9 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>دائیں</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>پیچھے</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>اسٹیئرنگ موڈ ری سیٹ کریں</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>وائنڈ رینج ری سیٹ کریں</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>وائنڈ پاور ری سیٹ کریں</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ان وائنڈ کی شرح ری سیٹ کریں</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>گھماؤ کی حد ری سیٹ کریں</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>گھماؤ کا قوت نما ری سیٹ کریں</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>مرکز پر واپسی کی شرح ری سیٹ کریں</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>زاویے کا اندرونی ڈیڈ زون ری سیٹ کریں</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>زاویے کا بیرونی ڈیڈ زون ری سیٹ کریں</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>اسٹک ڈیڈ زون</value></data>
@@ -4517,7 +4517,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox گائیڈ بٹن LED کی تحقیق: XboxGIP پیکٹ لے آؤٹ اور ڈسکوری سیکوئنس، از Leclowndu93150۔</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>وائنڈنگ زاویے والی اسٹیئرنگ اور جھکاؤ کا حساب، از JibbSmart اور Electronicks۔</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>گھماؤ زاویے والی اسٹیئرنگ اور جھکاؤ کا حساب، از JibbSmart اور Electronicks۔</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>پلیئر اسپیس اور ورلڈ اسپیس جائرو کنورژن، از JibbSmart۔</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

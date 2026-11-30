@@ -1716,10 +1716,10 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Yakadzimwa inosiya iyi iri stick yakajairwa. Mamwe mamodhi anoiita kuti ishande sewheel yekutyaira.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Modhi yekutyaira</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Yakadzimwa</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Kumonera</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Range yekumonera</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Simba rekumonera</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Mwero wekusunungura</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Kutenderedza</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Range yekutenderedza</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kukombama kwekutenderedza</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Mwero wekudzoka</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Deadzone yemukati yekurerekera</value></data>
   <data name="Pad_Steering_MotionOuterDz" xml:space="preserve"><value>Deadzone yekunze yekurerekera</value></data>
   <data name="Pad_Steering_Orientation" xml:space="preserve"><value>Kutarisa kwecontroller</value></data>
@@ -1729,9 +1729,9 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Kurudyi</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Kumashure</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Dzorera modhi yekutyaira</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Dzorera range yekumonera</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Dzorera simba rekumonera</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Dzorera mwero wekusunungura</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Dzorera range yekutenderedza</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Dzorera kukombama kwekutenderedza</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Dzorera mwero wekudzoka</value></data>
   <data name="Pad_Steering_Reset_MotionInnerDz" xml:space="preserve"><value>Dzorera deadzone yemukati yekurerekera</value></data>
   <data name="Pad_Steering_Reset_MotionOuterDz" xml:space="preserve"><value>Dzorera deadzone yekunze yekurerekera</value></data>
   <data name="Pad_Steering_Reset_Orientation" xml:space="preserve"><value>Dzorera kutarisa kwecontroller</value></data>

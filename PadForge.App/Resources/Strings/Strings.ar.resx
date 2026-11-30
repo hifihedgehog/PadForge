@@ -3963,12 +3963,12 @@
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>«إيقاف» يتركها عصا عادية. الأوضاع الأخرى تجعلها تعمل كعجلة قيادة.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>وضع التوجيه</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>إيقاف</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>اللف</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>التدوير</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>الزاوية إلى محور (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>الزاوية إلى محور (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>نطاق اللف</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>قوة اللف</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>معدل فك اللف</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>مدى التدوير</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>أس التدوير</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>معدل العودة إلى المركز</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>المنطقة الميتة الداخلية للزاوية</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>المنطقة الميتة الخارجية للزاوية</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>المنطقة الميتة الداخلية للميل</value></data>
@@ -3979,9 +3979,9 @@
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>لليمين</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>للخلف</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>إعادة ضبط وضع التوجيه</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>إعادة ضبط نطاق اللف</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>إعادة ضبط قوة اللف</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>إعادة ضبط معدل فك اللف</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>إعادة ضبط مدى التدوير</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>إعادة ضبط أس التدوير</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>إعادة ضبط معدل العودة إلى المركز</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>إعادة ضبط المنطقة الميتة الداخلية للزاوية</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>إعادة ضبط المنطقة الميتة الخارجية للزاوية</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>المنطقة الميتة للعصا</value></data>
@@ -4397,7 +4397,7 @@
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>بحث في مصباح LED لزر Guide في Xbox: تخطيط حزم XboxGIP وتسلسل الاكتشاف، من إعداد Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>حسابات التوجيه بزاوية اللف والميل، من إعداد JibbSmart وElectronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>حسابات التوجيه بزاوية التدوير والميل، من إعداد JibbSmart وElectronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>تحويل الجيروسكوب إلى فضاء اللاعب وفضاء العالم، من إعداد JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

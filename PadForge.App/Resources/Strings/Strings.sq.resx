@@ -3923,12 +3923,12 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Joaktiv e lë këtë levë të zakonshme. Mënyrat e tjera e bëjnë të sillet si timon.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Mënyra e drejtimit</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Joaktiv</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Mbështjellje</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Rrotullim</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Këndi në bosht (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Këndi në bosht (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Diapazoni i mbështjelljes</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Fuqia e mbështjelljes</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Shpejtësia e çmbështjelljes</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Diapazoni i rrotullimit</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Eksponenti i rrotullimit</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Shpejtësia e kthimit në qendër</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zona e vdekur e brendshme e këndit</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zona e vdekur e jashtme e këndit</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zona e vdekur e brendshme e pjerrjes</value></data>
@@ -3939,9 +3939,9 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Djathtas</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Prapa</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Rivendos mënyrën e drejtimit</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Rivendos diapazonin e mbështjelljes</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Rivendos fuqinë e mbështjelljes</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Rivendos shpejtësinë e çmbështjelljes</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Rivendos diapazonin e rrotullimit</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Rivendos eksponentin e rrotullimit</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Rivendos shpejtësinë e kthimit në qendër</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Rivendos zonën e vdekur të brendshme të këndit</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Rivendos zonën e vdekur të jashtme të këndit</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zona e vdekur e levës</value></data>
@@ -4357,7 +4357,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Kërkim mbi LED-in e butonit Xbox Guide: struktura e paketës XboxGIP dhe sekuenca e zbulimit, nga Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematika e drejtimit me kënd mbështjelljeje dhe pjerrjes, nga JibbSmart dhe Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matematika e drejtimit me kënd rrotullimi dhe pjerrjes, nga JibbSmart dhe Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Konvertimi i xhiros në hapësirën e lojtarit dhe të botës, nga JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

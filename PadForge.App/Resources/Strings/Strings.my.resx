@@ -3959,12 +3959,12 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>ပိတ် ဆိုလျှင် ၎င်းသည် ပုံမှန်စတစ် ဖြစ်နေမည်။ အခြားမုဒ်များက ၎င်းကို စတီယာရင်ဘီးကဲ့သို့ လုပ်ဆောင်စေသည်။</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>စတီယာရင် မုဒ်</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>ပိတ်</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>ရစ်ပတ်</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>လှည့်ပတ်</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>ဝင်ရိုးသို့ ထောင့် (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>ဝင်ရိုးသို့ ထောင့် (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>ရစ်ပတ် အပိုင်းအခြား</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>ရစ်ပတ် စွမ်းအား</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ပြန်ဖြေနှုန်း</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>လှည့်ပတ် အတိုင်းအတာ</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>လှည့်ပတ် ထပ်ညွှန်း</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ပြန်လှည့်နှုန်း</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>ထောင့် အတွင်းဒက်ဇုန်</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>ထောင့် အပြင်ဒက်ဇုန်</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>ယိမ်းစောင်းမှု အတွင်းဒက်ဇုန်</value></data>
@@ -3975,9 +3975,9 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>ညာ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>နောက်သို့</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>စတီယာရင် မုဒ် ပြန်လည်သတ်မှတ်</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>ရစ်ပတ် အပိုင်းအခြား ပြန်လည်သတ်မှတ်</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>ရစ်ပတ် စွမ်းအား ပြန်လည်သတ်မှတ်</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ပြန်ဖြေနှုန်း ပြန်လည်သတ်မှတ်</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>လှည့်ပတ် အတိုင်းအတာ ပြန်လည်သတ်မှတ်</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>လှည့်ပတ် ထပ်ညွှန်း ပြန်လည်သတ်မှတ်</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ပြန်လှည့်နှုန်း ပြန်လည်သတ်မှတ်</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>ထောင့် အတွင်းဒက်ဇုန် ပြန်လည်သတ်မှတ်</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>ထောင့် အပြင်ဒက်ဇုန် ပြန်လည်သတ်မှတ်</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>စတစ် ဒက်ဇုန်</value></data>
@@ -4393,7 +4393,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide ခလုတ် LED သုတေသန: XboxGIP ပက်ကတ် ပုံစံ နှင့် ရှာဖွေတွေ့ရှိမှု အစီအစဉ်၊ Leclowndu93150 မှ။</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>ရစ်ပတ်ထောင့် စတီယာရင် နှင့် ယိမ်းစောင်းမှု သင်္ချာ၊ JibbSmart နှင့် Electronicks မှ။</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>လှည့်ပတ်ထောင့် စတီယာရင် နှင့် ယိမ်းစောင်းမှု သင်္ချာ၊ JibbSmart နှင့် Electronicks မှ။</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>ကစားသမား နေရာ နှင့် ကမ္ဘာ နေရာ ဂိုင်ရို ပြောင်းလဲခြင်း၊ JibbSmart မှ။</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

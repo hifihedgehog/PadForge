@@ -3958,12 +3958,12 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>«Вимкнено» залишає це звичайним стіком. Інші режими змушують його працювати як кермо.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Режим кермування</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Вимкнено</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Накручування</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Обертання</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Кут у вісь (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Кут у вісь (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Діапазон накручування</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Сила накручування</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Швидкість розкручування</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Діапазон обертання</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Показник кривої</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Швидкість повернення</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Внутрішня мертва зона кута</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Зовнішня мертва зона кута</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Внутрішня мертва зона нахилу</value></data>
@@ -3974,9 +3974,9 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Вправо</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Назад</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Скинути режим кермування</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Скинути діапазон накручування</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Скинути силу накручування</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Скинути швидкість розкручування</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Скинути діапазон обертання</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Скинути показник кривої</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Скинути швидкість повернення</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Скинути внутрішню мертву зону кута</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Скинути зовнішню мертву зону кута</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Мертва зона стіка</value></data>
@@ -4392,7 +4392,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Дослідження LED-індикатора кнопки Guide на Xbox: структура пакетів XboxGIP і послідовність виявлення, від Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Математика кермування накручуванням кута й нахилу, від JibbSmart та Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Кермування за кутом обертання та математика нахилу, від JibbSmart та Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Перетворення гіроскопа в простір гравця та простір світу, від JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

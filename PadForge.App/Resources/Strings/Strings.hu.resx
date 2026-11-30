@@ -4084,8 +4084,8 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Szög tengelyre (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Szög tengelyre (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Tekerési tartomány</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Tekerési erő</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Visszatekeredés sebessége</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Tekerési kitevő</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Visszatekerés sebessége</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Szög belső holtzónája</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Szög külső holtzónája</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Dőlés belső holtzónája</value></data>
@@ -4097,8 +4097,8 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Hátra</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Kormányzási mód visszaállítása</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Tekerési tartomány visszaállítása</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Tekerési erő visszaállítása</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Visszatekeredés sebességének visszaállítása</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Tekerési kitevő visszaállítása</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Visszatekerés sebességének visszaállítása</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Szög belső holtzónájának visszaállítása</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Szög külső holtzónájának visszaállítása</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Kar holtzónája</value></data>

@@ -3947,12 +3947,12 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>අක්‍රිය නම් මෙය සාමාන්‍ය ස්ටික් එකක් ලෙස පවතී. අනෙක් ප්‍රකාර එය සුක්කානමක් මෙන් ක්‍රියා කරවයි.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>සුක්කානම් ප්‍රකාරය</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>අක්‍රිය</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>එතීම</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>කරකැවීම</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>අක්ෂයට කෝණය (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>අක්ෂයට කෝණය (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>එතීමේ පරාසය</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>එතීමේ බලය</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ලිහීමේ වේගය</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>කරකැවීමේ පරාසය</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>වක්‍ර ඝාතය</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>ආපසු හැරීමේ වේගය</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>කෝණ අභ්‍යන්තර ඩෙඩ්සෝන්</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>කෝණ බාහිර ඩෙඩ්සෝන්</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>ඇලවීමේ අභ්‍යන්තර ඩෙඩ්සෝන්</value></data>
@@ -3963,9 +3963,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>දකුණට</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>පසුපසට</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>සුක්කානම් ප්‍රකාරය යළි සකසන්න</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>එතීමේ පරාසය යළි සකසන්න</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>එතීමේ බලය යළි සකසන්න</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ලිහීමේ වේගය යළි සකසන්න</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>කරකැවීමේ පරාසය යළි සකසන්න</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>වක්‍ර ඝාතය යළි සකසන්න</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>ආපසු හැරීමේ වේගය යළි සකසන්න</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>කෝණ අභ්‍යන්තර ඩෙඩ්සෝන් යළි සකසන්න</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>කෝණ බාහිර ඩෙඩ්සෝන් යළි සකසන්න</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>ස්ටික් ඩෙඩ්සෝන්</value></data>
@@ -4381,7 +4381,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide බොත්තම් LED පර්යේෂණය: XboxGIP පැකට් පිරිසැලසුම සහ සොයාගැනීමේ අනුපිළිවෙළ, Leclowndu93150 විසිනි.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>එතීමේ-කෝණ සුක්කානම් හැසිරවීම සහ ඇලවීමේ ගණිතය, JibbSmart සහ Electronicks විසිනි.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>කරකැවීමේ කෝණ සුක්කානම් හැසිරවීම සහ ඇලවීමේ ගණිතය, JibbSmart සහ Electronicks විසිනි.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>ක්‍රීඩක-අවකාශ සහ ලෝක-අවකාශ ගයිරෝ පරිවර්තනය, JibbSmart විසිනි.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

@@ -2909,7 +2909,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angol i go long aksis (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angol i go long aksis (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Renj blong tanem raon</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Paoa blong tanem raon</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Sep blong laen</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Spid blong tanem bak</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Insaed dedzon blong angol</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Aotsaed dedzon blong angol</value></data>
@@ -2922,7 +2922,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Baksaed</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Putum bak mod blong stia</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Putum bak renj blong tanem raon</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Putum bak paoa blong tanem raon</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Putum bak sep blong laen</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Putum bak spid blong tanem bak</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Putum bak insaed dedzon blong angol</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Putum bak aotsaed dedzon blong angol</value></data>

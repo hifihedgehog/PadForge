@@ -4080,12 +4080,12 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>बंद होने पर यह सामान्य स्टिक रहती है। बाकी मोड इसे स्टीयरिंग व्हील की तरह चलाते हैं।</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>स्टीयरिंग मोड</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>बंद</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>वाइंडिंग</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>घुमाव</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>कोण से अक्ष (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>कोण से अक्ष (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>वाइंड रेंज</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>वाइंड पावर</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>अनवाइंड दर</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>घुमाव सीमा</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>वक्र घात</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>केंद्र वापसी दर</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>कोण का भीतरी डेडज़ोन</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>कोण का बाहरी डेडज़ोन</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>झुकाव का भीतरी डेडज़ोन</value></data>
@@ -4096,9 +4096,9 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>दाएँ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>पीछे</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>स्टीयरिंग मोड रीसेट करें</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>वाइंड रेंज रीसेट करें</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>वाइंड पावर रीसेट करें</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>अनवाइंड दर रीसेट करें</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>घुमाव सीमा रीसेट करें</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>वक्र घात रीसेट करें</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>केंद्र वापसी दर रीसेट करें</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>कोण का भीतरी डेडज़ोन रीसेट करें</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>कोण का बाहरी डेडज़ोन रीसेट करें</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>स्टिक का डेडज़ोन</value></data>
@@ -4517,7 +4517,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox गाइड बटन LED शोध: XboxGIP पैकेट लेआउट और डिस्कवरी क्रम, Leclowndu93150 द्वारा।</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>वाइंडिंग-कोण स्टीयरिंग और झुकाव का गणित, JibbSmart और Electronicks द्वारा।</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>घुमाव कोण वाली स्टीयरिंग और झुकाव का गणित, JibbSmart और Electronicks द्वारा।</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>प्लेयर-स्पेस और वर्ल्ड-स्पेस जाइरो रूपांतरण, JibbSmart द्वारा।</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

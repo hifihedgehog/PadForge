@@ -3171,12 +3171,12 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Désactivé garde ce stick normal. Les autres modes le font se comporter comme un volant.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Mode de direction</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Désactivé</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Enroulement</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Rotation</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angle vers axe (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angle vers axe (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Plage d'enroulement</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Puissance d'enroulement</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Vitesse de déroulement</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Plage de rotation</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Exposant de courbe</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Vitesse de retour au centre</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zone morte intérieure d'angle</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zone morte extérieure d'angle</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zone morte intérieure d'inclinaison</value></data>
@@ -3187,9 +3187,9 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Droite</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Arrière</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Réinitialiser le mode de direction</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Réinitialiser la plage d'enroulement</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Réinitialiser la puissance d'enroulement</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Réinitialiser la vitesse de déroulement</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Réinitialiser la plage de rotation</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Réinitialiser l'exposant de courbe</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Réinitialiser la vitesse de retour au centre</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Réinitialiser la zone morte intérieure d'angle</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Réinitialiser la zone morte extérieure d'angle</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zone morte du stick</value></data>
@@ -4020,7 +4020,7 @@ PadForge n'a pas pu écrire les détails dans crash.log à côté de PadForge.ex
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Recherche sur la LED du bouton Guide Xbox : la structure du paquet XboxGIP et la séquence de découverte, par Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Calcul de la direction par angle d'enroulement et de l'inclinaison, par JibbSmart et Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Calcul de la direction par angle de rotation et de l'inclinaison, par JibbSmart et Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Conversion du gyroscope en espace joueur et en espace monde, par JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

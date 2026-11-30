@@ -4084,8 +4084,8 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Sudut ke sumbu (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Sudut ke sumbu (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Rentang putaran</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Daya putaran</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Laju putar balik</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Eksponen putaran</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Laju kembali ke tengah</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zona mati dalam sudut</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zona mati luar sudut</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zona mati dalam condong</value></data>
@@ -4097,8 +4097,8 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Belakang</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Atur ulang mode kemudi</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Atur ulang rentang putaran</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Atur ulang daya putaran</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Atur ulang laju putar balik</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Atur ulang eksponen putaran</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Atur ulang laju kembali ke tengah</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Atur ulang zona mati dalam sudut</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Atur ulang zona mati luar sudut</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zona mati stik</value></data>

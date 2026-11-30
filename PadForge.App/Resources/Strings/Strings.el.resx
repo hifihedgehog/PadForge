@@ -4080,12 +4080,12 @@
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Το «Ανενεργό» το αφήνει ως κανονικό μοχλό. Οι άλλες λειτουργίες το κάνουν να συμπεριφέρεται σαν τιμόνι.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Λειτουργία τιμονιού</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Ανενεργό</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Περιέλιξη</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Περιστροφή</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Γωνία σε άξονα (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Γωνία σε άξονα (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Εύρος περιέλιξης</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Ισχύς περιέλιξης</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Ρυθμός εκτύλιξης</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Εύρος περιστροφής</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Εκθέτης περιστροφής</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Ρυθμός επιστροφής</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Εσωτερική νεκρή ζώνη γωνίας</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Εξωτερική νεκρή ζώνη γωνίας</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Εσωτερική νεκρή ζώνη γερσίματος</value></data>
@@ -4096,9 +4096,9 @@
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Δεξιά</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Πίσω</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Επαναφορά λειτουργίας τιμονιού</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Επαναφορά εύρους περιέλιξης</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Επαναφορά ισχύος περιέλιξης</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Επαναφορά ρυθμού εκτύλιξης</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Επαναφορά εύρους περιστροφής</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Επαναφορά εκθέτη περιστροφής</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Επαναφορά ρυθμού επιστροφής</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Επαναφορά εσωτερικής νεκρής ζώνης γωνίας</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Επαναφορά εξωτερικής νεκρής ζώνης γωνίας</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Νεκρή ζώνη μοχλού</value></data>
@@ -4517,7 +4517,7 @@
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Έρευνα για το LED του κουμπιού Guide του Xbox: η διάταξη πακέτων XboxGIP και η ακολουθία ανακάλυψης, του Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Μαθηματικά για το τιμόνι με γωνία περιέλιξης και για το γέρσιμο, των JibbSmart και Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Μαθηματικά για το τιμόνι με γωνία περιστροφής και για το γέρσιμο, των JibbSmart και Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Μετατροπή γυροσκοπίου σε χώρο παίκτη και χώρο κόσμου, του JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

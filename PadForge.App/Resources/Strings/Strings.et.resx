@@ -3963,7 +3963,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Nurk teljeks (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Nurk teljeks (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Keeramise vahemik</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Keeramise võimsus</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Keeramise astendaja</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Tagasikeeramise kiirus</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Nurga sisemine surnud tsoon</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Nurga välimine surnud tsoon</value></data>
@@ -3976,7 +3976,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Tagasi</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Lähtesta roolimisrežiim</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Lähtesta keeramise vahemik</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Lähtesta keeramise võimsus</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Lähtesta keeramise astendaja</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Lähtesta tagasikeeramise kiirus</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Lähtesta nurga sisemine surnud tsoon</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Lähtesta nurga välimine surnud tsoon</value></data>

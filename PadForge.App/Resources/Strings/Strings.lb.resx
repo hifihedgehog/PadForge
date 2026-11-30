@@ -3946,12 +3946,12 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Aus léisst dëse Stick normal. Déi aner Modi loossen e wéi e Steierrad funktionéieren.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Steiermodus</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Aus</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Opwéckelen</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Dréinen</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Wénkel op Achs (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Wénkel op Achs (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Opwéckelberäich</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Opwéckelstäerkt</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Ofwéckeltempo</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Dréiberäich</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kurvenexponent</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Zréckdréitempo</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Bannenzeg Wénkel-Doudzon</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Baussenzeg Wénkel-Doudzon</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Bannenzeg Neigungs-Doudzon</value></data>
@@ -3962,9 +3962,9 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Riets</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>No hannen</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Steiermodus zrécksetzen</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Opwéckelberäich zrécksetzen</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Opwéckelstäerkt zrécksetzen</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Ofwéckeltempo zrécksetzen</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Dréiberäich zrécksetzen</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Kurvenexponent zrécksetzen</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Zréckdréitempo zrécksetzen</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Bannenzeg Wénkel-Doudzon zrécksetzen</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Baussenzeg Wénkel-Doudzon zrécksetzen</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Stick-Doudzon</value></data>

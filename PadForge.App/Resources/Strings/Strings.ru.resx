@@ -4080,12 +4080,12 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>«Выкл.» оставляет обычный стик. В остальных режимах он ведет себя как руль.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Режим руления</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Выкл.</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Накручивание</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Вращение</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Угол в ось (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Угол в ось (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Диапазон накручивания</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Сила накручивания</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Скорость раскручивания</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Угол поворота</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Показатель кривой</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Скорость возврата</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Внутренняя мертвая зона угла</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Внешняя мертвая зона угла</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Внутренняя мертвая зона наклона</value></data>
@@ -4096,9 +4096,9 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Вправо</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Назад</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Сбросить режим руления</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Сбросить диапазон накручивания</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Сбросить силу накручивания</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Сбросить скорость раскручивания</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Сбросить угол поворота</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Сбросить показатель кривой</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Сбросить скорость возврата</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Сбросить внутреннюю мертвую зону угла</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Сбросить внешнюю мертвую зону угла</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Мертвая зона стика</value></data>
@@ -4517,7 +4517,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Исследование LED-индикатора кнопки Guide на Xbox: структура пакетов XboxGIP и последовательность обнаружения, от Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Математика руления по углу накручивания и наклона, от JibbSmart и Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Математика руления по углу поворота стика и наклона, от JibbSmart и Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Преобразование гироскопа в пространство игрока и мировое пространство, от JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

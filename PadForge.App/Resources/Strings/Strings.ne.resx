@@ -4080,12 +4080,12 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>बन्दले यसलाई सामान्य स्टिक नै राख्छ। अन्य मोडहरूले यसलाई स्टियरिङ ह्विलजस्तै चलाउँछन्।</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>स्टियरिङ मोड</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>बन्द</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>वाइन्डिङ</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>घुमाउने</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>अक्षमा कोण (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>अक्षमा कोण (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>वाइन्ड दायरा</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>वाइन्ड शक्ति</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>अनवाइन्ड दर</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>घुमाइको दायरा</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>वक्र घातांक</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>केन्द्रमा फर्कने दर</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>कोणको भित्री डेडजोन</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>कोणको बाहिरी डेडजोन</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>झुकावको भित्री डेडजोन</value></data>
@@ -4096,9 +4096,9 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>दायाँ</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>पछाडि</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>स्टियरिङ मोड रिसेट गर्नुहोस्</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>वाइन्ड दायरा रिसेट गर्नुहोस्</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>वाइन्ड शक्ति रिसेट गर्नुहोस्</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>अनवाइन्ड दर रिसेट गर्नुहोस्</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>घुमाइको दायरा रिसेट गर्नुहोस्</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>वक्र घातांक रिसेट गर्नुहोस्</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>केन्द्रमा फर्कने दर रिसेट गर्नुहोस्</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>कोणको भित्री डेडजोन रिसेट गर्नुहोस्</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>कोणको बाहिरी डेडजोन रिसेट गर्नुहोस्</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>स्टिक डेडजोन</value></data>
@@ -4517,7 +4517,7 @@ PadForge ले विवरणहरू PadForge.exe छेउको crash.log 
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox गाइड बटन LED अनुसन्धान: XboxGIP प्याकेट संरचना र खोज अनुक्रम, Leclowndu93150 द्वारा।</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>वाइन्डिङ-कोण स्टियरिङ र झुकावको गणित, JibbSmart र Electronicks द्वारा।</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>घुमाइको कोणमा आधारित स्टियरिङ र झुकावको गणित, JibbSmart र Electronicks द्वारा।</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>प्लेयर-स्पेस र वर्ल्ड-स्पेस जाइरो रूपान्तरण, JibbSmart द्वारा।</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

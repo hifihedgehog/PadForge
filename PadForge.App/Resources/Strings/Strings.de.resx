@@ -3171,12 +3171,12 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>Aus belässt diesen Stick normal. Die anderen Modi lassen ihn wie ein Lenkrad funktionieren.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Lenkmodus</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Aus</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Aufwickeln</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Drehen</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Winkel zu Achse (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Winkel zu Achse (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Aufwickelbereich</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Aufwickelstärke</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Abwickelrate</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Drehbereich</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Kurvenexponent</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Rückstellrate</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Innere Winkel-Deadzone</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Äußere Winkel-Deadzone</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Innere Neigungs-Deadzone</value></data>
@@ -3187,9 +3187,9 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Rechts</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Rückwärts</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Lenkmodus zurücksetzen</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Aufwickelbereich zurücksetzen</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Aufwickelstärke zurücksetzen</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Abwickelrate zurücksetzen</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Drehbereich zurücksetzen</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Kurvenexponent zurücksetzen</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Rückstellrate zurücksetzen</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Innere Winkel-Deadzone zurücksetzen</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Äußere Winkel-Deadzone zurücksetzen</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Stick-Deadzone</value></data>

@@ -3964,12 +3964,12 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>“Desligado” mantém este manípulo normal. Os outros modos fazem-no comportar-se como um volante.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Modo de direção</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Desligado</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Enrolamento</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Rotação</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Ângulo para eixo (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Ângulo para eixo (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Intervalo de enrolamento</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Potência de enrolamento</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Taxa de desenrolamento</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Amplitude de rotação</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Expoente de rotação</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Velocidade de retorno</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Zona morta interior do ângulo</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Zona morta exterior do ângulo</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Zona morta interior da inclinação</value></data>
@@ -3980,9 +3980,9 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Direita</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Para trás</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Repor modo de direção</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Repor intervalo de enrolamento</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Repor potência de enrolamento</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Repor taxa de desenrolamento</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Repor amplitude de rotação</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Repor expoente de rotação</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Repor velocidade de retorno</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Repor zona morta interior do ângulo</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Repor zona morta exterior do ângulo</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zona morta do manípulo</value></data>
@@ -4398,7 +4398,7 @@ O PadForge não conseguiu escrever os detalhes em crash.log, junto a PadForge.ex
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Investigação sobre o LED do botão Guia da Xbox: a estrutura dos pacotes XboxGIP e a sequência de descoberta, de Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matemática da direção por ângulo de enrolamento e da inclinação, de JibbSmart e Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Matemática da direção por ângulo de rotação e da inclinação, de JibbSmart e Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Conversão do giroscópio para o espaço do jogador e o espaço do mundo, de JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

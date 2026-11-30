@@ -4080,11 +4080,11 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>«خاموش» این را یک استیک عادی باقی می‌گذارد. حالت‌های دیگر آن را مانند فرمان خودرو به کار می‌اندازند.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>حالت هدایت</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>خاموش</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>چرخاندن</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>چرخش فرمان</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>زاویه به محور (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>زاویه به محور (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>محدوده چرخاندن</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>توان چرخاندن</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>محدوده چرخش</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>توان منحنی چرخش</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>نرخ بازگشت</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>ناحیه مرده درونی زاویه</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>ناحیه مرده بیرونی زاویه</value></data>
@@ -4096,8 +4096,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>راست</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>رو به عقب</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>بازنشانی حالت هدایت</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>بازنشانی محدوده چرخاندن</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>بازنشانی توان چرخاندن</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>بازنشانی محدوده چرخش</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>بازنشانی توان منحنی چرخش</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>بازنشانی نرخ بازگشت</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>بازنشانی ناحیه مرده درونی زاویه</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>بازنشانی ناحیه مرده بیرونی زاویه</value></data>
@@ -4517,7 +4517,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>پژوهش درباره LED دکمه Guide در Xbox: چیدمان بسته‌های XboxGIP و توالی شناسایی، اثر Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>محاسبات هدایت با زاویه چرخاندن و کج کردن، اثر JibbSmart و Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>محاسبات هدایت با زاویه چرخش و کج کردن، اثر JibbSmart و Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>تبدیل ژیروسکوپ به فضای بازیکن و فضای جهان، اثر JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

@@ -3170,12 +3170,12 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>关闭时摇杆保持正常。其他模式让它像方向盘一样工作。</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>转向模式</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>关闭</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>卷绕</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>绕圈转向</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>角度映射到轴 (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>角度映射到轴 (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>卷绕范围</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>卷绕强度</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>回绕速率</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>转角范围</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>曲线指数</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>回正速率</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>角度内死区</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>角度外死区</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>倾斜内死区</value></data>
@@ -3186,9 +3186,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>向右</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>向后</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>重置转向模式</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>重置卷绕范围</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>重置卷绕强度</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>重置回绕速率</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>重置转角范围</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>重置曲线指数</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>重置回正速率</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>重置角度内死区</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>重置角度外死区</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>摇杆死区</value></data>
@@ -4020,7 +4020,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox 指南按钮 LED 研究：XboxGIP 数据包布局与发现序列，由 Leclowndu93150 提供。</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>缠绕角转向与倾斜计算，由 JibbSmart 和 Electronicks 提供。</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>绕圈转角转向与倾斜计算，由 JibbSmart 和 Electronicks 提供。</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>玩家空间与世界空间陀螺仪转换，由 JibbSmart 提供。</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

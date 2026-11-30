@@ -2025,7 +2025,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Qhipaman</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Ñawpaqman kutichiy: dirección modo</value></data>
   <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Ñawpaqman kutichiy: muyuchiy rango</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Ñawpaqman kutichiy: muyuchiy kallpa</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Ñawpaqman kutichiy: muyuchiy kurva</value></data>
   <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Ñawpaqman kutichiy: kutimuy utqaynin</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Ñawpaqman kutichiy: angulop ukhu zona muertan</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Ñawpaqman kutichiy: angulop hawa zona muertan</value></data>
@@ -2292,7 +2292,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide botón LED investigación: XboxGIP paquete diseño, tariy secuenciapas, Leclowndu93150 ruwasqan.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Winding angulo dirección, k'umuy matemáticapas, JibbSmart Electronicks ruwasqanku.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Muyuchisqa angulowan dirección, k'umuy matemáticapas, JibbSmart, Electronicks ima ruwasqanku.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Jugadorpa espacionpi, pachap espacionpi gyro t'ikray, JibbSmart ruwasqan.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>
@@ -3928,7 +3928,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Angulo ejeman (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Angulo ejeman (Y)</value></data>
   <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Muyuchiy rango</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Muyuchiy kallpa</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Muyuchiy kurva</value></data>
   <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Kutimuy utqaynin</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Angulop ukhu zona muertan</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Angulop hawa zona muertan</value></data>

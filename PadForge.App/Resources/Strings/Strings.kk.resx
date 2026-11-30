@@ -3963,12 +3963,12 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Steering_Subtitle" xml:space="preserve"><value>«Өшірулі» мұны қалыпты стик күйінде қалдырады. Басқа режимдер оны рөл сияқты әрекет еткізеді.</value></data>
   <data name="Pad_Steering_Mode" xml:space="preserve"><value>Рөлдеу режимі</value></data>
   <data name="Pad_Steering_Mode_Linear" xml:space="preserve"><value>Өшірулі</value></data>
-  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Бұрау</value></data>
+  <data name="Pad_Steering_Mode_Winding" xml:space="preserve"><value>Айналдыру</value></data>
   <data name="Pad_Steering_Mode_AngleX" xml:space="preserve"><value>Бұрыштан оське (X)</value></data>
   <data name="Pad_Steering_Mode_AngleY" xml:space="preserve"><value>Бұрыштан оське (Y)</value></data>
-  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Бұрау ауқымы</value></data>
-  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Бұрау күші</value></data>
-  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Кері бұралу жылдамдығы</value></data>
+  <data name="Pad_Steering_WindRange" xml:space="preserve"><value>Айналу ауқымы</value></data>
+  <data name="Pad_Steering_WindPower" xml:space="preserve"><value>Қисық дәрежесі</value></data>
+  <data name="Pad_Steering_WindUnwindRate" xml:space="preserve"><value>Орталыққа қайту жылдамдығы</value></data>
   <data name="Pad_Steering_AngleInnerDz" xml:space="preserve"><value>Бұрыштың ішкі өлі аймағы</value></data>
   <data name="Pad_Steering_AngleOuterDz" xml:space="preserve"><value>Бұрыштың сыртқы өлі аймағы</value></data>
   <data name="Pad_Steering_MotionInnerDz" xml:space="preserve"><value>Көлбеудің ішкі өлі аймағы</value></data>
@@ -3979,9 +3979,9 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Оңға</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Артқа</value></data>
   <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Рөлдеу режимін қалпына келтіру</value></data>
-  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Бұрау ауқымын қалпына келтіру</value></data>
-  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Бұрау күшін қалпына келтіру</value></data>
-  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Кері бұралу жылдамдығын қалпына келтіру</value></data>
+  <data name="Pad_Steering_Reset_WindRange" xml:space="preserve"><value>Айналу ауқымын қалпына келтіру</value></data>
+  <data name="Pad_Steering_Reset_WindPower" xml:space="preserve"><value>Қисық дәрежесін қалпына келтіру</value></data>
+  <data name="Pad_Steering_Reset_WindUnwindRate" xml:space="preserve"><value>Орталыққа қайту жылдамдығын қалпына келтіру</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Бұрыштың ішкі өлі аймағын қалпына келтіру</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Бұрыштың сыртқы өлі аймағын қалпына келтіру</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Стиктің өлі аймағы</value></data>
@@ -4397,7 +4397,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="About_Xbledctl" xml:space="preserve"><value>xbledctl</value></data>
   <data name="About_XbledctlDesc" xml:space="preserve"><value>Xbox Guide түймесінің LED зерттеуі: XboxGIP пакет құрылымы және анықтау тізбегі. Авторы Leclowndu93150.</value></data>
   <data name="About_JoyShockMapper" xml:space="preserve"><value>JoyShockMapper</value></data>
-  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Бұрау бұрышымен рөлдеу және көлбеу математикасы. Авторлары JibbSmart және Electronicks.</value></data>
+  <data name="About_JoyShockMapperDesc" xml:space="preserve"><value>Айналу бұрышымен рөлдеу және көлбеу математикасы. Авторлары JibbSmart және Electronicks.</value></data>
   <data name="About_GamepadMotionHelpers" xml:space="preserve"><value>GamepadMotionHelpers</value></data>
   <data name="About_GamepadMotionHelpersDesc" xml:space="preserve"><value>Ойыншы кеңістігі мен әлем кеңістігіндегі гироскоп түрлендіруі. Авторы JibbSmart.</value></data>
   <data name="About_SteamControllerSinger" xml:space="preserve"><value>SteamControllerSinger</value></data>

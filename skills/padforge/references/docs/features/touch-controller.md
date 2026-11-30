@@ -25,7 +25,7 @@ Open **Extras** in the sidebar and click the **Touch Controller** tile, in the *
 | **Feel** | What new sticks and D-pads start as, and how a press feels. |
 | **Display** | Where the pad shows, whether recordings see it, and Windows' touch gestures. |
 
-Each card has **Reset All**, and every row has its own reset button.
+**Look**, **Feel** and **Display** each have **Reset All**, and every setting has its own reset button.
 
 ---
 

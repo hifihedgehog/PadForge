@@ -6213,7 +6213,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Ba geste ya Windows</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Kofungola ba paramètre ya tactile</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ezali molongo Manette tactile na [Ba appareil], etiami lokola manette nyonso.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mpe Touch Controller (Ntango ozali kosimba) ezali ba étape na [Ba macro na ba menu] ya manette.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mpe Touch Controller (While Held) ezali ba étape na [Ba macro na ba menu] ya manette.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Manette emonanaka likolo ya masano na fenêtre mpe sans bordure. Lisano na plein écran exclusif ebombaka yango, yango wana salisa yango na fenêtre to sans bordure.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatisation</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Manette mobimba</value></data>

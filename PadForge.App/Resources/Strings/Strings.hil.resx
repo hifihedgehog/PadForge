@@ -6339,7 +6339,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Buksi ang mga setting sang touch</value></data>
   <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Ang mga gesture sang Windows nga may tatlo kag apat ka tudlo nagaepekto sa tanan nga bintana, pati sa pad. I-off ini sa touch settings sang Windows. Ang mga starter nagalikaw sang mga kontrol sa wala kag tuo nga kilid sang screen, diin ginakuha sang Windows ang mga edge swipe.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ang pad amo ang Touch Controller nga row sa [Mga device], nga gina-map pareho sang bisan ano nga controller.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang I-toggle ang touch controller, Ipakita ang pad sang touch controller kag Touch Controller (While Held) mga step sa [Mga macro kag menu] sang controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Ang I-toggle ang touch controller, Ipakita ang pad sang touch controller kag Touch controller (samtang ginauyatan) mga step sa [Mga macro kag menu] sang controller.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Ang pad nagapakita sa ibabaw sang mga game nga windowed kag borderless. Ang game sa exclusive full screen nagatago sini, gani padalagana ini nga windowed ukon borderless.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
 </root>

@@ -6293,7 +6293,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Touch settings kholo</value></data>
   <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows ke teen aur chaar ungli wala gesture har window pe kaam kare hai, pad pe bhi. Inke Windows ke touch settings me Off karo. Starter control ke screen ke left aur right kinara se door rakhe hai, jahan Windows edge swipe le hai.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad [Device] pe Touch Controller wala row hai, aur koi bhi controller jaisa map hota.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Touch controller toggle karo, Touch controller pad dikhao aur Touch Controller (Pakda rahe tab) controller ke [Macro aur Menu] me step hai.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Touch controller toggle karo, Touch controller pad dikhao aur Touch controller (pakde rahe tak) controller ke [Macro aur Menu] me step hai.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad windowed aur borderless game ke upar dikhe hai. Exclusive full screen wala game ise chhupaa dewe hai, isliye game ke windowed ya borderless chalao.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automation</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Bahar ke program ke allow karo</value></data>

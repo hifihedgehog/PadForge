@@ -3198,7 +3198,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gesture ni Windows</value></data>
   <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>E cakacaka na gesture ni Windows ni qaqalo e tolu kei na va ena katubaleka kece, wili kina na katubaleka ni pad. Vakamatea ena setting ni tara ni Windows. E sega ni biuta na ivakatekivu na control ena bati imawi kei na imatau ni sikirini, ni taura kina na Windows na edge swipe.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Na pad oqo e laini Controller ni tara ena [Devices], ka map me vaka e dua tale na controller.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Na Toggle Touch Controller, Show Touch Controller Pad kei na Touch Controller (Ni taubaki tiko) e ikalawa ena [Macro kei na Menu] ni dua na controller.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Na Toggle Touch Controller, Show Touch Controller Pad kei na Touch Controller (While Held) e ikalawa ena [Macro kei na Menu] ni dua na controller.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>E basika na pad ena dela ni qito ena katubaleka se sega na iyalayala. E vunitaka e dua na qito ena sikirini taucoko vakatabakidua, sa koya mo vakacakacakataka ena katubaleka se sega na iyalayala.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automation</value></data>
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Wilika</value></data>

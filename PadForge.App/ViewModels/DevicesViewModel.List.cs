@@ -24,9 +24,9 @@ namespace PadForge.ViewModels
     /// 2026-11-17).</summary>
     public enum DeviceConnection { All, Connected, NotConnected }
 
-    /// <summary>The Devices page's two lists: the main list, in parts by
-    /// kind, and the Not Connected fold.</summary>
-    public enum DevicePageList { Main, NotConnected }
+    /// <summary>The Devices page's lists: the main list, in parts by kind,
+    /// the Not Connected fold, and the Hidden fold (#611). Append-only.</summary>
+    public enum DevicePageList { Main, NotConnected, Hidden }
 
     /// <summary>
     /// The Devices page's lists (#574). The main list shows the devices
@@ -95,6 +95,9 @@ namespace PadForge.ViewModels
         /// <summary>The Not Connected list's view.</summary>
         public ICollectionView NotConnectedView { get; private set; }
 
+        /// <summary>The Hidden list's view (#611).</summary>
+        public ICollectionView HiddenView { get; private set; }
+
         /// <summary>Made on the UI thread by the page (DevicesPage
         /// OnDataContextChanged): a ListCollectionView belongs to the thread
         /// that makes it, and view models built in tests need none.</summary>
@@ -103,8 +106,10 @@ namespace PadForge.ViewModels
             if (MainView != null) return;
             MainView = MakeView(DevicePageList.Main);
             NotConnectedView = MakeView(DevicePageList.NotConnected);
+            HiddenView = MakeView(DevicePageList.Hidden);
             OnPropertyChanged(nameof(MainView));
             OnPropertyChanged(nameof(NotConnectedView));
+            OnPropertyChanged(nameof(HiddenView));
         }
 
         /// <summary>One list's view: the rows it shows
@@ -149,6 +154,7 @@ namespace PadForge.ViewModels
         {
             SyncView(MainView, DevicePageList.Main);
             SyncView(NotConnectedView, DevicePageList.NotConnected);
+            SyncView(HiddenView, DevicePageList.Hidden);
         }
 
         private void SyncView(ICollectionView view, DevicePageList list)
@@ -161,10 +167,14 @@ namespace PadForge.ViewModels
         /// and the search and stands in that list. The main list holds the
         /// rows of <see cref="MainGroup"/>, and the Not Connected fold holds
         /// the rows that are not connected while the main list holds the
-        /// connected ones.</summary>
+        /// connected ones. A row hidden from the list (#611) stands in the
+        /// Hidden fold alone, connected or not, under the same segments and
+        /// search.</summary>
         internal bool Shows(DevicePageList list, DeviceRowViewModel d)
         {
             if (d == null || !Matches(d)) return false;
+            if (list == DevicePageList.Hidden) return d.IsHiddenFromList;
+            if (d.IsHiddenFromList) return false;
             return list == DevicePageList.Main
                 ? d.ListGroup == MainGroup
                 : d.ListGroup == DeviceListGroup.NotConnected && MainGroup == DeviceListGroup.Connected;
@@ -301,10 +311,36 @@ namespace PadForge.ViewModels
             private set => SetProperty(ref _notConnectedHint, value);
         }
 
+        private int _hiddenCount;
+
+        /// <summary>The Hidden line's count (#611).</summary>
+        public int HiddenCount
+        {
+            get => _hiddenCount;
+            private set
+            {
+                if (SetProperty(ref _hiddenCount, value))
+                    OnPropertyChanged(nameof(HasHidden));
+            }
+        }
+
+        /// <summary>Whether the Hidden line shows: it has a row to open.</summary>
+        public bool HasHidden => _hiddenCount > 0;
+
+        private string _hiddenHint = string.Empty;
+
+        /// <summary>The Hidden line's hint: the names it holds, as the Not
+        /// Connected line names its own.</summary>
+        public string HiddenHint
+        {
+            get => _hiddenHint;
+            private set => SetProperty(ref _hiddenHint, value);
+        }
+
         private bool _showNoMatch;
 
         /// <summary>Whether the list says no device matches: a segment or
-        /// the search leaves no row in either list.</summary>
+        /// the search leaves no row in any list.</summary>
         public bool ShowNoMatch
         {
             get => _showNoMatch;
@@ -328,23 +364,28 @@ namespace PadForge.ViewModels
         /// Device) and when a segment or the search does.</summary>
         public void RefreshCounts()
         {
-            int total = 0, shown = 0, notConnected = 0;
+            int total = 0, shown = 0, notConnected = 0, hidden = 0;
             var notConnectedNames = new List<string>();
+            var hiddenNames = new List<string>();
             foreach (var d in Devices)
             {
                 if (d == null) continue;
                 if (d.ListGroup == DeviceListGroup.Connected && d.CountsAsDevice) total++;
                 if (Shows(DevicePageList.Main, d)) shown++;
                 else if (Shows(DevicePageList.NotConnected, d)) { notConnected++; notConnectedNames.Add(d.DeviceName); }
+                else if (Shows(DevicePageList.Hidden, d)) { hidden++; hiddenNames.Add(d.DeviceName); }
             }
             ConnectedTotal = total;
             NotConnectedCount = notConnected;
             NotConnectedHint = string.Join(", ", notConnectedNames);
-            ShowNoMatch = shown + notConnected == 0
+            HiddenCount = hidden;
+            HiddenHint = string.Join(", ", hiddenNames);
+            ShowNoMatch = shown + notConnected + hidden == 0
                 && (_filter != DeviceFilter.All || _connection != DeviceConnection.All
                     || !string.IsNullOrWhiteSpace(_searchText));
             RefreshColumns();
             SyncViews();
+            RaiseHidingFacts();
         }
     }
 }

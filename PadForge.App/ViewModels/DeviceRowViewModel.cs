@@ -663,6 +663,18 @@ namespace PadForge.ViewModels
             set => SetProperty(ref _consumeInputEnabled, value);
         }
 
+        private bool _isHiddenFromList;
+
+        /// <summary>Whether the device stands in the Devices page's Hidden
+        /// fold rather than in its group (#611), from its record's
+        /// HiddenFromList. Only the page reads it: the device works as before
+        /// for its controllers, macros, scripts and recordings.</summary>
+        public bool IsHiddenFromList
+        {
+            get => _isHiddenFromList;
+            set => SetProperty(ref _isHiddenFromList, value);
+        }
+
         private bool _forceRawJoystickMode;
 
         /// <summary>Whether to bypass SDL's gamepad remapping and read raw joystick indices.</summary>

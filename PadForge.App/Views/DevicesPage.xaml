@@ -568,11 +568,12 @@
             <Setter Property="Padding" Value="12,10"/>
             <Setter Property="Margin" Value="5,0"/>
         </Style>
-        <!-- One of the two lists: its rows only, with no frame and no
+        <!-- One of the three lists: its rows only, with no frame and no
              scroll of its own. The page scrolls the list card. A list over a
              view of its own follows the view's current item unless told
              not to, which picked each list's first row as it filled: the
-             pick is the page's, set from the view model. -->
+             pick is the page's, set from the view model. Ctrl and Shift pick
+             several rows (#611), across the lists with Ctrl. -->
         <Style x:Key="DeviceList" TargetType="ListBox">
             <Setter Property="IsSynchronizedWithCurrentItem" Value="False"/>
             <Setter Property="Template">
@@ -594,7 +595,7 @@
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Padding" Value="0"/>
-            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="SelectionMode" Value="Extended"/>
             <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
             <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled"/>
         </Style>
@@ -864,6 +865,25 @@
                                 <Border Height="1" VerticalAlignment="Top" IsHitTestVisible="False"
                                         Background="{DynamicResource SteelPaneLineBrush}"/>
                             </Grid>
+                            <!-- Hidden (#611): the devices Hide from List took
+                                 out of their groups, in a fold of the same
+                                 shape as Not Connected, whose closed line names
+                                 them. Its rows look as they do above, so dim
+                                 text still means not connected. -->
+                            <Grid Visibility="{Binding HasHidden, Converter={StaticResource BoolToVisibilityConverter}}">
+                                <controls:FoldCard x:Name="HiddenFold" StateKey="Devices.Hidden"
+                                                   Padding="33,0,16,0" ChevronMargin="0,0,29,0" HeaderMinHeight="52"
+                                                   AutomationProperties.AutomationId="Devices_Fold_Hidden"
+                                                   Header="{Binding Devices_Group_Hidden, Source={x:Static strings:Strings.Instance}}"
+                                                   Hint="{Binding HiddenHint}">
+                                    <ListBox x:Name="HiddenList" Style="{StaticResource DeviceList}" Margin="-20,0,-12,-12"
+                                             ItemsSource="{Binding HiddenView}" SelectionChanged="DeviceList_SelectionChanged"
+                                             AutomationProperties.AutomationId="Devices_List_Hidden"
+                                             AutomationProperties.Name="{Binding Devices_Group_Hidden, Source={x:Static strings:Strings.Instance}}"/>
+                                </controls:FoldCard>
+                                <Border Height="1" VerticalAlignment="Top" IsHitTestVisible="False"
+                                        Background="{DynamicResource SteelPaneLineBrush}"/>
+                            </Grid>
                             <Border BorderBrush="{DynamicResource SteelPaneLineBrush}" BorderThickness="0,1,0,0" Padding="18,12,16,12">
                                 <TextBlock Style="{StaticResource DeviceSmall}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                            Text="{Binding Devices_DragAssignHint, Source={x:Static strings:Strings.Instance}}"/>
@@ -878,7 +898,7 @@
                                         AutomationProperties.Name="{Binding SelectedDevice.DeviceName, TargetNullValue='', FallbackValue=''}">
                     <StackPanel x:Name="DevicePanel">
                         <Border x:Name="EmptyCard" Style="{StaticResource CardBorder}" Padding="20,18" Margin="0"
-                                Visibility="{Binding HasSelectedDevice, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
+                                Visibility="{Binding HasNoPick, Converter={StaticResource BoolToVisibilityConverter}}">
                             <TextBlock Style="{StaticResource DeviceSmall}" TextWrapping="Wrap" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
                                        Text="{Binding Devices_EmptyHint, Source={x:Static strings:Strings.Instance}}"/>
                         </Border>
@@ -1012,6 +1032,7 @@
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*"/>
                                                 <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
                                             </Grid.ColumnDefinitions>
                                             <TextBlock x:Name="DeviceTypeLine" Style="{StaticResource DeviceSmall}" TextWrapping="Wrap" VerticalAlignment="Center"
                                                        Foreground="{DynamicResource TextFillColorTertiaryBrush}"
@@ -1025,6 +1046,31 @@
                                                        AutomationProperties.AutomationId="Devices_TestRumble">
                                                 <ui:Button.Icon>
                                                     <controls:DecorativeStrokeIcon Data="{StaticResource SectionRumbleGeometry}" Size="14" StrokeWidth="1.8"/>
+                                                </ui:Button.Icon>
+                                            </ui:Button>
+                                            <!-- Hide from List (#611), or Show in List
+                                                 for a device in the Hidden fold, on the
+                                                 type line so nothing has to be unfolded
+                                                 to reach it. -->
+                                            <ui:Button Grid.Column="2" x:Name="HideFromListButton" MinHeight="30" Padding="11,0" FontSize="13"
+                                                       CornerRadius="8" Margin="10,0,0,0" VerticalAlignment="Center"
+                                                       Command="{Binding HideFromListCommand}"
+                                                       Content="{Binding Devices_HideFromList, Source={x:Static strings:Strings.Instance}}"
+                                                       ToolTip="{Binding Devices_HideFromListTooltip, Source={x:Static strings:Strings.Instance}}"
+                                                       Visibility="{Binding CanHidePicked, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                       AutomationProperties.AutomationId="Devices_HideFromList">
+                                                <ui:Button.Icon>
+                                                    <controls:DecorativeSymbolIcon Symbol="EyeOff24" FontSize="16"/>
+                                                </ui:Button.Icon>
+                                            </ui:Button>
+                                            <ui:Button Grid.Column="2" x:Name="ShowInListButton" MinHeight="30" Padding="11,0" FontSize="13"
+                                                       CornerRadius="8" Margin="10,0,0,0" VerticalAlignment="Center"
+                                                       Command="{Binding ShowInListCommand}"
+                                                       Content="{Binding Devices_ShowInList, Source={x:Static strings:Strings.Instance}}"
+                                                       Visibility="{Binding CanShowPicked, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                       AutomationProperties.AutomationId="Devices_ShowInList">
+                                                <ui:Button.Icon>
+                                                    <controls:DecorativeSymbolIcon Symbol="Eye24" FontSize="16"/>
                                                 </ui:Button.Icon>
                                             </ui:Button>
                                         </Grid>
@@ -1139,8 +1185,7 @@
                                                                Text="{Binding Devices_Detail_Battery, Source={x:Static strings:Strings.Instance}}"/>
                                                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                                                         <controls:BatteryMeter Height="14" Percent="{Binding SelectedDevice.BatteryPercent}"
-                                                                               Charging="{Binding SelectedDevice.BatteryCharging}" Low="{Binding SelectedDevice.BatteryLow}"
-                                                                               Ground="{DynamicResource SteelGroundBrush}"/>
+                                                                               Charging="{Binding SelectedDevice.BatteryCharging}" Low="{Binding SelectedDevice.BatteryLow}"/>
                                                         <TextBlock Text="{Binding SelectedDevice.BatteryText}" Margin="8,0,0,0"
                                                                    Typography.NumeralAlignment="Tabular" FontSize="16" FontWeight="SemiBold"
                                                                    VerticalAlignment="Bottom"
@@ -2988,6 +3033,205 @@
                                 </controls:FoldCard>
                             </controls:FoldList>
                         </StackPanel>
+
+                        <!-- Several devices picked (#611): one card for all of
+                             them. Their tiles stacked on the stage, how many
+                             and of what kinds, the first four by name, Used By
+                             for all of them, then what can be done to all of
+                             them at once. What is set for one device at a time
+                             (calibration, Use Only in PadForge, mouse DPI, Idle
+                             Disconnect) stays on that device's own panel. -->
+                        <Border x:Name="BatchCard" Style="{StaticResource CardBorder}" Padding="0" Margin="0"
+                                Visibility="{Binding IsBatch, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel>
+                                <Border x:Name="BatchStage" Height="150" CornerRadius="11,11,0,0" ClipToBounds="True"
+                                        Background="{DynamicResource SteelGroundBrush}"
+                                        BorderBrush="{DynamicResource SteelPaneLineBrush}" BorderThickness="0,0,0,1">
+                                    <Grid>
+                                        <Border IsHitTestVisible="False">
+                                            <Border.Background>
+                                                <RadialGradientBrush Center="0.5,0.4" GradientOrigin="0.5,0.4" RadiusX="0.58" RadiusY="0.62">
+                                                    <GradientStop Color="#2996AACD" Offset="0"/>
+                                                    <GradientStop Color="#0096AACD" Offset="0.72"/>
+                                                </RadialGradientBrush>
+                                            </Border.Background>
+                                        </Border>
+                                        <!-- Up to three tiles, the first picked in
+                                             front at the lower left. -->
+                                        <ItemsControl ItemsSource="{Binding BatchStack}" Focusable="False" IsTabStop="False"
+                                                      HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <Grid/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemContainerStyle>
+                                                <Style TargetType="ContentPresenter">
+                                                    <Setter Property="Panel.ZIndex" Value="{Binding Z}"/>
+                                                </Style>
+                                            </ItemsControl.ItemContainerStyle>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type vm:PickedTile}">
+                                                    <Border x:Name="StackTile" Width="64" Height="64" CornerRadius="16" BorderThickness="1"
+                                                            Background="{DynamicResource SteelFieldBrush}" BorderBrush="{DynamicResource SteelLineSoftBrush}">
+                                                        <Border.RenderTransform>
+                                                            <TranslateTransform X="{Binding X}" Y="{Binding Y}"/>
+                                                        </Border.RenderTransform>
+                                                        <controls:KindIcon x:Name="StackKind" Glyph="{Binding Row.KindGlyph}" Shape="{Binding Row.KindShape}" FontSize="30"
+                                                                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <DataTemplate.Triggers>
+                                                        <DataTrigger Binding="{Binding IsFront}" Value="True">
+                                                            <Setter TargetName="StackTile" Property="Background" Value="{DynamicResource SteelRaisedBrush}"/>
+                                                            <Setter TargetName="StackTile" Property="BorderBrush" Value="{DynamicResource SteelLineBrush}"/>
+                                                            <Setter TargetName="StackKind" Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                        </DataTrigger>
+                                                    </DataTemplate.Triggers>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Grid>
+                                </Border>
+                                <StackPanel Margin="20,16,20,18">
+                                    <TextBlock x:Name="BatchHeading" TextWrapping="Wrap"
+                                               FontFamily="{DynamicResource DisplayFontFamily}" FontSize="20" FontWeight="SemiBold"
+                                               LineHeight="29" LineStackingStrategy="BlockLineHeight"
+                                               Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                               AutomationProperties.HeadingLevel="Level2"
+                                               Text="{Binding BatchTitle}"/>
+                                    <TextBlock Style="{StaticResource DeviceSmall}" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                               Text="{Binding BatchKinds}"/>
+                                    <!-- The first four by name, and how many more. -->
+                                    <Border Margin="0,10,0,0" Padding="12,8" CornerRadius="10" BorderThickness="1"
+                                            Background="{DynamicResource SteelGroundBrush}" BorderBrush="{DynamicResource SteelPaneLineBrush}">
+                                        <StackPanel>
+                                            <ItemsControl ItemsSource="{Binding BatchNames}" Focusable="False" IsTabStop="False">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type vm:DeviceRowViewModel}">
+                                                        <Grid Margin="0,2">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="22"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <controls:KindIcon Glyph="{Binding KindGlyph}" Shape="{Binding KindShape}" FontSize="14"
+                                                                               Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                                               HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1" Text="{Binding DeviceName}" FontSize="13" TextTrimming="CharacterEllipsis"
+                                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"
+                                                                       ToolTip="{Binding DeviceName}"/>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <TextBlock Margin="22,2,0,0" FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                                                       Text="{Binding BatchMore}"
+                                                       Visibility="{Binding HasBatchMore, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <!-- Used By for all of them: a chip is filled
+                                         while every one of them is on that
+                                         controller and has an ember edge while
+                                         some are. A click puts all of them on, or
+                                         from filled takes all of them off. The
+                                         chips come from code, as the one-device
+                                         chips do (BatchUsedByContainer). With no
+                                         controller made, the line is left out. -->
+                                    <ItemsControl x:Name="BatchUsedByChips" Margin="0,14,0,-8" Focusable="False"
+                                                  Visibility="{Binding HasBatchSlots, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                  AutomationProperties.Name="{Binding Devices_UsedBy, Source={x:Static strings:Strings.Instance}}">
+                                        <ItemsControl.ItemsSource>
+                                            <CompositeCollection>
+                                                <controls:ListLabel Style="{StaticResource DeviceLabel}" Margin="0,0,10,8" MinHeight="26"
+                                                                    Padding="0,5,0,0"
+                                                                    Text="{Binding Devices_UsedBy, Source={x:Static strings:Strings.Instance}}"/>
+                                                <CollectionContainer x:Name="BatchUsedByContainer"/>
+                                            </CompositeCollection>
+                                        </ItemsControl.ItemsSource>
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.Resources>
+                                            <DataTemplate DataType="{x:Type vm:SlotButtonItem}">
+                                                <ToggleButton Margin="0,0,8,8"
+                                                              IsChecked="{Binding IsAssigned, Mode=OneWay}"
+                                                              Command="{Binding DataContext.BatchToggleSlotCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                              CommandParameter="{Binding PadIndex}"
+                                                              ToolTip="{Binding Devices_ToggleAssignment, Source={x:Static strings:Strings.Instance}}"
+                                                              AutomationProperties.Name="{Binding Label, TargetNullValue='', FallbackValue=''}"
+                                                              AutomationProperties.AutomationId="{Binding SlotNumber, StringFormat='Devices_BatchUsedBy_{0}'}">
+                                                    <ToggleButton.Style>
+                                                        <Style TargetType="ToggleButton" BasedOn="{StaticResource UsedByChip}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsPartly}" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="{DynamicResource EmberBrush}"/>
+                                                                    <Setter Property="Foreground" Value="{DynamicResource EmberTextBrush}"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ToggleButton.Style>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Grid Width="13" Height="13" VerticalAlignment="Center">
+                                                            <Path FlowDirection="LeftToRight" Data="{Binding TypeGeometry, Mode=OneWay}" Stretch="Uniform"
+                                                                  Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"/>
+                                                            <controls:GlyphText Text="{Binding TypeGlyph, Mode=OneWay}" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                                                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                                Visibility="{Binding TypeGlyph, Converter={StaticResource StringToVisibility}}"/>
+                                                        </Grid>
+                                                        <TextBlock Text="{Binding Label, Mode=OneWay}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+                                                </ToggleButton>
+                                            </DataTemplate>
+                                        </ItemsControl.Resources>
+                                    </ItemsControl>
+                                    <!-- What can be done to all of them at once.
+                                         Each of the two hiding buttons keeps its
+                                         gap below it, so either one alone starts
+                                         where the other would. -->
+                                    <Border Margin="0,18,0,0" Padding="0,16,0,0" BorderThickness="0,1,0,0"
+                                            BorderBrush="{DynamicResource SteelPaneLineBrush}">
+                                        <StackPanel>
+                                            <ui:Button x:Name="BatchHideButton" HorizontalAlignment="Stretch" MinHeight="34" CornerRadius="8" FontSize="14"
+                                                       Margin="0,0,0,8"
+                                                       Command="{Binding HideFromListCommand}"
+                                                       Content="{Binding Devices_HideFromList, Source={x:Static strings:Strings.Instance}}"
+                                                       ToolTip="{Binding Devices_HideFromListTooltip, Source={x:Static strings:Strings.Instance}}"
+                                                       Visibility="{Binding CanHidePicked, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                       AutomationProperties.AutomationId="Devices_BatchHideFromList">
+                                                <ui:Button.Icon>
+                                                    <controls:DecorativeSymbolIcon Symbol="EyeOff24" FontSize="16"/>
+                                                </ui:Button.Icon>
+                                            </ui:Button>
+                                            <ui:Button x:Name="BatchShowButton" HorizontalAlignment="Stretch" MinHeight="34" CornerRadius="8" FontSize="14"
+                                                       Margin="0,0,0,8"
+                                                       Command="{Binding ShowInListCommand}"
+                                                       Content="{Binding Devices_ShowInList, Source={x:Static strings:Strings.Instance}}"
+                                                       Visibility="{Binding CanShowPicked, Converter={StaticResource BoolToVisibilityConverter}}"
+                                                       AutomationProperties.AutomationId="Devices_BatchShowInList">
+                                                <ui:Button.Icon>
+                                                    <controls:DecorativeSymbolIcon Symbol="Eye24" FontSize="16"/>
+                                                </ui:Button.Icon>
+                                            </ui:Button>
+                                            <!-- The two share the line, each from its
+                                                 own width, and a translation too long
+                                                 for one line puts them one under the
+                                                 other at full width. -->
+                                            <controls:FlexLinePanel Gap="8" LineGap="8">
+                                                <Button Content="{Binding Devices_CopyDetails, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DeviceButton}"
+                                                        controls:FlexLinePanel.Grow="1" HorizontalAlignment="Stretch" Click="CopyDossier_Click"
+                                                        AutomationProperties.AutomationId="Devices_BatchCopyDetails"/>
+                                                <Button Content="{Binding Devices_RemoveDevices, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DeviceRemoveButton}"
+                                                        controls:FlexLinePanel.Grow="1" HorizontalAlignment="Stretch" Click="RemoveDevices_Click"
+                                                        AutomationProperties.AutomationId="Devices_RemoveDevices"/>
+                                            </controls:FlexLinePanel>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </ui:PassiveScrollViewer>
             </Grid>

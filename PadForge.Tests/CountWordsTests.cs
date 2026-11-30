@@ -85,6 +85,8 @@ namespace PadForge.Tests
             ["Main_DevicesDisconnectedNamed_Format"] = "{0} is two or more: a note for one device names it (DeviceNoteDirector.Text)",
             ["Main_DevicesConnectedNamed_Format"] = "{0} is two or more: a note for one device names it (DeviceNoteDirector.Text)",
             ["Main_DevicesAreBack_Format"] = "{0} is two or more: a note for one device names it (DeviceNoteDirector.Text)",
+            ["Devices_SelectedCount_Format"] = "{0} is two or more: one device picked shows its own panel (DevicesViewModel.IsBatch)",
+            ["Devices_RemoveDevicesConfirm_Format"] = "{0} is two or more: Remove Devices stands on the panel for several devices (DevicesViewModel.IsBatch)",
             ["Main_DeviceKeepsDisconnecting_Format"] = "{1} is three or more: the count begins at the third drop in a minute (DeviceNoteDirector.Decide)",
             ["Plugins_Device_Settings_Format"] = "{0} is a plugin's name, and Settings is the dialog's title",
             ["Plugins_Replay_TooManyDevices_Format"] = "{0} is the file's name, and {1} is ReplayFile.MostDevices",

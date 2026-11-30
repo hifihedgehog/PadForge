@@ -794,7 +794,10 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 
 - Pair a Controller: action, free. `devices.action/PairButton/Devices_Pair`
 - Not Connected: card, free. `devices.card/NotConnectedFold/Devices_Group_NotConnected`
+- Hidden: card, free. `devices.card/HiddenFold/Devices_Group_Hidden`
 - Test Rumble: action, free. `devices.action/TestRumbleButton/Pad_TestRumble`
+- Hide from List: action, free. `devices.action/HideFromListButton/Devices_HideFromList`
+- Show in List: action, free. `devices.action/ShowInListButton/Devices_ShowInList`
 - Clear Mod Effects: action, free. `devices.action/IdentityCard/Devices_ClearModEffects`
 - Test Inputs: card, free. `devices.card/TestCard/Devices_RawInputState`
 - SDL Mapping: card, free. `devices.card/SdlMappingCard/SdlMapping_Title`
@@ -836,6 +839,10 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Copy Details (Details): action, free. `devices.action/DetailsFold/Devices_CopyDetails`
 - Submit Device Mapping (Details): action, asks (OpensPlace). `devices.action/DetailsFold/Devices_SubmitMapping`
 - Remove Device (Details): action, free. `devices.action/DetailsFold/Devices_RemoveConfirmTitle`
+- Hide from List: action, free. `devices.action/BatchHideButton/Devices_HideFromList`
+- Show in List: action, free. `devices.action/BatchShowButton/Devices_ShowInList`
+- Copy Details: action, free. `devices.action/BatchCard/Devices_CopyDetails`
+- Remove Devices: action, free. `devices.action/BatchCard/Devices_RemoveDevices`
 
 ## Profiles
 

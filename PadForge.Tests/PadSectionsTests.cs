@@ -776,8 +776,9 @@ namespace PadForge.Tests
             Assert.Equal("{Binding MappedDevices}", (string)pills.Attribute("ItemsSource"));
             Assert.Equal("{Binding SelectedMappedDevice, Mode=TwoWay}", (string)pills.Attribute("SelectedItem"));
             Assert.Equal("{Binding ElementName=DrivenByLabel}", (string)pills.Attribute("AutomationProperties.LabeledBy"));
-            // The label stands in a box one pill line tall, beside the list.
-            Assert.Same(drivenBy.Parent!.Parent, pills.Parent);
+            // The label stands in a box one pill line tall, in a column of
+            // the device line beside the column the pills wrap in (#611).
+            Assert.Same(drivenBy.Parent!.Parent, pills.Parent!.Parent);
             Assert.Equal("{Binding Name, TargetNullValue='', FallbackValue=''}",
                 (string)Assert.Single(pills.Descendants(), e => e.Name.LocalName == "Setter"
                     && (string)e.Attribute("Property") == "AutomationProperties.Name").Attribute("Value"));
@@ -808,8 +809,12 @@ namespace PadForge.Tests
             Assert.Equal("{Binding BatterySpoken, Mode=OneWay, TargetNullValue='', FallbackValue=''}", (string)percent.Attribute("AutomationProperties.Name"));
             Assert.Equal("{Binding BatteryLow, Converter={StaticResource BoolToVisibilityConverter}}",
                 (string)pill.Descendants().Single(e => (string)e.Attribute("Text") == "{Binding Pad_Battery_Low" + source).Attribute("Visibility"));
-            var link = Assert.Single(pill.Descendants(), e => e.Name.LocalName == "DecorativeStrokeIcon");
-            Assert.Equal("{StaticResource BluetoothLineGeometry}", (string)link.Attribute("Data"));
+            // Two line icons: the link's mark, and the X's at the pill's end
+            // (#611).
+            var icons = pill.Descendants().Where(e => e.Name.LocalName == "DecorativeStrokeIcon").ToList();
+            Assert.Equal(new[] { "{StaticResource BluetoothLineGeometry}", "{StaticResource CloseLineGeometry}" },
+                icons.Select(e => (string)e.Attribute("Data")));
+            var link = icons[0];
             Assert.Equal("{Binding IsBluetooth, Converter={StaticResource BoolToVisibilityConverter}}", (string)link.Attribute("Visibility"));
             Assert.Equal("{Binding Pad_Transport_Bluetooth" + source, (string)link.Attribute("ToolTip"));
             // The link is a mark, so a screen reader is told it in words,

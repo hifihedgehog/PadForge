@@ -593,6 +593,17 @@ namespace PadForge.Engine.Data
         [XmlElement]
         public bool ConsumeInputEnabled { get; set; }
 
+        /// <summary>Whether the Devices page keeps this device in its Hidden
+        /// fold rather than in its group (#611). Only the page reads it: the
+        /// device works as before for its controllers, macros, scripts and
+        /// recordings. Written only while set. It is a new name: the 5.x
+        /// IsHidden flag was removed in fb6718901, and a file that still
+        /// carries it opens with the device in its group.</summary>
+        [XmlElement]
+        public bool HiddenFromList { get; set; }
+
+        public bool ShouldSerializeHiddenFromList() => HiddenFromList;
+
         /// <summary>Whether PadForge reads this precision touchpad alone while
         /// its engine runs: HidHide hides the touchpad's collection from every
         /// other program, Windows included, and PadForge opens it itself

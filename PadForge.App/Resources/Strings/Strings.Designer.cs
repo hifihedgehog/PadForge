@@ -6971,4 +6971,17 @@ public class Strings : INotifyPropertyChanged
     public string Settings_PollingPickProcessor => Get("Settings_PollingPickProcessor");
     public string Settings_PollingPickAtStart => Get("Settings_PollingPickAtStart");
     public string Settings_PollingPickNoneFits => Get("Settings_PollingPickNoneFits");
+    public string Pad_UnassignTooltip => Get("Pad_UnassignTooltip");
+    public string Pad_UnassignConfirmTitle => Get("Pad_UnassignConfirmTitle");
+    public string Pad_UnassignConfirm_Format => Get("Pad_UnassignConfirm_Format");
+    public string Pad_UnassignConfirmLast => Get("Pad_UnassignConfirmLast");
+    public string Common_Unassign => Get("Common_Unassign");
+    public string Devices_SelectedCount_Format => Get("Devices_SelectedCount_Format");
+    public string Devices_SelectedMore_Format => Get("Devices_SelectedMore_Format");
+    public string Devices_HideFromList => Get("Devices_HideFromList");
+    public string Devices_ShowInList => Get("Devices_ShowInList");
+    public string Devices_HideFromListTooltip => Get("Devices_HideFromListTooltip");
+    public string Devices_Group_Hidden => Get("Devices_Group_Hidden");
+    public string Devices_RemoveDevices => Get("Devices_RemoveDevices");
+    public string Devices_RemoveDevicesConfirm_Format => Get("Devices_RemoveDevicesConfirm_Format");
 }

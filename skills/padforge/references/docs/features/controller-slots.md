@@ -356,7 +356,7 @@ Click a controller's card on [Home](dashboard.md) or its pill in the sidebar. Th
 <!-- SCREENSHOT: pad-config-tabs -->
 ![The header and the six section buttons of a controller's page](https://padforge.org/docs/images/pad-config-tabs.png)
 
-The header holds the type tile, the type name and number, the **Preset** picker (**Input Surfaces** on a Keyboard + Mouse controller), the power button with its state word and the **More** menu. A second line holds a pill for each device that drives the controller and **Add Device**. A VR controller's header says whether SteamVR is there.
+The header holds the type tile, the type name and number, the **Preset** picker (**Input Surfaces** on a Keyboard + Mouse controller), the power button with its state word and the **More** menu. A second line holds a pill for each device that drives the controller and **Add Device**. A pill shows the device's whole name and ends in an X (tooltip: "Unassign from this controller"), which asks first and then takes the device off this controller, as its chip under **Used By** on the Devices page does. When it was the device's last controller and a hiding switch is on, the question says **Hide from Games (HidHide)** and **Consume Mapped Inputs (Hooks)** turn off for it. Pills that no longer fit the line move to the next, and **Add Device** then starts under them. A VR controller's header says whether SteamVR is there.
 
 | Section | What it holds |
 |---------|---------------|

@@ -137,20 +137,16 @@
     </Style>
 
     <!-- A battery as a meter: its outline in the quiet text color and its
-         bar in the text's own, cold blue with a bolt while it charges, and
-         gold at or under the level Settings names. It reads left to right
-         in every language, as the percentage beside it does. -->
+         bar in the text's own, and gold at or under the level Settings
+         names. While it charges, a cold blue bolt after the cap is the one
+         mark of it, and the meter keeps these colors (#611). It reads left
+         to right in every language, as the percentage beside it does. -->
     <Style TargetType="{x:Type controls:BatteryMeter}">
         <Setter Property="FlowDirection" Value="LeftToRight"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Stroke" Value="{DynamicResource TextFillColorTertiaryBrush}"/>
         <Setter Property="Fill" Value="{DynamicResource TextFillColorPrimaryBrush}"/>
-        <Setter Property="Ground" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}"/>
         <Style.Triggers>
-            <Trigger Property="Charging" Value="True">
-                <Setter Property="Stroke" Value="{DynamicResource ColdBrush}"/>
-                <Setter Property="Fill" Value="{DynamicResource ColdBrush}"/>
-            </Trigger>
             <Trigger Property="Low" Value="True">
                 <Setter Property="Stroke" Value="{DynamicResource WaitBrush}"/>
                 <Setter Property="Fill" Value="{DynamicResource WaitBrush}"/>

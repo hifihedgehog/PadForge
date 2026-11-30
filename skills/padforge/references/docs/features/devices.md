@@ -13,8 +13,8 @@
 |------|---------------|
 | **Head** | The title, **N connected** under it, **Pair a Controller** (Wii controllers, DualShock 3, PS Move / Navigation, serial controllers and DJI remotes), and a refresh button (tooltip "Refresh"). |
 | **Filter row** | **Search devices**, the Show segments and the connection segments. |
-| **Device table** | The connected devices, in parts by kind, then a folded **Not Connected** line for the devices PadForge remembers. |
-| **Panel** | The selected device: its picture, name and type, link and battery, **Used By**, **Test Inputs**, **Settings** and **Details**. With no device selected it reads "Select a device to see its settings and test its inputs." |
+| **Device table** | The connected devices, in parts by kind, then a folded **Not Connected** line for the devices PadForge remembers and, once a device is hidden from the list, a folded **Hidden** line. |
+| **Panel** | The selected device: its picture, name and type, link and battery, **Used By**, **Test Inputs**, **Settings** and **Details**. With several devices selected it holds what applies to all of them (see [Several devices](#several-devices)). With no device selected it reads "Select a device to see its settings and test its inputs." |
 
 The table and the panel stand side by side and scroll on their own while the window is wide. On a narrow window the panel stands under the table and the page scrolls as one.
 
@@ -41,15 +41,15 @@ Every row is 64 pixels tall, a keyboard's and a mouse's as a controller's, with 
 | **Kind tile** | The device's kind on a square tile, lit while the device is sending input. |
 | **Name and type** | The name the hardware reports (such as "Xbox Wireless Controller"), and under it the type: Gamepad, Joystick, Wheel, Flight Stick, First Person, Supplemental, Mouse, Keyboard, Touchpad, Drawing Tablet, NFC Reader, Consumer Control, MIDI Controller, Microphone, Headset Tracker, Handheld Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, Keyboard Screen, Novint Falcon, Analog Keyboard, Web Menus, Game Telemetry, Twitch Chat, Haptics, Lighting, Program, or Device for anything unclassified. Merged rows read "All Keyboards (Merged)", "All Mice (Merged)", "All Touchpads (Merged)" or "All Consumer Controls (Merged)". |
 | **Link** | Bluetooth, USB, PS/2 or I2C, where PadForge knows it. A wireless receiver reads USB. A virtual device has none. |
-| **Battery** | A meter and the percentage for a connected device that reports a battery level, in gold with the word **Low** at or under the low level set in [Settings](settings.md). The meter shows a charging mark while the device charges. |
+| **Battery** | A meter and the percentage for a connected device that reports a battery level, in gold with the word **Low** at or under the low level set in [Settings](settings.md). While the device charges, a blue bolt follows the meter. It breathes until the level reads 100%, then holds steady. |
 | **Used By** | A pill for each virtual controller that uses the device, with the type's mark and its number within the type, such as `Xbox #1`. Ember means the device is in use now. On a device that is not connected the pill is steel. A connected game controller that nothing uses shows **Use It** in its place while a controller can still be added. It opens Add a Controller, and the controller made there takes the device. |
 | **Remove (X)** | Shows while the pointer is on the row or the X has the keyboard focus. Tooltip: "Remove this device and its settings". |
 
 Where the table is too narrow for Link and Battery as columns, the two follow the type on the row's second line and Used By keeps its column.
 
-Click a row to select it. The selected row has an ember bar at its start and a warm wash that fades toward its end. Drag a row onto a controller in the sidebar to assign the device to it. The line under the table says so: "Drag a device onto a controller in the sidebar to assign it."
+Click a row to select it. Ctrl+click adds a row to the selection or takes it out, Shift+click selects a run of rows, and Esc clears the selection. A selected row has an ember bar at its start and a warm wash that fades toward its end. Drag a row onto a controller in the sidebar to assign the device to it. With several rows selected, dragging any of them assigns every selected device. The line under the table says so: "Drag a device onto a controller in the sidebar to assign it."
 
-Devices that report no battery (wired pads without one, most wired sticks and wheels) and devices that are not connected show no battery. A battery-equipped pad on a USB cable shows the charging mark. The same percentage appears beside the device's name on its controller's card on [Home](dashboard.md), so you can read a controller's charge without opening the Devices page.
+Devices that report no battery (wired pads without one, most wired sticks and wheels) and devices that are not connected show no battery. A battery-equipped pad on a USB cable shows the bolt. The same percentage appears beside the device's name on its controller's card on [Home](dashboard.md), so you can read a controller's charge without opening the Devices page.
 
 ### Removing a device
 
@@ -57,13 +57,27 @@ The X opens a **Remove Device** confirmation: "*Name* will be removed from the d
 
 If the device is still plugged in, it comes back on the next scan as a fresh device with no settings.
 
+### Hiding devices from the list
+
+**Hide from List**, on the panel's type line or in the panel for several devices, moves devices out of their parts into a **Hidden** fold at the end of the table (tooltip: "Moves to the Hidden fold at the end of the list. A hidden device keeps working for its controllers, macros, scripts and recordings."). Closed, the fold names its devices, as **Not Connected** does. Open, its rows look as they do in the parts. A hidden device that is not connected stands in **Hidden** only. Select hidden devices and click **Show in List** to put them back. The choice is saved for each device, so it holds across restarts and reconnects.
+
+A hidden device keeps working. Its controllers, macros, scripts and recordings still read it. Hide from List is not **Hide from Games (HidHide)**, which hides a device from games.
+
+### Several devices
+
+With more than one row selected, the panel holds one card for all of them: their kind tiles stacked, "*N* devices selected", their kinds, and the first four names, with "and *N* more" under them past four.
+
+Its **Used By** has a chip for each controller. A chip is filled while every selected device is on that controller and has an ember edge while some are. A click puts every selected device on that controller, or, from filled, takes every one off. With no controller made, Used By is left out, since **New Controller** makes a controller for one device.
+
+Under them stand **Hide from List** or **Show in List**, **Copy Details**, which copies every selected device's record one after another, and **Remove Devices**, which asks once: "*N* devices will be removed from the device list and their saved settings forgotten."
+
 ---
 
 ## The device panel
 
 ### Head
 
-The panel opens with the device's picture on a stage, its name as a large heading and its type under it. **Test Rumble** rumbles the device so you can tell which one it is. Tiles for **Link** and **Battery** follow where the device has one to show, and the battery's tile has a gold edge while the charge is low.
+The panel opens with the device's picture on a stage, its name as a large heading and its type under it. **Test Rumble** rumbles the device so you can tell which one it is. **Hide from List** beside it moves the device to the **Hidden** fold, and on a hidden device **Show in List** brings it back (see [Hiding devices from the list](#hiding-devices-from-the-list)). Tiles for **Link** and **Battery** follow where the device has one to show, and the battery's tile has a gold edge while the charge is low.
 
 Lines about the device stand under the name when they apply: a Bliss-Box port's player number, controller and firmware, **Added by** and the plugin's name on a device a plugin added, what draws a keyboard screen, how a Novint Falcon runs, a Razer analog keyboard waiting for Razer Synapse, a handheld's own tool still reacting to its buttons, the Flydigi Space Station service, the Head Tracker's, Game Telemetry's and Twitch Chat's status, and what a game mod sets on the controller.
 
@@ -186,7 +200,7 @@ Assigning a device builds a default [mapping](mappings.md) if none exists and up
 
 ### Drag and drop
 
-Drag a row onto a controller's pill in the sidebar. Same result as turning that controller's chip on.
+Drag a row onto a controller's pill in the sidebar. Same result as turning that controller's chip on. With several rows selected, dragging any of them carries every selected device, and the drag card shows how many.
 
 ### Use It and New Controller
 

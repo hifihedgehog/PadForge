@@ -2486,6 +2486,9 @@ namespace PadForge
                 RefreshSlotPowerViews();
             };
             PadPageView.AddDeviceRequested += (s, e) => SelectNavItemByTag("Devices");
+            // The X on a device's pill under Driven by, confirmed (#611): the
+            // same step as the controller's chip under Used By.
+            PadPageView.UnassignDeviceRequested += (s, a) => _deviceService.SetDeviceSlotAssignment(a.Device, a.SlotIndex, false);
 
             // The engine commands of Automation start and stop the engine
             // through the same two methods (MainWindow.Automation.cs).
@@ -5455,21 +5458,36 @@ namespace PadForge
         }
 
         /// <summary>
-        /// When a Devices-page device card is dropped on a sidebar controller card,
-        /// assign that device to the controller slot.
+        /// When Devices-page devices are dropped on a sidebar controller card,
+        /// assign them to the controller slot: every device a drag of several
+        /// picked rows carries (#611), or the one device.
         /// </summary>
         private void OnSidebarCardDrop(object sender, DragEventArgs e)
         {
             if (sender is not System.Windows.Controls.Border card) return;
             if (card.Tag is not int padIndex) return;
 
-            if (e.Data.GetDataPresent("DeviceInstanceGuid"))
+            Guid[] guids = DroppedDevices(e.Data);
+            if (guids.Length > 0)
             {
-                var guid = (Guid)e.Data.GetData("DeviceInstanceGuid");
                 Dispatcher.BeginInvoke(new Action(() =>
-                    _deviceService.AssignDeviceToSlot(guid, padIndex)));
+                {
+                    foreach (var guid in guids)
+                        _deviceService.AssignDeviceToSlot(guid, padIndex);
+                }));
                 e.Handled = true;
             }
+        }
+
+        /// <summary>The devices a drop carries: the list a drag of several
+        /// picked rows sets (#611), else the one device every drag sets.</summary>
+        internal static Guid[] DroppedDevices(IDataObject data)
+        {
+            if (data.GetDataPresent(Views.DevicesPage.DeviceGuidsFormat) && data.GetData(Views.DevicesPage.DeviceGuidsFormat) is Guid[] many && many.Length > 0)
+                return many;
+            if (data.GetDataPresent(Views.DevicesPage.DeviceGuidFormat) && data.GetData(Views.DevicesPage.DeviceGuidFormat) is Guid one)
+                return new[] { one };
+            return Array.Empty<Guid>();
         }
 
         private void OnSidebarCardDragOver(object sender, DragEventArgs e)

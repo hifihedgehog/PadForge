@@ -56,6 +56,8 @@ namespace PadForge.Services
             _mainVm.Devices.ToggleSlotRequested += OnToggleSlot;
             _mainVm.Devices.RemoveDeviceRequested += OnRemoveDevice;
             _mainVm.Devices.DeviceHidingChanged += OnDeviceHidingChanged;
+            _mainVm.Devices.ListHidingRequested += OnListHidingRequested;
+            _mainVm.Devices.BatchSlotRequested += OnBatchSlotRequested;
         }
 
         /// <summary>
@@ -176,6 +178,32 @@ namespace PadForge.Services
 
             SetDeviceSlotAssignment(selectedRow.InstanceGuid, slotIndex,
                 !SettingsManager.GetAssignedSlots(selectedRow.InstanceGuid).Contains(slotIndex));
+        }
+
+        /// <summary>A batch chip on the Devices page (#611): every picked
+        /// device onto the slot or off it, each by the one-device step.</summary>
+        private void OnBatchSlotRequested(object sender, (int PadIndex, bool Assign, IReadOnlyList<Guid> Devices) request)
+        {
+            foreach (var guid in request.Devices)
+                SetDeviceSlotAssignment(guid, request.PadIndex, request.Assign);
+            _mainVm.Devices.RefreshSlotButtons();
+        }
+
+        /// <summary>Hide from List or Show in List (#611): the state goes on
+        /// each device's record, which the next fill of its row reads
+        /// (InputService.PopulateDeviceRow), and the settings are saved. The
+        /// device's input is untouched.</summary>
+        private void OnListHidingRequested(object sender, (IReadOnlyList<Guid> Devices, bool Hidden) request)
+        {
+            bool any = false;
+            foreach (var guid in request.Devices)
+            {
+                var ud = SettingsManager.FindDeviceByInstanceGuid(guid);
+                if (ud == null || ud.HiddenFromList == request.Hidden) continue;
+                ud.HiddenFromList = request.Hidden;
+                any = true;
+            }
+            if (any) _settingsService.MarkDirty();
         }
 
         /// <summary>Set one route without changing the selected device. Repeated requests are no-ops.</summary>

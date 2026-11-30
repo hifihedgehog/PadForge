@@ -61,19 +61,33 @@ namespace PadForge.Tests
             Assert.Equal("Horizontal", (string)titleLine.Attribute("Orientation"));
             Assert.Equal("Grid", titleLine.Parent!.Name.LocalName);
             Assert.Null(titleLine.Attribute("Grid.Column"));
-            var deviceLine = Named(page, "DrivenByLabel").Ancestors().First(a => a.Name.LocalName == "WrapPanel");
-            Assert.Equal("WrapPanel", deviceLine.Name.LocalName);
-            Assert.Equal("Horizontal", (string)deviceLine.Attribute("Orientation"));
+            // The device's line is a grid of the header itself, under that
+            // grid: Driven by in a column of its own, and the pills and Add
+            // Device wrapping in the column beside it, so a pill that holds a
+            // long name whole never pushes the pills under the label (#611).
+            var deviceLine = Named(page, "DeviceLine");
+            Assert.Equal("Grid", deviceLine.Name.LocalName);
+            var deviceColumns = deviceLine.Element(deviceLine.Name.Namespace + "Grid.ColumnDefinitions")!.Elements().ToList();
+            Assert.Equal(new[] { "Auto", "*" }, deviceColumns.Select(c => (string)c.Attribute("Width")));
             Assert.Equal("StackPanel", deviceLine.Parent!.Name.LocalName);
             Assert.Equal("0", (string)deviceLine.Parent.Attribute("Grid.Row"));
             Assert.Same(titleLine.Parent, deviceLine.ElementsBeforeSelf().Last());
+            Assert.Contains(Named(page, "DrivenByLabel"), deviceLine.Descendants());
+            var flow = Named(page, "DeviceFlow");
+            Assert.Equal("WrapPanel", flow.Name.LocalName);
+            Assert.Equal("Horizontal", (string)flow.Attribute("Orientation"));
+            Assert.Equal("1", (string)flow.Attribute("Grid.Column"));
+            Assert.Same(deviceLine, flow.Parent);
 
             // The pills wrap inside their list as well, so a controller
-            // with many devices takes more lines and no more width.
+            // with many devices takes more lines and no more width. A list
+            // whose pills take two lines spans the column, so Add Device
+            // starts under the pills.
             var pills = Named(page, "DrivenByList");
-            Assert.Same(deviceLine, pills.Parent);
+            Assert.Same(flow, pills.Parent);
+            Assert.Same(flow, Named(page, "AddDeviceButton").Parent);
             var panel = Assert.Single(Assert.Single(pills.Descendants(), e => e.Name.LocalName == "ItemsPanelTemplate").Elements());
-            Assert.Equal("WrapPanel", panel.Name.LocalName);
+            Assert.Equal("LineFillWrapPanel", panel.Name.LocalName);
             Assert.Equal("Horizontal", (string)panel.Attribute("Orientation"));
         }
 
@@ -163,27 +177,59 @@ namespace PadForge.Tests
             Assert.Contains("<WrapPanel Orientation=\"Horizontal\"/>", xaml.Substring(hats, end - hats));
         }
 
-        /// <summary>A device's pill is as wide as its name asks and 460 at
-        /// most, and the name in it trims at 220, or at 128 while the
-        /// device is not connected. A device's name has no limit of its
-        /// own, so without the two a long one would take a line to itself
-        /// and run past the edge. The light, the link's mark, the meter,
-        /// the percentage and the word Low beside a name at its 220 fit
-        /// inside the 460.</summary>
+        /// <summary>A device's pill holds its device's whole name (#611,
+        /// owner 2026-11-29: "The text is covered up for names when it should
+        /// move so it is fully visible"). The name was cut at 220, or 128
+        /// while the device was not connected, and the pill at 460. The name
+        /// has the column of the pill's grid that the light, the facts and
+        /// the X leave, so it wraps only when it is wider than the whole
+        /// line, and the pill moves to the next line when it does not fit
+        /// beside the one before it.</summary>
         [Fact]
-        public void ADevicesPillHasACeiling()
+        public void ADevicesPillHoldsItsWholeName()
         {
             var page = XDocument.Parse(PadPage());
             var pills = Named(page, "DrivenByList");
             var pill = Assert.Single(pills.Descendants(), e => (string)e.Attribute(X + "Name") == "Pill");
-            Assert.Equal("460", (string)pill.Attribute("MaxWidth"));
+            Assert.Null(pill.Attribute("MaxWidth"));
             Assert.Equal("34", (string)pill.Attribute("MinHeight"));
-            var name = Assert.Single(pills.Descendants(), e => e.Name.LocalName == "TextBlock"
-                && (string)e.Attribute("Text") == "{Binding Name}");
-            Assert.Equal("CharacterEllipsis", (string)name.Attribute("TextTrimming"));
-            var widths = name.Descendants().Where(e => e.Name.LocalName == "Setter" && (string)e.Attribute("Property") == "MaxWidth")
-                .Select(e => (string)e.Attribute("Value")).ToList();
-            Assert.Equal(new[] { "220", "128" }, widths);
+            var name = Named(page, "PillName");
+            Assert.Equal("{Binding Name}", (string)name.Attribute("Text"));
+            Assert.Equal("Wrap", (string)name.Attribute("TextWrapping"));
+            Assert.Null(name.Attribute("TextTrimming"));
+            Assert.Null(name.Attribute("MaxWidth"));
+            Assert.DoesNotContain(name.Descendants(), e => e.Name.LocalName == "Setter" && (string)e.Attribute("Property") == "MaxWidth");
+            Assert.Equal("1", (string)name.Attribute("Grid.Column"));
+            var grid = name.Parent!;
+            Assert.Equal("Grid", grid.Name.LocalName);
+            var columns = grid.Element(grid.Name.Namespace + "Grid.ColumnDefinitions")!.Elements().ToList();
+            Assert.Equal(new[] { "Auto", "*", "Auto", "Auto" }, columns.Select(c => (string)c.Attribute("Width")));
+        }
+
+        /// <summary>An X at each pill's end takes the device off the
+        /// controller (#611), after a confirm: the owner, 2026-11-29, "I
+        /// think you should ask since it is easily clicked or tapped on". It
+        /// is a button, so its press is its own and the pill is not picked,
+        /// and a screen reader hears what it does.</summary>
+        [Fact]
+        public void EachPillHasAnXThatAsksFirst()
+        {
+            var page = XDocument.Parse(PadPage());
+            var x = Named(page, "UnassignButton");
+            Assert.Equal("3", (string)x.Attribute("Grid.Column"));
+            Assert.Equal("UnassignDevice_Click", (string)x.Attribute("Click"));
+            Assert.Equal("Pad_UnassignDevice", (string)x.Attribute(XName.Get("AutomationProperties.AutomationId")));
+            Assert.Equal("{Binding Pad_UnassignTooltip, Source={x:Static strings:Strings.Instance}}",
+                (string)x.Attribute(XName.Get("AutomationProperties.Name")));
+            Assert.Contains(x, Named(page, "DrivenByList").Descendants());
+            string code = File.ReadAllText(Path.Combine(RepoRoot(), "PadForge.App", "Views", "PadPage.xaml.cs"));
+            int click = code.IndexOf("private void UnassignDevice_Click", StringComparison.Ordinal);
+            int ask = code.IndexOf("internal bool AskToUnassign", StringComparison.Ordinal);
+            Assert.True(click > 0 && ask > 0);
+            string asking = code.Substring(ask, code.IndexOf("return true;", ask, StringComparison.Ordinal) - ask);
+            Assert.True(asking.IndexOf("ConfirmUnassign(", StringComparison.Ordinal)
+                < asking.IndexOf("UnassignDeviceRequested?.Invoke", StringComparison.Ordinal),
+                "the X raises its request before it asks");
         }
 
         /// <summary>The power button and the More button sit at the right
@@ -292,7 +338,8 @@ namespace PadForge.Tests
             Assert.Equal("0,0,-2,0", (string)plus.Attribute("Margin"));
             string prog = File.ReadAllText(Path.Combine(RepoRoot(), "tools", "rowmeasure", "Program.cs"));
             Assert.Contains("Margin = new Thickness(-2, 4, 0, 4),", prog);
-            Assert.Contains("const double pill = 460 + 10;", prog);
+            Assert.Contains("double driven = Max(\"hdr-driven\");", prog);
+            Assert.DoesNotContain("460", prog);
             Assert.Contains("const double more = 40 + 14;", prog);
             Assert.Contains("const double chip = 46 + 16;", prog);
         }

@@ -1479,6 +1479,41 @@ namespace PadForge.Tests
             Shot("devices-900.png", Narrow, 2300, null);
             // A wide window, where the table has all the room it wants.
             Shot("devices-1440.png", 1176, 1088, null);
+            // Several devices picked (#611): one panel for all of them. The
+            // pick builds the chips again from the slot statics, which hold
+            // no controllers here, so the board's are put in after it, and
+            // their states by hand, since no assignment is saved: Xbox #1
+            // drives all three, Keyboard + Mouse #1 one of them, and Extended
+            // #1 none.
+            void BoardSlots()
+            {
+                vm.ActiveSlotItems.Clear();
+                vm.ActiveSlotItems.Add(new SlotButtonItem { PadIndex = 0, SlotNumber = 1, VcType = PadForge.Engine.VirtualControllerType.Xbox, TypeNumber = 1 });
+                vm.ActiveSlotItems.Add(new SlotButtonItem { PadIndex = 1, SlotNumber = 2, VcType = PadForge.Engine.VirtualControllerType.KeyboardMouse, TypeNumber = 1 });
+                vm.ActiveSlotItems.Add(new SlotButtonItem { PadIndex = 2, SlotNumber = 3, VcType = PadForge.Engine.VirtualControllerType.Extended, TypeNumber = 1 });
+                vm.RefreshBatchSlots();
+            }
+            Shot("devices-1280-picked.png", PageWidth, 1088, () =>
+            {
+                vm.SetPicked(vm.Devices.Where(d => d.IsOnline).Skip(1).Take(3).ToList());
+                BoardSlots();
+                vm.BatchSlotItems[0].IsAssigned = true;
+                vm.BatchSlotItems[1].IsPartly = true;
+            });
+            // Three rows hidden from the list, the Hidden fold open with two
+            // of them picked: Show in List.
+            Shot("devices-1280-hidden.png", PageWidth, 1520, () =>
+            {
+                var hide = vm.Devices.Where(d => d.IsOnline).Skip(1).Take(3).ToList();
+                vm.SetHiddenFromList(hide, true);
+                ((System.Windows.Controls.Expander)page.FindName("HiddenFold")).IsExpanded = true;
+                vm.SetPicked(hide.Take(2).ToList());
+                BoardSlots();
+                vm.BatchSlotItems[0].IsAssigned = true;
+            });
+            vm.SetHiddenFromList(vm.Devices.Where(d => d.IsHiddenFromList).ToList(), false);
+            ((System.Windows.Controls.Expander)page.FindName("HiddenFold")).IsExpanded = false;
+            vm.SetPicked(null);
             // A controller that charges and that nothing uses yet.
             Shot("devices-1280-elite.png", PageWidth, 1088, () =>
             {

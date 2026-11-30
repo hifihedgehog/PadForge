@@ -370,8 +370,8 @@ internal static class Program
     // Line 1 is a grid of three columns. The type chip, the title and the
     // Preset wrap in the first. The power button with the slot's state
     // word and the More button each take what they need at the right.
-    // Line 2 holds Driven by, a pill for each device and Add Device, and
-    // wraps. The six sections wrap in a row of their own. Mappings switches
+    // Line 2 holds Driven by in a column of its own, and a pill for each
+    // device and Add Device wrapping beside it. The six sections wrap in a row of their own. Mappings switches
     // between its picture and its list, and Macros & Menus between its two
     // parts, each with a strip in the content. Each piece is measured with
     // the real font and the real chrome. The header's own margin is 32 a
@@ -486,7 +486,7 @@ internal static class Program
         // Driven by at 13 in a 12 right margin. Add Device in a -2,4,0,4
         // margin: a 1 border and 10,0 padding around a 14 plus in a 6 right
         // margin and the words at 13. A device's pill between them is as
-        // wide as its name asks, 460 at most, in a 10 right margin.
+        // wide as its whole name asks, in a 10 right margin (#611).
         foreach (var (tag, _) in Locales)
         {
             string driven = S("Pad_DrivenBy", tag);
@@ -730,11 +730,13 @@ internal static class Program
         Console.WriteLine($"  Buttons parts on one line      : {buttonsParts.Width:F1} (worst {buttonsParts.Tag})");
         Console.WriteLine($"  Macros & Menus parts, one line : {macrosParts.Width:F1} (worst {macrosParts.Tag})");
 
-        // Line 2 wraps. Its widest single piece is a device's pill at its
-        // 460 cap in a 10 right margin, and the three side by side are
-        // Driven by, one such pill and Add Device.
-        const double pill = 460 + 10;
-        double deviceLine = Max("hdr-driven") + pill + Max("hdr-add");
+        // Line 2: Driven by has a column of its own, and the pills and Add
+        // Device wrap in the column beside it (#611). A pill holds its
+        // device's whole name and is never wider than that column: a longer
+        // name wraps inside the pill. Add Device follows the last pill, or
+        // starts a line under the pills once they take two.
+        double driven = Max("hdr-driven");
+        double add = Max("hdr-add");
         foreach (var (name, line) in new[]
                  { ("a 900 window", 900.0 - 264 - 72), ("a 1100 window", 1100.0 - 264 - 72) })
         {
@@ -750,8 +752,8 @@ internal static class Program
             Console.WriteLine($"    Preset beside the title      :" + (chip + title + preset <= first ? "  yes" : "  wraps under it"));
             Console.WriteLine($"    Preset, combo at its cap     :" + (preset <= first ? "  whole" : "  narrows"));
             Console.WriteLine($"    Preset's floor fits          :" + Verdict(presetFloor <= first));
-            Console.WriteLine($"    widest pill fits a line      :" + Verdict(pill <= line));
-            Console.WriteLine($"    device line with one pill    : {deviceLine:F1}" + (deviceLine <= line ? "  one line" : "  wraps"));
+            Console.WriteLine($"    pills' column beside the label: {line - driven:F1}");
+            Console.WriteLine($"    Add Device fits that column  :" + Verdict(add <= line - driven));
             Console.WriteLine($"    widest section fits          :" + Verdict(widestSection <= line));
             Console.WriteLine($"    sections wrap to a second line in: {twoLines.Count}"
                               + (twoLines.Count > 0 ? "  " + string.Join(" ", twoLines) : ""));

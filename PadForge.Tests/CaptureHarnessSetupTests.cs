@@ -2009,6 +2009,8 @@ namespace PadForge.Tests
             Assert.False(ud.TouchpadKeepPending, who);
             // A row the script made owes Home no offer (#574).
             Assert.False(ud.HomeOfferPending, who);
+            // A row the script made stands in its group, not in Hidden (#611).
+            Assert.False(ud.HiddenFromList, who);
             Assert.Equal(0, ud.IdleDisconnectSeconds);
             Assert.Equal(0, ud.MouseDpi);
             Assert.Equal(0, ud.PeripheralOutputs);

@@ -67,6 +67,12 @@ namespace PadForge.Views
         /// does for the X on the controller's Home card.</summary>
         public event EventHandler<int> DeleteRequested;
 
+        /// <summary>Raised with the slot's index and the device when the X on
+        /// a device's pill under Driven by is confirmed (#611). MainWindow
+        /// takes the device off the controller, as the controller's chip under
+        /// Used By on the Devices page does.</summary>
+        public event EventHandler<(int SlotIndex, Guid Device)> UnassignDeviceRequested;
+
         private PadViewModel _currentPadVm;
 
         /// <summary>RecorderService reference set by MainWindow at startup
@@ -2512,6 +2518,53 @@ namespace PadForge.Views
         {
             if (DataContext is PadViewModel vm)
                 DeleteRequested?.Invoke(this, vm.PadIndex);
+        }
+
+        /// <summary>What the X on a device's pill asks before it takes the
+        /// device off the controller (#611): the device, the controller, and
+        /// what goes with them.</summary>
+        internal readonly record struct UnassignQuestion(string Title, string Message, string Action, string Detail);
+
+        /// <summary>The question for a device and a controller. The device's
+        /// sources leave this controller's mappings, which is said every time.
+        /// When the device drives no other controller, unassigning it turns
+        /// off its Hide from Games and its Consume Mapped Inputs
+        /// (DeviceService.UnassignFromSlot), so the detail says so while
+        /// either is on.</summary>
+        internal static UnassignQuestion UnassignQuestionFor(string device, string controller, bool lastController, bool hidingOn)
+            => new(Strings.Instance.Pad_UnassignConfirmTitle,
+                string.Format(Strings.Instance.Pad_UnassignConfirm_Format, device, controller),
+                Strings.Instance.Common_Unassign,
+                lastController && hidingOn ? Strings.Instance.Pad_UnassignConfirmLast : null);
+
+        /// <summary>The confirm the X shows. An X on a small pill is easy to
+        /// click or tap by mistake, so it always asks (owner, 2026-11-29). A
+        /// test sets it.</summary>
+        internal static Func<Window, UnassignQuestion, bool> ConfirmUnassign = (owner, q) =>
+            ConfirmDialog.Show(owner, q.Title, q.Message, q.Action, q.Detail);
+
+        /// <summary>The X on a device's pill under Driven by (#611).</summary>
+        private void UnassignDevice_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not PadViewModel vm) return;
+            if ((sender as FrameworkElement)?.DataContext is not PadViewModel.MappedDeviceInfo device
+                || device.InstanceGuid == Guid.Empty) return;
+            AskToUnassign(vm, device, Window.GetWindow(this));
+        }
+
+        /// <summary>Asks, then raises <see cref="UnassignDeviceRequested"/>
+        /// when the answer is yes. The device drives no other controller when
+        /// this one is the only slot it is assigned to.</summary>
+        internal bool AskToUnassign(PadViewModel vm, PadViewModel.MappedDeviceInfo device, Window owner)
+        {
+            var slots = SettingsManager.GetAssignedSlots(device.InstanceGuid);
+            bool last = slots.All(s => s == vm.PadIndex);
+            var ud = SettingsManager.FindDeviceByInstanceGuid(device.InstanceGuid);
+            bool hidingOn = ud != null && (ud.HidHideEnabled || ud.ConsumeInputEnabled);
+            string controller = vm.OutputTypeDisplayName + " #" + vm.TypeInstanceLabel;
+            if (!ConfirmUnassign(owner, UnassignQuestionFor(device.Name, controller, last, hidingOn))) return false;
+            UnassignDeviceRequested?.Invoke(this, (vm.PadIndex, device.InstanceGuid));
+            return true;
         }
 
         private static bool TryGetTagIndex(FrameworkElement el, out int index)

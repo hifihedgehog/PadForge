@@ -71,7 +71,8 @@ The pad shows under **Driven by** at the top of the page. To give the
 controller another device, click **Add Device**, which opens the Devices
 page. There, select the device and click the controller under **Used By**,
 or drag the device onto the controller in the sidebar. A second click on the
-controller under **Used By** takes the device off.
+controller under **Used By** takes the device off, and so does the X on its
+pill under **Driven by**.
 
 ## 4. Launch a game
 

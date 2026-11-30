@@ -101,8 +101,9 @@ namespace PadForge.Tests
         /// <summary>The meter is 26 by 12 unless a height is set, keeps
         /// those proportions, and takes no room with no battery. It draws
         /// its outline and cap in one color and its bar in another, the bar
-        /// from the outline's start, and a bolt in the ground's color while
-        /// it charges.</summary>
+        /// from the outline's start. While it charges it is 34.5 wide, and a
+        /// solid bolt in the bolt's color stands after the cap (#611), with
+        /// the bar left whole.</summary>
         [Fact]
         public void TheMeter_DrawsAnOutlineACapAndABar_AndABoltWhileItCharges() => RunSta(() =>
         {
@@ -120,7 +121,7 @@ namespace PadForge.Tests
             const int S = 10, W = 26 * S;
             var meter = new BatteryMeter
             {
-                Percent = 50, Stroke = Brushes.Red, Fill = Brushes.Lime, Ground = Brushes.Blue,
+                Percent = 50, Stroke = Brushes.Red, Fill = Brushes.Lime, BoltBrush = Brushes.Blue,
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
             };
             var half = Pixels(meter, 26, 12, S);
@@ -151,12 +152,24 @@ namespace PadForge.Tests
             Assert.Equal((byte)0, P(empty, 4, 6).A);
             Assert.Equal(((byte)0, (byte)0, (byte)255, (byte)255), P(empty, 11, 0.75));
 
-            // Charging: the bolt, in the ground's blue, over the bar's middle.
+            // Charging: the meter takes the bolt's room, the bar stays whole,
+            // and the bolt stands after the cap in the bolt's blue.
             meter.Percent = 100;
             meter.Charging = true;
-            var charging = Pixels(meter, 26, 12, S);
-            Assert.Equal(((byte)255, (byte)0, (byte)0, (byte)255), P(charging, 11.6, 6));
-            Assert.Equal(((byte)0, (byte)255, (byte)0, (byte)255), P(charging, 5, 6));
+            meter.Measure(new Size(200, 200));
+            Assert.Equal(new Size(34.5, 12), meter.DesiredSize);
+            const int WC = 35 * S;
+            var charging = Pixels(meter, 35, 12, S);
+            (byte B, byte G, byte R, byte A) C(double x, double y)
+            {
+                int i = ((int)(y * S) * WC + (int)(x * S)) * 4;
+                return (charging[i], charging[i + 1], charging[i + 2], charging[i + 3]);
+            }
+            Assert.Equal(((byte)0, (byte)255, (byte)0, (byte)255), C(11.6, 6));
+            Assert.Equal(((byte)0, (byte)255, (byte)0, (byte)255), C(5, 6));
+            Assert.Equal(((byte)255, (byte)0, (byte)0, (byte)255), C(30.5, 5.9));
+            // Clear between the cap and the bolt.
+            Assert.Equal((byte)0, C(26.3, 9).A);
 
             // No battery: nothing at all.
             meter.Percent = -1;
@@ -167,11 +180,13 @@ namespace PadForge.Tests
         });
 
         /// <summary>The meter's colors are the theme's: the quiet text color
-        /// for its outline and the text's own for its bar, cold blue while
-        /// it charges and gold while it is low. It reads left to right in
-        /// every language.</summary>
+        /// for its outline and the text's own for its bar, and gold while it
+        /// is low. Charging changes none of them (#611): the cold blue bolt
+        /// after the cap is the one mark of it, and the bolt's color follows
+        /// the theme's ColdBrush. It reads left to right in every
+        /// language.</summary>
         [Fact]
-        public void TheMetersStyle_IsGoldWhileLow_AndColdWhileItCharges()
+        public void TheMetersStyle_IsGoldWhileLow_AndKeepsItsColorsWhileItCharges()
         {
             string styles = ExtrasPageTests.RepoText("PadForge.App", "Resources", "ControllerIcons.xaml");
             int at = At(styles, "<Style TargetType=\"{x:Type controls:BatteryMeter}\">");
@@ -179,11 +194,13 @@ namespace PadForge.Tests
             At(style, "<Setter Property=\"FlowDirection\" Value=\"LeftToRight\"/>");
             At(style, "<Setter Property=\"Stroke\" Value=\"{DynamicResource TextFillColorTertiaryBrush}\"/>");
             At(style, "<Setter Property=\"Fill\" Value=\"{DynamicResource TextFillColorPrimaryBrush}\"/>");
-            int charging = At(style, "<Trigger Property=\"Charging\" Value=\"True\">");
-            int low = At(style, "<Trigger Property=\"Low\" Value=\"True\">");
-            Assert.True(charging < low);
-            Assert.Equal(2, Count(style, "Value=\"{DynamicResource ColdBrush}\"/>"));
+            At(style, "<Trigger Property=\"Low\" Value=\"True\">");
+            Assert.DoesNotContain("Property=\"Charging\"", style);
+            Assert.DoesNotContain("ColdBrush", style);
+            Assert.DoesNotContain("Ground", style);
             Assert.Equal(2, Count(style, "Value=\"{DynamicResource WaitBrush}\"/>"));
+            string meter = ExtrasPageTests.RepoText("PadForge.App", "Controls", "BatteryMeter.cs");
+            Assert.Contains("SetResourceReference(BoltBrushProperty, \"ColdBrush\");", meter);
         }
 
         // ── the light of a device that is sending input ────────────────

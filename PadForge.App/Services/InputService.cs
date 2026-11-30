@@ -17887,6 +17887,7 @@ namespace PadForge.Services
             row.HidHideEnabled = ud.HidHideEnabled;
             row.ConsumeInputEnabled = ud.ConsumeInputEnabled;
             row.ForceRawJoystickMode = ud.ForceRawJoystickMode;
+            row.IsHiddenFromList = ud.HiddenFromList;
             row.IsHidHideAvailable = _mainVm.Settings.IsHidHideInstalled;
 
             // Idle disconnect countdown (#162): stored in seconds, edited in

@@ -4099,7 +4099,9 @@ try {
             # ShouldSerializeCapSenseChannelMask for a pad with capacitive
             # sensors, and ShouldSerializeFlydigiApexModel for a Flydigi Apex
             # pad that answered, #586), so a new record has none of them.
-            foreach ($tag in @("CapTouchpadPressure", "CapTouchpadClick", "CapSenseChannelMask", "FlydigiApexModel")) {
+            # HiddenFromList is written only while the Devices page keeps
+            # the device in its Hidden fold (#611), so a new record shows.
+            foreach ($tag in @("CapTouchpadPressure", "CapTouchpadClick", "CapSenseChannelMask", "FlydigiApexModel", "HiddenFromList")) {
                 $n = $d.SelectSingleNode($tag); if ($n) { [void]$d.RemoveChild($n) }
             }
         }

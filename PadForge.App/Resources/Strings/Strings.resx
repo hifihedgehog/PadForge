@@ -7216,4 +7216,17 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Processor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>This PC is timed when the engine starts.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Even the slowest level takes more on this PC, so it picks the slowest.</value></data>
+  <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Unassign from this controller</value></data>
+  <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Unassign Device</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} will stop driving {1}, and its inputs will be taken out of this controller’s mappings.</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>It drives no other controller, so Hide from Games (HidHide) and Consume Mapped Inputs (Hooks) turn off for it.</value></data>
+  <data name="Common_Unassign" xml:space="preserve"><value>Unassign</value></data>
+  <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>{0} devices selected</value></data>
+  <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="Devices_HideFromList" xml:space="preserve"><value>Hide from List</value></data>
+  <data name="Devices_ShowInList" xml:space="preserve"><value>Show in List</value></data>
+  <data name="Devices_HideFromListTooltip" xml:space="preserve"><value>Moves to the Hidden fold at the end of the list. A hidden device keeps working for its controllers, macros, scripts and recordings.</value></data>
+  <data name="Devices_Group_Hidden" xml:space="preserve"><value>Hidden</value></data>
+  <data name="Devices_RemoveDevices" xml:space="preserve"><value>Remove Devices</value></data>
+  <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} devices will be removed from the device list and their saved settings forgotten.</value></data>
 </root>

@@ -57,6 +57,13 @@ namespace PadForge.ViewModels
             HeadTrackerStatusDevice = GameTelemetryStatusDevice = TwitchChatStatusDevice = null;
             foreach (var item in ActiveSlotItems)
                 item.RaiseLabel();
+            // The panel for several devices words its heading, its kinds and
+            // its count of the rest from the string table too (#611).
+            foreach (var item in BatchSlotItems)
+                item.RaiseLabel();
+            OnPropertyChanged(nameof(BatchTitle));
+            OnPropertyChanged(nameof(BatchKinds));
+            OnPropertyChanged(nameof(BatchMore));
             // The chips keep their items through a language change, so their
             // names follow it here.
             foreach (var item in AnalogKeys)
@@ -101,6 +108,7 @@ namespace PadForge.ViewModels
                         previous.ClearScriptIdNote();
                     }
                     if (value != null) value.PropertyChanged += OnSelectedDevicePropertyChanged;
+                    FollowSelectedDevice(value);
                     OnPropertyChanged(nameof(HasSelectedDevice));
                     _removeDeviceCommand?.NotifyCanExecuteChanged();
                     _resetSelectedDeviceSettingCommand?.NotifyCanExecuteChanged();
@@ -1268,6 +1276,8 @@ namespace PadForge.ViewModels
             Devices.Remove(device);
             if (ReferenceEquals(_selectedDevice, device))
                 SelectedDevice = null;
+            else if (_picked.Contains(device))
+                SetPicked(_picked.FindAll(d => !ReferenceEquals(d, device)));
             RemoveDeviceRequested?.Invoke(this, guid);
             RefreshCounts();
         }
@@ -1400,6 +1410,10 @@ namespace PadForge.ViewModels
             // slot (MainWindow.HasAnyControllerTypeCapacity's rule).
             CanAddController = activeSlots.Count < InputManager.MaxPads;
             _toggleSlotCommand?.NotifyCanExecuteChanged();
+            // Every path that makes, deletes or retypes a controller, or
+            // changes an assignment, ends here, so the chips for several
+            // picked devices follow too (#611).
+            RefreshBatchSlots();
         }
 
         // ─────────────────────────────────────────────
@@ -1479,11 +1493,23 @@ namespace PadForge.ViewModels
         public void RaiseLabel() => OnPropertyChanged(nameof(Label));
 
         private bool _isAssigned;
-        /// <summary>Whether the currently selected device is assigned to this slot.</summary>
+        /// <summary>Whether the currently selected device is assigned to this
+        /// slot. With several devices picked, whether every one of them is
+        /// (#611).</summary>
         public bool IsAssigned
         {
             get => _isAssigned;
             set => SetProperty(ref _isAssigned, value);
+        }
+
+        private bool _isPartly;
+        /// <summary>With several devices picked, whether some of them are
+        /// assigned to this slot and some are not (#611): the chip's ember
+        /// edge.</summary>
+        public bool IsPartly
+        {
+            get => _isPartly;
+            set => SetProperty(ref _isPartly, value);
         }
 
         private Engine.VirtualControllerType _vcType;

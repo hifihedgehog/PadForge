@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -40,9 +42,12 @@ namespace PadForge.Views
             // A list's rows change when its view arrives through the
             // binding, when the segment or the search filters it, and when
             // a row moves to another list. The lists live as long as the
-            // page.
-            foreach (var list in new[] { MainList, NotConnectedList })
+            // page. Esc lets go of the pick (#611).
+            foreach (var list in Lists)
+            {
                 ((INotifyCollectionChanged)list.Items).CollectionChanged += OnListViewChanged;
+                list.PreviewKeyDown += DeviceList_PreviewKeyDown;
+            }
             // The Used By chips are numbered each time their containers are made.
             UsedByChips.ItemContainerGenerator.StatusChanged += (_, _) =>
             {
@@ -184,38 +189,80 @@ namespace PadForge.Views
 
         private bool _syncingSelection;
 
-        /// <summary>A pick in either list is the selected device.
-        /// In the stacked layout the panel's first card comes into view.</summary>
+        /// <summary>The page's three lists, in the order they stand: the
+        /// main list, the Not Connected fold and the Hidden fold (#611).</summary>
+        private ListBox[] Lists => new[] { MainList, NotConnectedList, HiddenList };
+
+        /// <summary>A pick in any list is the page's pick (#611). A plain
+        /// click or arrow picks in that list alone, and the other lists let
+        /// go. Ctrl or Shift adds to what the other lists hold, so a pick
+        /// can take rows from the main list and a fold at once. The pick
+        /// keeps the lists' order. In the stacked layout the panel's first
+        /// card comes into view.</summary>
         private void DeviceList_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (_syncingSelection || DataContext is not ViewModels.DevicesViewModel vm) return;
-            if (e.AddedItems.Count > 0 && e.AddedItems[0] is ViewModels.DeviceRowViewModel row)
+            if (_syncingSelection || DataContext is not ViewModels.DevicesViewModel vm || sender is not ListBox changed) return;
+            bool adding = (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) != 0;
+            // A list drops its picks when its view is read again (a filter, a
+            // row that moved to another list), and that is no pick of the
+            // user's: the pick stays the view model's, and SyncListSelection
+            // puts it back once the list has its rows. A row is taken out of
+            // the pick by Ctrl or Shift, or by picking another.
+            if (e.AddedItems.Count == 0 && !adding) return;
+            // With no Ctrl or Shift, the rows just picked are the pick, as a
+            // plain click makes them: a program that selects a row (the
+            // guided walk, a screen reader's Select) picks that row, not that
+            // row beside what the list held.
+            var picked = new List<ViewModels.DeviceRowViewModel>();
+            foreach (var list in Lists)
             {
-                vm.SelectedDevice = row;
-                if (_stacked == true) IdentityCard.BringIntoView();
+                if (!adding && !ReferenceEquals(list, changed)) continue;
+                foreach (object item in list.Items)
+                    if (item is ViewModels.DeviceRowViewModel row
+                        && (adding ? list.SelectedItems.Contains(row) : e.AddedItems.Contains(row)))
+                        picked.Add(row);
+            }
+            vm.SetPicked(picked);
+            if (!adding) SyncListSelection();
+            if (_stacked == true && e.AddedItems.Count > 0)
+            {
+                if (vm.IsBatch) BatchCard.BringIntoView();
+                else IdentityCard.BringIntoView();
             }
         }
 
-        /// <summary>The two lists share one selection, the view model's: the
-        /// list that holds the selected device shows it picked, and the others
-        /// show nothing picked. A list's SelectedItem is set here, never bound
-        /// two ways.</summary>
+        /// <summary>The lists share one pick, the view model's: each list
+        /// shows picked the rows of it that it holds, and nothing else. A
+        /// list's picks are set here, never bound two ways.</summary>
         private void SyncListSelection()
         {
             if (DataContext is not ViewModels.DevicesViewModel vm) return;
             _syncingSelection = true;
             try
             {
-                foreach (var list in new[] { MainList, NotConnectedList })
+                foreach (var list in Lists)
                 {
-                    object want = vm.SelectedDevice != null && list.Items.Contains(vm.SelectedDevice) ? vm.SelectedDevice : null;
-                    if (!ReferenceEquals(list.SelectedItem, want)) list.SelectedItem = want;
+                    var want = vm.PickedDevices.Where(d => list.Items.Contains(d)).ToList();
+                    var have = list.SelectedItems.OfType<ViewModels.DeviceRowViewModel>().ToList();
+                    if (want.Count == have.Count && want.All(have.Contains)) continue;
+                    list.SelectedItems.Clear();
+                    foreach (var row in want) list.SelectedItems.Add(row);
                 }
             }
             finally
             {
                 _syncingSelection = false;
             }
+        }
+
+        /// <summary>Esc lets go of the pick (#611), while one of the lists has
+        /// the keyboard.</summary>
+        private void DeviceList_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Escape || DataContext is not ViewModels.DevicesViewModel vm || vm.PickedCount == 0) return;
+            vm.SetPicked(null);
+            SyncListSelection();
+            e.Handled = true;
         }
 
         /// <summary>Brings a device to the page, for a search result that
@@ -240,6 +287,7 @@ namespace PadForge.Views
                 var list = ListOf(row);
                 if (list == null) return;
                 if (ReferenceEquals(list, NotConnectedList)) NotConnectedFold.IsExpanded = true;
+                if (ReferenceEquals(list, HiddenList)) HiddenFold.IsExpanded = true;
                 SyncListSelection();
                 list.UpdateLayout();
                 list.ScrollIntoView(row);
@@ -281,7 +329,7 @@ namespace PadForge.Views
         /// segment or the search hides it.</summary>
         private ListBox ListOf(ViewModels.DeviceRowViewModel row)
         {
-            foreach (var list in new[] { MainList, NotConnectedList })
+            foreach (var list in Lists)
                 if (list.Items.Contains(row)) return list;
             return null;
         }
@@ -339,6 +387,7 @@ namespace PadForge.Views
                 // not reach the chips: they are handed over here, as Home hands
                 // its controller cards.
                 UsedByContainer.Collection = newVm.ActiveSlotItems;
+                BatchUsedByContainer.Collection = newVm.BatchSlotItems;
                 PlaceRawView(newVm.ShowGamepadTest);
                 SyncListSelection();
             }
@@ -346,7 +395,8 @@ namespace PadForge.Views
 
         private void OnVmPropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(ViewModels.DevicesViewModel.SelectedDevice))
+            if (e.PropertyName == nameof(ViewModels.DevicesViewModel.SelectedDevice)
+                || e.PropertyName == nameof(ViewModels.DevicesViewModel.PickedDevices))
             {
                 SyncListSelection();
                 return;
@@ -523,17 +573,50 @@ namespace PadForge.Views
                 string.Format(Strings.Instance.Devices_RemoveConfirm_Format, device.DeviceName),
                 Strings.Instance.Common_Remove);
             if (!confirmed) return;
+            RemoveRows(vm, new[] { device });
+        }
 
-            bool isDs3 =
-                device.VendorId == PadForge.Services.Ds3PairingService.DS3_VID &&
-                device.ProductId == PadForge.Services.Ds3PairingService.DS3_PID;
-            // PS Move family (#277): the Move and Navigation controllers
-            // live in the Bluetooth stack the same way the DS3 does, so
-            // "forget" must clear their pairing too.
-            bool isMoveFamily =
-                device.VendorId == PadForge.Services.Ds3PairingService.DS3_VID &&
-                (device.ProductId == PadForge.Services.Ds3PairingService.MOVE_PID ||
-                 device.ProductId == PadForge.Services.Ds3PairingService.NAV_PID);
+        /// <summary>Remove Devices, on the panel for several devices (#611):
+        /// one confirm for all of them, then each removed as one is.</summary>
+        private void RemoveDevices_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not ViewModels.DevicesViewModel vm || !vm.IsBatch) return;
+            var devices = vm.PickedDevices.ToList();
+            bool confirmed = ConfirmDialog.Show(
+                Window.GetWindow(this),
+                Strings.Instance.Devices_RemoveDevices,
+                string.Format(Strings.Instance.Devices_RemoveDevicesConfirm_Format, devices.Count),
+                Strings.Instance.Common_Remove);
+            if (!confirmed) return;
+            RemoveRows(vm, devices);
+        }
+
+        /// <summary>Whether a row is a DualShock 3, and whether it is of the
+        /// PS Move family, whose pairings a removal clears.</summary>
+        internal static (bool Ds3, bool MoveFamily) PairingFamilies(ViewModels.DeviceRowViewModel device)
+        {
+            bool sony = device.VendorId == PadForge.Services.Ds3PairingService.DS3_VID;
+            return (sony && device.ProductId == PadForge.Services.Ds3PairingService.DS3_PID,
+                sony && (device.ProductId == PadForge.Services.Ds3PairingService.MOVE_PID
+                         || device.ProductId == PadForge.Services.Ds3PairingService.NAV_PID));
+        }
+
+        /// <summary>Removes the rows, their records and their settings. A
+        /// DualShock 3 or a PS Move family controller among them has its
+        /// pairing cleared too. Each family's clear takes one claim before the
+        /// rows go and runs once after: UnpairAllDs3 clears every DS3 pairing
+        /// and releases one claim, and UnpairAllMoveFamily clears the family
+        /// and releases one claim on each of the two services, so two DS3s
+        /// take one claim and one clear, exactly as one does.</summary>
+        private static void RemoveRows(ViewModels.DevicesViewModel vm, IReadOnlyList<ViewModels.DeviceRowViewModel> devices)
+        {
+            bool isDs3 = false, isMoveFamily = false;
+            foreach (var device in devices)
+            {
+                var (ds3, move) = PairingFamilies(device);
+                isDs3 |= ds3;
+                isMoveFamily |= move;
+            }
 
             // Detach a live pad before pulling its row, so the still-connected
             // pad can't blip back into the list while its pairing is cleared.
@@ -546,7 +629,8 @@ namespace PadForge.Views
 
             try
             {
-                vm.RemoveDevice(device);
+                foreach (var device in devices)
+                    vm.RemoveDevice(device);
             }
             finally
             {
@@ -564,7 +648,10 @@ namespace PadForge.Views
                     System.Threading.Tasks.Task.Run(
                         () => new PadForge.Services.Ds3PairingService().UnpairAllDs3());
                 }
-                else if (isMoveFamily)
+                // Not else: Remove Devices can take a DS3 and a Move together,
+                // and each family's claims are released by its own clear. One
+                // row is never both.
+                if (isMoveFamily)
                 {
                     // Adopts and releases BOTH suppress claims taken above
                     // (UnpairAllMoveFamily's finally), mirroring the DS3 contract.
@@ -1010,36 +1097,16 @@ namespace PadForge.Views
         /// </summary>
         private void CopyDossier_Click(object sender, RoutedEventArgs e)
         {
-            if (DataContext is not ViewModels.DevicesViewModel vm || vm.SelectedDevice is not { } dev)
+            if (DataContext is not ViewModels.DevicesViewModel vm || vm.PickedCount == 0)
                 return;
 
             var mainVm = Application.Current.MainWindow?.DataContext as ViewModels.MainViewModel;
             try
             {
-                var sb = new System.Text.StringBuilder();
-                sb.AppendLine($"PRODUCT   {dev.ProductName}");
-                sb.AppendLine($"TYPE      {dev.DeviceType}");
-                sb.AppendLine($"CAPS      {dev.CapabilitiesSummary}");
-                sb.AppendLine($"APP GUID  {dev.InstanceGuid}");
-                if (!string.IsNullOrEmpty(dev.SdlGuid))
-                    sb.AppendLine($"SDL GUID  {dev.SdlGuid}");
-                if (!string.IsNullOrEmpty(dev.HidHideInstancePath))
-                    sb.AppendLine($"PATH      {dev.HidHideInstancePath}");
-                else if (!string.IsNullOrEmpty(dev.DossierConnectionPath))
-                    sb.AppendLine($"PATH      {dev.DossierConnectionPath}");
-                sb.AppendLine($"VID:PID   {dev.VendorIdHex}:{dev.ProductIdHex}");
-                if (DossierLink(dev.Link) is string link)
-                    sb.AppendLine($"LINK      {link}");
-                if (!string.IsNullOrEmpty(dev.SerialNumber))
-                    sb.AppendLine($"SERIAL    {dev.SerialNumber}");
-                if (!string.IsNullOrEmpty(dev.FirmwareVersion))
-                    sb.AppendLine($"FIRMWARE  {dev.FirmwareVersion}");
-                if (!string.IsNullOrEmpty(dev.ProductRevision))
-                    sb.AppendLine($"REV       {dev.ProductRevision}");
-                if (dev.HasBattery)
-                    sb.AppendLine($"BATT      {dev.BatteryText}" + (dev.BatteryCharging ? " CHG" : string.Empty));
-
-                PadForge.Common.ShellLaunch.SetClipboardText(sb.ToString());
+                // Several devices picked (#611): each device's dossier, one
+                // after another with a blank line between them.
+                PadForge.Common.ShellLaunch.SetClipboardText(string.Join(Environment.NewLine,
+                    vm.PickedDevices.Select(Dossier)));
                 if (mainVm != null)
                     mainVm.StatusText = Strings.Instance.Status_DossierCopied;
             }
@@ -1050,16 +1117,59 @@ namespace PadForge.Views
             }
         }
 
+        /// <summary>One device's dossier, as Copy Details writes it.</summary>
+        internal static string Dossier(ViewModels.DeviceRowViewModel dev)
+        {
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"PRODUCT   {dev.ProductName}");
+            sb.AppendLine($"TYPE      {dev.DeviceType}");
+            sb.AppendLine($"CAPS      {dev.CapabilitiesSummary}");
+            sb.AppendLine($"APP GUID  {dev.InstanceGuid}");
+            if (!string.IsNullOrEmpty(dev.SdlGuid))
+                sb.AppendLine($"SDL GUID  {dev.SdlGuid}");
+            if (!string.IsNullOrEmpty(dev.HidHideInstancePath))
+                sb.AppendLine($"PATH      {dev.HidHideInstancePath}");
+            else if (!string.IsNullOrEmpty(dev.DossierConnectionPath))
+                sb.AppendLine($"PATH      {dev.DossierConnectionPath}");
+            sb.AppendLine($"VID:PID   {dev.VendorIdHex}:{dev.ProductIdHex}");
+            if (DossierLink(dev.Link) is string link)
+                sb.AppendLine($"LINK      {link}");
+            if (!string.IsNullOrEmpty(dev.SerialNumber))
+                sb.AppendLine($"SERIAL    {dev.SerialNumber}");
+            if (!string.IsNullOrEmpty(dev.FirmwareVersion))
+                sb.AppendLine($"FIRMWARE  {dev.FirmwareVersion}");
+            if (!string.IsNullOrEmpty(dev.ProductRevision))
+                sb.AppendLine($"REV       {dev.ProductRevision}");
+            if (dev.HasBattery)
+                sb.AppendLine($"BATT      {dev.BatteryText}" + (dev.BatteryCharging ? " CHG" : string.Empty));
+            return sb.ToString();
+        }
+
         // ── A row's drag (to a controller in the sidebar) ──
 
         private Point _deviceDragStart;
         private bool _deviceDragStarted;
 
+        /// <summary>A plain press on a row that is one of several picked
+        /// (#611): the list would make it the only pick on the press
+        /// (ListBox.NotifyListItemClicked's MakeSingleSelection), which leaves
+        /// a drag nothing but that row. The press is held back, and the row
+        /// becomes the only pick when the button comes up with no drag.</summary>
+        private ViewModels.DeviceRowViewModel _pickOnRelease;
+
         private void DeviceCard_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (sender is not Border card) return;
-            if (card.DataContext is not ViewModels.DeviceRowViewModel) return;
+            if (card.DataContext is not ViewModels.DeviceRowViewModel row) return;
             if (IsInsideButton(e.OriginalSource as DependencyObject, card)) return;
+            _pickOnRelease = null;
+            if (DataContext is ViewModels.DevicesViewModel { IsBatch: true } vm && vm.PickedDevices.Contains(row)
+                && (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) == 0)
+            {
+                // ListBoxItem.OnMouseLeftButtonDown passes a handled press by.
+                _pickOnRelease = row;
+                e.Handled = true;
+            }
             _deviceDragStart = e.GetPosition(this);
             _deviceDragStarted = true;
             // A release off the card raises no MouseUp here, and the drag
@@ -1087,15 +1197,83 @@ namespace PadForge.Views
                 Math.Abs(pos.Y - _deviceDragStart.Y) > SystemParameters.MinimumVerticalDragDistance)
             {
                 _deviceDragStarted = false;
-                var data = new DataObject("DeviceInstanceGuid", device.InstanceGuid);
-                DragDrop.DoDragDrop(card, data, DragDropEffects.Link);
+                _pickOnRelease = null;
+                // A picked row carries every picked device, itself first
+                // (#611). Any other row carries itself.
+                var rows = new List<ViewModels.DeviceRowViewModel> { device };
+                if (DataContext is ViewModels.DevicesViewModel vm && vm.PickedDevices.Contains(device))
+                    rows.AddRange(vm.PickedDevices.Where(d => !ReferenceEquals(d, device)));
+                var data = new DataObject();
+                data.SetData(DeviceGuidFormat, device.InstanceGuid);
+                data.SetData(DeviceGuidsFormat, rows.Select(r => r.InstanceGuid).ToArray());
+                DragDevices(card, rows, data);
             }
         }
 
         private void DeviceCard_MouseUp(object sender, MouseButtonEventArgs e)
         {
             _deviceDragStarted = false;
+            var row = _pickOnRelease;
+            _pickOnRelease = null;
+            if (row != null && sender is Border { DataContext: ViewModels.DeviceRowViewModel released } && ReferenceEquals(released, row)
+                && DataContext is ViewModels.DevicesViewModel vm)
+            {
+                vm.SetPicked(new[] { row });
+                SyncListSelection();
+                (ListOf(row)?.ItemContainerGenerator.ContainerFromItem(row) as ListBoxItem)?.Focus();
+            }
         }
+
+        /// <summary>The drag's data: the first device's Guid, as a drop on a
+        /// controller in the sidebar has always read it, and every device's
+        /// (#611).</summary>
+        internal const string DeviceGuidFormat = "DeviceInstanceGuid";
+        internal const string DeviceGuidsFormat = "DeviceInstanceGuids";
+
+        /// <summary>Drags the devices with a card under the pointer: the first
+        /// device's tile and name, a stack behind it and the count while it
+        /// carries several (#611). Windows' drag runs its own loop, so the card
+        /// moves on the source's GiveFeedback, which the loop raises as the
+        /// pointer moves, from the pointer's place on the screen.</summary>
+        private void DragDevices(Border card, IReadOnlyList<ViewModels.DeviceRowViewModel> rows, DataObject data)
+        {
+            var root = Window.GetWindow(this)?.Content as UIElement;
+            var layer = root != null ? System.Windows.Documents.AdornerLayer.GetAdornerLayer(root) : null;
+            DeviceDragCard shown = null;
+            if (layer != null)
+            {
+                shown = new DeviceDragCard(root, rows[0], rows.Count);
+                layer.Add(shown);
+                MoveDragCard(shown);
+            }
+            GiveFeedbackEventHandler follow = (_, _) => { if (shown != null) MoveDragCard(shown); };
+            card.GiveFeedback += follow;
+            try
+            {
+                DragDrop.DoDragDrop(card, data, DragDropEffects.Link);
+            }
+            finally
+            {
+                card.GiveFeedback -= follow;
+                if (shown != null) layer.Remove(shown);
+            }
+        }
+
+        private static void MoveDragCard(DeviceDragCard shown)
+        {
+            if (!GetCursorPos(out var at)) return;
+            shown.MoveTo(shown.AdornedElement.PointFromScreen(new Point(at.X, at.Y)));
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct CursorPoint
+        {
+            public int X, Y;
+        }
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetCursorPos(out CursorPoint point);
 
         private static bool IsInsideButton(DependencyObject source, DependencyObject boundary)
         {
